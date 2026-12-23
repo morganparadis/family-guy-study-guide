@@ -1,10 +1,10 @@
 // The map of Quahog. The buildings are original drawings. The ground, streets, and distances come from city.js.
 // Hover over a place for a clip; open it for everything filmed or remembered there. Data is in data/places.js.
 const drawTown = (() => {
-  // slug: [x, y of the front step, name on the sign, size, street]. Spooner Street follows the show: Joe lives next door to the
-  // Griffins, Herbert is just past Joe, and Forker Lane is the cross street. The other spots are our own best guesses.
+  // slug: [x, y of the front step, name on the sign, size, street]. Spooner Street follows the show: Joe and Quagmire live next door to the
+  // Griffins, Cleveland is across the street, Herbert is just past Joe, and Forker Lane is the cross street. The other spots are our own best guesses.
   const SPOT = {
-    brown: [700, 1404, 'Cleveland', .42, 'Spooner Street'], griffin: [788, 1408, 'The Griffins', .44, 'Spooner Street'], swanson: [878, 1406, 'The Swansons', .42, 'Spooner Street'], herbert: [945, 1406, 'Herbert', .34, 'Spooner Street'], quagmire: [785, 1298, 'Quagmire', .42, 'Spooner Street'],
+    brown: [785, 1298, 'Cleveland', .42, 'Spooner Street'], griffin: [788, 1408, 'The Griffins', .44, 'Spooner Street'], swanson: [878, 1406, 'The Swansons', .42, 'Spooner Street'], herbert: [945, 1406, 'Herbert', .34, 'Spooner Street'], quagmire: [684, 1404, 'Quagmire', .42, 'Spooner Street'],
     preschool: [1085, 1200, 'Preschool'], park: [1374, 1354, 'Park'], school: [1215, 1535, 'High school'], church: [1290, 1120, 'Church'], pharmacy: [1570, 1391, 'Goldman’s'], clam: [1580, 1235, 'Drunken Clam'],
     market: [430, 1575, 'Stop N Shop'], mall: [522, 1846, 'Mall'], bowling: [880, 1790, 'Bowling'], theater: [1929, 1146, 'Movies', .45], library: [1480, 1062, 'Library', .45], cityhall: [1777, 971, 'City Hall', .45],
     court: [1913, 1041, 'Courthouse', .45], museum: [1902, 963, 'Museum', .45], news: [1811, 1154, 'Quahog 5', .45], police: [2027, 956, 'Police', .45], ballpark: [2350, 1230, 'Ballpark'], hospital: [1980, 1410, 'Hospital'],
@@ -100,7 +100,7 @@ const drawTown = (() => {
         ${street('Spooner Street', 'tm-spooner', '58%')}${street('Forker Lane', 'tm-forker', '56%')}${street('MacFar Lane', 'tm-macfar', '10%')}<g class="tm-area"><text x="2960" y="1240">The bay</text><text x="705" y="600">Lake</text></g><g class="tm-exit" transform="translate(2850 205)"><g>${r(-88, -24, 176, 44, '#17632c')}<text y="6">Providence ▸</text></g></g><path class="tm-route" fill="none"/></g>${list.map(building).join('')}</g></svg>
         <div class="tm-zoom"><button data-zoom="1.5" aria-label="Zoom in">+</button><button data-zoom="0.667" aria-label="Zoom out">−</button></div><div class="tm-scale" aria-hidden="true"><b></b><i></i></div><div class="tm-north" aria-hidden="true"><i></i>N</div><div class="tm-tip" hidden></div></div>
       <div class="body"><h2>All ${places.size} places</h2><p class="tm-far"></p><ul class="tm-list"></ul>
-      <h2 class="sec">How we placed things</h2><ul class="facts"><li><p>The Providence skyline behind the Griffin house puts Quahog west of that city, so Providence is off to the east here.</p></li><li><p>Joe lives next door to the Griffins. Herbert is at 35 Spooner Street, just past Joe. Forker Lane is the cross street, and a map in the show has a MacFar Lane close by.</p></li><li><p>The show has never kept to one layout, so everything else is our own best guess, including every distance. The map uses one scale throughout, but the buildings are drawn larger than life so you can see them.</p></li></ul></div>`;
+      <h2 class="sec">How we placed things</h2><ul class="facts"><li><p>The Providence skyline behind the Griffin house puts Quahog west of that city, so Providence is off to the east here.</p></li><li><p>Joe lives next door to the Griffins on one side and Quagmire on the other, with Cleveland across the street. Herbert is at 35 Spooner Street, just past Joe. Forker Lane is the cross street, and a map in the show has a MacFar Lane close by.</p></li><li><p>The show has never kept to one layout, so everything else is our own best guess, including every distance. The map uses one scale throughout, but the buildings are drawn larger than life so you can see them.</p></li></ul></div>`;
     tip = root.querySelector('.tm-tip'); over = ''; drawList(); watchMap(root.querySelector('.tm-city'));
   };
 
