@@ -222,7 +222,9 @@ const small = (c, name = '') => still([0, c[1], name], '200_s.gif');
 const FACE = { bruce: ['Bruce', 0, 62], peter: ['Peter', 2, 50], lois: ['Lois', 1, 50], chris: ['Chris', 0, 45], meg: ['Meg', 0, 12], stewie: ['Stewie', 0, 62], brian: ['Brian', 1, 38], quagmire: ['Quagmire', 0, 35], cleveland: ['Cleveland', 0, 28], joe: ['Joe', 0, 92], 'tom-tucker': ['Tom Tucker', 0, 18], hartman: ['Hartman', 0, 88], 'evil-monkey': ['Evil Monkey', 0, 50] };
 const shots = slug => CLIPS.filter(c => c[0] === slug);
 const face = slug => { const [name, n, x] = FACE[slug], c = shots(slug)[n]; return `<span class="face" style="--x:${x}%">${small(c)}</span>`; };
-const tile = (label, href, c) => `<a class="tile${c ? '' : ' plain'}" href="${href}">${c ? small(c, c[2]) : ''}<span class="code">${label}</span></a>`;
+// a scene from the episode itself; the large size is for the episode's own page
+const scene = (ep, size = 'medium_landscape') => { const id = STILLS[ep.s + 'x' + ep.n]; return id ? `<img src="https://static.tvmaze.com/uploads/images/${size}/${Math.floor(id / 2500)}/${id}.jpg" alt="Scene from ${esc(ep.title)}" loading="lazy">` : ''; };
+const tile = (label, href, c, img = c ? small(c, c[2]) : '') => `<a class="tile${img ? '' : ' plain'}" href="${href}">${img}<span class="code">${label}</span></a>`;
 // a picture belongs to an entry only when it is from that exact moment
 const shotFor = (ep, name) => ep && CLIPS.find(c => c[3] === ep.s + 'x' + ep.e && c[4]?.split(';').includes(name));
 const shotsIn = ep => CLIPS.filter(c => c[3] === ep.s + 'x' + ep.e);
@@ -237,7 +239,7 @@ const rows = {
   lore: x => `<li>${tile(x.eps[0] ? code(x.eps[0]) : 'Lore', x.eps[0] ? epHref(x.eps[0]) : '#lore/' + slugOf(x.cat))}<div><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p><p class="meta">Deep lore</p></div></li>`,
   gag: g => `<li>${tile('Gag', '#gags/' + g.i, g.at.map(x => shotFor(x.ep, g.name)).find(Boolean))}<div><h3><a href="#gags/${g.i}">${esc(g.name)}</a></h3><p>${esc(g.about)}</p><p class="meta">In ${plural(g.at.length, 'episode')}</p></div></li>`,
   who: p => `<li>${tile('Who', '#who/' + p.slug, FACE[p.slug] && shots(p.slug)[FACE[p.slug][1]])}<div><h3><a href="#who/${p.slug}">${esc(p.name)}</a></h3><p>${esc(p.role)}</p></div></li>`,
-  ep: e => `<li>${tile(code(e), epHref(e), shotsIn(e)[0])}<div><h3><a href="${epHref(e)}">${esc(e.title)}</a></h3><p>${esc(e.about)}</p></div></li>`
+  ep: e => `<li>${tile(code(e), epHref(e), null, scene(e))}<div><h3><a href="${epHref(e)}">${esc(e.title)}</a></h3><p>${esc(e.about)}</p></div></li>`
 };
 
 // ---- search: ranks everything by how well it fits a loose description ----
@@ -347,7 +349,8 @@ const drawEp = c => {
   const ep = byCode(c || ''), el = $('v-ep'); if (!ep) { location.hash = 'episodes'; return; }
   const i = eps.indexOf(ep), prev = eps[i - 1], next = eps[i + 1], g = gagsIn.get(ep) || [], notes = x => x.eps.length && x.eps.includes(ep);
   const files = people.flatMap(p => p.facts.filter(notes).map(f => ({ p, f })));
-  el.innerHTML = `<div class="top"><span class="code">Season ${ep.s}, ${ep.e ? 'episode ' + ep.e : 'special'}</span><h1>${esc(ep.title)}</h1><p>${esc(ep.about)}</p><p class="meta">First aired ${day(ep.date)}${ep.writer ? `. Written by ${esc(ep.writer)}` : ''}. <a href="${link(ep)}">Read the full plot</a></p></div>
+  const pic = scene(ep, 'original_untouched');
+  el.innerHTML = `<div class="top${pic ? ' pic' : ''}"><div><span class="code">Season ${ep.s}, ${ep.e ? 'episode ' + ep.e : 'special'}</span><h1>${esc(ep.title)}</h1><p>${esc(ep.about)}</p><p class="meta">First aired ${day(ep.date)}${ep.writer ? `. Written by ${esc(ep.writer)}` : ''}. <a href="${link(ep)}">Read the full plot</a></p></div>${pic}</div>
   <div class="body">${(s => s.length ? `<ul class="shots wide">${s.map(c => `<li>${play(c)}<p>${esc(c[2])}</p></li>`).join('')}</ul>` : '')(shotsIn(ep).filter(c => !ep.cuts.some(x => shotFor(ep, x.title) === c)))}<div class="two"><div><h2>${ep.cuts.length ? plural(ep.cuts.length, 'cutaway') : 'Cutaways'}</h2>${ep.cuts.length ? `<ul class="facts">${ep.cuts.map(c => `<li><div>${(s => s ? play(s) : '')(shotFor(ep, c.title))}<h3>${esc(c.title)}</h3><p>${esc(c.text)}</p>${c.ref ? `<p class="meta">Spoofs ${esc(c.ref)}</p>` : ''}</div></li>`).join('')}</ul>` : '<p>None are listed for this episode yet.</p>'}</div>
   <div>${ep.refs.length ? `<h2>References</h2><ul class="facts">${ep.refs.map(r => `<li><h3>${esc(r.target)}</h3><p>${esc(r.clue)}</p></li>`).join('')}</ul>` : ''}
   ${ep.lore.length || files.length ? `<h2 class="${ep.refs.length ? 'sec' : ''}">Lore from this episode</h2><ul class="facts">${ep.lore.map(x => `<li><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></li>`).join('')}${files.map(({ p, f }) => `<li><p>${esc(f.text)} <a href="#who/${p.slug}">${esc(p.name)}</a></p></li>`).join('')}</ul>` : ''}
@@ -497,12 +500,6 @@ const drawCast = () => {
 document.querySelectorAll('[data-art]').forEach(el => { el.innerHTML = ART[el.dataset.art](); });
 
 $('wall').innerHTML = ['peter', 'lois', 'chris', 'meg', 'stewie', 'brian', 'quagmire', 'cleveland', 'joe'].map(s => `<a href="#who/${s}" aria-label="${esc(person.get(s).name)}">${face(s)}</a>`).join('');
-const walkers = document.createElement('div'); walkers.className = 'walk'; walkers.setAttribute('aria-hidden', 'true');
-walkers.innerHTML = `<i class="w2">${MASCOT.tv()}</i>`;
-const setWalk = on => { walkers.hidden = !on; $('walkers').textContent = on ? 'Stop the walking TV' : 'Bring back the walking TV'; };
-let walking = true; try { walking = localStorage.getItem('fg-walk') !== 'off'; } catch {}
-setWalk(walking);
-$('walkers').addEventListener('click', () => { walking = !walking; setWalk(walking); try { localStorage.setItem('fg-walk', walking ? 'on' : 'off'); } catch {} });
 
 // ---- routing and keys ----
 const views = { explore: drawResults, cutaways: drawCuts, refs: drawRefs, episodes: drawEps, ep: drawEp, characters: drawPeople, who: drawWho, lore: drawLore, gags: drawGags, cast: drawCast, trivia: drawTrivia, cards: drawCards };
@@ -514,7 +511,6 @@ const route = () => {
   for (const v in views) $('v-' + v).hidden = v !== view;
   document.querySelectorAll('nav a').forEach(a => { if (a.hash === '#' + (UNDER[view] || view)) { a.setAttribute('aria-current', 'page'); a.parentElement.scrollLeft = a.offsetLeft - a.parentElement.offsetLeft - 30; } else a.removeAttribute('aria-current'); });
   views[view](rest);
-  $('v-' + view).querySelector('.hero,.top,.scene')?.append(walkers);
   const name = view === 'ep' ? byCode(rest || '')?.title : view === 'who' ? person.get(rest)?.name : NAMES[view];
   document.title = name ? name + ' - Family Guy study guide' : 'Family Guy study guide'; scrollTo(0, 0);
 };

@@ -38,11 +38,3 @@ const ART = (() => {
   return { street, stage, bar, room };
 })();
 
-// The TV that walks around the site. Original art, not from the show.
-const MASCOT = (() => {
-  const ink = 'stroke="#111" stroke-linejoin="round" stroke-linecap="round"';
-  const legs = (x, y) => `<g class="lg a"><path d="M${x} ${y}v22h-10" fill="none"/></g><g class="lg b"><path d="M${x + 26} ${y}v22h-10" fill="none"/></g>`;
-  return {
-    tv: () => `<svg viewBox="0 0 100 112" aria-hidden="true"><g ${ink} stroke-width="5">${legs(38, 86)}<path d="M50 34L34 12M50 34L68 10" fill="none"/><rect x="8" y="34" width="84" height="56" rx="12" fill="#8c4a26"/><rect x="17" y="43" width="50" height="38" rx="8" fill="#ffd60a"/><circle cx="79" cy="53" r="5" fill="#fff" stroke-width="4"/><path d="M75 68h8M75 76h8M34 55v6M50 55v6M33 69q9 7 18 0" fill="none"/></g></svg>`
-  };
-})();

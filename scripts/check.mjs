@@ -38,6 +38,12 @@ if (sums.length !== EP.length || sums.some(x => x.length !== 2 || x[0].length < 
 const slugs = new Set();
 for (const l of people) { const x = l.slice(2).split('|'); if (l[0] === '#') { if (x.length !== 6 || slugs.has(x[0])) fail('character', l); slugs.add(x[0]); codes(x[5], x[0]); } else if (l[0] === '-') codes(x[1], l); else if (l[0] !== '>') fail('character line', l); }
 for (const [who, id] of load('clips.js', 'CLIPS')) if (who && !slugs.has(who)) fail('clip has no character file', who, id);
+const clips = load('clips.js', 'CLIPS'), stills = load('stills.js', 'STILLS'), count = {}, keys = new Set();
+for (const c of clips) codes(c[3], c[1]);
+for (const x of EP) { const k = x[0] + 'x' + x[1]; count[k] = (count[k] || 0) + 1; keys.add(k + (count[k] > 1 ? 'b' : '')); }
+for (const k in stills) if (!keys.has(k) || !(stills[k] > 0)) fail('still', k);
+if (new Set(Object.values(stills)).size !== Object.keys(stills).length) fail('two episodes share a still');
+console.log(Object.keys(stills).length, 'episode stills, none for:', [...keys].filter(k => !stills[k]).join(', '));
 console.log(cuts.length, 'cutaways,', lore.length, 'lore entries,', slugs.size, 'characters');
 console.log(refs.length, 'references,', facts.length, 'facts,', EP.length, 'episodes,', bad, 'failures');
 process.exit(bad ? 1 : 0);

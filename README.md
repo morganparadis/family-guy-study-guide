@@ -46,6 +46,8 @@ Cutaways (`data/cutaways.js`), lore (`data/lore.js`), and character files (`data
 
 A picture only appears next to an entry when the clip is from that exact moment. Pictures listed in `data/clips.js` load from GIPHY's servers and come from the show's [verified account](https://giphy.com/family-guy). The image files are not in this repo, and should not be added. GIPHY's terms allow personal, non-commercial use.
 
+Each episode's still loads from [TVmaze](https://www.tvmaze.com/shows/84/family-guy), which allows linking to its images with credit. The list is in `data/stills.js`.
+
 References and facts were checked against Wikipedia and the [Family Guy Wiki](https://familyguy.fandom.com) in December 2026, and the clues are original summaries. Entries marked `title` are wordplay in the episode name itself. Episode data is adapted from Wikipedia under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). This is a starting set, not every reference in the show.
 
 The gag map in `data/gags.js` lists notable appearances, not every one. It was inspired by [Recurring Developments](https://recurringdevelopments.com), which does this for *Arrested Development*. `node scripts/check-gags.mjs` checks its data.
