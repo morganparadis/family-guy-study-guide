@@ -1,0 +1,41 @@
+/* The character map. Everything here is scoped to its own section. */
+#v-map{--family:#b3121b;--love:#8a1a8f;--friends:#14663a;--work:#8a4000;--enemies:#111;--knows:#5b4a33}
+#v-map .pm-top{background:var(--sun);border-bottom:4px solid var(--k);padding:clamp(24px,3.4vw,40px) max(4vw,16px,calc(50vw - 640px)) 20px;display:grid;gap:12px}
+#v-map .pm-top>p{max-width:68ch}#v-map .pm-top label{font-weight:600;font-size:15px;display:grid;gap:4px;max-width:380px}
+#v-map .pm-key{display:flex;flex-wrap:wrap;gap:8px 20px;font-weight:600;font-size:15px}#v-map .pm-key li,#v-map .pm-kind{display:flex;align-items:center;gap:8px}
+#v-map .pm-top .pm-say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#v-map .pm-top{position:relative}
+#v-map path{fill:none;stroke-width:2;stroke:var(--knows)}#v-map .pm-line{flex:none}#v-map .pm-line path{stroke-width:4}
+#v-map path.family,#v-map .family path{stroke:var(--family)}
+#v-map path.love,#v-map .love path{stroke:var(--love);stroke-dasharray:12 5}
+#v-map path.friends,#v-map .friends path{stroke:var(--friends);stroke-dasharray:6 4}
+#v-map path.work,#v-map .work path{stroke:var(--work);stroke-dasharray:14 4 3 4}
+#v-map path.enemies,#v-map .enemies path{stroke:var(--enemies);stroke-dasharray:3 3}
+#v-map path.knows,#v-map .knows path{stroke:var(--knows);stroke-dasharray:2 7}
+#v-map .pm-body{background:#d6a467 radial-gradient(#c08b4e 1.5px,transparent 2px) 0 0/17px 19px;border-bottom:5px solid var(--k);padding:26px max(3vw,16px,calc(50vw - 700px)) 40px;display:grid;grid-template-columns:310px minmax(0,1fr);gap:22px;align-items:start}
+#v-map .pm-card{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;background:#fff;border:4px solid var(--k);padding:18px}
+#v-map .pm-card h2{font-size:27px;outline-offset:4px}#v-map .pm-card h3{font:400 22px/1.15 "Lilita One","Arial Black",sans-serif;margin:20px 0 6px}#v-map .pm-card h4{margin:14px 0 4px;font-size:16px}
+#v-map .pm-who{display:flex;gap:14px;align-items:center}#v-map .pm-who p{font-size:15px;color:var(--soft);line-height:1.35}
+#v-map .pm-who .face,#v-map .pm-who .pm-ini{width:72px;height:72px;border:3px solid var(--k)}#v-map .pm-who .pm-ini{font-size:28px}
+#v-map .pm-go{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px;font-weight:600}#v-map .pm-go a,#v-map .pm-ep a,#v-map .pm-eps a{color:var(--deep)}
+#v-map .pm-ties li{padding:9px 0;border-top:2px solid var(--line)}#v-map .pm-ties p{font-size:15px;line-height:1.4}#v-map .pm-name{font-weight:800}
+#v-map .pm-ep{font-weight:600}#v-map .pm-eps li{font-size:15px;padding:4px 0}#v-map a{overflow-wrap:anywhere}
+#v-map summary{cursor:pointer;font-weight:600;min-height:40px;display:list-item;align-content:center}
+#v-map .pm-best{margin:10px 0 16px;padding:0;list-style:none}#v-map .pm-best li{padding:9px 0;border-top:2px solid var(--line)}#v-map .pm-best span{color:var(--soft);font-size:15px}
+#v-map .pm-web{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 26px}
+#v-map .pm-strings{position:absolute;inset:0;width:100%;height:100%;max-width:none;pointer-events:none;overflow:visible}
+#v-map .pm-strings path{opacity:.5}#v-map .pm-strings .on{opacity:1;stroke-width:4}#v-map .pm-strings .halo{opacity:1;stroke:#fff;stroke-width:8}
+#v-map .pm-col{display:flex;flex-direction:column;justify-content:space-between;gap:30px}#v-map .pm-wide{grid-column:1/-1}
+#v-map .pm-group{position:relative}#v-map .pm-group h2{display:inline-block;font-size:17px;background:var(--red);color:#fff;border:3px solid var(--k);padding:5px 9px 3px;margin-bottom:8px}
+#v-map .pm-group ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#v-map .pm-wide ul{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}
+#v-map .pm-node{display:flex;align-items:center;gap:6px;height:100%;min-height:58px;padding:4px 3px 4px 4px;background:#fff;border:3px solid var(--k);text-decoration:none;font-size:13px;line-height:1.15}
+#v-map .pm-node b{display:block;font-weight:800;overflow-wrap:break-word}#v-map .pm-node small{display:block;font-size:12px;font-weight:600;margin-top:2px}#v-map .pm-node small:empty{display:none}
+#v-map .pm-node .face,#v-map .pm-ini{flex:none;width:32px;height:32px;border:2px solid var(--k)}
+#v-map .pm-ini{display:grid;place-items:center;text-transform:uppercase;background:var(--sun);font:400 14px/1 "Lilita One","Arial Black",sans-serif}
+#v-map .pm-node:hover{background:var(--sun)}#v-map .pm-node:focus-visible{position:relative;z-index:2;outline-offset:2px}
+#v-map .picked .pm-node{background:#ecd3b0;color:#4b3a24}#v-map .picked .pm-node:hover{background:#fff}
+#v-map .picked .me{background:var(--sun);color:var(--k);box-shadow:0 0 0 4px var(--k)}
+#v-map .picked .tied{color:#fff}#v-map .picked .tied:hover{color:#fff;text-decoration:underline}#v-map .picked .tied .pm-ini{color:var(--k)}
+#v-map .picked .family,#v-map .picked .family:hover{background:var(--family)}#v-map .picked .love,#v-map .picked .love:hover{background:var(--love)}#v-map .picked .friends,#v-map .picked .friends:hover{background:var(--friends)}#v-map .picked .work,#v-map .picked .work:hover{background:var(--work)}#v-map .picked .enemies,#v-map .picked .enemies:hover{background:var(--enemies)}#v-map .picked .knows,#v-map .picked .knows:hover{background:var(--knows)}
+@media(max-width:1240px){#v-map .pm-body{display:block}#v-map .pm-card{position:static;max-height:none;margin-bottom:28px;scroll-margin-top:12px}}
+@media(max-width:760px){#v-map .pm-web{display:flex;flex-direction:column;gap:24px}#v-map .pm-strings{display:none}#v-map .pm-col{gap:24px}#v-map .pm-top label{max-width:none}#v-map .pm-body{padding-inline:12px}#v-map .pm-card{padding:14px}#v-map .pm-node{font-size:14px}#v-map .pm-name,#v-map .pm-go a{display:inline-block;padding:4px 0}}

@@ -7,8 +7,9 @@ A fan-made Family Guy encyclopedia and study app.
 - **Search:** describe a scene the way you remember it, and it ranks every cutaway, reference, episode, character, and lore entry by how well it fits. It runs in the browser, with no server or account
 - **Cutaways:** a catalog of cutaway gags for every season, with who set each one up and what it spoofs. Each has its own page, with the clip when there is one
 - **References:** 403 movies, shows, songs, books, and events the show has spoofed
-- **Episodes:** a guide page for each of 461 episodes, with its cutaways, references, gags, and lore
+- **Episodes:** a guide page for each of 461 episodes, with its cutaways, references, gags, and lore, plus a quiz on that episode, watched tracking, and an episode picker
 - **Characters:** files full of lesser-known facts, with pictures from the show's verified GIPHY account
+- **Character map:** who knows whom, how they met when the show says so, and which episodes each character is in
 - **Deep lore:** retcons, hidden details, cut scenes, and callbacks
 - **Gag map:** running gags, characters, and themes joined by strings to the episodes they appear in
 - **Trivia and flashcards:** five difficulty levels, up to one where you type every answer
@@ -52,7 +53,7 @@ Each episode's still loads from [TVmaze](https://www.tvmaze.com/shows/84/family-
 
 References and facts were checked against Wikipedia and the [Family Guy Wiki](https://familyguy.fandom.com) in December 2026, and the clues are original summaries. Entries marked `title` are wordplay in the episode name itself. Episode data is adapted from Wikipedia under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). This is a starting set, not every reference in the show.
 
-The gag map in `data/gags.js` lists notable appearances, not every one. It was inspired by [Recurring Developments](https://recurringdevelopments.com), which does this for *Arrested Development*. `node scripts/check-gags.mjs` checks its data.
+The gag map in `data/gags.js` lists notable appearances, not every one. It was inspired by [Recurring Developments](https://recurringdevelopments.com), which does this for *Arrested Development*. `node scripts/check-gags.mjs` checks its data, and `node scripts/check-ties.mjs` does the same for the character map in `data/ties.js`.
 
 The cartoon scenes in `art.js` are original drawings. Cast photos come from Wikimedia Commons under their own licenses, with the credit for each one in `data/cast.js` and on the Cast page.
 

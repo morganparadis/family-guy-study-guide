@@ -156,6 +156,22 @@ const SITE = 'https://familyguystudyguide.com/';
 const brag = z => `I got ${z.right} out of ${z.qs.length} on ${LEVELS[z.key.split('/')[0]]} level Family Guy trivia. Beat that.`;
 const shareRow = z => { const t = encodeURIComponent(brag(z)), u = encodeURIComponent(SITE); return `<div class="share"><h3>Share your score</h3><div class="row">${navigator.share ? '<button class="btn go" id="share">Share</button>' : ''}<button class="btn" id="copy">Copy</button><a class="btn" target="_blank" rel="noopener" href="https://x.com/intent/post?text=${t}&url=${u}">X</a><a class="btn" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${u}">Facebook</a><a class="btn" target="_blank" rel="noopener" href="https://www.reddit.com/submit?title=${t}&url=${u}">Reddit</a></div><p id="shared" role="status"></p></div>`; };
 const start = () => { store.quiz = { qs: build(), i: 0, pick: null, right: 0, miss: [], key: [store.level, store.len, store.range].join('/') }; save(); drawTrivia(); };
+// ---- a quiz on one episode, made from its cutaways and references ----
+const says = (text, name) => norm(name).split(/[^a-z0-9]+/).some(w => w.length > 2 && !['the', 'and', 'for', 'with', 'from'].includes(w) && norm(text).includes(w));
+const epQuiz = ep => {
+  const away = shuffle(cuts.filter(c => c.ep !== ep)), first = c => (c.ref || '').split(';')[0].trim(), one = c => c.ref && !says(c.title + ' ' + c.text, first(c)), mine = [...ep.cuts.flatMap(c => (c.ref || '').split(';')), ...ep.refs.map(r => r.target)].map(x => x.trim()).filter(Boolean);
+  const pool = shuffle(uniq(cuts.filter(c => c.ref && !c.ref.includes(';')).map(c => c.ref))).filter(r => !/holocaust|auschwitz|hitler|9\/11|slavery/i.test(r) && !mine.some(m => related(r, m))), extra = c => `It is the cutaway "${c.title}."`, crew = ['Peter Griffin', 'Lois Griffin', 'Stewie Griffin', 'Brian Griffin', 'Chris Griffin', 'Meg Griffin', 'Glenn Quagmire', 'Joe Swanson'];
+  const made = shuffle(ep.cuts).flatMap(c => {
+    if (one(c)) return { q: `${c.text} What is this cutaway spoofing?`, a: first(c), opts: shuffle([first(c), ...pool.splice(0, 3)]), extra: extra(c) };
+    if (c.by.length === 1 && crew.includes(c.by[0]) && !norm(c.text + c.title).includes(norm(c.by[0].split(' ')[0])) && !norm(c.text + c.title).includes(norm(c.by[0].split(' ')[1]))) return { q: `Who sets up this cutaway? ${c.text}`, a: c.by[0], opts: shuffle([c.by[0], ...shuffle(crew.filter(n => n !== c.by[0] && !c.text.includes(n.split(' ')[0]))).slice(0, 3)]), extra: extra(c) };
+    if (c.ref) return { q: `Which of these does "${ep.title}" poke fun at?`, a: first(c), opts: shuffle([first(c), ...pool.splice(0, 3)]), extra: c.text };
+    const o = away.splice(0, 3); return { q: `Which of these is a cutaway in "${ep.title}"?`, a: c.text, opts: shuffle([c.text, ...o.map(x => x.text)]), extra: extra(c), which: 1 };
+  });
+  const asked = shuffle(ep.refs.filter(r => !ep.cuts.some(c => related(c.ref || '', r.target)))).map(r => makers.target(r));
+  return shuffle([...asked, ...made.filter(x => !x.which), ...made.filter(x => x.which)].filter((x, i, l) => new Set(x.opts).size === 4 && l.findIndex(y => y.a === x.a) === i).slice(0, 10));
+};
+const canQuiz = ep => ep.cuts.length + ep.refs.length > 4;
+const startEp = code => { const ep = byCode(code); store.quiz = { ep: code, qs: epQuiz(ep), i: 0, pick: null, right: 0, miss: [], key: 'ep/' + code }; save(); if (location.hash === '#trivia') drawTrivia(); else location.hash = 'trivia'; };
 const drawTrivia = () => {
   const z = store.quiz, el = $('trivia');
   if (!z) {
@@ -169,20 +185,25 @@ const drawTrivia = () => {
     <div class="row"><button class="btn go" id="start">Start quiz</button></div>${drawBoard()}`;
     $('t-level').value = store.level; $('t-len').value = store.len; $('t-range').value = store.range; return;
   }
+  if (z.i >= z.qs.length && z.ep) {
+    const ep = byCode(z.ep);
+    el.innerHTML = `<h2>You got ${z.right} out of ${z.qs.length} on "${esc(ep.title)}"</h2>${z.miss.length ? `<div class="card"><h3 style="margin:0">Worth another look</h3><ul class="miss">${z.miss.map(m => `<li>${esc(m.q)}<br><b>${esc(m.a)}</b></li>`).join('')}</ul></div>` : '<p>You know this one cold.</p>'}
+    <div class="row"><button class="btn go" data-epquiz="${z.ep}">Try it again</button><a class="btn" href="${epHref(ep)}">Back to the episode</a><button class="btn" id="setup">Main trivia</button></div>`; return;
+  }
   if (z.i >= z.qs.length) {
     el.innerHTML = `<h2>You got ${z.right} out of ${z.qs.length}</h2><p>${z.record ? 'That is your best score at these settings.' : `Your best at these settings is ${store.best[z.key]}.`}</p>
     ${z.miss.length ? `<div class="card"><h3 style="margin:0">Worth another look</h3><ul class="miss">${z.miss.map(m => `<li>${esc(m.q)}<br><b>${esc(m.a)}</b></li>`).join('')}</ul></div>` : ''}
     <div class="row"><button class="btn go" id="start">Play again</button><button class="btn" id="setup">Change settings</button></div>${shareRow(z)}<form class="type" id="sign"><label for="nick">Name for the leaderboard</label><div class="field"><input id="nick" type="text" maxlength="20" autocomplete="off" value="${esc(store.nick || '')}"><button class="btn go">Save</button></div></form>${drawBoard(store.board.find(x => x.id === z.id))}`; return;
   }
   const q = z.qs[z.i], done = z.pick !== null;
-  el.innerHTML = `<div class="row" style="justify-content:space-between"><b>Question ${z.i + 1} of ${z.qs.length}</b><b>${z.right} right</b></div><div class="bar"><i style="width:${(z.i + done) / z.qs.length * 100}%"></i></div>
+  el.innerHTML = `<div class="row" style="justify-content:space-between"><b>${z.ep ? esc(byCode(z.ep).title) + ': question' : 'Question'} ${z.i + 1} of ${z.qs.length}</b><b>${z.right} right</b></div><div class="bar"><i style="width:${(z.i + done) / z.qs.length * 100}%"></i></div>
   <div class="card">${q.img ? `<img src="${q.img}" alt="${esc(q.alt)}">` : ''}<p class="q">${esc(q.q)}</p>${q.typed ? (done ? `<p class="typed ${z.pick.ok ? 'yes' : 'no'}">${z.pick.text ? `You typed: ${esc(z.pick.text)}` : 'You skipped this one.'}</p>${z.pick.ok ? '' : `<p class="a">${esc(q.a)}</p>`}` : `<form id="type" class="type"><label for="guess">Your answer</label><input id="guess" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="row"><button class="btn go">Check answer</button><button class="btn" type="button" id="skip">I don't know</button></div></form>`) : `<div class="ans">${q.opts.map((o, i) => `<button data-i="${i}" ${done ? 'disabled' : ''} class="${done ? (o === q.a ? 'yes' : i === z.pick ? 'no' : '') : ''}">${esc(o)}${done && o === q.a ? ' (correct)' : done && i === z.pick ? ' (your answer)' : ''}</button>`).join('')}</div>`}${done ? `<p role="status"><b>${isRight(q, z.pick) ? 'Right.' : 'Not quite.'}</b> ${q.typed && z.pick.ok ? `The answer is ${esc(q.a.replace(/[.]$/, ''))}. ` : ''}${esc(q.extra)}</p>` : ''}</div>
   <div class="row">${done ? `<button class="btn go" id="next">${z.i + 1 < z.qs.length ? 'Next question' : 'See results'}</button>${q.typed && !z.pick.ok && z.pick.text ? '<button class="btn" id="countit">Count it as right</button>' : ''}` : ''}<button class="lk" id="setup">Quit quiz</button></div>`;
 };
 const answer = i => { const z = store.quiz, q = z.qs[z.i]; if (z.pick !== null || !q.opts?.[i]) return; z.pick = i; if (q.opts[i] === q.a) z.right++; else z.miss.push({ q: q.q, a: q.a }); save(); drawTrivia(); $('next').focus({ preventScroll: true }); };
 const guess = text => { const z = store.quiz, q = z.qs[z.i]; if (z.pick !== null) return; z.pick = { text, ok: matches(q, text) }; if (z.pick.ok) z.right++; else z.miss.push({ q: q.q, a: q.a }); save(); drawTrivia(); $('next').focus({ preventScroll: true }); };
 const countIt = () => { const z = store.quiz; z.pick.ok = true; z.right++; z.miss.pop(); save(); drawTrivia(); $('next').focus({ preventScroll: true }); };
-const advance = () => { const z = store.quiz; z.i++; z.pick = null; if (z.i >= z.qs.length) { const b = store.best[z.key]; z.record = b == null || z.right > b; if (z.record) store.best[z.key] = z.right; const [level, , range] = z.key.split('/'); z.id = Date.now(); store.boardLevel = level; store.board.push({ id: z.id, name: store.nick || '', right: z.right, of: z.qs.length, level, range, day: new Date().toLocaleDateString('en-US') }); store.board = Object.keys(LEVELS).flatMap(l => ranked(l)); } save(); drawTrivia(); $('v-trivia').scrollIntoView(); $('guess')?.focus({ preventScroll: true }); };
+const advance = () => { const z = store.quiz; z.i++; z.pick = null; if (z.i >= z.qs.length && !z.ep) { const b = store.best[z.key]; z.record = b == null || z.right > b; if (z.record) store.best[z.key] = z.right; const [level, , range] = z.key.split('/'); z.id = Date.now(); store.boardLevel = level; store.board.push({ id: z.id, name: store.nick || '', right: z.right, of: z.qs.length, level, range, day: new Date().toLocaleDateString('en-US') }); store.board = Object.keys(LEVELS).flatMap(l => ranked(l)); } save(); drawTrivia(); $('v-trivia').scrollIntoView(); $('guess')?.focus({ preventScroll: true }); };
 $('trivia').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.board) { store.boardLevel = b.dataset.board; save(); drawTrivia(); document.querySelector(`[data-board="${b.dataset.board}"]`)?.focus({ preventScroll: true }); } else if (b.id === 'share') navigator.share({ text: brag(store.quiz), url: SITE }).catch(() => {}); else if (b.id === 'copy') navigator.clipboard.writeText(brag(store.quiz) + ' ' + SITE).then(() => { $('shared').textContent = 'Copied. Paste it anywhere.'; }, () => { $('shared').textContent = brag(store.quiz) + ' ' + SITE; }); else if (b.dataset.i) answer(+b.dataset.i); else if (b.id === 'start') start(); else if (b.id === 'next') advance(); else if (b.id === 'skip') guess(''); else if (b.id === 'countit') countIt(); else if (b.id === 'setup') { store.quiz = null; save(); drawTrivia(); }
@@ -393,18 +414,43 @@ const drawCut = (at, slug) => {
 $('es').innerHTML = options('All seasons', seasons.map(s => [s, 'Season ' + s]));
 let epShown = 40;
 const drawEps = () => {
-  const q = norm($('eq').value), s = $('es').value, hit = eps.filter(e => (!s || e.s === +s) && norm(e.title + ' ' + e.writer).includes(q));
+  const q = norm($('eq').value), s = $('es').value, w = $('eseen').value, hit = eps.filter(e => (!s || e.s === +s) && (!w || !!store.seen[epId(e)] === (w === 'yes')) && norm(e.title + ' ' + e.writer).includes(q)); drawSeen();
   $('ecount').textContent = hit.length ? plural(hit.length, 'episode') : 'No episode matches that search.';
   $('eps').innerHTML = hit.slice(0, s ? 99 : epShown).map(rows.ep).join('') + (!s && hit.length > epShown ? '<li><span></span><button class="btn" id="emore">Show more</button></li>' : '');
 };
 $('eq').addEventListener('input', () => { epShown = 40; drawEps(); }); $('es').addEventListener('change', drawEps);
 $('eps').addEventListener('click', e => { if (e.target.id === 'emore') { epShown += 60; drawEps(); } });
+// ---- which episodes you have watched, kept in this browser ----
+store.seen ||= {};
+const epId = e => e.s + 'x' + e.n;
+const seenBtn = e => `<button class="btn" data-seen="${epId(e)}" aria-pressed="${!!store.seen[epId(e)]}">${store.seen[epId(e)] ? 'Watched' : 'Mark as watched'}</button>`;
+document.addEventListener('click', e => {
+  const s = e.target.closest('[data-seen]'), q = e.target.closest('[data-epquiz]');
+  if (s) { const id = s.dataset.seen; if (store.seen[id]) delete store.seen[id]; else store.seen[id] = 1; save(); s.outerHTML = seenBtn(byCode(id)); document.querySelector(`[data-seen="${id}"]`)?.focus({ preventScroll: true }); if (view === 'episodes') drawSeen(); }
+  if (q) startEp(q.dataset.epquiz);
+});
+const drawSeen = () => {
+  const s = $('es').value, l = eps.filter(e => !s || e.s === +s), n = l.filter(e => store.seen[epId(e)]).length;
+  $('seen').innerHTML = `<b>You have watched ${n} of ${l.length}${s ? ` in season ${s}` : ''}</b><div class="bar"><i style="width:${n / l.length * 100}%"></i></div>`;
+};
+// ---- help choosing one ----
+const MOODS = [['', 'Anything'], ['cuts', 'Loads of cutaways'], ['spoof', 'A full parody'], ['music', 'Songs and music'], ['lore', 'Deep lore'], ...['Peter', 'Lois', 'Meg', 'Chris', 'Stewie', 'Brian', 'Quagmire', 'Cleveland', 'Joe'].map(n => [n, `A ${n} story`])];
+const suits = { '': () => true, cuts: e => e.cuts.length > 9, spoof: e => e.refs.some(r => r.how === 'plot'), music: e => /\b(song|sing|sings|singing|singer|musical|band|broadway)\b/i.test(e.about + ' ' + e.words), lore: e => e.lore.length > 1 };
+$('mood').innerHTML = MOODS.map(([v, t]) => `<option value="${v}">${t}</option>`).join('');
+let lastPick;
+$('pick').addEventListener('click', () => {
+  const m = $('mood').value, fit = suits[m] || (e => e.about.includes(m)), all = eps.filter(e => e.e && fit(e)), fresh = all.filter(e => !store.seen[epId(e)] && e !== lastPick), e = shuffle(fresh.length ? fresh : all)[0], spoof = e.refs.find(r => r.how === 'plot');
+  lastPick = e;
+  $('picked').innerHTML = `<div class="top pic"><div><span class="code">${code(e)}</span><h2><a href="${epHref(e)}">${esc(e.title)}</a></h2><p>${esc(e.about)}</p><p class="meta">${[spoof && `Parodies ${esc(spoof.target)}`, e.cuts.length && plural(e.cuts.length, 'cutaway'), e.lore.length && plural(e.lore.length, 'lore entry').replace('entrys', 'entries')].filter(Boolean).join(', ')}.${fresh.length ? '' : ' You have watched every match, so this is a rewatch.'}</p><div class="row do">${seenBtn(e)}</div></div>${scene(e, 'original_untouched')}</div>`;
+});
+$('eseen').addEventListener('change', () => { epShown = 40; drawEps(); });
+
 const drawEp = c => {
   const ep = byCode(c || ''), el = $('v-ep'); if (!ep) { location.hash = 'episodes'; return; }
   const i = eps.indexOf(ep), prev = eps[i - 1], next = eps[i + 1], g = gagsIn.get(ep) || [], notes = x => x.eps.length && x.eps.includes(ep);
   const files = people.flatMap(p => p.facts.filter(notes).map(f => ({ p, f })));
   const pic = scene(ep, 'original_untouched');
-  el.innerHTML = `<div class="top${pic ? ' pic' : ''}"><div><span class="code">Season ${ep.s}, ${ep.e ? 'episode ' + ep.e : 'special'}</span><h1>${esc(ep.title)}</h1><p>${esc(ep.about)}</p><p class="meta">First aired ${day(ep.date)}${ep.writer ? `. Written by ${esc(ep.writer)}` : ''}. <a href="${link(ep)}">Read the full plot</a></p></div>${pic}</div>
+  el.innerHTML = `<div class="top${pic ? ' pic' : ''}"><div><span class="code">Season ${ep.s}, ${ep.e ? 'episode ' + ep.e : 'special'}</span><h1>${esc(ep.title)}</h1><p>${esc(ep.about)}</p><p class="meta">First aired ${day(ep.date)}${ep.writer ? `. Written by ${esc(ep.writer)}` : ''}. <a href="${link(ep)}">Read the full plot</a></p><div class="row do">${canQuiz(ep) ? `<button class="btn go" data-epquiz="${ep.s}x${ep.n}">Quiz me on this episode</button>` : ''}${seenBtn(ep)}</div></div>${pic}</div>
   <div class="body">${(s => s.length ? `<ul class="shots wide">${s.map(c => `<li>${play(c)}<p>${esc(c[2])}</p></li>`).join('')}</ul>` : '')(shotsIn(ep).filter(c => !ep.cuts.some(x => shotFor(ep, x.title) === c)))}<div class="two"><div><h2>${ep.cuts.length ? plural(ep.cuts.length, 'cutaway') : 'Cutaways'}</h2>${ep.cuts.length ? `<ul class="facts">${ep.cuts.map(c => `<li><div>${(s => s ? play(s) : '')(shotFor(ep, c.title))}<h3><a href="${cutHref(c)}">${esc(c.title)}</a></h3><p>${esc(c.text)}</p>${c.ref ? `<p class="meta">Spoofs ${esc(c.ref)}</p>` : ''}</div></li>`).join('')}</ul>` : '<p>None are listed for this episode yet.</p>'}</div>
   <div>${ep.refs.length ? `<h2>References</h2><ul class="facts">${ep.refs.map(r => `<li><h3>${esc(r.target)}</h3><p>${esc(r.clue)}</p></li>`).join('')}</ul>` : ''}
   ${ep.lore.length || files.length ? `<h2 class="${ep.refs.length ? 'sec' : ''}">Lore from this episode</h2><ul class="facts">${ep.lore.map(x => `<li><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></li>`).join('')}${files.map(({ p, f }) => `<li><p>${esc(f.text)} <a href="#who/${p.slug}">${esc(p.name)}</a></p></li>`).join('')}</ul>` : ''}
@@ -428,7 +474,7 @@ const drawWho = slug => {
   $('v-who').innerHTML = `<div class="top"><span class="code">${esc(p.role)}</span><h1>${esc(p.name)}</h1><p>${esc(p.about)}</p></div>
   <div class="body"><div class="file"><div><h2>The file on ${esc(p.name)}</h2><ul class="facts">${p.facts.map(f => `<li><p>${esc(f.text)}${f.eps.length ? ` <a href="${epHref(f.eps[0])}">${code(f.eps[0])}</a>` : ''}</p></li>`).join('')}</ul></div>
   <div class="side">${cs.length ? cs.map(play).join('') : faceOf(slug)}${cs.length ? VIA : ''}<dl>${p.full && p.full !== p.name ? `<dt>Full name</dt><dd>${esc(p.full)}</dd>` : ''}${p.voice ? `<dt>Voice</dt><dd>${esc(p.voice)}</dd>` : ''}${p.first ? `<dt>First episode</dt><dd><a href="${epHref(p.first)}">${esc(p.first.title)}</a></dd>` : ''}${told.length ? `<dt>Cutaways set up</dt><dd>${told.length} in the catalog</dd>` : ''}</dl></div></div>
-  ${told.length ? `<h2 class="sec">Some cutaways ${esc(p.name)} set up</h2><ul class="list">${pickSome(told, 6).map(rows.cut).join('')}</ul>` : ''}<div class="turn"><a href="#characters">All characters</a></div></div>`;
+  ${told.length ? `<h2 class="sec">Some cutaways ${esc(p.name)} set up</h2><ul class="list">${pickSome(told, 6).map(rows.cut).join('')}</ul>` : ''}<div class="turn"><a href="#characters">All characters</a><a href="#map/${slug}">See who ${esc(p.name)} knows</a></div></div>`;
 };
 
 // ---- deep lore ----
@@ -560,9 +606,9 @@ const regulars = hung.slice(5).filter(s => STARS.includes(s)).slice(0, 2), other
 $('wall').innerHTML = [...hung.slice(0, 5), ...shuffle([...regulars, ...others])].map(s => `<a href="#who/${s}" title="${esc(person.get(s).name)}">${faceOf(s)}<span>${esc(FACE[s]?.[0] || (s === 'giant-chicken' ? 'Giant Chicken' : person.get(s).name.split(' ')[0]))}</span></a>`).join('');
 
 // ---- routing and keys ----
-const views = { explore: drawResults, cutaways: drawCuts, cut: drawCut, refs: drawRefs, episodes: drawEps, ep: drawEp, characters: drawPeople, who: drawWho, lore: drawLore, gags: drawGags, cast: drawCast, trivia: drawTrivia, cards: drawCards };
+const views = { explore: drawResults, cutaways: drawCuts, cut: drawCut, refs: drawRefs, episodes: drawEps, ep: drawEp, characters: drawPeople, who: drawWho, map: slug => drawPeopleMap(slug, { people, person, eps, byCode, epHref, code, esc, plural, faceOf, calm }), lore: drawLore, gags: drawGags, cast: drawCast, trivia: drawTrivia, cards: drawCards };
 const UNDER = { cut: 'cutaways', ep: 'episodes', who: 'characters', cast: 'characters' }; // which menu item each inner page lights up
-const NAMES = { cutaways: 'Cutaways', refs: 'References', episodes: 'Episodes', characters: 'Characters', lore: 'Deep lore', gags: 'Gag map', cast: 'Voice cast', trivia: 'Trivia', cards: 'Flashcards' };
+const NAMES = { cutaways: 'Cutaways', refs: 'References', episodes: 'Episodes', characters: 'Characters', map: 'Character map', lore: 'Deep lore', gags: 'Gag map', cast: 'Voice cast', trivia: 'Trivia', cards: 'Flashcards' };
 let view;
 const route = () => {
   let rest, sub; [view, rest, sub] = location.hash.slice(1).split('/'); if (!views[view]) view = 'explore';

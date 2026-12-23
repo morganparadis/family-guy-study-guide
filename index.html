@@ -11,14 +11,15 @@
 <link rel="icon" href="favicon-192.png?v=2ed8333614" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=6c7bceb101">
 <meta name="theme-color" content="#d2161e">
-<link rel="stylesheet" href="style.css?v=cffb5305e3">
+<link rel="stylesheet" href="style.css?v=fb2fc848ee">
+<link rel="stylesheet" href="people-map.css?v=7d30cb7a08">
 <link rel="stylesheet" href="corrections.css?v=f005c83ad4">
 </head>
 <body>
 <header>
   <a class="brand" href="#explore" aria-label="Family Guy study guide, home"><img class="logo" src="logo.webp?v=4c423bbef0" width="526" height="640" alt=""></a>
   <nav aria-label="Main">
-    <a href="#explore">Search</a><a href="#cutaways">Cutaways</a><a href="#refs">References</a><a href="#episodes">Episodes</a><a href="#characters">Characters</a><a href="#lore">Deep lore</a><a href="#gags">Gag map</a><a href="#trivia">Trivia</a><a href="#cards">Flashcards</a>
+    <a href="#explore">Search</a><a href="#cutaways">Cutaways</a><a href="#refs">References</a><a href="#episodes">Episodes</a><a href="#characters">Characters</a><a href="#lore">Deep lore</a><a href="#map">Character map</a><a href="#gags">Gag map</a><a href="#trivia">Trivia</a><a href="#cards">Flashcards</a>
   </nav>
 </header>
 <main>
@@ -50,7 +51,10 @@
   <section id="v-episodes" hidden><div class="scene" data-art="street"></div>
     <div class="body">
       <h1>Every episode</h1>
-      <div class="filters"><label class="wide">Search<input id="eq" type="search" placeholder="Title or writer" autocomplete="off"></label><label>Season<select id="es"></select></label></div>
+      <div class="picker"><label>Not sure what to watch? I want<select id="mood"></select></label><button class="btn go" id="pick">Pick an episode</button></div>
+      <div id="picked" aria-live="polite"></div>
+      <div id="seen"></div>
+      <div class="filters"><label class="wide">Search<input id="eq" type="search" placeholder="Title or writer" autocomplete="off"></label><label>Season<select id="es"></select></label><label>Show<select id="eseen"><option value="">All of them</option><option value="no">Not watched yet</option><option value="yes">Watched</option></select></label></div>
       <p class="count" id="ecount" role="status"></p>
       <ul class="list" id="eps"></ul>
     </div>
@@ -58,6 +62,7 @@
   <section id="v-ep" hidden></section>
   <section id="v-characters" hidden></section>
   <section id="v-who" hidden></section>
+  <section id="v-map" hidden></section>
   <section id="v-lore" hidden></section>
   <section id="v-gags" hidden>
     <div class="cork">
@@ -100,7 +105,9 @@
 <script src="data/lore.js?v=b1818b6f51"></script>
 <script src="data/cutaways.js?v=ea43df1bb4"></script>
 <script src="art.js?v=7c12cb714d"></script>
-<script src="app.js?v=103e0f0019"></script>
+<script src="data/ties.js?v=aadb9317d8"></script>
+<script src="people-map.js?v=3b984c4884"></script>
+<script src="app.js?v=c43f1447bc"></script>
 <script src="corrections.js?v=59ebacc097"></script>
 </body>
 </html>
