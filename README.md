@@ -11,7 +11,7 @@ A fan-made Family Guy encyclopedia and study app.
 - **Characters:** files full of lesser-known facts, with pictures from the show's verified GIPHY account
 - **Character map:** who knows whom, how they met when the show says so, and which episodes each character is in
 - **Deep lore:** retcons, hidden details, cut scenes, and callbacks
-- **Map of Quahog:** an original city map to drag and zoom, with driving distances. Point at one of 30 places for a clip from it, or open it for all of its clips, pictures, and stories
+- **Map of Quahog:** an original city map to drag and zoom, with driving distances. Point at one of 44 places for a clip from it, or open it for all of its clips, pictures, and stories
 - **Gag map:** running gags, characters, and themes joined by strings to the episodes they appear in
 - **Trivia and flashcards:** five difficulty levels, up to one where you type every answer
 
