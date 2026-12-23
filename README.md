@@ -2,6 +2,8 @@
 
 A fan-made web app for learning Family Guy's pop culture references and trivia.
 
+**Live site:** https://familyguystudyguide.com
+
 - **References:** search 403 references by movie, show, song, episode, season, or character
 - **Flashcards:** cards you miss come back more often
 - **Trivia:** five difficulty levels, up to one where you type every answer, with your best scores saved
