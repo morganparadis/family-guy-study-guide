@@ -1,0 +1,40 @@
+# Family Guy study guide
+
+A fan-made web app for learning Family Guy's pop culture references and trivia.
+
+- **References:** search 263 references by movie, show, song, episode, season, or character
+- **Flashcards:** cards you miss come back more often
+- **Trivia:** three difficulty levels, with your best scores saved
+- **Episodes:** a list of 461 episodes with air dates and writers
+
+Progress is saved in your browser, on that device only.
+
+## Run it
+
+Open `index.html` in a browser, or run a local server with [Node.js](https://nodejs.org):
+
+```
+node scripts/serve.mjs
+```
+
+Then go to http://localhost:4173. There is nothing to install or build.
+
+## Add references
+
+Add a line to `data/references.js`:
+
+```
+season|episode|type|how|target|clue
+```
+
+Clues are also flashcards, so don't name the target in the clue. Show facts live in `data/facts.js`. Check your changes with:
+
+```
+node scripts/check.mjs
+```
+
+## Sources
+
+References and facts were checked against Wikipedia in December 2026, and the clues are original summaries. Episode data is adapted from Wikipedia under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). This is a starting set, not every reference in the show, and coverage is thinner after season 10.
+
+This is an unofficial fan project. It is not affiliated with Fox, Disney, or the show's creators.
