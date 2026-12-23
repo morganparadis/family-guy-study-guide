@@ -38,17 +38,11 @@ const ART = (() => {
   return { street, stage, bar, room };
 })();
 
-// The site's own logo and walking mascots: an expired coupon and a TV. Original art, not from the show.
+// The TV that walks around the site. Original art, not from the show.
 const MASCOT = (() => {
   const ink = 'stroke="#111" stroke-linejoin="round" stroke-linecap="round"';
-  // a coupon with bites out of both ends
-  const slip = (w, h) => { const n = Math.floor(h / 16), t = h / n / 2; return `M0 0H${w}` + `q-9 ${t} 0 ${t * 2}`.repeat(n) + `H0` + `q9 ${-t} 0 ${-t * 2}`.repeat(n) + 'z'; };
   const legs = (x, y) => `<g class="lg a"><path d="M${x} ${y}v22h-10" fill="none"/></g><g class="lg b"><path d="M${x + 26} ${y}v22h-10" fill="none"/></g>`;
   return {
-    logo: () => `<svg viewBox="0 0 330 112" aria-hidden="true"><g transform="rotate(-3 165 56)" ${ink} stroke-width="5"><path d="${slip(300, 80)}" transform="translate(17 20)" fill="#111"/><path d="${slip(300, 80)}" transform="translate(12 14)" fill="#ffd60a"/><path d="M78 20v68" stroke-dasharray="7 8" stroke-width="4" fill="none"/>
-      <g font-family="Lilita One, Arial Black, sans-serif" stroke="none" text-anchor="middle"><text x="48" y="50" font-size="19" fill="#111">ONE</text><text x="48" y="74" font-size="19" fill="#111">FREE</text><text x="194" y="56" font-size="42" fill="#d2161e" stroke="#111" stroke-width="7" paint-order="stroke" textLength="212" lengthAdjust="spacingAndGlyphs">FAMILY GUY</text><text x="152" y="83" font-size="20" fill="#111">STUDY GUIDE</text></g></g>
-      <g transform="rotate(-9 262 82)"><rect x="214" y="68" width="104" height="30" fill="#fff" stroke="#d2161e" stroke-width="5"/><text x="266" y="91" font-family="Lilita One, Arial Black, sans-serif" font-size="23" fill="#d2161e" text-anchor="middle">EXPIRED</text></g></svg>`,
-    coupon: () => `<svg viewBox="0 0 120 100" aria-hidden="true"><g ${ink} stroke-width="5">${legs(48, 70)}<path d="${slip(108, 64)}" transform="translate(6 8)" fill="#ffd60a"/><path d="M46 28v7M62 28v7M44 46q10-7 20 0" fill="none"/><g transform="rotate(-10 84 58)"><rect x="54" y="52" width="58" height="17" fill="#fff" stroke="#d2161e" stroke-width="3"/><text x="83" y="65" font-family="Lilita One, Arial Black, sans-serif" font-size="13" fill="#d2161e" stroke="none" text-anchor="middle">EXPIRED</text></g></g></svg>`,
     tv: () => `<svg viewBox="0 0 100 112" aria-hidden="true"><g ${ink} stroke-width="5">${legs(38, 86)}<path d="M50 34L34 12M50 34L68 10" fill="none"/><rect x="8" y="34" width="84" height="56" rx="12" fill="#8c4a26"/><rect x="17" y="43" width="50" height="38" rx="8" fill="#ffd60a"/><circle cx="79" cy="53" r="5" fill="#fff" stroke-width="4"/><path d="M75 68h8M75 76h8M34 55v6M50 55v6M33 69q9 7 18 0" fill="none"/></g></svg>`
   };
 })();

@@ -497,10 +497,9 @@ const drawCast = () => {
 document.querySelectorAll('[data-art]').forEach(el => { el.innerHTML = ART[el.dataset.art](); });
 
 $('wall').innerHTML = ['peter', 'lois', 'chris', 'meg', 'stewie', 'brian', 'quagmire', 'cleveland', 'joe'].map(s => `<a href="#who/${s}" aria-label="${esc(person.get(s).name)}">${face(s)}</a>`).join('');
-document.querySelectorAll('[data-logo]').forEach(el => { el.innerHTML = MASCOT.logo(); });
 const walkers = document.createElement('div'); walkers.className = 'walk'; walkers.setAttribute('aria-hidden', 'true');
-walkers.innerHTML = `<i class="w1">${MASCOT.coupon()}</i><i class="w2">${MASCOT.tv()}</i>`;
-const setWalk = on => { walkers.hidden = !on; $('walkers').textContent = on ? 'Stop the walking mascots' : 'Bring back the walking mascots'; };
+walkers.innerHTML = `<i class="w2">${MASCOT.tv()}</i>`;
+const setWalk = on => { walkers.hidden = !on; $('walkers').textContent = on ? 'Stop the walking TV' : 'Bring back the walking TV'; };
 let walking = true; try { walking = localStorage.getItem('fg-walk') !== 'off'; } catch {}
 setWalk(walking);
 $('walkers').addEventListener('click', () => { walking = !walking; setWalk(walking); try { localStorage.setItem('fg-walk', walking ? 'on' : 'off'); } catch {} });
