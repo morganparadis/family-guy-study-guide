@@ -68,13 +68,14 @@ const drawTown = (() => {
     return c ? { ep, name, text: c.text, kind: 'Cutaway', href: app.cutHref(c) } : l ? { ep, name, text: l.text, kind: 'Lore' } : r && { ep, name, text: r.clue, kind: 'Reference' };
   };
   const sum = (x, k) => x.rooms.reduce((n, m) => n + m[k].length, 0);
-  const has = x => [sum(x, 'clips') && app.plural(sum(x, 'clips'), 'clip'), sum(x, 'stills') && app.plural(sum(x, 'stills'), 'picture'), sum(x, 'notes') && (sum(x, 'notes') === 1 ? '1 story' : sum(x, 'notes') + ' stories')].filter(Boolean).join(', ');
+  const vids = x => x.videos?.length || 0, watchable = x => sum(x, 'clips') + vids(x);
+  const has = x => [watchable(x) && app.plural(watchable(x), 'clip'), sum(x, 'stills') && app.plural(sum(x, 'stills'), 'picture'), sum(x, 'notes') && (sum(x, 'notes') === 1 ? '1 story' : sum(x, 'notes') + ' stories')].filter(Boolean).join(', ');
 
   const FIRST = 'griffin clam brewery school hospital airport mansion zoo harbor mall ballpark church market cityhall cemetery bowling toy preschool park pharmacy news police theater museum library court quagmire brown swanson herbert'.split(' '); // whose sign wins when two would overlap
   const JUMP = { town: ['Whole town'], spooner: ['Spooner Street', 845, 1345, 620], downtown: ['Downtown', 1780, 1030, 900], shore: ['Waterfront', 2520, 1500, 1150] };
   const signs = new Map(), size = slug => SPOT[slug][3] || .55;
   const building = x => {
-    const [px, py, name] = SPOT[x.slug], n = sum(x, 'clips'), w = name.length * 11.2 + 26, tag = n ? 26 + String(n).length * 12 : 0, left = -(w + tag) / 2; signs.set(x.slug, w + tag);
+    const [px, py, name] = SPOT[x.slug], n = watchable(x), w = name.length * 11.2 + 26, tag = n ? 26 + String(n).length * 12 : 0, left = -(w + tag) / 2; signs.set(x.slug, w + tag);
     return `<a href="#town/${x.slug}" class="tm-b" data-slug="${x.slug}" aria-label="${app.esc(x.name)}: ${has(x)}" transform="translate(${px} ${py})"><g transform="scale(${size(x.slug)})"><g class="tm-in">${DRAW[x.slug]()}</g></g>
       <g class="tm-sign">${r(left, 6, w + tag, 34, '#fff')}<text x="${left + w / 2}" y="30">${app.esc(name)}</text>${n ? r(left + w, 6, tag, 34, '#d2161e') + p(`M${left + w + 8} 16v14l11 -7z`, '#fff', 'stroke="none"') + `<text x="${left + w + tag / 2 + 7}" y="30" class="tm-n">${n}</text>` : ''}</g></a>`;
   };
@@ -170,6 +171,8 @@ const drawTown = (() => {
     if (Math.abs(x - cam.cx) > w || Math.abs(y - cam.cy) > h) look({ ...cam, cx: x, cy: y });
   };
 
+  // longer scenes stay a picture until somebody presses play, so nothing loads from YouTube's player before that
+  const longer = (x, below) => vids(x) ? `<h2 class="${below ? 'sec' : ''}">Longer scenes</h2><ul class="tm-long">${x.videos.map(([id, say, code], n) => { const ep = code && app.byCode(code); return `<li><button data-video="${n}" aria-label="Play: ${app.esc(say)}"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"></button><p>${app.esc(say)}.${ep ? ` <a href="${app.epHref(ep)}">${app.esc(app.code(ep))}: ${app.esc(ep.title)}</a>` : ''}</p></li>`; }).join('')}</ul><p class="via">Longer scenes play from the show's official YouTube channels, <a href="https://www.youtube.com/@FamilyGuyFOX">Family Guy</a> and <a href="https://www.youtube.com/@AniDom">AniDom</a>.</p>` : '';
   const drawPlace = (slug, sub) => {
     const x = places.get(slug), i = PLACES.findIndex(q => q.slug === slug), id = m => m.name.toLowerCase().replace(/[^a-z]+/g, '-'), many = x.rooms.length > 1;
     const prev = PLACES[(i || PLACES.length) - 1], next = PLACES[(i + 1) % PLACES.length];
@@ -180,9 +183,9 @@ const drawTown = (() => {
     const out = root.querySelector('.tm-room');
     const show = m => {
       room = m; root.querySelectorAll('[data-room]').forEach(b => b.setAttribute('aria-pressed', b.dataset.room === id(m)));
-      out.innerHTML = `${m.clips.length ? `<div class="tm-watch"><div class="tm-main"><div class="tm-play"></div><p class="tm-cap" aria-live="polite"></p></div>${m.clips.length > 1 ? `<ul class="tm-thumbs">${m.clips.map((c, n) => `<li><button data-n="${n}" aria-label="Watch: ${app.esc(c[2])}">${app.still(c)}</button></li>`).join('')}</ul>` : ''}</div>` : ''}
-        ${m.stills.length ? `<h2 class="${m.clips.length ? 'sec' : ''}">Episodes with a scene here</h2><ul class="shots">${m.stills.map(e => `<li><a class="tm-still" href="${app.epHref(e)}">${app.scene(e)}<b>${app.esc(app.code(e))}</b> ${app.esc(e.title)}</a></li>`).join('')}</ul>` : ''}
-        ${m.notes.length ? `<h2 class="${m.clips.length || m.stills.length ? 'sec' : ''}">Stories and trivia from here</h2>${app.longList(m.notes.map(q => `<li><h3>${q.href ? `<a href="${q.href}">${app.esc(q.name)}</a>` : app.esc(q.name)}</h3><p>${app.esc(q.text)}</p><p class="meta"><span class="kind">${q.kind}</span>, <a href="${app.epHref(q.ep)}">${app.esc(app.code(q.ep))}: ${app.esc(q.ep.title)}</a></p></li>`))}` : ''}`;
+      out.innerHTML = `${m.clips.length ? `<div class="tm-watch"><div class="tm-main"><div class="tm-play"></div><p class="tm-cap" aria-live="polite"></p></div>${m.clips.length > 1 ? `<ul class="tm-thumbs">${m.clips.map((c, n) => `<li><button data-n="${n}" aria-label="Watch: ${app.esc(c[2])}">${app.still(c)}</button></li>`).join('')}</ul>` : ''}</div><p class="via">Clips from the verified GIPHY accounts of <a href="https://giphy.com/family-guy">Family Guy</a>, <a href="https://giphy.com/foxtv">FOX TV</a>, and <a href="https://giphy.com/anidom">AniDom</a></p>` : ''}
+        ${longer(x, m.clips.length)}${m.stills.length ? `<h2 class="${m.clips.length || vids(x) ? 'sec' : ''}">Episodes with a scene here</h2><ul class="shots">${m.stills.map(e => `<li><a class="tm-still" href="${app.epHref(e)}">${app.scene(e)}<b>${app.esc(app.code(e))}</b> ${app.esc(e.title)}</a></li>`).join('')}</ul>` : ''}
+        ${m.notes.length ? `<h2 class="${m.clips.length || vids(x) || m.stills.length ? 'sec' : ''}">Stories and trivia from here</h2>${app.longList(m.notes.map(q => `<li><h3>${q.href ? `<a href="${q.href}">${app.esc(q.name)}</a>` : app.esc(q.name)}</h3><p>${app.esc(q.text)}</p><p class="meta"><span class="kind">${q.kind}</span>, <a href="${app.epHref(q.ep)}">${app.esc(app.code(q.ep))}: ${app.esc(q.ep.title)}</a></p></li>`))}` : ''}`;
       if (m.clips.length) watch(0);
     };
     const watch = n => {
@@ -191,7 +194,8 @@ const drawTown = (() => {
       out.querySelectorAll('[data-n]').forEach(b => b.toggleAttribute('aria-current', +b.dataset.n === n)); app.run(pane.querySelector('.vid'));
     };
     root.querySelector('.body').onclick = e => {
-      const b = e.target.closest('[data-n]'), t = e.target.closest('[data-room]');
+      const b = e.target.closest('[data-n]'), t = e.target.closest('[data-room]'), v = e.target.closest('[data-video]');
+      if (v) { const [id, say, , at = 0] = x.videos[v.dataset.video]; out.querySelector('.tm-play video')?.pause(); v.outerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&start=${at}" title="${app.esc(say)}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`; }
       if (b) { watch(+b.dataset.n); const v = out.querySelector('.tm-play'); if (v.getBoundingClientRect().top < 0) v.scrollIntoView({ block: 'start' }); }
       if (t) { show(x.rooms.find(m => id(m) === t.dataset.room)); history.replaceState(null, '', `#town/${slug}/${t.dataset.room}`); }
     };

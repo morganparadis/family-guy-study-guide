@@ -1,6 +1,7 @@
 // Places on the map of Quahog. Clips and stills were matched to a place by looking at them; the notes were picked by hand.
 // clips: GIPHY ids from CLIPS or PLACE_CLIPS. stills: episodes whose still shows the place. notes: "episode|entry title" from the catalog.
-// PLACE_CLIPS come from the show's verified GIPHY account: [who, GIPHY id, what it shows, episode if known]
+// PLACE_CLIPS come from verified GIPHY accounts (family-guy, foxtv, anidom): [who, GIPHY id, what it shows, episode if known]
+// videos: longer scenes on the show's official YouTube channels (FamilyGuyFOX, AniDom): [YouTube id, what it shows, episode if known, second to start at]
 const PLACE_CLIPS = [
   ['', 'H23BTFz2JOUk4pNkSQ', 'Lois sitting next to a very melted Peter'],
   ['', 'U99tndqp0lqtbGOnlS', 'Peter showing off a misspelled band T-shirt'],
@@ -50,11 +51,255 @@ const PLACE_CLIPS = [
   ['', '9bVr3zuApZ5FgUjrHR', 'Stewie and Brian looking over a zoo wall'],
   ['', 'V61lvH7AolFw2I3hgW', 'Peter bringing a bat to the playground'],
   ['', 'J0J8H7qvzauQHW5jYR', 'Stewie and Brian squeezed into plane seats'],
-  ['', 'CYZdht54YL7JGefqiG', 'Peter carrying far too much to the beach']
+  ['', 'CYZdht54YL7JGefqiG', 'Peter carrying far too much to the beach'],
+  ['', 'lq2QzG1hjskoT2azFb', 'Meg on the floor while Chris and Lois have the couch'],
+  ['', 'NmjT2u0QrsGjZHAwAf', 'Lois coming in with good news'],
+  ['', 'MzUwSNTTmcZleH1tuI', 'Stewie in a beanbag while Brian reads'],
+  ['', 'fXoXlh8z67MZH2bch0', 'Stewie and Brian having a talk on the couch'],
+  ['', '6C5LTfrIyVDcO442BD', 'Peter at the front door with Stewie watching'],
+  ['', 'Q9MI0YiahwPoMRHNIh', 'Meg noticing something across the street'],
+  ['', 'KSD80QDtY7LZl4Sriv', 'The family hearing some great news'],
+  ['', 'RcwprwRUkSZ0gVX8zw', 'Quagmire having it out with Brian over coffee'],
+  ['', 'qyMlt795MpfHgb9UJf', 'Stewie home alone with the TV'],
+  ['', '2drLf29nhzP0riE0dp', 'Peter and Lois in Christmas sweaters'],
+  ['', 'smbAshoY6EuBGhGzY2', 'Lois hauling the Christmas box down the stairs'],
+  ['', 'rISPGDJQCwtX5gRM2D', 'Lois heading out past Peter and Stewie'],
+  ['', '2YY5QASFrJrx8d7BQ1', 'Lois and Meg catching Peter by the couch'],
+  ['', 'x3hTbvepQmcYhWJhTr', 'Meg bringing Bruce home to meet everyone'],
+  ['', '2FUvHW9y5jeo3oSKpN', 'Peter behind his copy of the local paper'],
+  ['', '4RjwtVk1iPydXOTz4i', 'Peter and Lois vanishing in a ghostly glow'],
+  ['', 'JMWpVQkCWbR6cewJyV', 'Chris playing a video game next to Stewie'],
+  ['', 'eMRmnt6MIhfcJsMexH', 'Peter showing off a chainsaw he won'],
+  ['', 'ML0ehofFSE3IGPZCXA', 'Lois hugging Chris goodbye by his suitcase'],
+  ['', 'axnjK6I37AjNBy2R67', 'Peter covered in ash on the couch'],
+  ['', 'dB5Zc4sTj2qZnuUtti', 'Peter and Principal Shepherd side by side'],
+  ['', 'SUW8v0rDLEVtWMWlyO', 'Principal Shepherd paying a visit'],
+  ['', 'VdbcudPTRrqdxTCU6z', 'Peter seeing the kids off at the door'],
+  ['', 'kefWMz28bkITpgPvTJ', 'A man from a shoe company at the front door'],
+  ['', 'elsrrgfuRzMb0jFXAL', 'Brian and Stewie visiting a much older Peter'],
+  ['', 'h86kxmv1RlUMuc27dF', 'Stewie alone on the couch with a book'],
+  ['', 'SuIuHAgY00ATQZXzL4', 'A toy-brick visitor walking in'],
+  ['', 'U6kSN6yPHuNgU5uvef', 'Chris and Peter coming down with a cramp'],
+  ['', 'llm4ykFcFCqmTvPOup', 'Peter keeping Meg in a headlock'],
+  ['', 'cnFDc5uQBHHNxybdTY', 'The guys squeezed onto the couch in leather vests'],
+  ['', 'gIw1xFONVIF9snv7YF', 'The family debating Brian\'s date'],
+  ['', 'l1lpShEcxf6yvVx6BV', 'Peter, Chris, and Meg enjoying a Sunday'],
+  ['', 'SYQNBHEz4G3fdvCmHI', 'Chris with a fire hydrant for a head'],
+  ['', 'LwDvzhJ8zAzPfpfI0g', 'Brian going after a plate of cookies'],
+  ['', '1ynDeIsrhde5ohXSU4', 'Brian meeting another Brian'],
+  ['', 'fxwprWrjQOad76IGkp', 'The family on the couch for some reading advice'],
+  ['', '55kCctqvqVS4kHHanK', 'Lois looking over Peter after a long night'],
+  ['', '1xmACOS4j6DwMn01AN', 'The whole family packed around the couch'],
+  ['', 'l3mZf2NFEITDZnOOA', 'Meg, Chris, and Stewie under the stockings'],
+  ['', 'l0IsGRJ5DZCEnCmyI', 'A flock of sheep filling the living room'],
+  ['', '3o7aDe6fpZwPKTyyti', 'Peter smashing up the front window'],
+  ['', '3ohhwIj6eOqo1k7YFW', 'Peter singing with two backup singers'],
+  ['', 'l3q2M6TZXzuVfX7J6', 'Peter running a DJ booth for the guys'],
+  ['', '3o6ZtnFvw6GLtml4ti', 'The neighbors over for Thanksgiving'],
+  ['', 'l0HluzDzGgJYIvAkg', 'Brian greeting Peter in a pink dress'],
+  ['', 'l0HlPNCchok8wqGBO', 'Peter entertaining Joe and Bonnie'],
+  ['', 'l0HlIrxJGgLU6yomY', 'Peter upside down behind the couch'],
+  ['', 'l0Hlx9xjCvPKIRLYA', 'Peter fumbling a football in front of Brian'],
+  ['', 'Y1MJHR9EotWEUxHjsk', 'Lois drinking wine with friends on the couch'],
+  ['', '4WrAK1aLaVIdtDf2OZ', 'Meg, Chris, Stewie, and Brian making a mess baking'],
+  ['', 'O0x3cLZeFgP4TULNMR', 'Brian and Peter at breakfast'],
+  ['', 'E8FpgTgzpbo2e4sbu5', 'Brian holding Stewie up at the fridge'],
+  ['', 'y2WGxZoGzyl9pVwqcV', 'The family eating with a guest of Meg\'s'],
+  ['', 'wWxnd4nU7M0JIL4RkT', 'Chris, Stewie, and Brian at breakfast'],
+  ['', '3QOzycV8u17WOLIz0O', 'Brian in a press hat, typing next to Stewie'],
+  ['', 'CpQzkt47QB1XSh2Osx', 'Meg telling Lois some big news'],
+  ['', 'ZXFRYbVNs4GbEnO6nk', 'Peter in a white suit, doling out breakfast'],
+  ['', 'Fmi6OPmNnBCNcRjerh', 'Peter putting leftovers away'],
+  ['', 'WQhykE3BfZSpZbY1uZ', 'Peter bringing a chainsaw to the breakfast table'],
+  ['', 'zJsYGEcwMyXNVHGHEG', 'Peter explaining something to Brian at the table'],
+  ['', 'cOnD7VHf3zbh3SPg2l', 'Chris with a coffee, sounding like management'],
+  ['', 'TjjSvtup4HqU4kmMIY', 'Peter setting up an office in the kitchen'],
+  ['', 'mCV5as3P6hVInsbIdI', 'A giant lobster turning the tables at the stove'],
+  ['', 'jTwN2w2nKYDRRINBBF', 'Stewie having milk in his high chair'],
+  ['', 'H3fV6OgSBnXwr0GxNE', 'Peter at the laptop, denying everything'],
+  ['', 'csHMnT6mZ22oTNIBml', 'Peter offering Brian some old clothes'],
+  ['', '5QKuhnkFtydpAYujSw', 'Peter asking a smart speaker a question'],
+  ['', '3oKIPiEkvy6YnKnIJy', 'Peter wishing Lois a good morning'],
+  ['', '26uf3n9EpkCEYBJde', 'Peter coming through the kitchen door'],
+  ['', '3o7TKxYWExNix2MTHW', 'Stewie sneaking up behind Peter'],
+  ['', '3o6ZsW4TQtBabo48IU', 'Peter dancing the dance of life'],
+  ['', 'l0HlRWOxvtUYYAC7m', 'Stewie laughing at a laptop'],
+  ['', 'euJJHE5xhdzNLFjZpA', 'Lois and Peter talking over breakfast'],
+  ['', '6TJ375FbAXlpBHnOHJ', 'Dinner with the TV on'],
+  ['', 'tXfuULOVynYdYYuzo9', 'A tense family dinner with a guest'],
+  ['', '52Bq63ax3FtSOSRm1U', 'Meg not wanting to finish dinner'],
+  ['', 'msqAxCexn79aLz6Kmq', 'Stewie, Chris, and Brian having a big night at the table'],
+  ['', 'huOJNAdLFvy4AitETO', 'Peter and Chris moving the Thanksgiving table'],
+  ['', 'Md54UorziaJ8UnzLa2', 'Lois and Brian at dinner while the guys watch through the window'],
+  ['', '2tOuH8XijL9mgnl2Qc', 'Peter holding up a sign at dinner'],
+  ['', 'um82trTpoSvRoCTeGR', 'Meg waking up in bed'],
+  ['', 't4eJ9RTztChhYD7uSZ', 'Chris and Meg with a zebra in the bedroom'],
+  ['', 'k52kliZHBPtw8JAZNG', 'Stewie at his laptop next to Rupert'],
+  ['', 'DUdcCi0GSRPW5fmzfO', 'Brian getting Stewie ready for a shower'],
+  ['', 'opbkGWVbAs0xHmjW3F', 'Chris reading Stewie to sleep'],
+  ['', 'z2neOgQeJmRRwT0O2L', 'Stewie shocked by his tablet'],
+  ['', 'YWn2S5QiSafyteU1WT', 'Chris talking to Lois in the big bedroom'],
+  ['', '3ZFkQrEeY2c2ZHeY6i', 'Lois holding on to Brian in bed'],
+  ['', 'kDEeabFK8VPFKGFY1B', 'Peter singing in a wrecked nursery'],
+  ['', 'ubWffxIKlnCPdNfvZ9', 'Brian finding a toy stuck in the nursery wall'],
+  ['', 'rHBI6vjoUYbkblzs3P', 'Meg doing crafts with a friend'],
+  ['', '2ZwylZb5m3lUD3Zz6D', 'Peter taking a plunger to the bathroom'],
+  ['', 'CVyeKkevAdTJ8abc2l', 'Stewie hiding a hat from the nursery'],
+  ['', 'bW5H91P9vfDRMLDMQB', 'Stewie having tea with Rupert'],
+  ['', 'H7ArEO5hvMvRRD3Emv', 'Brian dressed as Santa by Stewie\'s crib'],
+  ['', 'Xy16hcqeeNh6x2mRkj', 'Peter riding a bike into the bedroom'],
+  ['', 'fLjP813zi3QHM83g4S', 'Chris at his desk with a drink'],
+  ['', '52EZdbdYh0PKdPIWzd', 'Stewie introducing Robot Brian'],
+  ['', '5q08g0sgbqTnyam3Zl', 'Lois chatting with a long-haired bedmate'],
+  ['', 'SIaSAfzwAYeXM772D9', 'Stewie at his microscope with Brian'],
+  ['', '1xNAzpgLiX45EpEEX0', 'Stewie having a friend over in the nursery'],
+  ['', 'tJgxtnI8vaNJGVutkY', 'Brian having a rough time on the nursery floor'],
+  ['', '64atFDswbeFz1V9vM5', 'Stewie with a camera set up in his room'],
+  ['', '1lBKKC0YxknfAd6pFj', 'Stewie stuck with a bored Rupert'],
+  ['', '3o7aD1zHHJXferUFkk', 'Stewie getting a bedtime story from Natalia'],
+  ['', '3o7aCYjUx4vvpBis2Q', 'Peter with a cake in the bathroom'],
+  ['', 'l2Sqejh4HFcjgiqxa', 'Stewie singing with a guitar'],
+  ['', '3o6ZtaiPZNzrmRQ6YM', 'Stewie wide awake in his crib'],
+  ['', 'l0HlNcircjaT2VT2M', 'Stewie and Brian celebrating in the nursery'],
+  ['', '9rwiBjGL8hl8eB67x2', 'Stewie nervous in the basement'],
+  ['', 'qE5KYUTdWgkQa6OSWX', 'Stewie having a moment in the basement'],
+  ['', '3o752e32T7HqRvFgQw', 'Lois and Chris in the garden chairs downstairs'],
+  ['', 'mhyyMjsr4ymmbV0vBy', 'Joe watering the lawn in cowboy boots'],
+  ['', 'ctZ6oXyu7AJ0UD4V1O', 'Peter photographing Cleveland and Quagmire at the garage'],
+  ['', 'KYnV8sDmfX4EEVrC5h', 'Peter and Chris doing yard work'],
+  ['', 'Fl4IKfBmxzKCpW0jmE', 'The family lined up out front'],
+  ['', '9SOtUH6UED5RGbTUCv', 'Brian talking to Stewie by his wagon'],
+  ['', '6hyBqiCmYm8z5ziP2V', 'Lois surprising Peter and Chris out front'],
+  ['', 'n3OQXtdWAqiXsMGH2W', 'Peter taking a sledgehammer to the front wall'],
+  ['', 'p7bdvZL4YFWS78d1jA', 'Brian and Stewie with boxes out front'],
+  ['', 'IA75dWNBtTTDPJBucn', 'The guys looking over a classic car'],
+  ['', 'O3i69q9Ev841Tleq5G', 'A group gathering around a fallen tree'],
+  ['', 'ZiRLX1RNZxsoWyCsM2', 'Chris and Stewie by the fallen tree'],
+  ['', 'jofPag9wiHYteJjdcv', 'Quagmire and Stewie outside a wrecked house'],
+  ['', 'myT2LnyH56F18ddJv6', 'Cleveland and Stewie on the front path'],
+  ['', 'Y4v8snDAZ5r3GcjDb3', 'Peter running out the front door'],
+  ['', '3oxHQxoS7nLpzF7Aju', 'The kids and Brian in the snow'],
+  ['', 'l2QE5S5BUAtOU3o9a', 'A long-haired Peter with Brian on the step'],
+  ['', 'xT9IgL5RaiuEEjEHqo', 'Stewie on the front step'],
+  ['', 'xT9IgyGkPGXef9l5EQ', 'Peter calling it mowing the lawn'],
+  ['', '3o6Zt1pSKPz7q6kCUo', 'Peter knocking the mailbox apart'],
+  ['', 'l0HlKWMDkqLTpeTBK', 'A crowd around a pie truck on the lawn'],
+  ['', 'l0HlToAOKOsH9lJrW', 'Chris eating ice cream under the tree'],
+  ['', '3o6ZtpRoYe9wbyfcBi', 'Peter hurting his knee on the front walk'],
+  ['', 'xT4uQj2TqRkh9FTAuQ', 'Peter, Quagmire, and Joe out on the street'],
+  ['', 'Ti7KOgOUk3TQxogxoa', 'Peter hosting a children\'s party in the yard'],
+  ['', '4VWs1LePrDmOQGBgKH', 'Peter with a pile of spilled candy at Quagmire\'s'],
+  ['', 'xloP6VCPXBJ7FCIRJG', 'The guys cheering up a miserable Quagmire'],
+  ['', 'l0MYvUo6dTYFIgVag', 'Chris wrestling Quagmire on the couch'],
+  ['', 'KyGv5lumcs41aFFq4o', 'Quagmire opening a glowing briefcase'],
+  ['', '3rZOOiFrspwonuJnAs', 'Quagmire having tea with Courtney'],
+  ['', 'f40u4GCx7jN4C5diwI', 'Quagmire hosting friends in his yard'],
+  ['', 'SvL1f85twWK6ihqERh', 'Peter visiting a house full of cats'],
+  ['', 'lnJV9dvLXFFwezKXHq', 'A mountain of cats in one room'],
+  ['', 'XxVdavDBznK3t5HcFg', 'Joe on the phone with Cleveland from bed'],
+  ['', 'xj8sgvtZpOJMq87z9I', 'The guys putting on a show at the bar'],
+  ['', 'WQ4u4rtI78tQV1XrJE', 'Joe introducing himself at the bar'],
+  ['', 'FntO8xLBTrEy8IgrGt', 'Joe and Quagmire cooking behind the bar'],
+  ['', 'DWzPJ4SxAZZmx2CULp', 'A cooking demonstration going up in flames'],
+  ['', '4iAWFfYbo8086gmDM6', 'The guys talking over beers'],
+  ['', 'd7t3lGMOJvi525ba8L', 'Lois working a shift at the bar'],
+  ['', 'e3ndsGa4oI7TA2Cy3a', 'A full round at the usual booth'],
+  ['', '2CYEeyCIyHOVTNCqof', 'Cleveland and Joe on Canada'],
+  ['', 'HPdEvECbeeBHFQMLnC', 'A sharp-dressed visitor at the booth'],
+  ['', 'Sorq3CsQkHIAWH7dRQ', 'Christmas at the usual booth'],
+  ['', 'UhVYziDdCfyCC1wf9V', 'The guys agreeing on something odd'],
+  ['', 'JEYbIhzDXa4AjKlIDW', 'Quagmire in trouble with Mort and Muriel'],
+  ['', 'frLOgqTsQdhxTd1Hc5', 'Peter showing off a new haircut'],
+  ['', 'LObxPewnIXc1n8oy1w', 'Peter laying down a rule for Joe'],
+  ['', 'XceFxZfyaVRNRgTEa4', 'Quagmire arriving with a cat'],
+  ['', 'h1orkUrUMAcF5ApcKO', 'Quagmire announcing his cat cafe'],
+  ['', 'YWy1cmBycea0DpddAd', 'The guys in football jerseys'],
+  ['', '9P6Ty33JbN3QH1wVNR', 'A dressed-up Quagmire joining the guys'],
+  ['', 'xVFDUbFhLMCddkoGOK', 'Quagmire with something too juicy'],
+  ['', 'jwQuBbewaXOH8u1CFu', 'The guys at the end of a round'],
+  ['', '3OrdAMZAf79P2oUUGe', 'The guys laughing at a story'],
+  ['', '26Sejo54jaLjCxgaZA', 'Joe leaving Quagmire behind at the booth'],
+  ['', '1hBwJtSrQ0bszgVM5u', 'Brian getting an invitation at the bar'],
+  ['', '25pY4eDhGbuCULwNvD', 'A bull in the bar'],
+  ['', '3o6fJ7murUWgPGP5OE', 'Peter handing Meg a card at the booth'],
+  ['', 'xT0xeDfRpnASfNYPGU', 'The guys being asked to leave'],
+  ['', '3o7TKE4b1JXgOw9Qdi', 'The guys splitting a pile of cash'],
+  ['', 'l0HlPt5y6uyCUElvG', 'A sweaty Peter playing dominoes'],
+  ['', 'Zrz6Ydkwjwp5hu1xgK', 'Peter being thanked by the boss'],
+  ['', 'aVi4TSFvuEecGzdTPx', 'Peter shaking hands with the boss in the shipping office'],
+  ['', 'NhiSEuA4zbvqEULNLX', 'Peter in the boss\'s office'],
+  ['', 'iJ782H13aNCVk2h5lI', 'Peter with the office cleaner'],
+  ['', 'SXmKeUPS8BlB9lkIgs', 'Lois visiting the brewery break room'],
+  ['', 'j45dUsmxrr6pCDVrnh', 'Coworkers called in on a Monday'],
+  ['', 'DdyYCcmCHYeaaZyFNX', 'Peter meeting a familiar woman at the office'],
+  ['', '8rEjwugu8RajsvbLyU', 'Peter worn out on the office stairs'],
+  ['', 'jwYq40Uysk39QmO3IY', 'Peter giving up on the stairs to his desk'],
+  ['', 'XbVxCz2et4iVQSOc0y', 'Peter toasting between the brewery barrels'],
+  ['', 'RfxoCc4WEq1knRe6S6', 'Tom Tucker sneezing all over the camera'],
+  ['', 'jU9aCP7q2Vv7wUXq4K', 'Tom Tucker reading the news in black and white'],
+  ['', '9LZq35ovxmzej2RVhd', 'Peter at the news desk with Tom Tucker'],
+  ['', 'c5R3WDmKFmNMxStxUa', 'Gym class at Adam West High'],
+  ['', 'xRpb3QFbOLs9udMfOU', 'Principal Shepherd calling on Meg in the gym'],
+  ['', '6dSsviC6Px0AA6IuoS', 'Meg laughing with a new friend'],
+  ['', 'elydv8WBbYZgk52Skm', 'Chris on the principal\'s microphone'],
+  ['', 'xT0xeMeChXNaN3eFnG', 'Meg and Chris facing the cafeteria crowd'],
+  ['', '3o6fJbUUANElsEeMPm', 'Meg and Chris walking in on trouble'],
+  ['', '3o6fJ3qmZk2st6NeLK', 'Chris winning a cafeteria fight'],
+  ['', 'xT4uQwiWgCSm87opCU', 'A show for the students in the gym'],
+  ['', 'gJuSJMOQAX31xJ3Yuu', 'Lois teaching a class'],
+  ['', 'PjZK22HZpC9vPOe5Zt', 'The Griffins taking over a classroom'],
+  ['', 'E5kdEumyB41EozAmgJ', 'Chris and a tough kid at the lockers'],
+  ['', '9JtCnRqOcblHGcQeS4', 'Dr. Hartman spotting a car he knows'],
+  ['', '26u3YHgZ6t21hXzyw', 'Dr. Hartman checking on a patient at night'],
+  ['', '3s8VE8pAzgsuDdA4p5', 'The family gathered around a hospital bed'],
+  ['', '3o6ZthE2hMO5rzzyz6', 'The guys and Brian outside the hospital'],
+  ['', 'fvfgse74dQfGb8Ub48', 'Stewie and Brian asking for a price check'],
+  ['', 'mPVxWRBnepAKWkztpx', 'Stewie and Brian being mistaken for staff'],
+  ['', 'hqxEQOLWfaVcCOQTOS', 'Lois warning another shopper'],
+  ['', 'KcEh6ggT83nysX07G8', 'Peter and Lois in the cooler aisle'],
+  ['', 'tGdjTsL7PQSOH5O2z4', 'Lois locked out in the parking lot'],
+  ['', 'fzoAKxHwB8nu2Uv7um', 'Lois and Stewie finding the store closed'],
+  ['', 'kVJC7P8c648NVHjWX2', 'Lois and Stewie giving up by the car'],
+  ['', 'IhJCuhZOO3LsGeaSgx', 'Meg taking Stewie to see Santa'],
+  ['', 'VjopoH5aHvWKLJU9Z2', 'A bride walking down the aisle'],
+  ['', 'Tk7mR5exjew4FnKqfE', 'Peter ruining a wedding'],
+  ['', 'U1yjm1PDG8psspbhvh', 'Meg running into the pastor'],
+  ['', 'loVkVaMkY1q1M63xIa', 'A solemn moment at the altar'],
+  ['', 'YpYuedJn8AedIWmnoG', 'Meg renting shoes from Bruce'],
+  ['', 'CEXL8vvyKzKRqizKue', 'Meg by the pool table'],
+  ['', 'jpuGpsXE7O1I8pxgF8', 'Stewie and Brian judging a movie'],
+  ['', 'Qwz1Gl6mvHMg6PYnd0', 'Peter smashing up the dugout'],
+  ['', 'cjJX2UMRPFsdtZ7dFu', 'Peter introducing himself to the other prisoners'],
+  ['', 'RGdFt2KFOSE2Q9YRo1', 'Lois hugging Peter in the visiting room'],
+  ['', 'RiQsv0i7mLDTjDCsOe', 'Peter in the prison yard'],
+  ['', 'YPn7c03sF2k4sXcLt4', 'Lois visiting Peter'],
+  ['', 'kGc59fTpVt0JhBX0Km', 'The guys in a cell together'],
+  ['', 'RJV9Hsx3rIQr660A99', 'A show for the prisoners'],
+  ['', 'h3XRvjILfVJ5XQ62OD', 'Peter making friends in the yard'],
+  ['', 'zsS88j2sAEpjAjQuPa', 'Wild West sharing his code in a cell'],
+  ['', 'GKblRGIz3jmYwZ2xbl', 'Peter and Wild West in a cell'],
+  ['', 'gBPNeMJtJrqNmTRMmF', 'Lois talking through the glass'],
+  ['', '38HUWv52tCERlw62Sg', 'Lois being found guilty by Judge Cleveland'],
+  ['', 'U1m3Lj3zYTXjnlqsKm', 'The guys winning a case'],
+  ['', '0Wb0S3F6CcPZy9pT7j', 'The town cheering on the lawn'],
+  ['', 'UjK9By5Q6I0ulUjwrc', 'A crowd squaring off outside'],
+  ['', 'Xj55Sh93S9SIJ2FCd5', 'Carter handing over an expensive toy car'],
+  ['', 'hhaQMxPhUr63E5Kslo', 'Brian training with Lois in the park'],
+  ['', 'l0MYSJXhobX8LGcow', 'Stewie and Brian playing guitars at the picnic tables'],
+  ['', 'eSMihDJMPfpvKwso80', 'Stewie on top of the climbing dome'],
+  ['', 'YoZrV6a8gJ996mJnk1', 'Quagmire in the cockpit'],
+  ['', 'kPIru45nv9f7Hwvk78', 'The guys on a flight'],
+  ['', '4QFLiQ8Wsa0Qh63bA6', 'The Griffins towing a boat to Quahog Harbor'],
+  ['', '7JvnV85LGCoXW6udnU', 'Cleveland in a Coast Guard uniform at the dock'],
+  ['', 'nmuGS8m5PrRnnHWgys', 'The guys running a Coast Guard raid'],
+  ['', 'xT0xeGczU8ks49CrQs', 'Peter and Meg out in a rowboat'],
+  ['', '3o6fIVnsF0b83Qbc7m', 'A sunburned Peter in the rowboat'],
+  ['', 'UuYwihkHeDptzuEkrG', 'A cruise ship leaving port'],
+  ['', '5BWuP8QUW4oK6Hjwu6', 'Peter storming the beach']
 ];
 const PLACES = [
   { slug: 'griffin', name: 'The Griffin house', say: '31 Spooner Street. Peter, Lois, Meg, Chris, Stewie, and Brian live here, and it has survived cars, hurricanes, and one attempt at becoming a country.', rooms: [
-    { name: 'Living room', clips: 'fsyMR4HBUFk3lcQ2UE lMcs0xFI3WczVses6I UyqhGMPnz0KSA elOMuVnMl4UbQgQ9ui KtFzPNJt9Ela44RC5y X3YLvzq7MWiBgVQrs3 0ldgUHOFgeoYdR5z5D eJElHdo9noLYnkqfY9 H23BTFz2JOUk4pNkSQ U99tndqp0lqtbGOnlS 1wyPpVgMqWfznTq2UA f5LOt72p6W9EfmeDea LpEupEiRmzCsXVipfc QVPeIFGj5qDxPIdW0F 9DnQMynDvZedyb1ZM3 jnJhwC4oTtBwF0FEGq UTSk5rQHlXTgnla9bd 8QJoQMI899m7fwBrXL g6FfuzgqpIqSQ6PXu7 k9c7jIAOTsRvI0okeV u0MiTlLWHle5skSzba ckNi3YsxsCC6WavkgO JoDRYEkNvUYaLITldW', stills: '1x1 11x2 13x1 14x1 16x3 16x17 10x1 17x12 21x10 21x16 24x1 23x16 4x3 4x23 6x6 8x11 14x12 16x20 2x9 3x7', notes: [
+    { name: 'Living room', clips: 'fsyMR4HBUFk3lcQ2UE lMcs0xFI3WczVses6I UyqhGMPnz0KSA elOMuVnMl4UbQgQ9ui KtFzPNJt9Ela44RC5y X3YLvzq7MWiBgVQrs3 0ldgUHOFgeoYdR5z5D eJElHdo9noLYnkqfY9 H23BTFz2JOUk4pNkSQ U99tndqp0lqtbGOnlS 1wyPpVgMqWfznTq2UA f5LOt72p6W9EfmeDea LpEupEiRmzCsXVipfc QVPeIFGj5qDxPIdW0F 9DnQMynDvZedyb1ZM3 jnJhwC4oTtBwF0FEGq UTSk5rQHlXTgnla9bd 8QJoQMI899m7fwBrXL g6FfuzgqpIqSQ6PXu7 k9c7jIAOTsRvI0okeV u0MiTlLWHle5skSzba ckNi3YsxsCC6WavkgO JoDRYEkNvUYaLITldW lq2QzG1hjskoT2azFb NmjT2u0QrsGjZHAwAf MzUwSNTTmcZleH1tuI fXoXlh8z67MZH2bch0 6C5LTfrIyVDcO442BD Q9MI0YiahwPoMRHNIh KSD80QDtY7LZl4Sriv RcwprwRUkSZ0gVX8zw qyMlt795MpfHgb9UJf 2drLf29nhzP0riE0dp smbAshoY6EuBGhGzY2 rISPGDJQCwtX5gRM2D 2YY5QASFrJrx8d7BQ1 x3hTbvepQmcYhWJhTr 2FUvHW9y5jeo3oSKpN 4RjwtVk1iPydXOTz4i JMWpVQkCWbR6cewJyV eMRmnt6MIhfcJsMexH ML0ehofFSE3IGPZCXA axnjK6I37AjNBy2R67 dB5Zc4sTj2qZnuUtti SUW8v0rDLEVtWMWlyO VdbcudPTRrqdxTCU6z kefWMz28bkITpgPvTJ elsrrgfuRzMb0jFXAL h86kxmv1RlUMuc27dF SuIuHAgY00ATQZXzL4 U6kSN6yPHuNgU5uvef llm4ykFcFCqmTvPOup cnFDc5uQBHHNxybdTY gIw1xFONVIF9snv7YF l1lpShEcxf6yvVx6BV SYQNBHEz4G3fdvCmHI LwDvzhJ8zAzPfpfI0g 1ynDeIsrhde5ohXSU4 fxwprWrjQOad76IGkp 55kCctqvqVS4kHHanK 1xmACOS4j6DwMn01AN l3mZf2NFEITDZnOOA l0IsGRJ5DZCEnCmyI 3o7aDe6fpZwPKTyyti 3ohhwIj6eOqo1k7YFW l3q2M6TZXzuVfX7J6 3o6ZtnFvw6GLtml4ti l0HluzDzGgJYIvAkg l0HlPNCchok8wqGBO l0HlIrxJGgLU6yomY l0Hlx9xjCvPKIRLYA Y1MJHR9EotWEUxHjsk', stills: '1x1 11x2 13x1 14x1 16x3 16x17 10x1 17x12 21x10 21x16 24x1 23x16 4x3 4x23 6x6 8x11 14x12 16x20 2x9 3x7', notes: [
       '14x15|Couchella',
       '17x18|John and Yoko\'s "Imagine"',
       '1x1|TV\'s Bloopers and Practical Jokes',
@@ -82,7 +327,7 @@ const PLACES = [
       '18x5|The mountain over the couch has a name',
       '6x1|The couch scene was improvised'
     ] },
-    { name: 'Kitchen', clips: 'a4g52Rf0Tq3O5nEKCp 1eGJkT5rW4D3p79ymL vg5T6WYdZxEpzuwBsV w0u0XXgfQOGM3Tfxl1 elV3ORzkhZB6802eem', stills: '8x2 12x9 13x16 14x20 15x5 17x19 19x10 19x19 20x17 22x8 24x9 21x17', notes: [
+    { name: 'Kitchen', clips: 'a4g52Rf0Tq3O5nEKCp 1eGJkT5rW4D3p79ymL vg5T6WYdZxEpzuwBsV w0u0XXgfQOGM3Tfxl1 elV3ORzkhZB6802eem 4WrAK1aLaVIdtDf2OZ O0x3cLZeFgP4TULNMR E8FpgTgzpbo2e4sbu5 y2WGxZoGzyl9pVwqcV wWxnd4nU7M0JIL4RkT 3QOzycV8u17WOLIz0O CpQzkt47QB1XSh2Osx ZXFRYbVNs4GbEnO6nk Fmi6OPmNnBCNcRjerh WQhykE3BfZSpZbY1uZ zJsYGEcwMyXNVHGHEG cOnD7VHf3zbh3SPg2l TjjSvtup4HqU4kmMIY mCV5as3P6hVInsbIdI jTwN2w2nKYDRRINBBF H3fV6OgSBnXwr0GxNE csHMnT6mZ22oTNIBml 5QKuhnkFtydpAYujSw 3oKIPiEkvy6YnKnIJy 26uf3n9EpkCEYBJde 3o7TKxYWExNix2MTHW 3o6ZsW4TQtBabo48IU l0HlRWOxvtUYYAC7m euJJHE5xhdzNLFjZpA 6TJ375FbAXlpBHnOHJ tXfuULOVynYdYYuzo9 52Bq63ax3FtSOSRm1U msqAxCexn79aLz6Kmq huOJNAdLFvy4AitETO Md54UorziaJ8UnzLa2 2tOuH8XijL9mgnl2Qc', stills: '8x2 12x9 13x16 14x20 15x5 17x19 19x10 19x19 20x17 22x8 24x9 21x17', notes: [
       '18x4|Spider in the kitchen',
       '22x9|Hockey ice in the kitchen',
       '2x12|The new cast redoes the pilot',
@@ -102,7 +347,7 @@ const PLACES = [
       '24x9|The dishes Peter promised to wash',
       '21x17|Bonnie hears the Griffins\' dinners'
     ] },
-    { name: 'Upstairs', clips: 'l0HluVRlGyuCOYQhi mijYdqbUH1fO2QjHec IK2rDtMzwfd6AJNS7T GnLDgMMWc8vlJyvtKt rMeTAUEmlFNmHKdp6S KINiDChrKLRemAFJEF UthzPrHpWosM9mpO0x U3llSAoiqdxjLH87R0', stills: '13x3 13x11 13x8 13x12 19x2 17x4 15x12 14x15 10x2 5x1 16x8 23x5 8x16 17x16 22x9 18x5', notes: [
+    { name: 'Upstairs', clips: 'l0HluVRlGyuCOYQhi mijYdqbUH1fO2QjHec IK2rDtMzwfd6AJNS7T GnLDgMMWc8vlJyvtKt rMeTAUEmlFNmHKdp6S KINiDChrKLRemAFJEF UthzPrHpWosM9mpO0x U3llSAoiqdxjLH87R0 um82trTpoSvRoCTeGR t4eJ9RTztChhYD7uSZ k52kliZHBPtw8JAZNG DUdcCi0GSRPW5fmzfO opbkGWVbAs0xHmjW3F z2neOgQeJmRRwT0O2L YWn2S5QiSafyteU1WT 3ZFkQrEeY2c2ZHeY6i kDEeabFK8VPFKGFY1B ubWffxIKlnCPdNfvZ9 rHBI6vjoUYbkblzs3P 2ZwylZb5m3lUD3Zz6D CVyeKkevAdTJ8abc2l bW5H91P9vfDRMLDMQB H7ArEO5hvMvRRD3Emv Xy16hcqeeNh6x2mRkj fLjP813zi3QHM83g4S 52EZdbdYh0PKdPIWzd 5q08g0sgbqTnyam3Zl SIaSAfzwAYeXM772D9 1xNAzpgLiX45EpEEX0 tJgxtnI8vaNJGVutkY 64atFDswbeFz1V9vM5 1lBKKC0YxknfAd6pFj 3o7aD1zHHJXferUFkk 3o7aCYjUx4vvpBis2Q l2Sqejh4HFcjgiqxa 3o6ZtaiPZNzrmRQ6YM l0HlNcircjaT2VT2M', stills: '13x3 13x11 13x8 13x12 19x2 17x4 15x12 14x15 10x2 5x1 16x8 23x5 8x16 17x16 22x9 18x5', notes: [
       '4x7|Stewie parties in Chris\'s room',
       '5x17|Evil Monkey\'s new faith',
       '6x4|Meg in her room',
@@ -143,7 +388,7 @@ const PLACES = [
       '9x1|X-Men',
       '17x18|A sign saved from the attic'
     ] },
-    { name: 'Basement and lab', clips: 'm3uoCMogqNgc1Eqknu WnTVmTZhJV0mlEiOuJ USPVyFspLEVXSwZpPH', stills: '1x4', notes: [
+    { name: 'Basement and lab', clips: 'm3uoCMogqNgc1Eqknu WnTVmTZhJV0mlEiOuJ USPVyFspLEVXSwZpPH 9rwiBjGL8hl8eB67x2 qE5KYUTdWgkQa6OSWX 3o752e32T7HqRvFgQw', stills: '1x4', notes: [
       '4x24|Peter\'s rat farm',
       '12x21|Basement Meg',
       '2x3|How did their clothes get ruined?',
@@ -154,7 +399,7 @@ const PLACES = [
       '10x15|Peter\'s prehistoric backup family',
       '12x20|Punishment by floor'
     ] },
-    { name: 'Yard and street', clips: 'iUVRwDS3W8sZ5VlJ78 SkedTVO61qh1HkSBdO NdYrsZ261wR2PCfgHB RFM2lkuCqWx60ABo5y 0tDgiPVG0UK1UNBgw5 jO1oHMtmybDKAeqrO6 6bBG5i04mMKfkotOSB gQm9dg0bY0hIXELrEW', stills: '12x16 22x15 19x1 13x4 4x6', notes: [
+    { name: 'Yard and street', clips: 'iUVRwDS3W8sZ5VlJ78 SkedTVO61qh1HkSBdO NdYrsZ261wR2PCfgHB RFM2lkuCqWx60ABo5y 0tDgiPVG0UK1UNBgw5 jO1oHMtmybDKAeqrO6 6bBG5i04mMKfkotOSB gQm9dg0bY0hIXELrEW mhyyMjsr4ymmbV0vBy ctZ6oXyu7AJ0UD4V1O KYnV8sDmfX4EEVrC5h Fl4IKfBmxzKCpW0jmE 9SOtUH6UED5RGbTUCv 6hyBqiCmYm8z5ziP2V n3OQXtdWAqiXsMGH2W p7bdvZL4YFWS78d1jA IA75dWNBtTTDPJBucn O3i69q9Ev841Tleq5G ZiRLX1RNZxsoWyCsM2 jofPag9wiHYteJjdcv myT2LnyH56F18ddJv6 Y4v8snDAZ5r3GcjDb3 3oxHQxoS7nLpzF7Aju l2QE5S5BUAtOU3o9a xT9IgL5RaiuEEjEHqo xT9IgyGkPGXef9l5EQ 3o6Zt1pSKPz7q6kCUo l0HlKWMDkqLTpeTBK l0HlToAOKOsH9lJrW 3o6ZtpRoYe9wbyfcBi xT4uQj2TqRkh9FTAuQ Ti7KOgOUk3TQxogxoa', stills: '12x16 22x15 19x1 13x4 4x6', notes: [
       '13x17|Big dumpster',
       '3x7|New York Magazine',
       '3x7|New York Post',
@@ -176,8 +421,11 @@ const PLACES = [
       '2x18|The nation with a towel for a flag',
       '2x18|A cold open too dark for Petoria'
     ] } ] },
-  { slug: 'quagmire', name: 'Quagmire\'s house', say: 'Home of an airline pilot with a rotating bed\'s worth of secrets. Few guests see the whole place.', rooms: [
-    { clips: 'x2x9awaqHJBcs4g9NG', stills: '8x6 11x11 15x14 16x19 23x9', notes: [
+  { slug: 'quagmire', name: 'Quagmire\'s house', say: 'Home of an airline pilot with a rotating bed\'s worth of secrets. Few guests see the whole place.', videos: [
+    ['LqMBGNqsWOg', 'Quagmire babysitting the Griffin kids', ''],
+    ['wnln2Chu8_E', 'Quagmire asking Courtney to move in', '17x15']
+  ], rooms: [
+    { clips: 'x2x9awaqHJBcs4g9NG 4VWs1LePrDmOQGBgKH xloP6VCPXBJ7FCIRJG l0MYvUo6dTYFIgVag KyGv5lumcs41aFFq4o 3rZOOiFrspwonuJnAs f40u4GCx7jN4C5diwI SvL1f85twWK6ihqERh lnJV9dvLXFFwezKXHq', stills: '8x6 11x11 15x14 16x19 23x9', notes: [
       '6x9|Weird stuff at Quagmire\'s',
       '2x12|Meg\'s visit to Quagmire is trimmed',
       '4x29|MacFarlane guessed what would be cut',
@@ -187,15 +435,17 @@ const PLACES = [
       '24x0|Quagmire\'s Halloween lawn'
     ] } ] },
   { slug: 'swanson', name: 'The Swansons\' house', say: 'Joe and Bonnie\'s place, next door to the Griffins. It has had a zeppelin land on it.', rooms: [
-    { clips: '', stills: '9x12 14x2', notes: [
+    { clips: 'XxVdavDBznK3t5HcFg', stills: '9x12 14x2', notes: [
       '4x19|Joe\'s wheelchair ramp',
       '4x26|Rocky versus a Martian',
       '4x5|Hindenburg disaster',
       '23x6|Joe\'s phone is in the pool',
       '2x18|Petoria becomes a history lesson'
     ] } ] },
-  { slug: 'brown', name: 'Cleveland\'s house', say: 'The bathroom wall comes off this house so often that the tub has its own fans.', rooms: [
-    { clips: '', stills: '', notes: [
+  { slug: 'brown', name: 'Cleveland\'s house', say: 'The bathroom wall comes off this house so often that the tub has its own fans.', videos: [
+    ['GAEce6dzIxY', 'Cleveland\'s bathtub falling, over and over', '']
+  ], rooms: [
+    { clips: 'XxVdavDBznK3t5HcFg', stills: '', notes: [
       '8x3|Discovery of Diet Coke',
       '5x8|Cleveland notices the pattern',
       '7x8|Cleveland\'s bathtub falls a fourth time',
@@ -213,8 +463,12 @@ const PLACES = [
       '8x3|Herbert\'s moving address',
       '23x6|Herbert\'s fake library'
     ] } ] },
-  { slug: 'clam', name: 'The Drunken Clam', say: 'The guys\' regular booth is here. The bar has burned down, been sold to an Englishman, and changed bartenders.', rooms: [
-    { clips: 'HyHyk6Ny0NNAAvJAgk YBP6jrnuwH92AAJxWl CvLkfARa6hgwansIgv 8wsjPDadIwmvQjZfAc QyOzvWNbLDMQ2dyufH Y2noXSyEnXe7rJV3uE TATCP3a1diYKm1LPH1', stills: '12x20 13x6 14x5 14x18 15x15 24x5 9x10', notes: [
+  { slug: 'clam', name: 'The Drunken Clam', say: 'The guys\' regular booth is here. The bar has burned down, been sold to an Englishman, and changed bartenders.', videos: [
+    ['7r9ftUi0dcw', 'The guys offering to run the bar', '16x15'],
+    ['Sq3cn1HGOeA', 'Carolers coming into the bar', '16x9'],
+    ['YHoDGCn5IH8', 'The guys deciding on a cruise', '18x1']
+  ], rooms: [
+    { clips: 'HyHyk6Ny0NNAAvJAgk YBP6jrnuwH92AAJxWl CvLkfARa6hgwansIgv 8wsjPDadIwmvQjZfAc QyOzvWNbLDMQ2dyufH Y2noXSyEnXe7rJV3uE TATCP3a1diYKm1LPH1 xj8sgvtZpOJMq87z9I WQ4u4rtI78tQV1XrJE FntO8xLBTrEy8IgrGt DWzPJ4SxAZZmx2CULp 4iAWFfYbo8086gmDM6 d7t3lGMOJvi525ba8L e3ndsGa4oI7TA2Cy3a 2CYEeyCIyHOVTNCqof HPdEvECbeeBHFQMLnC Sorq3CsQkHIAWH7dRQ UhVYziDdCfyCC1wf9V JEYbIhzDXa4AjKlIDW frLOgqTsQdhxTd1Hc5 LObxPewnIXc1n8oy1w XceFxZfyaVRNRgTEa4 h1orkUrUMAcF5ApcKO YWy1cmBycea0DpddAd 9P6Ty33JbN3QH1wVNR xVFDUbFhLMCddkoGOK jwQuBbewaXOH8u1CFu 3OrdAMZAf79P2oUUGe 26Sejo54jaLjCxgaZA 1hBwJtSrQ0bszgVM5u 25pY4eDhGbuCULwNvD 3o6fJ7murUWgPGP5OE xT0xeDfRpnASfNYPGU 3o7TKE4b1JXgOw9Qdi l0HlPt5y6uyCUElvG', stills: '12x20 13x6 14x5 14x18 15x15 24x5 9x10', notes: [
       '4x4|Coyote Ugly at the Clam',
       '6x3|Jack Black\'s last movie',
       '11x19|New day dawning',
@@ -273,8 +527,11 @@ const PLACES = [
       '3x4|The bar that will not stay standing',
       '11x19|The softball game that ended an era'
     ] } ] },
-  { slug: 'brewery', name: 'Pawtucket Brewery', say: 'Peter\'s employer since season 4, home of Pawtucket Patriot Ale and a string of patient bosses.', rooms: [
-    { clips: 'gal1AgnYg0kPHT4STS kaZMvLtEXs9kzqZVIG', stills: '8x14 12x12 21x5 23x0b 20x13', notes: [
+  { slug: 'brewery', name: 'Pawtucket Brewery', say: 'Peter\'s employer since season 4, home of Pawtucket Patriot Ale and a string of patient bosses.', videos: [
+    ['m6ADdkjFFsM', 'Peter arriving for a day at the brewery', '16x5'],
+    ['xFV2Wn58WWY', 'Carter laying down new rules at the brewery', '15x8']
+  ], rooms: [
+    { clips: 'gal1AgnYg0kPHT4STS kaZMvLtEXs9kzqZVIG Zrz6Ydkwjwp5hu1xgK aVi4TSFvuEecGzdTPx NhiSEuA4zbvqEULNLX iJ782H13aNCVk2h5lI SXmKeUPS8BlB9lkIgs j45dUsmxrr6pCDVrnh DdyYCcmCHYeaaZyFNX 8rEjwugu8RajsvbLyU jwYq40Uysk39QmO3IY XbVxCz2et4iVQSOc0y', stills: '8x14 12x12 21x5 23x0b 20x13', notes: [
       '17x13|Brewery men\'s room',
       '2x20|Chumbawamba',
       '4x13|Peter starts at the brewery',
@@ -323,7 +580,9 @@ const PLACES = [
       '5x5|The security code is a director\'s birthday',
       '21x18|The ending that kills the whole family'
     ] } ] },
-  { slug: 'toy', name: 'Happy-Go-Lucky Toy Factory', say: 'Peter\'s first job in the show, under Mr. Weed. It did not last past season 3.', rooms: [
+  { slug: 'toy', name: 'Happy-Go-Lucky Toy Factory', say: 'Peter\'s first job in the show, under Mr. Weed. It did not last past season 3.', videos: [
+    ['VCOlsrR8ab4', 'Peter at the toy factory, from a longer video about his worst jobs', '', 618]
+  ], rooms: [
     { clips: '', stills: '', notes: [
       '2x8|Workplace training video',
       '11x18|Living toys',
@@ -331,8 +590,11 @@ const PLACES = [
       '12x19|Peter looks back on the toy factory',
       '3x9|What was built over the toy factory'
     ] } ] },
-  { slug: 'news', name: 'Quahog 5 News', say: 'The local station. If something awful happens in town, somebody here will be cheerful about it.', rooms: [
-    { clips: 'l0HlHG22IVsIJ7ctO TKRBf5r1ezq18P29hQ 3fk0cS6BWrNPihvDg0', stills: '7x11 17x10', notes: [
+  { slug: 'news', name: 'Quahog 5 News', say: 'The local station. If something awful happens in town, somebody here will be cheerful about it.', videos: [
+    ['CRVm6P7u5B4', 'A run of news team moments', ''],
+    ['1uP4j7aRSbw', 'More from the Quahog 5 news team', '']
+  ], rooms: [
+    { clips: 'l0HlHG22IVsIJ7ctO TKRBf5r1ezq18P29hQ 3fk0cS6BWrNPihvDg0 RfxoCc4WEq1knRe6S6 jU9aCP7q2Vv7wUXq4K 9LZq35ovxmzej2RVhd', stills: '7x11 17x10', notes: [
       '7x6|Stewie the field reporter',
       '23x3|Quahog 5 bloopers',
       '2x10|Channel 5\'s election typo',
@@ -346,8 +608,15 @@ const PLACES = [
       '23x7|Quahog 5\'s cooking segment mishap',
       '24x3|A sinkhole under Quahog 5'
     ] } ] },
-  { slug: 'school', name: 'The high school', say: 'James Woods High for years, Adam West High since season 17. Meg and Chris go here and neither enjoys it.', rooms: [
-    { clips: 'gFQd7bUNkGeofst5AM Dz62ImmWRzAkw kmtChNTo4ILMBRqUtL JuxKkUPP5zDTg3PJMC JOj7zbD4Aek1q1t34k gDYNjGr5GjWAOAntV4 jxjEsSGUFeEYi7dbYk Mf5daZxoQa393x5atX Th3ucOnEhhhdOVmC5b', stills: '4x2 5x6 12x15 23x8 21x14 2x8 22x11', notes: [
+  { slug: 'school', name: 'The high school', say: 'James Woods High for years, Adam West High since season 17. Meg and Chris go here and neither enjoys it.', videos: [
+    ['MDMGF36Lupk', 'Chris auditioning for the school play', '20x20'],
+    ['rTJIuytHveM', 'Chris blackmailing the principal', ''],
+    ['Iqyi8dL6t9o', 'Peter at the talent show with three newborns', '15x13'],
+    ['RY8jIPx0gl0', 'The Griffins in detention', '18x20'],
+    ['D9cBWCIn1zo', 'Meg on the basketball team', ''],
+    ['Q5m0cZx5jwE', 'Lois taking on the school\'s library books', '']
+  ], rooms: [
+    { clips: 'gFQd7bUNkGeofst5AM Dz62ImmWRzAkw kmtChNTo4ILMBRqUtL JuxKkUPP5zDTg3PJMC JOj7zbD4Aek1q1t34k gDYNjGr5GjWAOAntV4 jxjEsSGUFeEYi7dbYk Mf5daZxoQa393x5atX Th3ucOnEhhhdOVmC5b c5R3WDmKFmNMxStxUa xRpb3QFbOLs9udMfOU 6dSsviC6Px0AA6IuoS elydv8WBbYZgk52Skm xT0xeMeChXNaN3eFnG 3o6fJbUUANElsEeMPm 3o6fJ3qmZk2st6NeLK xT4uQwiWgCSm87opCU gJuSJMOQAX31xJ3Yuu PjZK22HZpC9vPOe5Zt E5kdEumyB41EozAmgJ', stills: '4x2 5x6 12x15 23x8 21x14 2x8 22x11', notes: [
       '24x13|DoorDash training',
       '2x14|A half-staff flag for Lando',
       '4x11|Reggie Jackson',
@@ -393,7 +662,7 @@ const PLACES = [
       '22x6|The classroom alphabet'
     ] } ] },
   { slug: 'hospital', name: 'Quahog\'s hospital', say: 'Dr. Hartman practices here, in every sense of the word.', rooms: [
-    { clips: 'F2DqMGiLh1DicVsjys NgD5nDiyUMPJUQN4DD eNY8gmVHfcS6oIfAE1', stills: '3x11 6x7 9x8 10x17 11x4 20x1 24x12 13x5 4x5', notes: [
+    { clips: 'F2DqMGiLh1DicVsjys NgD5nDiyUMPJUQN4DD eNY8gmVHfcS6oIfAE1 9JtCnRqOcblHGcQeS4 26u3YHgZ6t21hXzyw 3s8VE8pAzgsuDdA4p5 3o6ZthE2hMO5rzzyz6', stills: '3x11 6x7 9x8 10x17 11x4 20x1 24x12 13x5 4x5', notes: [
       '4x4|Peter\'s hospital pranks',
       '4x9|Peter\'s hospital comedy act',
       '11x19|Promise to a sick kid',
@@ -415,8 +684,10 @@ const PLACES = [
       '24x7|The hospital\'s dogs share a college',
       '4x19|Doctor or vet?'
     ] } ] },
-  { slug: 'pharmacy', name: 'Goldman\'s Pharmacy', say: 'Mort Goldman runs it. Prices, privacy, and the returns policy are all bad.', rooms: [
-    { clips: 'SqcIrVoEO3W96daUiy', stills: '', notes: [
+  { slug: 'pharmacy', name: 'Goldman\'s Pharmacy', say: 'Mort Goldman runs it. Prices, privacy, and the returns policy are all bad.', videos: [
+    ['WvR0CgT5Gx0', 'Brian and the gunman at the pharmacy', '18x11']
+  ], rooms: [
+    { clips: 'SqcIrVoEO3W96daUiy fvfgse74dQfGb8Ub48', stills: '', notes: [
       '3x15|I Got a Name',
       '4x7|Chris\'s pharmacy raid was cut',
       '4x7|Spicoli in the pharmacy',
@@ -432,8 +703,10 @@ const PLACES = [
       '23x15|The cheapest pill at Goldman\'s',
       '10x15|The pharmacy\'s insurance fire'
     ] } ] },
-  { slug: 'market', name: 'Stop N Shop', say: 'The supermarket where Lois has worked, been banned, and been mourned.', rooms: [
-    { clips: '', stills: '22x2 3x19', notes: [
+  { slug: 'market', name: 'Stop N Shop', say: 'The supermarket where Lois has worked, been banned, and been mourned.', videos: [
+    ['cJpQnKQimMs', 'Peter getting Lois banned from the store', '']
+  ], rooms: [
+    { clips: 'mPVxWRBnepAKWkztpx hqxEQOLWfaVcCOQTOS KcEh6ggT83nysX07G8 tGdjTsL7PQSOH5O2z4 fzoAKxHwB8nu2Uv7um kVJC7P8c648NVHjWX2', stills: '22x2 3x19', notes: [
       '4x9|Kidnapped at the grocery store',
       '14x15|Night shift',
       '22x2|Grocery store Oscars',
@@ -454,8 +727,10 @@ const PLACES = [
       '23x9|Stewie runs for ripe mangoes',
       '24x15|Peter blames a grocery robot'
     ] } ] },
-  { slug: 'mall', name: 'The Quahog Mall', say: 'Santa works here every winter. Meg is not always welcome.', rooms: [
-    { clips: 'ViNi6YMHpirko2Kfi6 LMWFwHjPlWxcdSyxmE lnyLKBtYxfhPXlO6MW Zbet6aI1z176ti7i3Q', stills: '', notes: [
+  { slug: 'mall', name: 'The Quahog Mall', say: 'Santa works here every winter. Meg is not always welcome.', videos: [
+    ['rNXI8pThfZY', 'Stewie meeting the mall Santa', '18x9']
+  ], rooms: [
+    { clips: 'ViNi6YMHpirko2Kfi6 LMWFwHjPlWxcdSyxmE lnyLKBtYxfhPXlO6MW Zbet6aI1z176ti7i3Q IhJCuhZOO3LsGeaSgx', stills: '', notes: [
       '4x24|Meg at the mall',
       '5x10|Asian Santa',
       '8x5|Failing mall',
@@ -477,8 +752,10 @@ const PLACES = [
       '24x1|Lois fell while expecting Chris',
       '24x11|Peter falls for the same lie twice'
     ] } ] },
-  { slug: 'church', name: 'The church', say: 'Several pastors have tried their luck here. Peter has started his own competition.', rooms: [
-    { clips: 'nlQpEGYBhr2bJkjF9F', stills: '4x18 9x9 20x11', notes: [
+  { slug: 'church', name: 'The church', say: 'Several pastors have tried their luck here. Peter has started his own competition.', videos: [
+    ['8_kSJkwt-vE', 'Peter going to church', '20x11']
+  ], rooms: [
+    { clips: 'nlQpEGYBhr2bJkjF9F VjopoH5aHvWKLJU9Z2 Tk7mR5exjew4FnKqfE U1yjm1PDG8psspbhvh loVkVaMkY1q1M63xIa', stills: '4x18 9x9 20x11', notes: [
       '1x1|Peter\'s drinking montage',
       '1x5|Peter sings at Sunday school',
       '1x1|Book of Job',
@@ -506,8 +783,10 @@ const PLACES = [
       '24x11|Lois\'s blank certificate',
       '19x1|The church that keeps changing its sign'
     ] } ] },
-  { slug: 'bowling', name: 'The bowling alley', say: 'Bruce is at the counter, and Meg turns out to be good at this.', rooms: [
-    { clips: 'agflpj6mGUaVoHSg3U dy4efVtFrPOpg0rXSS', stills: '', notes: [
+  { slug: 'bowling', name: 'The bowling alley', say: 'Bruce is at the counter, and Meg turns out to be good at this.', videos: [
+    ['wkKXUCF6IHo', 'Meg meeting Seymour at the bowling alley', '20x15']
+  ], rooms: [
+    { clips: 'agflpj6mGUaVoHSg3U dy4efVtFrPOpg0rXSS YpYuedJn8AedIWmnoG CEXL8vvyKzKRqizKue', stills: '', notes: [
       '12x9|Bowling alley job',
       '4x3|Judd Hirsch',
       '11x18|Back at the bowling alley',
@@ -519,13 +798,15 @@ const PLACES = [
       '22x1|Joe has the lucky ramp'
     ] } ] },
   { slug: 'theater', name: 'The movie theater', say: 'For watching films, or for being removed from them.', rooms: [
-    { clips: 'iDaxgDyOPRO6rkSoFD hKBCpsgOzoFRb30VXg', stills: '21x11', notes: [
+    { clips: 'iDaxgDyOPRO6rkSoFD hKBCpsgOzoFRb30VXg jpuGpsXE7O1I8pxgF8', stills: '21x11', notes: [
       '11x7|Quagmire\'s stretching arms',
       '23x9|Pickleball',
       '24x1|One worker with three jobs'
     ] } ] },
-  { slug: 'ballpark', name: 'The ballpark', say: 'Baseball, softball, and a very big screen.', rooms: [
-    { clips: 'XeFylYkmIGZBUHCV9b YONEYePhZ9ZwgfW8kO 3o7TKACyxhDD1Biekg', stills: '15x2 18x14', notes: [
+  { slug: 'ballpark', name: 'The ballpark', say: 'Baseball, softball, and a very big screen.', videos: [
+    ['V5TBrEGNqzM', 'Peter becoming a baseball coach', '18x14']
+  ], rooms: [
+    { clips: 'XeFylYkmIGZBUHCV9b YONEYePhZ9ZwgfW8kO 3o7TKACyxhDD1Biekg Qwz1Gl6mvHMg6PYnd0', stills: '15x2 18x14', notes: [
       '1x5|The softball ringer',
       '11x18|Lois\'s softball chatter',
       '12x13|Little league umpire',
@@ -538,8 +819,10 @@ const PLACES = [
       '18x14|A ballpark borrowed from Pawtucket',
       '11x19|The softball game that ended an era'
     ] } ] },
-  { slug: 'police', name: 'Police station and jail', say: 'Joe works on one side of the bars. The Griffins have spent time on the other.', rooms: [
-    { clips: 'VeYKx1j5W2GcPCx1gg', stills: '3x1 10x15 10x23 4x9 2x20', notes: [
+  { slug: 'police', name: 'Police station and jail', say: 'Joe works on one side of the bars. The Griffins have spent time on the other.', videos: [
+    ['C6N0VY803AU', 'Brian working as a police dog', '']
+  ], rooms: [
+    { clips: 'VeYKx1j5W2GcPCx1gg cjJX2UMRPFsdtZ7dFu RGdFt2KFOSE2Q9YRo1 RiQsv0i7mLDTjDCsOe YPn7c03sF2k4sXcLt4 kGc59fTpVt0JhBX0Km RJV9Hsx3rIQr660A99 h3XRvjILfVJ5XQ62OD zsS88j2sAEpjAjQuPa GKblRGIz3jmYwZ2xbl gBPNeMJtJrqNmTRMmF', stills: '3x1 10x15 10x23 4x9 2x20', notes: [
       '4x24|Blind Justice',
       '17x8|Police station profiling',
       '14x4|Cops in jail',
@@ -551,7 +834,7 @@ const PLACES = [
       '21x12|Strip poker with a horse'
     ] } ] },
   { slug: 'court', name: 'The courthouse', say: 'Watch the wall. Somebody always says "Oh no!"', rooms: [
-    { clips: 'dBaS4DwA9tcf650Akw', stills: '', notes: [
+    { clips: 'dBaS4DwA9tcf650Akw 38HUWv52tCERlw62Sg U1m3Lj3zYTXjnlqsKm', stills: '', notes: [
       '20x13|Far Side courtroom sketch',
       '1x7|Civil rights movement',
       '3x13|Meg misses the news about her father',
@@ -565,8 +848,10 @@ const PLACES = [
       '18x18|Meg remembers the Kool-Aid Man',
       '18x20|Stewie wins the book lawsuit'
     ] } ] },
-  { slug: 'cityhall', name: 'City Hall and the square', say: 'Run by Mayor Adam West, then by his cousin Wild West. Neither was a normal choice.', rooms: [
-    { clips: 'VIFZ0BlqIFTj6A6ZXz', stills: '12x21 19x7', notes: [
+  { slug: 'cityhall', name: 'City Hall and the square', say: 'Run by Mayor Adam West, then by his cousin Wild West. Neither was a normal choice.', videos: [
+    ['6DKXyS84iUs', 'Wild West arriving in Quahog', '19x7']
+  ], rooms: [
+    { clips: 'VIFZ0BlqIFTj6A6ZXz 0Wb0S3F6CcPZy9pT7j UjK9By5Q6I0ulUjwrc', stills: '12x21 19x7', notes: [
       '10x21|The summer Quahog had no government',
       '5x17|Free oil for Adam West',
       '9x1|Mayor-O-Matic 5000',
@@ -581,7 +866,9 @@ const PLACES = [
       '21x12|Shredder advice from a cowboy',
       '24x1|How Quahog got its dispensary'
     ] } ] },
-  { slug: 'library', name: 'The public library', say: 'Books, puppets, and one novel that fights back.', rooms: [
+  { slug: 'library', name: 'The public library', say: 'Books, puppets, and one novel that fights back.', videos: [
+    ['PY8E9Mz4J-I', 'Brian trying to meet women at the library', '16x6']
+  ], rooms: [
     { clips: '', stills: '14x14', notes: [
       '4x5|Drunk at the library',
       '7x1|An all-seeing eye in the library',
@@ -601,13 +888,17 @@ const PLACES = [
       '10x15|A museum tragedy the insurer would not cover',
       '18x2|Movie audio in the background'
     ] } ] },
-  { slug: 'mansion', name: 'The Pewterschmidt mansion', say: 'Lois grew up here. Her father, Carter, would like Peter to leave.', rooms: [
-    { clips: '', stills: '10x9 17x5', notes: [
+  { slug: 'mansion', name: 'The Pewterschmidt mansion', say: 'Lois grew up here. Her father, Carter, would like Peter to leave.', videos: [
+    ['v19o6ceQg68', 'Peter turning the mansion into a hotel', '20x7']
+  ], rooms: [
+    { clips: 'Xj55Sh93S9SIJ2FCd5', stills: '10x9 17x5', notes: [
       '16x9|What Peter is trying to avoid',
       '21x4|Twitch',
       '4x24|Julia Roberts loves herself'
     ] } ] },
-  { slug: 'zoo', name: 'The zoo', say: 'The animals tend to come out ahead.', rooms: [
+  { slug: 'zoo', name: 'The zoo', say: 'The animals tend to come out ahead.', videos: [
+    ['9Ztr4OC5JRo', 'Peter\'s weekend job at the zoo', '17x8']
+  ], rooms: [
     { clips: 'Kr1Dfg8TsKJpeHL4jN 9bVr3zuApZ5FgUjrHR', stills: '', notes: [
       '5x8|Allison Janney',
       '21x15|Peter\'s theory about Chris',
@@ -616,7 +907,7 @@ const PLACES = [
       '21x15|The zookeeper who tries to help'
     ] } ] },
   { slug: 'park', name: 'The park and playground', say: 'Swings, a slide, and Peter ruining both.', rooms: [
-    { clips: 'V61lvH7AolFw2I3hgW', stills: '2x15 17x3 5x2 15x6', notes: [
+    { clips: 'V61lvH7AolFw2I3hgW hhaQMxPhUr63E5Kslo l0MYSJXhobX8LGcow eSMihDJMPfpvKwso80', stills: '2x15 17x3 5x2 15x6', notes: [
       '8x8|Peter on the swing set',
       '8x15|A day at the park',
       '11x18|Shakespeare at the park',
@@ -631,8 +922,10 @@ const PLACES = [
       '22x13|A manatee admires Meg',
       '23x4|Peter the prank video producer'
     ] } ] },
-  { slug: 'airport', name: 'The airport', say: 'Quagmire flies from here. Security has met Stewie.', rooms: [
-    { clips: 'J0J8H7qvzauQHW5jYR', stills: '13x13', notes: [
+  { slug: 'airport', name: 'The airport', say: 'Quagmire flies from here. Security has met Stewie.', videos: [
+    ['bEWN2PVKTYE', 'Brian landing a plane', '']
+  ], rooms: [
+    { clips: 'J0J8H7qvzauQHW5jYR YoZrV6a8gJ996mJnk1 kPIru45nv9f7Hwvk78', stills: '13x13', notes: [
       '5x10|Behind Robert Loggia at the airport',
       '6x6|Acting American at the airport',
       '15x1|Airport dash job',
@@ -651,7 +944,9 @@ const PLACES = [
       '23x13|Peter\'s outdated party glasses',
       '2x13|The airport scene that aired once'
     ] } ] },
-  { slug: 'cemetery', name: 'The cemetery', say: 'A gravestone in Quahog usually gets the last laugh.', rooms: [
+  { slug: 'cemetery', name: 'The cemetery', say: 'A gravestone in Quahog usually gets the last laugh.', videos: [
+    ['DC_4YtMio2g', 'Peter speaking at Angela\'s funeral', '17x9']
+  ], rooms: [
     { clips: '', stills: '', notes: [
       '20x3|William Hoover\'s grave',
       '18x18|Meg\'s gravestone counts in seasons',
@@ -661,7 +956,7 @@ const PLACES = [
       '24x5|Francis never said his epitaph'
     ] } ] },
   { slug: 'harbor', name: 'The waterfront', say: 'Beaches, boats, and the pier.', rooms: [
-    { clips: 'CYZdht54YL7JGefqiG', stills: '10x14 22x5', notes: [
+    { clips: 'CYZdht54YL7JGefqiG 4QFLiQ8Wsa0Qh63bA6 7JvnV85LGCoXW6udnU nmuGS8m5PrRnnHWgys xT0xeGczU8ks49CrQs 3o6fIVnsF0b83Qbc7m UuYwihkHeDptzuEkrG 5BWuP8QUW4oK6Hjwu6', stills: '10x14 22x5', notes: [
       '11x17|Beach guy',
       '15x14|Peter at the beach',
       '19x4|Early beach date',

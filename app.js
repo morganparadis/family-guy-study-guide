@@ -616,12 +616,26 @@ $('wall').innerHTML = [...hung.slice(0, 5), ...shuffle([...regulars, ...others])
 const views = { explore: drawResults, cutaways: drawCuts, cut: drawCut, refs: drawRefs, episodes: drawEps, ep: drawEp, characters: drawPeople, who: drawWho, map: slug => drawPeopleMap(slug, { people, person, eps, byCode, epHref, code, esc, plural, faceOf, calm }), town: (slug, room) => drawTown(slug, room, { byCode, epHref, cutHref, code, esc, plural, still, reel, run, scene, longList, calm }), lore: drawLore, gags: drawGags, cast: drawCast, trivia: drawTrivia, cards: drawCards };
 const UNDER = { cut: 'cutaways', ep: 'episodes', who: 'characters', cast: 'characters' }; // which menu item each inner page lights up
 const NAMES = { cutaways: 'Cutaways', refs: 'References', episodes: 'Episodes', characters: 'Characters', map: 'Character map', town: 'Map of Quahog', lore: 'Deep lore', gags: 'Gag map', cast: 'Voice cast', trivia: 'Trivia', cards: 'Flashcards' };
+// ---- header menus: one open at a time ----
+const menus = [...document.querySelectorAll('.menu > button')];
+const shut = (but = null) => menus.forEach(b => { if (b !== but) { b.setAttribute('aria-expanded', 'false'); b.nextElementSibling.hidden = true; } });
+menus.forEach(b => {
+  b.onclick = () => { shut(b); const open = b.nextElementSibling.hidden; b.nextElementSibling.hidden = !open; b.setAttribute('aria-expanded', open); };
+  b.parentElement.addEventListener('focusout', e => { if (e.relatedTarget && !b.parentElement.contains(e.relatedTarget)) shut(); });
+  b.parentElement.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !b.nextElementSibling.hidden) { shut(); b.focus(); }
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return; e.preventDefault(); if (b.nextElementSibling.hidden) b.onclick();
+    const all = [...b.nextElementSibling.children], n = all.indexOf(document.activeElement); all[(n + (e.key === 'ArrowDown' ? 1 : n < 0 ? 0 : -1) + all.length) % all.length].focus();
+  });
+});
+document.addEventListener('pointerdown', e => { if (!e.target.closest('.menu')) shut(); });
+
 let view;
 const route = () => {
   let rest, sub; [view, rest, sub] = location.hash.slice(1).split('/'); if (!views[view]) view = 'explore';
   for (const v in views) $('v-' + v).hidden = v !== view;
-  document.querySelectorAll('nav a').forEach(a => { if (a.hash === '#' + (UNDER[view] || view)) { a.setAttribute('aria-current', 'page'); a.parentElement.scrollLeft = a.offsetLeft - a.parentElement.offsetLeft - 30; } else a.removeAttribute('aria-current'); });
-  document.querySelectorAll('video').forEach(v => v.pause());
+  document.querySelectorAll('nav a').forEach(a => { if (a.hash === '#' + (UNDER[view] || view)) { a.setAttribute('aria-current', 'page'); } else a.removeAttribute('aria-current'); });
+  shut(); document.querySelectorAll('video').forEach(v => v.pause()); document.querySelectorAll('iframe').forEach(f => f.remove());
   views[view](rest, sub);
   if (view === 'explore') run($('screen').querySelector('.vid'));
   const name = view === 'ep' ? byCode(rest || '')?.title : view === 'cut' ? byCode(rest || '')?.cuts.find(c => cutSlug(c.title) === sub)?.title : view === 'who' ? person.get(rest)?.name : (view === 'town' && PLACES.find(x => x.slug === rest)?.name) || NAMES[view];
@@ -630,7 +644,7 @@ const route = () => {
 history.scrollRestoration = 'manual'; // every page opens at its top
 addEventListener('hashchange', route);
 addEventListener('keydown', e => {
-  if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.target.matches('input,select,a')) return;
+  if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.target.matches('input,select,a,nav button')) return;
   if (view === 'cards') {
     if (e.key === ' ' && !flipped && e.target.id !== 'reset') { e.preventDefault(); flip(); }
     else if (flipped && (e.key === '1' || e.key === '2')) grade(e.key === '2');
