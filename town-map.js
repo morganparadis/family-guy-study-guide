@@ -5,7 +5,7 @@ const drawTown = (() => {
   // Griffins, Herbert is just past Joe, and Forker Lane is the cross street. The other spots are our own best guesses.
   const SPOT = {
     brown: [700, 1404, 'Cleveland', .42, 'Spooner Street'], griffin: [788, 1408, 'The Griffins', .44, 'Spooner Street'], swanson: [878, 1406, 'The Swansons', .42, 'Spooner Street'], herbert: [945, 1406, 'Herbert', .34, 'Spooner Street'], quagmire: [785, 1298, 'Quagmire', .42, 'Spooner Street'],
-    preschool: [1085, 1200, 'Preschool'], park: [1395, 1350, 'Park'], school: [1215, 1535, 'High school'], church: [1290, 1120, 'Church'], pharmacy: [1570, 1391, 'Goldman’s'], clam: [1580, 1235, 'Drunken Clam'],
+    preschool: [1085, 1200, 'Preschool'], park: [1374, 1354, 'Park'], school: [1215, 1535, 'High school'], church: [1290, 1120, 'Church'], pharmacy: [1570, 1391, 'Goldman’s'], clam: [1580, 1235, 'Drunken Clam'],
     market: [430, 1575, 'Stop N Shop'], mall: [522, 1846, 'Mall'], bowling: [880, 1790, 'Bowling'], theater: [1929, 1146, 'Movies', .45], library: [1480, 1062, 'Library', .45], cityhall: [1777, 971, 'City Hall', .45],
     court: [1913, 1041, 'Courthouse', .45], museum: [1902, 963, 'Museum', .45], news: [1811, 1154, 'Quahog 5', .45], police: [2027, 956, 'Police', .45], ballpark: [2350, 1230, 'Ballpark'], hospital: [1980, 1410, 'Hospital'],
     brewery: [2400, 960, 'Brewery'], toy: [2595, 985, 'Toy factory'], harbor: [2375, 1610, 'Waterfront'], mansion: [2700, 1705, 'Pewterschmidts'], airport: [2795, 432, 'Airport', .6], zoo: [1340, 660, 'Zoo'], cemetery: [1570, 670, 'Cemetery'],
