@@ -110,6 +110,6 @@ footer{background:var(--k);color:#fff;font-size:15px;padding:32px max(4vw,16px,c
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .facts.rest{border-top:0;margin-top:0}.facts.rest [tabindex]:focus{outline:0}.btn.all{margin-top:1rem}
 header{padding-block:8px}.brand{padding:0;align-self:center}.logo{height:auto;width:clamp(230px,21vw,340px)}
-@media(min-width:1241px) and (max-width:1400px){header{gap:0 14px}nav a{font-size:15px;padding-inline:7px}.logo{width:21.4vw}}
-@media(max-width:1240px){header{flex-direction:column;align-items:center;padding-bottom:0}.logo{width:min(320px,78vw);height:auto}header nav{max-width:100%;margin:0}nav a{padding-top:8px}}
+@media(min-width:1291px) and (max-width:1540px){header{gap:0 14px}nav a{font-size:15px;padding-inline:7px}.logo{width:21.4vw}}
+@media(max-width:1290px){header{flex-direction:column;align-items:center;padding-bottom:0}.logo{width:min(320px,78vw);height:auto}header nav{max-width:100%;margin:0}nav a{padding-top:8px}}
 @media(max-width:520px){.wall-row a{font-size:10px;letter-spacing:-.04em}}

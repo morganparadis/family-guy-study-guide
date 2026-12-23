@@ -613,9 +613,9 @@ const regulars = hung.slice(5).filter(s => STARS.includes(s)).slice(0, 2), other
 $('wall').innerHTML = [...hung.slice(0, 5), ...shuffle([...regulars, ...others])].map(s => `<a href="#who/${s}" title="${esc(person.get(s).name)}">${faceOf(s)}<span>${esc(FACE[s]?.[0] || (s === 'giant-chicken' ? 'Giant Chicken' : person.get(s).name.split(' ')[0]))}</span></a>`).join('');
 
 // ---- routing and keys ----
-const views = { explore: drawResults, cutaways: drawCuts, cut: drawCut, refs: drawRefs, episodes: drawEps, ep: drawEp, characters: drawPeople, who: drawWho, map: slug => drawPeopleMap(slug, { people, person, eps, byCode, epHref, code, esc, plural, faceOf, calm }), lore: drawLore, gags: drawGags, cast: drawCast, trivia: drawTrivia, cards: drawCards };
+const views = { explore: drawResults, cutaways: drawCuts, cut: drawCut, refs: drawRefs, episodes: drawEps, ep: drawEp, characters: drawPeople, who: drawWho, map: slug => drawPeopleMap(slug, { people, person, eps, byCode, epHref, code, esc, plural, faceOf, calm }), town: (slug, room) => drawTown(slug, room, { byCode, epHref, cutHref, code, esc, plural, still, reel, run, scene, longList }), lore: drawLore, gags: drawGags, cast: drawCast, trivia: drawTrivia, cards: drawCards };
 const UNDER = { cut: 'cutaways', ep: 'episodes', who: 'characters', cast: 'characters' }; // which menu item each inner page lights up
-const NAMES = { cutaways: 'Cutaways', refs: 'References', episodes: 'Episodes', characters: 'Characters', map: 'Character map', lore: 'Deep lore', gags: 'Gag map', cast: 'Voice cast', trivia: 'Trivia', cards: 'Flashcards' };
+const NAMES = { cutaways: 'Cutaways', refs: 'References', episodes: 'Episodes', characters: 'Characters', map: 'Character map', town: 'Map of Quahog', lore: 'Deep lore', gags: 'Gag map', cast: 'Voice cast', trivia: 'Trivia', cards: 'Flashcards' };
 let view;
 const route = () => {
   let rest, sub; [view, rest, sub] = location.hash.slice(1).split('/'); if (!views[view]) view = 'explore';
@@ -624,7 +624,7 @@ const route = () => {
   document.querySelectorAll('video').forEach(v => v.pause());
   views[view](rest, sub);
   if (view === 'explore') run($('screen').querySelector('.vid'));
-  const name = view === 'ep' ? byCode(rest || '')?.title : view === 'cut' ? byCode(rest || '')?.cuts.find(c => cutSlug(c.title) === sub)?.title : view === 'who' ? person.get(rest)?.name : NAMES[view];
+  const name = view === 'ep' ? byCode(rest || '')?.title : view === 'cut' ? byCode(rest || '')?.cuts.find(c => cutSlug(c.title) === sub)?.title : view === 'who' ? person.get(rest)?.name : (view === 'town' && PLACES.find(x => x.slug === rest)?.name) || NAMES[view];
   document.title = name ? name + ' - Family Guy study guide' : 'Family Guy study guide'; scrollTo(0, 0);
 };
 history.scrollRestoration = 'manual'; // every page opens at its top

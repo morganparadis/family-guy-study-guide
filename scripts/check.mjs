@@ -51,6 +51,19 @@ for (const c of clips) { codes(c[3], c[1]); for (const n of (c[4] || '').split('
 for (const x of EP) { const k = x[0] + 'x' + x[1]; count[k] = (count[k] || 0) + 1; keys.add(k + (count[k] > 1 ? 'b' : '')); }
 for (const k in stills) if (!keys.has(k) || !(stills[k] > 0)) fail('still', k);
 if (new Set(Object.values(stills)).size !== Object.keys(stills).length) fail('two episodes share a still');
+const places = load('places.js', 'PLACES'), extra = load('places.js', 'PLACE_CLIPS'), ids = new Set([...clips, ...extra].map(c => c[1])), words = s => s.split(' ').filter(Boolean);
+if (ids.size !== clips.length + extra.length || extra.some(c => !c[2])) fail('place clips repeat a clip or lack a caption');
+const drawn = fs.readFileSync(new URL('../town-map.js', import.meta.url), 'utf8'), entries = new Set([...cuts.map(x => x[0] + 'x' + x[1] + '|' + x[2]), ...refs.map(x => x[0] + 'x' + x[1] + '|' + x[4]), ...notes.map(x => x[0] + 'x' + x[1] + '|' + x[4]), ...lore.flatMap(x => x[3].split(',').map(k => k + '|' + x[1]))]);
+for (const x of places) {
+  if (!new RegExp(`\\b${x.slug}: \\[`).test(drawn) || !new RegExp(`\\b${x.slug}: \\(\\) =>`).test(drawn)) fail('place is not on the map', x.slug);
+  if (new Set(places.map(p => p.slug)).size !== places.length) fail('two places share a name');
+  for (const m of x.rooms) {
+    for (const id of words(m.clips)) if (!ids.has(id)) fail('place clip', x.slug, id);
+    for (const k of words(m.stills)) if (!stills[k]) fail('place still', x.slug, k);
+    for (const n of m.notes) if (!entries.has(n)) fail('place entry', x.slug, n);
+  }
+}
+console.log(places.length, 'places,', places.flatMap(x => x.rooms.flatMap(m => words(m.clips))).length, 'clips on the map');
 console.log(Object.keys(stills).length, 'episode stills, none for:', [...keys].filter(k => !stills[k]).join(', '));
 console.log(notes.filter(x => x[2] === 'R').length, 'more references,', notes.filter(x => x[2] === 'L').length, 'more lore entries');
 console.log(cuts.length, 'cutaways,', lore.length, 'lore entries,', slugs.size, 'characters');
