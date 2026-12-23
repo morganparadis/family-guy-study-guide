@@ -6,7 +6,7 @@ A fan-made Family Guy encyclopedia and study app.
 
 - **Search:** describe a scene the way you remember it, and it ranks every cutaway, reference, episode, character, and lore entry by how well it fits. It runs in the browser, with no server or account
 - **Cutaways:** a catalog of cutaway gags for every season, with who set each one up and what it spoofs. Each has its own page, with the clip when there is one
-- **References:** 403 movies, shows, songs, books, and events the show has spoofed
+- **References:** 4,520 movies, shows, songs, books, and events the show has spoofed
 - **Episodes:** a guide page for each of 461 episodes, with its cutaways, references, gags, and lore, plus a quiz on that episode, watched tracking, and an episode picker
 - **Characters:** files full of lesser-known facts, with pictures from the show's verified GIPHY account
 - **Character map:** who knows whom, how they met when the show says so, and which episodes each character is in

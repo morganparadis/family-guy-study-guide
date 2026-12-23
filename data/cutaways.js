@@ -2738,6 +2738,7 @@ const CUTAWAYS_RAW = String.raw`
 21|16|Meg's musical|Peter Griffin|Meg's class puts on its own production of The Sound of Music.|The Sound of Music|school play von trapp nazis stage
 21|17|Cryptocurrency Carl|Brian Griffin|Crypto-rich Carl orders a flat black paint job for his mansion.||bitcoin money house nft tacky
 21|18|German plunger|Brian Griffin|Brian thinks about his purchase of a randy toilet plunger from Germany.||bathroom talking accent plumbing gadget
+21|19|ASPCA ad with the wrong song||An animal charity's usually heartbreaking commercial loses its effect because somebody chose completely unsuitable music for it.|ASPCA|dogs cats sad commercial shelter donate
 21|20|College gloat|Peter Griffin|A future Chris talks about his college while mingling at a party.||bragging alma mater ivy league guests
 21|20|Steve Martin's calling|Chris Griffin|Chris likens finding his purpose to Steve Martin finding his.|The Jerk|comedian rhythm dancing banjo movie
 22|1|Griffins at the Tea Party|Stewie Griffin|The Griffins' colonial relatives join the Boston Tea Party but hate to waste the tea.|Boston Tea Party|harbor ancestors revolution history ship
