@@ -37,6 +37,7 @@ Clues are also flashcards, so don't name the target in the clue. Show facts live
 
 ```
 node scripts/check.mjs
+node scripts/stamp.mjs   # run last, before every publish, so browsers load the new files
 ```
 
 ## Sources
