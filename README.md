@@ -5,6 +5,7 @@ A fan-made web app for learning Family Guy's pop culture references and trivia.
 - **References:** search 403 references by movie, show, song, episode, season, or character
 - **Flashcards:** cards you miss come back more often
 - **Trivia:** three difficulty levels, with your best scores saved
+- **Gag map:** 28 running gags, characters, and themes joined by strings to the episodes they appear in; pick a gag or an episode to follow its connections
 - **Cast:** a photo wall of 15 voice actors and their characters
 - **Episodes:** a list of 461 episodes with air dates and writers
 
@@ -37,6 +38,8 @@ node scripts/check.mjs
 ## Sources
 
 References and facts were checked against Wikipedia and the [Family Guy Wiki](https://familyguy.fandom.com) in December 2026, and the clues are original summaries. Entries marked `title` are wordplay in the episode name itself. Episode data is adapted from Wikipedia under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). This is a starting set, not every reference in the show.
+
+The gag map in `data/gags.js` lists notable appearances, not every one. It was inspired by [Recurring Developments](https://recurringdevelopments.com), which does this for *Arrested Development*. `node scripts/check-gags.mjs` checks its data.
 
 The cartoon scenes in `art.js` are original drawings. Cast photos come from Wikimedia Commons under their own licenses, with the credit for each one in `data/cast.js` and on the Cast page.
 

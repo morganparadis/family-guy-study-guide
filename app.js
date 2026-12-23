@@ -165,10 +165,93 @@ $('trivia').addEventListener('change', e => { const k = { 't-level': 'level', 't
 const drawEps = () => {
   const q = norm($('eq').value), s = $('es').value, hit = eps.filter(e => (!s || e.s === +s) && norm(e.title + ' ' + e.writer).includes(q));
   $('ecount').textContent = hit.length ? `${hit.length} episode${hit.length === 1 ? '' : 's'}` : 'No episode matches that search.';
-  $('eps').innerHTML = hit.map(e => { const n = refs.filter(r => r.ep === e).length; return `<li><b>${e.code}</b><div><a href="${link(e)}">${esc(e.title)}</a>${n ? ` <button class="lk" data-t="${esc(e.title)}">${n} reference${n === 1 ? '' : 's'}</button>` : ''}</div><span>${esc(e.writer)}</span><span>${day(e.date)}</span></li>`; }).join('');
+  $('eps').innerHTML = hit.map(e => { const n = refs.filter(r => r.ep === e).length; const m = gagCount(e); return `<li><b>${e.code}</b><div><a href="${link(e)}">${esc(e.title)}</a>${n ? ` <button class="lk" data-t="${esc(e.title)}">${n} reference${n === 1 ? '' : 's'}</button>` : ''}${m ? ` <button class="lk" data-m="${e.s}|${e.e}">${m} on the gag map</button>` : ''}</div><span>${esc(e.writer)}</span><span>${day(e.date)}</span></li>`; }).join('');
 };
 $('eq').addEventListener('input', drawEps); $('es').addEventListener('change', drawEps);
-$('eps').addEventListener('click', e => { if (e.target.dataset.t) { setSearch(e.target.dataset.t); location.hash = 'explore'; } });
+$('eps').addEventListener('click', e => { if (e.target.dataset.t) { setSearch(e.target.dataset.t); location.hash = 'explore'; } else if (e.target.dataset.m) { pick = epAt.get(e.target.dataset.m); location.hash = 'gags'; } });
+
+// ---- gag map: pick a gag to see its episodes, or an episode to see its gags ----
+const KIND = { gag: 'Gags', who: 'Characters', theme: 'Themes' };
+const gags = [];
+for (const l of GAGS_RAW.trim().split('\n')) {
+  const p = l.split('|');
+  if (l[0] === '#') gags.push({ i: gags.length, name: p[0].slice(2), kind: p[1], about: p[2], at: [] });
+  else { const [s, e] = p[0].split('x'); gags.at(-1).at.push({ ep: epAt.get(s + '|' + e), note: p[1] }); }
+}
+const gagsIn = new Map();
+for (const g of gags) for (const x of g.at) gagsIn.set(x.ep, [...(gagsIn.get(x.ep) || []), { g, note: x.note }]);
+const gagCount = ep => (gagsIn.get(ep) || []).length;
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+let pick = null; // a gag, an episode, or null for the whole web
+const pinsFor = k => `<h3 class="toon">${KIND[k]}</h3>` + gags.filter(g => g.kind === k).map(g => `<button class="pin ${k}" data-g="${g.i}">${esc(g.name)}</button>`).join('');
+$('pins-l').innerHTML = pinsFor('gag'); $('pins-r').innerHTML = pinsFor('who') + pinsFor('theme');
+const wide = Math.max(...eps.map(e => e.e));
+$('grid').style.setProperty('--n', wide);
+$('grid').innerHTML = seasons.map(s => `<b>${s}</b>` + Array.from({ length: wide }, (_, i) => { const ep = epAt.get(s + '|' + (i + 1)), n = ep ? gagCount(ep) : 0; return ep ? `<i data-e="${s}|${i + 1}" title="${esc(ep.code + ': ' + ep.title)}" class="${n > 3 ? 'n3' : n > 1 ? 'n2' : n ? 'n1' : ''}"></i>` : '<s></s>'; }).join('')).join('');
+$('gep').innerHTML = '<option value="">Choose an episode</option>' + eps.filter(gagCount).map(e => `<option value="${e.s}|${e.e}">${esc(e.code + ': ' + e.title)} (${gagCount(e)})</option>`).join('');
+const pinEl = g => document.querySelector(`[data-g="${g.i}"]`), cellEl = ep => document.querySelector(`[data-e="${ep.s}|${ep.e}"]`);
+const COLOR = { gag: '#c4161f', who: '#17529b', theme: '#14663a' };
+const drawStrings = () => {
+  const box = $('web').getBoundingClientRect(); if (!box.width) return;
+  const side = getComputedStyle($('web')).display === 'grid';
+  const line = (g, ep, w, o) => {
+    const a = pinEl(g).getBoundingClientRect(), b = cellEl(ep).getBoundingClientRect(), x2 = b.x + b.width / 2 - box.x, y2 = b.y + b.height / 2 - box.y;
+    let x1, y1, c;
+    if (side) { x1 = (a.x < b.x ? a.right : a.x) - box.x; y1 = a.y + a.height / 2 - box.y; const m = (x1 + x2) / 2; c = `${m} ${y1} ${m} ${y2}`; }
+    else { x1 = a.x + a.width / 2 - box.x; y1 = (a.y < b.y ? a.bottom : a.y) - box.y; const m = (y1 + y2) / 2; c = `${x1} ${m} ${x2} ${m}`; }
+    return `<path d="M${x1} ${y1}C${c} ${x2} ${y2}" stroke="${COLOR[g.kind]}" stroke-width="${w}" opacity="${o}"/>`;
+  };
+  let out = '';
+  if (!pick) out = gags.map(g => g.at.map(x => line(g, x.ep, 1.5, .3)).join('')).join('');
+  else if (pick.at) {
+    for (const x of pick.at) for (const o of gagsIn.get(x.ep)) if (o.g !== pick) out += line(o.g, x.ep, 1.25, .4);
+    out += pick.at.map(x => line(pick, x.ep, 3, 1)).join('');
+  } else out = (gagsIn.get(pick) || []).map(x => line(x.g, pick, 3.5, 1)).join('');
+  $('strings').setAttribute('viewBox', `0 0 ${box.width} ${box.height}`); $('strings').innerHTML = out;
+};
+const drawGags = () => {
+  const near = new Map(), on = new Set(), lit = new Set();
+  if (pick?.at) { on.add(pick); for (const x of pick.at) { lit.add(x.ep); for (const o of gagsIn.get(x.ep)) if (o.g !== pick) near.set(o.g, (near.get(o.g) || 0) + 1); } }
+  else if (pick) { lit.add(pick); for (const x of gagsIn.get(pick) || []) on.add(x.g); }
+  for (const g of gags) { const el = pinEl(g); el.classList.toggle('on', on.has(g)); el.classList.toggle('dim', !!pick && !on.has(g) && !near.has(g)); el.setAttribute('aria-pressed', pick === g); }
+  $('grid').classList.toggle('picked', !!pick);
+  $('grid').querySelectorAll('.lit').forEach(c => c.classList.remove('lit'));
+  for (const ep of lit) cellEl(ep).classList.add('lit');
+  $('gep').value = pick && !pick.at ? pick.s + '|' + pick.e : '';
+  const clear = '<button class="lk" data-clear>Show the whole map</button>';
+  if (!pick) {
+    $('gsum').innerHTML = `<p>${gags.length} gags, characters, and themes, tied to ${gagsIn.size} episodes. Pick one to follow its strings, or pick a colored square to see everything in that episode.</p>`;
+    const top = [...gagsIn].sort((a, b) => b[1].length - a[1].length).slice(0, 8);
+    $('glist').innerHTML = `<h3 class="toon sub">Episodes with the most connections</h3><ul class="refs">${top.map(([ep, l]) => `<li><h3><button class="ttl" data-e="${ep.s}|${ep.e}">${esc(ep.title)}</button></h3><p>${l.map(x => esc(x.g.name)).join(', ')}</p><p class="meta">${ep.code}, ${plural(l.length, 'connection')}</p></li>`).join('')}</ul>`;
+  } else if (pick.at) {
+    const ties = [...near].sort((a, b) => b[1] - a[1]).slice(0, 6);
+    $('gsum').innerHTML = `<p><b class="toon">${esc(pick.name)}</b> ${esc(pick.about)} ${clear}</p>`;
+    $('glist').innerHTML = (ties.length ? `<h3 class="toon sub">Shares the most episodes with</h3><div class="ties">${ties.map(([g, n]) => `<button class="pin ${g.kind}" data-g2="${g.i}">${esc(g.name)} (${n})</button>`).join('')}</div>` : '')
+      + `<h3 class="toon sub">${plural(pick.at.length, 'episode')}</h3><ul class="refs">${pick.at.map(x => { const n = gagCount(x.ep) - 1; return `<li><h3><button class="ttl" data-e="${x.ep.s}|${x.ep.e}">${esc(x.ep.title)}</button></h3><p>${esc(x.note)}.</p><p class="meta">${x.ep.code}${n ? `, ${n} more on the map` : ''}</p></li>`; }).join('')}</ul>`;
+  } else {
+    const l = gagsIn.get(pick) || [], n = refs.filter(r => r.ep === pick).length;
+    $('gsum').innerHTML = `<p><b class="toon">${esc(pick.title)}</b> ${pick.code}, with ${plural(l.length, 'connection')} on the map. ${clear}</p>`;
+    $('glist').innerHTML = `<h3 class="toon sub">In this episode</h3><ul class="refs">${l.map(x => `<li><h3><button class="ttl" data-g2="${x.g.i}">${esc(x.g.name)}</button></h3><p>${esc(x.note)}.</p><p class="meta">In ${plural(x.g.at.length, 'episode')}</p></li>`).join('')}</ul><p class="after"><a href="${link(pick)}">Read about this episode</a>${n ? ` <button class="lk" data-t="${esc(pick.title)}">See its ${plural(n, 'reference')}</button>` : ''}</p>`;
+  }
+  drawStrings();
+};
+const choose = (p, up) => { pick = p; drawGags(); if (up) { $('v-gags').scrollIntoView(); (p?.at ? pinEl(p) : $('gep')).focus({ preventScroll: true }); } };
+$('v-gags').addEventListener('click', e => {
+  const b = e.target.closest('button'), d = b?.dataset;
+  if (d?.g) choose(pick === gags[d.g] ? null : gags[d.g]);
+  else if (d?.g2) choose(gags[d.g2], true);
+  else if (d?.e) choose(epAt.get(d.e), true);
+  else if (d?.t) { setSearch(d.t); location.hash = 'explore'; }
+  else if (d && 'clear' in d) choose(null);
+  else if (e.target.closest('#grid')) {
+    // squares are small on a phone, so take the nearest colored one
+    let best, far = 24;
+    for (const c of $('grid').querySelectorAll('.n1,.n2,.n3')) { const r = c.getBoundingClientRect(), q = Math.hypot(r.x + r.width / 2 - e.clientX, r.y + r.height / 2 - e.clientY); if (q < far) { far = q; best = c; } }
+    if (best) choose(epAt.get(best.dataset.e));
+  }
+});
+$('gep').addEventListener('change', e => choose(epAt.get(e.target.value) || null));
+new ResizeObserver(drawStrings).observe($('web'));
 
 // ---- cast wall and scenery ----
 const drawCast = () => {
@@ -177,7 +260,7 @@ const drawCast = () => {
 document.querySelectorAll('[data-art]').forEach(el => { el.innerHTML = ART[el.dataset.art](); });
 
 // ---- routing and keys ----
-const views = { explore: drawRefs, cards: drawCards, trivia: drawTrivia, cast: drawCast, episodes: drawEps };
+const views = { explore: drawRefs, cards: drawCards, trivia: drawTrivia, gags: drawGags, cast: drawCast, episodes: drawEps };
 let view;
 const route = () => {
   view = location.hash.slice(1); if (!views[view]) view = 'explore';

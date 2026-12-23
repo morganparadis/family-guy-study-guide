@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Family Guy study guide</title>
-<meta name="claude:search" content="A fan-made Family Guy study app: a searchable list of pop culture references by episode, flashcards that repeat the ones you miss, a trivia quiz with difficulty levels and saved scores, a photo wall of the voice cast, and a list of every episode. Looks like a TV cartoon, with thick outlines and a living room television that plays random references. Also: cutaway gag finder, TV show quiz, fan trivia game.">
+<meta name="claude:search" content="A fan-made Family Guy study app: a searchable list of pop culture references by episode, flashcards that repeat the ones you miss, a trivia quiz with difficulty levels and saved scores, an interactive map that connects running gags, characters, and themes to the episodes they appear in, a photo wall of the voice cast, and a list of every episode. Looks like a TV cartoon, with thick outlines and a living room television that plays random references. Also: cutaway gag finder, TV show quiz, fan trivia game.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Nunito+Sans:wght@400;600;800&display=swap">
 <link rel="stylesheet" href="style.css">
@@ -12,7 +12,7 @@
 <header>
   <a class="brand" href="#explore">Family Guy study guide</a>
   <nav aria-label="Main">
-    <a href="#explore">References</a><a href="#cards">Flashcards</a><a href="#trivia">Trivia</a><a href="#cast">Cast</a><a href="#episodes">Episodes</a>
+    <a href="#explore">References</a><a href="#cards">Flashcards</a><a href="#trivia">Trivia</a><a href="#gags">Gag map</a><a href="#cast">Cast</a><a href="#episodes">Episodes</a>
   </nav>
 </header>
 <main>
@@ -48,6 +48,22 @@
   </section>
   <section id="v-cards" hidden><div class="scene" data-art="stage"></div><div class="stage" id="cards"></div></section>
   <section id="v-trivia" hidden><div class="scene" data-art="bar"></div><div class="stage" id="trivia"></div></section>
+  <section id="v-gags" hidden>
+    <div class="cork">
+      <div class="gtop"><h2>The running gag map</h2><div id="gsum" aria-live="polite"></div></div>
+      <div class="web" id="web">
+        <svg id="strings" aria-hidden="true"></svg>
+        <div class="pins" id="pins-l"></div>
+        <div class="paper"><div class="grid" id="grid" role="img" aria-label="Grid of every episode by season. Episodes with a running gag are colored in. Use the episode menu below the map to choose one."></div>
+          <p class="key"><i></i>No gag listed <i class="n1"></i>1 <i class="n2"></i>2 or 3 <i class="n3"></i>4 or more</p></div>
+        <div class="pins" id="pins-r"></div>
+      </div>
+    </div>
+    <div class="body">
+      <div class="filters"><label class="wide">Go to an episode<select id="gep"></select></label></div>
+      <div id="glist"></div>
+    </div>
+  </section>
   <section id="v-cast" hidden><div class="body"><h2>The people behind the voices</h2><ul class="wall" id="cast"></ul></div></section>
   <section id="v-episodes" hidden><div class="scene" data-art="street"></div>
     <div class="body">
@@ -65,6 +81,7 @@
 <script src="data/references.js"></script>
 <script src="data/facts.js"></script>
 <script src="data/cast.js"></script>
+<script src="data/gags.js"></script>
 <script src="art.js"></script>
 <script src="app.js"></script>
 </body>
