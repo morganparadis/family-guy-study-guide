@@ -1,15 +1,16 @@
-// The map of Quahog. The town, its streets, and its buildings are original drawings, and the layout is ours.
+// The map of Quahog. The buildings are original drawings. The ground, streets, and distances come from city.js.
 // Hover over a place for a clip; open it for everything filmed or remembered there. Data is in data/places.js.
 const drawTown = (() => {
-  // slug: [x, y of the front step, short name for the sign]
+  // slug: [x, y of the front step, name on the sign, size, street]. Spooner Street follows the show: Joe lives next door to the
+  // Griffins, Herbert is just past Joe, and Forker Lane is the cross street. The other spots are our own best guesses.
   const SPOT = {
-    mansion: [160, 205, 'Pewterschmidts'], museum: [425, 205, 'Museum'], library: [665, 190, 'Library'], cemetery: [905, 200, 'Cemetery'], zoo: [1140, 195, 'Zoo'], airport: [1420, 205, 'Airport'],
-    church: [135, 420, 'Church'], school: [400, 425, 'High school'], preschool: [660, 410, 'Preschool'], cityhall: [905, 420, 'City Hall'], court: [1160, 415, 'Courthouse'], police: [1425, 420, 'Police'],
-    herbert: [130, 645, 'Herbert'], brown: [370, 650, 'Cleveland'], griffin: [665, 660, 'The Griffins'], swanson: [955, 650, 'The Swansons'], quagmire: [1195, 645, 'Quagmire'], park: [1440, 645, 'Park'],
-    market: [150, 865, 'Stop N Shop'], mall: [405, 870, 'Mall'], pharmacy: [660, 860, 'Goldman’s'], clam: [905, 870, 'Drunken Clam'], bowling: [1155, 865, 'Bowling'], theater: [1400, 865, 'Movies'],
-    toy: [150, 1085, 'Toy factory'], brewery: [410, 1090, 'Brewery'], hospital: [670, 1085, 'Hospital'], news: [915, 1090, 'Quahog 5'], ballpark: [1165, 1085, 'Ballpark'], harbor: [1450, 1075, 'Waterfront'],
+    brown: [700, 1404, 'Cleveland', .42, 'Spooner Street'], griffin: [788, 1408, 'The Griffins', .44, 'Spooner Street'], swanson: [878, 1406, 'The Swansons', .42, 'Spooner Street'], herbert: [945, 1406, 'Herbert', .34, 'Spooner Street'], quagmire: [785, 1298, 'Quagmire', .42, 'Spooner Street'],
+    preschool: [1085, 1200, 'Preschool'], park: [1395, 1350, 'Park'], school: [1215, 1535, 'High school'], church: [1290, 1120, 'Church'], pharmacy: [1570, 1391, 'Goldman’s'], clam: [1580, 1235, 'Drunken Clam'],
+    market: [430, 1575, 'Stop N Shop'], mall: [522, 1846, 'Mall'], bowling: [880, 1790, 'Bowling'], theater: [1929, 1146, 'Movies', .45], library: [1480, 1062, 'Library', .45], cityhall: [1777, 971, 'City Hall', .45],
+    court: [1913, 1041, 'Courthouse', .45], museum: [1902, 963, 'Museum', .45], news: [1811, 1154, 'Quahog 5', .45], police: [2027, 956, 'Police', .45], ballpark: [2350, 1230, 'Ballpark'], hospital: [1980, 1410, 'Hospital'],
+    brewery: [2400, 960, 'Brewery'], toy: [2595, 985, 'Toy factory'], harbor: [2375, 1610, 'Waterfront'], mansion: [2700, 1705, 'Pewterschmidts'], airport: [2795, 432, 'Airport', .6], zoo: [1340, 660, 'Zoo'], cemetery: [1570, 670, 'Cemetery'],
   };
-  const W = 1600, H = 1180, BLUE = '#bfe6fa', DARK = '#3a2a22';
+  const BLUE = '#bfe6fa', DARK = '#3a2a22';
   const r = (x, y, w, h, f, more = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${more}/>`;
   const p = (d, f = 'none', more = '') => `<path d="${d}" fill="${f}" ${more}/>`;
   const c = (x, y, s, f, more = '') => `<circle cx="${x}" cy="${y}" r="${s}" fill="${f}" ${more}/>`;
@@ -22,12 +23,12 @@ const drawTown = (() => {
   const columns = (n, x, gap, h) => Array.from({ length: n }, (_, i) => r(x + i * gap, -h, 12, h, '#fff', 'stroke-width="3"')).join('');
   const temple = (w, h, n, f, roof) => box(w, h, f) + columns(n, -w / 2 + 12, (w - 36) / (n - 1), h) + door(0, 26, 48, DARK) + p(`M${-w / 2 - 14} ${-h}L0 ${-h - 44}L${w / 2 + 14} ${-h}z`, roof) + r(-w / 2 - 14, -8, w + 28, 10, '#e9e4d8');
   const flag = (x, y, f) => p(`M${x} ${y}v-46`) + p(`M${x} ${y - 46}h30l-8 9 8 9h-30z`, f, 'stroke-width="3"');
-  const home = (wall, roof, dr, extra = '') => r(38, -118, 16, 34, '#b5523b') + box(140, 80, wall) + lines(140, 80, 4) + p('M-82 -78L-54 -120H54L82 -78z', roof) + win(-58, -62) + win(34, -62) + door(0, 26, 46, dr) + p('M-22 -46h44l-8 -13h-28z', roof, 'stroke-width="3"') + extra;
+  const cottage = (wall, roof, dr, extra = '') => r(38, -118, 16, 34, '#b5523b') + box(140, 80, wall) + lines(140, 80, 4) + p('M-82 -78L-54 -120H54L82 -78z', roof) + win(-58, -62) + win(34, -62) + door(0, 26, 46, dr) + p('M-22 -46h44l-8 -13h-28z', roof, 'stroke-width="3"') + extra;
   const DRAW = {
     griffin: () => r(58, -168, 20, 44, '#b5523b') + box(200, 128, '#f6e7ad') + lines(200, 128, 8) + p('M-116 -126L-76 -176H76L116 -126z', '#8f4a33') + win(-80, -112, 32, 30) + win(-16, -112, 32, 30) + win(48, -112, 32, 30) + r(-86, -54, 52, 34, BLUE) + p('M-60 -54v34M-86 -37h52', 'none', 'stroke-width="2.5"') + door(6, 32, 56, '#d2161e') + c(15, -27, 2.5, '#ffd60a', 'stroke-width="2"') + p('M-22 -58h56l-11 -16h-34z', '#8f4a33') + r(44, -50, 48, 50, '#fff') + p('M44 -34h48M44 -18h48', 'none', 'stroke-width="2"'),
     quagmire: () => p('M-86 -84L70 -124V-104L-86 -66z', '#5d6b7a') + p('M-72 0V-70L60 -104V0z', '#f0a24a') + r(-60, -58, 46, 34, BLUE) + win(24, -80, 26, 30) + door(10, 26, 48, '#7a2c8f') + p('M78 0q-12 -54 2 -84', 'none', 'stroke-width="7"') + p('M80 -84q-30 -12 -38 10q18 -14 38 -10q30 -12 38 10q-18 -14 -38 -10q-4 -26 -26 -22q20 6 26 22q8 -24 26 -18q-18 4 -26 18z', '#3f8f3a', 'stroke-width="3"'),
-    swanson: () => home('#cfe0ee', '#4a5f7a', '#2a5d9f', p('M-20 0L-84 0L-20 -13z', '#d9d9d9') + p('M-84 -18L-20 -31M-84 0v-18M-52 -7v-18', 'none', 'stroke-width="3"')),
-    brown: () => home('#e9a08a', '#6b4a3a', '#2f7d4f'),
+    swanson: () => cottage('#cfe0ee', '#4a5f7a', '#2a5d9f', p('M-20 0L-84 0L-20 -13z', '#d9d9d9') + p('M-84 -18L-20 -31M-84 0v-18M-52 -7v-18', 'none', 'stroke-width="3"')),
+    brown: () => cottage('#e9a08a', '#6b4a3a', '#2f7d4f'),
     herbert: () => box(112, 66, '#d5d9b4') + lines(112, 66, 3) + p('M-68 -64L0 -112L68 -64z', '#6d5c78') + c(0, -80, 9, BLUE, 'stroke-width="3"') + win(-44, -52, 22, 24) + win(24, -52, 22, 24) + door(0, 24, 42, '#8a5a34') + p('M-78 0v-22m14 22v-22m14 22v-22M-82 -14h40M78 0v-22m-14 22v-22m-14 22v-22M82 -14h-40', 'none', 'stroke="#fff" stroke-width="9"') + p('M-78 0v-22m14 22v-22m14 22v-22M-82 -14h40M78 0v-22m-14 22v-22m-14 22v-22M82 -14h-40', 'none', 'stroke-width="2"'),
     clam: () => box(168, 86, '#9c4a34') + p('M-84 -58h168M-84 -30h168', 'none', 'stroke-width="1.5" opacity=".3"') + r(-92, -100, 184, 18, '#5e2f16') + r(-70, -62, 44, 34, '#ffd98a') + r(28, -62, 44, 34, '#ffd98a') + p('M-48 -62v34M50 -62v34', 'none', 'stroke-width="2.5"') + door(0, 32, 54, '#2f6a3f') + r(-34, -146, 68, 46, '#ffd60a') + r(-14, -136, 22, 28, '#f39a1e', 'stroke-width="3"') + p('M8 -130q13 0 13 9t-13 9', 'none', 'stroke-width="4"') + p('M-18 -134q0 -9 9 -8q6 -6 12 0q10 -2 9 8z', '#fff', 'stroke-width="3"'),
     brewery: () => r(40, -150, 22, 66, '#8a3d2a') + r(36, -156, 30, 12, '#6d2f20') + box(120, 92, '#b5523b', -34) + lines(120, 92, 0) + [0, 1].map(i => r(30 + i * 34, -104, 32, 104, '#c9d2d8') + p(`M${30 + i * 34} -104q16 -22 32 0z`, '#e8eef1')).join('') + p('M-100 -92h132v-12h-132z', '#6d2f20') + wins(3, -84, -76, 36, 24, 24) + r(-84, -40, 42, 40, DARK) + p('M-84 -27h42M-84 -14h42', 'none', 'stroke="#8b7a70" stroke-width="2"') + c(-8, -20, 13, '#c98a3c') + p('M-21 -20h26', 'none', 'stroke-width="2.5"') + c(14, -12, 12, '#c98a3c'),
@@ -55,16 +56,7 @@ const drawTown = (() => {
     cemetery: () => [[-66, 44, 40], [-14, 54, 44], [40, 42, 38]].map(([x, h, w]) => p(`M${x} 0v${-h + w / 2}a${w / 2} ${w / 2} 0 0 1 ${w} 0V0z`, '#b9bfc6') + p(`M${x + 9} ${-h + 20}h${w - 18}M${x + 9} ${-h + 29}h${w - 18}`, 'none', 'stroke-width="2.5"')).join('') + p('M-92 0q4 -60 -8 -104M-98 -62l-22 -22M-96 -44l26 -24M-100 -104l-12 -20M-100 -100l14 -22', 'none', 'stroke="#5e4a3a" stroke-width="7"') + p('M-116 0h232', 'none', 'stroke="#3f8f3a" stroke-width="8"'),
     harbor: () => r(-128, -26, 150, 14, '#b57a45') + p('M-112 -12v34M-72 -12v34M-32 -12v34M8 -12v34', 'none', 'stroke-width="7"') + p('M-92 -26v-66', 'none') + p('M-132 -84q40 -44 80 0z', '#d2161e') + p('M-106 -86q2 -18 14 -21q12 3 14 21z', '#fff', 'stroke-width="3"') + p('M34 -8h88l-16 32h-58z', '#fff') + p('M38 0h80', 'none', 'stroke="#d2161e" stroke-width="7"') + p('M76 -8v-104') + p('M82 -106q38 40 40 88h-40zM70 -92q-26 36 -30 74h30z', '#ffd60a'),
   };
-  // streets run below each row, with cross streets between the columns
-  const roads = ['M-20 262Q400 250 800 246T1620 262', 'M-20 482Q420 474 820 470T1620 484', 'M-20 712Q420 704 820 710T1620 708', 'M-20 930Q420 920 820 922T1620 930', 'M-20 1146Q420 1136 820 1140T1330 1146', 'M286 262V1140', 'M536 254V1138', 'M784 246V1140', 'M1038 250V1142', 'M1296 254V930'];
-  const tree = (x, y, s = 1, pine) => `<g transform="translate(${x} ${y}) scale(${s})">${r(-5, -20, 10, 20, '#7a4a28', 'stroke-width="3"')}${pine ? p('M-24 -16L0 -72L24 -16z', '#2f7d4f', 'stroke-width="3.5"') : p('M-24 -22q-10 -24 12 -30q10 -20 28 -6q22 6 10 32q-22 16 -50 4z', '#4fa53f', 'stroke-width="3.5"')}</g>`;
-  const ground = () => r(0, 0, W, H, '#a9dc74', 'stroke="none"')
-    + p('M0 0H1600V74Q1300 40 1090 76T640 62T250 84T0 66z', '#8fcdf0', 'stroke="none"') + p('M0 78Q160 10 320 72Q470 20 640 66Q800 16 980 70Q1150 24 1320 66Q1470 30 1600 72V110H0z', '#86c258', 'stroke-width="3"') + r(0, 98, W, 40, '#a9dc74', 'stroke="none"')
-    + p('M1600 960Q1540 990 1480 1010T1370 1060Q1310 1100 1330 1190H1600z', '#f5dfa0') + p('M1600 1000Q1540 1040 1470 1066T1392 1110Q1372 1140 1376 1190H1600z', '#55b4e6') + p('M1450 1150q14 -10 28 0t28 0M1530 1126q12 -9 24 0t24 0M1500 1172q12 -9 24 0t24 0', 'none', 'stroke="#fff" stroke-width="4"')
-    + roads.map(d => p(d, 'none', 'stroke-width="36"')).join('') + roads.map(d => p(d, 'none', 'stroke="#7d838e" stroke-width="29"')).join('') + roads.map(d => p(d, 'none', 'stroke="#ffe066" stroke-width="3" stroke-dasharray="18 18"')).join('')
-    + [[290, 150, .6, 1], [548, 150, .7, 1], [784, 178, .8], [1022, 140, .6, 1], [1262, 176, .8], [1580, 330, .9, 1], [252, 380, .7], [546, 372, .7, 1], [1040, 344, .6], [1290, 350, .6], [250, 606, .9], [490, 560, .7, 1], [826, 612, .9], [1082, 606, .8, 1], [1546, 560, .8], [1576, 616, .8, 1], [272, 790, .6, 1], [534, 822, .6], [782, 824, .7, 1], [1030, 812, .7], [1278, 800, .6, 1], [1550, 850, 1], [1510, 880, .7, 1], [276, 1040, .8], [536, 1036, .7, 1], [796, 1044, .7], [1038, 1040, .7, 1], [1318, 1010, .8]].map(a => tree(...a)).join('');
-
-  let app, root, clips, places, tip, over = '';
+  let app, root, clips, places, tip, over = '', city, home = 'griffin', cam;
   const words = s => s.split(' ').filter(Boolean);
   const read = () => {
     clips = new Map([...PLACE_CLIPS, ...CLIPS].map(c => [c[1], c]));
@@ -78,27 +70,104 @@ const drawTown = (() => {
   const sum = (x, k) => x.rooms.reduce((n, m) => n + m[k].length, 0);
   const has = x => [sum(x, 'clips') && app.plural(sum(x, 'clips'), 'clip'), sum(x, 'stills') && app.plural(sum(x, 'stills'), 'picture'), sum(x, 'notes') && (sum(x, 'notes') === 1 ? '1 story' : sum(x, 'notes') + ' stories')].filter(Boolean).join(', ');
 
+  const FIRST = 'griffin clam brewery school hospital airport mansion zoo harbor mall ballpark church market cityhall cemetery bowling toy preschool park pharmacy news police theater museum library court quagmire brown swanson herbert'.split(' '); // whose sign wins when two would overlap
+  const JUMP = { town: ['Whole town'], spooner: ['Spooner Street', 845, 1345, 620], downtown: ['Downtown', 1780, 1030, 900], shore: ['Waterfront', 2520, 1500, 1150] };
+  const signs = new Map(), size = slug => SPOT[slug][3] || .55;
   const building = x => {
-    const [px, py, name] = SPOT[x.slug], n = sum(x, 'clips'), w = name.length * 11.2 + 26, tag = n ? 26 + String(n).length * 12 : 0, left = -(w + tag) / 2;
-    return `<a href="#town/${x.slug}" class="tm-b" data-slug="${x.slug}" aria-label="${app.esc(x.name)}: ${has(x)}" transform="translate(${px} ${py})"><g class="tm-in">${DRAW[x.slug]()}</g>
-      <g class="tm-sign">${r(left, 8, w + tag, 34, '#fff')}<text x="${left + w / 2}" y="32">${app.esc(name)}</text>${n ? r(left + w, 8, tag, 34, '#d2161e') + p(`M${left + w + 8} 18v14l11 -7z`, '#fff', 'stroke="none"') + `<text x="${left + w + tag / 2 + 7}" y="32" class="tm-n">${n}</text>` : ''}</g></a>`;
+    const [px, py, name] = SPOT[x.slug], n = sum(x, 'clips'), w = name.length * 11.2 + 26, tag = n ? 26 + String(n).length * 12 : 0, left = -(w + tag) / 2; signs.set(x.slug, w + tag);
+    return `<a href="#town/${x.slug}" class="tm-b" data-slug="${x.slug}" aria-label="${app.esc(x.name)}: ${has(x)}" transform="translate(${px} ${py})"><g transform="scale(${size(x.slug)})"><g class="tm-in">${DRAW[x.slug]()}</g></g>
+      <g class="tm-sign">${r(left, 6, w + tag, 34, '#fff')}<text x="${left + w / 2}" y="30">${app.esc(name)}</text>${n ? r(left + w, 6, tag, 34, '#d2161e') + p(`M${left + w + 8} 16v14l11 -7z`, '#fff', 'stroke="none"') + `<text x="${left + w + tag / 2 + 7}" y="30" class="tm-n">${n}</text>` : ''}</g></a>`;
+  };
+  const far = n => n < .1 ? 'under a tenth of a mile' : n.toFixed(1) + (n.toFixed(1) === '1.0' ? ' mile' : ' miles');
+  const near = slug => { // how far a place is from the chosen starting point
+    if (slug === home) return 'You are measuring from here';
+    if (SPOT[slug][4] && SPOT[slug][4] === SPOT[home][4]) return `Also on ${SPOT[slug][4]}, a short walk from ${named(home)}`;
+    const t = city.trip(home, slug), m = Math.round(t.minutes); return `${far(t.miles)[0].toUpperCase() + far(t.miles).slice(1)} from ${named(home)}, about ${m} minute${m === 1 ? '' : 's'} by car`;
+  };
+  const named = slug => { const n = places.get(slug).name; return /^The /.test(n) ? 't' + n.slice(1) : n; };
+
+  const drawList = () => {
+    const rows = [...places.values()].map(x => [x, x.slug === home ? 0 : city.trip(home, x.slug).miles]).sort((a, b) => a[1] - b[1]);
+    root.querySelector('.tm-list').innerHTML = rows.map(([x]) => `<li><a href="#town/${x.slug}">${app.esc(x.name)}</a><span>${app.esc(near(x.slug))}</span><span>${has(x)}</span></li>`).join('');
+    root.querySelector('.tm-far').textContent = `Nearest to ${named(home)} first`;
   };
   const drawMap = () => {
-    const list = [...places.values()].sort((a, b) => Math.round(SPOT[a.slug][1] / 215) - Math.round(SPOT[b.slug][1] / 215) || SPOT[a.slug][0] - SPOT[b.slug][0]); // row by row, left to right
-    root.innerHTML = `<div class="top"><h1>The town of Quahog</h1><p>Open a place for its clips, pictures, and stories. With a mouse, point at one for a quick clip.</p></div>
-      <div class="tm-scroll" tabindex="0" role="region" aria-label="Map of Quahog"><div class="tm-map"><svg viewBox="0 0 ${W} ${H}" role="group" aria-label="${places.size} places in Quahog"><g stroke="#16161d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><g aria-hidden="true">${ground()}</g>${list.map(building).join('')}</g></svg><div class="tm-tip" hidden></div></div></div>
-      <div class="body"><h2>All ${places.size} places</h2><ul class="tm-list">${[...places.values()].sort((a, b) => sum(b, 'clips') - sum(a, 'clips') || a.name.localeCompare(b.name)).map(x => `<li><a href="#town/${x.slug}">${app.esc(x.name)}</a><span>${has(x)}</span></li>`).join('')}</ul><p class="via sec">This map is our own drawing. The show moves things around too often for one true layout.</p></div>`;
-    tip = root.querySelector('.tm-tip'); over = '';
-    const scroll = root.querySelector('.tm-scroll'); scroll.scrollLeft = (scroll.scrollWidth * SPOT.griffin[0] / W) - scroll.clientWidth / 2; // start on Spooner Street
+    city ||= makeCity(SPOT);
+    const list = [...places.values()].sort((a, b) => SPOT[a.slug][1] - SPOT[b.slug][1]), road = n => city.roads.find(x => x.name === n).d;
+    const street = (name, id, at) => `<path id="${id}" d="${road(name)}" fill="none" stroke="none"/><text class="tm-street" dy="4"><textPath href="#${id}" startOffset="${at}">${name}</textPath></text>`;
+    root.innerHTML = `<div class="top"><h1>The town of Quahog</h1><div class="tm-tools"><label>Measure distances from<select id="tm-home">${[...places.values()].sort((a, b) => a.name.localeCompare(b.name)).map(x => `<option value="${x.slug}"${x.slug === home ? ' selected' : ''}>${app.esc(x.name)}</option>`).join('')}</select></label><div class="tm-jump" role="group" aria-label="Go to an area">${Object.entries(JUMP).map(([k, [n]]) => `<button class="btn" data-jump="${k}">${n}</button>`).join('')}</div></div></div>
+      <div class="tm-city" tabindex="0" role="region" aria-label="Map of Quahog. Drag to move, or use the arrow keys. Plus and minus zoom."><svg role="group" aria-label="${places.size} places in Quahog"><g stroke="#16161d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><g aria-hidden="true">${city.ground}
+        ${street('Spooner Street', 'tm-spooner', '58%')}${street('Forker Lane', 'tm-forker', '56%')}${street('MacFar Lane', 'tm-macfar', '10%')}<g class="tm-area"><text x="2960" y="1240">The bay</text><text x="705" y="600">Lake</text></g><g class="tm-exit" transform="translate(2850 205)"><g>${r(-88, -24, 176, 44, '#17632c')}<text y="6">Providence ▸</text></g></g><path class="tm-route" fill="none"/></g>${list.map(building).join('')}</g></svg>
+        <div class="tm-zoom"><button data-zoom="1.5" aria-label="Zoom in">+</button><button data-zoom="0.667" aria-label="Zoom out">−</button></div><div class="tm-scale" aria-hidden="true"><b></b><i></i></div><div class="tm-north" aria-hidden="true"><i></i>N</div><div class="tm-tip" hidden></div></div>
+      <div class="body"><h2>All ${places.size} places</h2><p class="tm-far"></p><ul class="tm-list"></ul>
+      <h2 class="sec">How we placed things</h2><ul class="facts"><li><p>The Providence skyline behind the Griffin house puts Quahog west of that city, so Providence is off to the east here.</p></li><li><p>Joe lives next door to the Griffins. Herbert is at 35 Spooner Street, just past Joe. Forker Lane is the cross street, and a map in the show has a MacFar Lane close by.</p></li><li><p>The show has never kept to one layout, so everything else is our own best guess, including every distance. The map uses one scale throughout, but the buildings are drawn larger than life so you can see them.</p></li></ul></div>`;
+    tip = root.querySelector('.tm-tip'); over = ''; drawList(); watchMap(root.querySelector('.tm-city'));
   };
-  const hide = () => { over = ''; if (tip) { tip.hidden = true; tip.innerHTML = ''; } };
+
+  // ---- moving around ----
+  let pane, svg, move = 0;
+  const limits = () => { const a = pane.clientWidth / pane.clientHeight; return { a, max: Math.min(city.W, city.H * a), min: 330 * Math.min(1, pane.clientWidth / 700) }; };
+  const look = c => {
+    const { a, max, min } = limits(), w = Math.max(min, Math.min(max, c.w)), h = w / a, x = Math.max(0, Math.min(city.W - w, c.cx - w / 2)), y = Math.max(0, Math.min(city.H - h, c.cy - h / 2));
+    cam = { cx: x + w / 2, cy: y + h / 2, w }; const k = pane.clientWidth / w, s = (pane.clientWidth < 700 ? 13 : 15) / 21 / k;
+    svg.setAttribute('viewBox', `${x} ${y} ${w} ${h}`); svg.style.setProperty('--s', s); svg.style.setProperty('--px', 1 / k); pane.classList.toggle('close', k > .85);
+    const kept = []; for (const slug of FIRST) { // hide signs that would sit on top of a more important one
+      const [px, py] = SPOT[slug], W2 = signs.get(slug) * s / 2 + 3 / k, q = [px - W2, py + 4 * s, px + W2, py + 42 * s], hit = kept.some(o => q[0] < o[2] && q[2] > o[0] && q[1] < o[3] && q[3] > o[1]) || FIRST.some(o => { const [x, y] = SPOT[o], z = size(o); return o !== slug && q[0] < x + 72 * z && q[2] > x - 72 * z && q[1] < y - 4 && q[3] > y - 120 * z; });
+      if (!hit) kept.push(q); svg.querySelector(`[data-slug="${slug}"]`).classList.toggle('quiet', hit);
+    }
+    const mile = [2, 1, .5, .25, .1].find(m => m * city.MILE * k < 190) || .1; pane.querySelector('.tm-scale b').textContent = { 2: '2 miles', 1: '1 mile', .5: 'Half a mile', .25: 'Quarter mile', .1: '500 feet' }[mile];
+    pane.querySelector('.tm-scale i').style.width = (mile === .1 ? 500 / 5280 : mile) * city.MILE * k + 'px';
+  };
+  const fly = c => {
+    hide(); cancelAnimationFrame(move); if (app.calm.matches) return look(c);
+    const { max, min } = limits(), a = cam, b = { ...c, w: Math.max(min, Math.min(max, c.w)) }, t0 = performance.now();
+    const step = t => { const n = Math.min(1, (t - t0) / 420), e = 1 - (1 - n) ** 3; look({ cx: a.cx + (b.cx - a.cx) * e, cy: a.cy + (b.cy - a.cy) * e, w: a.w * (b.w / a.w) ** e }); if (n < 1) move = requestAnimationFrame(step); }; move = requestAnimationFrame(step);
+  };
+  const zoom = (by, px = pane.clientWidth / 2, py = pane.clientHeight / 2, now) => { // keeps the spot under the pointer in place
+    const { max, min } = limits(), w = Math.max(min, Math.min(max, cam.w / by)), k = cam.w / pane.clientWidth, dx = (px - pane.clientWidth / 2) * k, dy = (py - pane.clientHeight / 2) * k, f = 1 - w / cam.w;
+    (now ? look : fly)({ cx: cam.cx + dx * f, cy: cam.cy + dy * f, w });
+  };
+  const at = e => { const b = pane.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+  const watchMap = el => {
+    pane = el; svg = el.querySelector('svg'); const down = new Map(); let gone = 0, gap = 0;
+    look(cam || (pane.clientWidth < 700 ? { cx: 1000, cy: 1300, w: 900 } : { cx: 1600, cy: 1080, w: 9999 }));
+    new ResizeObserver(() => { if (el.isConnected && el.clientWidth) { hide(); look(cam); } }).observe(el);
+    svg.addEventListener('pointerdown', e => { if (e.button) return; if (!down.size) gone = 0; down.set(e.pointerId, at(e)); gap = 0; });
+    svg.addEventListener('pointermove', e => {
+      const was = down.get(e.pointerId); if (!was) return; const now = at(e), k = cam.w / pane.clientWidth;
+      if (down.size === 1) { gone += Math.hypot(now[0] - was[0], now[1] - was[1]); if (gone > 6 && !svg.hasPointerCapture(e.pointerId)) { svg.setPointerCapture(e.pointerId); el.classList.add('held'); hide(); } if (gone > 6) { cancelAnimationFrame(move); look({ ...cam, cx: cam.cx - (now[0] - was[0]) * k, cy: cam.cy - (now[1] - was[1]) * k }); } down.set(e.pointerId, now); }
+      else { down.set(e.pointerId, now); const [a, b] = [...down.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (gap) zoom(d / gap, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, true); gap = d; gone = 99; }
+    });
+    const up = e => { down.delete(e.pointerId); gap = 0; if (!down.size) el.classList.remove('held'); };
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(n => svg.addEventListener(n, up));
+    svg.addEventListener('click', e => { if (gone > 6) { e.preventDefault(); e.stopPropagation(); } }, true);
+    svg.addEventListener('dragstart', e => e.preventDefault());
+    svg.addEventListener('dblclick', e => { if (!e.target.closest('.tm-b')) zoom(1.8, ...at(e)); });
+    el.addEventListener('wheel', e => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); zoom(Math.exp(-e.deltaY / 240), ...at(e), true); }, { passive: false });
+    el.addEventListener('keydown', e => {
+      const n = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (n) { e.preventDefault(); fly({ ...cam, cx: cam.cx + n[0] * cam.w / 5, cy: cam.cy + n[1] * cam.w / 7 }); } else if (e.key === '+' || e.key === '=') zoom(1.5); else if (e.key === '-') zoom(.667);
+    });
+    el.querySelector('.tm-zoom').onclick = e => { const b = e.target.closest('button'); if (b) zoom(+b.dataset.zoom); };
+    root.querySelector('.tm-jump').onclick = e => { const j = JUMP[e.target.closest('button')?.dataset.jump]; if (j) fly(j[1] ? { cx: j[1], cy: j[2], w: j[3] * Math.min(1, Math.max(.6, pane.clientWidth / 1100)) } : { cx: 1600, cy: 1080, w: 9999 }); };
+    root.querySelector('#tm-home').onchange = e => { home = e.target.value; hide(); drawList(); };
+  };
+
+  const hide = () => { over = ''; root?.querySelector('.tm-route')?.removeAttribute('d'); if (tip) { tip.hidden = true; tip.innerHTML = ''; } };
   const peek = a => {
-    const slug = a.dataset.slug; if (slug === over) return; over = slug;
+    const slug = a.dataset.slug; if (slug === over || pane.classList.contains('held')) return; over = slug;
     const x = places.get(slug), all = x.rooms.flatMap(m => m.clips), c = all[Math.floor(Math.random() * all.length)], ep = x.rooms.flatMap(m => m.stills)[0], [px, py] = SPOT[slug];
-    tip.innerHTML = `${c ? app.reel(c) : ep ? `<div class="clip">${app.scene(ep)}</div>` : ''}<div><b>${app.esc(x.name)}</b><p>${c ? app.esc(c[2]) + '.' : app.esc(x.say)}</p><p class="tm-has">${has(x)}</p></div>`;
+    if (slug === home) root.querySelector('.tm-route').removeAttribute('d'); else root.querySelector('.tm-route').setAttribute('d', city.trip(home, slug).line);
+    if (!a.matches(':focus')) a.parentNode.append(a); // in front of its neighbors
+    if (pane.clientWidth < 700) return;
+    tip.innerHTML = `${c ? app.reel(c) : ep ? `<div class="clip">${app.scene(ep)}</div>` : ''}<div><b>${app.esc(x.name)}</b><p class="tm-has">${app.esc(near(slug))}</p><p>${c ? app.esc(c[2]) + '.' : app.esc(x.say)}</p><p>${has(x)}</p></div>`;
     tip.hidden = false; if (c) app.run(tip.querySelector('.vid'));
-    const k = tip.parentElement.clientWidth / W, gap = 128 * k, right = px < W / 2, h = tip.offsetHeight, room = tip.parentElement.clientHeight;
-    tip.style.left = (right ? px * k + gap : px * k - gap - tip.offsetWidth) + 'px'; tip.style.top = Math.max(8, Math.min(room - h - 8, (py - 70) * k - h / 2)) + 'px';
+    const k = pane.clientWidth / cam.w, h = pane.clientHeight, sx = (px - cam.cx) * k + pane.clientWidth / 2, sy = (py - cam.cy) * k + h / 2, gap = Math.max(118 * size(slug) * k, signs.get(slug) * .36) + 16, away = SPOT[home][0] < px, right = away ? sx + gap + tip.offsetWidth < pane.clientWidth - 8 : sx - gap - tip.offsetWidth < 8; // beside the route, not over it
+    tip.style.left = Math.max(8, Math.min(pane.clientWidth - tip.offsetWidth - 8, right ? sx + gap : sx - gap - tip.offsetWidth)) + 'px'; tip.style.top = Math.max(8, Math.min(h - tip.offsetHeight - 8, sy - 40 * k - tip.offsetHeight / 2)) + 'px';
+  };
+  const reach = a => { // brings a place picked by keyboard into view
+    const [x, y] = SPOT[a.dataset.slug], w = cam.w / 2 * .85, h = w * pane.clientHeight / pane.clientWidth; pane.scrollTo(0, 0);
+    if (Math.abs(x - cam.cx) > w || Math.abs(y - cam.cy) > h) look({ ...cam, cx: x, cy: y });
   };
 
   const drawPlace = (slug, sub) => {
@@ -117,9 +186,9 @@ const drawTown = (() => {
       if (m.clips.length) watch(0);
     };
     const watch = n => {
-      const c = room.clips[n], ep = c[3] && app.byCode(c[3]), box = out.querySelector('.tm-play'); box.innerHTML = app.reel(c);
+      const c = room.clips[n], ep = c[3] && app.byCode(c[3]), pane = out.querySelector('.tm-play'); pane.innerHTML = app.reel(c);
       out.querySelector('.tm-cap').innerHTML = `${app.esc(c[2])}.${ep ? ` <a href="${app.epHref(ep)}">${app.esc(app.code(ep))}: ${app.esc(ep.title)}</a>` : ''}`;
-      out.querySelectorAll('[data-n]').forEach(b => b.toggleAttribute('aria-current', +b.dataset.n === n)); app.run(box.querySelector('.vid'));
+      out.querySelectorAll('[data-n]').forEach(b => b.toggleAttribute('aria-current', +b.dataset.n === n)); app.run(pane.querySelector('.vid'));
     };
     root.querySelector('.body').onclick = e => {
       const b = e.target.closest('[data-n]'), t = e.target.closest('[data-room]');
@@ -133,8 +202,8 @@ const drawTown = (() => {
     read(); root = document.getElementById('v-town');
     root.addEventListener('pointerover', e => { if (e.pointerType !== 'mouse') return; const a = e.target.closest('.tm-b'); if (a) peek(a); else if (over) hide(); });
     root.addEventListener('pointerleave', hide);
-    root.addEventListener('focusin', e => { const a = e.target.closest('.tm-b'); if (a?.matches(':focus-visible')) peek(a); else if (over) hide(); });
+    root.addEventListener('focusin', e => { const a = e.target.closest('.tm-b'); if (a?.matches(':focus-visible')) { if (over !== a.dataset.slug) { reach(a); peek(a); } } else if (over) hide(); });
     addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
   };
-  return (slug, sub, tools) => { if (!app) { app = tools; start(); } tip = null; if (places.has(slug)) drawPlace(slug, sub); else drawMap(); };
+  return (slug, sub, tools) => { if (!app) { app = tools; start(); } tip = pane = null; if (places.has(slug)) drawPlace(slug, sub); else drawMap(); };
 })();
