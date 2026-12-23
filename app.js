@@ -7,7 +7,9 @@ const uniq = a => [...new Set(a)];
 
 // ---- data ----
 const eps = EPISODES.map(([s, e, title, date, writer, wiki]) => ({ s, e, title, date, writer, wiki, code: e ? `S${s} E${e}` : `S${s} special` }));
-const epAt = new Map(eps.filter(x => x.e).map(x => [x.s + '|' + x.e, x]));
+// specials have no episode number, so they are keyed 0 and 0b
+const epAt = new Map();
+for (const x of eps) { x.n = epAt.has(x.s + '|' + x.e) ? x.e + 'b' : String(x.e); epAt.set(x.s + '|' + x.n, x); }
 const WHO = ['Peter', 'Lois', 'Stewie', 'Brian', 'Chris', 'Meg', 'Quagmire', 'Cleveland', 'Joe', 'Mayor West', 'Carter'];
 // extra search words, so a franchise name finds its sequels
 const ALSO = { 'Return of the Jedi': 'Star Wars', 'The Empire Strikes Back': 'Star Wars', 'Raiders of the Lost Ark': 'Indiana Jones', 'Friday the 13th': 'Jason', 'Watergate': 'Deep Throat' };
@@ -30,36 +32,6 @@ const day = d => new Date(d + 'T12:00').toLocaleDateString('en-US', { month: 'sh
 const KEY = 'fg-study-v1';
 const store = Object.assign({ box: {}, best: {}, deck: 'all', level: '2', len: '10', range: '', card: null, quiz: null }, (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } })());
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch {} };
-
-// ---- references ----
-const f = { q: '', type: '', season: '', who: '', how: '' };
-let shown = 30;
-const options = (el, first, list) => { el.innerHTML = `<option value="">${first}</option>` + list.map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join(''); };
-options($('f-type'), 'All types', uniq(refs.map(r => r.type)).sort().map(t => [t, t]));
-options($('f-season'), 'All seasons', uniq(refs.map(r => r.s)).sort((a, b) => a - b).map(s => [s, 'Season ' + s]));
-options($('f-who'), 'Anyone', WHO.map(w => [w, w]));
-options($('es'), 'All seasons', seasons.map(s => [s, 'Season ' + s]));
-
-const drawRefs = () => {
-  const words = norm(f.q).split(/\s+/).filter(Boolean);
-  const hit = refs.filter(r => (!f.type || r.type === f.type) && (!f.season || r.s === +f.season) && (!f.how || r.how === f.how) && (!f.who || r.who.includes(f.who)) && words.every(w => r.hay.includes(w)));
-  $('count').textContent = hit.length ? `${hit.length} reference${hit.length === 1 ? '' : 's'}` : 'Nothing matches yet. Try a shorter search or clear a filter.';
-  $('refs').innerHTML = hit.slice(0, shown).map(r => `<li><h3>${esc(r.target)}</h3><p>${esc(r.clue)}</p><p class="meta">${esc(r.type)}, ${HOW[r.how].toLowerCase()}. <a href="${link(r.ep)}">${esc(r.ep.title)}</a>, ${r.ep.code}</p></li>`).join('');
-  $('more').hidden = hit.length <= shown;
-};
-const setSearch = q => { Object.assign(f, { q, type: '', season: '', who: '', how: '' }); $('q').value = q; for (const k of ['type', 'season', 'who', 'how']) $('f-' + k).value = ''; shown = 30; drawRefs(); };
-$('q').addEventListener('input', e => { f.q = e.target.value; shown = 30; drawRefs(); });
-for (const k of ['type', 'season', 'who', 'how']) $('f-' + k).addEventListener('change', e => { f[k] = e.target.value; shown = 30; drawRefs(); });
-$('more').addEventListener('click', () => { shown += 30; drawRefs(); });
-$('quick').innerHTML = ['Star Wars', 'Shining', 'Simpsons', 'Back to the Future'].map(t => `<button>${t}</button>`).join('');
-$('quick').addEventListener('click', e => { if (e.target.matches('button')) { setSearch(e.target.textContent); $('count').scrollIntoView({ block: 'center' }); } });
-
-let turn = 0, last;
-const tune = () => {
-  let r; do r = refs[Math.floor(Math.random() * refs.length)]; while (r === last); last = r;
-  $('screen').innerHTML = `<small>${r.ep.code}: ${esc(r.ep.title)}</small><b>${esc(r.target)}</b><span>${esc(r.clue)}</span>`;
-};
-$('channel').addEventListener('click', () => { $('channel').style.transform = `rotate(${turn += 45}deg)`; tune(); });
 
 // ---- flashcards: five boxes, missed cards go back to box 0 ----
 const deckOf = { all: () => [...cards.values()], refs: () => [...cards.values()].filter(c => c.id[0] === 'r'), facts: () => [...cards.values()].filter(c => c.id[0] === 'f'), cast: () => [...cards.values()].filter(c => c.id[0] === 'c') };
@@ -119,6 +91,8 @@ const hardMakers = {
   scene: r => { const has = new Set(refs.filter(o => related(o.target, r.target)).map(o => o.ep)); return { q: `Which episode is this from? ${r.clue}`, a: r.ep.title, opts: shuffle([r.ep.title, ...uniq(near(aired.filter(e => e !== r.ep && !has.has(e)), r.ep).map(e => e.title)).slice(0, 3)]), extra: `It refers to ${r.target}. ${r.ep.code}.` }; },
   // wrong answers are other episodes with the same gag
   gag: ({ g, x }) => ({ q: `${g.name}: ${x.note}. Which episode is it?`, a: x.ep.title, opts: shuffle([x.ep.title, ...shuffle(g.at.filter(o => o !== x)).slice(0, 3).map(o => o.ep.title)]), extra: `${x.ep.code}.` }),
+  // only cutaways with enough detail to point at one episode
+  cut: c => ({ q: `Which episode has this cutaway? ${c.text}`, a: c.ep.title, opts: shuffle([c.ep.title, ...uniq(near(aired.filter(e => e !== c.ep), c.ep).map(e => e.title)).slice(0, 3)]), extra: `${c.title}. ${c.ep.code}.` }),
   writer: ep => ({ q: `Who wrote "${ep.title}"?`, a: ep.writer, opts: shuffle([ep.writer, ...uniq(near(aired.filter(e => e.writer && !shares(e.writer, ep.writer)), ep).map(e => e.writer)).slice(0, 3)]), extra: `${ep.code}, first aired ${day(ep.date)}.` }),
   first: ep => { const l = [ep, ...shuffle(aired.filter(e => e.s === ep.s && e.date > ep.date)).slice(0, 3)]; return { q: `Season ${ep.s}: which of these episodes aired first?`, a: ep.title, opts: shuffle(l.map(e => e.title)), extra: `It first aired ${day(ep.date)}.` }; }
 };
@@ -144,7 +118,7 @@ const buildHard = () => {
     rest.forEach(add);
   } else {
     mine.slice(0, Math.round(n * .5)).forEach(x => add(factQ(x)));
-    const E = shuffle(aired.filter(e => ok(e.s))), kinds = [notes.map(hardMakers.gag), pool.map(hardMakers.scene), E.filter(e => e.writer).map(hardMakers.writer), E.map(hardMakers.first)];
+    const E = shuffle(aired.filter(e => ok(e.s))), kinds = [shuffle(cuts.filter(c => ok(c.ep.s) && c.ref && c.text.length > 95 && !norm(c.text).includes(norm(c.ep.title)))).slice(0, n).map(hardMakers.cut), notes.map(hardMakers.gag), pool.map(hardMakers.scene), E.filter(e => e.writer).map(hardMakers.writer), E.map(hardMakers.first)];
     for (let i = 0; i < n; i++) for (const k of kinds) if (k[i]) add(k[i]);
   }
   return shuffle(out);
@@ -205,14 +179,189 @@ $('trivia').addEventListener('click', e => {
 $('trivia').addEventListener('submit', e => { e.preventDefault(); const t = $('guess').value.trim(); if (t) guess(t); else $('guess').focus(); });
 $('trivia').addEventListener('change', e => { const k = { 't-level': 'level', 't-len': 'len', 't-range': 'range' }[e.target.id]; if (k) { store[k] = e.target.value; save(); drawTrivia(); $(e.target.id).focus(); } });
 
+// ---- cutaways, lore, and characters ----
+const plural = (n, w) => `${n.toLocaleString('en-US')} ${w}${n === 1 ? '' : 's'}`;
+const code = ep => ep.code;
+const epHref = ep => `#ep/${ep.s}x${ep.n}`;
+const byCode = c => epAt.get(c.trim().replace('x', '|'));
+eps.forEach(e => { e.cuts = []; e.lore = []; e.refs = []; });
+SUMMARIES_RAW.trim().split('\n').forEach((l, i) => { [eps[i].about, eps[i].words] = l.split('|'); });
+const cuts = CUTAWAYS_RAW.trim().split('\n').map(l => {
+  const [s, e, title, by, text, ref, words] = l.split('|'), ep = epAt.get(s + '|' + e);
+  const c = { ep, title, by: by ? by.split(', ') : [], text, ref, words }; ep.cuts.push(c); return c;
+});
+refs.forEach(r => r.ep.refs.push(r));
+const lore = LORE_RAW.trim().split('\n').map(l => { const [cat, title, text, codes] = l.split('|'), x = { cat, title, text, eps: codes ? codes.split(',').map(byCode) : [] }; x.eps.forEach(e => e.lore.push(x)); return x; });
+const people = [];
+for (const l of CHARACTERS_RAW.trim().split('\n')) {
+  if (l[0] === '#') { const [slug, name, full, role, voice, first] = l.slice(2).split('|'); people.push({ slug, name, full, role, voice, first: first && byCode(first), facts: [] }); }
+  else if (l[0] === '>') people.at(-1).about = l.slice(2);
+  else { const [text, codes] = l.slice(2).split('|'); people.at(-1).facts.push({ text, eps: codes ? codes.split(',').map(byCode) : [] }); }
+}
+const person = new Map(people.map(p => [p.slug, p]));
+const byName = new Map(people.map(p => [p.name, p]));
+const whoLink = n => byName.has(n) ? `<a href="#who/${byName.get(n).slug}">${esc(n)}</a>` : esc(n);
+const epLinks = l => l.map(e => `<a href="${epHref(e)}">${esc(e.title)}</a>`).join(', ');
+const num = n => n.toLocaleString('en-US');
+
+// ---- clips play in GIPHY's own player; people who ask for less motion choose when ----
+const calm = matchMedia('(prefers-reduced-motion:reduce)');
+const frame = (id, alt) => `<span aria-hidden="true">Loading clip</span><iframe src="https://giphy.com/embed/${id}" title="${esc(alt)}" loading="lazy" allowfullscreen></iframe>`;
+// a full player per face is slow, so the grid uses GIPHY's own small images
+const still = ([, id, alt]) => `<img src="https://media.giphy.com/media/${id}/${calm.matches ? '200w_s.gif' : '200.webp'}" alt="${esc(alt)}" loading="lazy">`;
+const clip = ([, id, alt]) => `<div class="clip" data-clip="${id}" data-alt="${esc(alt)}">${calm.matches ? `<button>Play clip: ${esc(alt)}</button>` : frame(id, alt)}</div>`;
+document.addEventListener('click', e => { const b = e.target.closest('.clip button'); if (b) { const c = b.parentElement; c.innerHTML = frame(c.dataset.clip, c.dataset.alt); } });
+
+// ---- one row for each kind of thing ----
+const rows = {
+  cut: c => `<li><a class="code" href="${epHref(c.ep)}">${code(c.ep)}</a><div><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p><p class="meta">Cutaway in <a href="${epHref(c.ep)}">${esc(c.ep.title)}</a>${c.by.length ? `, set up by ${c.by.map(whoLink).join(' and ')}` : ''}${c.ref ? `. Spoofs ${esc(c.ref)}` : ''}</p></div></li>`,
+  ref: r => `<li><a class="code" href="${epHref(r.ep)}">${code(r.ep)}</a><div><h3>${esc(r.target)}</h3><p>${esc(r.clue)}</p><p class="meta">${esc(r.type)} reference in <a href="${epHref(r.ep)}">${esc(r.ep.title)}</a>${r.how === 'title' ? ', in the episode title' : r.how === 'plot' ? ', the whole plot' : ''}</p></div></li>`,
+  lore: x => `<li><a class="code" href="${x.eps[0] ? epHref(x.eps[0]) : '#lore'}">${x.eps[0] ? code(x.eps[0]) : 'Lore'}</a><div><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p><p class="meta">Deep lore${x.eps.length ? `. See ${epLinks(x.eps)}` : ''}</p></div></li>`,
+  gag: g => `<li><a class="code" href="#gags/${g.i}">Gag</a><div><h3><a href="#gags/${g.i}">${esc(g.name)}</a></h3><p>${esc(g.about)}</p><p class="meta">On the gag map, tied to ${plural(g.at.length, 'episode')}</p></div></li>`,
+  who: p => `<li><a class="code" href="#who/${p.slug}">Who</a><div><h3><a href="#who/${p.slug}">${esc(p.name)}</a></h3><p>${esc(p.about)}</p><p class="meta">${esc(p.role)}, ${plural(p.facts.length, 'fact')} on file</p></div></li>`,
+  ep: e => `<li><a class="code" href="${epHref(e)}">${code(e)}</a><div><h3><a href="${epHref(e)}">${esc(e.title)}</a></h3><p>${esc(e.about)}</p><p class="meta">${day(e.date)}${e.writer ? `, written by ${esc(e.writer)}` : ''}${e.cuts.length ? `. ${plural(e.cuts.length, 'cutaway')}` : ''}</p></div></li>`
+};
+
+// ---- search: ranks everything by how well it fits a loose description ----
+const STOP = new Set('a an the and or of to in on at is are was were be been it its that this there with for from by as he she they them his her their him i me my you your we when where who what which one does do did has have had about like gets get got goes going into out up down then so some part episode scene cutaway family guy joke gag thing remember'.split(' '));
+const SAME = 'movie film cinema|song music sing singing tune musical|kid child boy baby|doctor hospital surgeon medical|car drive driving truck|fight brawl battle punch|drunk beer drinking alcohol booze|dog puppy|police cop officer arrest|president politician government|god jesus church religion heaven|dead death die dies kill|boss work job office|school teacher class student|fat overweight|commercial ad advertisement|robot machine|space alien ufo|gun shoot shooting|cry crying tears sad|old elderly senior|money rich cash|plane airplane flight pilot|chicken rooster|dad father|mom mother|wife marriage husband wedding|dance dancing|food eat eating restaurant|cartoon animated animation|bathroom toilet|fcc censorship censor|universe multiverse dimension|hurt injure injury pain|internet computer online web|steal stealing stole theft shoplifting kleptomania|jail prison convict|sex romance dating|pregnant birth'.split('|').map(g => g.split(' '));
+const root = w => w.length > 5 && w.endsWith('ing') ? w.slice(0, -3) : w.length > 4 && w.endsWith('ies') ? w.slice(0, -3) + 'y' : w.length > 4 && w.endsWith('ed') ? w.slice(0, -2) : w.length > 3 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w;
+const tokens = s => norm(s).split(/[^a-z0-9]+/).filter(Boolean).map(root);
+const syn = new Map(); for (const g of SAME) for (const w of g) syn.set(root(w), g.map(root).filter(x => x !== root(w)));
+let docs, index;
+const buildIndex = () => {
+  docs = []; index = new Map();
+  const put = (kind, x, fields) => { const n = docs.push({ kind, x }) - 1; for (const [t, w] of fields) for (const k of new Set(tokens(t || ''))) { if (!index.has(k)) index.set(k, new Map()); const m = index.get(k); m.set(n, Math.max(m.get(n) || 0, w)); } };
+  for (const c of cuts) put('cut', c, [[c.title, 2], [c.ref, 2], [c.text, 1.3], [c.by.join(' '), .9], [c.words, 1], [c.ep.title, .7], [c.ep.code, 1.5]]);
+  for (const r of refs) put('ref', r, [[r.target + ' ' + (ALSO[r.target] || ''), 2.2], [r.clue, 1.3], [r.ep.title, .7], [r.type, .6], [r.ep.code, 1.5]]);
+  for (const x of lore) put('lore', x, [[x.title, 2], [x.text, 1.2], [x.eps.map(e => e.title).join(' '), .7]]);
+  for (const p of people) put('who', p, [[p.name + ' ' + p.full, 3], [p.role, 1.2], [p.about, 1], [p.voice, 1.2], [p.facts.map(f => f.text).join(' '), .45]]);
+  for (const g of gags) put('gag', g, [[g.name, 2.6], [g.about, 1.5], [g.at.map(x => x.note).join(' '), .5]]);
+  for (const e of eps) put('ep', e, [[e.title, 2.6], [e.about, 1.2], [e.words, 1], [e.writer, 1], [e.code, 2.5]]);
+};
+const lookup = q => {
+  if (!index) buildIndex();
+  let ts = [...new Set(tokens(q).filter(t => !STOP.has(t)))]; if (!ts.length) ts = [...new Set(tokens(q))];
+  const total = new Map(), hits = new Map(), N = docs.length;
+  for (const t of ts) {
+    const best = new Map(), add = (k, scale) => { const m = index.get(k); if (!m) return; const idf = Math.log(1 + N / m.size); for (const [d, w] of m) best.set(d, Math.max(best.get(d) || 0, w * idf * scale)); };
+    add(t, 1); for (const k of syn.get(t) || []) add(k, .5);
+    if (t.length > 2) for (const k of index.keys()) if (k !== t && k.startsWith(t) && k.length - t.length < 5) add(k, .75);
+    // nothing matched, so allow for a typo
+    if (!best.size && t.length > 3) for (const k of index.keys()) if (Math.abs(k.length - t.length) < 2 && k[0] === t[0] && edits(k, t) <= (t.length > 6 ? 2 : 1)) add(k, .6);
+    for (const [d, s] of best) { total.set(d, (total.get(d) || 0) + s); hits.set(d, (hits.get(d) || 0) + 1); }
+  }
+  const whole = norm(q).trim(), out = [];
+  for (const [d, s] of total) {
+    const x = docs[d].x, part = hits.get(d) / ts.length; if (part < (ts.length > 4 ? .4 : ts.length > 2 ? .5 : 1)) continue;
+    const label = norm(x.title || x.target || x.name || '');
+    out.push({ ...docs[d], raw: s * part, s: s * part * (label === whole ? 3 : whole.length > 3 && label.includes(whole) ? 1.5 : 1) });
+  }
+  out.sort((a, b) => b.s - a.s);
+  const top = Math.max(...out.map(o => o.raw)); return out.filter(o => o.raw > top * .28);
+};
+const TABS = { '': 'Everything', cut: 'Cutaways', ref: 'References', ep: 'Episodes', who: 'Characters', lore: 'Deep lore', gag: 'Running gags' };
+let query = '', tab = '', shown = 25;
+const pickSome = (a, n) => shuffle(a).slice(0, n);
+const drawResults = () => {
+  const el = $('results');
+  if (!query.trim()) {
+    el.innerHTML = `<div class="two"><div><h2>A few to get you started</h2><ul class="list">${pickSome(cuts.filter(c => c.text.length > 90), 5).map(rows.cut).join('')}</ul><button class="btn more" id="again">Show me five more</button></div>
+    <div><h2>Cutaways by season</h2><div class="seasons">${seasons.map(s => { const n = cuts.filter(c => c.ep.s === s).length; return n ? `<a href="#cutaways/${s}" aria-label="Season ${s}, ${n} cutaways"><b>${s}</b>${n}</a>` : ''; }).join('')}</div>
+    <h2 class="sec">Did you know?</h2><ul class="facts">${pickSome(lore, 3).map(x => `<li><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></li>`).join('')}</ul><p><a href="#lore">All the deep lore</a></p></div></div>`; return;
+  }
+  const all = lookup(query), n = k => all.filter(o => !k || o.kind === k).length; if (tab && !n(tab)) tab = '';
+  const hit = all.filter(o => !tab || o.kind === tab);
+  el.innerHTML = all.length ? `<h2 role="status">${all.length === 1 ? 'One match' : `${num(all.length)} matches`}, best first</h2><div class="tabs">${Object.entries(TABS).filter(([k]) => n(k)).map(([k, t]) => `<button data-tab="${k}" aria-pressed="${k === tab}">${t} (${num(n(k))})</button>`).join('')}</div>
+  <ul class="list" style="margin-top:20px">${hit.slice(0, shown).map(o => rows[o.kind](o.x)).join('')}</ul>${hit.length > shown ? '<button class="btn" id="more">Show more</button>' : ''}`
+    : `<h2 role="status">Nothing fits that yet</h2><p>Try the most unusual word you remember, like an object, a job, or a celebrity.</p>`;
+};
+const setSearch = q => { query = q; tab = ''; shown = 25; $('q').value = q; drawResults(); };
+let wait; $('q').addEventListener('input', e => { clearTimeout(wait); wait = setTimeout(() => { query = e.target.value; tab = ''; shown = 25; drawResults(); }, 140); });
+$('find').addEventListener('submit', e => { e.preventDefault(); clearTimeout(wait); setSearch($('q').value); $('results').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); });
+$('results').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'more') { shown += 25; drawResults(); } else if (b.id === 'again') drawResults(); else if ('tab' in b.dataset) { tab = b.dataset.tab; shown = 25; drawResults(); } });
+$('quick').innerHTML = ['giant chicken fight', 'Conway Twitty', 'back to the future', 'stewie time machine'].map(t => `<button>${t}</button>`).join('');
+$('quick').addEventListener('click', e => { if (e.target.matches('button')) { setSearch(e.target.textContent); $('results').scrollIntoView(); } });
+
+// ---- the living room TV ----
+let turn = 0, channels = [];
+const tune = () => {
+  if (!channels.length) channels = shuffle(CLIPS);
+  const c = channels.pop(), p = person.get(c[0]), mine = p && cuts.filter(x => x.by.includes(p.name) && x.text.length > 60), x = pickSome(mine?.length ? mine : cuts, 1)[0];
+  $('screen').innerHTML = clip(c) + `<p class="cap"><span class="via">Random cutaway</span><br><span class="code">${code(x.ep)}</span> <b>${esc(x.title)}.</b> ${esc(x.text)}</p>`;
+};
+$('channel').addEventListener('click', () => { $('channel').style.transform = `rotate(${turn += 45}deg)`; tune(); });
+
+// ---- cutaway and reference lists ----
+const options = (first, list, now) => `<option value="">${first}</option>` + list.map(([v, t]) => `<option value="${esc(v)}"${String(v) === String(now) ? ' selected' : ''}>${esc(t)}</option>`).join('');
+const tellers = Object.entries(cuts.reduce((o, c) => { c.by.forEach(b => o[b] = (o[b] || 0) + 1); return o; }, {})).filter(x => x[1] > 3).sort((a, b) => b[1] - a[1]);
+const catalog = (view, title, intro, items, row, picks, hay) => {
+  const f = { text: '' }; let shown = 40; const el = $('v-' + view);
+  const list = () => {
+    const w = norm(f.text).split(/\s+/).filter(Boolean), hit = items.filter(x => picks.every(([k, , , test]) => !f[k] || test(x, f[k])) && w.every(t => hay(x).includes(t)));
+    el.querySelector('.count').textContent = hit.length ? plural(hit.length, title.toLowerCase().slice(0, -1)) : 'Nothing matches. Clear a filter or try a shorter word.';
+    el.querySelector('.list').innerHTML = hit.slice(0, shown).map(row).join(''); el.querySelector('.more').hidden = hit.length <= shown;
+  };
+  return season => {
+    if (season !== undefined) { for (const p of picks) f[p[0]] = ''; f.text = ''; f.s = season; shown = 40; }
+    el.innerHTML = `<div class="top"><h1>${title}</h1><p>${intro}</p></div><div class="body"><div class="filters">${picks.map(([k, label, opts]) => `<label>${label}<select data-k="${k}">${options(...opts, f[k])}</select></label>`).join('')}<label>Containing<input type="search" data-k="text" value="${esc(f.text)}" autocomplete="off"></label></div><p class="count" role="status"></p><ul class="list"></ul><button class="btn more">Show more</button></div>`;
+    list();
+    el.oninput = e => { if (e.target.dataset.k) { f[e.target.dataset.k] = e.target.value; shown = 40; list(); } };
+    el.onclick = e => { if (e.target.matches('.more')) { shown += 40; list(); } };
+  };
+};
+const bySeason = ['s', 'Season', ['All seasons', seasons.filter(s => cuts.some(c => c.ep.s === s)).map(s => [s, 'Season ' + s])], (x, v) => x.ep.s === +v];
+const drawCuts = catalog('cutaways', 'Cutaways', `${num(cuts.length)} cutaway gags from ${eps.filter(e => e.cuts.length).length} episodes, in the order they air.`, cuts, rows.cut, [bySeason, ['by', 'Set up by', ['Anyone', tellers.map(([t, n]) => [t, `${t} (${n})`])], (x, v) => x.by.includes(v)], ['ref', 'Kind', ['Any kind', [['1', 'Spoofs something real']]], x => !!x.ref]], c => c.hay ||= norm([c.title, c.text, c.ref, c.words, c.ep.title].join(' ')));
+const drawRefs = catalog('refs', 'References', `${refs.length} movies, shows, songs, books, and real events the show has spoofed, and where.`, refs, rows.ref, [bySeason, ['type', 'Type', ['All types', uniq(refs.map(r => r.type)).sort().map(t => [t, t])], (x, v) => x.type === v], ['how', 'Kind', ['Any kind', Object.entries(HOW)], (x, v) => x.how === v]], r => r.hay);
+
 // ---- episodes ----
+$('es').innerHTML = options('All seasons', seasons.map(s => [s, 'Season ' + s]));
+let epShown = 40;
 const drawEps = () => {
   const q = norm($('eq').value), s = $('es').value, hit = eps.filter(e => (!s || e.s === +s) && norm(e.title + ' ' + e.writer).includes(q));
-  $('ecount').textContent = hit.length ? `${hit.length} episode${hit.length === 1 ? '' : 's'}` : 'No episode matches that search.';
-  $('eps').innerHTML = hit.map(e => { const n = refs.filter(r => r.ep === e).length; const m = gagCount(e); return `<li><b>${e.code}</b><div><a href="${link(e)}">${esc(e.title)}</a>${n ? ` <button class="lk" data-t="${esc(e.title)}">${n} reference${n === 1 ? '' : 's'}</button>` : ''}${m ? ` <button class="lk" data-m="${e.s}|${e.e}">${m} on the gag map</button>` : ''}</div><span>${esc(e.writer)}</span><span>${day(e.date)}</span></li>`; }).join('');
+  $('ecount').textContent = hit.length ? plural(hit.length, 'episode') : 'No episode matches that search.';
+  $('eps').innerHTML = hit.slice(0, s ? 99 : epShown).map(rows.ep).join('') + (!s && hit.length > epShown ? '<li><span></span><button class="btn" id="emore">Show more</button></li>' : '');
 };
-$('eq').addEventListener('input', drawEps); $('es').addEventListener('change', drawEps);
-$('eps').addEventListener('click', e => { if (e.target.dataset.t) { setSearch(e.target.dataset.t); location.hash = 'explore'; } else if (e.target.dataset.m) { pick = epAt.get(e.target.dataset.m); location.hash = 'gags'; } });
+$('eq').addEventListener('input', () => { epShown = 40; drawEps(); }); $('es').addEventListener('change', drawEps);
+$('eps').addEventListener('click', e => { if (e.target.id === 'emore') { epShown += 60; drawEps(); } });
+const drawEp = c => {
+  const ep = byCode(c || ''), el = $('v-ep'); if (!ep) { location.hash = 'episodes'; return; }
+  const i = eps.indexOf(ep), prev = eps[i - 1], next = eps[i + 1], g = gagsIn.get(ep) || [], notes = x => x.eps.length && x.eps.includes(ep);
+  const files = people.flatMap(p => p.facts.filter(notes).map(f => ({ p, f })));
+  el.innerHTML = `<div class="top"><span class="code">Season ${ep.s}, ${ep.e ? 'episode ' + ep.e : 'special'}</span><h1>${esc(ep.title)}</h1><p>${esc(ep.about)}</p><p class="meta">First aired ${day(ep.date)}${ep.writer ? `. Written by ${esc(ep.writer)}` : ''}. <a href="${link(ep)}">Read the full plot</a></p></div>
+  <div class="body"><div class="two"><div><h2>${ep.cuts.length ? plural(ep.cuts.length, 'cutaway') : 'Cutaways'}</h2>${ep.cuts.length ? `<ul class="facts">${ep.cuts.map(c => `<li><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p>${c.ref ? `<p class="meta">Spoofs ${esc(c.ref)}</p>` : ''}</li>`).join('')}</ul>` : '<p>None are listed for this episode yet.</p>'}</div>
+  <div>${ep.refs.length ? `<h2>References</h2><ul class="facts">${ep.refs.map(r => `<li><h3>${esc(r.target)}</h3><p>${esc(r.clue)}</p></li>`).join('')}</ul>` : ''}
+  ${ep.lore.length || files.length ? `<h2 class="${ep.refs.length ? 'sec' : ''}">Lore from this episode</h2><ul class="facts">${ep.lore.map(x => `<li><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></li>`).join('')}${files.map(({ p, f }) => `<li><p>${esc(f.text)} <a href="#who/${p.slug}">${esc(p.name)}</a></p></li>`).join('')}</ul>` : ''}
+  ${g.length ? `<h2 class="sec">Running gags</h2><ul class="facts">${g.map(x => `<li><h3>${esc(x.g.name)}</h3><p>${esc(x.note)}.</p></li>`).join('')}</ul><button class="lk" data-m="${ep.s}|${ep.e}">See these on the gag map</button>` : ''}</div></div>
+  <div class="turn">${prev ? `<a href="${epHref(prev)}">Previous: ${esc(prev.title)}</a>` : '<span></span>'}${next ? `<a href="${epHref(next)}">Next: ${esc(next.title)}</a>` : ''}</div></div>`;
+};
+$('v-ep').addEventListener('click', e => { if (e.target.dataset.m) { pick = epAt.get(e.target.dataset.m); location.hash = 'gags'; } });
+
+// ---- characters ----
+const clipsOf = p => CLIPS.filter(c => c[0] === p.slug);
+const drawPeople = () => {
+  if ($('v-characters').innerHTML) return;
+  const [a, b] = [people.filter(p => clipsOf(p).length), people.filter(p => !clipsOf(p).length)];
+  $('v-characters').innerHTML = `<div class="top"><h1>Characters</h1><p>${people.length} files on the people, pets, and talking dogs of Quahog. Open one for the details most viewers miss.</p></div>
+  <div class="body"><ul class="faces">${a.map(p => `<li><a class="clip" href="#who/${p.slug}" tabindex="-1">${still(clipsOf(p)[0])}</a><h2><a href="#who/${p.slug}">${esc(p.name)}</a></h2><p>${esc(p.role)}</p></li>`).join('')}</ul>
+  <p class="via" style="margin-top:20px">Clips from <a href="https://giphy.com/family-guy">Family Guy on GIPHY</a></p><h2 class="sec">Everyone else</h2><ul class="roll">${b.map(p => `<li><a href="#who/${p.slug}">${esc(p.name)}</a><span>${esc(p.role)}</span></li>`).join('')}</ul><p class="after"><a href="#cast">Meet the people who voice them</a></p></div>`;
+};
+const drawWho = slug => {
+  const p = person.get(slug); if (!p) { location.hash = 'characters'; return; }
+  const told = cuts.filter(c => c.by.includes(p.name)), cs = clipsOf(p);
+  $('v-who').innerHTML = `<div class="top"><span class="code">${esc(p.role)}</span><h1>${esc(p.name)}</h1><p>${esc(p.about)}</p></div>
+  <div class="body"><div class="file"><div><h2>The file on ${esc(p.name)}</h2><ul class="facts">${p.facts.map(f => `<li><p>${esc(f.text)}${f.eps.length ? ` <a href="${epHref(f.eps[0])}">${code(f.eps[0])}</a>` : ''}</p></li>`).join('')}</ul></div>
+  <div class="side">${cs.map(clip).join('')}${cs.length ? '<p class="via">Clips from <a href="https://giphy.com/family-guy">Family Guy on GIPHY</a></p>' : ''}<dl>${p.full && p.full !== p.name ? `<dt>Full name</dt><dd>${esc(p.full)}</dd>` : ''}${p.voice ? `<dt>Voice</dt><dd>${esc(p.voice)}</dd>` : ''}${p.first ? `<dt>First episode</dt><dd><a href="${epHref(p.first)}">${esc(p.first.title)}</a></dd>` : ''}${told.length ? `<dt>Cutaways set up</dt><dd>${told.length} in the catalog</dd>` : ''}</dl></div></div>
+  ${told.length ? `<h2 class="sec">Some cutaways ${esc(p.name)} set up</h2><ul class="list">${pickSome(told, 6).map(rows.cut).join('')}</ul>` : ''}<div class="turn"><a href="#characters">All characters</a></div></div>`;
+};
+
+// ---- deep lore ----
+const cats = uniq(lore.map(x => x.cat)), slugOf = c => c.toLowerCase().replace(/[^a-z]+/g, '-');
+const drawLore = slug => {
+  const now = cats.find(c => slugOf(c) === slug) || cats[0];
+  $('v-lore').innerHTML = `<div class="top"><h1>Deep lore</h1><p>${lore.length} entries on what the show changed, hid, contradicted, or hoped you forgot.</p></div>
+  <div class="body"><div class="cats">${cats.map(c => `<a href="#lore/${slugOf(c)}"${c === now ? ' aria-current="page"' : ''}>${esc(c)}</a>`).join('')}</div><ul class="lore">${lore.filter(x => x.cat === now).map(x => `<li><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p>${x.eps.length ? `<p class="meta">${epLinks(x.eps)}</p>` : ''}</li>`).join('')}</ul></div>`;
+};
 
 // ---- gag map: pick a gag to see its episodes, or an episode to see its gags ----
 const KIND = { gag: 'Gags', who: 'Characters', theme: 'Themes' };
@@ -225,7 +374,6 @@ for (const l of GAGS_RAW.trim().split('\n')) {
 const gagsIn = new Map();
 for (const g of gags) for (const x of g.at) gagsIn.set(x.ep, [...(gagsIn.get(x.ep) || []), { g, note: x.note }]);
 const gagCount = ep => (gagsIn.get(ep) || []).length;
-const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 let pick = null; // a gag, an episode, or null for the whole web
 const pinsFor = k => `<h3 class="toon">${KIND[k]}</h3>` + gags.filter(g => g.kind === k).map(g => `<button class="pin ${k}" data-g="${g.i}">${esc(g.name)}</button>`).join('');
 $('pins-l').innerHTML = pinsFor('gag'); $('pins-r').innerHTML = pinsFor('who') + pinsFor('theme');
@@ -253,7 +401,8 @@ const drawStrings = () => {
   } else out = (gagsIn.get(pick) || []).map(x => line(x.g, pick, 3.5, 1)).join('');
   $('strings').setAttribute('viewBox', `0 0 ${box.width} ${box.height}`); $('strings').innerHTML = out;
 };
-const drawGags = () => {
+const drawGags = to => {
+  if (gags[to]) pick = gags[to];
   const near = new Map(), on = new Set(), lit = new Set();
   if (pick?.at) { on.add(pick); for (const x of pick.at) { lit.add(x.ep); for (const o of gagsIn.get(x.ep)) if (o.g !== pick) near.set(o.g, (near.get(o.g) || 0) + 1); } }
   else if (pick) { lit.add(pick); for (const x of gagsIn.get(pick) || []) on.add(x.g); }
@@ -266,16 +415,16 @@ const drawGags = () => {
   if (!pick) {
     $('gsum').innerHTML = `<p>${gags.length} gags, characters, and themes, tied to ${gagsIn.size} episodes. Pick one to follow its strings, or pick a colored square to see everything in that episode.</p>`;
     const top = [...gagsIn].sort((a, b) => b[1].length - a[1].length).slice(0, 8);
-    $('glist').innerHTML = `<h3 class="toon sub">Episodes with the most connections</h3><ul class="refs">${top.map(([ep, l]) => `<li><h3><button class="ttl" data-e="${ep.s}|${ep.e}">${esc(ep.title)}</button></h3><p>${l.map(x => esc(x.g.name)).join(', ')}</p><p class="meta">${ep.code}, ${plural(l.length, 'connection')}</p></li>`).join('')}</ul>`;
+    $('glist').innerHTML = `<h3 class="toon sub">Episodes with the most connections</h3><ul class="facts">${top.map(([ep, l]) => `<li><h3><button class="ttl" data-e="${ep.s}|${ep.e}">${esc(ep.title)}</button></h3><p>${l.map(x => esc(x.g.name)).join(', ')}</p><p class="meta">${ep.code}, ${plural(l.length, 'connection')}</p></li>`).join('')}</ul>`;
   } else if (pick.at) {
     const ties = [...near].sort((a, b) => b[1] - a[1]).slice(0, 6);
     $('gsum').innerHTML = `<p><b class="toon">${esc(pick.name)}</b> ${esc(pick.about)} ${clear}</p>`;
     $('glist').innerHTML = (ties.length ? `<h3 class="toon sub">Shares the most episodes with</h3><div class="ties">${ties.map(([g, n]) => `<button class="pin ${g.kind}" data-g2="${g.i}">${esc(g.name)} (${n})</button>`).join('')}</div>` : '')
-      + `<h3 class="toon sub">${plural(pick.at.length, 'episode')}</h3><ul class="refs">${pick.at.map(x => { const n = gagCount(x.ep) - 1; return `<li><h3><button class="ttl" data-e="${x.ep.s}|${x.ep.e}">${esc(x.ep.title)}</button></h3><p>${esc(x.note)}.</p><p class="meta">${x.ep.code}${n ? `, ${n} more on the map` : ''}</p></li>`; }).join('')}</ul>`;
+      + `<h3 class="toon sub">${plural(pick.at.length, 'episode')}</h3><ul class="facts">${pick.at.map(x => { const n = gagCount(x.ep) - 1; return `<li><h3><button class="ttl" data-e="${x.ep.s}|${x.ep.e}">${esc(x.ep.title)}</button></h3><p>${esc(x.note)}.</p><p class="meta">${x.ep.code}${n ? `, ${n} more on the map` : ''}</p></li>`; }).join('')}</ul>`;
   } else {
-    const l = gagsIn.get(pick) || [], n = refs.filter(r => r.ep === pick).length;
+    const l = gagsIn.get(pick) || [];
     $('gsum').innerHTML = `<p><b class="toon">${esc(pick.title)}</b> ${pick.code}, with ${plural(l.length, 'connection')} on the map. ${clear}</p>`;
-    $('glist').innerHTML = `<h3 class="toon sub">In this episode</h3><ul class="refs">${l.map(x => `<li><h3><button class="ttl" data-g2="${x.g.i}">${esc(x.g.name)}</button></h3><p>${esc(x.note)}.</p><p class="meta">In ${plural(x.g.at.length, 'episode')}</p></li>`).join('')}</ul><p class="after"><a href="${link(pick)}">Read about this episode</a>${n ? ` <button class="lk" data-t="${esc(pick.title)}">See its ${plural(n, 'reference')}</button>` : ''}</p>`;
+    $('glist').innerHTML = `<h3 class="toon sub">In this episode</h3><ul class="facts">${l.map(x => `<li><h3><button class="ttl" data-g2="${x.g.i}">${esc(x.g.name)}</button></h3><p>${esc(x.note)}.</p><p class="meta">In ${plural(x.g.at.length, 'episode')}</p></li>`).join('')}</ul><p class="after"><a href="${epHref(pick)}">Open the episode guide</a></p>`;
   }
   drawStrings();
 };
@@ -304,13 +453,17 @@ const drawCast = () => {
 document.querySelectorAll('[data-art]').forEach(el => { el.innerHTML = ART[el.dataset.art](); });
 
 // ---- routing and keys ----
-const views = { explore: drawRefs, cards: drawCards, trivia: drawTrivia, gags: drawGags, cast: drawCast, episodes: drawEps };
+const views = { explore: drawResults, cutaways: drawCuts, refs: drawRefs, episodes: drawEps, ep: drawEp, characters: drawPeople, who: drawWho, lore: drawLore, gags: drawGags, cast: drawCast, trivia: drawTrivia, cards: drawCards };
+const UNDER = { ep: 'episodes', who: 'characters', cast: 'characters' }; // which menu item each inner page lights up
+const NAMES = { cutaways: 'Cutaways', refs: 'References', episodes: 'Episodes', characters: 'Characters', lore: 'Deep lore', gags: 'Gag map', cast: 'Voice cast', trivia: 'Trivia', cards: 'Flashcards' };
 let view;
 const route = () => {
-  view = location.hash.slice(1); if (!views[view]) view = 'explore';
+  let rest; [view, rest] = location.hash.slice(1).split('/'); if (!views[view]) view = 'explore';
   for (const v in views) $('v-' + v).hidden = v !== view;
-  document.querySelectorAll('nav a').forEach(a => a.hash === '#' + view ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  views[view](); scrollTo(0, 0);
+  document.querySelectorAll('nav a').forEach(a => { if (a.hash === '#' + (UNDER[view] || view)) { a.setAttribute('aria-current', 'page'); a.parentElement.scrollLeft = a.offsetLeft - 60; } else a.removeAttribute('aria-current'); });
+  views[view](rest);
+  const name = view === 'ep' ? byCode(rest || '')?.title : view === 'who' ? person.get(rest)?.name : NAMES[view];
+  document.title = name ? name + ' - Family Guy study guide' : 'Family Guy study guide'; scrollTo(0, 0);
 };
 addEventListener('hashchange', route);
 addEventListener('keydown', e => {
