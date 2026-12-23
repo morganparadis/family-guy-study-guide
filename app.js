@@ -639,7 +639,7 @@ const route = () => {
   views[view](rest, sub);
   if (view === 'explore') run($('screen').querySelector('.vid'));
   const name = view === 'ep' ? byCode(rest || '')?.title : view === 'cut' ? byCode(rest || '')?.cuts.find(c => cutSlug(c.title) === sub)?.title : view === 'who' ? person.get(rest)?.name : (view === 'town' && PLACES.find(x => x.slug === rest)?.name) || NAMES[view];
-  document.title = name ? name + ' - Family Guy study guide' : 'Family Guy study guide'; scrollTo(0, 0);
+  document.title = name ? name + ' - Family Guy Study Guide' : 'Family Guy Study Guide'; scrollTo(0, 0);
 };
 history.scrollRestoration = 'manual'; // every page opens at its top
 addEventListener('hashchange', route);

@@ -117,7 +117,7 @@ const drawPeopleMap = (() => {
     const p = app.person.get(slug); now = p ? slug : ''; hot = '';
     $$('#pm-pick').value = now; $$('.pm-web').classList.toggle('picked', !!p);
     p ? one(p) : everybody(); strings();
-    document.title = (p ? p.name + ' on the character map' : 'Character map') + ' - Family Guy study guide';
+    document.title = (p ? p.name + ' on the character map' : 'Character map') + ' - Family Guy Study Guide';
   };
   return (slug, tools) => { app = tools; if (!root) { read(); build(); } show(slug || ''); };
 })();

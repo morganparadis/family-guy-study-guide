@@ -1,4 +1,4 @@
-# Family Guy study guide
+# Family Guy Study Guide
 
 A fan-made Family Guy encyclopedia and study app.
 
