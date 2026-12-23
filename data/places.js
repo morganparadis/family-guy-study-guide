@@ -3,6 +3,14 @@
 // PLACE_CLIPS come from verified GIPHY accounts (family-guy, foxtv, anidom): [who, GIPHY id, what it shows, episode if known]
 // videos: longer scenes on the show's official YouTube channels (FamilyGuyFOX, AniDom): [YouTube id, what it shows, episode if known, second to start at]
 const PLACE_CLIPS = [
+  ['', '9JawS8KT3Hxb0PMjVq', 'Stewie opening up on the couch', '16x12'],
+  ['', '1X7AuH6bgT8layFQEw', 'Stewie judging the magazines', '16x12'],
+  ['', '20PqZGyq6liBPiJpLN', 'Stewie telling Dr. Pritchfield what he thinks of Quahog', '16x12'],
+  ['', 'CjH8RXX5qj7Iq6ctRO', 'Dr. Pritchfield sharing a childhood memory', '16x12'],
+  ['', '5zqfoUw9ZbBeMZqxjV', 'Stewie in tears on the couch', '16x12'],
+  ['', 'byA8dZWoV5iu4Q7oIj', 'Dr. Pritchfield remembering a first kiss', '16x12'],
+  ['', 'AsGN3Vbo00bQRJWS3Y', 'Stewie picking up a photo from the table', '16x12'],
+  ['', '8w9kAsJiBKWrOUBEhy', 'Stewie on the subject of his accent', '16x12'],
   ['', 'H23BTFz2JOUk4pNkSQ', 'Lois sitting next to a very melted Peter'],
   ['', 'U99tndqp0lqtbGOnlS', 'Peter showing off a misspelled band T-shirt'],
   ['', '1wyPpVgMqWfznTq2UA', 'Meg telling Chris they should throw a party'],
@@ -529,6 +537,7 @@ const PLACES = [
     ] } ] },
   { slug: 'brewery', name: 'Pawtucket Brewery', say: 'Peter\'s employer since season 4, home of Pawtucket Patriot Ale and a string of patient bosses.', videos: [
     ['m6ADdkjFFsM', 'Peter arriving for a day at the brewery', '16x5'],
+    ['cbM1S6OX4g0', 'Peter wrecking a brewery vat to save a coworker', '16x5'],
     ['xFV2Wn58WWY', 'Carter laying down new rules at the brewery', '15x8']
   ], rooms: [
     { clips: 'gal1AgnYg0kPHT4STS kaZMvLtEXs9kzqZVIG Zrz6Ydkwjwp5hu1xgK aVi4TSFvuEecGzdTPx NhiSEuA4zbvqEULNLX iJ782H13aNCVk2h5lI SXmKeUPS8BlB9lkIgs j45dUsmxrr6pCDVrnh DdyYCcmCHYeaaZyFNX 8rEjwugu8RajsvbLyU jwYq40Uysk39QmO3IY XbVxCz2et4iVQSOc0y', stills: '8x14 12x12 21x5 23x0b 20x13', notes: [
@@ -962,5 +971,134 @@ const PLACES = [
       '19x4|Early beach date',
       '7x5|No One Is to Blame',
       '21x7|The Spooner Street likes record'
+    ] } ] },
+  { slug: 'burger', name: 'McBurgertown', say: 'Free burgers for life. Peter\'s arteries lasted a little under an hour.', rooms: [
+    { clips: '', stills: '', notes: [
+      '6x8|McDonald\'s',
+      '6x8|Helen Hunt\'s offer',
+      '6x8|Robin Williams\' jumping-off point',
+      '6x8|Popeye',
+      '6x8|Dachau',
+      '6x8|One of Ricardo Montalban\'s last roles',
+      '6x8|The missing license plate'
+    ] } ] },
+  { slug: 'superstore', name: 'Superstore USA', say: 'The giant chain that flattened local business until Brian and Stewie brought a tank.', videos: [
+    ['VCOlsrR8ab4', 'Peter and Meg working at Superstore USA, from a longer video about his worst jobs', '5x3', 15]
+  ], rooms: [
+    { clips: '', stills: '', notes: [
+      '5x3|Walmart',
+      '5x3|Superstore USA paper route',
+      '5x3|Roving gang of Tom Brokaws',
+      '5x3|The Goonies',
+      '5x3|Jurassic Park',
+      '5x3|Meg knew before anyone else',
+      '5x3|The tank should not have fired'
+    ] } ] },
+  { slug: 'pets', name: 'Quahog Pets', say: 'Do not wander into the back.', videos: [
+    ['pD-PN0_B0jY', 'Peter touring the "About To Die" section of the pet store', '21x16']
+  ], rooms: [
+    { clips: '', stills: '', notes: [
+      '21x16|Quahog Pets has an end-of-life section',
+      '3x6|Animals can sense Death',
+      '19x20|Pet Shop Boys'
+    ] } ] },
+  { slug: 'therapy', name: 'The therapist\'s office', say: 'Where the Griffins pay somebody else to listen.', videos: [
+    ['BZFiAVcdReU', 'Stewie arriving to see Dr. Pritchfield', '16x12'],
+    ['IPBvDzLtSDw', 'Stewie telling Dr. Pritchfield about himself', '16x12'],
+    ['ZJ75q6Rivk4', 'Peter and Lois seeing a therapist about his father', '']
+  ], rooms: [
+    { clips: '9JawS8KT3Hxb0PMjVq 1X7AuH6bgT8layFQEw 20PqZGyq6liBPiJpLN CjH8RXX5qj7Iq6ctRO 5zqfoUw9ZbBeMZqxjV byA8dZWoV5iu4Q7oIj AsGN3Vbo00bQRJWS3Y 8w9kAsJiBKWrOUBEhy', stills: '', notes: [
+      '16x12|The part was written for McKellen',
+      '16x12|Why Stewie fakes his accent',
+      '16x12|Pritchfield\'s flashback',
+      '16x12|The old Shakespeare book',
+      '16x12|Stewie does everybody\'s voices',
+      '16x12|A runny nose became a showpiece',
+      '2x4|The dream is about growing old'
+    ] } ] },
+  { slug: 'records', name: 'The record store', say: 'Jesus works the counter.', videos: [
+    ['xlhT5KUoXwE', 'Peter meeting Jesus at the record store', '7x2']
+  ], rooms: [
+    { clips: '', stills: '7x2', notes: [
+      '7x2|In Utero',
+      '7x2|The Dark Side of the Moon',
+      '7x2|Aerosmith',
+      '7x2|Van Halen'
+    ] } ] },
+  { slug: 'coffee', name: 'The coffee shop', say: 'Laptops, unfinished novels, and nobody buying a second cup.', videos: [
+    ['sgoQ25ieZig', 'Lois having coffee with Ernie the Giant Chicken', '16x4']
+  ], rooms: [
+    { clips: '', stills: '', notes: [
+      '21x13|The menu at Hot & Muggy',
+      '21x13|That wave wasn\'t for Peter',
+      '22x13|Brian\'s coffee shop font size',
+      '22x13|Sheryl Crow',
+      '22x13|Sam Elliott',
+      '22x13|Abbott Elementary',
+      '5x13|Writers in Starbucks'
+    ] } ] },
+  { slug: 'rink', name: 'The skating rink', say: 'Wheels in season 5, ice in season 17, and Meg left behind.', videos: [
+    ['-sWA_BlsNQ8', 'Stewie hitting the ice', '17x7']
+  ], rooms: [
+    { clips: '', stills: '', notes: [
+      '5x3|A Fifth of Beethoven',
+      '5x3|United Skates of America',
+      '5x3|Walter Murphy plays himself, in a way'
+    ] } ] },
+  { slug: 'golf', name: 'Barrington Country Club', say: 'Old money, polo shirts, and one very excited Carter.', videos: [
+    ['5MXv46sKJLw', 'Lois out on the golf course', '', 5]
+  ], rooms: [
+    { clips: '', stills: '11x22', notes: [
+      '11x22|Country club dream',
+      '11x22|Eating catnip',
+      '11x22|Buckle hat',
+      '11x22|Clementine in the locker room',
+      '5x11|Quagmire\'s golf course rant',
+      '5x11|Stewie\'s tan covers too much'
+    ] } ] },
+  { slug: 'cheesie', name: 'Cheesie Charlie\'s', say: 'The birthday party spot that Peter talked himself out of.', rooms: [
+    { clips: '', stills: '', notes: [
+      '1x3|Chuck E. Cheese',
+      '1x3|Peter\'s cover story for the lost party',
+      '1x3|Cheesie Charlie\'s moves to another show',
+      '15x1|Old places and faces return'
+    ] } ] },
+  { slug: 'funland', name: 'Bob\'s Funland', say: 'Rides, mini golf, and an owner who knew Peter in school.', rooms: [
+    { clips: '', stills: '', notes: [
+      '2x11|Peter knew Bob Funland in school',
+      '15x1|Old places and faces return'
+    ] } ] },
+  { slug: 'minimart', name: 'Quahog Mini-Mart', say: 'Carl is behind the counter, usually.', rooms: [
+    { clips: '', stills: '', notes: [
+      '11x16|Carl cannot read',
+      '15x1|Chris has no job',
+      '15x15|Joe finally solves one alone',
+      '18x7|Carl\'s second job',
+      '22x7|Carl is missing from work',
+      '13x5|Performance and stamina',
+      '4x14|Montage clip of the mini mart'
+    ] } ] },
+  { slug: 'fuzzy', name: 'The Fuzzy Clam', say: 'The other Clam. The guys know it well.', rooms: [
+    { clips: '', stills: '', notes: [
+      '11x15|The library is still the same',
+      '10x23|Africa',
+      '12x1|Escape to the strip club'
+    ] } ] },
+  { slug: 'fire', name: 'The fire station', say: 'Drop-off point for more than one Griffin kid.', rooms: [
+    { clips: '', stills: '', notes: [
+      '11x2|Meg visits the fire station',
+      '11x2|Peter and Lois tried to give Meg up',
+      '16x2|Rookie firefighter',
+      '21x5|Where the calendar idea came from',
+      '21x10|The Griffins and the fire station',
+      '22x8|Meg and the fire station'
+    ] } ] },
+  { slug: 'retire', name: 'The retirement home', say: 'Carter lasted about a day. Peter\'s mother moved in.', rooms: [
+    { clips: '', stills: '', notes: [
+      '10x9|Grumpy Old Men',
+      '10x9|Avatar',
+      '10x9|An Avatar actor in the Avatar episode',
+      '10x9|Thelma Griffin moves to a home',
+      '14x8|Hogwarts'
     ] } ] }
 ];
