@@ -8,7 +8,7 @@ A fan-made Family Guy encyclopedia and study app.
 - **Cutaways:** a catalog of cutaway gags for every season, with who set each one up and what it spoofs
 - **References:** 403 movies, shows, songs, books, and events the show has spoofed
 - **Episodes:** a guide page for each of 461 episodes, with its cutaways, references, gags, and lore
-- **Characters:** files full of lesser-known facts, with clips from the show's verified GIPHY account
+- **Characters:** files full of lesser-known facts, with pictures from the show's verified GIPHY account
 - **Deep lore:** retcons, hidden details, cut scenes, and callbacks
 - **Gag map:** running gags, characters, and themes joined by strings to the episodes they appear in
 - **Trivia and flashcards:** five difficulty levels, up to one where you type every answer
@@ -43,7 +43,7 @@ node scripts/check.mjs
 
 Cutaways (`data/cutaways.js`), lore (`data/lore.js`), and character files (`data/characters.js`) are adapted and reworded from the fan-written [Family Guy Wiki](https://familyguy.fandom.com), and the text in those files is shared under [CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/), like the original. They have not been checked against the episodes themselves.
 
-Clips in `data/clips.js` load from GIPHY's servers and come from the show's [verified account](https://giphy.com/family-guy). The image files are not in this repo, and should not be added. GIPHY's terms allow personal, non-commercial use.
+A picture only appears next to an entry when the clip is from that exact moment. Pictures listed in `data/clips.js` load from GIPHY's servers and come from the show's [verified account](https://giphy.com/family-guy). The image files are not in this repo, and should not be added. GIPHY's terms allow personal, non-commercial use.
 
 References and facts were checked against Wikipedia and the [Family Guy Wiki](https://familyguy.fandom.com) in December 2026, and the clues are original summaries. Entries marked `title` are wordplay in the episode name itself. Episode data is adapted from Wikipedia under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). This is a starting set, not every reference in the show.
 

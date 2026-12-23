@@ -144,6 +144,17 @@ const build = () => {
   out.push(...seas.slice(take[3], take[3] + n - out.length).map(makers.season));
   return shuffle(out);
 };
+// ---- leaderboard, kept in this browser ----
+store.board ??= Object.entries(store.best).map(([k, right]) => { const [level, len, range] = k.split('/'); return { name: '', right, of: +len, level, range }; });
+const RANGE = r => r ? 'Seasons ' + r.replace('-', ' to ') : 'All seasons';
+const ranked = level => store.board.filter(x => x.level === level).sort((a, b) => b.right / b.of - a.right / a.of || b.of - a.of).slice(0, 10);
+const drawBoard = mark => {
+  const on = store.boardLevel || store.level, top = ranked(on);
+  return `<section class="card board"><h3>Leaderboard</h3><p>Scores from this browser. Pass the device around.</p><div class="tabs">${Object.entries(LEVELS).map(([v, t]) => `<button data-board="${v}" aria-pressed="${v === on}">${t}</button>`).join('')}</div>${top.length ? `<ol>${top.map(x => `<li${x === mark ? ' class="now"' : ''}><b>${esc(x.name || 'No name')}</b><span>${x.right} of ${x.of}</span><small>${RANGE(x.range)}${x.day ? ', ' + esc(x.day) : ''}</small></li>`).join('')}</ol>` : '<p><b>Nobody yet.</b> Finish a quiz at this level to take the top spot.</p>'}</section>`;
+};
+const SITE = 'https://familyguystudyguide.com/';
+const brag = z => `I got ${z.right} out of ${z.qs.length} on ${LEVELS[z.key.split('/')[0]]} level Family Guy trivia. Beat that.`;
+const shareRow = z => { const t = encodeURIComponent(brag(z)), u = encodeURIComponent(SITE); return `<div class="share"><h3>Share your score</h3><div class="row">${navigator.share ? '<button class="btn go" id="share">Share</button>' : ''}<button class="btn" id="copy">Copy</button><a class="btn" target="_blank" rel="noopener" href="https://x.com/intent/post?text=${t}&url=${u}">X</a><a class="btn" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${u}">Facebook</a><a class="btn" target="_blank" rel="noopener" href="https://www.reddit.com/submit?title=${t}&url=${u}">Reddit</a></div><p id="shared" role="status"></p></div>`; };
 const start = () => { store.quiz = { qs: build(), i: 0, pick: null, right: 0, miss: [], key: [store.level, store.len, store.range].join('/') }; save(); drawTrivia(); };
 const drawTrivia = () => {
   const z = store.quiz, el = $('trivia');
@@ -155,13 +166,13 @@ const drawTrivia = () => {
     <label>Seasons<select id="t-range"><option value="">All seasons and show facts</option><option value="1-5">Seasons 1 to 5</option><option value="6-10">Seasons 6 to 10</option><option value="11-24">Seasons 11 to 24</option></select></label></div>
     ${ABOUT[store.level] ? `<p>${ABOUT[store.level]}</p>` : ''}
     <p>${best == null ? 'No score yet at these settings.' : `Your best at these settings: ${best} out of ${store.len}.`}</p>
-    <div class="row"><button class="btn go" id="start">Start quiz</button></div>`;
+    <div class="row"><button class="btn go" id="start">Start quiz</button></div>${drawBoard()}`;
     $('t-level').value = store.level; $('t-len').value = store.len; $('t-range').value = store.range; return;
   }
   if (z.i >= z.qs.length) {
     el.innerHTML = `<h2>You got ${z.right} out of ${z.qs.length}</h2><p>${z.record ? 'That is your best score at these settings.' : `Your best at these settings is ${store.best[z.key]}.`}</p>
     ${z.miss.length ? `<div class="card"><h3 style="margin:0">Worth another look</h3><ul class="miss">${z.miss.map(m => `<li>${esc(m.q)}<br><b>${esc(m.a)}</b></li>`).join('')}</ul></div>` : ''}
-    <div class="row"><button class="btn go" id="start">Play again</button><button class="btn" id="setup">Change settings</button></div>`; return;
+    <div class="row"><button class="btn go" id="start">Play again</button><button class="btn" id="setup">Change settings</button></div>${shareRow(z)}<form class="type" id="sign"><label for="nick">Name for the leaderboard</label><div class="field"><input id="nick" type="text" maxlength="20" autocomplete="off" value="${esc(store.nick || '')}"><button class="btn go">Save</button></div></form>${drawBoard(store.board.find(x => x.id === z.id))}`; return;
   }
   const q = z.qs[z.i], done = z.pick !== null;
   el.innerHTML = `<div class="row" style="justify-content:space-between"><b>Question ${z.i + 1} of ${z.qs.length}</b><b>${z.right} right</b></div><div class="bar"><i style="width:${(z.i + done) / z.qs.length * 100}%"></i></div>
@@ -171,12 +182,12 @@ const drawTrivia = () => {
 const answer = i => { const z = store.quiz, q = z.qs[z.i]; if (z.pick !== null || !q.opts?.[i]) return; z.pick = i; if (q.opts[i] === q.a) z.right++; else z.miss.push({ q: q.q, a: q.a }); save(); drawTrivia(); $('next').focus({ preventScroll: true }); };
 const guess = text => { const z = store.quiz, q = z.qs[z.i]; if (z.pick !== null) return; z.pick = { text, ok: matches(q, text) }; if (z.pick.ok) z.right++; else z.miss.push({ q: q.q, a: q.a }); save(); drawTrivia(); $('next').focus({ preventScroll: true }); };
 const countIt = () => { const z = store.quiz; z.pick.ok = true; z.right++; z.miss.pop(); save(); drawTrivia(); $('next').focus({ preventScroll: true }); };
-const advance = () => { const z = store.quiz; z.i++; z.pick = null; if (z.i >= z.qs.length) { const b = store.best[z.key]; z.record = b == null || z.right > b; if (z.record) store.best[z.key] = z.right; } save(); drawTrivia(); $('v-trivia').scrollIntoView(); $('guess')?.focus({ preventScroll: true }); };
+const advance = () => { const z = store.quiz; z.i++; z.pick = null; if (z.i >= z.qs.length) { const b = store.best[z.key]; z.record = b == null || z.right > b; if (z.record) store.best[z.key] = z.right; const [level, , range] = z.key.split('/'); z.id = Date.now(); store.boardLevel = level; store.board.push({ id: z.id, name: store.nick || '', right: z.right, of: z.qs.length, level, range, day: new Date().toLocaleDateString('en-US') }); store.board = Object.keys(LEVELS).flatMap(l => ranked(l)); } save(); drawTrivia(); $('v-trivia').scrollIntoView(); $('guess')?.focus({ preventScroll: true }); };
 $('trivia').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.i) answer(+b.dataset.i); else if (b.id === 'start') start(); else if (b.id === 'next') advance(); else if (b.id === 'skip') guess(''); else if (b.id === 'countit') countIt(); else if (b.id === 'setup') { store.quiz = null; save(); drawTrivia(); }
+  if (b.dataset.board) { store.boardLevel = b.dataset.board; save(); drawTrivia(); document.querySelector(`[data-board="${b.dataset.board}"]`)?.focus({ preventScroll: true }); } else if (b.id === 'share') navigator.share({ text: brag(store.quiz), url: SITE }).catch(() => {}); else if (b.id === 'copy') navigator.clipboard.writeText(brag(store.quiz) + ' ' + SITE).then(() => { $('shared').textContent = 'Copied. Paste it anywhere.'; }, () => { $('shared').textContent = brag(store.quiz) + ' ' + SITE; }); else if (b.dataset.i) answer(+b.dataset.i); else if (b.id === 'start') start(); else if (b.id === 'next') advance(); else if (b.id === 'skip') guess(''); else if (b.id === 'countit') countIt(); else if (b.id === 'setup') { store.quiz = null; save(); drawTrivia(); }
 });
-$('trivia').addEventListener('submit', e => { e.preventDefault(); const t = $('guess').value.trim(); if (t) guess(t); else $('guess').focus(); });
+$('trivia').addEventListener('submit', e => { e.preventDefault(); if (e.target.id === 'sign') { store.nick = $('nick').value.trim().slice(0, 20); const x = store.board.find(x => x.id === store.quiz.id); if (x) x.name = store.nick; save(); drawTrivia(); return; } const t = $('guess').value.trim(); if (t) guess(t); else $('guess').focus(); });
 $('trivia').addEventListener('change', e => { const k = { 't-level': 'level', 't-len': 'len', 't-range': 'range' }[e.target.id]; if (k) { store[k] = e.target.value; save(); drawTrivia(); $(e.target.id).focus(); } });
 
 // ---- cutaways, lore, and characters ----
@@ -204,22 +215,29 @@ const whoLink = n => byName.has(n) ? `<a href="#who/${byName.get(n).slug}">${esc
 const epLinks = l => l.map(e => `<a href="${epHref(e)}">${esc(e.title)}</a>`).join(', ');
 const num = n => n.toLocaleString('en-US');
 
-// ---- clips play in GIPHY's own player; people who ask for less motion choose when ----
+// ---- still pictures from the show's own GIPHY account ----
 const calm = matchMedia('(prefers-reduced-motion:reduce)');
-const frame = (id, alt) => `<span aria-hidden="true">Loading clip</span><iframe src="https://giphy.com/embed/${id}" title="${esc(alt)}" loading="lazy" allowfullscreen></iframe>`;
-// a full player per face is slow, so the grid uses GIPHY's own small images
-const still = ([, id, alt]) => `<img src="https://media.giphy.com/media/${id}/${calm.matches ? '200w_s.gif' : '200.webp'}" alt="${esc(alt)}" loading="lazy">`;
-const clip = ([, id, alt]) => `<div class="clip" data-clip="${id}" data-alt="${esc(alt)}">${calm.matches ? `<button>Play clip: ${esc(alt)}</button>` : frame(id, alt)}</div>`;
-document.addEventListener('click', e => { const b = e.target.closest('.clip button'); if (b) { const c = b.parentElement; c.innerHTML = frame(c.dataset.clip, c.dataset.alt); } });
+const still = ([, id, alt], size = '480w_s.jpg') => `<img src="https://media.giphy.com/media/${id}/${size}" alt="${esc(alt)}" loading="lazy">`;
+const small = (c, name = '') => still([0, c[1], name], '200_s.gif');
+const FACE = { bruce: ['Bruce', 0, 62], peter: ['Peter', 2, 50], lois: ['Lois', 1, 50], chris: ['Chris', 0, 45], meg: ['Meg', 0, 12], stewie: ['Stewie', 0, 62], brian: ['Brian', 1, 38], quagmire: ['Quagmire', 0, 35], cleveland: ['Cleveland', 0, 28], joe: ['Joe', 0, 92], 'tom-tucker': ['Tom Tucker', 0, 18], hartman: ['Hartman', 0, 88], 'evil-monkey': ['Evil Monkey', 0, 50] };
+const shots = slug => CLIPS.filter(c => c[0] === slug);
+const face = slug => { const [name, n, x] = FACE[slug], c = shots(slug)[n]; return `<span class="face" style="--x:${x}%">${small(c)}</span>`; };
+const tile = (label, href, c) => `<a class="tile${c ? '' : ' plain'}" href="${href}">${c ? small(c, c[2]) : ''}<span class="code">${label}</span></a>`;
+// a picture belongs to an entry only when it is from that exact moment
+const shotFor = (ep, name) => ep && CLIPS.find(c => c[3] === ep.s + 'x' + ep.e && c[4]?.split(';').includes(name));
+const shotsIn = ep => CLIPS.filter(c => c[3] === ep.s + 'x' + ep.e);
+const play = c => `<div class="clip" data-clip="${c[1]}">${still(c)}<button aria-label="Play: ${esc(c[2])}"></button></div>`;
+document.addEventListener('click', e => { const b = e.target.closest('.clip button'); if (b) { const d = b.parentElement; d.innerHTML = `<iframe src="https://giphy.com/embed/${d.dataset.clip}" title="${b.getAttribute('aria-label')}" allowfullscreen></iframe>`; } });
+const VIA = '<p class="via">Pictures from <a href="https://giphy.com/family-guy">Family Guy\'s verified GIPHY account</a></p>';
 
 // ---- one row for each kind of thing ----
 const rows = {
-  cut: c => `<li><a class="code" href="${epHref(c.ep)}">${code(c.ep)}</a><div><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p><p class="meta">Cutaway in <a href="${epHref(c.ep)}">${esc(c.ep.title)}</a>${c.by.length ? `, set up by ${c.by.map(whoLink).join(' and ')}` : ''}${c.ref ? `. Spoofs ${esc(c.ref)}` : ''}</p></div></li>`,
-  ref: r => `<li><a class="code" href="${epHref(r.ep)}">${code(r.ep)}</a><div><h3>${esc(r.target)}</h3><p>${esc(r.clue)}</p><p class="meta">${esc(r.type)} reference in <a href="${epHref(r.ep)}">${esc(r.ep.title)}</a>${r.how === 'title' ? ', in the episode title' : r.how === 'plot' ? ', the whole plot' : ''}</p></div></li>`,
-  lore: x => `<li><a class="code" href="${x.eps[0] ? epHref(x.eps[0]) : '#lore'}">${x.eps[0] ? code(x.eps[0]) : 'Lore'}</a><div><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p><p class="meta">Deep lore${x.eps.length ? `. See ${epLinks(x.eps)}` : ''}</p></div></li>`,
-  gag: g => `<li><a class="code" href="#gags/${g.i}">Gag</a><div><h3><a href="#gags/${g.i}">${esc(g.name)}</a></h3><p>${esc(g.about)}</p><p class="meta">On the gag map, tied to ${plural(g.at.length, 'episode')}</p></div></li>`,
-  who: p => `<li><a class="code" href="#who/${p.slug}">Who</a><div><h3><a href="#who/${p.slug}">${esc(p.name)}</a></h3><p>${esc(p.about)}</p><p class="meta">${esc(p.role)}, ${plural(p.facts.length, 'fact')} on file</p></div></li>`,
-  ep: e => `<li><a class="code" href="${epHref(e)}">${code(e)}</a><div><h3><a href="${epHref(e)}">${esc(e.title)}</a></h3><p>${esc(e.about)}</p><p class="meta">${day(e.date)}${e.writer ? `, written by ${esc(e.writer)}` : ''}${e.cuts.length ? `. ${plural(e.cuts.length, 'cutaway')}` : ''}</p></div></li>`
+  cut: c => `<li>${tile(code(c.ep), epHref(c.ep), shotFor(c.ep, c.title))}<div><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p>${c.ref ? `<p class="meta">Spoofs ${esc(c.ref)}</p>` : ''}</div></li>`,
+  ref: r => `<li>${tile(code(r.ep), epHref(r.ep), shotFor(r.ep, r.target))}<div><h3>${esc(r.target)}</h3><p>${esc(r.clue)}</p></div></li>`,
+  lore: x => `<li>${tile(x.eps[0] ? code(x.eps[0]) : 'Lore', x.eps[0] ? epHref(x.eps[0]) : '#lore/' + slugOf(x.cat))}<div><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p><p class="meta">Deep lore</p></div></li>`,
+  gag: g => `<li>${tile('Gag', '#gags/' + g.i, g.at.map(x => shotFor(x.ep, g.name)).find(Boolean))}<div><h3><a href="#gags/${g.i}">${esc(g.name)}</a></h3><p>${esc(g.about)}</p><p class="meta">In ${plural(g.at.length, 'episode')}</p></div></li>`,
+  who: p => `<li>${tile('Who', '#who/' + p.slug, FACE[p.slug] && shots(p.slug)[FACE[p.slug][1]])}<div><h3><a href="#who/${p.slug}">${esc(p.name)}</a></h3><p>${esc(p.role)}</p></div></li>`,
+  ep: e => `<li>${tile(code(e), epHref(e), shotsIn(e)[0])}<div><h3><a href="${epHref(e)}">${esc(e.title)}</a></h3><p>${esc(e.about)}</p></div></li>`
 };
 
 // ---- search: ranks everything by how well it fits a loose description ----
@@ -263,12 +281,13 @@ const lookup = q => {
 const TABS = { '': 'Everything', cut: 'Cutaways', ref: 'References', ep: 'Episodes', who: 'Characters', lore: 'Deep lore', gag: 'Running gags' };
 let query = '', tab = '', shown = 25;
 const pickSome = (a, n) => shuffle(a).slice(0, n);
+const shotCard = c => { const ep = byCode(c[3]); return `<li>${play(c)}<h3><a href="${epHref(ep)}">${code(ep)}: ${esc(ep.title)}</a></h3><p>${esc(c[2])}</p></li>`; };
 const drawResults = () => {
   const el = $('results');
   if (!query.trim()) {
-    el.innerHTML = `<div class="two"><div><h2>A few to get you started</h2><ul class="list">${pickSome(cuts.filter(c => c.text.length > 90), 5).map(rows.cut).join('')}</ul><button class="btn more" id="again">Show me five more</button></div>
+    el.innerHTML = `<div class="two"><div><h2>Straight from the show</h2><ul class="shots">${pickSome(CLIPS.filter(c => c[3]), 6).map(shotCard).join('')}</ul><button class="btn more" id="again">Show me six more</button></div>
     <div><h2>Cutaways by season</h2><div class="seasons">${seasons.map(s => { const n = cuts.filter(c => c.ep.s === s).length; return n ? `<a href="#cutaways/${s}" aria-label="Season ${s}, ${n} cutaways"><b>${s}</b>${n}</a>` : ''; }).join('')}</div>
-    <h2 class="sec">Did you know?</h2><ul class="facts">${pickSome(lore, 3).map(x => `<li><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></li>`).join('')}</ul><p><a href="#lore">All the deep lore</a></p></div></div>`; return;
+    <h2 class="sec">Did you know?</h2><ul class="facts">${pickSome(lore, 2).map(x => `<li><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></li>`).join('')}</ul><p><a href="#lore">All the deep lore</a></p></div></div>`; return;
   }
   const all = lookup(query), n = k => all.filter(o => !k || o.kind === k).length; if (tab && !n(tab)) tab = '';
   const hit = all.filter(o => !tab || o.kind === tab);
@@ -287,8 +306,8 @@ $('quick').addEventListener('click', e => { if (e.target.matches('button')) { se
 let turn = 0, channels = [];
 const tune = () => {
   if (!channels.length) channels = shuffle(CLIPS);
-  const c = channels.pop(), p = person.get(c[0]), mine = p && cuts.filter(x => x.by.includes(p.name) && x.text.length > 60), x = pickSome(mine?.length ? mine : cuts, 1)[0];
-  $('screen').innerHTML = clip(c) + `<p class="cap"><span class="via">Random cutaway</span><br><span class="code">${code(x.ep)}</span> <b>${esc(x.title)}.</b> ${esc(x.text)}</p>`;
+  const c = channels.pop(), p = person.get(c[0]), ep = c[3] && byCode(c[3]);
+  $('screen').innerHTML = `${play(c)}<p class="cap"><b>${esc(c[2])}.</b><br>${ep ? `From <a href="${epHref(ep)}">${code(ep)}: ${esc(ep.title)}</a>` : p ? `<a href="#who/${p.slug}">Open the file on ${esc(p.name)}</a>` : '<a href="#characters">Meet everybody</a>'}</p>`;
 };
 $('channel').addEventListener('click', () => { $('channel').style.transform = `rotate(${turn += 45}deg)`; tune(); });
 
@@ -296,18 +315,18 @@ $('channel').addEventListener('click', () => { $('channel').style.transform = `r
 const options = (first, list, now) => `<option value="">${first}</option>` + list.map(([v, t]) => `<option value="${esc(v)}"${String(v) === String(now) ? ' selected' : ''}>${esc(t)}</option>`).join('');
 const tellers = Object.entries(cuts.reduce((o, c) => { c.by.forEach(b => o[b] = (o[b] || 0) + 1); return o; }, {})).filter(x => x[1] > 3).sort((a, b) => b[1] - a[1]);
 const catalog = (view, title, intro, items, row, picks, hay) => {
-  const f = { text: '' }; let shown = 40; const el = $('v-' + view);
+  const f = { text: '' }; let shown = 24; const el = $('v-' + view);
   const list = () => {
     const w = norm(f.text).split(/\s+/).filter(Boolean), hit = items.filter(x => picks.every(([k, , , test]) => !f[k] || test(x, f[k])) && w.every(t => hay(x).includes(t)));
     el.querySelector('.count').textContent = hit.length ? plural(hit.length, title.toLowerCase().slice(0, -1)) : 'Nothing matches. Clear a filter or try a shorter word.';
     el.querySelector('.list').innerHTML = hit.slice(0, shown).map(row).join(''); el.querySelector('.more').hidden = hit.length <= shown;
   };
   return season => {
-    if (season !== undefined) { for (const p of picks) f[p[0]] = ''; f.text = ''; f.s = season; shown = 40; }
-    el.innerHTML = `<div class="top"><h1>${title}</h1><p>${intro}</p></div><div class="body"><div class="filters">${picks.map(([k, label, opts]) => `<label>${label}<select data-k="${k}">${options(...opts, f[k])}</select></label>`).join('')}<label>Containing<input type="search" data-k="text" value="${esc(f.text)}" autocomplete="off"></label></div><p class="count" role="status"></p><ul class="list"></ul><button class="btn more">Show more</button></div>`;
+    if (season !== undefined) { for (const p of picks) f[p[0]] = ''; f.text = ''; f.s = season; shown = 24; }
+    el.innerHTML = `<div class="top"><h1>${title}</h1><p>${intro}</p></div><div class="body"><div class="filters">${picks.map(([k, label, opts]) => `<label>${label}<select data-k="${k}">${options(...opts, f[k])}</select></label>`).join('')}<label>Containing<input type="search" data-k="text" value="${esc(f.text)}" autocomplete="off"></label></div><p class="count" role="status"></p><ul class="list"></ul><button class="btn more">Show more</button>${VIA}</div>`;
     list();
-    el.oninput = e => { if (e.target.dataset.k) { f[e.target.dataset.k] = e.target.value; shown = 40; list(); } };
-    el.onclick = e => { if (e.target.matches('.more')) { shown += 40; list(); } };
+    el.oninput = e => { if (e.target.dataset.k) { f[e.target.dataset.k] = e.target.value; shown = 24; list(); } };
+    el.onclick = e => { if (e.target.matches('.more')) { shown += 24; list(); } };
   };
 };
 const bySeason = ['s', 'Season', ['All seasons', seasons.filter(s => cuts.some(c => c.ep.s === s)).map(s => [s, 'Season ' + s])], (x, v) => x.ep.s === +v];
@@ -329,7 +348,7 @@ const drawEp = c => {
   const i = eps.indexOf(ep), prev = eps[i - 1], next = eps[i + 1], g = gagsIn.get(ep) || [], notes = x => x.eps.length && x.eps.includes(ep);
   const files = people.flatMap(p => p.facts.filter(notes).map(f => ({ p, f })));
   el.innerHTML = `<div class="top"><span class="code">Season ${ep.s}, ${ep.e ? 'episode ' + ep.e : 'special'}</span><h1>${esc(ep.title)}</h1><p>${esc(ep.about)}</p><p class="meta">First aired ${day(ep.date)}${ep.writer ? `. Written by ${esc(ep.writer)}` : ''}. <a href="${link(ep)}">Read the full plot</a></p></div>
-  <div class="body"><div class="two"><div><h2>${ep.cuts.length ? plural(ep.cuts.length, 'cutaway') : 'Cutaways'}</h2>${ep.cuts.length ? `<ul class="facts">${ep.cuts.map(c => `<li><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p>${c.ref ? `<p class="meta">Spoofs ${esc(c.ref)}</p>` : ''}</li>`).join('')}</ul>` : '<p>None are listed for this episode yet.</p>'}</div>
+  <div class="body">${(s => s.length ? `<ul class="shots wide">${s.map(c => `<li>${play(c)}<p>${esc(c[2])}</p></li>`).join('')}</ul>` : '')(shotsIn(ep).filter(c => !ep.cuts.some(x => shotFor(ep, x.title) === c)))}<div class="two"><div><h2>${ep.cuts.length ? plural(ep.cuts.length, 'cutaway') : 'Cutaways'}</h2>${ep.cuts.length ? `<ul class="facts">${ep.cuts.map(c => `<li><div>${(s => s ? play(s) : '')(shotFor(ep, c.title))}<h3>${esc(c.title)}</h3><p>${esc(c.text)}</p>${c.ref ? `<p class="meta">Spoofs ${esc(c.ref)}</p>` : ''}</div></li>`).join('')}</ul>` : '<p>None are listed for this episode yet.</p>'}</div>
   <div>${ep.refs.length ? `<h2>References</h2><ul class="facts">${ep.refs.map(r => `<li><h3>${esc(r.target)}</h3><p>${esc(r.clue)}</p></li>`).join('')}</ul>` : ''}
   ${ep.lore.length || files.length ? `<h2 class="${ep.refs.length ? 'sec' : ''}">Lore from this episode</h2><ul class="facts">${ep.lore.map(x => `<li><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></li>`).join('')}${files.map(({ p, f }) => `<li><p>${esc(f.text)} <a href="#who/${p.slug}">${esc(p.name)}</a></p></li>`).join('')}</ul>` : ''}
   ${g.length ? `<h2 class="sec">Running gags</h2><ul class="facts">${g.map(x => `<li><h3>${esc(x.g.name)}</h3><p>${esc(x.note)}.</p></li>`).join('')}</ul><button class="lk" data-m="${ep.s}|${ep.e}">See these on the gag map</button>` : ''}</div></div>
@@ -338,20 +357,20 @@ const drawEp = c => {
 $('v-ep').addEventListener('click', e => { if (e.target.dataset.m) { pick = epAt.get(e.target.dataset.m); location.hash = 'gags'; } });
 
 // ---- characters ----
-const clipsOf = p => CLIPS.filter(c => c[0] === p.slug);
+const clipsOf = p => shots(p.slug);
 const drawPeople = () => {
   if ($('v-characters').innerHTML) return;
   const [a, b] = [people.filter(p => clipsOf(p).length), people.filter(p => !clipsOf(p).length)];
   $('v-characters').innerHTML = `<div class="top"><h1>Characters</h1><p>${people.length} files on the people, pets, and talking dogs of Quahog. Open one for the details most viewers miss.</p></div>
-  <div class="body"><ul class="faces">${a.map(p => `<li><a class="clip" href="#who/${p.slug}" tabindex="-1">${still(clipsOf(p)[0])}</a><h2><a href="#who/${p.slug}">${esc(p.name)}</a></h2><p>${esc(p.role)}</p></li>`).join('')}</ul>
-  <p class="via" style="margin-top:20px">Clips from <a href="https://giphy.com/family-guy">Family Guy on GIPHY</a></p><h2 class="sec">Everyone else</h2><ul class="roll">${b.map(p => `<li><a href="#who/${p.slug}">${esc(p.name)}</a><span>${esc(p.role)}</span></li>`).join('')}</ul><p class="after"><a href="#cast">Meet the people who voice them</a></p></div>`;
+  <div class="body"><ul class="faces">${a.map(p => `<li><a class="clip" href="#who/${p.slug}" tabindex="-1">${still(clipsOf(p)[FACE[p.slug][1]])}</a><h2><a href="#who/${p.slug}">${esc(p.name)}</a></h2><p>${esc(p.role)}</p></li>`).join('')}</ul>
+  ${VIA}<h2 class="sec">Everyone else</h2><ul class="roll">${b.map(p => `<li><a href="#who/${p.slug}">${esc(p.name)}</a><span>${esc(p.role)}</span></li>`).join('')}</ul><p class="after"><a href="#cast">Meet the people who voice them</a></p></div>`;
 };
 const drawWho = slug => {
   const p = person.get(slug); if (!p) { location.hash = 'characters'; return; }
   const told = cuts.filter(c => c.by.includes(p.name)), cs = clipsOf(p);
   $('v-who').innerHTML = `<div class="top"><span class="code">${esc(p.role)}</span><h1>${esc(p.name)}</h1><p>${esc(p.about)}</p></div>
   <div class="body"><div class="file"><div><h2>The file on ${esc(p.name)}</h2><ul class="facts">${p.facts.map(f => `<li><p>${esc(f.text)}${f.eps.length ? ` <a href="${epHref(f.eps[0])}">${code(f.eps[0])}</a>` : ''}</p></li>`).join('')}</ul></div>
-  <div class="side">${cs.map(clip).join('')}${cs.length ? '<p class="via">Clips from <a href="https://giphy.com/family-guy">Family Guy on GIPHY</a></p>' : ''}<dl>${p.full && p.full !== p.name ? `<dt>Full name</dt><dd>${esc(p.full)}</dd>` : ''}${p.voice ? `<dt>Voice</dt><dd>${esc(p.voice)}</dd>` : ''}${p.first ? `<dt>First episode</dt><dd><a href="${epHref(p.first)}">${esc(p.first.title)}</a></dd>` : ''}${told.length ? `<dt>Cutaways set up</dt><dd>${told.length} in the catalog</dd>` : ''}</dl></div></div>
+  <div class="side">${cs.map(play).join('')}${cs.length ? VIA : ''}<dl>${p.full && p.full !== p.name ? `<dt>Full name</dt><dd>${esc(p.full)}</dd>` : ''}${p.voice ? `<dt>Voice</dt><dd>${esc(p.voice)}</dd>` : ''}${p.first ? `<dt>First episode</dt><dd><a href="${epHref(p.first)}">${esc(p.first.title)}</a></dd>` : ''}${told.length ? `<dt>Cutaways set up</dt><dd>${told.length} in the catalog</dd>` : ''}</dl></div></div>
   ${told.length ? `<h2 class="sec">Some cutaways ${esc(p.name)} set up</h2><ul class="list">${pickSome(told, 6).map(rows.cut).join('')}</ul>` : ''}<div class="turn"><a href="#characters">All characters</a></div></div>`;
 };
 
@@ -364,25 +383,28 @@ const drawLore = slug => {
 };
 
 // ---- gag map: pick a gag to see its episodes, or an episode to see its gags ----
-const KIND = { gag: 'Gags', who: 'Characters', theme: 'Themes' };
+const KIND = { gag: 'Gags', who: 'Characters', theme: 'Themes', spoof: 'Spoofs' };
+// only gags that are about one character get that character's face
+const STAR = { 'Peter hurts his knee': 'peter', 'Surfin\' Bird': 'peter', 'Road House': 'peter', 'Peter gets a new job': 'peter', 'Peter\'s bad vehicles': 'peter', 'Cleveland\'s bathtub': 'cleveland', 'Cool Whip': 'stewie', 'Time machine': 'stewie', 'Stewie vs. Lois': 'stewie', '"Whaaa?"': 'chris', '"Giggity"': 'quagmire', '"Shut up, Meg"': 'meg', 'Evil Monkey': 'evil-monkey', Bruce: 'bruce', 'Dr. Hartman': 'hartman', 'Joe gets his legs back': 'joe', 'Brian the writer': 'brian', 'Brian the dad': 'brian', 'Brian\'s habits': 'brian' };
 const gags = [];
 for (const l of GAGS_RAW.trim().split('\n')) {
   const p = l.split('|');
   if (l[0] === '#') gags.push({ i: gags.length, name: p[0].slice(2), kind: p[1], about: p[2], at: [] });
   else { const [s, e] = p[0].split('x'); gags.at(-1).at.push({ ep: epAt.get(s + '|' + e), note: p[1] }); }
 }
+for (const g of gags) g.star = STAR[g.name] || '';
 const gagsIn = new Map();
 for (const g of gags) for (const x of g.at) gagsIn.set(x.ep, [...(gagsIn.get(x.ep) || []), { g, note: x.note }]);
 const gagCount = ep => (gagsIn.get(ep) || []).length;
 let pick = null; // a gag, an episode, or null for the whole web
-const pinsFor = k => `<h3 class="toon">${KIND[k]}</h3>` + gags.filter(g => g.kind === k).map(g => `<button class="pin ${k}" data-g="${g.i}">${esc(g.name)}</button>`).join('');
-$('pins-l').innerHTML = pinsFor('gag'); $('pins-r').innerHTML = pinsFor('who') + pinsFor('theme');
+const pinsFor = k => `<h3 class="toon">${KIND[k]}</h3>` + gags.filter(g => g.kind === k).map(g => `<button class="pin ${k}" data-g="${g.i}">${g.star ? face(g.star) : ''}${esc(g.name)}</button>`).join('');
+$('pins-l').innerHTML = pinsFor('gag') + pinsFor('spoof'); $('pins-r').innerHTML = pinsFor('who') + pinsFor('theme');
 const wide = Math.max(...eps.map(e => e.e));
 $('grid').style.setProperty('--n', wide);
-$('grid').innerHTML = seasons.map(s => `<b>${s}</b>` + Array.from({ length: wide }, (_, i) => { const ep = epAt.get(s + '|' + (i + 1)), n = ep ? gagCount(ep) : 0; return ep ? `<i data-e="${s}|${i + 1}" title="${esc(ep.code + ': ' + ep.title)}" class="${n > 3 ? 'n3' : n > 1 ? 'n2' : n ? 'n1' : ''}"></i>` : '<s></s>'; }).join('')).join('');
+$('grid').innerHTML = seasons.map(s => `<b>${s}</b>` + Array.from({ length: wide }, (_, i) => { const ep = epAt.get(s + '|' + (i + 1)), n = ep ? gagCount(ep) : 0; return ep ? `<i data-e="${s}|${i + 1}" class="${n > 5 ? 'n3' : n > 2 ? 'n2' : n ? 'n1' : ''}"></i>` : '<s></s>'; }).join('')).join('');
 $('gep').innerHTML = '<option value="">Choose an episode</option>' + eps.filter(gagCount).map(e => `<option value="${e.s}|${e.e}">${esc(e.code + ': ' + e.title)} (${gagCount(e)})</option>`).join('');
 const pinEl = g => document.querySelector(`[data-g="${g.i}"]`), cellEl = ep => document.querySelector(`[data-e="${ep.s}|${ep.e}"]`);
-const COLOR = { gag: '#c4161f', who: '#17529b', theme: '#14663a' };
+const COLOR = { gag: '#c4161f', who: '#17529b', theme: '#14663a', spoof: '#a04a00' };
 const drawStrings = () => {
   const box = $('web').getBoundingClientRect(); if (!box.width) return;
   const side = getComputedStyle($('web')).display === 'grid';
@@ -394,7 +416,7 @@ const drawStrings = () => {
     return `<path d="M${x1} ${y1}C${c} ${x2} ${y2}" stroke="${COLOR[g.kind]}" stroke-width="${w}" opacity="${o}"/>`;
   };
   let out = '';
-  if (!pick) out = gags.map(g => g.at.map(x => line(g, x.ep, 1.5, .3)).join('')).join('');
+  if (!pick) out = gags.map(g => g.at.map(x => line(g, x.ep, 1, .16)).join('')).join('');
   else if (pick.at) {
     for (const x of pick.at) for (const o of gagsIn.get(x.ep)) if (o.g !== pick) out += line(o.g, x.ep, 1.25, .4);
     out += pick.at.map(x => line(pick, x.ep, 3, 1)).join('');
@@ -413,7 +435,7 @@ const drawGags = to => {
   $('gep').value = pick && !pick.at ? pick.s + '|' + pick.e : '';
   const clear = '<button class="lk" data-clear>Show the whole map</button>';
   if (!pick) {
-    $('gsum').innerHTML = `<p>${gags.length} gags, characters, and themes, tied to ${gagsIn.size} episodes. Pick one to follow its strings, or pick a colored square to see everything in that episode.</p>`;
+    $('gsum').innerHTML = `<p>${gags.length} gags, characters, themes, and spoofs, with ${num(gags.reduce((n, g) => n + g.at.length, 0))} strings to ${gagsIn.size} episodes. Pick one to follow it, or point at a square to see the episode.</p>`;
     const top = [...gagsIn].sort((a, b) => b[1].length - a[1].length).slice(0, 8);
     $('glist').innerHTML = `<h3 class="toon sub">Episodes with the most connections</h3><ul class="facts">${top.map(([ep, l]) => `<li><h3><button class="ttl" data-e="${ep.s}|${ep.e}">${esc(ep.title)}</button></h3><p>${l.map(x => esc(x.g.name)).join(', ')}</p><p class="meta">${ep.code}, ${plural(l.length, 'connection')}</p></li>`).join('')}</ul>`;
   } else if (pick.at) {
@@ -428,29 +450,60 @@ const drawGags = to => {
   }
   drawStrings();
 };
-const choose = (p, up) => { pick = p; drawGags(); if (up) { $('v-gags').scrollIntoView(); (p?.at ? pinEl(p) : $('gep')).focus({ preventScroll: true }); } };
+const choose = (p, up) => { hideTip(); pick = p; drawGags(); if (up) { $('v-gags').scrollIntoView(); (p?.at ? pinEl(p) : $('gep')).focus({ preventScroll: true }); } };
 $('v-gags').addEventListener('click', e => {
   const b = e.target.closest('button'), d = b?.dataset;
-  if (d?.g) choose(pick === gags[d.g] ? null : gags[d.g]);
+  if (d?.g) { choose(pick === gags[d.g] ? null : gags[d.g]); if (pick && getComputedStyle($('web')).display !== 'grid') $('v-gags').scrollIntoView(); }
   else if (d?.g2) choose(gags[d.g2], true);
   else if (d?.e) choose(epAt.get(d.e), true);
   else if (d?.t) { setSearch(d.t); location.hash = 'explore'; }
   else if (d && 'clear' in d) choose(null);
   else if (e.target.closest('#grid')) {
-    // squares are small on a phone, so take the nearest colored one
-    let best, far = 24;
-    for (const c of $('grid').querySelectorAll('.n1,.n2,.n3')) { const r = c.getBoundingClientRect(), q = Math.hypot(r.x + r.width / 2 - e.clientX, r.y + r.height / 2 - e.clientY); if (q < far) { far = q; best = c; } }
-    if (best) choose(epAt.get(best.dataset.e));
+    const cell = cellAt(e, 24); if (!cell) return;
+    // a tap shows the label first, and a second tap opens the episode
+    if (lastTouch && tipFor !== cell) showTip(cell); else { hideTip(); choose(epAt.get(cell.dataset.e)); }
   }
 });
+// ---- episode labels on the map ----
+let tipFor = null, lastTouch = false;
+const cellAt = (e, far) => {
+  let best; const all = $('grid').querySelectorAll(pick ? '.lit' : '.n1,.n2,.n3');
+  for (const c of all) { const r = c.getBoundingClientRect(), q = Math.hypot(Math.max(r.x - e.clientX, 0, e.clientX - r.right), Math.max(r.y - e.clientY, 0, e.clientY - r.bottom)); if (q < far) { far = q; best = c; } }
+  return best || e.target.closest('[data-e]');
+};
+const hideTip = () => { tipFor?.classList.remove('hot'); tipFor = null; $('tip').hidden = true; };
+const showTip = cell => {
+  if (cell === tipFor) return; hideTip(); tipFor = cell; cell.classList.add('hot');
+  const ep = epAt.get(cell.dataset.e), here = gagsIn.get(ep) || [], mine = here.find(x => x.g === pick), tip = $('tip');
+  tip.innerHTML = `<b>${code(ep)}: ${esc(ep.title)}</b>${mine ? `<span>${esc(mine.note)}.</span>` : here.length ? `<span>${here.slice(0, 4).map(x => esc(x.g.name)).join(', ')}${here.length > 4 ? `, and ${here.length - 4} more` : ''}</span>` : ''}${lastTouch ? '<span>Tap the square again to open it.</span>' : ''}`;
+  tip.hidden = false;
+  const w = $('web').getBoundingClientRect(), r = cell.getBoundingClientRect(), t = tip.getBoundingClientRect();
+  tip.style.left = Math.max(0, Math.min(w.width - t.width, r.x + r.width / 2 - w.x - t.width / 2)) + 'px';
+  tip.style.top = (r.y - t.height - 10 > 0 ? r.y - w.y - t.height - 10 : r.bottom - w.y + 10) + 'px';
+};
+$('v-gags').addEventListener('pointerdown', e => { lastTouch = e.pointerType === 'touch'; }, true);
+$('grid').addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; lastTouch = false; const c = cellAt(e, 3); c ? showTip(c) : hideTip(); });
+$('grid').addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') hideTip(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') hideTip(); });
 $('gep').addEventListener('change', e => choose(epAt.get(e.target.value) || null));
 new ResizeObserver(drawStrings).observe($('web'));
+// the map stays put while the lists scroll, so its strings have to follow
+let due; addEventListener('scroll', () => { if (view === 'gags' && !due) due = requestAnimationFrame(() => { due = 0; hideTip(); drawStrings(); }); }, { passive: true });
 
 // ---- cast wall and scenery ----
 const drawCast = () => {
   $('cast').innerHTML = cast.map(x => `<li><figure><img src="${x.img}" alt="${esc(x.name)}" loading="lazy"><figcaption><span class="toon">${esc(x.name)}</span>${x.roles[0] === x.name ? '' : 'Plays ' + esc(x.roles.join(', ')) + '. '}${esc(x.note)}<small><a href="${x.page}">Photo</a>: ${esc(x.by)}, ${x.licUrl ? `<a href="${x.licUrl}">${x.lic}</a>` : x.lic}</small></figcaption></figure></li>`).join('');
 };
 document.querySelectorAll('[data-art]').forEach(el => { el.innerHTML = ART[el.dataset.art](); });
+
+$('wall').innerHTML = ['peter', 'lois', 'chris', 'meg', 'stewie', 'brian', 'quagmire', 'cleveland', 'joe'].map(s => `<a href="#who/${s}" aria-label="${esc(person.get(s).name)}">${face(s)}</a>`).join('');
+document.querySelectorAll('[data-logo]').forEach(el => { el.innerHTML = MASCOT.logo(); });
+const walkers = document.createElement('div'); walkers.className = 'walk'; walkers.setAttribute('aria-hidden', 'true');
+walkers.innerHTML = `<i class="w1">${MASCOT.coupon()}</i><i class="w2">${MASCOT.tv()}</i>`;
+const setWalk = on => { walkers.hidden = !on; $('walkers').textContent = on ? 'Stop the walking mascots' : 'Bring back the walking mascots'; };
+let walking = true; try { walking = localStorage.getItem('fg-walk') !== 'off'; } catch {}
+setWalk(walking);
+$('walkers').addEventListener('click', () => { walking = !walking; setWalk(walking); try { localStorage.setItem('fg-walk', walking ? 'on' : 'off'); } catch {} });
 
 // ---- routing and keys ----
 const views = { explore: drawResults, cutaways: drawCuts, refs: drawRefs, episodes: drawEps, ep: drawEp, characters: drawPeople, who: drawWho, lore: drawLore, gags: drawGags, cast: drawCast, trivia: drawTrivia, cards: drawCards };
@@ -462,6 +515,7 @@ const route = () => {
   for (const v in views) $('v-' + v).hidden = v !== view;
   document.querySelectorAll('nav a').forEach(a => { if (a.hash === '#' + (UNDER[view] || view)) { a.setAttribute('aria-current', 'page'); a.parentElement.scrollLeft = a.offsetLeft - 60; } else a.removeAttribute('aria-current'); });
   views[view](rest);
+  $('v-' + view).querySelector('.hero,.top,.scene')?.append(walkers);
   const name = view === 'ep' ? byCode(rest || '')?.title : view === 'who' ? person.get(rest)?.name : NAMES[view];
   document.title = name ? name + ' - Family Guy study guide' : 'Family Guy study guide'; scrollTo(0, 0);
 };
