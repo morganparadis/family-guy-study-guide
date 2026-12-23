@@ -22,10 +22,11 @@ for (const f of facts) if (f.length !== 5 || f[2].split(';').length !== 3 || f[2
 const dir = process.argv[2];
 if (dir) {
   const eps = JSON.parse(fs.readFileSync(dir + '/eps.json')), arts = JSON.parse(fs.readFileSync(dir + '/arts.json'));
-  for (const [s, e, , , target] of refs) {
+  const fan = fs.existsSync(dir + '/fandom.json') ? JSON.parse(fs.readFileSync(dir + '/fandom.json')) : [];
+  for (const [s, e, , how, target] of refs) {
     const x = eps.find(x => x.s == s && x.e == e); if (!x) continue;
     const a = x.l && arts.find(a => a.t === x.l || (a.from && a.from === x.l));
-    if (!norm(x.sum + ' ' + (a ? a.w : '')).includes(norm(target))) console.log('NOT IN NOTES', s + 'x' + e, target);
+    if (!norm(x.sum + ' ' + (a ? a.w : '') + ' ' + (fan.find(f => norm(f.t) === norm(x.t))?.w || '')).includes(norm(target))) console.log('NOT IN NOTES', how, s + 'x' + e, target);
   }
 }
 console.log(refs.length, 'references,', facts.length, 'facts,', EP.length, 'episodes,', bad, 'failures');

@@ -241,30 +241,170 @@ const REFERENCES_RAW = String.raw`
 10|20|Movies|plot|Taken|Meg is kidnapped in Europe, and Brian and Stewie go after her.
 10|20|Brands & games|title|Eggo|The episode's name plays on this waffle brand's slogan.
 10|20|Movies|scene|Men in Black|Stewie wipes Meg's memory with a small flashing device.
+11|1|Books & stage|title|Into Thin Air|The family climbs Mount Everest in an episode named for this book about a deadly climb there.
+11|2|TV|plot|Nielsen ratings|Peter gets the power to decide what stays on television, and abuses it.
+11|3|Books & stage|title|The Old Man and the Sea|The episode's name turns this Hemingway novel into a story about Carter and a cancer cure.
 11|9|TV|scene|Monty Python's Flying Circus|The episode opens with a version of this sketch show's titles.
 11|9|TV|scene|Bob's Burgers|A picture Chris claims he drew is clearly this cartoon's restaurant owner.
 11|9|Brands & games|scene|Konami Code|"Up, up, down, down, left, right, left, right, B, A, Start."
+11|9|Music|scene|Hooked on a Feeling|Peter and Lois sing this Blue Swede hit while mounted on a wall like novelty fish.
+11|9|TV|scene|Breaking Bad|One of two acclaimed dramas that Peter's television hypnotizes him into talking about nonstop.
+11|10|Books & stage|scene|Little Shop of Horrors|The musical that "Suddenly Seymour," sung in this episode, comes from.
+11|15|Movies|title|Urban Cowboy|Drop one letter from this episode's name and you get this John Travolta film.
 11|16|Movies|plot|12 Angry Men|Brian holds out against the rest of the jury at Mayor West's murder trial.
+11|17|TV|scene|King of the Hill|A dream brings in Hank Hill along with a family from another Seth MacFarlane show.
 11|18|TV|scene|Modern Family|The opening credits copy this ABC sitcom's.
 11|18|Movies|scene|Toy Story 3|Stewie saves Rupert from an incinerator.
+11|22|Movies|title|No Country for Old Men|One extra word turns this Coen brothers film into an episode about Carter's social set.
+11|22|TV|scene|America's Got Talent|Peter performs the Sanford and Son theme on this contest.
+12|2|TV|scene|The Middle|Peter's twin, Chip, floats away on a balloon and becomes the kid on this ABC sitcom.
+12|4|Movies|title|A Fistful of Dollars|Meg faces a school bully in an episode named like this Clint Eastwood western.
+12|6|Movies|title|Monty Python's Life of Brian|The episode where the family dog dies shares its name with this 1979 comedy.
+12|7|Music|plot|Simon & Garfunkel|Peter and Quagmire become a harmonizing folk duo, then start feuding.
+12|10|Books & stage|plot|Jack and the Beanstalk|One of the three fairy tales Peter tells Stewie at bedtime. This one involves magic beans.
+12|10|Books & stage|plot|Cinderella|One of the three fairy tales Peter tells Stewie at bedtime. This one involves a ball.
+12|10|Books & stage|plot|Little Red Riding Hood|One of the three fairy tales Peter tells Stewie at bedtime. This one involves a wolf.
+12|18|Music|title|Baby Got Back|This Sir Mix-a-Lot hit loses its last word in the name of an episode about Chris and Jerome's daughter.
+12|18|Brands & games|scene|Halo|The guys hear about a kid who stayed awake for 51 hours playing this video game.
+12|20|TV|plot|The Cleveland Show|This spin-off's cancellation brings an old neighbor home.
+12|21|TV|plot|Downton Abbey|Stewie changes history and is born into a grand British household.
 13|1|TV|plot|The Simpsons|The Griffins end up in Springfield in this full crossover.
+13|3|TV|title|Breaking Bad|Peter and Lois open a cookie shop in an episode named like this drug drama.
 13|4|Books & stage|scene|The Lord of the Rings|Craving a rope toy, Peter shrivels into Gollum.
 13|4|Movies|scene|Friday the 13th|Brian sells Jason Voorhees a house overlooking a camp.
+13|6|Movies|title|The 40-Year-Old Virgin|This comedy's name gets a much bigger number for an episode about Jesus.
+13|7|Movies|title|Bill & Ted's Excellent Adventure|Stewie and Brian take Chris through time so he can pass history, as in this film.
+13|7|History & news|scene|Titanic|The time travelers get stuck in 1912, aboard this ship.
+13|8|Movies|title|Our Idiot Brother|Brian does badly on the SAT in an episode one word away from this comedy.
+13|11|Books & stage|title|Encyclopedia Brown|The guys start a detective agency in an episode named for this boy sleuth.
+13|16|TV|plot|Dean Martin|Peter wants friends to insult him the way this entertainer's celebrity roasts did.
+13|17|Movies|plot|Liam Neeson|Peter brags that he could beat this action star in a fight, and then he shows up.
 13|18|Movies|scene|Captain Phillips|The leader of the staged rebels hates being mistaken for "the guy" from this film.
+14|1|Books & stage|scene|George R. R. Martin|Brian writes a book proposal for this fantasy author while on Stewie's pills.
+14|2|Movies|scene|Tom Cruise|Told he will grow up to be short, Stewie befriends a tiny version of this star.
+14|3|Books & stage|title|I, Robot|Stewie builds a new friend in an episode named like this Isaac Asimov book.
+14|4|Movies|title|Paranormal Activity|The guys try to make a better horror movie in an episode named like this one.
+14|8|Movies|title|Brokeback Mountain|Joe is badly hurt running with the bulls in an episode named like this Ang Lee film.
+14|8|Movies|scene|Stand by Me|Peter ends his story like this film's narrator, then fights with his two boys.
+14|18|TV|title|The New Adventures of Old Christine|The episode's name swaps a news anchor into this Julia Louis-Dreyfus sitcom.
 14|20|Movies|scene|The Darjeeling Limited|A local asks why Wes Anderson came to India to make this film.
+15|1|Books & stage|title|The Boys in the Band|The season 15 opener shares its name with this 1968 play.
+15|3|Movies|title|American Gigolo|An extra pair of letters turns this Richard Gere film into a Quagmire joke.
+15|7|Books & stage|plot|The Great Gatsby|The first of three classics Peter works through while hiding from the police.
+15|7|Books & stage|plot|Huckleberry Finn|The second of three classics Peter works through while hiding from the police.
+15|7|Books & stage|plot|Of Mice and Men|The third of three classics Peter works through, as he is being arrested.
+15|9|Books & stage|title|How the Grinch Stole Christmas|The episode's name puts Peter in the place of this Dr. Seuss character.
+15|10|Movies|title|Passenger 57|The episode's name puts a weight joke into this Wesley Snipes film.
+15|15|Movies|title|Cop and a Half|Peter helps Joe solve cases in an episode named like this Burt Reynolds comedy.
+15|18|Books & stage|title|The Peter Principle|This business book says people get promoted until they are bad at the job.
+16|1|TV|scene|The Big Bang Theory|Chasing an Emmy, the show has Chris stand in for Sheldon.
+16|1|TV|scene|Modern Family|Chasing an Emmy, Brian and Stewie imitate this mockumentary sitcom.
+16|1|TV|scene|Cheers|Chasing an Emmy, the guys riff on this bar sitcom.
+16|2|TV|scene|House of Cards|Peter watches this political drama on the toilet until his legs fall asleep.
+16|5|Movies|plot|Quentin Tarantino|One of three directors whose style retells how Peter got fired. This one made Pulp Fiction.
+16|5|Movies|plot|Wes Anderson|One of three directors whose style retells how Peter got fired. This one loves symmetry.
+16|5|Movies|plot|Michael Bay|One of three directors whose style retells how Peter got fired. This one loves explosions.
+16|6|TV|title|Apartment 23|The episode's name shortens the name of this ABC sitcom about a terrible roommate.
 16|7|Movies|plot|Rocky IV|Peter complains to Vladimir Putin about a bootleg of this film in which the Russian wins.
+16|7|TV|scene|Survivor|The episode opens with a recap by Jeff Probst.
 16|8|Movies|plot|Rear Window|Stuck at home with a leg injury, Brian suspects Principal Shepherd of murder.
+16|8|Movies|title|Crimes and Misdemeanors|The episode's name hides Meg inside this Woody Allen film.
+16|11|Movies|scene|The Fast and the Furious|Stewie settles in for a marathon of these car movies and will not stop talking.
+16|12|Books & stage|scene|Hamilton|Stewie sings a number from this Broadway hit while fighting hiccups.
 16|13|Books & stage|plot|Sherlock Holmes|Stewie plays a brilliant detective with Brian as his doctor friend.
+16|14|TV|scene|The Last Ship|Eric Dane notices that the guys' caps show the made-up ship from this series.
+16|20|Books & stage|title|Are You There God? It's Me, Margaret|The episode's name puts Peter into this Judy Blume novel.
+17|1|TV|title|Married... with Children|The season 17 opener makes this Fox sitcom's name much darker.
+17|2|Movies|title|Dead Man Walking|Brian lets himself go in an episode named like this death row drama.
+17|3|Books & stage|title|Pal Joey|The episode's name puts Stewie into this Rodgers and Hart musical.
+17|4|Movies|title|Big Trouble in Little China|Stewie and Brian shrink to microscopic size in an episode named like this Kurt Russell film.
+17|5|Movies|title|Regarding Henry|The episode's name puts Lois's father into this Harrison Ford film.
+17|7|Brands & games|scene|GoldenEye 007|Meg and Peter escape a firing squad in the style of this shooter.
+17|8|Movies|scene|Guardians of the Galaxy|Herbert is regrown from a small piece of himself, like this film's tree creature.
+17|11|History & news|plot|Donald Trump|Peter moves the family to Washington to work as this president's press secretary.
+17|11|TV|scene|Jeopardy!|The family gets home in time to see Peter on this quiz show.
+17|15|TV|scene|Seinfeld|Peter closes the episode with a stand-up routine about pillows.
+17|16|Movies|title|A Few Good Men|The episode's name bends this courtroom drama's most famous line.
+17|19|Movies|title|Girl, Interrupted|Meg becomes an internet celebrity in an episode named like this Winona Ryder film.
+17|19|Movies|scene|The Shining|Joe and Chris discover they share a psychic gift from this film.
+18|2|TV|scene|Shark Tank|The guys drunkenly pitch an idea on this show and do not remember it.
+18|2|Movies|scene|Night at the Museum|Quagmire and Ida laugh together over this Ben Stiller film.
+18|4|TV|scene|BoJack Horseman|Peter's extra reboot ideas include a parody of this animated Netflix show.
 18|7|Books & stage|plot|Romeo and Juliet|One of the three love stories the Griffins act out for an anniversary.
 18|7|Movies|plot|Fatal Attraction|One of the three love stories, and the only one that began as a 1987 thriller.
+18|7|Books & stage|plot|Helen of Troy|One of the three love stories the Griffins act out, and the oldest.
+18|7|Movies|scene|American Pie|Chris acts out his favorite love story with a chicken pot pie.
+18|7|Movies|scene|Eyes Wide Shut|Peter sets a masked party on fire.
+18|8|TV|scene|The Simpsons|The guys are arrested by the twin brother of a superintendent from this show.
+18|10|TV|scene|Peppa Pig|Connie fakes her death using this preschool star and a blonde wig.
+18|14|TV|scene|American Dad!|Peter trades Meg to this other Seth MacFarlane series.
+18|17|Books & stage|plot|1984|Lois tells Peter to read this novel, and he comes home with a Van Halen album.
+18|19|Books & stage|plot|Noah's Ark|One of three motel Bible stories. This one has a boat.
+18|19|Books & stage|plot|Adam and Eve|One of three motel Bible stories. This one starts at the very beginning.
+18|19|Books & stage|plot|The Last Supper|One of three motel Bible stories. This one is a dinner party.
+18|20|Music|title|Movin' Out|Principal Shepherd becomes a houseguest in an episode named for this Billy Joel song.
+19|1|TV|scene|Caillou|Lois suspects television of teaching Stewie to swear, but this is all he watches.
+19|5|Movies|plot|The Godfather|Asked to do an honor for Joe's daughter, Peter starts acting like a mob boss.
+19|5|Movies|scene|Fargo|Lois puts Brian into a wood chipper.
+19|8|Movies|scene|Metropolis|A spooky clerk pops up behind the couch to recommend this Fritz Lang film.
+19|9|Books & stage|scene|How the Grinch Stole Christmas|A jealous Lois sneaks home on Christmas Eve to steal the presents and the tree.
+19|11|Movies|scene|Fast Times at Ridgemont High|The guys finish wrecking a borrowed sports car the way this film did.
+19|13|Movies|plot|The Terminator|Peter arrives without clothes outside the Clam, sent from the future.
+19|13|TV|scene|Rick and Morty|Stewie and Brian borrow this show's portal device to reach 2060.
+19|14|TV|scene|The Muppets|The theme song from this variety show is used in the episode about Stewie's bride.
+19|16|Movies|scene|Road House|Peter breaks in and delivers a signature kick to the head.
+19|17|Movies|title|The Parent Trap|Peter and Lois pose as millennials in an episode named like this twin comedy.
+19|17|Music|scene|Coachella|Quachella is the local version of this music festival.
+19|19|Books & stage|scene|Cats|Quagmire gives himself up to the felines with this musical's closing number.
+19|20|Movies|plot|Rocky|Peter says he was once an Italian boxer from Philadelphia.
+20|1|Movies|title|Basic Instinct|Lois gets eye surgery in an episode named like this Sharon Stone thriller.
 20|2|Movies|plot|Green Book|Jerome pictures himself as Muddy Waters in a story that spoofs this film.
+20|2|Music|plot|The Doors|Peter imagines himself as Jim Morrison.
+20|2|Music|plot|Elton John|Stewie imagines himself as this piano-playing star.
+20|2|Music|scene|Surfin' Bird|Peter's tribute to four lads from 1962 turns out not to be about The Beatles.
+20|4|Movies|scene|John Hughes|The ghost of this 1980s director talks Peter through letting the decade go.
+20|4|Movies|scene|Caddyshack|Peter's love of the 1980s is shaken when he kills this film's gopher.
+20|4|Movies|scene|Uncle Buck|Peter wants to know whether heaven has this film's giant pancakes.
+20|9|Movies|title|The Postman Always Rings Twice|Peter plays a 1940s private eye in an episode named like this noir.
+20|11|Movies|title|Sister Act|Peter's high new voice lands him in the choir, in an episode named like this Whoopi Goldberg film.
+20|11|Movies|scene|The Karate Kid|Jesus trains Peter for a fight that ends with a crane kick.
 20|14|TV|plot|Game of Thrones|One of three HBO spoofs: Stewie is named heir until Peter turns up to claim the crown.
 20|14|TV|plot|Succession|One of three HBO spoofs: Peter decides which relative gets his corporation.
+20|14|TV|plot|Big Little Lies|One of three HBO spoofs, this one with the men playing the women.
+20|15|Music|scene|Suddenly Seymour|The Little Shop of Horrors duet that fits the name of Meg's criminal crush.
+20|20|TV|title|Jersey Shore|The episode's name swaps the coast for someone dull in this reality show.
+20|20|Books & stage|scene|Romeo and Juliet|Chris takes over the lead in this play to get close to the new girl.
 21|1|Movies|plot|The Silence of the Lambs|Lois is the FBI trainee and Stewie is her imprisoned adviser.
+21|1|Movies|plot|American Beauty|One of three Oscar winners retold: Peter becomes infatuated with his daughter's cheerleader friend.
+21|1|Movies|plot|Forrest Gump|One of three Oscar winners retold: Peter goes from football to Vietnam to the squid business.
+21|4|Movies|title|The Manchurian Candidate|Lois tries hypnosis on Peter in an episode named like this brainwashing thriller.
+21|4|TV|scene|Extra|Peter's hypnotic trigger turns out to be this entertainment show's theme.
 21|11|Movies|plot|Cast Away|Quagmire plays a stranded FedEx man with a volleyball for company.
+21|11|Movies|plot|When Harry Met Sally|Peter falls for Meg Ryan while watching this in 1989.
+21|13|Brands & games|scene|Donkey Kong|Chris and Peter build this game's levels on the front of the house.
+21|13|Movies|title|Single White Female|Peter is mistaken for a lone parent in an episode named like this thriller.
+22|3|TV|scene|Blue Bloods|Extras on this police drama get close to Tom Selleck.
+22|8|TV|title|Breaking Bad|The second Family Guy episode name to put an oven into this drama.
+22|9|TV|title|The King of Queens|The Christmas episode joins this Kevin James sitcom to a Tolkien book.
+22|9|TV|scene|Frosty the Snowman|Peter sits down for this holiday special and finds the TV missing.
 22|12|Movies|plot|James Bond|Peter becomes Agent 555, Lap Band, and faces Stewie as Blofella.
 23|1|Movies|plot|Top Gun|Peter is Maverick and Joe is Goose.
+23|1|Movies|scene|Tom Cruise|Peter spends 35 years of grief acting in this star's other movies.
 23|10|TV|plot|Only Murders in the Building|Stewie, Brian, and Meg make a podcast about their neighbor's death.
+23|10|TV|plot|The Dropout|One of three Hulu spoofs: Lois plays Elizabeth Holmes.
+23|10|TV|plot|The Bear|One of three Hulu spoofs: Peter goes home to Chicago to run a beef sandwich shop.
 23|13|TV|plot|The White Lotus|A resort vacation in Bermuda opens with a casket being loaded onto a plane.
+23|16|TV|scene|The Price Is Right|Stewie persuades Brian to be a contestant when this show comes to New York.
+23|17|Books & stage|title|Fahrenheit 451|Lois's group edits children's books in an episode named like this Ray Bradbury novel.
+23|17|Books & stage|scene|Charlie and the Chocolate Factory|The heavily edited book that tips Brian off to Lois's group.
+23|18|Movies|title|Wayne's World|The episode's name turns this Mike Myers comedy into one about a great American author.
+23|18|Books & stage|plot|Huckleberry Finn|Brian publishes this novel under his own name and gets canceled.
 24|6|Books & stage|plot|The Lord of the Rings|A quest to destroy Chris's old earring in the fires of a volcano.
+24|8|Books & stage|plot|To Kill a Mockingbird|The first of three stage productions, performed sloppily by the cast.
+24|8|Books & stage|plot|The Odd Couple|One of three stage productions: Felix moves in with Oscar.
+24|8|Books & stage|plot|Hamlet|One of three stage productions: a prince is upset about his mother's remarriage.
+24|10|Movies|title|A Million Ways to Die in the West|This western spoof's name nods to Seth MacFarlane's own 2014 comedy.
+24|12|Brands & games|scene|G.I. Joe|Dr. Hartman finds a childhood action figure somewhere surprising.
+24|15|History & news|plot|French Revolution|Chris is the king and Meg is his queen in one of Brian's history lessons.
+24|15|Movies|scene|Moulin Rouge!|The royal parties borrow their music from this Baz Luhrmann film.
 `;

@@ -1,6 +1,6 @@
 // Tiny local server: node scripts/serve.mjs  then open http://localhost:4173
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' };
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.jpg': 'image/jpeg' };
 http.createServer((q, r) => {
   const f = path.join(root, path.normalize(decodeURIComponent(q.url.split('?')[0])).replace(/[\\/]$/, '') || 'index.html'), file = f === root ? path.join(root, 'index.html') : f;
   if (!file.startsWith(root + path.sep) || !fs.existsSync(file) || !types[path.extname(file)]) { r.writeHead(404); return r.end('Not found'); }

@@ -21,7 +21,9 @@ const facts = FACTS_RAW.trim().split('\n').map(l => {
 });
 const seasons = uniq(eps.map(e => e.s));
 const HOW = { title: 'Episode title', plot: 'Whole plot', scene: 'Scene or gag' };
-const link = ep => 'https://en.wikipedia.org/wiki/' + encodeURIComponent((ep.wiki || `Family Guy season ${ep.s}`).replace(/ /g, '_'));
+// episodes with a Wikipedia article link there; later ones link to the fan wiki, which has fuller notes
+const link = ep => ep.wiki || ep.s < 11 ? 'https://en.wikipedia.org/wiki/' + encodeURIComponent((ep.wiki || `Family Guy season ${ep.s}`).replace(/ /g, '_')) : 'https://familyguy.fandom.com/wiki/' + encodeURIComponent(ep.title.replace(/ /g, '_'));
+const cast = CAST.map(([name, file, roles, note, by, lic, licUrl, page]) => ({ id: 'c:' + name, name, img: `photos/${file}.jpg`, roles, note, by, lic, licUrl, page }));
 const day = d => new Date(d + 'T12:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 
 // ---- saved progress (this browser only) ----
@@ -60,9 +62,10 @@ const tune = () => {
 $('channel').addEventListener('click', () => { $('channel').style.transform = `rotate(${turn += 45}deg)`; tune(); });
 
 // ---- flashcards: five boxes, missed cards go back to box 0 ----
-const deckOf = { all: () => [...cards.values()], refs: () => [...cards.values()].filter(c => c.id[0] === 'r'), facts: () => [...cards.values()].filter(c => c.id[0] === 'f') };
+const deckOf = { all: () => [...cards.values()], refs: () => [...cards.values()].filter(c => c.id[0] === 'r'), facts: () => [...cards.values()].filter(c => c.id[0] === 'f'), cast: () => [...cards.values()].filter(c => c.id[0] === 'c') };
 const cards = new Map([
   ...refs.map(r => [r.id, { id: r.id, tag: `What is this a reference to? ${r.type}, ${r.ep.code}`, q: r.clue, a: r.target, extra: `From "${r.ep.title}."` }]),
+  ...cast.map(x => [x.id, { id: x.id, tag: 'Voice cast', img: x.img, alt: x.name, q: `Who does ${x.name} play on Family Guy?`, a: x.roles.join(', '), extra: x.note }]),
   ...facts.map(x => [x.id, { id: x.id, tag: 'Show fact', q: x.q, a: x.a, extra: x.extra }])
 ]);
 const inBox = c => store.box[c.id] ?? -1;
@@ -77,8 +80,8 @@ const drawCards = () => {
   if (!cards.has(store.card)) nextCard();
   const c = cards.get(store.card), deck = deckOf[store.deck](), n = t => deck.filter(t).length;
   $('cards').innerHTML = `<h2>Flashcards</h2>
-  <div class="opts"><label>Deck<select id="deck"><option value="all">Everything</option><option value="refs">References</option><option value="facts">Show facts</option></select></label></div>
-  <div class="card"><p class="meta">${esc(c.tag)}</p><p class="q">${esc(c.q)}</p>${flipped ? `<p class="a">${esc(c.a)}</p><p>${esc(c.extra)}</p>` : ''}</div>
+  <div class="opts"><label>Deck<select id="deck"><option value="all">Everything</option><option value="refs">References</option><option value="facts">Show facts</option><option value="cast">Voice cast</option></select></label></div>
+  <div class="card">${c.img ? `<img src="${c.img}" alt="${esc(c.alt)}">` : ''}<p class="meta">${esc(c.tag)}</p><p class="q">${esc(c.q)}</p>${flipped ? `<p class="a">${esc(c.a)}</p><p>${esc(c.extra)}</p>` : ''}</div>
   <div class="row">${flipped ? '<button class="btn" id="miss">Missed it</button><button class="btn go" id="got">Got it</button>' : '<button class="btn go" id="flip">Show answer</button>'}</div>
   <div class="levels"><div><b>${n(c => inBox(c) < 0)}</b>Not seen</div><div><b>${n(c => inBox(c) === 0)}</b>Missed</div><div><b>${n(c => inBox(c) > 0 && inBox(c) < 4)}</b>Learning</div><div><b>${n(c => inBox(c) === 4)}</b>Mastered</div></div>
   <p>Cards you miss come back more often. Get one right four times in a row to master it. On a keyboard, press space to flip, 1 for missed, 2 for got it.</p>
@@ -98,6 +101,7 @@ $('cards').addEventListener('change', e => { if (e.target.id === 'deck') { store
 const LEVELS = { 1: 'Casual viewer', 2: 'Regular', 3: 'Superfan' };
 const RANGES = { '': [1, 99], '1-5': [1, 5], '6-10': [6, 10], '11-24': [11, 24] };
 const factQ = x => ({ q: x.q, a: x.a, opts: shuffle([x.a, ...x.wrong]), extra: x.extra });
+const castQ = x => { const others = shuffle(uniq(cast.filter(o => !o.roles.some(r => x.roles.includes(r))).map(o => o.roles[0]))).slice(0, 3); return { img: x.img, alt: x.name, q: `Who does ${x.name} play?`, a: x.roles[0], opts: shuffle([x.roles[0], ...others]), extra: x.roles.length > 1 ? `Also: ${x.roles.slice(1).join(', ')}. ${x.note}` : x.note }; };
 const makers = {
   target: r => ({ q: `In "${r.ep.title}": ${r.clue} What is this a reference to?`, a: r.target, opts: shuffle([r.target, ...shuffle(uniq(refs.filter(o => o.type === r.type && !related(o.target, r.target)).map(o => o.target))).slice(0, 3)]), extra: `Season ${r.s}, episode ${r.ep.e}.` }),
   episode: r => {
@@ -108,14 +112,15 @@ const makers = {
 };
 // treats sequels and "The Simpsons"/"Simpsons" style overlaps as the same answer
 const stem = t => norm(t).replace(/^(the|a) /, '').replace(/[^a-z0-9 ]/g, '');
-const FAMILY = [['star wars', 'return of the jedi', 'the empire strikes back'], ['star trek', 'star trek ii: the wrath of khan', 'star trek: the next generation'], ['raiders of the lost ark', 'indiana jones and the temple of doom'], ['and then there were none', 'clue']];
+const FAMILY = [['the terminator', 'terminator salvation'], ['basic instinct', 'the postman always rings twice'], ['quentin tarantino', 'wes anderson', 'michael bay'], ['star wars', 'return of the jedi', 'the empire strikes back'], ['star trek', 'star trek ii: the wrath of khan', 'star trek: the next generation'], ['raiders of the lost ark', 'indiana jones and the temple of doom'], ['and then there were none', 'clue']];
 const related = (a, b) => { const x = stem(a), y = stem(b); return x.startsWith(y) || y.startsWith(x) || x.split(' ').slice(0, 2).join(' ') === y.split(' ').slice(0, 2).join(' ') || FAMILY.some(g => g.includes(norm(a)) && g.includes(norm(b))); };
 const build = () => {
   const lv = +store.level, n = +store.len, [lo, hi] = RANGES[store.range], ok = s => s >= lo && s <= hi;
   const pool = shuffle(refs.filter(r => ok(r.s))), ff = store.range ? [] : shuffle(facts.filter(x => lv === 1 ? x.level === 1 : lv === 2 ? x.level <= 2 : x.level >= 2));
   const seas = shuffle(eps.filter(e => e.e && ok(e.s) && !new RegExp('season ' + e.s, 'i').test(e.title)));
   const mix = { 1: [.5, .5, 0, 0], 2: [.3, .45, .25, 0], 3: [.2, .2, .4, .2] }[lv], take = mix.map(m => Math.round(m * n));
-  const out = ff.slice(0, take[0]).map(factQ);
+  const pics = store.range ? [] : shuffle(cast.filter(x => x.name !== x.roles[0])).slice(0, Math.round(n / 10));
+  const out = [...pics.map(castQ), ...ff.slice(0, take[0] - pics.length).map(factQ)];
   // clues that spell out the episode name make poor "which episode" questions
   const usable = pool.filter(r => !norm(r.clue).includes(norm(r.ep.title)));
   const E = usable.slice(0, take[2]), T = pool.filter(r => !E.includes(r));
@@ -145,7 +150,7 @@ const drawTrivia = () => {
   }
   const q = z.qs[z.i], done = z.pick !== null;
   el.innerHTML = `<div class="row" style="justify-content:space-between"><b>Question ${z.i + 1} of ${z.qs.length}</b><b>${z.right} right</b></div><div class="bar"><i style="width:${(z.i + done) / z.qs.length * 100}%"></i></div>
-  <div class="card"><p class="q">${esc(q.q)}</p><div class="ans">${q.opts.map((o, i) => `<button data-i="${i}" ${done ? 'disabled' : ''} class="${done ? (o === q.a ? 'yes' : i === z.pick ? 'no' : '') : ''}">${esc(o)}${done && o === q.a ? ' (correct)' : done && i === z.pick ? ' (your answer)' : ''}</button>`).join('')}</div>${done ? `<p role="status"><b>${q.opts[z.pick] === q.a ? 'Right.' : 'Not quite.'}</b> ${esc(q.extra)}</p>` : ''}</div>
+  <div class="card">${q.img ? `<img src="${q.img}" alt="${esc(q.alt)}">` : ''}<p class="q">${esc(q.q)}</p><div class="ans">${q.opts.map((o, i) => `<button data-i="${i}" ${done ? 'disabled' : ''} class="${done ? (o === q.a ? 'yes' : i === z.pick ? 'no' : '') : ''}">${esc(o)}${done && o === q.a ? ' (correct)' : done && i === z.pick ? ' (your answer)' : ''}</button>`).join('')}</div>${done ? `<p role="status"><b>${q.opts[z.pick] === q.a ? 'Right.' : 'Not quite.'}</b> ${esc(q.extra)}</p>` : ''}</div>
   <div class="row">${done ? `<button class="btn go" id="next">${z.i + 1 < z.qs.length ? 'Next question' : 'See results'}</button>` : ''}<button class="lk" id="setup">Quit quiz</button></div>`;
 };
 const answer = i => { const z = store.quiz, q = z.qs[z.i]; if (z.pick !== null || !q.opts[i]) return; z.pick = i; if (q.opts[i] === q.a) z.right++; else z.miss.push({ q: q.q, a: q.a }); save(); drawTrivia(); $('next').focus({ preventScroll: true }); };
@@ -165,8 +170,14 @@ const drawEps = () => {
 $('eq').addEventListener('input', drawEps); $('es').addEventListener('change', drawEps);
 $('eps').addEventListener('click', e => { if (e.target.dataset.t) { setSearch(e.target.dataset.t); location.hash = 'explore'; } });
 
+// ---- cast wall and scenery ----
+const drawCast = () => {
+  $('cast').innerHTML = cast.map(x => `<li><figure><img src="${x.img}" alt="${esc(x.name)}" loading="lazy"><figcaption><span class="toon">${esc(x.name)}</span>${x.roles[0] === x.name ? '' : 'Plays ' + esc(x.roles.join(', ')) + '. '}${esc(x.note)}<small><a href="${x.page}">Photo</a>: ${esc(x.by)}, ${x.licUrl ? `<a href="${x.licUrl}">${x.lic}</a>` : x.lic}</small></figcaption></figure></li>`).join('');
+};
+document.querySelectorAll('[data-art]').forEach(el => { el.innerHTML = ART[el.dataset.art](); });
+
 // ---- routing and keys ----
-const views = { explore: drawRefs, cards: drawCards, trivia: drawTrivia, episodes: drawEps };
+const views = { explore: drawRefs, cards: drawCards, trivia: drawTrivia, cast: drawCast, episodes: drawEps };
 let view;
 const route = () => {
   view = location.hash.slice(1); if (!views[view]) view = 'explore';
