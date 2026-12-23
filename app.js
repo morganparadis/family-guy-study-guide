@@ -512,7 +512,7 @@ let view;
 const route = () => {
   let rest; [view, rest] = location.hash.slice(1).split('/'); if (!views[view]) view = 'explore';
   for (const v in views) $('v-' + v).hidden = v !== view;
-  document.querySelectorAll('nav a').forEach(a => { if (a.hash === '#' + (UNDER[view] || view)) { a.setAttribute('aria-current', 'page'); a.parentElement.scrollLeft = a.offsetLeft - 60; } else a.removeAttribute('aria-current'); });
+  document.querySelectorAll('nav a').forEach(a => { if (a.hash === '#' + (UNDER[view] || view)) { a.setAttribute('aria-current', 'page'); a.parentElement.scrollLeft = a.offsetLeft - a.parentElement.offsetLeft - 30; } else a.removeAttribute('aria-current'); });
   views[view](rest);
   $('v-' + view).querySelector('.hero,.top,.scene')?.append(walkers);
   const name = view === 'ep' ? byCode(rest || '')?.title : view === 'who' ? person.get(rest)?.name : NAMES[view];
