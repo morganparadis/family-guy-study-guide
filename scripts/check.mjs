@@ -39,7 +39,8 @@ const slugs = new Set();
 for (const l of people) { const x = l.slice(2).split('|'); if (l[0] === '#') { if (x.length !== 6 || slugs.has(x[0])) fail('character', l); slugs.add(x[0]); codes(x[5], x[0]); } else if (l[0] === '-') codes(x[1], l); else if (l[0] !== '>') fail('character line', l); }
 for (const [who, id] of load('clips.js', 'CLIPS')) if (who && !slugs.has(who)) fail('clip has no character file', who, id);
 const clips = load('clips.js', 'CLIPS'), stills = load('stills.js', 'STILLS'), count = {}, keys = new Set();
-for (const c of clips) codes(c[3], c[1]);
+const gagAt = new Set(); let gagName; for (const l of load('gags.js', 'GAGS_RAW').trim().split('\n')) if (l[0] === '#') gagName = l.slice(2).split('|')[0]; else gagAt.add(l.split('|')[0].replace(/[a-z]$/, '') + '|' + gagName);
+for (const c of clips) { codes(c[3], c[1]); for (const n of (c[4] || '').split(';')) if (n && !cuts.some(x => x[0] + 'x' + x[1] === c[3] && x[2] === n) && !refs.some(x => x[0] + 'x' + x[1] === c[3] && x[4] === n) && !gagAt.has(c[3] + '|' + n)) fail('clip entry', c[3], n); }
 for (const x of EP) { const k = x[0] + 'x' + x[1]; count[k] = (count[k] || 0) + 1; keys.add(k + (count[k] > 1 ? 'b' : '')); }
 for (const k in stills) if (!keys.has(k) || !(stills[k] > 0)) fail('still', k);
 if (new Set(Object.values(stills)).size !== Object.keys(stills).length) fail('two episodes share a still');

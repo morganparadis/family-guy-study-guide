@@ -5,7 +5,7 @@ A fan-made Family Guy encyclopedia and study app.
 **Live site:** https://familyguystudyguide.com
 
 - **Search:** describe a scene the way you remember it, and it ranks every cutaway, reference, episode, character, and lore entry by how well it fits. It runs in the browser, with no server or account
-- **Cutaways:** a catalog of cutaway gags for every season, with who set each one up and what it spoofs
+- **Cutaways:** a catalog of cutaway gags for every season, with who set each one up and what it spoofs. Each has its own page, with the clip when there is one
 - **References:** 403 movies, shows, songs, books, and events the show has spoofed
 - **Episodes:** a guide page for each of 461 episodes, with its cutaways, references, gags, and lore
 - **Characters:** files full of lesser-known facts, with pictures from the show's verified GIPHY account
@@ -14,6 +14,8 @@ A fan-made Family Guy encyclopedia and study app.
 - **Trivia and flashcards:** five difficulty levels, up to one where you type every answer
 
 Progress is saved in your browser, on that device only.
+
+Spot a mistake? Use **Submit a correction** at the bottom of any page. The optional service that files those notes as GitHub issues is in [`worker/`](worker/README.md).
 
 ## Run it
 

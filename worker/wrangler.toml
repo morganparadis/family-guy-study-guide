@@ -1,0 +1,22 @@
+name = "family-guy-corrections"
+main = "corrections.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# Stored request logs can include visitors' IP addresses, so keep them off.
+[observability]
+enabled = false
+
+[vars]
+ALLOW_LOCAL = "false" # "true" also accepts notes from http://localhost:4173
+
+# About 5 notes a minute from one address. Needs Wrangler 4.36 or newer.
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "4173"
+
+  [ratelimits.simple]
+  limit = 5
+  period = 60
+
+# GITHUB_TOKEN is a secret. Never write it here; see README.md.
