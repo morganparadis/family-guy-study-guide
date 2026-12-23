@@ -30,5 +30,14 @@ if (dir) {
     if (!norm(x.sum + ' ' + (a ? a.w : '') + ' ' + (fan.find(f => norm(f.t) === norm(x.t))?.w || '')).includes(norm(target))) console.log('NOT IN NOTES', how, s + 'x' + e, target);
   }
 }
+const ok = code => EP.some(x => x[0] + 'x' + x[1] === code.replace('b', '')), codes = (s, id) => { for (const k of (s || '').split(',')) if (k && !ok(k)) fail('episode code', k, id); };
+const cuts = lines(load('cutaways.js', 'CUTAWAYS_RAW')), lore = lines(load('lore.js', 'LORE_RAW')), sums = lines(load('summaries.js', 'SUMMARIES_RAW')), people = load('characters.js', 'CHARACTERS_RAW').trim().split('\n');
+for (const x of cuts) { if (x.length !== 7 || !x[2] || !x[4]) fail('cutaway', x.join('|')); codes(x[0] + 'x' + x[1], x[2]); }
+for (const x of lore) { if (x.length !== 4) fail('lore', x[1]); codes(x[3], x[1]); }
+if (sums.length !== EP.length || sums.some(x => x.length !== 2 || x[0].length < 20)) fail('episode summaries');
+const slugs = new Set();
+for (const l of people) { const x = l.slice(2).split('|'); if (l[0] === '#') { if (x.length !== 6 || slugs.has(x[0])) fail('character', l); slugs.add(x[0]); codes(x[5], x[0]); } else if (l[0] === '-') codes(x[1], l); else if (l[0] !== '>') fail('character line', l); }
+for (const [who, id] of load('clips.js', 'CLIPS')) if (who && !slugs.has(who)) fail('clip has no character file', who, id);
+console.log(cuts.length, 'cutaways,', lore.length, 'lore entries,', slugs.size, 'characters');
 console.log(refs.length, 'references,', facts.length, 'facts,', EP.length, 'episodes,', bad, 'failures');
 process.exit(bad ? 1 : 0);

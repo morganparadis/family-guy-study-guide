@@ -1,15 +1,17 @@
 # Family Guy study guide
 
-A fan-made web app for learning Family Guy's pop culture references and trivia.
+A fan-made Family Guy encyclopedia and study app.
 
 **Live site:** https://familyguystudyguide.com
 
-- **References:** search 403 references by movie, show, song, episode, season, or character
-- **Flashcards:** cards you miss come back more often
-- **Trivia:** five difficulty levels, up to one where you type every answer, with your best scores saved
-- **Gag map:** 28 running gags, characters, and themes joined by strings to the episodes they appear in; pick a gag or an episode to follow its connections
-- **Cast:** a photo wall of 15 voice actors and their characters
-- **Episodes:** a list of 461 episodes with air dates and writers
+- **Search:** describe a scene the way you remember it, and it ranks every cutaway, reference, episode, character, and lore entry by how well it fits. It runs in the browser, with no server or account
+- **Cutaways:** a catalog of cutaway gags for every season, with who set each one up and what it spoofs
+- **References:** 403 movies, shows, songs, books, and events the show has spoofed
+- **Episodes:** a guide page for each of 461 episodes, with its cutaways, references, gags, and lore
+- **Characters:** files full of lesser-known facts, with clips from the show's verified GIPHY account
+- **Deep lore:** retcons, hidden details, cut scenes, and callbacks
+- **Gag map:** running gags, characters, and themes joined by strings to the episodes they appear in
+- **Trivia and flashcards:** five difficulty levels, up to one where you type every answer
 
 Progress is saved in your browser, on that device only.
 
@@ -38,6 +40,10 @@ node scripts/check.mjs
 ```
 
 ## Sources
+
+Cutaways (`data/cutaways.js`), lore (`data/lore.js`), and character files (`data/characters.js`) are adapted and reworded from the fan-written [Family Guy Wiki](https://familyguy.fandom.com), and the text in those files is shared under [CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/), like the original. They have not been checked against the episodes themselves.
+
+Clips in `data/clips.js` load from GIPHY's servers and come from the show's [verified account](https://giphy.com/family-guy). The image files are not in this repo, and should not be added. GIPHY's terms allow personal, non-commercial use.
 
 References and facts were checked against Wikipedia and the [Family Guy Wiki](https://familyguy.fandom.com) in December 2026, and the clues are original summaries. Entries marked `title` are wordplay in the episode name itself. Episode data is adapted from Wikipedia under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). This is a starting set, not every reference in the show.
 
