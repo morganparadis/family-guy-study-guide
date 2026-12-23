@@ -8,7 +8,7 @@ const FROM = { 'Giant chicken fights': 'Ernie the Giant Chicken', "Cleveland's b
 let bad = 0, n = 0, gag, seen, count = 0; const fail = (...a) => { bad++; console.log('FAIL', ...a); };
 for (const line of load('gags.js', 'GAGS_RAW').trim().split('\n')) {
   const p = line.split('|');
-  if (line[0] === '#') { gag = p[0].slice(2); seen = new Set(); count++; if (p.length !== 3 || !['gag', 'who', 'theme'].includes(p[1])) fail('heading', line); continue; }
+  if (line[0] === '#') { gag = p[0].slice(2); seen = new Set(); count++; if (p.length !== 3 || !['gag', 'who', 'theme', 'spoof'].includes(p[1])) fail('heading', line); continue; }
   const [s, e] = p[0].split('x'), hit = EP.filter(x => x[0] == s && x[1] == e); n++;
   if (p.length !== 2 || !p[1]) fail('columns', gag, line);
   if (hit.length !== 1) fail('episode', gag, p[0], hit.length);
