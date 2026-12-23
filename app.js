@@ -610,7 +610,9 @@ document.querySelectorAll('[data-art]').forEach(el => { el.innerHTML = ART[el.da
 const STARS = ['peter', 'lois', 'chris', 'meg', 'stewie', 'brian', 'quagmire', 'cleveland', 'joe'], side = shuffle(Object.keys({ ...FACE, ...PIC }).filter(s => !STARS.includes(s)));
 const hung = shuffle([...pickSome(STARS, 1), ...side.slice(0, 4)]).concat(shuffle([...pickSome(STARS, 9), ...side.slice(4)])).filter((s, i, a) => a.indexOf(s) === i);
 const regulars = hung.slice(5).filter(s => STARS.includes(s)).slice(0, 2), others = side.slice(4, 6);
-$('wall').innerHTML = [...hung.slice(0, 5), ...shuffle([...regulars, ...others])].map(s => `<a href="#who/${s}" title="${esc(person.get(s).name)}">${faceOf(s)}<span>${esc(FACE[s]?.[0] || (s === 'giant-chicken' ? 'Giant Chicken' : person.get(s).name.split(' ')[0]))}</span></a>`).join('');
+// the badge hangs in the middle of the wall, with four pictures on each side
+const frames = [...hung.slice(0, 5), ...shuffle([...regulars, ...others])].map(s => `<a href="#who/${s}" title="${esc(person.get(s).name)}">${faceOf(s)}<span>${esc(FACE[s]?.[0] || (s === 'giant-chicken' ? 'Giant Chicken' : person.get(s).name.split(' ')[0]))}</span></a>`).slice(0, 8);
+$('wall').innerHTML = [...frames.slice(0, 4), `<div class="big">${document.querySelector('.logo').outerHTML.replace('alt=""', 'alt="Family Guy study guide"')}</div>`, ...frames.slice(4)].join('');
 
 // ---- routing and keys ----
 const views = { explore: drawResults, cutaways: drawCuts, cut: drawCut, refs: drawRefs, episodes: drawEps, ep: drawEp, characters: drawPeople, who: drawWho, map: slug => drawPeopleMap(slug, { people, person, eps, byCode, epHref, code, esc, plural, faceOf, calm }), lore: drawLore, gags: drawGags, cast: drawCast, trivia: drawTrivia, cards: drawCards };
@@ -620,6 +622,7 @@ let view;
 const route = () => {
   let rest, sub; [view, rest, sub] = location.hash.slice(1).split('/'); if (!views[view]) view = 'explore';
   for (const v in views) $('v-' + v).hidden = v !== view;
+  document.body.classList.toggle('home', view === 'explore');
   document.querySelectorAll('nav a').forEach(a => { if (a.hash === '#' + (UNDER[view] || view)) { a.setAttribute('aria-current', 'page'); a.parentElement.scrollLeft = a.offsetLeft - a.parentElement.offsetLeft - 30; } else a.removeAttribute('aria-current'); });
   document.querySelectorAll('video').forEach(v => v.pause());
   views[view](rest, sub);
