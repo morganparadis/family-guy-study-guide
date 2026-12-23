@@ -5,7 +5,7 @@ import vm from 'node:vm';
 const load = (f, v) => vm.runInNewContext(fs.readFileSync(new URL('../data/' + f, import.meta.url), 'utf8') + ';' + v);
 const EP = load('episodes.js', 'EPISODES'), TYPES = ['Movies', 'TV', 'Music', 'Books & stage', 'History & news', 'Brands & games'];
 const lines = s => s.trim().split('\n').map(l => l.split('|'));
-const refs = lines(load('references.js', 'REFERENCES_RAW')), facts = lines(load('facts.js', 'FACTS_RAW'));
+const refs = lines(load('references.js', 'REFERENCES_RAW')), facts = [...lines(load('facts.js', 'FACTS_RAW')), ...lines(load('hard.js', 'HARD_RAW'))];
 let bad = 0; const fail = (...a) => { bad++; console.log('FAIL', ...a); };
 const norm = s => s.toLowerCase().replace(/[’']/g, '').replace(/&(nbsp;)?/g, 'and').replace(/[^a-z0-9]+/g, ' ').trim();
 const seen = new Set();
@@ -18,7 +18,8 @@ for (const r of refs) {
   if (seen.has(id)) fail('duplicate', id); seen.add(id);
   if (clue && norm(clue).includes(norm(target))) fail('clue gives away the answer', id);
 }
-for (const f of facts) if (f.length !== 5 || f[2].split(';').length !== 3 || f[2].split(';').some(w => w.trim() === f[1])) fail('fact', f[0]);
+for (const f of facts) if (f.length !== 5 || f[2].split(';').length !== 3 || f[2].split(';').some(w => f[1].split('~').includes(w.trim()))) fail('fact', f[0]);
+if (new Set(facts.map(f => f[0])).size !== facts.length) fail('duplicate fact question');
 const dir = process.argv[2];
 if (dir) {
   const eps = JSON.parse(fs.readFileSync(dir + '/eps.json')), arts = JSON.parse(fs.readFileSync(dir + '/arts.json'));

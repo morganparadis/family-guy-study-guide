@@ -4,7 +4,7 @@ A fan-made web app for learning Family Guy's pop culture references and trivia.
 
 - **References:** search 403 references by movie, show, song, episode, season, or character
 - **Flashcards:** cards you miss come back more often
-- **Trivia:** three difficulty levels, with your best scores saved
+- **Trivia:** five difficulty levels, up to one where you type every answer, with your best scores saved
 - **Gag map:** 28 running gags, characters, and themes joined by strings to the episodes they appear in; pick a gag or an episode to follow its connections
 - **Cast:** a photo wall of 15 voice actors and their characters
 - **Episodes:** a list of 461 episodes with air dates and writers
@@ -29,7 +29,7 @@ Add a line to `data/references.js`:
 season|episode|type|how|target|clue
 ```
 
-Clues are also flashcards, so don't name the target in the clue. Show facts live in `data/facts.js`. Check your changes with:
+Clues are also flashcards, so don't name the target in the clue. Show facts live in `data/facts.js`, and the hardest ones in `data/hard.js`. Check your changes with:
 
 ```
 node scripts/check.mjs
