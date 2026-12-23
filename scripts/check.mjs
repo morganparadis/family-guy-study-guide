@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import vm from 'node:vm';
 const load = (f, v) => vm.runInNewContext(fs.readFileSync(new URL('../data/' + f, import.meta.url), 'utf8') + ';' + v);
-const EP = load('episodes.js', 'EPISODES'), TYPES = ['Movies', 'TV', 'Music', 'Books & stage', 'History & news', 'Brands & games'];
+const EP = load('episodes.js', 'EPISODES'), TYPES = ['Movies', 'TV', 'Music', 'Books & stage', 'History & news', 'Brands & games', 'People', 'Sports', 'Places'];
 const lines = s => s.trim().split('\n').map(l => l.split('|'));
 const refs = lines(load('references.js', 'REFERENCES_RAW')), facts = [...lines(load('facts.js', 'FACTS_RAW')), ...lines(load('hard.js', 'HARD_RAW'))];
 let bad = 0; const fail = (...a) => { bad++; console.log('FAIL', ...a); };
@@ -34,6 +34,13 @@ const ok = code => EP.some(x => x[0] + 'x' + x[1] === code.replace('b', '')), co
 const cuts = lines(load('cutaways.js', 'CUTAWAYS_RAW')), lore = lines(load('lore.js', 'LORE_RAW')), sums = lines(load('summaries.js', 'SUMMARIES_RAW')), people = load('characters.js', 'CHARACTERS_RAW').trim().split('\n');
 for (const x of cuts) { if (x.length !== 7 || !x[2] || !x[4]) fail('cutaway', x.join('|')); codes(x[0] + 'x' + x[1], x[2]); }
 for (const x of lore) { if (x.length !== 4) fail('lore', x[1]); codes(x[3], x[1]); }
+const notes = lines(load('notes.js', 'NOTES_RAW')), noted = new Set();
+const CATS = ['Contradictions and retcons', 'Hidden details', 'Behind the scenes', 'Callbacks across seasons', 'Banned, cut, and changed', 'Quahog history', 'Deaths and returns', 'Places and things', 'Time travel and other universes', 'Small facts'];
+for (const x of notes) {
+  const id = x.slice(0, 5).join('|');
+  if (x.length !== 6 || !x[4] || !x[5] || !(x[2] === 'R' ? TYPES : x[2] === 'L' ? CATS : []).includes(x[3])) fail('note', x.join('|'));
+  if (noted.has(id)) fail('duplicate note', id); noted.add(id); codes(x[0] + 'x' + x[1], x[4]);
+}
 if (sums.length !== EP.length || sums.some(x => x.length !== 2 || x[0].length < 20)) fail('episode summaries');
 const slugs = new Set();
 for (const l of people) { const x = l.slice(2).split('|'); if (l[0] === '#') { if (x.length !== 6 || slugs.has(x[0])) fail('character', l); slugs.add(x[0]); codes(x[5], x[0]); } else if (l[0] === '-') codes(x[1], l); else if (l[0] !== '>') fail('character line', l); }
@@ -45,6 +52,7 @@ for (const x of EP) { const k = x[0] + 'x' + x[1]; count[k] = (count[k] || 0) + 
 for (const k in stills) if (!keys.has(k) || !(stills[k] > 0)) fail('still', k);
 if (new Set(Object.values(stills)).size !== Object.keys(stills).length) fail('two episodes share a still');
 console.log(Object.keys(stills).length, 'episode stills, none for:', [...keys].filter(k => !stills[k]).join(', '));
+console.log(notes.filter(x => x[2] === 'R').length, 'more references,', notes.filter(x => x[2] === 'L').length, 'more lore entries');
 console.log(cuts.length, 'cutaways,', lore.length, 'lore entries,', slugs.size, 'characters');
 console.log(refs.length, 'references,', facts.length, 'facts,', EP.length, 'episodes,', bad, 'failures');
 process.exit(bad ? 1 : 0);
