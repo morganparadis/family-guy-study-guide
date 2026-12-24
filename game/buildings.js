@@ -8,7 +8,7 @@ import { makeKit } from './buildings-kit.js';
 import { makeParts } from './buildings-parts.js';
 import { makeHouses } from './buildings-houses.js';
 import { makePlaces, makeAtlas } from './buildings-places.js';
-import { makeSheet, makeFigures, makeTags, AWNINGS, SHOPS } from './buildings-signs.js';
+import { makeSheet, makeFigures, makeTags, AWNINGS, SHOPS, YARD, yardCell } from './buildings-signs.js';
 import { NAMES } from './buildings-names.js';
 import { makeLandmarks, makeBoards, landmarkSize, landmarkSlugs } from './buildings-landmarks.js';
 export { landmarkSize, landmarkSlugs }; // the lot size each named place needs
@@ -106,6 +106,8 @@ export const buildTown = ctx => {
           if (plan.att || (r() < .45 && dx - end.x < 9)) p.walk([[end.x, end.z + .05], [end.x, end.z + 1.3], [dx, end.z + 1.3]], 1.15); else if (fz - end.z > .4) p.walk([[end.x, end.z + .05], [end.x, fz]], 1.2); } }, false, s);
       if (!plan.att && l.d - drive.len > 7.4 && r() < .72) { const gz = l.d / 2 - drive.len - .15, g = houses.garage(r), sg = seat(du - 2.5, du + 2.5, gz - 6.3, gz, .1); S.fd = sg.fd; k.at(du, sg.y, gz, 0, () => g.build()); }
     }, side < 0);
+    if (YARD[l.slug]) { const u = -side * (l.w / 2 - 3.2), v = l.d / 2 - 1.5, st = seat(u - 1.6, u + 1.6, v - .1, v + .1, 0), cell = sheet.cell(yardCell(l.slug)); // whose house it is, readable from both directions
+      k.at(u, st.y, v, 0, () => { for (const x of [-1.55, 1.55]) k.box('trim', x - .08, -.4, -.08, x + .08, 1.75, .08, '#4a3626'); k.box('trim', -1.5, .7, -.05, 1.5, 1.5, .05, '#16161d'); for (const a of [0, Math.PI]) k.at(0, 0, 0, a, () => k.panel('signs', -1.46, .74, 1.46, 1.46, .055, null, cell)); }); }
   };
   const shop = (l, r, side, i) => {
     const drive = l.drive || { u: side * (l.w / 2 - 4.2), w: 5 }, du = Math.abs(drive.u), lo = -l.w / 2 + .8, hi = du - drive.w / 2 - .7, W = Math.min(hi - lo, 22), U = (lo + hi) / 2 * side;

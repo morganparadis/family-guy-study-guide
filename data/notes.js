@@ -11271,4 +11271,250 @@ const NOTES_RAW = String.raw`
 18|16|L|Small facts|A movie about a hockey dog|After a failed table read, Brian, Stewie, and Chris make a film about a hockey-playing dog, and audiences revolt at a racist remark it makes.
 18|16|L|Small facts|Super HR|Lois kisses Peter and ends up before HR, then the HR woman is hauled before Super HR for touching Peter's hand.
 18|16|L|Small facts|Peter gives up working from home|When Lois turns the whole house into an office, Peter takes the hint and asks his boss to let him come back.
+3|4|R|Books & stage|Paul Revere's Ride|The episode's title plays on Longfellow's poem about the patriot's ride, where lantern signals were to warn whether the British were coming by land or by sea.
+3|4|R|TV|King of the Hill|After losing their bar, Peter and the guys stand by a fence drinking beer and saying little beyond agreement, just like the men on this animated sitcom.
+3|4|R|History & news|First Navy Jack|Cleveland enters the British pub quoting the motto from this striped flag with a rattlesnake, as the guys try to take back their bar.
+3|4|R|Books & stage|Pygmalion|Stewie's lessons for Eliza spoof George Bernard Shaw's play about remaking a Cockney flower girl, which later inspired a famous musical.
+3|4|R|Movies|The Shawshank Redemption|The guys' arrival in jail parodies this 1994 prison film, and Peter later copies its hero by carving an escape tunnel through his cell wall.
+3|4|R|History & news|Spirit of '76|Dressed in Revolutionary War gear as they storm the pub, the guys resemble Archibald Willard's famous patriotic painting.
+3|4|R|Books & stage|David Copperfield|The pub swaps the bathroom's girlie magazines for this Charles Dickens novel, and the guys assume it is about the magician of the same name.
+3|4|R|TV|COPS|Peter says a Channel 5 report on an arson suspect beats this reality police show, before the suspect turns out to be Peter himself.
+3|4|R|TV|Sanford and Son|Demond Wilson, a star of this 1970s sitcom, turns out to be hiding in Nigel Pinchley's home, a surprise Lois stumbles across.
+3|4|R|Books & stage|Dilbert|Stewie calls Brian "Dogbert," after the comic strip's talking white dog, a fitting insult for another talking white dog.
+3|4|R|Books & stage|A Chorus Line|While the hurricane rages, Peter plays the song "What I Did for Love" from this musical on a set of water glasses.
+3|4|R|Music|Every Breath You Take|An instrumental version of this song by The Police plays inside the Drunken Clam during the flashback to 1984.
+3|4|R|Brands & games|DeLorean DMC-12|This sports car, famous from the 1980s, sits parked outside the Drunken Clam in the 1984 flashback.
+3|4|R|Brands & games|AMC Pacer|The car parked outside the Drunken Clam in the 1977 flashback is this rounded American compact, helping set the period.
+3|4|R|People|Margaret Thatcher|Peter starts to say something about the former British prime minister to a royal guard he thinks cannot move, and gets punched in the face.
+3|4|R|People|Queen Elizabeth II|Tricia Takanawa holds up a charred portrait of the queen from the burned pub and uses it to set up a pun.
+3|4|L|Contradictions and retcons|A grown man at eleven|The 1977 flashback shows Peter fully grown and working at a toy factory, though "Meet the Quagmires" makes him 18 in 1984, which would make him eleven.
+3|4|L|Small facts|Lois's confession trap|Lois sets out to charm Nigel into confessing with Bonnie and Loretta as witnesses. They miss it, but an insurance agent hiding in the closet hears everything.
+3|4|L|Small facts|A deadline in prison|Steve Bellows, one of the toughest criminals Joe ever locked up, plans to kill Joe and his friends at midnight on Saturday.
+3|4|L|Small facts|Stewie loses the wager|Eliza speaks beautifully at her birthday party until she wets herself in front of the guests and slips back into Cockney, costing Stewie his bet with Brian.
+3|4|L|Hidden details|An upside-down warning|The Tron-style cutaway includes an upside-down sign that tells viewers their television must be the wrong way up if they can read it.
+3|4|L|Places and things|The Cherry Pit|While searching for a replacement for the Drunken Clam, the guys try a lesbian bar called The Cherry Pit.
+3|4|L|Hidden details|Vanishing shutters|The window shutters on the Griffin house disappear and reappear during the storm and come back after the hurricane has passed.
+3|4|L|Hidden details|Eliza's disappearing flowers|Eliza introduces herself holding purple flowers, which vanish completely a couple of seconds later.
+3|16|R|Movies|It's a Wonderful Life|On her rampage, Lois stomps into a black-and-white scene from this classic and shoves a man who has just decided to live into the river.
+3|16|R|TV|Frosty the Snowman|Lois finds children celebrating their snowman coming to life, then destroys him by spitting alcohol across a lit match.
+3|16|R|Movies|Star Wars|Asked whether he gave away the presents, Peter answers with a near copy of Obi-Wan Kenobi's warning to Darth Vader during their final duel.
+3|16|R|TV|A Charlie Brown Christmas|Peter calls for the lights the same way Linus does before his famous speech in this holiday special.
+3|16|R|Movies|KISS Meets the Phantom of the Park|The made-up special "KISS Saves Santa" nods to this 1978 film starring the band, and to holiday shows where celebrities rescue Christmas.
+3|16|R|Movies|King of Kings|Stewie says his role as Jesus was brought to life by Jeffrey Hunter, who played the part in this biblical film.
+3|16|R|TV|Star Trek|Stewie notes that Jeffrey Hunter, captain in the rejected first pilot, was not judged fit for the alien romancing that William Shatner's Captain Kirk took on.
+3|16|R|Books & stage|Hair|The fish store where Peter catches up with an old woman at the mall is named for a pun on a song from this rock musical.
+3|16|R|Movies|The Empire Strikes Back|In Stewie's nightmare, Santa blocks his ray-gun blasts and pulls the weapon away with his mind, much like Darth Vader.
+3|16|R|Movies|Pulp Fiction|Stewie's second present gives off a mysterious golden glow, like the contents of the briefcase in this film.
+3|16|R|Music|Deck the Halls|When Brian skips the sweater she made him, Lois quotes a line from this carol, and he puts it on grumbling about how it looks.
+3|16|L|Small facts|The novelty extinguisher|A fireplace ember and a burning turkey wreck the house, and the fire extinguisher Brian grabs turns out to be a gag item full of toy snakes.
+3|16|L|Small facts|Out of paper towels|Lois stays cheerful even after the house burns, but finally snaps when Meg reports that there are no paper towels left.
+3|16|L|Small facts|Why Stewie behaves|Stewie agrees to play baby Jesus to get on Santa's good side, believing the all-powerful Santa can supply him with plutonium.
+3|16|L|Small facts|Tranquilized in the tree|Lois has a change of heart and starts climbing down the town's giant Christmas tree, just as police shoot her with a tranquilizer dart at Peter's urging.
+3|16|L|Small facts|A drowsy holiday greeting|The episode ends with the family wishing viewers a merry Christmas while a heavily sedated Lois drools in a rocking chair.
+3|16|L|Behind the scenes|A rare Friday premiere|Season 3 aired on Wednesdays and then Thursdays, but this Christmas episode was the exception that premiered on a Friday.
+3|16|L|Behind the scenes|Danny Smith's Christmas script|Danny Smith wrote the episode and Brian Hogan directed it, with the band KISS listed as guest stars.
+3|16|L|Hidden details|A misspelled store sign|When Joe falls from a streetlight, the sign on a shop changes so that the word "Sporting" in Sporting Goods is suddenly misspelled.
+3|16|L|Hidden details|Bonnie's hair changes color|Bonnie has black hair through most of the episode, but after Stewie's speech she briefly has the brown hair of her first appearance.
+7|11|R|Movies|All Dogs Go to Heaven|The episode's title is a twist on this animated film, fitting a story about whether an atheist dog can find religion.
+7|11|R|TV|Growing Pains|Meg's harshness toward Brian mirrors stories about Kirk Cameron's sway over this sitcom after he became a born-again Christian.
+7|11|R|Music|Queen|God's rocket sled ride, modeled on the 1980 film "Flash Gordon," is set to this band's theme music from that movie.
+7|11|R|Movies|Predator|A talking bottle of Jaegermeister urges Brian to drink and throws in a line made famous by Arnold Schwarzenegger in this film.
+7|11|R|Movies|Caddyshack|The exchange between Patrick Stewart and Wil Wheaton at the McDonald's drive-thru is lifted straight from this golf comedy.
+7|11|R|TV|Sesame Street|Adam West and Rob Lowe's bedroom, where the episode ends, is modeled after the one Bert and Ernie share.
+7|11|R|Movies|Men in Black|The long zoom out that reveals the whole cartoon universe sits inside something tiny recalls the ending of this film.
+7|11|R|TV|Newhart|Ending with a couple waking in a bedroom recalls this sitcom's finale, where the whole series turns out to be a dream.
+7|11|R|Brands & games|McDLT|Michael Dorn keeps asking for this McDonald's burger, though Stewie insists it was discontinued long ago.
+7|11|R|Books & stage|Calvin and Hobbes|Stewie snaps a picture of Meg on his phone and sends it to Calvin from this comic strip.
+7|11|R|Books & stage|On the Origin of Species|Charles Darwin's book on evolution is among the works Meg's group throws onto the fire, along with Stephen Hawking's "A Brief History of Time."
+7|11|R|People|Kirk Cameron|Meg's conversion starts when her sickroom television gets only a religion channel, where this actor is preaching.
+7|11|R|TV|Skin of Evil|Stewie shoots Denise Crosby to show he means business, a nod to her character's abrupt death in this Next Generation episode.
+7|11|L|Banned, cut, and changed|The Shatner question was cut|The first broadcast had Peter ask William Shatner an insulting question at the convention. The exchange was removed afterward.
+7|11|L|Banned, cut, and changed|Pulled from online stores|A legal matter led to the episode being temporarily withdrawn from online distribution, including Hulu and iTunes.
+7|11|L|Contradictions and retcons|An atheist who met Jesus|Brian still argues against God here, even though "I Dream of Jesus" had him meet Jesus and see proof of miracles.
+7|11|L|Hidden details|Rupert in the crane game|At the bowling alley, Wil Wheaton can be seen working a crane machine in the background and pulling up Rupert.
+7|11|L|Hidden details|Stewart looks like Bullock|Patrick Stewart is drawn just like Avery Bullock of "American Dad!," a character who was originally modeled on him.
+7|11|L|Callbacks across seasons|Hwil Hwheaton|Stewie stresses the "h" in Wil Wheaton's name and annoys Patrick Stewart, reviving the pronunciation habit seen in his earlier "Cool Whip" gags.
+7|11|L|Places and things|A universe in a lampshade|The ending reveals that the entire "Family Guy" universe exists within a lampshade in a bedroom shared by Adam West and Rob Lowe, seen in live action.
+7|11|L|Small facts|How Meg got the mumps|Peter pushes Meg next to a convention guest for a photo, taking the person for an alien costume when it is really someone sick with mumps.
+7|11|L|Small facts|A terrible day with idols|Stewie beams the cast to his room to ask questions, spends the day taking them around town, and sends them home declaring the show ruined for him.
+10|3|R|Movies|As Good as It Gets|One of Jeff's angry lines about not being finished drawing someone is a nod to this film.
+10|3|R|Movies|Grave of the Fireflies|Dr. Hartman's remark about everyone being lucky to be alive on a lovely day references this 1988 animated war film.
+10|3|R|TV|Late Show with David Letterman|Jeff beats Brenda for switching the channel to this talk show, the moment that convinces Joe to join the murder plot.
+10|3|R|TV|The Tonight Show with Jay Leno|Jeff rages that they are watching Leno, not Letterman, and Jay Leno and bandleader Rickey Minor both appear in the episode.
+10|3|R|TV|Grape Ape|The forged farewell letter that the guys write for Jeff mentions this giant Hanna-Barbera cartoon gorilla.
+10|3|R|Music|Rock Lobster|The "Iraq Lobster" number is a callback to Peter's earlier take on this song in "The Cleveland-Loretta Quagmire."
+10|3|R|People|Gwyneth Paltrow|Peter mistakes the actress for a dying yellow Labrador, and Lois assures him that she is fine.
+10|3|L|Callbacks across seasons|Gary Quagmire|Quagmire's deaf brother, first mentioned in "Jerome Is the New Black," comes up again, now with the name Gary.
+10|3|L|Callbacks across seasons|A new cat for Quagmire|Quagmire mentions getting a new cat, recalling the cat named James that he had in "420."
+10|3|L|Callbacks across seasons|The carton of cigarettes|Peter shoves cigarettes into Brenda's face at the intervention, repeating a gag he also did in "Trading Places."
+10|3|L|Contradictions and retcons|What is an intervention?|Peter does not know what an intervention is, although his family had already staged ones for Brian in "The Thin White Line" and for Peter's giant hats.
+10|3|L|Small facts|Barely a word from Brian|Stewie and Brian, usually major players, get only one line in this episode.
+10|3|L|Small facts|Joe calls Chris Caleb|Joe forgets Chris's name during the intervention and calls him Caleb, which makes Chris angry.
+10|3|L|Small facts|A lullaby wakes Quagmire|Quagmire wakes in the hospital when Brenda sings him a childhood rhyme. The date in the song is Halloween, the day after the episode first aired.
+10|3|L|Small facts|The self-taught survivor|Jeff believes he has strangled Quagmire and starts digging a grave, but Quagmire's habit of choking himself has let him survive.
+10|3|L|Small facts|The black eye at lunch|Brenda keeps her sunglasses on at a restaurant until Lois gets her to remove them, revealing that Jeff has given her a black eye.
+10|3|L|Small facts|Jeff's last name|Late in the plot Peter learns that Jeff's surname is Fecalman and finds it hilarious, which only adds to his wish to see the man punished.
+10|3|L|Hidden details|The wandering tooth gap|Quagmire loses a tooth fighting Jeff, and the gap keeps changing position for the rest of the episode.
+10|3|L|Hidden details|A splint appears|Brenda's hands look bare as she announces the engagement, but when she mentions the ring her finger is suddenly in a splint.
+10|3|L|Behind the scenes|A TV host's reaction|A. J. Hammer of "Showbiz Tonight" said he was shocked, and Wendy Walsh of "The Doctors" argued that real abusive relationships are far more complicated.
+10|17|R|TV|My Name Is Earl|Peter decides he thinks his name is Earl, which cues the theme song of this NBC sitcom.
+10|17|R|TV|Looney Tunes|Joe imagines he voiced a cartoon bird, and the cutaway shows a yellow canary delivering a flat version of Tweety's famous catchphrase.
+10|17|R|TV|Dragnet|Quagmire's story about a drowning in a bathtub while he and Joe smoked pot borrows the plot of a 1967 episode called "The Big High."
+10|17|R|Brands & games|Chex Party Mix|Peter opens a bag of this snack as a test, deciding that if nobody shows up to share it, the four of them are alone on Earth.
+10|17|L|Places and things|A deserted Quahog|The four wake in a hospital to find the whole town empty, and they conclude that they may be the last people on Earth.
+10|17|L|Small facts|Family night promise|The trouble starts because Peter had agreed to spend Sundays with his family, then leaves to play laser tag with his friends anyway.
+10|17|L|Small facts|You are his property|Lois argues that Brian only sides with Peter because they share a house, and that question drives Stewie's experiment.
+10|17|L|Small facts|Finding the way home|Peter's wrecked car by the road gives the group an address, and Brian's nose confirms that they live in the neighborhood.
+10|17|L|Small facts|Brian the neighbor's dog|Brian relieves himself on Quagmire's lawn, which leads the amnesiacs to conclude that he must be Quagmire's pet.
+10|17|L|Small facts|Peter the alien suspect|Joe and Quagmire see the souvenir newspaper about Peter destroying the world and decide he must be an alien who wiped out everyone.
+10|17|L|Small facts|Brian takes the bullet|Brian warns Peter that the others are arming themselves, then leaps in front of Joe's shot to save him.
+10|17|L|Small facts|Three minutes of peace|Stewie also runs his experiment on Lois, Meg, and Bonnie, who start fighting within three minutes without even learning one another's names.
+10|17|L|Behind the scenes|A writing award nomination|David A. Goodman's script earned a nomination for outstanding writing in animation at the 65th Writers Guild of America Awards.
+10|17|L|Behind the scenes|A mixed verdict from critics|Kevin McFarland of The A.V. Club gave the episode a C+, liking the throwaway jokes but doubting that the friendship question needed answering.
+12|1|R|Movies|It's a Mad, Mad, Mad, Mad World|The episode's plot, with a whole crowd racing each other to find hidden loot, is based on this 1963 comedy.
+12|1|R|Music|Little Bunny Foo Foo|The song Peter sings while digging for treasure is a parody of this children's tune.
+12|1|R|Brands & games|Suzuki Samurai|Peter uses his cutaway power to travel by way of a cheesy promo for this small vehicle, mocking it along the way.
+12|1|R|Places|McCoy Stadium|The second clue sends everyone to this Pawtucket ballpark, where Peter arrives to find the other hunters brawling.
+12|1|R|Brands & games|Mounds|Joe offers to share one of these coconut candy bars during the treasure hunt.
+12|1|L|Places and things|The Founding Father|The family celebrates the end of Peter's bad breath at this restaurant, where a waiter tells Stewie his place mat is a real treasure map.
+12|1|L|Quahog history|Miles Chatterbox Musket|The waiter spins a likely tall tale about Miles "Chatterbox" Musket and his treasure, which Peter swallows despite Lois calling it a joke.
+12|1|L|Places and things|Timmy Musket's grave|The first clue leads to a cemetery on Block Island, where the casket lid of Timmy Musket holds the next one.
+12|1|L|Small facts|Peter's first find|Peter digs up a chest on his own, only to discover that it holds a clue leading onward to the real treasure.
+12|1|L|Small facts|Going public|Brian urges Peter to keep the discovery quiet, but Peter has already announced it, setting off a citywide race.
+12|1|L|Small facts|Travel by balloon|Stewie and Brian read the clue a little differently from everyone else and take a hot air balloon instead of joining the pack.
+12|1|L|Small facts|Lois walks away|Peter fights everyone at the graveside, including Chris, and Lois abandons the hunt until he comes back to apologize.
+12|1|L|Small facts|The shrimp at the door|After the family settles back home, there is a knock, and Peter suspects a delivery of the shrimp that was once stuck in his mouth.
+12|1|L|Behind the scenes|Yvette Nicole Brown guests|The voice cast includes Yvette Nicole Brown, credited as Treasure, along with Lea Thompson as Lorraine McFly.
+12|1|L|Behind the scenes|A grade of C|Eric Thurm of The A.V. Club gave the season opener a C, praising some self-aware cutaways but finding the main story formulaic.
+14|9|L|Small facts|Cleveland goes on the news|Cleveland takes his complaint to the local anchor's broadcast, urging Quahog to treat the shooting as a hate crime, while Peter watches from the Clam.
+14|9|L|Small facts|The stolen couch|The neighborhood watch forms after the couch Peter set outside for drinking disappears, though Brian points out it was probably mistaken for trash.
+14|9|L|Small facts|No guns allowed|Joe explains that a neighborhood watch cannot carry guns, but Peter gets hold of several anyway.
+14|9|L|Small facts|Why Junior did not hear|Cleveland Jr. was wearing headphones and climbing through the window to avoid letting air conditioning out the front door.
+14|9|L|Small facts|Dr. Hartman's memory aid|Dr. Hartman reads out an insulting nickname for Junior in front of his family, explaining that he writes descriptions to remember patients.
+14|9|L|Small facts|A second disaster|Peter brings Cleveland a drink and cigars as a peace offering, but his clumsiness sets Cleveland's house on fire.
+14|9|L|Small facts|Misheard warnings|As Peter yells for the Browns to get out of their burning house, the crowd takes his shouts as threats, and Joe is made to arrest him.
+14|9|L|Small facts|Carter pays for a defense|Carter visits Peter in jail, offers to bail him out, and brings a lawyer who turns the trial against Cleveland Jr.
+14|9|L|Small facts|The courtroom ambush|The defense lawyer attacks Junior's taste in music and tricks him into holding a knife to make him look dangerous, despite Peter's objections.
+14|9|L|Small facts|Cleveland takes the blame|After Peter admits to the shooting in front of the mob, Cleveland claims he did it himself, and the crowd loses interest and leaves.
+14|9|L|Small facts|Junior's parting threat|Cleveland Jr. accepts Peter's apology, then threatens him once his father walks away and leaves Peter unsure whether it was a joke.
+14|9|L|Hidden details|Notes in Brian's pockets|Stewie has slipped notes into Brian's pockets that already contain his supposedly profound remarks about justice, mocking how predictable he is.
+15|7|R|Places|Long Island|The Gatsby retelling opens on Long Island in 1922, where Stewie's Nick Carraway arrives and meets Brian's Jay Gatsby next door.
+15|7|R|Music|Tom Sawyer|Huck runs into Tom, who is in town to see Rush play because the band wrote a song about him, leading into a concert.
+15|7|R|History & news|World War I|Nick panics when Tom calls the conflict by its numbered name, since that implies a second big war is on the way.
+15|7|L|Small facts|Peter as Tom Buchanan|In the Gatsby story, Peter plays Tom Buchanan, Lois is Daisy, and Stewie narrates as Nick Carraway.
+15|7|L|Small facts|Brian as Gatsby|Brian plays Jay Gatsby, who wins Daisy over with his wealth and is later shot in his pool by Joe's George Wilson.
+15|7|L|Small facts|Cleveland plays Jim|In the Huckleberry Finn story, Cleveland is Jim, Lois is Widow Douglas, and Stewie is Huck's abusive Pap.
+15|7|L|Small facts|The King and the Duke|Quagmire and Joe play the con men Huck and Jim meet downriver.
+15|7|L|Small facts|George and Lennie|Stewie plays George and Chris plays Lennie, with Meg as Curley's wife and Quagmire as Curley.
+15|7|L|Small facts|Skipping the dates|Nick tells viewers that in the novel he goes on a few dates with Jordan, and that this retelling will skip them.
+15|7|L|Small facts|The waterfall that did not count|Huck and Jim plunge over a waterfall and are declared dead, then reappear alive and shrug it off as just jokes.
+15|7|L|Small facts|Trunk in the attic|Peter hides upstairs from the police, then gives away his location by playing with outfits from a trunk, which leads into Huckleberry Finn.
+15|7|L|Hidden details|The green light|Stewie's Nick breaks it to Gatsby that the green light he gazes at is actually a gym.
+15|7|L|Small facts|A sign-off for book reports|After George shoots Lennie, Stewie turns to the young viewers and wishes them well with their book reports.
+15|9|R|TV|United States of Tara|Peter brings up this Showtime series, which ran from 2009 to 2011, and Stewie points out what an obscure reference it is.
+15|9|R|TV|Dora the Explorer|Stewie explains that his sled features Dora only because his parents bought it at a yard sale, and insists it is still for boys.
+15|9|R|TV|Shipping Wars|Peter starts telling Quagmire about this reality show at a pool party, and Quagmire ends the conversation abruptly.
+15|9|R|Books & stage|Penthouse|To show there are no hard feelings, Santa gives Peter a copy of the magazine that Peter first found when he was twelve.
+15|9|L|Small facts|Grandmother's antique table|A snow day stunt by Peter wrecks an antique table from Lois's grandmother, sending the family to the mall for a replacement.
+15|9|L|Small facts|The trampoline request|Chris wants to ask Santa for a family trampoline, and Peter is thrilled enough to send him straight into line.
+15|9|L|Small facts|A guard called Muscles|A mall security guard explains that the hired Santa has a drinking problem and recruits Peter, noting that he is hefty enough.
+15|9|L|Small facts|The war of pranks|Peter refuses to quit when the real Santa threatens him with the naughty list, and the two trade pranks.
+15|9|L|Small facts|Santa's final warning|The real Santa finally loses patience and wraps his belt around Peter's neck, frightening him into giving up the job.
+15|9|L|Small facts|Stewie joins a company|Trying to liven up a printer company's party, Stewie threatens the light drinkers with firing, and the real boss follows through, leaving Stewie on staff.
+15|9|L|Small facts|Checks from a baby|Feeling guilty about the layoffs, Stewie writes the remaining workers checks for $11,000 each, as much as he can manage.
+15|9|L|Small facts|All of Meg's farts|Peter finds a box supposedly holding all of Meg's farts, everyone agrees that is impossible, and opening it burns the skin off his face.
+15|9|L|Hidden details|The vanishing spaghetti|In the shot of the elf leaving the strip club, spaghetti on the ground disappears.
+15|9|L|Hidden details|The drummer's slippery arm|As the little drummer's single drum turns into a full kit, his right arm passes through the rope that held the old drum.
+15|9|L|Hidden details|Two belts for Santa|Santa uses his belt to strangle Peter, yet one close-up shows it still around his waist.
+15|10|R|Sports|Stephen Curry|A San Francisco gag has Peter sitting on the basketball star's lap, spoofing Curry's interviews with his young daughter Riley.
+15|10|R|People|Henry Ford|The guys watch a film about the inventor that brings up the antisemitic articles published in his newspaper, The Dearborn Independent.
+15|10|R|TV|Game of Thrones|Peter asks a mother on the plane, who had told him to stop watching this series on his laptop, whether he is still the worst passenger.
+15|10|R|TV|The Golden Girls|The wives' daydream of life without their husbands becomes a version of this sitcom's theme song, which horrifies Stewie.
+15|10|R|Brands & games|Spirit Airlines|Peter closes the episode by telling viewers which budget carrier the whole disastrous flight belonged to.
+15|10|R|Brands & games|Segway|The guys ride these two-wheeled scooters while sightseeing in San Francisco.
+15|10|R|People|Rita Rudner|The final hijacker aims to crash into the biggest Las Vegas hotel, with this comedian inside it.
+15|10|L|Small facts|A stolen cab|The guys take the cab meant for Lois, who was leaving for a timeshare visit, and Peter grabs her suitcase by mistake.
+15|10|L|Small facts|Kicked out of the cockpit|The guys accuse Quagmire of coasting on autopilot during their cockpit tour, and he is offended enough to throw them out.
+15|10|L|Small facts|The hijackers' grudge|The hijackers want to punish America for backing the other side in a civil war in their unnamed Eastern European country.
+15|10|L|Small facts|Down in the cargo hold|Joe and Cleveland slip below to retrieve a gun from Joe's luggage, and Cleveland later knocks a hijacker off the plane with a suitcase.
+15|10|L|Small facts|Quagmire's barrel roll|A fourth hijacker seizes Quagmire at gunpoint, so he switches on the seat belt sign and rolls the plane to knock the man out.
+15|10|L|Small facts|Friendly fighter jets|With communications cut off, military jets assume the worst, and Peter's waving with a hijacker's gun helps get the airliner attacked.
+15|10|L|Small facts|Waking the sleeper|Peter wakes a passenger who has slept through the crisis, reasoning that nobody wants to die asleep, and sends him into a panic.
+15|10|L|Small facts|Chris checks the card|Chris looks up Peter's San Francisco credit card charges and hints that his father would prefer to keep some purchases private.
+16|17|R|Brands & games|Amazon Alexa|Brandee, the assistant that sends Brian into ruin with its spending advice, is the show's version of voice helpers like this one and Echo.
+16|17|R|Movies|Diner|The stunt Peter pulls with a box of popcorn on his lap comes from a well-known scene in this film.
+16|17|R|Movies|The Shining|Lois smashes through a hotel bathroom door in the style of Jack Nicholson's famous attack.
+16|17|R|Brands & games|Fritos|Bursting in on her prey, Lois shouts a slogan in the style of this corn chip's advertising from the 1970s.
+16|17|R|Movies|Dead Poets Society|A body-swapped attempt at teaching poetry, complete with instructions to tear out pages, spoofs this classroom drama.
+16|17|R|Movies|Freaky Friday|Tricia and Ollie bring up the Disney body-swap comedies of this name after trading bodies on the air.
+16|17|R|Movies|Madea|Jerome asks whether he is doing a version of Tyler Perry's best-known character.
+16|17|R|Music|Take It Off|Peter's so-called traditional mirror dance parodies this 2010 Kesha hit.
+16|17|R|Music|The Streets of Cairo|This old melody underlies Peter's mirror dance song, which is why he sings the playground rhyme about a place in France.
+16|17|R|Movies|Road House|Caught off guard by Lois in Peter's body, Brian covers for a wrong answer by claiming he meant this film.
+16|17|R|Places|Weekapaug Inn|Lois takes the man she thinks is Peter on an intimate getaway to this inn in Weekapaug, leaving Stewie to fend her off.
+16|17|L|Small facts|Brandee gets repossessed|Brian falls for Peter's virtual assistant and overspends on its advice until his belongings, and Brandee herself, are taken back.
+16|17|L|Small facts|The botched switch back|Peter and Chris burst in fighting while Brian and Stewie try to swap back, landing Stewie in Peter's body and Brian in Chris's.
+16|17|L|Small facts|The transformer spreads it|A car chase ends at a power pole, where a fallen transformer boosts the device so that most of the town trades bodies.
+16|17|L|Small facts|Lightning on the cell tower|Stewie coaches Brian through rewiring the device and mounting it on a cell tower so a lightning strike can reverse the swaps.
+16|17|L|Small facts|Quagmire and the hamster|Quagmire ends up in a hamster's body while the hamster wears his, and finds himself begging for mercy.
+16|17|L|Small facts|Trouble from Brian's body|A prostitute and pimp whom Stewie dealt with while wearing Brian's body come back to demand payment, setting off the chase.
+16|17|L|Hidden details|The sign that shrinks|The lower part of the sign outside the Weekapaug inn disappears between scenes.
+16|20|R|Movies|Dazed and Confused|A video starring Oliver Platt carries a title that puns on this film, swapping in Peter's couch predicament.
+16|20|R|Brands & games|The Sims|When aliens control Peter and Eric Trump, both wear the floating green diamonds that mark characters in this video game series.
+16|20|R|People|Eric Trump|A gag shows him, like Peter, being steered by aliens as if he were a video game character.
+16|20|R|Brands & games|Life|Saying goodbye, Peter tells Lois he will miss her more than this cereal, but sets apart the board game of the same name.
+16|20|R|TV|Starsky & Hutch|Peter's farewell advice to Chris turns into a note about where a DVD of this cop show has fallen.
+16|20|R|Brands & games|Costco|Peter tells Meg he regrets missing the chance to walk her down an aisle at this warehouse store while she furnishes a single apartment.
+16|20|R|Brands & games|Fuddruckers|Given one more day, Peter blows up at this burger restaurant and turns a tray and his car keys into a makeshift sandwich.
+16|20|L|Small facts|Stuck to the couch|A weekend binge on a free premium channel leaves Peter fused to the couch.
+16|20|L|Small facts|Cut loose in his sleep|Peter refuses to be ripped off the couch quickly, so Lois and the kids try cutting him free while he sleeps.
+16|20|L|Deaths and returns|Down the stairs into a coma|Peter tries to get downstairs with the couch and Chris's help, is shoved through the door, and falls into a coma.
+16|20|L|Small facts|An elevator with God|Peter passes the time with small talk in an elevator, unaware that it is waiting on God to decide between Heaven and Hell.
+16|20|L|Deaths and returns|One extra day|After God says the family may be better off without him, Peter begs for another chance and is granted a single day.
+16|20|L|Deaths and returns|Surrender earns a reprieve|Once Peter humbly admits God was right about him, God lets him return to his family for good.
+16|20|L|Deaths and returns|Four years left|God's reprieve comes with a catch for the record books, since Peter's expected death is set four years in the future.
+16|20|L|Small facts|Signs of God everywhere|Driving home from the ruined dinner, Peter keeps seeing images of God and realizes he has wasted his second chance.
+16|20|L|Small facts|Nothing for Brian|Peter gives each family member a backhanded goodbye, but when Brian asks for his, Peter only reminds him that he is a dog.
+17|1|R|Sports|George Brett|While pitching the Suit-Chute, Peter brings up this Hall of Fame ballplayer, who has told tales of badly timed bathroom emergencies.
+17|1|R|Movies|The Shining|Jess's promise about being together forever and ever echoes the eerie twin sisters in this horror film.
+17|1|R|Music|Safari Song|This Greta Van Fleet track plays over the montage of Brian and Jess working through her bucket list.
+17|1|R|Movies|The Terminal|Peter says he loves every Tom Hanks movie but this one, and dreads hearing its name while flipping channels.
+17|1|R|Movies|Catch Me If You Can|Chris answers Peter's complaint about Tom Hanks by recommending this film, speaking with exaggerated politeness.
+17|1|R|TV|The Orville|Seth MacFarlane's space series turns up as one of the places on Jess's intimate bucket list.
+17|1|R|TV|The Simpsons|Jess's bucket list includes Moe's Tavern, the bar from this long-running animated sitcom.
+17|1|R|Movies|Avatar|One item on the bucket list involves a tree, with this film as its inspiration.
+17|1|R|Brands & games|Pizza Hut|Jess's bucket list returns again and again to this chain, from its roof to its arcade corner.
+17|1|R|TV|Son of Zorn|After promos for two other Fox shows interrupt the choking scene, Brian asks for this canceled one and enjoys the file-not-found message.
+17|1|R|Brands & games|Pinterest|Brian shows off what he thinks is modern dating slang by turning this website's name into a pickup line.
+17|1|L|Behind the scenes|Adam West's lost wedding role|Adam West was originally going to officiate the wedding, but he died before the lines could be recorded.
+17|1|L|Callbacks across seasons|Lou returns|Apartment manager Lou Spinazola is back from the storyline that began in "The D in Apartment 23," when Brian first moved out.
+17|1|L|Small facts|Bruce performs the ceremony|Bruce serves as the judge who marries Brian and Jess, with Jeffrey sitting awkwardly among the guests.
+17|1|L|Small facts|Brian smells something|Brian remarks that he thought he smelled cancer, a nod to the real finding that dogs can detect the disease by scent.
+17|1|L|Hidden details|Tinazidine|Peter's muscle relaxant, called Tinazidine, is a slight twist on the name of the real drug Tizanidine.
+17|1|L|Small facts|The cure ruins the plan|Jess's doctor arrives just after the vows with news that her cancer is gone, ending Brian's hopes for a short commitment.
+17|1|L|Small facts|Living with Jess's mother|The newlyweds move back into Brian's old apartment, along with Jess's religious mother and her cats.
+17|1|L|Small facts|Cheered for marrying|Brian finds that marrying a gravely ill woman makes other women see him as more attractive.
+19|9|R|TV|The Road Runner Show|Quagmire, Mort, Stella, and the Greased-up Deaf Guy each dash up to the house with this cartoon bird's trademark sound.
+19|9|R|TV|The Crown|With Lois gone, Chris gleefully deletes her unwatched recordings of this drama while the DVR keeps pleading with him.
+19|9|R|TV|Modern Family|Chris gloats over deleting Lois's shows as revenge for the time he wanted to watch this sitcom instead.
+19|9|R|TV|This Is Us|Brian sets up an invisible-ink message to the sad acoustic guitar music this family drama uses before something happens.
+19|9|R|TV|Baby Yoda|Stewie insists that the store had better have Baby Yoda toys, then admits he would settle for something with Spider-Man on it.
+19|9|R|Brands & games|Marshalls|Lois wants a heartfelt present instead of a defective piece of clothing that Peter found on clearance at this discount store.
+19|9|R|Music|The Rolling Stones|Peter defends his gifts by holding up a knockoff band shirt with the group's name badly misspelled.
+19|9|R|Brands & games|Discover card|Quagmire calls about his bill and ends up inventing a big family so the agent will not think he is alone on Christmas.
+19|9|R|Books & stage|The Little Drummer Boy|Peter's nativity display includes a gender-neutral version of the drummer from the Christmas song, part of his rant about changing times.
+19|9|L|Callbacks across seasons|Cousins made up in a panic|Brian and Chris press Lois for cousin names, repeating the trap from Quagmire's lonely phone call earlier in the episode.
+19|9|L|Small facts|A bowl from pottery class|The family makes Lois a clumsy bowl in a pottery class, with help from an instructor named CJ.
+19|9|L|Hidden details|Cindy Lou Stewie|When Lois is caught taking the tree, Stewie appears dressed as Cindy Lou Who, one of several nods to the 1966 Grinch special.
+19|9|L|Small facts|The wrong man blamed|While Lois lies in the hospital, a Muslim neighbor is blamed for the theft she committed and is deported.
+19|9|L|Small facts|Neighbors mishear Lois|As Lois storms off, neighbors rush up one after another, each mishearing her plan, until Peter says the exchange has turned into deaf jokes.
+24|11|R|Movies|Toy Story|Stewie's party costume is Woody the cowboy, and its elevated boots are what first make him tall.
+24|11|R|History & news|Slender Man|Chris mistakes the stretched-out Stewie for this internet horror figure and reacts in a way that nods to a violent 2014 crime linked to it.
+24|11|R|Sports|NFL blue tent|The episode works in the pop-up medical tent used on football sidelines to examine injured players out of public view.
+24|11|R|People|Uncle Sam|Wanting even more height, Stewie buys stilts from a costume of this patriotic figure.
+24|11|L|Small facts|Torn pants at church|Peter rips his pants during church, which forces a shopping trip where Lois criticizes his looks and abilities.
+24|11|L|Small facts|The guys build a profile|Peter has his friends help put together his dating profile, hoping to prove that women find him attractive, but he gets no bites.
+24|11|L|Small facts|The beach challenge|The models promise Brian and Stewie a hot tub reward if they pass one last athletic test on the beach.
+24|11|L|Small facts|Replaced by fake muscles|The models drop Brian and Stewie after the rescue and move on to another baby and dog pair sporting fake muscles.
+24|11|L|Small facts|Jealous of a growth spurt|Brian confesses that he hates the thought of staying one size forever while Stewie will grow, and Stewie promises they will stay best friends.
 `;

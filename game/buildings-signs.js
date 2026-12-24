@@ -18,10 +18,15 @@ export const THEMES = [['#f4ecd0', 3, 0, '#d9b25a'], ['#e0701f', 5, 1, '#ead9b5'
   ['#4a2a20', 0, 0, '#d9c0a0', '#ffe9c0'], ['#d9b25a', 2, 1, '#e0c890'], ['#c62828', 0, 0, '#d7e6ea'], ['#e9efe4', 1, 3, '#b8644a'], ['#fbf7ea', 1, 0, '#a8564a', '#c62828'], ['#7a3b30', 5, 0, '#b86a58'], ['#f7efc8', 1, 1, '#7a5a4a'], ['#2e6b3a', 1, 2, '#d8c8a8'],
   ['#fbf7ea', 0, 0, '#d9b9a0', '#a8241c'], ['#c98a45', 5, 0, '#f3e3cc'], ['#2a8fc4', 2, 1, '#dcebf3'], ['#1e4f9c', 3, 0, '#e9d8b0', '#ffd23f'], ['#b3261e', 0, 0, '#d9dde0'], ['#f0c23c', 5, 0, '#b8644a'], ['#2b2b33', 0, 2, '#a8705a', '#ffb040'], ['#2e7d32', 1, 0, '#f0e0c8'], ['#4a2f1b', 1, 0, '#cfc2a0', '#ffe9c0'], ['#e8b23a', 3, 0, '#c9d6d9'], ['#1e5f8c', 2, 0, '#d9e6e6'], ['#7b2d8b', 4, 5, '#cfc6dc', '#ffd23f'], ['#1a7f86', 1, 4, '#d9b8b0'], ['#f4f4f0', 1, 2, '#c9dcd0', '#1b6e4a'], ['#e9a6c4', 4, 3, '#f3e3e8'], ['#6b4423', 5, 3, '#e0d0b0', '#ffe9c0'], ['#7b2d8b', 3, 1, '#f0dc90', '#ffd23f'], ['#7fd0c4', 0, 0, '#fbe8ee'], ['#d2261e', 0, 1, '#d4d6dc'], ['#b3121a', 0, 0, '#d9b070', '#ffd23f'], ['#1e4f7c', 2, 0, '#a9b8bd', '#ffb0a0'], ['#2e7d32', 1, 2, '#e2d8b8'], ['#8a5a34', 5, 1, '#cbb48a', '#ffe9c0'], ['#3a7fa8', 2, 2, '#e4e0d4'], ['#5a1f2a', 0, 2, '#e6dcc8', '#ffe9c0'], ['#c62828', 0, 1, '#d8cdb8']];
 
+// The name sign in the front yard of each house on Spooner Street, painted in the last cells of the same sheet.
+export const YARD = { griffin: ['THE GRIFFINS', '#b3261e', '#ffffff'], swanson: ['THE SWANSONS', '#1e4f9c', '#ffffff'], brown: ['THE BROWNS', '#2e6b3a', '#ffffff'], quagmire: ['QUAGMIRE', '#f0c23c', '#16161d'], herbert: ['HERBERT', '#f4efe3', '#7a2222'] };
+const YARD0 = 59; export const yardCell = slug => YARD0 + Object.keys(YARD).indexOf(slug);
+
 // One sheet of sign boards, each 512 x 128 (4 to 1): shop words in their colors.
 export const makeSheet = THREE => {
   const W = 1024, H = 4096, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d');
-  const paint = () => WORDS.forEach((t, i) => paintBoard(g, (i % 2) * 512, (i >> 1) * 128, t, THEMES[i][0], THEMES[i][4]));
+  const paint = () => { WORDS.forEach((t, i) => paintBoard(g, (i % 2) * 512, (i >> 1) * 128, t, THEMES[i][0], THEMES[i][4]));
+    Object.values(YARD).forEach(([t, c, ink], j) => { const i = YARD0 + j; paintBoard(g, (i % 2) * 512, (i >> 1) * 128, t, c, ink); }); };
   paint(); const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
   document.fonts?.load(`40px ${FONT}`).then(() => { paint(); tex.needsUpdate = true; }).catch(() => {});
   return { tex, cell: i => [((i % 2) * 512 + 2) / W, 1 - ((i >> 1) * 128 + 126) / H, ((i % 2) * 512 + 510) / W, 1 - ((i >> 1) * 128 + 2) / H] };
