@@ -394,6 +394,103 @@ priscilla|james-woods|love|Girlfriend and boyfriend, though she was being paid.|
 priscilla|diane-simmons|enemies|Diane hired her for the scheme and later killed her.|9x1
 stryker-foxx|peter|friends|Peter dropped everyone else for him.|16x2
 stryker-foxx|quagmire|knows|Quagmire and the guys lost Peter to him for a while.|16x2
+mr-fargus|peter|friends|His favorite teacher. Peter ran for the school board to save his job.|2x10
+mr-fargus|lois|knows|Lois wanted the same school board seat that Peter was chasing for his old teacher's sake.|2x10
+charmese|quagmire|love|They married by accident during a drunken outing, and she kindly let him go.|11x11
+charmese|peter|knows|Peter played Quagmire's boyfriend to convince her that the marriage was hopeless.|11x11
+sonja|quagmire|love|They shared the same tastes, right up until she took him prisoner.|12x3
+sonja|ida-davis|love|She brought Quagmire's parent into the affair, to his lasting horror.|12x3
+sonja|joe|enemies|She tried to shoot Joe with his own gun, but it had no bullets.|12x3
+sonja|peter|enemies|Peter broke the computer that led Quagmire to her, then helped search for him.|12x3
+mahmoud|peter|friends|They met while Peter was in the hospital, and Mahmoud then drew him into a bomb plot.|11x15
+mahmoud|joe|enemies|Joe suspected him and sent Peter in with a hidden microphone.|11x15
+mahmoud|quagmire|knows|Quagmire was not won over by a man who came to the Clam and would not drink.|11x15
+eli-amish|meg|love|He sneaked out of Amish country to be with her, then went home without her.|10x7
+eli-amish|peter|knows|His running away with the Griffins started a feud between his family and Peter.|10x7
+deirdre-jackson|lois|enemies|She promised that Lois would die in round six, and that is the round she lost.|9x5
+deirdre-jackson|peter|enemies|She humiliated Peter, which is what finally got Lois to fight her.|9x5
+ross-fishman|lois|love|He is a former boyfriend whom Lois ran into again.|3x19
+ross-fishman|peter|enemies|Peter tried to beat him to the top of Mount Everest and lost.|11x1
+muddy-drawers|jerome|knows|Jerome tells his story and plays the part himself.|20x2
+muddy-drawers|chris|knows|Chris is the silent sound engineer in the same set of musical tales.|20x2
+george-townsend|brian|enemies|An old friend from Brian's stray days who wanted revenge for being left behind.|18x11
+george-townsend|stewie|enemies|Stewie found the truth in his book and stopped the operation halfway through.|18x11
+miss-tiggywinkles|doug|enemies|Doug wanted her gone and traded crimes with Stewie to get it done.|20x5
+miss-tiggywinkles|brian|enemies|Brian took the job of getting rid of her and was clawed badly.|20x5
+miss-tiggywinkles|stewie|enemies|Stewie agreed to remove her when he thought that she was a stuffed animal.|20x5
+kitt-and-dog-holloway|brian|knows|Brian is half of the duo in the Old West spoof.|24x10
+kitt-and-dog-holloway|stewie|knows|Stewie shares the stage with Brian as part of this act.|24x10
+hudson|stewie|friends|Stewie buried his weapons so that the two of them could keep playing together.|17x3
+hudson|brian|knows|Brian was jealous of him and threw away his party invitation to Stewie.|17x3
+hudson|lois|knows|He walked up during a drone attack on Lois and saved her life without knowing it.|17x3
+pouncy|meg|love|Meg took her in and adored her, just as the cat had planned.|19x19
+pouncy|brian|enemies|Brian never trusted her, and he ended up fighting a whole pack of cats.|19x19
+pouncy|quagmire|knows|Quagmire gave himself to the cats so that Meg could go free.|19x19
+isabella|chris|love|They met at a water park, and he cared for her twins after she was deported.|15x19
+isabella|consuela|family|Consuela is her aunt.|15x19
+isabella|lois|knows|Lois insisted on taking the twins to Mexico so that Chris would stay in school.|15x19
+courtney|quagmire|family|Father and daughter. They met at the prom, and a DNA kit confirmed it.|17x15
+courtney|meg|knows|They went on a camping trip together with their fathers.|17x15
+courtney|peter|knows|Peter came along with Quagmire on the father-daughter camping trip.|17x15
+sujin|quagmire|love|They starred in a Korean soap together, and he fell for her again years later.|14x10
+sujin|peter|knows|Peter thought that she and Quagmire went together like the Pac-Man couple.|14x10
+kimi|quagmire|love|He met her online and brought her on a trip meant for couples.|13x18
+kimi|peter|knows|A counselor paired them up, and her phone got them both caught.|13x18
+lindsey|chris|love|She was his girlfriend, and she looked exactly like his mother.|10x13
+lindsey|lois|knows|She could be Lois's double. Lois found out that she was seeing other boys.|10x13
+lindsey|quagmire|knows|Quagmire bought her an outfit like Lois's once she and Chris split up.|10x13
+charles-yamamoto|chris|enemies|Chris beat him in a hot dog contest, so he tried to kill him.|10x16
+charles-yamamoto|stewie|enemies|Stewie saved Chris by scaring him to death with a Queen album.|10x16
+charles-yamamoto|patrick-pewterschmidt|enemies|He let Patrick out so that Patrick would take the blame for his murders.|10x16
+chadley|stewie|friends|Stewie pretended to be rich to impress him at school.|14x17
+chadley|brian|knows|Brian helped Stewie borrow a mansion for his visit.|14x17
+mac-bookpro|peter|knows|Peter plays him in a 1940s detective spoof.|20x9
+mac-bookpro|lois|work|Lois plays the client who hires him to find her daughter.|20x9
+mac-bookpro|stewie|enemies|Stewie plays the vengeful secretary at the end of his trail.|20x9
+georgie-pizza-man|meg|knows|She climbed into his clothes to help hide that he was dead.|20x12
+georgie-pizza-man|joe|friends|Joe ranks him fourth among his best friends.|20x12
+georgie-pizza-man|chris|knows|Chris had a terrible plan for explaining away his death.|20x12
+ivan-hacker|brian|enemies|He took over Brian's account to enjoy Brian's life from Russia.|21x19
+ivan-hacker|meg|love|They married in Russia, but he was only after a green card.|21x20
+joey-goodtimes|joe|knows|He is the party animal Joe turns into on sleeping pills, and they once traded places.|24x14
+joey-goodtimes|bonnie|love|He got romantic with her in the kitchen, though it was partly with a raw chicken.|24x14
+natalia-nanny|stewie|friends|She read him grim bedtime stories and protected him in a shootout.|16x3
+natalia-nanny|barbara|work|Barbara hired her to look after the grandchildren.|16x3
+natalia-nanny|lois|work|She gave Lois and Peter more free time together than they could stand.|16x3
+antonio-monatti|chris|work|He made Chris an art star named Christobel, until every painting was of Peter.|2x11
+antonio-monatti|peter|enemies|He bought a painting from Peter, then told Chris to stay away from him.|2x11
+antonio-monatti|brian|knows|Brian says that they met in the 1970s.|2x11
+arthur-valentine|chris|knows|Chris believed in him completely and was crushed when he died.|16x10
+arthur-valentine|lois|knows|Lois tells Chris how he started Valentine's Day, though she and Peter invented him.|16x10
+arthur-valentine|peter|knows|Peter helped to fake his death and then dressed up as him.|16x10
+robot-brian|brian|enemies|Brian romanced this copy of himself, then could not stand it.|17x12
+robot-brian|stewie|work|Stewie built him to show Brian how dull he is.|17x12
+tatum-orphan|carter|family|Carter adopted her for the publicity and turned into a loving father.|21x15
+tatum-orphan|lois|enemies|Lois was jealous of her, but went into the gorilla enclosure to rescue her.|21x15
+tatum-orphan|barbara|family|Carter's adoption made Barbara her mother, at one end of a very long dinner table.|21x15
+hammer-millennial|peter|work|He tried to make Peter cool enough for millennials, and Peter got his job when he died.|16x18
+hammer-millennial|mayor-west|knows|The mayor read from a gossip blog at his funeral.|16x18
+heather-mannequin|chris|love|Chris built her himself and sent her flowers.|13x11
+heather-mannequin|lois|enemies|Lois was jealous of her, stabbed her, and buried her in the woods.|13x11
+heather-mannequin|peter|knows|Peter's detective agency solved its first case by finding her.|13x11
+sheldon-turtle|stewie|enemies|Stewie took him in as a pet, and he turned out to be evil.|11x6
+sheldon-turtle|meg|knows|He saved her life by accident when he switched her pills.|11x6
+lyle-robot|stewie|friends|Stewie built him to replace Brian, then was told that he was not smart enough.|14x3
+lyle-robot|brian|enemies|Brian turned a hose on him and his two robot friends.|14x3
+lyle-robot|herbert|knows|Herbert found the broken robots on a mattress and thought that it was a trap.|14x3
+scotty-jennings|stewie|friends|They met at a library sing-along and stayed friends until he got better.|10x12
+scotty-jennings|lois|knows|Lois took him from his parents to get him treated.|10x12
+scotty-jennings|hartman|knows|Dr. Hartman diagnosed his illness and said that it needed quick treatment.|10x12
+janet-daycare|stewie|love|Stewie loved her, and she loved his cookies.|2x15
+janet-daycare|brian|knows|Brian teased Stewie about his crush on her.|2x15
+kent-lastname|meg|love|Meg adored him, but he was not interested in girls.|11x7
+kent-lastname|chris|knows|He liked Chris, and Meg tried to set them up.|11x7
+kent-lastname|stewie|knows|Stewie was convinced that he was the brother Kent liked.|11x7
+oscar-bear|stewie|love|He was Stewie's first teddy bear.|12x3
+oscar-bear|rupert|enemies|His return from storage made Stewie question his loyalty to Rupert.|12x3
+stephanie-bully|lois|enemies|Lois thought that she was a bully, but she had always been a fan.|21x19
+stephanie-bully|quagmire|love|They met on Tinder, and he brought her along on a double date with the Griffins.|21x19
+stephanie-bully|peter|knows|She was playing catch with Peter when she knocked Lois into a pool.|21x19
 `;
 // Episodes each character appears in, mostly from the wiki's cast lists. * means nearly every episode.
 // Plain mentions and scenes only on the DVD are left out, and the lists have gaps.
@@ -544,4 +641,42 @@ evelyn|12x12
 max-weinstein|3x22,8x2
 priscilla|9x1,18x17
 stryker-foxx|16x2
+mr-fargus|2x7,2x10
+charmese|11x11
+sonja|12x3
+mahmoud|11x15
+eli-amish|10x7
+deirdre-jackson|9x5
+ross-fishman|3x19,11x1,18x17
+muddy-drawers|20x2
+george-townsend|18x11
+miss-tiggywinkles|20x5
+kitt-and-dog-holloway|24x10
+hudson|17x3
+pouncy|19x19
+isabella|15x19
+courtney|17x15
+sujin|14x10
+kimi|13x18,18x6
+lindsey|10x13
+charles-yamamoto|10x16
+chadley|14x17
+mac-bookpro|20x9
+georgie-pizza-man|20x12
+ivan-hacker|21x19,21x20
+joey-goodtimes|24x14
+natalia-nanny|16x3
+antonio-monatti|2x11,11x13
+arthur-valentine|16x10,17x18
+robot-brian|4x29,17x12
+tatum-orphan|21x15
+hammer-millennial|16x18
+heather-mannequin|13x11
+sheldon-turtle|11x6
+lyle-robot|14x3
+scotty-jennings|10x12
+janet-daycare|2x15
+kent-lastname|11x7
+oscar-bear|12x3
+stephanie-bully|21x19
 `;

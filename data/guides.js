@@ -58,4 +58,32 @@ const GUIDES_RAW = String.raw`
 2x2,2x9,3x22,4x18,7x2,7x11,8x2,10x12,12x12,12x13,13x6,16x20,18x19,22x15
 # show-business|Show business episodes|Everybody in this family has been on TV, and it always goes to their heads.
 2x12,3x2,3x18,4x14,4x28,7x10,8x13,8x15,10x13,10x18,14x11,14x18,22x8,22x14,23x4
+# inventions|Stewie's inventions|Remotes, clones, shrink rays, and one robot too many, with no time travel required.
+1x2,3x11,8x1,8x6,11x21,14x3,14x15,16x17,17x4,17x12,18x15
+# doubles|Doubles and copies|Clones, evil twins, holograms, and strangers with a very familiar head.
+4x29,8x6,9x12,11x21,12x2,17x12,19x13,21x6,22x6
+# lost-relatives|Long-lost relatives|Somebody rings the bell, and the family tree gets another branch.
+4x17,5x10,6x11,8x18,10x3,12x11,14x2,14x6,15x20,17x15,19x16,21x12,22x6
+# whodunits|Murder mysteries|Bodies in mansions, suspicious neighbors, and one very foggy London.
+9x1,10x16,11x16,16x8,16x13,18x10,20x9,23x13
+# food|Food episodes|The Griffins open kitchens, enter contests, and eat things they should not.
+5x14,6x8,10x16,13x3,14x1,15x2,15x16,22x8,23x6,24x2
+# critters|Animals that are not Brian|A parrot, a dolphin, an evil turtle, and a swarm of angry bees.
+3x17,6x12,10x14,11x6,15x11,18x5,19x3,19x19,21x16,24x12
+# dogs-life|Brian is still a dog|He reads and drinks, but there are still dog shows, obedience school, and a shock collar.
+1x7,3x1,3x13,7x5,8x8,13x15,15x13,16x10,18x11,19x16,20x3,23x12
+# makeovers|Makeover episodes|New hair, new teeth, new bodies, and personalities to match.
+2x17,4x4,4x10,6x8,7x13,11x3,13x4,16x18,17x10,18x11,19x12,20x11,24x11
+# disasters|Storms and disasters|Hurricanes, shipwrecks, blackouts, and the end of the world, twice.
+2x3,4x12,6x1,8x16,10x2,11x1,11x17,18x1,18x19,24x3
+# trapped|Stuck together|Locked in, glued up, buried, or held at gunpoint, with only each other to talk to.
+3x19,4x27,8x17,12x3,14x18,15x10,18x12,20x16,21x6,22x7
+# online|Trouble on the internet|Apps, trolls, scams, and posts that should have stayed in drafts.
+14x12,14x13,15x14,16x6,17x19,18x16,20x1,21x8,21x14,21x19,24x3,24x11,24x13
+# pretending|Living a lie|Fake names, fake husbands, fake veterans, and a fake death or two.
+2x6,2x14,8x13,14x2,14x18,16x14,18x18,19x17,20x3,20x12,21x13,22x11
+# moving-out|Somebody moves out|Bags get packed, and the house is never quiet for long.
+3x1,6x2,7x5,8x10,10x4,11x13,11x20,15x17,16x6,18x3,19x17,20x7
+# bad-habits|Bad habits|Cocaine, cough syrup, energy drinks, and a latte worth stealing for.
+3x1,9x8,9x10,12x15,13x3,14x1,17x2,20x16,23x13,23x17,24x1,24x2
 `;

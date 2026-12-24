@@ -197,7 +197,7 @@ const CUTAWAYS_RAW = String.raw`
 2|18|Brian sticks by Peter|Brian Griffin|Brian points out that he has remained loyal to Peter through some terrible moments.||friendship loyalty hard times dog
 2|19|Memories of Brown|Brian Griffin|Brian reminisces about his days as a student at Brown University.|Brown University|college ivy league campus dorm
 2|19|Stewie can't reach the death ray|Stewie Griffin|Being so little keeps Stewie from getting the death ray he is after.||short height amusement ride weapon tiny
-2|19|Bum fight|Lois Griffin|Lois worries that without college, Meg faces a grim future brawling on the street.||homeless brawl university poor tramp
+2|19|Bum fight|Lois Griffin|Lois worries that without college, Meg faces a grim future posing in a bikini at street brawls.||homeless brawl university poor tramp
 2|19|Peter's high school job|Peter Griffin|Peter looks back on what he did for work as a high schooler.||teenager part time employment paycheck
 2|19|Tall and fat|Stewie Griffin|Tired of being tiny, Stewie wishes to be big and pictures the result.||height size grow wish large
 2|19|Thomas Jefferson scandal|Peter Griffin|Peter says politics has always been scandalous, citing the private life of Thomas Jefferson.|Thomas Jefferson|president founding father affair history
@@ -2583,7 +2583,7 @@ const CUTAWAYS_RAW = String.raw`
 19|2|Sleeping under a bear|Chris Griffin|Bruce hears Chris mention sleeping beneath a bear and feels he has missed out.||pun gay slang rupert stuffed animal
 19|2|Peaches and cream|Stewie Griffin|Stewie declares Rupert and Chris a natural match, like fruit and cream.||dessert pair teddy bear jealous
 19|2|Deepak Chopra Winfrey|Stewie Griffin|Stewie is sad to miss a show whose host blends Deepak Chopra with Oprah Winfrey.|Deepak Chopra; Oprah Winfrey|guru talk pun self-help audience
-19|2|Jordan Peele|Chris Griffin|Chris makes the case that Jordan Peele deserves more praise for acting and directing.|Jordan Peele|get out horror key sketch comedy
+19|2|Jordan Peele|Chris Griffin|Chris makes the case that Jordan Peele gets more praise than he should.|Jordan Peele|get out horror key sketch comedy
 19|3|Saran Wrap|Peter Griffin|Peter battles a roll of Saran Wrap that is as stubborn as his chainsaw.|Saran Wrap|plastic cling kitchen sticky food
 19|3|Clumsy tall Peter|Peter Griffin|Peter's extra height makes him awkward during intimate time with Lois.||bedroom growth giant bed accident
 19|3|Death in the Rocky movies|Chris Griffin|Chris wonders why dying looks so simple when it happens in Rocky films.|Rocky|boxing apollo creed mickey grief stallone
