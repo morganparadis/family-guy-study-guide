@@ -63,21 +63,23 @@ export const makeBank = d => {
 // A narrow request (level, about, kind) is widened in this order: topic, neighboring level, missed questions due
 // for review, then whatever was seen longest ago. It returns null only when there are no questions at all.
 const PLACE_KINDS = ['where', 'place', 'places'];
-export const makeSession = (bank, rnd = Math.random, seen = {}, saved = () => {}) => {
-  const missed = []; let turn = 0, count = 0;
+// before: ids missed on earlier visits. A question never comes back on the visit it was asked.
+export const makeSession = (bank, rnd = Math.random, seen = {}, saved = () => {}, before = []) => {
+  const missed = before.filter(id => bank.byId.has(id)).map((id, i) => ({ id, due: 8 + i * 6 })), now = new Set(); let turn = 0, count = 0;
   for (const k of Object.keys(seen)) turn = Math.max(turn, seen[k]);
   { const live = new Set(bank.items.map(it => it.seen)); for (const k of Object.keys(seen)) if (!live.has(k)) delete seen[k]; } // questions that were rewritten or removed are forgotten
-  const mark = it => { seen[it.seen] = ++turn; saved(); };
+  const mark = it => { seen[it.seen] = ++turn; now.add(it.id); saved(); };
   const pickOf = list => list[Math.floor(rnd() * list.length)];
   return {
-    seen, missed, asked: { delete: key => { const it = bank.byId.get(key); if (it) { delete seen[it.seen]; saved(); } } },
+    seen, missed, asked: { delete: key => { const it = bank.byId.get(key); if (it) { delete seen[it.seen]; now.delete(it.id); saved(); } } },
+    shown(id) { const it = bank.byId.get(id); if (it && !now.has(id)) mark(it); const i = missed.findIndex(m => m.id === id); if (i >= 0) missed.splice(i, 1); }, // asked some other way, such as the daily run
     next(opts = {}) {
       if (!bank.items.length) return null;
       const level = Math.max(1, Math.min(5, Math.round(+opts.level || 2))), avoid = new Set(opts.avoid ? [...opts.avoid] : []);
       const kinds = opts.kind ? [].concat(opts.kind).map(k => String(k).toLowerCase()) : null, wantPlace = !!kinds && kinds.some(k => PLACE_KINDS.includes(k)), topics = kinds ? kinds.filter(k => bank.topics.some(t => t.toLowerCase() === k)) : [];
       const ak = bank.aboutKind(opts.about), byAbout = !!ak && ak !== 'none', narrow = byAbout || wantPlace || topics.length > 0;
       const onTopic = it => (!byAbout || bank.isAbout(it, String(opts.about))) && (wantPlace ? it.topic === 'Places' : !topics.length || topics.includes(it.topic.toLowerCase()));
-      const base = bank.items.filter(it => !avoid.has(it.id) && !avoid.has(it.a)), pool = opts.short ? base.filter(it => it.short) : base;
+      const rest = bank.items.filter(it => !avoid.has(it.id) && !avoid.has(it.a)), unasked = rest.filter(it => !now.has(it.id)), base = unasked.length ? unasked : rest, pool = opts.short ? base.filter(it => it.short) : base;
       const use = pool.length ? pool : base.length ? base : bank.items; // never empty-handed: a long question goes on a card instead
       const fresh = it => !(it.seen in seen); count++;
       const give = (it, how) => { const q = bank.make(it, rnd); mark(it); if (how) q[how] = true; if (narrow && !onTopic(it)) q.loose = true; return q; };
@@ -95,8 +97,7 @@ export const makeSession = (bank, rnd = Math.random, seen = {}, saved = () => {}
       for (const it of use) if (rank(it) < rank(best)) best = it;
       return give(best, 'repeat');
     },
-    miss(id) { if (bank.byId.has(id) && !missed.some(m => m.id === id)) missed.push({ id, due: count + 25 }); }, // 25 later, so it reads as review and not a repeat
-    reset() { for (const k of Object.keys(seen)) delete seen[k]; missed.length = 0; turn = 0; saved(); },
+    reset() { for (const k of Object.keys(seen)) delete seen[k]; missed.length = 0; now.clear(); turn = 0; saved(); },
   };
 };
 

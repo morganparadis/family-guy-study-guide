@@ -37,7 +37,7 @@ export const buildTrivia = ctx => {
   const data = () => ({ EPISODES: typeof EPISODES === 'undefined' ? [] : EPISODES, REFERENCES_RAW: typeof REFERENCES_RAW === 'undefined' ? '' : REFERENCES_RAW, FACTS_RAW: typeof FACTS_RAW === 'undefined' ? '' : FACTS_RAW, HARD_RAW: typeof HARD_RAW === 'undefined' ? '' : HARD_RAW, MORE_RAW: [typeof QUIZ_EPISODES_RAW === 'undefined' ? '' : QUIZ_EPISODES_RAW, typeof QUIZ_CUTAWAYS_RAW === 'undefined' ? '' : QUIZ_CUTAWAYS_RAW, typeof QUIZ_PEOPLE_RAW === 'undefined' ? '' : QUIZ_PEOPLE_RAW].join('\n'),
     CAST: typeof CAST === 'undefined' ? [] : CAST, GAGS_RAW: typeof GAGS_RAW === 'undefined' ? '' : GAGS_RAW, SUMMARIES_RAW: typeof SUMMARIES_RAW === 'undefined' ? '' : SUMMARIES_RAW, CHARACTERS_RAW: typeof CHARACTERS_RAW === 'undefined' ? '' : CHARACTERS_RAW,
     NOTES_RAW: typeof NOTES_RAW === 'undefined' ? '' : NOTES_RAW, LORE_RAW: typeof LORE_RAW === 'undefined' ? '' : LORE_RAW, CUTAWAYS_RAW: typeof CUTAWAYS_RAW === 'undefined' ? '' : CUTAWAYS_RAW, PLACES: typeof PLACES === 'undefined' ? [] : PLACES });
-  const open = () => { if (!bank) { bank = makeBank(data()); session = makeSession(bank, Math.random, rec.seen ||= {}, () => safely('saving', () => play.keep())); } return bank; }; // what has been seen is saved, so the whole set goes round before anything repeats
+  const open = () => { if (!bank) { bank = makeBank(data()); session = makeSession(bank, Math.random, rec.seen ||= {}, () => safely('saving', () => play.keep()), Object.keys(rec.missed)); } return bank; }; // what has been seen is saved, so the whole set goes round before anything repeats
   setTimeout(() => (window.requestIdleCallback || setTimeout)(() => { try { open(); } catch (e) { console.warn('trivia bank failed to build', e); } }), 900); // built in a quiet moment, or at the first question
   let level = Math.max(1, Math.min(5, Math.round(rec.level))), streak = 0, ups = 0, downs = 0;
   const question = (o = {}) => { open(); if (!bank.size) return null; return session.next({ level: o.level ?? level, about: o.about, kind: o.kind, avoid: o.avoid, short: !!(o.short || o.fit === 'gate') }); };
@@ -56,7 +56,7 @@ export const buildTrivia = ctx => {
       if (right) { streak++; rec.right++; t.right++; rec.best = Math.max(rec.best, streak); downs = 0; if (++ups >= 3 && q.level >= level) { ups = 0; level = Math.min(5, level + 1); }
         const m = rec.missed[q.id]; if (m && --m.n <= 0) delete rec.missed[q.id]; }
       else { streak = 0; rec.wrong++; t.wrong++; ups = 0; if (++downs >= 2) { downs = 0; level = Math.max(Math.min(2, level), level - 1); /* misses never drop a player to the Casual questions */ }
-        if (q.id) { session?.miss(q.id); const m = rec.missed[q.id] ||= { n: 0, q: slim(q) }; m.n++; m.q = slim(q); m.t = Date.now();
+        if (q.id) { const m = rec.missed[q.id] ||= { n: 0, q: slim(q) }; m.n++; m.q = slim(q); m.t = Date.now();
           const ids = Object.keys(rec.missed); if (ids.length > 40) { ids.sort((a, b) => rec.missed[a].n - rec.missed[b].n || rec.missed[a].t - rec.missed[b].t); delete rec.missed[ids[0]]; } }
         missed.push({ question: q, picked }); if (missed.length > 60) missed.shift(); }
       rec.level = level;
@@ -90,7 +90,7 @@ export const buildTrivia = ctx => {
   const askCard = (q, o, resolve, parent) => {
     const c = car(), hold = !!c?.freeze && !c.state?.frozen, j = parent || { q, o, resolve, t: 0 }; j.mode = 'card'; j.phase = 'ask'; job = j; if (hold) c.freeze(true);
     const t0 = performance.now(); let result = null;
-    if (!parent) play.emit('question', { id: q.id, level: q.level });
+    if (!parent) { session?.shown(q.id); play.emit('question', { id: q.id, level: q.level }); }
     ui.card.show(q, { title: o.title || 'Pop quiz', tag: streakText(), seconds: o.seconds > 0 && !parent ? o.seconds : 0, next: o.next,
       onPick: i => { result = settle(q, i, j.t + (performance.now() - t0) / 1000, o); chime(result.right); j.phase = 'read'; return { right: result.right, picked: i, note: noteOf(result), head: headOf(result, 'time') }; },
       onClose: () => { if (hold) c.freeze(false); done(j, result || lost(j.t)); } });
@@ -104,7 +104,7 @@ export const buildTrivia = ctx => {
     const spot = !cards && !tooLong && s ? arches.find(s, { at: o.at || null, n: q.options.length, strict: !!o.strict }) : null;
     if (!spot && o.optional) { session?.asked.delete(bank?.byId.get(q.id)?.key); return resolve(lost(0)); } // an offer with nowhere to stand just waits for a better street
     const j = job = { q, o, resolve, t: 0, left: o.seconds > 0 ? o.seconds : 0, phase: 'ask', mode: spot ? 'gates' : 'walk', pin: false, away: 0, last: 1e9, far0: 0 };
-    play.emit('question', { id: q.id, level: q.level });
+    { session?.shown(q.id); play.emit('question', { id: q.id, level: q.level }); }
     if (!spot) { // no room for arches (or the player asked for cards): drive to the spot, then answer on a card
       if (!o.at || dist(o.at) < 16) return askCard(q, o, resolve);
       ui.banner.show(q, { title: o.title || 'Pop quiz', streak: streakText(), timed: j.left > 0, how: 'Drive to the marker to answer.' }); return;
