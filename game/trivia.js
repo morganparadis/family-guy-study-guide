@@ -39,7 +39,7 @@ export const buildTrivia = ctx => {
     NOTES_RAW: typeof NOTES_RAW === 'undefined' ? '' : NOTES_RAW, LORE_RAW: typeof LORE_RAW === 'undefined' ? '' : LORE_RAW, CUTAWAYS_RAW: typeof CUTAWAYS_RAW === 'undefined' ? '' : CUTAWAYS_RAW, PLACES: typeof PLACES === 'undefined' ? [] : PLACES });
   const open = () => { if (!bank) { bank = makeBank(data()); session = makeSession(bank, Math.random, rec.seen ||= {}, () => safely('saving', () => play.keep()), Object.keys(rec.missed)); } return bank; }; // what has been seen is saved, so the whole set goes round before anything repeats
   setTimeout(() => (window.requestIdleCallback || setTimeout)(() => { try { open(); } catch (e) { console.warn('trivia bank failed to build', e); } }), 900); // built in a quiet moment, or at the first question
-  let level = Math.max(1, Math.min(5, Math.round(rec.level))), streak = 0, ups = 0, downs = 0;
+  let level = Math.max(2, Math.min(5, Math.round(rec.level))), streak = 0, ups = 0, downs = 0;
   const question = (o = {}) => { open(); if (!bank.size) return null; return session.next({ level: o.level ?? level, about: o.about, kind: o.kind, avoid: o.avoid, short: !!(o.short || o.fit === 'gate') }); };
 
   // ---- the study record ----
@@ -55,7 +55,7 @@ export const buildTrivia = ctx => {
       const t = rec.topics[q.topic || 'Other'] ||= { right: 0, wrong: 0 };
       if (right) { streak++; rec.right++; t.right++; rec.best = Math.max(rec.best, streak); downs = 0; if (++ups >= 3 && q.level >= level) { ups = 0; level = Math.min(5, level + 1); }
         const m = rec.missed[q.id]; if (m && --m.n <= 0) delete rec.missed[q.id]; }
-      else { streak = 0; rec.wrong++; t.wrong++; ups = 0; if (++downs >= 2) { downs = 0; level = Math.max(Math.min(2, level), level - 1); /* misses never drop a player to the Casual questions */ }
+      else { streak = 0; rec.wrong++; t.wrong++; ups = 0; if (++downs >= 2) { downs = 0; level = Math.max(2, level - 1); }
         if (q.id) { const m = rec.missed[q.id] ||= { n: 0, q: slim(q) }; m.n++; m.q = slim(q); m.t = Date.now();
           const ids = Object.keys(rec.missed); if (ids.length > 40) { ids.sort((a, b) => rec.missed[a].n - rec.missed[b].n || rec.missed[a].t - rec.missed[b].t); delete rec.missed[ids[0]]; } }
         missed.push({ question: q, picked }); if (missed.length > 60) missed.shift(); }
@@ -158,7 +158,7 @@ export const buildTrivia = ctx => {
     update, question, gates, card, reveal, record, cancel: drop,
     daily: (date = play.day(), n = 10) => dailySet(open(), date, n, true),
     get streak() { return streak; }, get multiplier() { return multiplierOf(streak); },
-    get level() { return level; }, set level(v) { level = Math.max(1, Math.min(5, Math.round(+v || 1))); rec.level = level; ups = downs = 0; },
+    get level() { return level; }, set level(v) { level = Math.max(2, Math.min(5, Math.round(+v || 2))); rec.level = level; ups = downs = 0; },
     stats, missed, mostMissed: (n = 12) => Object.values(rec.missed).map(m => ({ question: m.q, count: m.n })).sort((a, b) => b.count - a.count).slice(0, n),
     get busy() { return !!job || ui.card.open; }, get cardOpen() { return ui.card.open; }, get asking() { return ui.card.open; }, get reading() { return !!job && job.phase === 'read'; }, get active() { return job ? job.q : null; },
     get zones() { return arches.zones; }, get bank() { return open(); }, levels: LEVELS, arches, ui,

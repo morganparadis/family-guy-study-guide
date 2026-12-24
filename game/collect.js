@@ -165,7 +165,7 @@ export const buildCollect = ctx => {
   const findStops = () => { if (stopList) return stopList; stopList = [];
     for (const r of net.roads) for (let s = 30; s < r.len - 30; s += 28) { const p = net.at(r, s); if (p.x > TOWN.x0 + 40 && p.x < TOWN.x1 - 40 && p.z > TOWN.z0 + 40 && p.z < TOWN.z1 - 40 && canReach(p.x, p.z) && (net.nearest(p.x, p.z, r)?.d ?? 99) > 22) stopList.push({ x: p.x, z: p.z, tx: p.tx, tz: p.tz, hw: r.hw, name: r.name }); }
     return stopList; };
-  const LEVELS = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5];
+  const LEVELS = [2, 2, 3, 3, 3, 4, 4, 4, 5, 5];
   // The course for a date: ten stops, each a fair drive from the one before. Nothing here depends on the player.
   const dailyCourse = day => {
     const rnd = ctx.random(hash('course ' + day)), course = [], stops = findStops(); let x = world.spawn.x, z = world.spawn.z;

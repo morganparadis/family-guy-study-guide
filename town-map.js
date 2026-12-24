@@ -113,7 +113,7 @@ const drawTown = (() => {
     const list = [...places.values()].sort((a, b) => SPOT[a.slug][1] - SPOT[b.slug][1]), road = n => city.roads.find(x => x.name === n).d;
     const street = (name, id, at) => `<path id="${id}" d="${road(name)}" fill="none" stroke="none"/><text class="tm-street" dy="4"><textPath href="#${id}" startOffset="${at}">${name}</textPath></text>`;
     root.innerHTML = `<div class="top"><h1>The town of Quahog</h1><div class="tm-tools"><label>Measure distances from<select id="tm-home">${[...places.values()].sort((a, b) => a.name.localeCompare(b.name)).map(x => `<option value="${x.slug}"${x.slug === home ? ' selected' : ''}>${app.esc(x.name)}</option>`).join('')}</select></label><div class="tm-jump" role="group" aria-label="Go to an area">${Object.entries(JUMP).map(([k, [n]]) => `<button class="btn" data-jump="${k}">${n}</button>`).join('')}</div></div></div>
-      <div class="tm-city" tabindex="0" role="region" aria-label="Map of Quahog. Drag to move, or use the arrow keys. Plus and minus zoom."><svg role="group" aria-label="${places.size} places in Quahog"><g stroke="#16161d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><g aria-hidden="true">${city.ground}
+      <div class="tm-city" tabindex="0" role="region" aria-label="Map of Quahog. Drag to move, or use the arrow keys. The mouse wheel, plus, and minus zoom."><svg role="group" aria-label="${places.size} places in Quahog"><g stroke="#16161d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><g aria-hidden="true">${city.ground}
         ${street('Spooner Street', 'tm-spooner', '6%')}${street('McFar Lane', 'tm-macfar', '30%')}${street('Hillside Dr.', 'tm-hillside', '14%')}${street('Westwood Tr.', 'tm-westwood', '60%')}${street('Forker Lane', 'tm-forker', '12%')}<g class="tm-area"><text x="2960" y="1240">The bay</text><text x="705" y="600">Lake Quahog</text></g><g class="tm-exit" transform="translate(1310 60)"><g>${r(-88, -24, 176, 44, '#17632c')}<text y="6">Providence ▴</text></g></g><path class="tm-route" fill="none"/></g>${list.map(building).join('')}</g></svg>
         <div class="tm-zoom"><button data-zoom="1.5" aria-label="Zoom in">+</button><button data-zoom="0.667" aria-label="Zoom out">−</button></div><div class="tm-scale" aria-hidden="true"><b></b><i></i></div><div class="tm-north" aria-hidden="true"><i></i>N</div><div class="tm-tip" hidden></div></div>
       <div class="body"><h2>All ${places.size} places</h2><p class="tm-far"></p><ul class="tm-list"></ul>
@@ -122,10 +122,10 @@ const drawTown = (() => {
   };
 
   // ---- moving around ----
-  let pane, svg, move = 0;
+  let pane, svg, move = 0, due = 0;
   const limits = () => { const a = pane.clientWidth / pane.clientHeight; return { a, max: Math.min(city.W, city.H * a), min: 330 * Math.min(1, pane.clientWidth / 700) }; };
   const look = c => {
-    const { a, max, min } = limits(), w = Math.max(min, Math.min(max, c.w)), h = w / a, x = Math.max(0, Math.min(city.W - w, c.cx - w / 2)), y = Math.max(0, Math.min(city.H - h, c.cy - h / 2));
+    const { a, max, min } = limits(), w = Math.max(min, Math.min(max, c.w)), h = w / a, mx = Math.min(300, w * .12), my = mx / a, x = Math.max(-mx, Math.min(city.W - w + mx, c.cx - w / 2)), y = Math.max(-my, Math.min(city.H - h + my, c.cy - h / 2)); // a little room past the edge, so even the whole town can be pulled around
     cam = { cx: x + w / 2, cy: y + h / 2, w }; const k = pane.clientWidth / w, s = (pane.clientWidth < 700 ? 13 : 15) / 21 / k;
     svg.setAttribute('viewBox', `${x} ${y} ${w} ${h}`); svg.style.setProperty('--s', s); svg.style.setProperty('--px', 1 / k); pane.classList.toggle('close', k > .85);
     const kept = []; for (const slug of FIRST) { // hide signs that would sit on top of a more important one
@@ -135,6 +135,7 @@ const drawTown = (() => {
     const mile = [2, 1, .5, .25, .1].find(m => m * city.MILE * k < 190) || .1; pane.querySelector('.tm-scale b').textContent = { 2: '2 miles', 1: '1 mile', .5: 'Half a mile', .25: 'Quarter mile', .1: '500 feet' }[mile];
     pane.querySelector('.tm-scale i').style.width = (mile === .1 ? 500 / 5280 : mile) * city.MILE * k + 'px';
   };
+  const soon = c => { cam = c; due ||= requestAnimationFrame(() => { due = 0; if (pane?.isConnected) look(cam); }); }; // one redraw a frame, however fast the pointer moves
   const fly = c => {
     hide(); cancelAnimationFrame(move); if (app.calm.matches) return look(c);
     const { max, min } = limits(), a = cam, b = { ...c, w: Math.max(min, Math.min(max, c.w)) }, t0 = performance.now();
@@ -142,17 +143,19 @@ const drawTown = (() => {
   };
   const zoom = (by, px = pane.clientWidth / 2, py = pane.clientHeight / 2, now) => { // keeps the spot under the pointer in place
     const { max, min } = limits(), w = Math.max(min, Math.min(max, cam.w / by)), k = cam.w / pane.clientWidth, dx = (px - pane.clientWidth / 2) * k, dy = (py - pane.clientHeight / 2) * k, f = 1 - w / cam.w;
-    (now ? look : fly)({ cx: cam.cx + dx * f, cy: cam.cy + dy * f, w });
+    if (now) { hide(); cancelAnimationFrame(move); }
+    (now ? soon : fly)({ cx: cam.cx + dx * f, cy: cam.cy + dy * f, w });
   };
   const at = e => { const b = pane.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+  let rolled = -1e9; addEventListener('scroll', () => { rolled = performance.now(); }, { passive: true });
   const watchMap = el => {
     pane = el; svg = el.querySelector('svg'); const down = new Map(); let gone = 0, gap = 0;
-    look(cam || (pane.clientWidth < 700 ? { cx: 2300, cy: 1300, w: 900 } : { cx: 1600, cy: 1080, w: 9999 }));
+    look(cam || (pane.clientWidth < 700 ? { cx: 2300, cy: 1300, w: 900 } : { cx: 1500, cy: 1130, w: 2300 }));
     new ResizeObserver(() => { if (el.isConnected && el.clientWidth) { hide(); look(cam); } }).observe(el);
     svg.addEventListener('pointerdown', e => { if (e.button) return; if (!down.size) gone = 0; down.set(e.pointerId, at(e)); gap = 0; });
     svg.addEventListener('pointermove', e => {
       const was = down.get(e.pointerId); if (!was) return; const now = at(e), k = cam.w / pane.clientWidth;
-      if (down.size === 1) { gone += Math.hypot(now[0] - was[0], now[1] - was[1]); if (gone > 6 && !svg.hasPointerCapture(e.pointerId)) { svg.setPointerCapture(e.pointerId); el.classList.add('held'); hide(); } if (gone > 6) { cancelAnimationFrame(move); look({ ...cam, cx: cam.cx - (now[0] - was[0]) * k, cy: cam.cy - (now[1] - was[1]) * k }); } down.set(e.pointerId, now); }
+      if (down.size === 1) { gone += Math.hypot(now[0] - was[0], now[1] - was[1]); if (gone > 6 && !svg.hasPointerCapture(e.pointerId)) { svg.setPointerCapture(e.pointerId); el.classList.add('held'); hide(); } if (gone > 6) { cancelAnimationFrame(move); soon({ ...cam, cx: cam.cx - (now[0] - was[0]) * k, cy: cam.cy - (now[1] - was[1]) * k }); } down.set(e.pointerId, now); }
       else { down.set(e.pointerId, now); const [a, b] = [...down.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (gap) zoom(d / gap, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, true); gap = d; gone = 99; }
     });
     const up = e => { down.delete(e.pointerId); gap = 0; if (!down.size) el.classList.remove('held'); };
@@ -160,7 +163,11 @@ const drawTown = (() => {
     svg.addEventListener('click', e => { if (gone > 6) { e.preventDefault(); e.stopPropagation(); } }, true);
     svg.addEventListener('dragstart', e => e.preventDefault());
     svg.addEventListener('dblclick', e => { if (!e.target.closest('.tm-b')) zoom(1.8, ...at(e)); });
-    el.addEventListener('wheel', e => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); zoom(Math.exp(-e.deltaY / 240), ...at(e), true); }, { passive: false });
+    // The wheel zooms. Once the whole town shows, scrolling down moves the page again, and a page already on the move is not caught by the map.
+    el.addEventListener('wheel', e => {
+      const pinch = e.ctrlKey || e.metaKey, d = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 400 : 1); if (!pinch && (Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.timeStamp - rolled < 200 || (d > 0 && cam.w >= limits().max - 1))) return;
+      e.preventDefault(); zoom(Math.exp(-Math.max(-120, Math.min(120, d)) / (pinch && Math.abs(d) < 40 ? 90 : 420)), ...at(e), true);
+    }, { passive: false });
     el.addEventListener('keydown', e => {
       const n = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (n) { e.preventDefault(); fly({ ...cam, cx: cam.cx + n[0] * cam.w / 5, cy: cam.cy + n[1] * cam.w / 7 }); } else if (e.key === '+' || e.key === '=') zoom(1.5); else if (e.key === '-') zoom(.667);

@@ -1,10 +1,10 @@
-// The question bank. The game asks only the hand-written questions in data/facts.js (FACTS_RAW, levels 1 to 3),
+// The question bank. The game asks only the hand-written questions in data/facts.js (FACTS_RAW, levels 2 and 3),
 // data/hard.js (HARD_RAW, levels 4 and 5), and data/quiz-*.js (MORE_RAW, all levels): question | right answer~other spellings | wrong; wrong; wrong | level | detail.
 // Nothing is generated here. This file reads those two lists as they are when the game starts, works out what
 // each question is about (characters, seasons, episodes, places), and picks which one to ask next.
 // Plain math and strings, so it also runs in Node for checking.
 export const Q_MAX = 92, OPT_MAX = 28;   // what fits on the arches: question and answer lengths
-export const LEVELS = { 1: 'Casual viewer', 2: 'Regular', 3: 'Superfan', 4: 'Obsessed', 5: 'Freakin\' impossible' };
+export const LEVELS = { 2: 'Regular', 3: 'Superfan', 4: 'Obsessed', 5: 'Freakin\' impossible' };
 const norm = s => { s = String(s).toLowerCase(); if (/[^\x00-\x7f]/.test(s)) s = s.normalize('NFD').replace(/[\u0300-\u036f\u2019]/g, ''); return s.includes("'") ? s.replace(/'/g, '') : s; };
 const flat = s => norm(s).replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim();
 const dot = s => /[.!?]["')]?$/.test(s) ? s : s + '.';
@@ -75,7 +75,7 @@ export const makeSession = (bank, rnd = Math.random, seen = {}, saved = () => {}
     shown(id) { const it = bank.byId.get(id); if (it && !now.has(id)) mark(it); const i = missed.findIndex(m => m.id === id); if (i >= 0) missed.splice(i, 1); }, // asked some other way, such as the daily run
     next(opts = {}) {
       if (!bank.items.length) return null;
-      const level = Math.max(1, Math.min(5, Math.round(+opts.level || 2))), avoid = new Set(opts.avoid ? [...opts.avoid] : []);
+      const level = Math.max(2, Math.min(5, Math.round(+opts.level || 2))), avoid = new Set(opts.avoid ? [...opts.avoid] : []);
       const kinds = opts.kind ? [].concat(opts.kind).map(k => String(k).toLowerCase()) : null, wantPlace = !!kinds && kinds.some(k => PLACE_KINDS.includes(k)), topics = kinds ? kinds.filter(k => bank.topics.some(t => t.toLowerCase() === k)) : [];
       const ak = bank.aboutKind(opts.about), byAbout = !!ak && ak !== 'none', narrow = byAbout || wantPlace || topics.length > 0;
       const onTopic = it => (!byAbout || bank.isAbout(it, String(opts.about))) && (wantPlace ? it.topic === 'Places' : !topics.length || topics.includes(it.topic.toLowerCase()));
@@ -101,10 +101,10 @@ export const makeSession = (bank, rnd = Math.random, seen = {}, saved = () => {}
   };
 };
 
-// the same questions for everybody on one date, with the levels spread evenly from 1 up to 5
+// the same questions for everybody on one date, with the levels spread evenly from 2 up to 5
 export const dailySet = (bank, date, n = 10, short = true) => {
   const rnd = seeded(hash('daily ' + date)), out = [], used = new Set();
-  for (let i = 0; i < n; i++) { const level = 1 + Math.floor(i * 5 / n); let got = null;
+  for (let i = 0; i < n; i++) { const level = 2 + Math.floor(i * 4 / n); let got = null;
     for (const wantShort of short ? [true, false] : [false]) { for (let far = 0; far < 5 && !got; far++) { const list = shuffle(bank.items.filter(it => Math.abs(it.level - level) === far && !used.has(it.id) && (!wantShort || it.short)), rnd); if (list.length) got = list[0]; } if (got) break; }
     if (!got) break; used.add(got.id); out.push(bank.make(got, rnd)); }
   return out;

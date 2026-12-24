@@ -16,7 +16,7 @@ const fgScores = (() => {
       if (!r.ok) throw new Error('scores ' + r.status); return await r.json();
     } finally { clearTimeout(t); }
   };
-  const BOARDS = { 'trivia-1': 'Casual viewer', 'trivia-2': 'Regular', 'trivia-3': 'Superfan', 'trivia-4': 'Obsessed', 'trivia-5': 'Freakin\' impossible', drive: 'Daily drive', fake: 'Real or Fake' };
+  const BOARDS = { 'trivia-2': 'Regular', 'trivia-3': 'Superfan', 'trivia-4': 'Obsessed', 'trivia-5': 'Freakin\' impossible', drive: 'Daily drive', fake: 'Real or Fake' };
   const WHY = { name: 'Pick another name. Use up to 20 letters, numbers, and spaces, and keep it clean.', busy: 'That is a lot of scores at once. Try again in an hour.', score: 'That score could not be saved.' };
   const clean = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u2018\u2019]/g, "'").replace(/\s+/g, ' ').trim().slice(0, 20);
   const line = (b, x) => b === 'fake' ? `${x.score} in a row` : `${x.score} of ${x.total}${x.secs == null ? '' : ' in ' + clock(+x.secs)}`;
