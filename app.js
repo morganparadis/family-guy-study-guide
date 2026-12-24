@@ -159,8 +159,10 @@ store.board ??= Object.entries(store.best).map(([k, right]) => { const [level, l
 const RANGE = r => r ? 'Seasons ' + r.replace('-', ' to ') : 'All seasons';
 const ranked = level => store.board.filter(x => x.level === level).sort((a, b) => b.right / b.of - a.right / a.of || b.of - a.of).slice(0, 10);
 const drawBoard = mark => {
-  const on = store.boardLevel || store.level, top = ranked(on);
-  return `<section class="card board"><h3>Leaderboard</h3><p>Scores from this browser. Pass the device around.</p><div class="tabs">${Object.entries(LEVELS).map(([v, t]) => `<button data-board="${v}" aria-pressed="${v === on}">${t}</button>`).join('')}</div>${top.length ? `<ol>${top.map(x => `<li${x === mark ? ' class="now"' : ''}><b>${esc(x.name || 'No name')}</b><span>${x.right} of ${x.of}</span><small>${RANGE(x.range)}${x.day ? ', ' + esc(x.day) : ''}</small></li>`).join('')}</ol>` : '<p><b>Nobody yet.</b> Finish a quiz at this level to take the top spot.</p>'}</section>`;
+  const on = store.boardLevel || store.level, top = ranked(on), span = fgScores.on ? store.boardSpan || 'week' : 'here';
+  const spans = fgScores.on ? `<div class="tabs">${[['week', 'This week'], ['all', 'All time'], ['here', 'This device']].map(([v, t]) => `<button data-span="${v}" aria-pressed="${v === span}">${t}</button>`).join('')}</div>` : '';
+  if (span !== 'here') setTimeout(() => { const el = document.querySelector('#trivia [data-shared]'); if (el) fgScores.list(el, el.dataset.shared, span === 'week'); });
+  return `<section class="card board"><h3>Leaderboard</h3>${span === 'here' ? '<p>Scores from this browser. Pass the device around.</p>' : ''}<div class="tabs">${Object.entries(LEVELS).map(([v, t]) => `<button data-board="${v}" aria-pressed="${v === on}">${t}</button>`).join('')}</div>${spans}${span !== 'here' ? `<div data-shared="trivia-${on}"></div>` : top.length ? `<ol>${top.map(x => `<li${x === mark ? ' class="now"' : ''}><b>${esc(x.name || 'No name')}</b><span>${x.right} of ${x.of}</span><small>${RANGE(x.range)}${x.day ? ', ' + esc(x.day) : ''}</small></li>`).join('')}</ol>` : '<p><b>Nobody yet.</b> Finish a quiz at this level to take the top spot.</p>'}</section>`;
 };
 const SITE = 'https://familyguystudyguide.com/';
 const brag = z => `I got ${z.right} out of ${z.qs.length} on ${LEVELS[z.key.split('/')[0]]} level Family Guy trivia. Beat that.`;
@@ -182,6 +184,9 @@ const epQuiz = ep => {
 };
 const canQuiz = ep => ep.cuts.length + ep.refs.length > 4;
 const startEp = code => { const ep = byCode(code); store.quiz = { ep: code, qs: epQuiz(ep), i: 0, pick: null, right: 0, miss: [], key: 'ep/' + code }; save(); if (location.hash === '#trivia') drawTrivia(); else location.hash = 'trivia'; };
+// The shared board takes full rounds only, and leaves out answers the player waved through as right.
+const canPost = z => fgScores.on && !z.posted && [10, 20, 40].includes(z.qs.length) && z.right - (z.waved || 0) > 0;
+const nameIt = nick => { store.nick = nick; const x = store.board.find(x => x.id === store.quiz?.id); if (x) x.name = nick; save(); };
 const drawTrivia = () => {
   const z = store.quiz, el = $('trivia');
   if (!z) {
@@ -201,9 +206,11 @@ const drawTrivia = () => {
     <div class="row"><button class="btn go" data-epquiz="${z.ep}">Try it again</button><a class="btn" href="${epHref(ep)}">Back to the episode</a><button class="btn" id="setup">Main trivia</button></div>`; return;
   }
   if (z.i >= z.qs.length) {
-    el.innerHTML = `<h2>You got ${z.right} out of ${z.qs.length}</h2><p>${z.record ? 'That is your best score at these settings.' : `Your best at these settings is ${store.best[z.key]}.`}</p>
+    el.innerHTML = `<h2>You got ${z.right} out of ${z.qs.length}</h2><p>${z.record ? 'That is your best score at these settings.' : `Your best at these settings is ${store.best[z.key]}.`}</p>${canPost(z) ? '<div id="post"></div>' : ''}
     ${z.miss.length ? `<div class="card"><h3 style="margin:0">Worth another look</h3><ul class="miss">${z.miss.map(m => `<li>${esc(m.q)}<br><b>${esc(m.a)}</b></li>`).join('')}</ul></div>` : ''}
-    <div class="row"><button class="btn go" id="start">Play again</button><button class="btn" id="setup">Change settings</button></div>${shareRow(z)}<form class="type" id="sign"><label for="nick">Name for the leaderboard</label><div class="field"><input id="nick" type="text" maxlength="20" autocomplete="off" value="${esc(store.nick || '')}"><button class="btn go">Save</button></div></form>${drawBoard(store.board.find(x => x.id === z.id))}`; return;
+    <div class="row"><button class="btn go" id="start">Play again</button><button class="btn" id="setup">Change settings</button></div>${shareRow(z)}<form class="type" id="sign"${canPost(z) || z.posted ? ' hidden' : ''}><label for="nick">Name for the leaderboard</label><div class="field"><input id="nick" type="text" maxlength="20" autocomplete="off" value="${esc(store.nick || '')}"><button class="btn go">Save</button></div></form>${drawBoard(store.board.find(x => x.id === z.id))}`;
+    if (canPost(z)) { const [level, , seasons] = z.key.split('/'); fgScores.sign($('post'), { board: 'trivia-' + level, score: z.right - (z.waved || 0), total: z.qs.length, seasons }, { name: store.nick, onName: nameIt, onDone: () => { z.posted = true; store.boardSpan = 'week'; save(); if (store.quiz === z && view === 'trivia') drawTrivia(); } }); }
+    return;
   }
   const q = z.qs[z.i], done = z.pick !== null;
   el.innerHTML = `<div class="row" style="justify-content:space-between"><b>${z.ep ? esc(byCode(z.ep).title) + ': question' : 'Question'} ${z.i + 1} of ${z.qs.length}</b><b>${z.right} right</b></div><div class="bar"><i style="width:${(z.i + done) / z.qs.length * 100}%"></i></div>
@@ -212,13 +219,13 @@ const drawTrivia = () => {
 };
 const answer = i => { const z = store.quiz, q = z.qs[z.i]; if (z.pick !== null || !q.opts?.[i]) return; z.pick = i; if (q.opts[i] === q.a) z.right++; else z.miss.push({ q: q.q, a: q.a }); save(); drawTrivia(); $('next').focus({ preventScroll: true }); };
 const guess = text => { const z = store.quiz, q = z.qs[z.i]; if (z.pick !== null) return; z.pick = { text, ok: matches(q, text) }; if (z.pick.ok) z.right++; else z.miss.push({ q: q.q, a: q.a }); save(); drawTrivia(); $('next').focus({ preventScroll: true }); };
-const countIt = () => { const z = store.quiz; z.pick.ok = true; z.right++; z.miss.pop(); save(); drawTrivia(); $('next').focus({ preventScroll: true }); };
+const countIt = () => { const z = store.quiz; z.pick.ok = true; z.right++; z.waved = (z.waved || 0) + 1; z.miss.pop(); save(); drawTrivia(); $('next').focus({ preventScroll: true }); };
 const advance = () => { const z = store.quiz; z.i++; z.pick = null; if (z.i >= z.qs.length && !z.ep) { const b = store.best[z.key]; z.record = b == null || z.right > b; if (z.record) store.best[z.key] = z.right; const [level, , range] = z.key.split('/'); z.id = Date.now(); store.boardLevel = level; store.board.push({ id: z.id, name: store.nick || '', right: z.right, of: z.qs.length, level, range, day: new Date().toLocaleDateString('en-US') }); store.board = Object.keys(LEVELS).flatMap(l => ranked(l)); } save(); drawTrivia(); $('v-trivia').scrollIntoView(); $('guess')?.focus({ preventScroll: true }); };
 $('trivia').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.board) { store.boardLevel = b.dataset.board; save(); drawTrivia(); document.querySelector(`[data-board="${b.dataset.board}"]`)?.focus({ preventScroll: true }); } else if (b.id === 'share') navigator.share({ text: brag(store.quiz), url: SITE }).catch(() => {}); else if (b.id === 'copy') navigator.clipboard.writeText(brag(store.quiz) + ' ' + SITE).then(() => { $('shared').textContent = 'Copied. Paste it anywhere.'; }, () => { $('shared').textContent = brag(store.quiz) + ' ' + SITE; }); else if (b.dataset.i) answer(+b.dataset.i); else if (b.id === 'start') start(); else if (b.id === 'next') advance(); else if (b.id === 'skip') guess(''); else if (b.id === 'countit') countIt(); else if (b.id === 'setup') { store.quiz = null; save(); drawTrivia(); }
+  if (b.dataset.span) { store.boardSpan = b.dataset.span; save(); drawTrivia(); document.querySelector(`[data-span="${b.dataset.span}"]`)?.focus({ preventScroll: true }); } else if (b.dataset.board) { store.boardLevel = b.dataset.board; save(); drawTrivia(); document.querySelector(`[data-board="${b.dataset.board}"]`)?.focus({ preventScroll: true }); } else if (b.id === 'share') navigator.share({ text: brag(store.quiz), url: SITE }).catch(() => {}); else if (b.id === 'copy') navigator.clipboard.writeText(brag(store.quiz) + ' ' + SITE).then(() => { $('shared').textContent = 'Copied. Paste it anywhere.'; }, () => { $('shared').textContent = brag(store.quiz) + ' ' + SITE; }); else if (b.dataset.i) answer(+b.dataset.i); else if (b.id === 'start') start(); else if (b.id === 'next') advance(); else if (b.id === 'skip') guess(''); else if (b.id === 'countit') countIt(); else if (b.id === 'setup') { store.quiz = null; save(); drawTrivia(); }
 });
-$('trivia').addEventListener('submit', e => { e.preventDefault(); if (e.target.id === 'sign') { store.nick = $('nick').value.trim().slice(0, 20); const x = store.board.find(x => x.id === store.quiz.id); if (x) x.name = store.nick; save(); drawTrivia(); return; } const t = $('guess').value.trim(); if (t) guess(t); else $('guess').focus(); });
+$('trivia').addEventListener('submit', e => { e.preventDefault(); if (e.target.id === 'sign') { nameIt($('nick').value.trim().slice(0, 20)); drawTrivia(); return; } const t = $('guess').value.trim(); if (t) guess(t); else $('guess').focus(); });
 $('trivia').addEventListener('change', e => { const k = { 't-level': 'level', 't-len': 'len', 't-range': 'range' }[e.target.id]; if (k) { store[k] = e.target.value; save(); drawTrivia(); $(e.target.id).focus(); } });
 
 // ---- cutaways, lore, and characters ----
@@ -653,9 +660,10 @@ $('wall').innerHTML = [...hung.slice(0, 5), ...shuffle([...regulars, ...others])
 
 // ---- routing and keys ----
 const kit = { byCode, epHref, cutHref, code, esc, plural, still, scene, faceOf, people, person, play, shotFor, calm };
-const views = { explore: drawResults, fake: () => drawFake({ ...kit, cuts, shuffle, cutHref, tube, videosIn }), story: id => drawStory(id, kit), cutaways: drawCuts, cut: drawCut, refs: drawRefs, episodes: drawEps, ep: drawEp, characters: drawPeople, who: drawWho, map: slug => drawPeopleMap(slug, { people, person, eps, byCode, epHref, code, esc, plural, faceOf, calm }), town: (slug, room) => drawTown(slug, room, { byCode, epHref, cutHref, code, esc, plural, still, reel, run, scene, longList, calm }), lore: drawLore, gags: drawGags, cast: drawCast, trivia: drawTrivia, cards: drawCards };
+const views = { explore: drawResults, fake: () => drawFake({ ...kit, cuts, shuffle, cutHref, tube, videosIn }), story: id => drawStory(id, kit), cutaways: drawCuts, cut: drawCut, refs: drawRefs, episodes: drawEps, ep: drawEp, characters: drawPeople, who: drawWho, map: slug => drawPeopleMap(slug, { people, person, eps, byCode, epHref, code, esc, plural, faceOf, calm }), town: (slug, room) => drawTown(slug, room, { byCode, epHref, cutHref, code, esc, plural, still, reel, run, scene, longList, calm }), lore: drawLore, gags: drawGags, cast: drawCast, trivia: drawTrivia, cards: drawCards, ...(fgScores.on ? { scores: () => fgScores.page($('scores')) } : {}) };
 const UNDER = { cut: 'cutaways', ep: 'episodes', who: 'characters', cast: 'characters' }; // which menu item each inner page lights up
-const NAMES = { story: 'Storylines', cutaways: 'Cutaways', refs: 'References', episodes: 'Episodes', characters: 'Characters', map: 'Character map', town: 'Map of Quahog', lore: 'Deep lore', gags: 'Gag map', cast: 'Voice cast', trivia: 'Trivia', fake: 'Real or Fake Cutaway', cards: 'Flashcards' };
+const NAMES = { story: 'Storylines', cutaways: 'Cutaways', refs: 'References', episodes: 'Episodes', characters: 'Characters', map: 'Character map', town: 'Map of Quahog', lore: 'Deep lore', gags: 'Gag map', cast: 'Voice cast', trivia: 'Trivia', fake: 'Real or Fake Cutaway', scores: 'Leaderboard', cards: 'Flashcards' };
+if (!fgScores.on) document.querySelectorAll('[href="#scores"]').forEach(a => a.remove());
 // ---- header menus: one open at a time ----
 const menus = [...document.querySelectorAll('.menu > button')];
 const shut = (but = null) => menus.forEach(b => { if (b !== but) { b.setAttribute('aria-expanded', 'false'); b.nextElementSibling.hidden = true; } });

@@ -194,3 +194,4 @@ body.dx-open .hud,body.dx-open .drive{visibility:hidden}
 .dx .dxm-list .btn:focus-visible,.dx.keys .dxm-list .btn:focus{outline-offset:-4px}
 @media (max-width:700px){.on-map .dx-body{grid-template:minmax(0,1fr) 34%/minmax(0,1fr)}.dxm-list{border-left:0;border-top:4px solid var(--k)}.dxm-key{padding:6px 12px!important}}
 @media (max-height:480px) and (min-width:560px){.on-map .dx-body{grid-template:minmax(0,1fr)/minmax(0,1fr) 220px}.dxm-list{border-top:0;border-left:4px solid var(--k)}.dxm-card>p:not(.meta){display:none}}
+.dx .sg{display:grid;gap:6px;max-width:460px;margin:8px auto}.dx .sg .field{display:flex}.dx .sg input{flex:1;min-width:0;min-height:50px;padding:8px 12px;border:3px solid var(--k);border-right:0;font:inherit;font-weight:600;background:#fff;color:var(--k)}.dx .sg label{font-weight:800}.dx .sg p{margin:0}.dx-sign{text-align:center}
