@@ -258,7 +258,9 @@ ${done ? `<p class="note" role="status"><b>${d.picked === q.answer ? 'Right!' : 
     const left = (ctx.car?.cars || []).filter(c => !save.cars.includes(c.id)).map(c => { const rule = GARAGE[c.id] || FALL, have = Math.min(rule.right, rightAt(rule.level)); return { c, rule, have, ready: have >= rule.right }; }).sort((a, b) => a.rule.price - b.rule.price);
     return left.find(x => x.ready && save.coins >= x.rule.price) || left[0] || null;
   };
-  const goal = doc.createElement('button'); goal.type = 'button'; goal.className = 'goal'; goal.hidden = true; hud.el.append(goal);
+  const goal = doc.createElement('button'); goal.type = 'button'; goal.className = 'goal';
+  const quest = doc.createElement('button'); quest.type = 'button'; quest.className = 'goal quest'; // the next mission: what it is, how far, and how many are done
+  const goals = doc.createElement('div'); goals.className = 'goals'; goals.hidden = true; goals.append(goal, quest); hud.el.append(goals);
   let goalKey = '', readyFor = null, goalT = 0;
   const drawGoal = () => {
     const x = nextCar(); goal.classList.toggle('done', !x);
@@ -272,10 +274,20 @@ ${done ? `<p class="note" role="status"><b>${d.picked === q.answer ? 'Right!' : 
   };
   const toGarage = () => { if (stack.length || play.busy || ctx.trivia?.asking || ctx.trivia?.busy) return; const x = nextCar(); hud.setPaused(true); if (!stack.length) open('pause'); open('garage', { id: x?.c.id }); };
   goal.addEventListener('click', toGarage);
+  let questKey = '';
+  const drawQuest = () => {
+    const all = missions(), done = medals(), next = all.find(m => !m.locked && !(m.medal > 0)), s = next && ctx.missions.spots?.find(o => o.m.id === next.id), car = ctx.car?.state;
+    quest.hidden = !all.length; if (!all.length) return;
+    const far = s && car ? Math.round(Math.hypot(s.x - car.x, s.z - car.z) / 10) * 10 : 0, key = [next?.id, done, far].join(); if (key === questKey) return; questKey = key;
+    quest.classList.toggle('done', !next);
+    quest.innerHTML = next ? `<b>Next mission: ${esc(next.title)}</b><span class="gl"><span>${done} of ${all.length} done</span><span>\u2605 ${num(far)} m</span></span>` : '<b>Every mission is done</b>';
+    quest.setAttribute('aria-label', next ? `Next mission: ${next.title}, ${far} meters away, at the star on the map. ${done} of ${all.length} missions done. Open the mission list` : 'Every mission is done. Open the mission list');
+  };
+  quest.addEventListener('click', () => { if (stack.length || play.busy || ctx.trivia?.asking || ctx.trivia?.busy) return; hud.setPaused(true); if (!stack.length) open('pause'); open('missions'); });
   addEventListener('keydown', e => { if (e.code !== 'KeyG' || e.repeat || e.ctrlKey || e.metaKey || e.altKey || stack.length) return; toGarage(); });
   play.on('coins', d => { if (d?.n > 0 && !save.options.coinTip && !play.busy && !stack.length) { save.options.coinTip = true; play.keep(); hud.message('Coins buy new cars!', 3200); } });
   const tall = matchMedia('(orientation:portrait) and (max-width:700px)');
-  const tickGoal = () => { const hide = !!(play.busy || stack.length || (tall.matches && ctx.trivia?.busy)); if (goal.hidden !== hide) goal.hidden = hide; if (!hide && --goalT <= 0) { goalT = 15; drawGoal(); } };
+  const tickGoal = () => { const hide = !!(play.busy || stack.length || (tall.matches && ctx.trivia?.busy)); if (goals.hidden !== hide) goals.hidden = hide; if (!hide && --goalT <= 0) { goalT = 15; drawGoal(); drawQuest(); } };
   // while driving: pressing a stick opens the pause menu
   // early in the first drive, once: how to get round a corner
   let drove = 0, wasAt = 0;
