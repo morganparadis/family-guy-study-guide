@@ -295,6 +295,105 @@ principessa|lois|knows|Lois cat-sat her while Quagmire was away.|11x5
 nigel-pinchley|lois|knows|He tried to court her.|3x4
 nigel-pinchley|horace|knows|Nigel took over the Clam, where Horace works.|3x4
 nigel-pinchley|stewie|knows|Stewie tried to teach his daughter to speak properly.|3x4
+jeffrey|bruce|love|Longtime partners who married after Meg stepped aside at the altar.|19x6
+jeffrey|meg|friends|Meg gave birth to the daughter he and Bruce wanted.|22x1
+jeffrey|peter|knows|Peter filled in as officiant at his wedding.|19x6
+elle-hitler|wild-west|knows|They ran against each other for mayor, and he saved her from a fire.|19x7
+elle-hitler|quagmire|love|They dated in secret until the guys found out.|23x9
+elle-hitler|lois|friends|Lois backed her for mayor and went to a concert with her.|19x7
+elle-hitler|stewie|knows|Stewie has tried to find her a boyfriend more than once.|20x7
+fjurg-van-der-ploeg|peter|knows|He beat Peter in a match of schpupel.|
+fjurg-van-der-ploeg|stewie|knows|He spilled pie on Stewie at his bakery.|7x1
+fjurg-van-der-ploeg|seamus|knows|Seamus came in second to him at a pie contest.|18x3
+holden-caulfield|peter|enemies|He hounded Peter for faking a keyboard performance.|3x8
+holden-caulfield|neil-goldman|enemies|He called Neil out after the fake rooftop drama.|3x8
+eddie-the-ostrich|fouad|knows|The two swapped bodies.|16x17
+eddie-the-ostrich|peter|knows|Peter tested a joke on him and got silence.|23x2
+barbershop-quartet|peter|work|Peter has joined them for a hospital number and been their audience.|4x5
+barbershop-quartet|stewie|knows|Stewie's reversed time makes them pass by going backward.|11x4
+pawtucket-pat|peter|knows|He gave Peter a brewery tour and then had him thrown out.|2x20
+pawtucket-pat|joe|knows|Joe won a tour too but could not get his wheelchair inside.|2x20
+pawtucket-pat|brian|knows|Brian was ejected with Peter for tasting an unfinished beer.|2x20
+mr-berler|meg|knows|He teaches Meg and once told her she was awful.|4x19
+mr-berler|neil-goldman|knows|They disagree over which Star Trek captain is better.|3x8
+esther|meg|friends|Part of Meg's regular lunch table.|4x4
+esther|patty|friends|They belong to the same small group around Meg.|4x4
+esther|ruth-cochamer|friends|Both joined the show as friends of Meg's.|4x4
+beth|meg|friends|One of the earliest friends Meg had.|2x12
+beth|patty|friends|They hung out together with Meg.|5x10
+beth|esther|friends|They were both in Meg's group during the early seasons.|5x10
+lou-spinazola|brian|knows|Brian's landlord while he lived away from the Griffins.|16x6
+lou-spinazola|jess-schlotz|knows|He rented an apartment to Jess and Brian as newlyweds.|17x1
+crystal-quagmire|quagmire|family|Mother and son, with a lot of old anger between them.|13x10
+crystal-quagmire|ida-davis|love|Formerly married, and the parents of three children.|14x7
+crystal-quagmire|brenda-quagmire|family|Mother and daughter.|14x7
+crystal-quagmire|judge-blackman|knows|She talked the judge out of her son's sentence, in her own way.|13x10
+anna-lee-quagmire|quagmire|family|Father and daughter, until he let a better home adopt her.|8x6
+anna-lee-quagmire|joe|knows|Joe talked Quagmire into finding her a new family.|8x6
+joan-quagmire|quagmire|love|His first wife, after a very short courtship.|4x21
+joan-quagmire|peter|work|She cleaned his house for a week, and he made it as hard as possible.|4x21
+joan-quagmire|death|knows|One touch of Death ended her life.|4x21
+bud-swanson|joe|family|Father and son who reconciled after years apart.|14x2
+bud-swanson|peter|friends|Bud believed Peter was his son and adored him.|14x2
+bud-swanson|bonnie|family|Her father-in-law, who took Peter for her husband.|14x2
+boston-stewie|stewie|family|Half brothers who look alike and share little else.|22x6
+boston-stewie|lois|family|He came from an egg she donated.|22x6
+evil-stewie|stewie|enemies|Stewie created him by accident and then had to fight him.|9x12
+evil-stewie|brian|enemies|He nearly killed Brian and cut off his tail.|9x12
+doug-the-pimple|chris|enemies|He lived on Chris's face and ran his life.|4x7
+doug-the-pimple|mort|enemies|He was behind the destruction of Mort's acne medicine.|4x7
+doug-the-pimple|lois|enemies|He taught Chris to talk back to her.|4x7
+brooke-roberts|brian|love|He won her television show and lost her when it ended.|4x7
+brooke-roberts|quagmire|love|He was the other finalist on her season.|4x7
+brooke-roberts|doug-the-pimple|enemies|He told Chris to humiliate her at dinner.|4x7
+carolyn|brian|love|She dated Brian until his patience confused her.|7x1
+carolyn|cleveland|love|Cleveland wanted to marry her before she cheated on him.|7x1
+carolyn|quagmire|love|Cleveland found the two of them together.|7x1
+rita|brian|love|They were engaged until he cheated on her.|8x4
+rita|lois|knows|Lois hosted the dinner where Rita was pressed about her age.|8x4
+kate|brian|love|She dated him without knowing that he was a dog.|10x11
+kate|stewie|knows|She met him as Brian's supposed nurse.|10x11
+tracy-flannigan|brian|love|Old flames with a son he never knew about.|6x11
+tracy-flannigan|dylan-flannigan|family|Mother and son.|6x11
+tracy-flannigan|peter|knows|Peter lobbied her to take Dylan home.|6x11
+miss-emily|stewie|enemies|She taught his preschool class and injured his arm.|10x14
+miss-emily|brian|love|He dated her and then turned her in.|10x14
+ellie|brian|love|He won a dog show for the right to be with her.|16x10
+ellie|stewie|knows|Stewie helped Brian compete for her.|16x10
+seabreeze|carter|family|His prized racing dog until he cast her out.|3x13
+seabreeze|brian|love|Brian ran off with her when she was expecting.|3x13
+alana-fitzgerald|lois|enemies|A pupil who tried to have Lois killed and take her place.|20x17
+alana-fitzgerald|peter|love|She came close to marrying him in Lois's absence.|20x17
+alana-fitzgerald|joe|knows|Joe took her into custody at the church.|20x17
+old-west|wild-west|family|Father and son with a yearly gunfight.|21x12
+old-west|peter|friends|Peter coached him as a dad and sprang him from jail.|21x12
+old-west|mayor-west|family|Uncle and nephew.|
+nugget|meg|love|They paired off on a dating show and kept seeing each other.|23x5
+nugget|giant-chicken|family|Son and father.|23x5
+nugget|peter|enemies|Peter could not accept his rival's son dating Meg.|23x5
+brick-baker|peter|enemies|Backyard neighbors who met in court over a sprinkler.|20x13
+brick-baker|cleveland|friends|He sided with Cleveland over the ping-pong table.|20x16
+billy-finn|peter|friends|A favor owed at sea turned into a very long visit.|10x14
+billy-finn|lois|knows|He was an extended guest in her house.|10x14
+cecil-pritchfield|stewie|knows|He counseled Stewie, who then let him die.|16x12
+cecil-pritchfield|miss-tammy|work|Both work with the children at Stewie's preschool.|
+franz-gutentag|herbert|enemies|Prisoner and camp commander, reunited decades later.|9x11
+franz-gutentag|chris|friends|They bonded over puppets before Chris learned who he was.|9x11
+franz-gutentag|peter|enemies|He locked Peter in the basement along with Chris.|9x11
+bobby-briggs|joe|enemies|He shot Joe, who hunted him for years.|11x5
+bobby-briggs|quagmire|enemies|Quagmire helped chase him all the way to the border.|11x5
+griffin-peterson|peter|knows|Peter was told that this was him in a former life.|7x16
+griffin-peterson|quagmire|friends|He crossed the sea with a fellow exile who is Quagmire's double.|7x16
+gretchen-mercer|peter|love|An old girlfriend who blackmailed him with a letter.|14x17
+gretchen-mercer|lois|enemies|She pulled a gun on Lois at the post office.|14x17
+evelyn|thelma|friends|Thelma's best friend.|12x12
+evelyn|peter|friends|He saw a second mother, and she saw something else.|12x12
+max-weinstein|peter|friends|He recovered Peter's money and showed him his faith.|3x22
+max-weinstein|jim-kaplan|enemies|He made Kaplan return what he had swindled.|3x22
+priscilla|james-woods|love|Girlfriend and boyfriend, though she was being paid.|9x1
+priscilla|diane-simmons|enemies|Diane hired her for the scheme and later killed her.|9x1
+stryker-foxx|peter|friends|Peter dropped everyone else for him.|16x2
+stryker-foxx|quagmire|knows|Quagmire and the guys lost Peter to him for a while.|16x2
 `;
 // Episodes each character appears in, mostly from the wiki's cast lists. * means nearly every episode.
 // Plain mentions and scenes only on the DVD are left out, and the lists have gaps.
@@ -405,4 +504,44 @@ chip-griffin|12x2,19x15
 big-fat-paulie|2x16,18x17
 principessa|11x5,11x18,11x21,19x7,20x15
 nigel-pinchley|3x4,18x17
+jeffrey|12x1,13x16,14x14,19x6,20x7,20x16,22x1,23x13
+elle-hitler|4x26,6x2,18x5,18x11,19x7,19x14,19x19,20x7,21x4,21x5,21x16,22x9,22x14,23x4,23x5,23x9,24x12,24x13
+fjurg-van-der-ploeg|7x1,7x6,7x7,18x3,24x15
+holden-caulfield|3x8,3x19,8x20,17x15,18x9,19x8
+eddie-the-ostrich|7x7,9x18,15x4,15x20,16x1,16x4,16x17,17x15,19x7,23x2
+barbershop-quartet|4x5,4x22,8x1,11x4
+pawtucket-pat|2x20,23x3
+mr-berler|2x14,3x5,3x8,4x6,4x19,13x1
+esther|4x4,4x6,5x8,5x10,6x7,9x4,11x7,12x4,13x8,14x12,15x16,15x18,16x4,16x8,17x19,19x6,24x7,24x15
+beth|2x12,3x15,4x3,4x6,4x13,5x8,5x10,6x7
+lou-spinazola|16x6,16x7,16x8,17x1
+crystal-quagmire|2x21,13x10,14x7
+anna-lee-quagmire|8x6
+joan-quagmire|4x21,18x17
+bud-swanson|14x2
+boston-stewie|22x6
+evil-stewie|9x12
+doug-the-pimple|4x7
+brooke-roberts|4x7,11x12
+carolyn|7x1,11x12
+rita|8x4,11x12
+kate|10x11,11x12
+tracy-flannigan|6x11,11x12,16x4
+miss-emily|10x14,11x12,14x1
+ellie|16x10
+seabreeze|3x13,11x12
+alana-fitzgerald|20x17
+old-west|21x12
+nugget|23x5
+brick-baker|20x13,20x16,24x8,24x12
+billy-finn|10x14,17x15,19x7
+cecil-pritchfield|16x12,18x17
+franz-gutentag|9x11,18x17
+bobby-briggs|11x5
+griffin-peterson|7x16
+gretchen-mercer|14x17
+evelyn|12x12
+max-weinstein|3x22,8x2
+priscilla|9x1,18x17
+stryker-foxx|16x2
 `;

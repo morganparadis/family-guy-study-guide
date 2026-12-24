@@ -14,7 +14,7 @@ const makePics = ({ clips, videos = [], stills, refPics, people, FACE, PIC }) =>
   const SHORT = { peter: 'Peter', lois: 'Lois', chris: 'Chris', meg: 'Meg', stewie: 'Stewie', brian: 'Brian', quagmire: 'Quagmire', cleveland: 'Cleveland', joe: 'Joe', bonnie: 'Bonnie', carter: 'Carter', mort: 'Mort', herbert: 'Herbert', consuela: 'Consuela', bruce: 'Bruce', 'mayor-west': 'Adam West' };
   let named;
   const whoIn = text => {
-    named ||= people.filter(p => p.slug !== 'death' && p.slug !== 'god' && (PIC[p.slug] || FACE[p.slug])).flatMap(p => [p.name, SHORT[p.slug]].filter(Boolean).map(n => [p.slug, new RegExp('(?<!Jimmy |The |St\\. )\\b' + n.replace(/[.*+?()]/g, '\\$&') + '\\b(?! Show)' + (n.includes(' ') ? '' : '(?! (?!Griffin|Swanson|Brown|Pewterschmidt|Goldman)[A-Z])'))]));
+    named ||= people.filter(p => p.slug !== 'death' && p.slug !== 'god' && (PIC[p.slug] || FACE[p.slug])).flatMap(p => [p.name, SHORT[p.slug]].filter(Boolean).map(n => [p.slug, new RegExp((p.slug === 'old-west' ? '(?<!the )(?!Old West dancing)' : '') + '(?<!Jimmy |The |St\\. )\\b' + n.replace(/[.*+?()]/g, '\\$&') + '\\b(?! Show)' + (n.includes(' ') ? '' : '(?! (?!Griffin|Swanson|Brown|Pewterschmidt|Goldman)[A-Z])'))]));
     let best, at = 1e9; for (const [s, r] of named) { const i = String(text || '').search(r); if (i >= 0 && i < at) { at = i; best = s; } } return best;
   };
   // another moment from the same episode that this page has not shown yet, else the episode's own photo

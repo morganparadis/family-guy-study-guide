@@ -109,7 +109,7 @@ const CLIPS = [
   ['peter', '0tDgiPVG0UK1UNBgw5', 'Peter aiming a bazooka at a hole in the lawn', '20x4', 'Caddyshack'],
   ['', 'yAHgq8i8zZV4esylCp', 'A boxer in purple gloves', '19x20', 'Rocky'],
   ['chris', '3o7TKACyxhDD1Biekg', 'Chris pitching in a baseball game', '15x2'],
-  ['stewie', 'S6yPRRHR8OPRITvR3H', 'Stewie in a Boston sweater at a coffee shop', '22x6'],
+  ['boston-stewie', 'S6yPRRHR8OPRITvR3H', 'Boston Stewie tearing up at a coffee shop', '22x6'],
   ['peter', 'iIMdm4azVJ9DgsPyXA', 'Peter in library headphones clutching a Van Halen album', '18x17', '1984;1984 (Van Halen album)'],
   ['peter', '26xivbNl4oC2XAPPa', 'Peter collapsing in a snowy graveyard beside a glowing ghost', '16x9', 'Christmas;Patrick Swayze'],
   ['peter', 'l1J9FUbQcJvV9AuwU', 'Rookie Peter shooting up the firehouse pole through the ceiling', '16x2', 'Rookie firefighter'],
@@ -132,7 +132,7 @@ const CLIPS = [
   ['peter', 'ypLsHZDoixZE0XrFrO', 'Peter as a Rocky-style debt collector with dancing goons', '19x20', 'Rocky'],
   ['quagmire', 'o0WNV4zJT6wXA63id1', 'Quagmire with arms raised amid a sea of cats', '19x19', 'Cats'],
   ['lois', 'hvrXOqZ9dZBXK4yoXt', 'Lois narrowing her eyes as she plots against Christmas', '19x9', 'How the Grinch Stole Christmas'],
-  ['', 'Tjv9bm2JcwSOKUU4eo', 'Librarian Elle Hitler introducing herself on the Griffins\' couch', '19x7', 'Hitler;The librarian\'s new name'],
+  ['elle-hitler', 'Tjv9bm2JcwSOKUU4eo', 'Librarian Elle Hitler introducing herself on the Griffins\' couch', '19x7', 'Hitler;The librarian\'s new name'],
   ['peter', 'DvhTssazxErR8rOmu7', 'Peter in a white suit cradling a cat at the christening', '19x5', 'The Godfather;The wrong kind of godfather'],
   ['peter', 'Vneys3wPnPCy5KC6Ag', 'Peter shutting the office door on Lois, mob-boss style', '19x5', 'The Godfather'],
   ['peter', 'L7VC4c8iCfo2eLKecf', 'A guest kissing Peter\'s hand as the Godfather', '19x5', 'The Godfather'],
