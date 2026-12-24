@@ -557,4 +557,339 @@ const SPOTS_RAW = String.raw`
 - Peter burns Quagmire's schedule and takes part of the cabin with it.|22x10
 - Preston does not mind the damage, since he hates Maine and only wanted the address for a shell company.|22x10
 - The whole trip is a dream Peter has after his heart gives out at the egg toss.|22x10
+# camp-fresh-start|Camp Fresh Start|Out of town|In the woods|10x16
+> A weight-loss camp where the lost pounds were the least of the losses.
+- Lois enrolls Chris after his big hot dog eating win leaves him in pain.|10x16
+- Chris points out that his father is even heavier, so Peter has to go along.|10x16
+- A camper turns up strangled in the woods, and Joe arrives to look into it.|10x16
+- Peter's first suspect is Patrick, but another camper dies while Patrick is away at the Griffin house.|10x16
+- The murderer turns out to be Charles Yamamoto, the eating champ whom Chris dethroned.|10x16
+= 10x16|Why Chris goes to fat camp
+= 10x16|Patrick is cleared
+= 10x16|Jason drops off his son
+= 10x16|Sitting ducks
+# morningwood|Morningwood Academy|School|Out of town|5x16
+> Old money, stiff collars, and a very warm welcome from a sock full of cash.
+- Chris lands here after his public school expels him to raise its test average.|5x16
+- Carter pulls the strings, but only once Peter has embarrassed himself in a remake of "Liar Liar."|5x16
+- The rich students want nothing to do with Chris and beat him with socks stuffed with money.|5x16
+- Carter fixes his social life by getting him into Skull and Bones.|5x16
+- The rest of the family picks up extra jobs to cover the bill, and Chris feels so guilty that he asks to leave.|5x16
+- Bottomtooth's son is a student, with the same jaw and the same mumble.|5x16
+= 5x16|Liar Liar
+= 5x16|Full Metal Jacket
+= 5x16|King Friday XIII
+= 5x16|Healthy as a horse
+= 5x16|Butt-Scratchers
+# church-of-the-fonz|First United Church of the Fonz|Worship|Quahog|4x18
+> Peter looked into his heart for a faith and found a leather jacket.
+- Peter founds it after trying out several other religions and quitting each one.|4x18
+- Old "Happy Days" episodes serve as scripture, and much of the ceremony is borrowed from Catholicism.|4x18
+- The first service draws a surprisingly good crowd.|4x18
+- Brian and Francis team up to lure the flock away with rival fads.|4x18
+- Kirk Cameron is one of the people who drop in to win back the worshippers.|4x18
+- When everybody else has gone, one believer is left: Francis.|4x18
+= 4x18|Happy Days
+= 4x18|Kirk Cameron
+= 4x18|The Fonz could not hang on a cross
+= 4x18|The congregation was going to sing
+= 4x18|The real Fonz could not be booked
+# foxy-boxing|Punch Drunk's Foxy Boxing Bar|Fun|Quahog|9x5
+> Come for the birthday outing, stay for your wife's new career.
+- Quagmire supplies the tickets as a birthday present for Peter.|9x5
+- The house champion offers to fight anybody in the room.|9x5
+- Peter raises a plaster model of Lois's hand, and that is enough to volunteer her.|9x5
+- Lois expects a bit of fun until the first punch lands, then loses her temper and wins fast.|9x5
+- That one night starts a winning streak that lasts until she breaks her nose.|9x5
+= 9x5|The plaster hand trick
+= 9x5|Lois is really hitting Peter
+= 9x5|Lois's names in the ring
+= 9x5|Bonnie forgets the martial arts class
+# adult-correctional|Quahog Adult Correctional Institute|Work|Quahog|8x11
+> Meg came here to visit a pen pal and later got a much longer look.
+- Meg slips away to see Luke, an inmate she got to know by mail.|8x11
+- Brian finds out because he is trailing Meg for a magazine article on ordinary teenage girls.|8x11
+- Luke breaks out and heads straight for Meg, and Peter tips off Joe.|8x11
+- Meg is locked up for helping a fugitive, and she takes a moment to react to the news.|8x11
+- She returns tougher, meaner, and claiming to have met Wesley Snipes.|8x11
+= 8x11|Teen People
+= 8x11|Wesley Snipes
+= 8x11|Meg reacts like Chris
+= 8x11|Dial M for Murder
+= 8x11|Crazy meets crazier
+# sturbridge|Old Sturbridge Village|Out of town|New England|17x16
+> A colonial town with no phones, no Wi-Fi, and, eventually, one Griffin staircase.
+- Lois picks this colonial attraction to pry her family away from their new phones.|17x16
+- Peter fakes an illness to skip the trip.|17x16
+- Left alone, he chases a dropped meatball and gets his head wedged in the stair railing.|17x16
+- The others come home, scold him, and end up wedged in beside him.|17x16
+- Quagmire and the guys realize that the stairs are a valuable antique, so the village puts them on show.|17x16
+= 17x16|Ferris Bueller's Day Off
+= 17x16|Halfway Down the Stairs
+= 17x16|New Phone, Who Dis? without commentary
+# sunrise-woods|Sunrise Woods Bible Camp|Worship|Out in the woods|18x5
+> Sign the pledge, line up for the baptism, and keep an eye on your car keys.
+- Lois signs up Meg and Chris after trouble at school, and she goes along with them.|18x5
+- New arrivals get a contract in which they swear off drugs, alcohol, and other fun.|18x5
+- Chris refuses to be rushed and wants his lawyer to see the paperwork.|18x5
+- A group baptism is the last straw for Lois.|18x5
+- She leads a prayer as cover while lifting the head counselor's keys.|18x5
+= 18x5|Christian camp for Meg and Chris
+= 18x5|A contract with God
+= 18x5|Lois's getaway from camp
+= 18x5|Lois drops religion
+= 18x5|Peter at Christian camp
+# super-splash-city|Super Splash City|Fun|Out of town|15x19
+> Chris came for the slides and left with a stolen top and a lot of responsibility.
+- The Griffins visit to celebrate an anniversary.|15x19
+- Chris swipes the top of a stranger named Isabella, and she comes to get it back.|15x19
+- Stewie is the one who nudges him into asking for a date.|15x19
+- The romance soon brings twin babies, a deportation, and a pack of coyotes.|15x19
+= 15x19|An anniversary water park trip
+= 15x19|Lady and the Tramp
+= 15x19|The twins surprise everyone
+= 15x19|Chris steps back
+# carrot-top-manor|Carrot Top Manor|Home|Quahog|4x26
+> The prop comic's mansion has a hall of mirrors and somebody else's skull.
+- The Griffins need the skull that Peter dug up, because their house will not come back without it.|4x26
+- They search the dump, only to learn that Carrot Top has already picked through the human remains.|4x26
+- He wanted the bones as material for his act.|4x26
+- A chase among the mirrors ends with the family getting the skull back.|4x26
+- Once it is buried again, the house returns.|4x26
+= 4x26|Carrot Top
+= 4x26|Back to the Future
+= 4x26|From Carrot Scalp to Carrot Top
+= 4x26|Carrot Top's lost luggage
+# puppet-store|Quahog Puppet Store|Shop|Quahog|9x11
+> Lovely handmade puppets. Please do not open the other door.
+- Chris wanders in while looking for a hobby and becomes friends with the owner, Franz.|9x11
+- Franz builds a puppet that looks like Chris and has it perform a Falco song.|9x11
+- Chris works two of the puppets like the feuding heartthrobs of "Twilight."|9x11
+- Herbert knows Franz from the war and warns everybody, but nobody listens.|9x11
+- A wrong turn on the way to the bathroom shows Chris that Herbert was right.|9x11
+= 9x11|Der Kommissar
+= 9x11|Twilight
+= 9x11|Nonsense German on Franz's doors
+= 9x11|Franz's two names are opposites
+= 9x11|Franz's idea of current music
+# lackluster|Lackluster Video|Shop|Quahog|4x28
+> The new video store has strong morals and very sharp scissors.
+- Peter is furious to learn that the shelves hold nothing for adults.|4x28
+- The store trims its films to match its beliefs, and even Barbra Streisand's nose gets blurred.|4x28
+- Tom Tucker overhears Peter's outburst and offers him a slot on the news.|4x28
+- That slot becomes "Grinds My Gears," which soon costs Tom his job.|4x28
+= 4x28|The Prince of Tides
+= 4x28|Barbra Streisand
+= 4x28|Peter's video store request trimmed
+= 4x28|Edited Prince of Tides
+# flappy-jacks|Flappy Jack's House of Pancakes|Food & drink|Quahog|2x5
+> Short stacks, tall tales, and one baby with a pretend drug problem.
+- Meg waits tables here to earn enough for a Prada purse.|2x5
+- She tells the owner, Flappy, that she is a single mom and that Stewie is her addicted baby.|2x5
+- The sob story pays off in bigger tips.|2x5
+- Stewie plays his part with a line lifted from a cereal ad.|2x5
+- A worried customer brings in child services, and Stewie is sent to a foster home.|2x5
+- He gets out only when Meg gives up the purse.|2x5
+= 2x5|Cocoa Puffs
+= 2x5|Trainspotting
+= 2x5|Child services has a slogan
+= 2x5|One purse for one baby
+# jolly-farm|Jolly Farm Revue|Work|London and the television|3x20
+> Stewie's favorite show has songs, animals, and absolutely no farm.
+- Stewie sets off for London hoping to live on the farm for good.|3x20
+- At the BBC he finds a studio set and a cast of ordinary actors.|3x20
+- He later joins the cast in disguise as a girl named Karina Smirnoff, since boys were not being hired.|8x13
+- Karina demands a stronger part and becomes a hit, until Stewie exposes himself as a boy on a live broadcast.|8x13
+- Peter gets hooked as well and is lost when his favorite host's program goes off the air.|10x18
+- A grown-up star of the show sends her online fans after Stewie over one tweet.|21x8
+= 3x20|The BBC building is the wrong shape
+= 8x13|Jake Tucker is too old to audition
+= 8x13|Karina rewrites her part
+= 8x13|Legally distinct puppets
+= 10x18|Jolly Farm hooks Peter
+# space-center|Kennedy Space Center|Out of town|Florida|11x9
+> Most camps send home a T-shirt. This one sent the whole family into orbit.
+- Chris picks space camp when his parents try to make up for calling him dumb.|11x9
+- He does not get along there and asks to be picked up early.|11x9
+- During his tour of a shuttle, Stewie sets off the launch by mistake.|11x9
+- Mission Control loses contact, and Peter finishes off the radio by fixing it.|11x9
+- Chris steadies the spinning ship, and the crowd at the center gives him a hero's welcome.|11x9
+= 11x9|Kennedy Space Center
+= 11x9|Space camp is an apology
+= 11x9|Peter fixes the radio to death
+= 11x9|Chris does not land the shuttle alone
+= 11x9|Over-exaggerating Italian
+# newport-zoo|Newport Zoo|Fun|Newport, Rhode Island|21x15
+> The wolves flatter you, the hyenas heckle you, and the gorillas have read your book.
+- Carter brings the Griffins and his adopted daughter, Tatum, for a day out.|21x15
+- Lois, busy being jealous, loses Tatum in the restroom.|21x15
+- Tatum is spotted inside the gorilla exhibit, and Lois goes in after her.|21x15
+- Lois drives the gorillas back by telling them all about one of her dreams.|21x15
+- Brian gets mauled twice by animals who claim to know his novel.|21x15
+- Peter tries his jokes on the hyenas and bombs.|21x15
+= 21x15|A wolf claims to be a fan
+= 21x15|The gorillas read Brian too
+= 21x15|A tough crowd of hyenas
+= 21x15|A sneezing gorilla steals the scene
+= 21x15|The zookeeper who tries to help
+# cherrywood|Cherrywood Manor|Home|Newport, Rhode Island|2x1
+> Aunt Marguerite's mansion looked respectable until Peter found the old photographs.
+- Lois inherits it from Aunt Marguerite, who drops dead on the Griffins' doorstep.|2x1
+- The servants sing a big welcome and then start to walk out, so Peter rehires them.|2x1
+- Peter pays for that by selling the house in Quahog behind Lois's back.|2x1
+- Believing that he is rich, he bids $100 million on a vase.|2x1
+- Hidden pictures prove that the place was once a brothel with famous guests, Lincoln among them.|2x1
+- One of those pictures brings in enough to buy back the old house.|2x1
+= 2x1|Annie
+= 2x1|The twins in the hallway
+= 2x1|Robert E. Lee was never president
+= 2x1|A note from before he was born
+= 2x1|Cherrywood Manor's invented history
+# sperm-bank|Quahog Sperm Bank|Health|Quahog|15x20
+> Peter made a few deposits here, and years later they all came to dinner.
+- Peter tells Lois that he has a laser tag orientation, and she tails him to this address.|15x20
+- He had sold his samples before the wedding to pay for lessons in imitating a dial-up modem.|15x20
+- Lois talks him into meeting his offspring, and a huge crowd of them arrives.|15x20
+- One son, Larry, falls for Lois and fights Peter over her.|15x20
+- An earlier donation, at a lab called Quahog Cryolab, went wrong when Peter spilled a rack of samples. Bertram was one result.|4x22
+= 15x20|The laser tag alibi
+= 15x20|Why Peter donated
+= 15x20|No help from the offspring
+= 4x22|Peter's sperm bank small talk
+= 4x22|Bertram is finally born
+# performing-arts|Quahog School of Performing Arts|School|Quahog|3x18
+> Brian auditioned. Stewie got in.
+- Stewie pushes Brian to try out so that he will be gone most of the week.|3x18
+- Brian's audition bores the judges, and they take Stewie instead.|3x18
+- Olivia Fuller is in the program too, and she and Stewie cannot stand each other.|3x18
+- When both are about to be dropped, they throw together a duet that makes them famous.|3x18
+- One acting exercise has Stewie reenact being born, with some bad advice on anatomy.|3x18
+= 3x18|Stewie wants Brian gone
+= 3x18|The school picks Stewie instead
+= 3x18|A forced partnership
+= 3x18|Simon's birth lesson is wrong
+= 3x18|The Weakest Link
+# ocean-park|Quahog Family Ocean Park|Fun|Quahog|22x13
+> Stingless jellyfish, a lonely stingray, and a lifeguard named Meg.
+- Meg pulls Stewie out of a marine mammal tank and is offered a lifeguard job for it.|22x13
+- She loves the work, mostly because her family is somewhere else.|22x13
+- Peter and his friends begin spending every day at the pool and ignore all the rules.|22x13
+- Meg has to give her own father mouth-to-mouth beside the kiddie pool, and the town never lets it go.|22x13
+- She quits when the temperature drops by two degrees.|22x13
+= 22x13|Quahog's harmless jellyfish
+= 22x13|Meg and the stingray
+= 22x13|A manatee admires Meg
+= 22x13|Meg's odd pool testing
+= 22x13|Meg's lifeguard career ends
+# house-of-chung|The House of Chung|Food & drink|Quahog|6x9
+> The trail of a stolen credit card ends over Chinese food.
+- Peter's wallet disappears at a Barry Manilow concert, and somebody goes on a shopping spree with it.|6x9
+- Peter and Brian trace the charges to this Chinese restaurant.|6x9
+- The thief is James Woods, last seen in a government crate.|6x9
+- Instead of giving the wallet back, Woods goes on to steal Peter's whole life.|6x9
+= 6x9|The House of Chung
+= 6x9|Barry Manilow
+= 6x9|A crate without air holes
+= 6x9|Peter loses his wallet
+# nifty-fifties|Nifty Fifties Diner|Food & drink|Quahog|7x2
+> The 1950s are alive on the menu, and one song from the 1960s is not welcome.
+- The jukebox plays "Surfin' Bird," and Peter is instantly obsessed.|7x2
+- The staff pulls the record because it came out in the wrong decade.|7x2
+- Peter offers up Meg in trade and takes the record home.|7x2
+- He plays it until Brian and Stewie steal it and smash it in a field.|7x2
+- Replacing the record leads Peter to the shop where Jesus works.|7x2
+= 7x2|Surfin' Bird
+= 7x2|The Streak
+= 7x2|Office Space
+= 7x2|Walking Allan Sherman record
+# green-mountain|Green Mountain College|School|Out of town|12x19
+> Meg's dream school, where her father had a better time than she did.
+- Principal Shepherd sets up an interview because Meg is one of his best students.|12x19
+- Peter and Lois fight over who has to drive her, and Peter loses.|12x19
+- Father and daughter bond on the road, find a party on campus, and skip the interview.|12x19
+- Lois warns Meg that too much time with Peter could cost her a future.|12x19
+- Meg books a second interview, goes by herself, and gets in.|12x19
+= 12x19|Night Moves
+= 12x19|Meg's earlier college visit
+= 12x19|Meg has the last word again
+= 12x19|Jean jacket lady
+# boxing-gym|Quahog Boxing Gym|Fun|Quahog|7x13
+> Peter brought in a baby and carried out a bottle of steroids.
+- Peter takes Stewie here after baby Susie Swanson beats him up at a party.|7x13
+- An instructor slips Peter some steroids to help the boy along.|7x13
+- Stewie turns into a wall of muscle and starts pushing Brian around.|7x13
+- After the effects fade, his skin hangs so loose that he can glide out of a window.|7x13
+= 7x13|Barbie
+= 7x13|Lou Ferrigno
+= 7x13|The Guns of Navarone
+= 7x13|He-Man and the Masters of the Universe
+# racquet-club|Quahog Racquet Club|Fun|Quahog|14x13
+> Tennis is available, but the bar gets most of Brian's attention.
+- Stewie trains here, and Brian comes along only as his driver.|14x13
+- The drinks and the women change Brian's mind, so he brags about his tennis and signs up as a doubles partner.|14x13
+- He skips practice and has to confess that he cannot play.|14x13
+- Stewie's tirade at the umpire during the big match gets them both banned.|14x13
+- The club's older gentlemen like to weigh themselves without clothes.|14x13
+= 14x13|Why Brian joins the club
+= 14x13|Brian has played tennis before
+= 14x13|Thrown out of the tennis club
+= 14x13|The guard sides with Stewie
+= 14x13|Weigh-in at the club
+# vista-del-vista|Vista Del Vista Resort|Stay|Out of town|19x1
+> A quiet place to find your center, as long as your center is not a swear word.
+- Lois checks in after learning that Stewie picked up his first word, a curse, from her.|19x1
+- A Johnny Mercer tune greets her on arrival.|19x1
+- Not every session on the schedule turns out to suit her.|19x1
+- Her choice of mantra shocks the class, and she storms out defending it.|19x1
+- The family is only too happy to have the house without her.|19x1
+= 19x1|Ac-Cent-Tchu-Ate the Positive
+= 19x1|Lois is the source
+= 19x1|Wacky Juxtapositions
+= 19x1|Comic Turns Illustrated
+# yacht-club|Newport Yacht Club|Fun|Newport, Rhode Island|17x8
+> Rich widows, old watches, and three con men after the same fortune.
+- Brian and Stewie both pick out the wealthiest woman in town.|17x8
+- They hang around waiting for her elderly husband to die, but the husband is Quagmire in disguise.|17x8
+- Quagmire is waiting for her to die too, and he offers to share the money.|17x8
+- Her estate turns out to be nothing but debt.|17x8
+- The heiress never died, and under the makeup she was Meg all along.|17x8
+= 17x8|Newport Yacht Club
+= 17x8|The watch fob tip-off
+= 17x8|Pip's endless name
+= 17x8|Quagmire was the husband
+= 17x8|Pip was Meg
+# petoria|Petoria|Home|Spooner Street|2x18
+> Population: one family. National flag: a bath towel.
+- Peter wants to dig a pool and learns from Mayor West that his house is not on American soil.|2x18
+- He declares independence and uses his immunity to break laws all over Quahog.|2x18
+- He seizes Joe's swimming pool and renames it Joehio.|2x18
+- World dictators come over for a pool party.|2x18
+- The army surrounds the house and shuts off the power and water until Peter gives in.|2x18
+- Two hundred years later, students are still studying the whole affair.|2x18
+= 2x18|Peter throws a party for dictators
+= 2x18|Petoria's space program
+= 2x18|Peter's immunity had limits
+= 2x18|The nation with a towel for a flag
+= 2x18|Petoria becomes a history lesson
+# government-warehouse|The Government Warehouse|Work|Secret location|4x11
+> Rows of identical crates, and one of them is complaining.
+- Peter and Brian ship James Woods here after catching him with a line of candy.|4x11
+- Peter's only explanation is that "top men" are on the case.|4x11
+- Woods gets out and complains that his box had no air holes.|6x9
+- The same candy sends him back in a second crate.|6x9
+= 4x11|Raiders of the Lost Ark
+= 4x11|Top men
+= 6x9|A crate without air holes
+= 6x9|Top Men, second appearance
+# ship-of-the-dead|The Cruise Ship of the Dead|Out of town|Panama Canal, inside Peter's coma|18x17
+> All of your departed favorites are on board. The Wi-Fi is not.
+- Peter dreams it up after wrecking his car in a drag race with the giant chicken.|18x17
+- The passengers are characters who have died, and they urge him to join them.|18x17
+- Big Fat Paulie, Paddy Tanniger, and Nigel Pinchley are among those aboard.|18x17
+- Brenda Quagmire is on the passenger list although she is alive.|18x17
+- Peter asks for the internet password, hears that there is none, and wakes up instead.|18x17
+= 18x17|No Wi-Fi in the afterlife
+= 18x17|Dead characters nobody saw die
+= 18x17|Lois is holding the plug
+= 18x17|Peter's second coma
 `;

@@ -68,6 +68,7 @@ for (const x of places) {
   if (!new RegExp(`\\b${x.slug}: \\[`).test(drawn) || !new RegExp(`\\b${x.slug}: \\(\\) =>`).test(drawn)) fail('place is not on the map', x.slug);
   if (new Set(places.map(p => p.slug)).size !== places.length) fail('two places share a name');
   for (const [id, say, code, at = 0] of x.videos || []) if (!/^[\w-]{11}$/.test(id) || !say || !(at >= 0) || (code && !EP.some(x => x[0] + 'x' + x[1] === code))) fail('place video', x.slug, id, code);
+  for (const l of x.eps || []) if (l.split('|').length !== 2 || !stills[l.split('|')[0]]) fail('place episode', x.slug, l);
   for (const m of x.rooms) {
     for (const id of words(m.clips)) if (!ids.has(id)) fail('place clip', x.slug, id);
     for (const k of words(m.stills)) if (!stills[k]) fail('place still', x.slug, k);

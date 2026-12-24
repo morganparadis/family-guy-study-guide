@@ -2889,4 +2889,5 @@ const CUTAWAYS_RAW = String.raw`
 24|14|Online college|Peter Griffin|Peter's advice for Meg leads into a commercial for an internet university.|University of Phoenix|ad degree laptop tuition student
 24|14|Thanksgiving football|Lois Griffin|Peter wrecks a holiday game of football between the generations of the family.||backyard turkey tackle grandparents touch
 24|14|Lazy mini-golf|Peter Griffin|Peter plays a round of miniature golf without being willing to walk the course.||putt putt cart windmill holes sitting
+12|4|Stewie's Seussian cycle|Stewie Griffin|Stewie takes the term "menstrual cycle" literally and pictures a whimsical riding machine straight out of a children's book.|Dr. Seuss|bike contraption rhyme period meg ride
 `;

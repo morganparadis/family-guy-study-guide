@@ -76,7 +76,7 @@ const drawTown = (() => {
   const words = s => s.split(' ').filter(Boolean);
   const read = () => {
     clips = new Map([...PLACE_CLIPS, ...CLIPS].map(c => [c[1], c]));
-    places = new Map(PLACES.map(x => [x.slug, { ...x, rooms: x.rooms.map(m => ({ ...m, clips: words(m.clips).map(id => clips.get(id)), stills: words(m.stills).map(app.byCode), notes: m.notes.map(find).filter(Boolean) })) }]));
+    places = new Map(PLACES.map(x => [x.slug, { ...x, eps: (x.eps || []).map(l => { const [c, say] = l.split('|'); return [app.byCode(c), say]; }), rooms: x.rooms.map(m => ({ ...m, clips: words(m.clips).map(id => clips.get(id)), stills: words(m.stills).map(app.byCode), notes: m.notes.map(find).filter(Boolean) })) }]));
   };
   const find = line => { // a note names an episode and the title of one of its entries
     const cut = line.indexOf('|'), ep = app.byCode(line.slice(0, cut)), name = line.slice(cut + 1); if (!ep) return;
@@ -208,7 +208,8 @@ const drawTown = (() => {
       room = m; root.querySelectorAll('[data-room]').forEach(b => b.setAttribute('aria-pressed', b.dataset.room === id(m)));
       out.innerHTML = `${m.clips.length ? `<div class="tm-watch"><div class="tm-main"><div class="tm-play"></div><p class="tm-cap" aria-live="polite"></p></div>${m.clips.length > 1 ? `<ul class="tm-thumbs">${m.clips.map((c, n) => `<li><button data-n="${n}" aria-label="Watch: ${app.esc(c[2])}">${app.still(c)}</button></li>`).join('')}</ul>` : ''}</div><p class="via">Clips from the verified GIPHY accounts of <a href="https://giphy.com/family-guy">Family Guy</a>, <a href="https://giphy.com/foxtv">FOX TV</a>, and <a href="https://giphy.com/anidom">AniDom</a></p>` : ''}
         ${longer(x, m.clips.length)}${m.stills.length ? `<h2 class="${m.clips.length || vids(x) ? 'sec' : ''}">Episodes with a scene here</h2><ul class="shots">${m.stills.map(e => `<li><a class="tm-still" href="${app.epHref(e)}">${app.scene(e)}<b>${app.esc(app.code(e))}</b> ${app.esc(e.title)}</a></li>`).join('')}</ul>` : ''}
-        ${m.notes.length ? `<h2 class="${m.clips.length || vids(x) || m.stills.length ? 'sec' : ''}">Stories and trivia from here</h2>${app.longList(m.notes.map(q => `<li><h3>${q.href ? `<a href="${q.href}">${app.esc(q.name)}</a>` : app.esc(q.name)}</h3><p>${app.esc(q.text)}</p><p class="meta"><span class="kind">${q.kind}</span>, <a href="${app.epHref(q.ep)}">${app.esc(app.code(q.ep))}: ${app.esc(q.ep.title)}</a></p></li>`))}` : ''}`;
+        ${x.eps.length ? `<h2 class="${m.clips.length || vids(x) || m.stills.length ? 'sec' : ''}">Episodes that come here</h2><p class="via">These photos are from the episodes, but not from this place.${watchable(x) ? '' : ` We haven't found an official clip from here yet.`}</p><ul class="shots">${x.eps.map(([e, say]) => `<li><a class="tm-still" href="${app.epHref(e)}">${app.scene(e)}<b>${app.esc(app.code(e))}</b> ${app.esc(e.title)}</a><p>${app.esc(say)}.</p></li>`).join('')}</ul>` : ''}
+        ${m.notes.length ? `<h2 class="${m.clips.length || vids(x) || m.stills.length || x.eps.length ? 'sec' : ''}">Stories and trivia from here</h2>${app.longList(m.notes.map(q => `<li><h3>${q.href ? `<a href="${q.href}">${app.esc(q.name)}</a>` : app.esc(q.name)}</h3><p>${app.esc(q.text)}</p><p class="meta"><span class="kind">${q.kind}</span>, <a href="${app.epHref(q.ep)}">${app.esc(app.code(q.ep))}: ${app.esc(q.ep.title)}</a></p></li>`))}` : ''}`;
       if (m.clips.length) watch(0);
     };
     const watch = n => {

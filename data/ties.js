@@ -491,6 +491,126 @@ oscar-bear|rupert|enemies|His return from storage made Stewie question his loyal
 stephanie-bully|lois|enemies|Lois thought that she was a bully, but she had always been a fan.|21x19
 stephanie-bully|quagmire|love|They met on Tinder, and he brought her along on a double date with the Griffins.|21x19
 stephanie-bully|peter|knows|She was playing catch with Peter when she knocked Lois into a pool.|21x19
+bertram|peter|family|Bertram exists because Peter knocked over a rack of donated samples and put them back himself.|4x22
+buzz-killington|joe|knows|He tried out for Joe's spot in the group after Joe got new legs and moved on.|6x3
+kool-aid-man|judge-blackman|knows|He smashed through a wall into the Judge's courtroom during Peter's fraud trial.|1x1
+kool-aid-man|evil-stewie|enemies|The evil clone lured him in for his usual entrance, then smashed him and drank the spill.|9x12
+kool-aid-man|stewie|knows|A time-traveling Stewie met him outside the courtroom and ruined his big entrance.|10x5
+conway-twitty|lois|knows|Peter tried to calm her down with one of his very long songs. It did not work.|7x9
+conway-twitty|meg|knows|He was the entertainment when Meg's groom left her standing at the altar.|6x7
+conway-twitty|god|knows|God passed along his request that Peter quit using him as a gag.|12x13
+god|peter|knows|God stepped in to tell Peter that Conway Twitty wanted the gags to stop.|12x13
+god|meg|knows|Meg begged to be struck down, and God was about to oblige when his phone rang.|2x12
+jesus|lois|knows|He came to dinner at her house and performed a miracle on her figure.|7x2
+jesus|brian|knows|Brian met him in person and still was not ready to believe.|7x2
+judge-blackman|stewie|knows|Stewie used a mind control device on him to save Peter from prison.|1x1
+judge-blackman|lois|knows|Lois pleaded with him to spare Peter after the welfare fraud verdict.|1x1
+judge-blackman|joe|knows|Joe was sentenced for posing as a veteran, and the Judge let him serve in the Coast Guard.|16x14
+judge-blackman|cleveland|knows|He let Cleveland trade the Marines for the Coast Guard after the fake veteran scandal.|16x14
+greased-up-deaf-guy|brian|knows|Brian and Stewie got their drugs from him when they set up Jake Tucker.|4x1
+greased-up-deaf-guy|stewie|knows|He was the supplier behind Stewie's plot against a classmate of Chris's.|4x1
+greased-up-deaf-guy|jonathan-weed|knows|Catching him was the big contest at the picnic for Mr. Weed's toy factory.|3x1
+greased-up-deaf-guy|peter|knows|Chasing him was the challenge at the toy factory picnic, and Peter won a paid vacation there.|3x1
+jake-tucker|brian|enemies|Brian helped plant drugs in his locker after Jake's liquor got Chris in trouble.|4x1
+derek-wilcox|james-woods|knows|Derek was a guest at Woods's mansion and never left it alive.|9x1
+derek-wilcox|tom-tucker|knows|The award that killed Derek was planted in Tom's bedroom to make Tom look guilty.|9x1
+derek-wilcox|peter|knows|One trick photo on Derek's phone had Peter convinced that he was a god.|9x1
+priscilla|tom-tucker|knows|She was an intern at his station, and her body turned up in his room.|9x1
+diane-simmons|joyce-kinney|enemies|Joyce got the anchor chair that Diane was being pushed out of for someone younger.|9x2
+diane-simmons|jillian|enemies|Diane murdered Jillian's husband, Derek, to keep her scheme going.|9x1
+tom-tucker|james-woods|enemies|Peter was managing Tom's film comeback until he dropped him to represent Woods.|10x13
+jillian|olivia-fuller|knows|They sat across from each other on a painful double date with Brian and Stewie.|5x7
+olivia-fuller|rupert|knows|Rupert was the officiant when she married Stewie.|5x7
+rupert|chris|knows|Rupert was Chris's bear first, and back then his name was Skippy.|19x2
+rupert|miss-tammy|knows|She lets Stewie use the last name Griffin-Suarez at preschool out of respect for the bear.|20x8
+consuela|joe|knows|The Griffins got rid of her by knocking her out and dropping her on his porch.|8x8
+consuela|penelope|work|She was the maid at Penelope's house and dusted her weapon collection.|10x19
+consuela|peter|work|Peter's family hired her as a maid and found that firing her was much harder.|8x8
+consuela|tom-tucker|knows|He had to break it to her that Quahog's space program does not serve cheese.|23x15
+consuela|chris|knows|She is his ex-girlfriend's aunt, and her hidden trackers led her to him in the desert.|15x19
+seamus|peter|friends|Seamus lent him a boat for an anniversary dinner on the water.|22x5
+seamus|meg|knows|They competed for a place on the Mars rocket, and his wooden limbs cost him the job.|23x15
+seamus|jake-tucker|knows|They were rivals for the organist job at the Griffins' church.|5x15
+fjurg-van-der-ploeg|mort|knows|The baker beat Mort in a pie contest and took first place.|18x3
+bruce|francis|knows|A hypnosis session with Bruce uncovered that Francis was not Peter's real father.|5x10
+bruce|tatum-orphan|knows|Bruce volunteered at the orphanage where Carter found her.|21x15
+bruce|scotty-jennings|knows|Scotty was at the library sing-along that Bruce was leading for the kids.|10x12
+scotty-jennings|mayor-west|knows|The mayor had Scotty's face put on a fancy electronic milk carton while he was missing.|10x12
+scotty-jennings|joe|work|Joe and his officers caught up with him at the hospital after Lois kidnapped him to get him treated.|10x12
+loretta|cleveland-jr|family|Mother and son. Her will left him everything and barred him from spending any of it on his father.|2x5
+loretta|peter|knows|Peter once called Cleveland in her voice and claimed that her death was a tax dodge.|12x18
+loretta|donna-tubbs-brown|knows|Cleveland's first wife and his second. Donna became stepmother to Loretta's son.|
+loretta|carolyn|knows|Brian lured Loretta back to town to break up Cleveland and Carolyn.|7x1
+herbert|peter|knows|Herbert saw him from behind in shorts, took him for a teenager, and paid to have him mow the lawn.|17x8
+rallo-tubbs|peter|knows|Peter made a remark at dinner, and Rallo came straight back with a crack about his weight.|8x19
+rallo-tubbs|stewie|friends|Rallo turned out to support Stewie when his peanut butter ad premiered.|14x11
+roberta-tubbs|peter|knows|Peter was confused enough to ask Cleveland if she was his wife.|15x16
+roberta-tubbs|cleveland-jr|family|Stepsister and stepbrother since her mother married his father.|
+donna-tubbs-brown|peter|knows|Peter threatened to tell her about the stripper at Cleveland's bachelor party.|13x13
+mickey-mcfinnigan|francis|knows|Francis brought up a son who was really Mickey's.|5x10
+karen-griffin|lois|family|Sisters-in-law. Karen came to stay with Lois's family for Thanksgiving.|14x6
+thelma|lois|family|Lois is her daughter-in-law and lives with an escape pod built for Thelma's visits.|2x2
+marguerite-pewterschmidt|barbara|family|Barbara married into the family. Marguerite was the aunt of her husband, Carter.|2x1
+carol-west|peter|family|His sister-in-law. Peter had to deliver her baby when the doctor passed out.|3x11
+ida-davis|mayor-west|knows|Stationery from the hotel where she met Brian helped prove that the mayor was innocent.|11x16
+patrick-pewterschmidt|chris|family|Uncle and nephew. Patrick worked out that the killer at Chris's camp was after the boy.|10x16
+patrick-pewterschmidt|joe|enemies|Joe rushed to arrest him for the camp murders and later faked a fight to explain his escape.|10x16
+barbara|tricia-takanawa|enemies|Tricia had an affair with Barbara's husband while Barbara was shut away in a hospital.|15x8
+carter|joe|enemies|Carter would not help with the debt from Susie's birth, so Joe nearly helped to rob his vault.|7x7
+carl|mayor-west|knows|Carl sat on the jury at his murder trial and tried to hide that he cannot read.|11x16
+carl|stewie|knows|Carl was in on Brian's plan to scare him with a Queen album.|10x16
+jerome|chris|knows|Chris fell for his daughter, Pam, and Jerome forbade her to see him.|12x18
+evil-monkey|peter|friends|The monkey helped Peter and Chris become close again before he moved out.|8x5
+susie-swanson|peter|knows|Her one visible move before she was born was a kick, and Peter took it.|3x7
+elle-hitler|brian|love|Stewie tried to fix the two of them up.|6x2
+elle-hitler|hartman|love|Stewie played matchmaker, and she picked the doctor for his money.|20x7
+elle-hitler|principal-shepherd|love|He was the suitor she passed over at the mansion hotel.|20x7
+elle-hitler|peter|knows|Peter was backing her for mayor when he set fire to her library with her inside.|19x7
+hartman|brian|knows|He looked over Brian's kidneys as a donation for Peter and decided that they were no good.|9x8
+hartman|lois|knows|He told her that he was getting married and changing his name to Dr. Ramirez.|17x10
+stella|quagmire|knows|Meeting her gave him the idea for a ladies' night for women with disabilities.|10x11
+kate|quagmire|knows|She met Brian at a ladies' night that Quagmire had organized.|10x11
+angela|lois|knows|Angela was the ring girl when Lois fought for the title.|9x5
+angela|deirdre-jackson|knows|Angela carried the round cards at Deirdre's fight with Lois.|9x5
+preston-lloyd|lois|knows|Lois and Peter cheated in an egg toss to win five nights at his cabin in Maine.|22x10
+max-weinstein|lois|knows|He recovered the rainy day money that Peter had blown on volcano insurance.|3x22
+gina|chris|enemies|She told him that he smelled like Fred Flintstone's backside.|7x13
+beth|quagmire|knows|She was there when he brought a shopper back to life with CPR.|4x3
+esther|kent-lastname|knows|Esther was the friend who pushed Meg to ask him out.|11x7
+lou-spinazola|principal-shepherd|knows|Neighbors. The principal's home faces the building that Lou manages.|16x8
+joan-quagmire|lois|work|Peter won a game show, and Lois's house came with Joan as a maid for a week.|4x21
+eddie-the-ostrich|chris|knows|The bird provided the laughter when Chris turned into Sheldon Cooper.|16x1
+billy-finn|principessa|knows|The dolphin and the cat share a cowboy song with the show's other animals.|19x7
+bud-swanson|susie-swanson|family|Grandfather and granddaughter, through his son Joe.|14x2
+doug-the-pimple|brian|enemies|The pimple had Chris wreck Brian's dinner with his Bachelorette date.|4x7
+doug-the-pimple|joe|enemies|Joe's porch got a burning bag because the pimple told Chris to leave it there.|4x7
+brooke-roberts|chris|knows|She came to dinner, and Chris humiliated her on orders from his own pimple.|4x7
+brooke-roberts|stewie|knows|Stewie invited her back years later to tell Brian where he went wrong.|11x12
+carolyn|stewie|knows|Stewie told Brian to go slowly with her, and that advice lost her.|7x1
+rita|stewie|knows|He put her on the guest list when he gathered the women from Brian's past.|11x12
+tracy-flannigan|stewie|knows|Stewie brought her in to help explain what is wrong with Brian's love life.|11x12
+alana-fitzgerald|stewie|enemies|She won over nearly every Griffin but admitted that she had never liked him.|20x17
+alana-fitzgerald|brian|knows|Brian confronted her for Lois, and she easily threw him off the subject.|20x17
+old-west|chris|friends|He practiced being a good father on Chris while camping behind the Griffins' house.|21x12
+brick-baker|joe|friends|Brick won Joe over with show tickets, and then heard about nothing but Peter.|20x13
+brick-baker|quagmire|friends|Quagmire spent a day on Brick's slip and slide while Peter was left out.|20x13
+griffin-peterson|lois|love|Peterson's lost bride, Lady Redbush, is the image of Lois.|7x16
+griffin-peterson|stewie|enemies|Stewie's royal double, King Stewart, stole Peterson's bride and shipped him overseas.|7x16
+griffin-peterson|meg|love|Peterson's colonial wife is a double of Meg. He shot her when his true love came back.|7x16
+griffin-peterson|joe|friends|Peterson befriended a man just like Joe on the ship to America.|7x16
+gretchen-mercer|meg|knows|Meg was the one who worked out what Gretchen's text to Peter really meant.|14x17
+george-townsend|peter|knows|He held a grudge because Brian abandoned him to go and live with Peter.|18x11
+pouncy|peter|friends|Peter let the cat introduce a cutaway herself.|19x19
+isabella|quagmire|knows|Quagmire flew a plane to Mexico to get her family out, and crooked police stole it.|15x19
+isabella|stewie|knows|Stewie talked Chris into asking her on a date.|15x19
+lindsey|mort|knows|Quagmire sent Mort home in his Lois outfit once Lindsey was there to wear one.|10x13
+chadley|lois|knows|Lois took a mail job to afford the school that he and Stewie attended.|14x17
+georgie-pizza-man|peter|knows|He died in Peter's bathroom, so Peter's family finished his route to cover it up.|20x12
+joey-goodtimes|quagmire|knows|Joey shows up whenever Joe takes one of Quagmire's old Navy sleeping pills.|24x14
+oscar-bear|lois|knows|Lois dug him out of storage and brought him back into Stewie's life.|12x3
+jeffrey|lois|knows|Lois tossed a cheesecake into the sea in Bermuda, and it drew the sharks that killed him.|23x13
+jeffrey|quagmire|knows|Quagmire helped to dump the cheesecake that brought the sharks to Jeffrey.|23x13
+courtney|anna-lee-quagmire|family|Half sisters. Quagmire is the father of both.|17x15
 `;
 // Episodes each character appears in, mostly from the wiki's cast lists. * means nearly every episode.
 // Plain mentions and scenes only on the DVD are left out, and the lists have gaps.
