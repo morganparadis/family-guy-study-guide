@@ -286,8 +286,7 @@ ${done ? `<p class="note" role="status"><b>${d.picked === q.answer ? 'Right!' : 
   quest.addEventListener('click', () => { if (stack.length || play.busy || ctx.trivia?.asking || ctx.trivia?.busy) return; hud.setPaused(true); if (!stack.length) open('pause'); open('missions'); });
   addEventListener('keydown', e => { if (e.code !== 'KeyG' || e.repeat || e.ctrlKey || e.metaKey || e.altKey || stack.length) return; toGarage(); });
   play.on('coins', d => { if (d?.n > 0 && !save.options.coinTip && !play.busy && !stack.length) { save.options.coinTip = true; play.keep(); hud.message('Coins buy new cars!', 3200); } });
-  const tall = matchMedia('(orientation:portrait) and (max-width:700px)');
-  const tickGoal = () => { const hide = !!(play.busy || stack.length || (tall.matches && ctx.trivia?.busy)); if (goals.hidden !== hide) goals.hidden = hide; if (!hide && --goalT <= 0) { goalT = 15; drawGoal(); drawQuest(); } };
+  const tickGoal = () => { const hide = !!(play.busy || stack.length || ctx.trivia?.busy); if (goals.hidden !== hide) goals.hidden = hide; if (!hide && --goalT <= 0) { goalT = 15; drawGoal(); drawQuest(); } };
   // while driving: pressing a stick opens the pause menu
   // early in the first drive, once: how to get round a corner
   let drove = 0, wasAt = 0;
@@ -296,7 +295,7 @@ ${done ? `<p class="note" role="status"><b>${d.picked === q.answer ? 'Right!' : 
   const update = () => { tickGoal(); turnTip(); const p = [...(navigator.getGamepads?.() || [])].find(p => p?.connected), on = !!(p && (p.buttons[10]?.pressed || p.buttons[11]?.pressed)); if (on && !padWas && !stack.length) open('pause'); padWas = on; held.s = on; held.a = !!p?.buttons[0]?.pressed; held.b = !!p?.buttons[1]?.pressed; };
 
   // the pause button and the P key belong to the HUD; its pause becomes this menu
-  ctx.el.addEventListener('game-pause', e => { if (e.detail?.paused) { if (!stack.length && !ctx.trivia?.asking && !ctx.trivia?.busy) open('pause'); } else if (stack.length && !hidden) close(); });
+  ctx.el.addEventListener('game-pause', e => { if (e.detail?.paused) { if (!stack.length && !ctx.trivia?.asking) open('pause'); } else if (stack.length && !hidden) close(); });
   play.on('coins', () => { const c = panel.querySelector('.dx-coins'); if (c) c.textContent = num(save.coins) + ' coins'; });
   if (!save.cars.includes(starter())) save.cars.unshift(starter());                 // everybody owns the starter; cars bought before stay bought
   if (!save.cars.includes(save.car) || !(ctx.car?.cars || []).some(c => c.id === save.car)) save.car = starter();

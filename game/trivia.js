@@ -160,7 +160,7 @@ export const buildTrivia = ctx => {
     get streak() { return streak; }, get multiplier() { return multiplierOf(streak); },
     get level() { return level; }, set level(v) { level = Math.max(1, Math.min(5, Math.round(+v || 1))); rec.level = level; ups = downs = 0; },
     stats, missed, mostMissed: (n = 12) => Object.values(rec.missed).map(m => ({ question: m.q, count: m.n })).sort((a, b) => b.count - a.count).slice(0, n),
-    get cardOpen() { return ui.card.open; }, get asking() { return ui.card.open; }, get reading() { return !!job && job.phase === 'read'; }, get active() { return job ? job.q : null; },
+    get busy() { return !!job || ui.card.open; }, get cardOpen() { return ui.card.open; }, get asking() { return ui.card.open; }, get reading() { return !!job && job.phase === 'read'; }, get active() { return job ? job.q : null; },
     get zones() { return arches.zones; }, get bank() { return open(); }, levels: LEVELS, arches, ui,
   };
 };

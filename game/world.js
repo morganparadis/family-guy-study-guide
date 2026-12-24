@@ -11,7 +11,7 @@ const CH = 192;      // a block of land is a square this wide
 const SHOW = 680;    // every block this near the car is there (the camera sees 620 m)
 const AHEAD = 3;     // blocks are made for where the car will be in this many seconds
 const KEEP = 1000;   // blocks farther than this are thrown away
-const FIRST = 360;   // made before the game starts; the rest of the first view follows in the next moments
+const FIRST = 230;   // made before the game starts; the rest of the first view follows in the next moments
 const SLICE = 3;     // milliseconds a frame spent making blocks
 
 export const buildWorld = ctx => {
