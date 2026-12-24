@@ -2,13 +2,13 @@
 // they know, with a string to each. Data is in data/ties.js.
 const drawPeopleMap = (() => {
   const KIND = { family: 'Family', love: 'Romance', friends: 'Friends', work: 'Work', enemies: 'Rivals', knows: 'Knows' };
-  const LEFT = [['Griffin relatives', 'francis thelma mickey-mcfinnigan karen-griffin nate-griffin bertram dylan-flannigan jasper ricardo'],
-    ['Spooner Street', 'quagmire ida-davis brenda-quagmire quagmires-kids cleveland loretta cleveland-jr joe bonnie kevin-swanson susie-swanson'],
-    ['Quahog 5 News', 'tom-tucker diane-simmons joyce-kinney tricia-takanawa ollie-williams jake-tucker'],
-    ['The Clam and the brewery', 'jerome horace angela opie fouad'], ['Stand-ins and stuffed bears', 'rupert vinny new-brian']];
-  const RIGHT = [['Pewterschmidts and Wests', 'carter barbara carol-west patrick-pewterschmidt mayor-west wild-west'],
-    ['Around town', 'mort muriel-goldman herbert hartman bruce seamus carl consuela jillian pearl-burton greased-up-deaf-guy'],
-    ['School and playground', 'principal-shepherd neil-goldman connie-damico randy-fulcher doug penelope'], ['Legends and guests', '']];
+  const LEFT = [['Griffin relatives', 'francis thelma mickey-mcfinnigan karen-griffin nate-griffin chip-griffin bertram dylan-flannigan jasper ricardo'],
+    ['Spooner Street', 'quagmire ida-davis brenda-quagmire quagmires-kids cleveland loretta cleveland-jr donna-tubbs-brown rallo-tubbs roberta-tubbs principessa joe bonnie kevin-swanson susie-swanson'],
+    ['Quahog 5 News', 'tom-tucker diane-simmons joyce-kinney tricia-takanawa ollie-williams jake-tucker stacy-tucker'],
+    ['The Clam and the brewery', 'jerome horace angela opie fouad stella bert-and-sheila preston-lloyd nigel-pinchley santos-and-pasquel'], ['Stand-ins and stuffed bears', 'rupert vinny new-brian']];
+  const RIGHT = [['Pewterschmidts and Wests', 'carter barbara carol-west patrick-pewterschmidt marguerite-pewterschmidt mayor-west wild-west'],
+    ['Around town', 'mort muriel-goldman herbert hartman bruce seamus carl consuela jillian pearl-burton greased-up-deaf-guy derek-wilcox jess-schlotz jeff-fecalman judge-blackman jonathan-weed paddy-tanniger al-harrington jim-kaplan mr-washee-washee'],
+    ['School and playground', 'principal-shepherd neil-goldman connie-damico randy-fulcher doug penelope olivia-fuller miss-tammy ruth-cochamer patty gina lana-lockhart'], ['Legends and guests', '']];
   let app, ties, seen, core, now = null, root, hot = '', due = 0;
   const $$ = q => root.querySelector(q);
 

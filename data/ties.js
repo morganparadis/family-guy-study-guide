@@ -209,6 +209,92 @@ jesus|god|family|Son and father. Jesus stays in Quahog partly to avoid tension a
 greased-up-deaf-guy|jake-tucker|knows|He supplied the drugs that Brian and Stewie planted on Jake.|4x1
 dylan-flannigan|evil-monkey|enemies|Dylan beat him up, which let Chris finally see inside the closet.|6x11
 rupert|new-brian|enemies|New Brian's treatment of the bear is what got him killed.|7x5
+jonathan-weed|peter|work|Weed was Peter's boss at the toy factory.|1x1
+jonathan-weed|lois|knows|She hosted the dinner at the Griffin home where he choked to death.|3x9
+paddy-tanniger|brian|work|Paddy worked at the Hummer dealership that took Brian on.|4x12
+paddy-tanniger|stewie|enemies|Stewie, with Brian, ran him over with a tank.|5x3
+donna-tubbs-brown|cleveland|love|Donna is Cleveland's second wife.|8x19
+donna-tubbs-brown|lois|friends|She joins Lois and the other women for nights out.|10x8
+donna-tubbs-brown|rallo-tubbs|family|Mother and son.|8x19
+donna-tubbs-brown|roberta-tubbs|family|Mother and daughter.|12x20
+donna-tubbs-brown|cleveland-jr|family|Donna is his stepmother.|
+rallo-tubbs|cleveland|family|Stepson and stepfather.|8x19
+rallo-tubbs|cleveland-jr|family|Stepbrothers.|
+rallo-tubbs|roberta-tubbs|family|Younger brother and older sister.|
+roberta-tubbs|cleveland|family|Cleveland is her stepfather.|12x20
+roberta-tubbs|quagmire|knows|Quagmire volunteered to house her during repairs at the Browns' place.|12x20
+olivia-fuller|stewie|love|Duet partners, then rivals, then a brief pretend marriage.|5x7
+olivia-fuller|brian|work|She talked Brian into replacing Stewie with her in his music act.|15x1
+olivia-fuller|vinny|work|She hired Vinny as her new singing dog.|15x1
+stacy-tucker|tom-tucker|love|Formerly husband and wife.|5x2
+stacy-tucker|jake-tucker|family|She raised Jake, though one episode hints she is not his biological mother.|2x4
+stacy-tucker|diane-simmons|knows|Diane brought up Tom's wife on the air.|1x2
+judge-blackman|peter|knows|The judge has presided over Peter's cases since the welfare fraud trial.|1x1
+judge-blackman|brian|knows|He has ruled on Brian's custody fight and drunk driving charge.|3x13
+judge-blackman|mayor-west|knows|He presided over Mayor West's murder trial.|11x16
+al-harrington|peter|knows|Peter has tracked him down over a joke and shaken him down for protection money.|8x19
+al-harrington|quagmire|knows|Quagmire joined the hunt for the source of a dirty joke and ended at Al's door.|8x19
+al-harrington|joe|knows|Joe also went along to confront Al about the joke.|8x19
+marguerite-pewterschmidt|lois|family|Marguerite's favorite niece inherited her Newport mansion.|2x1
+marguerite-pewterschmidt|carter|family|She was Carter's aunt.|
+marguerite-pewterschmidt|peter|work|Peter was her towel boy, and she did not care for him.|
+ruth-cochamer|meg|friends|School friends.|
+ruth-cochamer|connie-damico|knows|Ruth went to Connie's Halloween party with Meg.|9x4
+ruth-cochamer|principal-shepherd|knows|He introduced her and mangled her last name.|15x13
+ruth-cochamer|patty|friends|Both belong to Meg's circle.|
+patty|meg|friends|School friends.|
+gina|connie-damico|friends|Gina is one of Connie's loyal followers.|2x14
+gina|meg|enemies|Gina bullies Meg, alone or with the group.|2x14
+miss-tammy|stewie|knows|She is his preschool teacher.|13x9
+miss-tammy|lois|knows|She recruited Lois as a classroom aide and leaned on her heavily.|13x17
+jeff-fecalman|brenda-quagmire|love|An abusive relationship that the guys set out to end.|10x3
+jeff-fecalman|quagmire|enemies|Quagmire killed him after Jeff tried to strangle him.|10x3
+jeff-fecalman|joe|enemies|Joe went along on the fatal hunting trip and was knocked out by Jeff.|10x3
+jess-schlotz|brian|love|He married her expecting it to be brief, and then she was cured.|17x1
+jess-schlotz|peter|knows|Peter saved Brian after she left him at the pound.|17x2
+nicole-chicken|giant-chicken|love|Husband and wife until she left him.|19x10
+nicole-chicken|lois|enemies|They slap-fought after Nicole found Ernie having coffee with Lois.|16x4
+nicole-chicken|peter|knows|She and Ernie took Peter out to dinner to make peace.|5x16
+james-bottomtooth|brian|work|Colleagues at The New Yorker.|4x15
+james-bottomtooth|chris|knows|Bottomtooth's son is Chris's schoolmate at Morningwood Academy.|5x16
+james-bottomtooth|quagmire|knows|He attended Quagmire's class on picking up women.|9x14
+santos-and-pasquel|peter|work|They were his crew when he worked as a fisherman.|
+santos-and-pasquel|joe|knows|They saved Joe's life.|4x5
+santos-and-pasquel|stewie|knows|They offered to babysit him and were turned down.|4x8
+bert-and-sheila|peter|work|His bosses at the brewery, who made him the company mascot.|17x9
+bert-and-sheila|brian|work|They hired Brian to play Hops the dog.|17x9
+bert-and-sheila|angela|knows|They were hired to replace her after her death.|17x9
+preston-lloyd|peter|work|Preston is Peter's demanding boss at the brewery.|20x8
+preston-lloyd|stella|work|He applied his strict bereavement policy to her.|21x16
+preston-lloyd|bert-and-sheila|knows|He succeeded them as brewery manager.|20x8
+jim-kaplan|peter|knows|Peter is his most dependable customer and victim.|2x8
+jim-kaplan|meg|knows|A car-buying trip for Meg ended with Peter buying a tank from him.|5x3
+tomik-and-bellgarde|peter|knows|They attend the same Alcoholics Anonymous meetings.|9x10
+tomik-and-bellgarde|joe|knows|Joe told them to keep it down at the next booth.|12x17
+stella|peter|work|Coworkers at the brewery.|10x11
+stella|opie|work|She temporarily filled his spot at the brewery.|10x11
+stella|angela|work|Angela was her boss and once made her face the wall for privacy.|12x9
+mr-washee-washee|peter|enemies|He banned Peter, beat him up, and later taught him violin.|9x14
+mr-washee-washee|lois|knows|Lois used his dry cleaning service for ten years.|9x14
+lana-lockhart|chris|knows|His English teacher, who exploited his crush to plot a murder.|4x2
+lana-lockhart|brian|work|She succeeded Brian as the English class teacher.|4x2
+derek-wilcox|jillian|love|Husband and wife.|7x14
+derek-wilcox|brian|knows|Brian is Jillian's envious ex.|7x14
+derek-wilcox|diane-simmons|enemies|Diane killed him to stop him from calling the police.|9x1
+phineas-and-barnaby|stewie|knows|They found him in a trash can.|2x17
+phineas-and-barnaby|joe|knows|They share the Quahog Gym with Joe during his training.|3x15
+phineas-and-barnaby|peter|knows|They work out at the gym where Peter trains.|3x15
+chip-griffin|peter|family|Twin brothers who were once attached at the neck.|12x2
+chip-griffin|hartman|knows|Hartman found him and performed the separation.|12x2
+chip-griffin|lois|family|She took him in as Peter's brother and defended his right to live actively.|12x2
+big-fat-paulie|peter|knows|Peter had to entertain him to repay a mob favor.|2x16
+big-fat-paulie|lois|enemies|Paulie put a hit out on her over a misunderstanding.|2x16
+principessa|quagmire|family|His beloved cat.|11x5
+principessa|brian|enemies|Brian envied her and eventually arranged a hit on her.|11x21
+principessa|lois|knows|Lois cat-sat her while Quagmire was away.|11x5
+nigel-pinchley|lois|knows|He tried to court her.|3x4
+nigel-pinchley|horace|knows|Nigel took over the Clam, where Horace works.|3x4
+nigel-pinchley|stewie|knows|Stewie tried to teach his daughter to speak properly.|3x4
 `;
 // Episodes each character appears in, mostly from the wiki's cast lists. * means nearly every episode.
 // Plain mentions and scenes only on the DVD are left out, and the lists have gaps.
@@ -287,4 +373,36 @@ doug|17x17,18x20,19x5,19x14,19x17,19x18,20x1,20x4,20x5,20x6,20x8,21x4,21x8,21x10
 vern-and-johnny|2x2,4x3,4x12,4x18,4x23,5x4,6x9,14x15,18x17
 penelope|10x19
 conway-twitty|5x13,6x7,7x9,9x18,11x6
+jonathan-weed|1x1,1x5,2x2,2x7,2x8,2x18,3x1,3x3,3x9,18x17
+paddy-tanniger|2x21,4x12,5x3,18x17
+donna-tubbs-brown|8x19,10x8,12x6,12x18,12x20,13x5,13x10,13x14,13x16,13x17,13x18,14x1,14x6,14x7,14x9,14x11,14x16,14x18,15x5,15x9,15x10,15x14,15x20,16x1,16x3,16x4,16x9,16x10,16x14,16x16,16x19,17x1,17x5,17x8,17x14,17x15,17x18,18x1,18x2,18x6,18x7,18x8,18x9,18x10,18x12,18x15,18x17,19x1,19x3,19x6,19x7,19x14,20x3,20x10,20x14,20x16,20x17,20x19,21x1,21x2,21x3,21x4,21x5,21x9,21x10,21x11,21x16,21x19,22x8,22x9,22x10,22x12,22x14,23x4,23x7,23x8,23x10,23x12,23x13,23x14,23x15,23x16,23x17,24x0,24x5,24x8,24x13
+rallo-tubbs|8x19,9x18,12x5,12x20,13x5,14x6,14x7,14x9,14x11,15x5,15x9,15x10,16x9,16x14,16x19,17x15,18x6,18x7,18x9,18x12,18x15,20x14,20x19,21x2,22x10,22x12
+roberta-tubbs|12x20,13x5,13x16,14x6,14x7,14x9,14x11,14x16,15x9,15x10,16x9,16x14,16x19,17x15,18x2,18x6,18x7,18x12,18x15,20x16,21x2,21x6,22x10,22x12,23x10
+olivia-fuller|3x18,5x7,15x1
+stacy-tucker|2x7,4x1
+judge-blackman|1x1,2x7,3x13,3x17,4x6,4x9,5x1,6x4,6x8,7x6,8x16,9x10,10x5,11x16,12x6,16x14,18x17
+al-harrington|4x29,6x1,6x11,7x9,7x10,8x19,10x21,13x1,13x2,13x16,15x14,17x15,19x5,19x14
+marguerite-pewterschmidt|2x1
+ruth-cochamer|4x4,4x6,5x8,5x10,6x7,9x4,10x20,11x7,12x4,13x8,14x12,15x13,15x16,15x18,16x4,16x8,17x19,18x4,19x6,20x16,24x7
+patty|4x4,4x6,4x13,5x8,5x10,6x7,9x4,11x7,12x4,13x8,14x12,15x13,15x16,15x18,16x4,16x8,17x19,18x4,19x6,20x16,21x8,24x7
+gina|2x14,3x5,3x10,4x4,4x6,6x7,6x8,7x13,8x11,9x13,18x10
+miss-tammy|13x9,13x17,14x1,14x2,14x15,15x6,15x14,17x3,20x4,20x8,21x10,24x1
+jeff-fecalman|8x7,10x3
+jess-schlotz|17x1,17x2,18x17
+nicole-chicken|5x16,16x4,19x10
+james-bottomtooth|4x15,4x25,5x16,7x9,7x12,9x14,23x16
+santos-and-pasquel|3x18,4x5,4x8,4x12,6x6
+bert-and-sheila|17x9,17x13,17x14,18x1,18x2,18x4,18x7,18x16,19x14
+preston-lloyd|20x8,20x20,21x5,21x6,21x16,21x18,22x2,22x10,23x0,23x3,24x8
+jim-kaplan|2x8,2x12,2x16,3x10,3x15,3x22,4x10,4x29,5x3,5x14,7x9,9x13,14x15
+tomik-and-bellgarde|6x11,8x9,8x12,8x13,9x7,9x10,10x22,12x17,13x16,16x4,24x10
+stella|10x11,12x9,12x15,12x17,13x16,15x12,16x9,16x18,18x1,19x9,20x8,21x16
+mr-washee-washee|9x14,15x13,16x4
+lana-lockhart|4x2,4x6
+derek-wilcox|7x14,9x1,18x17
+phineas-and-barnaby|2x17,3x15,5x13,11x17,14x15,16x5
+chip-griffin|12x2,19x15
+big-fat-paulie|2x16,18x17
+principessa|11x5,11x18,11x21,19x7,20x15
+nigel-pinchley|3x4,18x17
 `;

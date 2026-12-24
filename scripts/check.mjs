@@ -20,6 +20,8 @@ for (const r of refs) {
 }
 for (const f of facts) if (f.length < 5 || f.length > 6 || (f[5] && f[5].split(';;').length !== 3) || f[2].split(';').length !== 3 || f[2].split(';').some(w => f[1].split('~').includes(w.trim()))) fail('fact', f[0]);
 if (new Set(facts.map(f => f[0])).size !== facts.length) fail('duplicate fact question');
+// a wrong answer's note has to be about its own question, so a stock line cannot be shared between two
+const stock = new Map(); for (const f of facts) for (const n of (f[5] || '').split(';;')) if (/ is the one (who|that|whose|with) /.test(n)) { if (stock.has(n.trim())) fail('one note under two questions', n); stock.set(n.trim(), f[0]); }
 const dir = process.argv[2];
 if (dir) {
   const eps = JSON.parse(fs.readFileSync(dir + '/eps.json')), arts = JSON.parse(fs.readFileSync(dir + '/arts.json'));

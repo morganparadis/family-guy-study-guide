@@ -153,6 +153,7 @@ files.set('cutaways/index.html', shell({ up: '../', path: 'cutaways/', title: `E
 <div class="body"><h2>What the cutaways spoof most</h2>${spoofed.map(([l]) => `<h3 class="sec">${esc(l[0].cut.ref)}</h3><ul class="names">${l.map(q => `<li><a href="${q.cut.slug}/">${esc(q.cut.title)}</a> <span class="meta">${q.cut.ep.code}</span></li>`).join('')}</ul>`).join('\n')}</div>` }));
 
 // ---- characters ----
+const sceneFor = p => { const x = [p.first, ...p.facts.flatMap(f => f.eps)].find(x => x && pics.scene(x)) || eps[0]; return { ...pics.scene(x), tag: 'From ' + x.title }; };
 const face = p => { const [id, kind = 'medium_portrait', x = 50, y = 12, z = 1] = PIC[p.slug] || [], c = FACE[p.slug] && D.CLIPS.filter(q => q[0] === p.slug)[FACE[p.slug][1]];
   if (id) { const src = `https://static.tvmaze.com/uploads/images/${kind}/${Math.floor(id / 2500)}/${id}.jpg`; return { src, html: `<span class="face" style="--x:${x}%;--y:${y}%;--z:${z}"><img src="${src}" alt="${esc(p.name)}" loading="lazy"></span>` }; }
   return c ? { src: `https://media.giphy.com/media/${c[1]}/480w_s.jpg`, html: `<span class="face" style="--x:${FACE[p.slug][2]}%"><img src="https://media.giphy.com/media/${c[1]}/480w_s.jpg" alt="${esc(p.name)}" loading="lazy"></span>` } : null; };
@@ -163,7 +164,7 @@ for (const p of people) {
     data: [{ '@type': 'Person', name: p.name, ...(p.full && p.full !== p.name ? { alternateName: p.full } : {}), description: `Fictional character in Family Guy. ${p.about}`, url: SITE + path }, crumbs([['Family Guy Study Guide', SITE], ['Characters', SITE + 'characters/'], [p.name, SITE + path]])],
     main: `<div class="top"><div><span class="code">${esc(p.role)}</span><h1>${esc(p.name)}</h1><p>${esc(p.about)}</p><div class="row do"><a class="btn go" href="../../#who/${p.slug}">Clips of ${esc(p.name)}</a></div></div></div>
 <div class="body"><div class="file"><div><h2>The file on ${esc(p.name)}</h2>${cards(p.facts, (q, u) => pics.fact(p, q, u), q => `<p>${esc(q.text)}${q.eps.map(x => ` <a href="../../episodes/${x.slug}/">${x.code}</a>`).join('')}</p>`)}</div>
-<div class="side">${f ? f.html : ''}<dl>${p.full && p.full !== p.name ? `<dt>Full name</dt><dd>${esc(p.full)}</dd>` : ''}${p.voice ? `<dt>Voice</dt><dd>${esc(p.voice)}</dd>` : ''}${p.first ? `<dt>First episode</dt><dd><a href="../../episodes/${p.first.slug}/">${esc(p.first.title)}</a></dd>` : ''}${told.length ? `<dt>Cutaways set up</dt><dd>${count(told.length)} in the catalog</dd>` : ''}</dl></div></div>
+<div class="side">${f ? f.html : `<div class="clip">${picture({ ...sceneFor(p), tag: '' })}</div><p class="meta">${esc(sceneFor(p).tag)}. There is no portrait of ${esc(p.name)} here yet.</p>`}<dl>${p.full && p.full !== p.name ? `<dt>Full name</dt><dd>${esc(p.full)}</dd>` : ''}${p.voice ? `<dt>Voice</dt><dd>${esc(p.voice)}</dd>` : ''}${p.first ? `<dt>First episode</dt><dd><a href="../../episodes/${p.first.slug}/">${esc(p.first.title)}</a></dd>` : ''}${told.length ? `<dt>Cutaways set up</dt><dd>${count(told.length)} in the catalog</dd>` : ''}</dl></div></div>
 ${(l => l.length ? `<h2 class="sec">Watch ${esc(p.name)}</h2>${tubes(l, '../../')}${TUBE_NOTE}` : '')(spread(D.VIDEOS.filter(v => pics.whoIn(v[1]) === p.slug), 9))}
 ${p.ties.length ? `<h2 class="sec">Who ${esc(p.name)} knows</h2>${cards(p.ties, t => pics.who(t.to.slug) || (t.ep && pics.scene(t.ep)) || { ...pics.who(p.slug), tag: p.name }, t => `<h3><a href="../${t.to.slug}/">${esc(t.to.name)}</a></h3><p>${esc(t.text)}${t.ep ? ` <a href="../../episodes/${t.ep.slug}/">${t.ep.code}</a>` : ''}</p>`)}` : ''}
 ${some.length ? `<h2 class="sec">${told.length > some.length ? 'Some cutaways' : 'Cutaways'} ${esc(p.name)} set up</h2>${cards(some, cutPic, c => cutItem(c))}` : ''}
@@ -172,7 +173,7 @@ ${some.length ? `<h2 class="sec">${told.length > some.length ? 'Some cutaways' :
 files.set('characters/index.html', shell({ up: '../', path: 'characters/', title: `Family Guy Characters: ${people.length} Files, from Peter to the Side Characters`, about: `${people.length} Family Guy characters, with their history, who they know, who voices them, and the cutaways they set up.`,
   data: [crumbs([['Family Guy Study Guide', SITE], ['Characters', SITE + 'characters/']])],
   main: `<div class="top"><div><h1>Family Guy characters</h1><p>${people.length} files, from the Griffins to people you forgot existed.</p></div></div>
-<div class="body">${cards(people, p => { const q = pics.who(p.slug); return q ? { ...q, tag: '' } : pics.scene(p.first || p.facts.flatMap(f => f.eps)[0] || eps[0]); }, p => `<h3><a href="${p.slug}/">${esc(p.name)}</a></h3><p>${esc(p.role)}</p>`)}</div>` }));
+<div class="body">${cards(people, p => { const q = pics.who(p.slug); return q ? { ...q, tag: '' } : sceneFor(p); }, p => `<h3><a href="${p.slug}/">${esc(p.name)}</a></h3><p>${esc(p.role)}</p>`)}</div>` }));
 
 // ---- references ----
 const epLink = (x, up) => `<a href="${up}episodes/${x.slug}/">${x.code}, ${esc(x.title)}</a>`, more = new Set();
