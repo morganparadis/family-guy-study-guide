@@ -1,6 +1,6 @@
 // The shared leaderboard. It stays off until both values below are filled in; the steps are in leaderboard/README.md.
 // The key is the publishable one, which is made to be public. The database only lets it call three functions.
-const SCORE_DB = { url: '', key: '' };
+const SCORE_DB = { url: 'https://vyqwzoqwlqpibvowhvxu.supabase.co', key: 'sb_publishable_LWXSyp1cWtEpNjigCq7Dgg_zKnh7Uio' };
 const fgScores = (() => {
   const on = !!(SCORE_DB.url && SCORE_DB.key), ID = 'fg-player', NAME = 'fg-name', kept = {};
   const read = k => { try { return localStorage.getItem(k) || kept[k] || ''; } catch { return kept[k] || ''; } };
