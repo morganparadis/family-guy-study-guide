@@ -17,7 +17,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=09bb73f740">
 <meta name="theme-color" content="#d2161e">
 <link rel="stylesheet" href="style.css?v=666d7522a6">
-<link rel="stylesheet" href="home.css?v=15780ad9a7">
+<link rel="stylesheet" href="home.css?v=5ef9442387">
+<link rel="stylesheet" href="story.css?v=d568b9880c">
 <link rel="stylesheet" href="people-map.css?v=9f5283122a">
 <link rel="stylesheet" href="town-map.css?v=65d85c896e">
 <link rel="stylesheet" href="corrections.css?v=f005c83ad4">
@@ -26,7 +27,7 @@
 <header>
   <a class="brand" href="#explore" aria-label="Family Guy Study Guide, home"><img class="logo" src="header-logo.webp?v=154700613b" width="1100" height="270" alt=""></a>
   <nav aria-label="Main">
-    <a class="drive" href="game/">Drive</a><a href="#explore">Search</a><div class="menu"><button aria-expanded="false" aria-controls="m-browse">Browse</button><div id="m-browse" hidden><a href="#cutaways">Cutaways</a><a href="#refs">References</a><a href="#episodes">Episodes</a><a href="#characters">Characters</a><a href="#lore">Lore</a></div></div><div class="menu"><button aria-expanded="false" aria-controls="m-maps">Maps</button><div id="m-maps" hidden><a href="#town">Town map</a><a href="#map">Character map</a><a href="#gags">Gag map</a></div></div><div class="menu"><button aria-expanded="false" aria-controls="m-play">Play</button><div id="m-play" hidden><a href="#trivia">Trivia</a><a href="game/">Driving game</a><a href="#cards">Flashcards</a></div></div>
+    <a class="drive" href="game/">Drive</a><a href="#explore">Search</a><div class="menu"><button aria-expanded="false" aria-controls="m-browse">Browse</button><div id="m-browse" hidden><a href="#story">Storylines</a><a href="#cutaways">Cutaways</a><a href="#refs">References</a><a href="#episodes">Episodes</a><a href="#characters">Characters</a><a href="#lore">Lore</a></div></div><div class="menu"><button aria-expanded="false" aria-controls="m-maps">Maps</button><div id="m-maps" hidden><a href="#town">Town map</a><a href="#map">Character map</a><a href="#gags">Gag map</a></div></div><div class="menu"><button aria-expanded="false" aria-controls="m-play">Play</button><div id="m-play" hidden><a href="#trivia">Trivia</a><a href="game/">Driving game</a><a href="#cards">Flashcards</a></div></div>
   </nav>
 </header>
 <main>
@@ -83,6 +84,7 @@
   <section id="v-map" hidden></section>
   <section id="v-town" hidden></section>
   <section id="v-lore" hidden></section>
+  <section id="v-story" hidden></section>
   <section id="v-gags" hidden>
     <div class="cork">
       <div class="gtop"><h1>The running gag map</h1><div id="gsum" aria-live="polite"></div></div>
@@ -106,7 +108,7 @@
 </main>
 <footer>
   <a class="flogo" href="#explore" aria-label="Back to the home page"><img src="logo.webp?v=8a166db4e3" width="620" height="755" alt="" loading="lazy"></a>
-  <p class="wrong">Browse Family Guy <a href="clips/">clips</a>, <a href="lore/">lore</a>, <a href="references/">references</a>, <a href="cutaways/">cutaways</a>, <a href="characters/">characters</a>, and <a href="episodes/">episodes</a></p>
+  <p class="wrong">Browse Family Guy <a href="storylines/">storylines</a>, <a href="clips/">clips</a>, <a href="lore/">lore</a>, <a href="references/">references</a>, <a href="cutaways/">cutaways</a>, <a href="characters/">characters</a>, and <a href="episodes/">episodes</a></p>
   <p class="wrong">See something wrong? <button type="button" class="lk" data-correct>Submit a correction</button></p>
   <p>An unofficial fan project, not affiliated with Fox, Disney, or the show's creators. Family Guy and its characters belong to their owners. Real people appear here only as the show jokes about them, so none of it is fact about them.</p>
   <p>Pictures and clips load from the show's <a href="https://giphy.com/family-guy">verified GIPHY account</a> and Fox's, longer scenes play from its official YouTube channels, and episode stills load from <a href="https://www.tvmaze.com/shows/84/family-guy">TVmaze</a>, so those sites can see that you visited. Google Analytics counts visits here, with no ads, and skips anyone whose browser asks not to be tracked. The rooms and streets are original drawings. Cast photos are credited on the <a href="#cast">voice cast page</a>.</p>
@@ -135,9 +137,11 @@
 <script src="town-map.js?v=31a7496b41"></script>
 <script src="people-map.js?v=356ea62989"></script>
 <script src="why.js?v=3bdb988325"></script>
-<script src="data/refpics.js?v=831ef0bed6"></script>
-<script src="pics.js?v=cd1c950c1c"></script>
-<script src="app.js?v=12b9dbef2b"></script>
+<script src="data/refpics.js?v=3c5284e004"></script>
+<script src="data/arcs.js?v=ef03541a6c"></script>
+<script src="story.js?v=175be5ee1a"></script>
+<script src="pics.js?v=d61543cf8e"></script>
+<script src="app.js?v=dbd1ef975c"></script>
 <script src="corrections.js?v=59ebacc097"></script>
 <script src="analytics.js?v=5971e1540c"></script>
 </body>

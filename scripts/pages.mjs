@@ -6,8 +6,8 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 
 import vm from 'node:vm';
 
 const root = new URL('../', import.meta.url), SITE = 'https://familyguystudyguide.com/', read = f => readFileSync(new URL(f, root), 'utf8');
-const NAMES = ['EPISODES', 'SUMMARIES_RAW', 'REFERENCES_RAW', 'CUTAWAYS_RAW', 'LORE_RAW', 'NOTES_RAW', 'STILLS', 'CLIPS', 'CHARACTERS_RAW', 'TIES_RAW', 'REFPICS'];
-const D = vm.runInNewContext(['episodes', 'summaries', 'references', 'cutaways', 'lore', 'notes', 'stills', 'clips', 'characters', 'ties', 'refpics'].map(f => read(`data/${f}.js`)).join('\n;\n') + '\n;' + read('pics.js') + `\n;({ ${NAMES.join(', ')}, makePics })`);
+const NAMES = ['EPISODES', 'SUMMARIES_RAW', 'REFERENCES_RAW', 'CUTAWAYS_RAW', 'LORE_RAW', 'NOTES_RAW', 'STILLS', 'CLIPS', 'CHARACTERS_RAW', 'TIES_RAW', 'REFPICS', 'ARCS'];
+const D = vm.runInNewContext(['episodes', 'summaries', 'references', 'cutaways', 'lore', 'notes', 'stills', 'clips', 'characters', 'ties', 'refpics', 'arcs'].map(f => read(`data/${f}.js`)).join('\n;\n') + '\n;' + read('pics.js') + `\n;({ ${NAMES.join(', ')}, makePics })`);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const lines = s => s.trim().split(/\r?\n/).filter(Boolean), plural = (n, w, many = w + 's') => `${n} ${n === 1 ? w : many}`;
 const slug = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -85,14 +85,17 @@ const topics = new Map();
   for (const x of eps) { for (const q of x.refs) add(q.type, q.title, { ep: x, title: q.title, text: q.text }); for (const c of x.cuts) if (c.ref) add('', c.ref, { ep: x, cut: c, title: c.title, text: c.text }); }
   const top = o => Object.entries(o).sort((a, b) => b[1] - a[1])[0]?.[0]; for (const t of topics.values()) { t.name = top(t.names); t.type = top(t.types); t.page = t.all.length > 3 && t.type && t.type !== 'People'; } }
 const topicLink = (name, up) => topics.get(slug(name || ''))?.page ? `<a href="${up}references/${slug(name)}/">${esc(name)}</a>` : esc(name);
+const KIND = { start: 'Starts here', turn: 'Twist', payoff: 'Payoff', callback: 'Callback', end: 'The end' }, on = b => at.get(b.ep.replace('x', '|')), arcs = new Map(D.ARCS.map(a => [a.id, a])), clipOf = id => D.CLIPS.find(c => c[1] === id);
+const beatPic = b => b.pic ? pics.clip(clipOf(b.pic), '', true) : { ...(pics.scene(on(b)) || pics.who(pics.whoIn(b.say) || 'peter', b.name)), tag: KIND[b.kind] };
 eps.forEach((x, i) => {
   const path = `episodes/${x.slug}/`, img = still(x, 'original_untouched'), prev = eps[i - 1], next = eps[i + 1], app = `../../#ep/${x.key}`;
+  const parts = D.ARCS.filter(a => a.beats.some(b => b.ep === x.key));
   const have = [x.cuts.length && plural(x.cuts.length, 'cutaway'), x.refs.length && plural(x.refs.length, 'reference'), x.lore.length && plural(x.lore.length, 'lore entry', 'lore entries')].filter(Boolean);
   files.set(path + 'index.html', shell({ up: '../../', path, image: img,
     title: `${x.title} (Family Guy ${x.code}): Cutaways and References`, about: short(`${x.where} of Family Guy. ${x.about}`, 158),
     data: [{ '@type': 'TVEpisode', name: x.title, ...(x.e ? { episodeNumber: x.e } : {}), datePublished: x.date, description: x.about, url: SITE + path, ...(img ? { image: img } : {}), partOfSeason: { '@type': 'TVSeason', seasonNumber: x.s }, partOfSeries: { '@type': 'TVSeries', name: 'Family Guy' } }, crumbs([['Family Guy Study Guide', SITE], ['Episodes', SITE + 'episodes/'], [x.title, SITE + path]])],
     main: `<div class="top${img ? ' pic' : ''}"><div><span class="code">${x.where}</span><h1>${esc(x.title)}</h1><p>${esc(x.about)}</p><p class="meta">First aired ${day(x.date)}${x.writer ? `. Written by ${esc(x.writer)}` : ''}.${have.length ? ` ${have.join(', ')}.` : ''}</p><div class="row do"><a class="btn go" href="${app}">Clips and a quiz on this episode</a></div></div>${img ? `<img src="${img}" alt="Scene from ${esc(x.title)}">` : ''}</div>
-<div class="body picks">${[x.cuts.length && `<h2>${plural(x.cuts.length, 'cutaway')}</h2>${cards(x.cuts, cutPic, c => `<h3><a href="../../cutaways/${c.slug}/">${esc(c.title)}</a></h3><p>${esc(c.text)}</p>${c.ref ? `<p class="meta">Spoofs ${esc(c.ref)}</p>` : ''}`)}`, x.refs.length && `<h2>${plural(x.refs.length, 'reference')}</h2>${cards(x.refs, (q, u) => refPic(x, q, u), q => `<h3>${topicLink(q.title, '../../')}</h3><p>${esc(q.text)}</p>`)}`, x.lore.length && `<h2>Lore from this episode</h2>${cards(x.lore, (q, u) => pics.lore(q, u), q => `<h3>${esc(q.title)}</h3><p>${esc(q.text)}</p>`)}`].filter(Boolean).join('\n')}
+<div class="body picks">${[x.cuts.length && `<h2>${plural(x.cuts.length, 'cutaway')}</h2>${cards(x.cuts, cutPic, c => `<h3><a href="../../cutaways/${c.slug}/">${esc(c.title)}</a></h3><p>${esc(c.text)}</p>${c.ref ? `<p class="meta">Spoofs ${esc(c.ref)}</p>` : ''}`)}`, x.refs.length && `<h2>${plural(x.refs.length, 'reference')}</h2>${cards(x.refs, (q, u) => refPic(x, q, u), q => `<h3>${topicLink(q.title, '../../')}</h3><p>${esc(q.text)}</p>`)}`, parts.length && `<h2>Part of a longer story</h2>${cards(parts, a => beatPic(a.beats.find(b => b.ep === x.key)), a => `<h3><a href="../../storylines/${a.id}/">${esc(a.name)}</a></h3><p>${esc(a.beats.find(b => b.ep === x.key).say)}</p>`)}`, x.lore.length && `<h2>Lore from this episode</h2>${cards(x.lore, (q, u) => pics.lore(q, u), q => `<h3>${esc(q.title)}</h3><p>${esc(q.text)}</p>`)}`].filter(Boolean).join('\n')}
 <div class="turn">${prev ? `<a href="../${prev.slug}/">Previous: ${esc(prev.title)}</a>` : '<span></span>'}${next ? `<a href="../${next.slug}/">Next: ${esc(next.title)}</a>` : ''}</div></div>` }));
 });
 const seasons = [...new Set(eps.map(x => x.s))];
@@ -195,6 +198,18 @@ page('lore/', { title: `Family Guy Lore: ${count(lore.length)} Hidden Details, R
   main: `<div class="top"><div><h1>Family Guy lore</h1><p>${count(lore.length)} entries on what the show changed, hid, contradicted, or hoped you forgot.</p></div></div>
 <div class="body">${cats.map(([c, l], i) => `<h2${i ? ' class="sec"' : ''}><a href="${slug(c)}/">${esc(c)}</a></h2><p>${esc(LORE[c])}</p>${cards(l.slice(0, 4), (x, u) => pics.lore(x, u), x => loreItem(x, '../'))}<p><a href="${slug(c)}/">All ${count(l.length)}</a></p>`).join('\n')}</div>` });
 
+// ---- storylines ----
+const arcPic = a => { const b = a.beats.find(b => b.pic); return b ? pics.clip(clipOf(b.pic)) : pics.who(a.who[0]) || pics.scene(on(a.beats[0])); }, arcCard = (l, up) => cards(l, arcPic, a => `<h3><a href="${up}${a.id}/">${esc(a.name)}</a></h3><p>${esc(a.hook)}</p>`);
+D.ARCS.forEach((a, i) => { const path = `storylines/${a.id}/`, n = new Set(a.beats.map(b => b.ep)).size, next = D.ARCS[(i + 1) % D.ARCS.length];
+  page(path, { title: `${a.name}: A Family Guy Storyline in ${n} Episodes`, about: short(`${a.hook} The whole Family Guy storyline in order, from "${on(a.beats[0]).title}" to "${on(a.beats.at(-1)).title}."`, 158), image: arcPic(a).src, trail: [['Storylines', 'storylines/'], [a.name, path]],
+    main: `<div class="top"><div><span class="code">Family Guy storyline</span><h1>${esc(a.name)}</h1><p>${esc(a.hook)}</p><p class="meta">${n} episodes, season ${on(a.beats[0]).s} to season ${on(a.beats.at(-1)).s}.</p><div class="row do"><a class="btn go" href="../../#story/${a.id}">Follow it on the big map</a></div></div></div>
+<div class="body picks"><h2>The story so far</h2>${cards(a.beats, beatPic, b => `<h3>${esc(b.name)}</h3><p>${esc(b.say)}</p><p class="meta">${epLink(on(b), '../../')}</p>`)}
+${a.threads.length ? `<h2>Crosses paths with</h2>${cards(a.threads, t => arcPic(arcs.get(t.id)), t => `<h3><a href="../${t.id}/">${esc(arcs.get(t.id).name)}</a></h3><p>${esc(t.why)}.</p>`)}` : ''}
+<div class="turn"><a href="../">All storylines</a><a href="../${next.id}/">Next: ${esc(next.name)}</a></div></div>` }); });
+page('storylines/', { title: `Family Guy Storylines: ${D.ARCS.length} Running Plots, Start to Finish`, about: `The long stories inside Family Guy, episode by episode: Stewie's time machine, the chicken fights, Meg, James Woods, Brian's novel, and ${D.ARCS.length - 5} more.`, trail: [['Storylines', 'storylines/']],
+  main: `<div class="top"><div><h1>Family Guy storylines</h1><p>${D.ARCS.length} stories that run through the whole show. Pick one and follow it from episode to episode, or <a href="../#story">see how they all tie together</a>.</p></div></div>
+<div class="body">${arcCard(D.ARCS, '')}</div>` });
+
 // ---- clips ----
 const clipTile = (c, up) => { const x = c[3] && at.get(c[3].replace('x', '|')), names = (c[4] || '').split(';'), cut = x?.cuts.find(q => names.includes(q.title));
   return `<li><div class="clip" data-clip="${c[1]}"><img src="https://media.giphy.com/media/${c[1]}/480w_s.jpg" alt="${esc(c[2])}" loading="lazy"><button aria-label="Play: ${esc(c[2])}"></button></div><p>${cut ? `<a href="${up}cutaways/${cut.slug}/">${esc(c[2])}</a>` : esc(c[2])}</p>${x ? `<p class="meta">${epLink(x, up)}</p>` : ''}</li>`; };
@@ -213,7 +228,7 @@ for (const [kind, l] of [['episodes', eps], ['cutaways', cuts], ['characters', p
   if (new Set(l.map(x => x.slug)).size !== l.length) throw new Error(`two ${kind} share an address`);
 }
 const walk = d => readdirSync(new URL(d, root), { withFileTypes: true }).flatMap(f => f.isDirectory() ? walk(d + f.name + '/') : f.name.endsWith('.html') ? [d + f.name] : []);
-for (const kind of ['episodes', 'cutaways', 'characters', 'references', 'lore', 'clips']) if (existsSync(new URL(kind + '/', root))) for (const q of walk(kind + '/')) if (!files.has(q)) extra.push(q);
+for (const kind of ['episodes', 'cutaways', 'characters', 'references', 'lore', 'clips', 'storylines']) if (existsSync(new URL(kind + '/', root))) for (const q of walk(kind + '/')) if (!files.has(q)) extra.push(q);
 if (extra.length) console.log('No longer used:', extra.join(', '));
 if (process.argv.includes('--check')) { if (old.length || extra.length) { console.error(`${old.length} pages are out of date. Run: node scripts/pages.mjs`); process.exit(1); } console.log(`${files.size} generated files, all current`); }
 else { for (const [f, t] of old) { mkdirSync(new URL('./', new URL(f, root)), { recursive: true }); writeFileSync(new URL(f, root), t); } console.log(`${old.length} written, ${files.size} in all`); }

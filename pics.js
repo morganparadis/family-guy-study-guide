@@ -8,8 +8,8 @@ const makePics = ({ clips, stills, refPics, people, FACE, PIC }) => {
   const ofClip = (c, tag = '', exact = false) => ({ src: `https://media.giphy.com/media/${c[1]}/480w_s.jpg`, alt: c[2], tag, clip: c, exact });
   const key = e => e.key || e.s + 'x' + e.n;
   const scene = (e, size = 'medium_landscape') => { const id = e && stills[key(e)]; return id ? { src: tv(id, size), alt: `Scene from ${e.title}`, tag: 'From this episode' } : null; };
-  const ref = name => { const r = name && refPics[name]; if (!r) return null; const [path, png] = r, file = path.slice(path.lastIndexOf('/') + 1);
-    return { src: `https://upload.wikimedia.org/wikipedia/commons/thumb/${path}/${png || 330}px-${file}${/\.svg$/i.test(file) ? '.png' : /\.tiff?$/i.test(file) ? '.jpg' : ''}`, alt: name, tag: name, credit: `https://commons.wikimedia.org/wiki/File:${file}`, fit: /\.(svg|png)$/i.test(file) }; };
+  const ref = name => { const r = name && refPics[name]; if (!r) return null; const [path, wide] = r, file = path.slice(path.lastIndexOf('/') + 1);
+    return { src: wide ? `https://upload.wikimedia.org/wikipedia/commons/thumb/${path}/${wide}px-${file}${/\.svg$/i.test(file) ? '.png' : /\.tiff?$/i.test(file) ? '.jpg' : ''}` : `https://upload.wikimedia.org/wikipedia/commons/${path}`, alt: name, tag: name, credit: `https://commons.wikimedia.org/wiki/File:${file}`, fit: /\.(svg|png)$/i.test(file) }; };
   // ---- people in the text ----
   const SHORT = { peter: 'Peter', lois: 'Lois', chris: 'Chris', meg: 'Meg', stewie: 'Stewie', brian: 'Brian', quagmire: 'Quagmire', cleveland: 'Cleveland', joe: 'Joe', bonnie: 'Bonnie', carter: 'Carter', mort: 'Mort', herbert: 'Herbert', consuela: 'Consuela', bruce: 'Bruce', 'mayor-west': 'Adam West' };
   let named;

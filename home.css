@@ -85,3 +85,4 @@
 }
 @media(min-width:641px){#v-explore .way .btn{left:6px;right:6px;padding:6px 2px;font-size:16px;white-space:nowrap}}
 @media(min-width:641px) and (max-width:820px){#v-explore .wall-row a{font-size:11px;letter-spacing:-.02em}#v-explore .wall-row a>span:last-child{overflow-wrap:normal}}
+#v-explore .yarn{background:#c9bfe0}#v-explore .dyk li>a{display:block}#v-explore .dyk li>a>img,#v-explore .dyk li>a>.face{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;border-bottom:4px solid var(--k);margin-bottom:14px}#v-explore .dyk h3 a{color:inherit}
