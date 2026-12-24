@@ -51,6 +51,10 @@ for (const c of clips) { codes(c[3], c[1]); for (const n of (c[4] || '').split('
 for (const x of EP) { const k = x[0] + 'x' + x[1]; count[k] = (count[k] || 0) + 1; keys.add(k + (count[k] > 1 ? 'b' : '')); }
 for (const k in stills) if (!keys.has(k) || !(stills[k] > 0)) fail('still', k);
 if (new Set(Object.values(stills)).size !== Object.keys(stills).length) fail('two episodes share a still');
+const videos = load('videos.js', 'VIDEOS');
+if (new Set(videos.map(v => v[0])).size !== videos.length) fail('a video is listed twice');
+for (const [id, say, code, name] of videos) { if (!/^[\w-]{11}$/.test(id) || !say || (code && !keys.has(code))) fail('video', id, code); if (name && ![...cuts, ...refs, ...notes].some(x => x[0] + 'x' + x[1] === code && (x[2] === name || x[4] === name)) && !lore.some(x => x[1] === name && x[3].split(',').includes(code))) fail('video entry', code, name); }
+for (const l of load('guides.js', 'GUIDES_RAW').trim().split(/\r?\n/)) if (l[0] === '#' ? l.split('|').length !== 3 : !l.split(',').every(c => keys.has(c))) fail('watch list', l);
 const places = load('places.js', 'PLACES'), extra = load('places.js', 'PLACE_CLIPS'), ids = new Set([...clips, ...extra].map(c => c[1])), words = s => s.split(' ').filter(Boolean);
 if (ids.size !== clips.length + extra.length || extra.some(c => !c[2])) fail('place clips repeat a clip or lack a caption');
 const drawn = fs.readFileSync(new URL('../town-map.js', import.meta.url), 'utf8'), entries = new Set([...cuts.map(x => x[0] + 'x' + x[1] + '|' + x[2]), ...refs.map(x => x[0] + 'x' + x[1] + '|' + x[4]), ...notes.map(x => x[0] + 'x' + x[1] + '|' + x[4]), ...lore.flatMap(x => x[3].split(',').map(k => k + '|' + x[1]))]);
