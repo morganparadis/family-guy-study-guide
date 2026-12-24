@@ -1,4 +1,560 @@
 // Places that have no spot on the town map, reworded from the Family Guy Wiki (CC BY-SA).
 // # slug|name|kind|where|first episode, then > intro, then - fact|episodes, then = code|title of an entry about it
 const SPOTS_RAW = String.raw`
+# post-office|The Quahog Post Office|Work|Quahog|14x17
+> Cleveland carries the mail, Lois lasted one episode, and an old love letter turned out to be a time bomb.
+- Lois joins the staff to help pay for an exclusive preschool, after Cleveland tells her there is an opening.|14x17
+- Cleveland's training includes advice on peeking at other people's mail.|14x17
+- Sorting undeliverable letters, Lois comes across one that Peter mailed to his ex, Gretchen, shortly before the wedding.|14x17
+- Gretchen brings a gun to the building, and Lois fakes a fight with Peter so she can get close enough to punch her.|14x17
+- Lois is let go once the dust settles.|14x17
+- Cleveland loses his route over a mishap at a calendar photo shoot, and the union wins it back for him.|21x5
+= 14x17|The dead letter bin
+= 14x17|What the letter really said
+= 14x17|Lois's fake surrender
+= 21x5|Where the calendar idea came from
+= 21x5|The union head seen twice
+# community-center|Quahog Community Center|Fun|Quahog|1x6
+> If there is a class, a debate, or a support group in town, somebody is setting out folding chairs here.
+- The leader of the Youth Scouts keeps his office in the building.|1x6
+- Gloria Ironbachs runs her sensitivity training for men here, with Peter as a reluctant student.|2x8
+- Bruce teaches CPR and hands out Oreos afterward. Peter's new skill soon lands him in trouble with Loretta.|4x5
+- Lois and Mayor West face off here in a debate during the race for mayor.|5x17
+- Peter and Brian, forced into AA, turn the meeting into a party, then dress the room up as a church when Joe comes to check on the noise.|9x10
+- Quagmire teaches a course on meeting women, and Brian signs up on Peter's advice.|9x14
+- The guys take a wine and painting class in hopes of copying a picture of Jerome's mother.|16x15
+= 9x10|Disguised as a church
+= 9x10|Joe rolls out early
+= 9x10|Why Peter and Brian go to meetings
+# motel|The Quahog Motel|Stay|Quahog|11x14
+> Check in to hide from your family. Expect them, or Randy Quaid, to be there anyway.
+- Peter books a secret date with a woman from a phone line and has no idea that she is Lois.|11x14
+- Chris and his girlfriend, Pam, run off together to a room here when they are told to stop dating.|12x18
+- Chris and Pam's room comes with an unexpected roommate, the actor Randy Quaid.|12x18
+- Lois claims to be off to Mexico for Christmas but checks in here, where she can spy on her own house.|19x9
+- The motel is drawn as a different building on each of these visits.|11x14,12x18,19x9
+= 11x14|The bill comes due
+= 12x18|Fathers on the trail
+= 19x9|Lois watches from a motel
+# cianci|Buddy Cianci Junior High|School|Quahog|2x9
+> Chris's first school, named in honor of a mayor with a criminal record.
+- The name comes from a real mayor of Providence who was convicted of crimes twice.|2x10
+- As head of the school board, Peter puts his own name on the building. The change does not survive his scandal.|2x10
+- Randall Fargus loses his job after more than three decades of teaching here, then gets it back with help from Peter's campaign.|2x10
+- The sports teams are called the Dust Mites.|3x14
+- Chris is caught with alcohol at a school dance.|4x1
+- Brian fills in as a teacher until he is moved elsewhere, and Mrs. Lockhart takes over the class.|4x2
+= 2x10|Chris is still in junior high
+= 3x14|Buddy Cianci Junior High
+= 4x2|Buddy Cianci Junior High's last bell
+# martin-mull|Martin Mull Elementary|School|Quahog|7x6
+> The one school in town where a grown man has repeated third grade.
+- Peter needs to pass third grade before the brewery will consider him for an executive job.|7x6
+- What Peter truly wants from the promotion is the use of the fancy executive bathroom.|7x6
+- Mrs. Wilson also had Peter as a pupil when he was a boy, a detail he forgets while telling a rude story about her.|7x6
+- Omar, the star of the class, goes out of the spelling bee on "coagulate," and Peter goes on to win.|7x6
+- The school shares its name with a comic actor, and some of Quagmire's children go here.|7x6
+= 7x6|Peter already passed fourth grade
+= 7x6|A dark name at the spelling bee
+# civic-center|Quahog Civic Center|Fun|Quahog|7x6
+> Rodeos, pop stars, spelling bees, and dog shows share one busy arena.
+- Peter's spelling bee takes place at a Civic Center that looks unlike the later one.|7x6
+- Star Trek fans fill it for a convention, and Meg goes home with the mumps.|7x11
+- Miley Cyrus plays a concert here as Hannah Montana.|8x5
+- Peter knocks out Justin Bieber backstage, then fills the empty stage with an act called "Conway Bieber".|11x6
+- At a Devo show, Peter uses a whip from Quagmire's mail on the people around him during "Whip It."|12x16
+- Brian and Olivia warm up the crowd here for a band called The Turtlenecks.|15x1
+- Brian enters a dog show here to impress a show dog named Ellie.|16x10
+= 7x11|How Meg got the mumps
+= 11x6|Conway Bieber
+= 16x10|The prize at the dog show
+= 16x10|Brian wins, then balks
+# convention-center|Quahog Convention Center|Fun|Quahog|4x15
+> Costumes, mascots, and monster trucks all get their weekend here.
+- Peter, Joe, Cleveland, and Quagmire dress as the A-Team at a TV convention and take the costume prize.|4x15
+- Brian's newspaper story about that convention gets him noticed by The New Yorker.|4x15
+- Appearing as brewery mascots, Brian is mobbed by women while Peter gets spat on.|17x9
+- The hall looks different when it hosts an event for internet celebrities, Streaming Con.|17x19
+- Monster trucks and guns share one annual show, which reaches its 28th year in the building.|18x2
+= 4x15|Small Wonder
+= 4x15|Too Close for Comfort
+= 4x15|Who plays whom in the A-Team
+= 17x9|Brian is no beagle
+= 17x19|Refrigerator Meg
+# proiettos|Proietto's|Food & drink|Quahog|16x10
+> The Griffins' choice for a nice dinner, even on the night it burned down around them.
+- Brian leans in for a kiss after dinner with Ellie and learns that her contract promises her to a dog show winner.|16x10
+- A fire spreads through the dining room, and nobody looks up from a phone long enough to see it.|16x18
+- On a dinner date with Ida, Brian cannot hide how embarrassed he is.|18x2
+- With Stewie turned into an ordinary baby, Brian tries his dinner table jokes on Chris and gets nowhere.|18x15
+- Peter, who was told he could not wear sandals here, spots another diner in a pair.|21x19
+- Peter gives Brad Pitt a lesson here in how a fat man orders dessert.|22x14
+= 16x10|Why Ellie holds back
+= 18x2|Brian and Ida try a relationship
+= 22x14|Every example Peter gives is wrong
+# clevelands-deli|Cleveland's Deli|Food & drink|Quahog|2x16
+> Cleveland's old shop outlived a hurricane and a superstore, but not his move to Virginia.
+- Peter's regular order is one of everything.|2x16
+- A hurricane tears the place up, and Cleveland is seen putting it back together.|3x4
+- Superstore USA puts it out of business. It opens again after the giant store is gone.|5x3
+- Its next-door neighbor is Goldman's Pharmacy.|5x3
+- Stewie steals the delivery truck to take the crew of the Enterprise out for McDonald's.|7x11
+- Back in town and unpopular after a stint as a therapist, Cleveland hides in the empty shop.|13x13
+= 7x11|A terrible day with idols
+= 13x13|Cleveland hides in his old deli
+# funeral-home|Quahog Funeral Home|Work|Quahog|11x19
+> Meg finds a job she is good at, and at least one client sits up.
+- Meg wanders into an embalming during Horace's service, stays calm, and is offered work on the spot.|11x19
+- Chris borrows a body for trips to the movies and a swim until it falls to pieces.|11x19
+- With no body left to show, Chris has to lie in the casket himself.|11x19
+- Peter gives the eulogy for his mother, Thelma.|12x12
+- Hammer, who was looking at his phone on a hoverboard when a bus hit him, is sent off with music by Keyboard Cat.|16x18
+- Brian's wife, Jess, wakes up in her coffin, which is not the news he was hoping for.|17x1
+= 11x19|Horace dies
+= 11x19|Meg roll
+= 12x12|Thelma Griffin dies
+= 16x18|Just Jared
+= 17x1|Jess dies and sits back up
+# vet|Quahog Veterinary Clinic|Health|Quahog|12x6
+> Brian has said his last words here, met a girlfriend here, and been told to drink less here.
+- After a car hits Brian, the family gathers at the clinic to tell him goodbye.|12x6
+- Brian's ride to the clinic is shared with an injured chicken who wants nothing to do with Peter.|12x6
+- The vet blames Brian's poor health on alcohol and leaves Peter in charge of a very unpleasant treatment.|13x15
+- Brian eats chocolate on Valentine's Day, gets poisoned, and meets Ellie while he recovers.|16x10
+- Brian charges the front door because he thinks Joe is delivering a package, and Lois has to bring him in.|20x16
+= 12x6|Chickens hold a grudge
+= 16x10|A box of chocolates
+= 20x16|Raccoons at the vet's office
+# big-petes|Big Pete's House of Munch|Food & drink|Quahog|5x14
+> Peter's dream restaurant opened, boomed, and was flattened in a single episode.
+- The money comes from an old shipping token that was hiding beneath the Griffins' carpet and sold for $50,000.|5x14
+- The TV ad for the restaurant spoofs The Sixth Sense.|5x14
+- Tables stay empty until Joe brings his friends, who use wheelchairs like he does.|5x14
+- Peter decides his best customers are not cool enough and refuses to let them in.|5x14
+- The banned diners join together into a giant robot and wreck the building.|5x14
+- Peter comes out of it needing a wheelchair for two weeks and tells Joe he is sorry.|5x14
+= 5x14|M. Night Shyamalan's commercial
+= 5x14|How they built Crippletron
+= 5x14|Rats cannot do that
+# wifes-cookies|Peter's Wife's Cookies|Shop|Quahog|13x3
+> Lois bakes, Peter takes the credit on the sign, and the bank is run by Cookie Monster.
+- Peter gets the idea after tasting the cookies Lois hands out at a blood drive.|13x3
+- Cookie Monster is the banker who has to approve the loan, so a sample settles it.|13x3
+- Sales are weak until Peter, on Quagmire's advice, staffs the counter with women in bikinis.|13x3
+- Peter goes too far and turns the shop into a strip joint, and Lois walks out.|13x3
+- Lois escapes the debt by handing the store to the bank.|13x3
+= 13x3|The shop's awkward name
+= 13x3|Cookie Monster
+= 13x3|It began as a card shop
+= 13x3|The voices around the bakery
+# founding-father|The Founding Father Restaurant|Food & drink|Quahog|12x1
+> One tall tale from a waiter here sent the whole town out with shovels.
+- The Griffins eat here to celebrate after a dentist finds the week-old shrimp behind Peter's awful breath.|12x1
+- A waiter jokes to Stewie that his place mat will lead to buried treasure, and Peter believes every word.|12x1
+- The legend stars Miles "Chatterbox" Musket, a founder of Quahog.|12x1
+- After a citywide hunt, the treasure proves to be an out-of-date coupon for a free dinner here.|12x1
+- Fans of Chris's videos, in which he sits on food, pester him for a live show during a family meal.|22x6
+= 12x1|The Founding Father
+= 12x1|Miles Chatterbox Musket
+= 12x1|Going public
+= 22x6|Chris's online name
+# franks|Frank's Restaurant, Jr.|Food & drink|Quahog|15x2
+> Frank Sinatra Jr. was a wonderful host. That was the problem.
+- Brian and Stewie run into Frank Sinatra Jr. at an Italian street festival, and he pitches a restaurant.|15x2
+- It opens in a vacant storefront to a very quiet first night.|15x2
+- Crowds come once Frank agrees to greet the customers himself.|15x2
+- Brian discovers that the place is losing money because Frank keeps feeding people for free.|15x2
+- Asked to pay at last, the regulars all leave.|15x2
+- Stewie and Brian close up for good and burn the place down.|15x2
+= 15x2|Free meals sink the restaurant
+= 15x2|Nobody will pay
+= 15x2|The restaurant burns
+= 15x2|Frank calls Brian Elliot
+# barista-cats|The Barista-Cats|Food & drink|Quahog|18x5
+> Quagmire's cat cafe was his bid to be known for something wholesome.
+- Quagmire opens it beside the bar Brian likes best, which starts a feud.|18x5
+- Brian gets it closed as a health risk, and the same reasoning keeps him out of his bar.|18x5
+- Quagmire has to take all the cats home and is in no way ready for them.|18x5
+- The fight ends when a bus hits Brian and Quagmire patches him up.|18x5
+- Quagmire admits he was tired of being famous only for his sex life.|18x5
+- In the end, the city lets animals back into public places.|18x5
+= 18x5|The Barista Cats
+= 18x5|An emotional-support dog
+= 18x5|Joe's cat allergy
+# sunny-side|Sunny Side Cup|Food & drink|Quahog|22x13
+> Three owners in one episode, and hardly any actual coffee.
+- The first owner gets canceled over a tweet, so the cafe passes to Brian and Stewie.|22x13
+- The new owners argue so long about what to call it that they forget to order coffee.|22x13
+- Brian swipes Folgers from the store next door, and the young crowd cannot tell.|22x13
+- Principal Shepherd recognizes the cheap coffee at once, but his discovery only charms the customers.|22x13
+- Brian and Stewie are canceled too, and Shepherd takes over and makes it look like a teachers' lounge.|22x13
+= 22x13|Folgers
+= 22x13|Brian's coffee shop font size
+# house-of-brews|House of Brews|Food & drink|Quahog|19x15
+> Lois's quiet place, right up until she wanted her picture on the wall.
+- Lois comes here for a break from housework and gets fixated on the weekly award for customers.|19x15
+- Passed over again, she takes a tip from Chris and plans to rescue a barista from an allergy attack.|19x15
+- The peanuts she plants lead to a burning car wreck instead of a rescue.|19x15
+- Lois abducts an employee who knows what she did, then ties up his roommates when they start asking questions.|19x15
+- After six months behind bars, Lois picks a different coffee shop and is soon annoyed there too.|19x15
+= 19x15|House of Brews
+= 19x15|Richard Appel on the wall
+= 19x15|A staged rescue goes wrong
+= 19x15|Three kidnappings
+= 19x15|Six months inside
+# chuckle-bucket|Chuckle Bucket Comedy Club|Fun|Quahog|2x8
+> Two Griffins have bombed here, and both walked away thinking they were stars.
+- Peter gets his tickets by turning down a free boat at a time-share pitch and choosing a mystery box instead.|2x8
+- Drunk and sulking about the boat, Peter heckles the comic and is dared to do better.|2x8
+- The crowd roars because a hidden beer has soaked Peter's pants, but he credits his jokes.|2x8
+- The club has a new look by the time Brian tries stand-up.|14x3
+- Brian's political material flops, so he builds a hit act out of Stewie's tweets.|14x3
+= 2x8|Quahog's comedy club
+= 2x8|The boat Peter gave away
+= 2x8|Why the crowd laughed
+= 14x3|Brian steals Stewie's tweets
+# playhouse|The Quahog Playhouse|Fun|Quahog|8x3
+> Local theater at its bravest, if not its best.
+- Quagmire's improv troupe has its first show here, and Peter bulldozes every scene.|8x3
+- Death turns up in the audience for that improv show, along with the Goldmans.|8x3
+- Brian's play, A Passing Fancy, has its premiere on this stage.|11x10
+- Quagmire brings back his old ventriloquist act, and his friends have to rush in when it takes a dark turn.|16x19
+- Lois tries to keep the theater from closing by putting on three plays in one night.|24x8
+- The triple bill is made up of To Kill a Mockingbird, The Odd Couple, and Hamlet.|24x8
+= 8x3|Peter's John Wayne habit
+= 24x8|A cough empties the playhouse
+= 24x8|What really saves the playhouse
+= 24x8|To Kill a Mockingbird on stage
+= 24x8|The unsafe balcony
+# flea-market|Quahog Flea Market|Shop|Quahog|22x3
+> Come for the antiques, stay for the turf war with Bruce.
+- Peter puts the family home at risk to buy a Mr. Potato Head that costs $600.|22x3
+- Stewie resells a teapot at a big profit and gets hooked on the business.|22x3
+- He and Brian bet against Bruce, with the lower seller to leave the market for good.|22x3
+- Bruce is winning until foul garbage and a swarm of bees ruin his stall.|22x3
+- Tired of the work, Stewie quits and clears out the other vendors by mentioning how close the nearest school is.|22x3
+= 22x3|Mr. Potato Head
+= 22x3|The battle rattle
+= 22x3|A booth for conversation
+= 22x3|Bees cost Bruce the contest
+= 22x3|A cricket in the teapot
+# renaissance-faire|Ye Olde Renaissance Faire|Fun|Quahog|3x9
+> Out of work and out of ideas, Peter falls back on his oldest career goal: jousting.
+- At 18, Peter jumped off a roof here in the middle of an acid trip, and the Black Knight caught him.|3x9
+- That rescue left Peter dreaming of life as a jouster.|3x9
+- Peter finally signs up after the toy factory is torn down.|3x9
+- Mort trains for the joust as well, but he bolts before his match really begins.|3x9
+- The Black Knight runs Peter off for getting too friendly with his girlfriend, Maid Madeline.|3x9
+- Tom Tucker and Diane Simmons call the tournament as if it were a ball game.|3x9
+= 3x9|Peter's heroic memory is unreliable
+= 3x9|A medieval theme song
+= 3x9|The car door opens the wrong way
+# park-barrington|The Park Barrington Hotel|Stay|New York City|4x1
+> A fancy hotel chain that keeps turning up wherever a Griffin is about to do something foolish.
+- Peter pretends to be Mel Gibson to get into the suite that is always kept ready for the star.|4x1
+- There is a San Francisco branch, seen when Stewie and Brian go looking for the man who might be Stewie's father.|4x29
+- Lois spends a night here with Bill Clinton.|5x13
+- Brian and Lauren Conrad end up in a room together.|7x14
+- While their lottery money lasts, the Griffins have their meals here every day.|10x1
+- Peter races here to keep Lois from sleeping with Jesus.|13x6
+- Peter and Lois wreck a wedding reception for Karen's daughter.|13x16
+= 4x1|The Park Barrington Hotel
+= 4x1|"Crucify This" is the sequel's subtitle
+# asylum|The Quahog Asylum|Health|Quahog|14x4
+> An empty hospital, a hooked hand, and four friends who should not be left alone with a corpse.
+- Peter, Joe, Quagmire, and Cleveland break in to find ideas for a scary movie.|14x4
+- The door locks behind them, and an air duct collapses and dumps them in the basement.|14x4
+- They beat a hook-handed man to death, then learn that he only looked after the building.|14x4
+- They bury him with his car, and later each man sneaks back to plant evidence against the others.|14x4
+- News that the dead man led a Klan group and stole his war medals clears their consciences.|14x4
+- The last shot suggests that he is not staying buried.|14x4
+= 14x4|Research at an abandoned asylum
+= 14x4|The man with the hook meant well
+= 14x4|The hero was a fraud
+= 14x4|Something stirs at the asylum
+= 14x4|Peter's phone does the screaming
+# pewterschmidt-industries|Pewterschmidt Industries|Work|Quahog|8x9
+> Carter's empire is worth billions, which has never stopped him from letting Peter near it.
+- Peter runs the company while Carter is in a coma and launches products nobody asked for, such as a Jeremy Irons cereal.|8x9
+- Carter puts the company's value at six billion dollars.|10x9
+- Retirement leaves Carter an empty shell until Peter brings him back to his desk.|10x9
+- Brian and Stewie discover that the drug lab is sitting on a cure for cancer.|11x3
+- Peter marches into the building to scold Carter for having no Christmas spirit.|12x8
+- After being shot, Carter thinks about giving it all up and donating his fortune.|17x5
+= 8x9|New Pewterschmidt products
+= 8x9|Carter's Billy Joel heart attack
+= 8x9|Jeremy Irons Cereal returns
+= 11x3|Specimen Z
+= 11x3|Hidden since 1999
+# mega-hardware|Mega Hardware|Shop|Quahog|15x3
+> Brian gets a tool belt and an attitude, and only one of them is useful.
+- Brian takes a job here because he can no longer be covered by Peter's health insurance.|15x3
+- He starts acting like a rugged working man, which wears on Stewie and the rest of the staff.|15x3
+- Stewie gets him fired with a shaken soda, left for the manager as a present from Brian.|15x3
+- Brian gets a hernia while hauling Stewie back to confess.|15x3
+- Stewie operates with hardware tools, guided by everything Brian picked up on the job.|15x3
+= 15x3|Home Depot
+= 15x3|Brian at the hardware store
+= 15x3|Stewie's soda can trap
+= 15x3|Brian's tools save Brian
+= 15x3|Brian's hernia
+# medieval-castle|The Medieval Castle|Food & drink|Quahog|15x14
+> Black mold, a rat king, and a bidding war. Who could resist?
+- This closed theme restaurant is a fiberglass shell over an old muffler shop.|15x14
+- Al Harrington runs the auction and is honest about the mold and the rats.|15x14
+- Peter's top offer is a mystery bag with $9,000 in it.|15x14
+- Mayor West wins with $10,000 and plans a sleepover there with Mort, Carl, and Seamus.|15x14
+- Peter's side attacks, with Joe's wheelchair standing in for a horse.|15x14
+- Burning arrows finish off the castle, along with the argument.|15x14
+= 15x14|Medieval Times
+= 15x14|A familiar salesman runs the auction
+= 15x14|Bidding with a mystery bag
+= 15x14|The castle burns down
+= 15x14|White Castle
+# ye-old-pube|Ye Old Pube|Food & drink|Quahog|1x4
+> Under house arrest, Peter solved his biggest problem by putting a bar in the basement.
+- Peter is confined to the house for hitting a pregnant woman he took for a man at a soccer game.|1x4
+- The Pawtucket Patriot himself appears to Peter and suggests building a bar.|1x4
+- The misspelling is Peter's own work, since he painted out a letter he did not like.|1x4
+- Lois takes the stage as a singer, and Peter fumes when the men turn out to be her fans.|1x4
+- Quagmire's cigarette sets the place on fire with Peter and Lois inside.|1x4
+- Stewie's time machine rewinds everything, so the bar never exists.|1x4
+= 1x4|The show's first songs
+= 1x4|Cleveland and Quagmire's night out
+# millennial-village|Millennial Village|Home|Quahog|19x17
+> Peter and Lois move in with the young and hip, and their knees give them away.
+- Matt and Kate, parents from Stewie's school, assume that Peter and Lois are around their own age.|19x17
+- A bathroom stop leads Peter to a vacant apartment with a toilet modeled on Hungry Hungry Hippos.|19x17
+- Meg and Chris, left behind at home, rent a unit of their own to expose their parents.|19x17
+- A group outing to the Quachella festival breaks Peter and Lois, who own up to their real age.|19x17
+- The complex has a pool that is a terrible place to leave children alone.|19x17
+= 19x17|Mistaken for millennials
+= 19x17|Quahog's own Coachella
+= 19x17|Chris's side businesses
+= 19x17|Stewie alone survives the pool
+= 19x17|Peter's old-fashioned phone number
+# state-prison|Rhode Island State Prison|Out of town|Rhode Island|18x8
+> The guys picked jail over Thanksgiving with the in-laws and got more jail than they ordered.
+- They commit a small crime on purpose because Joe says the local jail puts on a lovely holiday.|18x8
+- The city jail is full, so they are sent to the much tougher state prison.|18x8
+- No judge can see them until Monday, and each man needs a gang to stay safe.|18x8
+- Peter's only offer comes from skinheads who want him to stab Cleveland.|18x8
+- All four friends wind up stabbing one another in a ring.|18x8
+- Stewie turns out to have romantic pen pals inside, and he marries one of them.|18x8
+= 18x8|Jailed to dodge the in-laws
+= 18x8|Too many people had the same idea
+= 18x8|Peter's initiation
+= 18x8|Prison yearbook
+# cabana-club|Quahog Cabana Club|Fun|Quahog|4x19
+> Brian's stage of choice, for as long as anybody still wanted swing music.
+- Brian meets Frank Sinatra Jr. here and starts singing with him.|4x19
+- Stewie joins the act, and the three bill themselves as a new Rat Pack.|4x19
+- When the owner wants out, Brian and Frank buy the club.|7x6
+- Stewie remakes it as a trendy dance spot named pLace.|7x6
+- The crowd vanishes the moment Andy Dick walks in, which leaves room for one more song.|7x6
+= 4x19|Sinatra Jr.'s real mother
+= 7x6|Frank Sinatra Jr. returns
+= 7x6|Star Wars
+= 7x6|Andy Dick
+# newport-shores|Newport Shores Hotel|Stay|Newport, Rhode Island|20x12
+> Lois brings a borrowed husband to her class reunion and gets a surprise upgrade.
+- Afraid of what Peter might do, Lois asks Quagmire to play her husband.|20x12
+- Quagmire has stayed here so often that the staff moves them up to the honeymoon suite.|20x12
+- Lois's old classmates adore him.|20x12
+- Quagmire goes off with a waitress named Jenna, and Lois is insulted that he never made a pass at her.|20x12
+- He tells Lois that Peter is the man she should have brought.|20x12
+- Principal Shepherd is there too, but only to print something.|20x12
+= 20x12|Why Shepherd is at the hotel
+= 20x12|Quagmire and the wedding ring
+= 20x12|Lois travels with a CPAP
+= 20x12|Lois's widowed classmates
+= 20x12|Lois recalls Peter at his worst
+# grey-sands|Grey Sands Hotel|Stay|Atlantic City, New Jersey|20x20
+> A work trip with the boss, three stowaway friends, and one missing executive.
+- Peter comes with his boss, Preston, to pitch the brewery's beer to distributors.|20x20
+- Peter sneaks Joe, Cleveland, and Quagmire along, and they have to duck whenever Preston is near.|20x20
+- The hotel has two kinds of room, smoking and extra smoking.|20x20
+- Preston finally tries the beer, and the guys wake to a wrecked room with no sign of him.|20x20
+- Peter throws out the boss's speech, talks about his own love of beer, and saves the deal.|20x20
+- Preston says he stayed away deliberately, since he hated the taste and knew Peter would sell it better.|20x20
+= 20x20|Atlantic City
+= 20x20|Pawtucket's New Jersey problem
+= 20x20|Joe finds the perfect bed
+= 20x20|Peter steals a taser
+= 20x20|Peter has seen Atlantic City
+# rupert-factory|New England Toy and Game Company|Out of town|New England|11x18
+> Rupert was made here, and he was very nearly unmade here.
+- The company calls back its teddy bears because the eyes can come off and choke a child.|11x18
+- Lois mails Rupert in without a word to Stewie, who gets a toy giraffe in exchange.|11x18
+- Stewie and Brian slip away from a factory tour and face a room holding thousands of bears just like Rupert.|11x18
+- Stewie spots the real one on a belt headed for the furnace.|11x18
+- Brian tries toy after toy on the machine until a pogo stick jams it.|11x18
+- An armed guard stands watch in case a toy comes to life.|11x18
+= 11x18|Living toys
+= 11x18|Total Recall
+= 11x18|Buy the toy or the animal gets it
+# rocky-point|Rocky Point Manor|Out of town|Rhode Island|9x1
+> James Woods invited half of Quahog to dinner, and several guests never made it to breakfast.
+- Every guest arrives thinking the party is in his or her own honor.|9x1
+- Woods says he has found religion and wants to make up for how he treated them all.|9x1
+- A storm takes out the only bridge, and the phones are no help.|9x1
+- The mansion hides a secret study, where the guests find a record of the host's bad deeds.|9x1
+- A bloody Golden Globe under Tom Tucker's bed gets him blamed for the killings.|9x1
+- The murders are the work of Diane Simmons, who has Lois at the edge of a cliff when Stewie shoots her from a distance.|9x1
+= 9x1|Six deaths in one night
+= 9x1|The case against James Woods
+= 9x1|Murder by Death
+= 9x1|Diane's secret romance
+= 9x1|Le Rêve
+# bumblescum|Bumblescum|Out of town|Alabama|3x12
+> The witness protection program sent the Griffins somewhere no one would look, for good reason.
+- The FBI moves the family here after Chris sees a robbery and the thief vows to kill him.|3x12
+- Their new house has a raccoon in the television and Jeff Foxworthy in a closet.|3x12
+- Just 54 people live here when the Griffins arrive.|3x12
+- The top pupil at the local school is a pig.|3x12
+- Peter is made sheriff and picks Brian for deputy, and neither does much policing.|3x12
+- Peter offends the town by objecting to its yearly Civil War show, in which the South wins.|3x12
+- Chris makes a close friend named Sam and is stunned to learn that his buddy is a girl.|3x12
+= 3x12|Bumblescum is behind on inventions
+= 3x12|Four places a raccoon can hide
+= 3x12|Green Acres
+= 3x12|Stewie's country band
+= 3x12|The Dukes of Hazzard
+# rehab|Providence Rehab Clinic|Health|Providence, Rhode Island|3x1
+> Brian came to get well. Peter came for the amenities.
+- Brian checks in after his job as a police drug dog leaves him hooked on cocaine.|3x1
+- His treatment costs the family a cruise.|3x1
+- Peter sees how plush the clinic is and invents an addiction so he can stay too.|3x1
+- Peter's pranks pull Brian in and upset a nearby center for pregnant teens.|3x1
+- The head doctor names Peter as the cause of Brian's troubles, and Brian storms out in his defense.|3x1
+= 3x1|George Harrison's security guard
+# farmton|Farmton|Out of town|Rhode Island|11x20
+> The simple country life lasted until somebody checked the storm cellar.
+- Peter buys a farm here after burglars hit the house on Spooner Street.|11x20
+- Brian suspects that "moving to a farm" is a nice way of saying he is about to be put down.|11x20
+- Hiding from a tornado, the family stumbles on a meth lab and decides to use it to cover the bills.|11x20
+- Peter uses carrier pigeons for deliveries, and Stewie shops for the cold medicine.|11x20
+- Their product floods Quahog and makes the crime wave there even worse.|11x20
+- The house explodes, but falling property values let the Griffins buy back their old home.|11x20
+= 11x20|Trojan horse
+= 11x20|Striking gold
+= 11x20|Another failed business
+= 11x20|An apology over a tornado
+= 11x20|The pigeon's song was too expensive
+# quagmires-cabin|Quagmire's Cabin|Out of town|Lake Quahog, Rhode Island|5x17
+> A quiet lakeside retreat where you should not sit on the couch.
+- Lois will not let the kids touch a thing until she has cleaned the whole place.|5x17
+- The couch is a trap that knocks out whoever sits down and undresses them.|5x17
+- Quagmire forgets that he lent it to the Griffins and is there with a date.|5x17
+- A swim in the lake costs the family its hair, because an oil refinery dumps waste in the water.|5x17
+- The dirty lake pushes Lois to run for mayor against Adam West.|5x17
+- Quagmire heads here with Meg after she turns 18, but Peter and Lois get there in time.|10x10
+- Lois comes away with a deal to use the cabin one weekend a month.|10x10
+= 5x17|Free oil for Adam West
+= 5x17|Lois gives in on the lake
+= 5x17|Jason at the lake and the store
+= 10x10|Meg's second on-screen birthday
+# new-quahog|New Quahog|Out of town|Natick, Massachusetts|2x3
+> A fresh start for humanity, built around a snack cake factory and run by Peter.
+- The Griffins walk to Natick after Y2K destroys the world, hoping the Twinkie plant made it through.|2x3
+- Peter founds the town and names himself mayor.|2x3
+- Jobs are drawn from a hat, so an old woman becomes the fire department.|2x3
+- Peter turns the water pipes into guns, and the angry townspeople throw his family out.|2x3
+- The citizens burn the guns just before Stewie's mutant octopus babies hatch and overrun them.|2x3
+- It all turns out to be Pam Ewing's dream.|2x3
+= 2x3|New Quahog jobs montage
+= 2x3|New Quahog's new theater
+= 2x3|Brian vanishes outside New Quahog
+= 2x3|The Twinkie factory was real
+= 2x3|Two Dallas stars redo the shower scene
+# smugglers-notch|Smugglers' Notch|Out of town|Vermont|16x11
+> Stewie climbs a mountain to say goodbye to Rupert, with the culprit tagging along.
+- Stewie wants to carry Rupert's ashes up Mount Mansfield and spread them there.|16x11
+- Brian joins him, and a fight on the trail makes him admit that he ruined Rupert on purpose.|16x11
+- Stewie goes over a cliff and hurts his ankle too badly to walk.|16x11
+- Brian makes a stretcher and drags Stewie the rest of the way.|16x11
+- They talk it through: Brian was jealous of the bear, and Stewie dreads losing Brian to old age.|16x11
+= 16x11|Smugglers' Notch and Mount Mansfield
+= 16x11|Jealousy costs Rupert his stuffing
+= 16x11|What Stewie fears
+= 16x11|A new Rupert
+# brown-university|Brown University|Out of town|Providence, Rhode Island|2x19
+> Brian brags about it, Meg dreamed about it, and Peter moved into the dorm.
+- Meg learns on a visit that running a Luke Perry fan club is not enough to get her in.|2x19
+- Brian goes back for the degree he never finished, with Stewie along for the ride.|4x15
+- Brian cheats on one test, then fails the last one honestly.|4x15
+- Principal Shepherd's fake application gets Meg accepted.|19x18
+- Peter finds a spare bed in Meg's room and stays.|19x18
+- Told to prove her made-up achievements, Meg passes test after test until windsurfing over a waterfall defeats her.|19x18
+= 2x19|Memories of Brown
+= 4x15|Brian's Brown years
+= 4x15|Brown's campus is drawn from life
+= 19x18|The last challenge
+= 19x18|Tough conversation
+# paddy-mcguires|Paddy McGuire's|Food & drink|Weekapaug, Rhode Island|18x3
+> The rough roadside bar where Babs Pewterschmidt feels most at home.
+- Babs goes back to her working-class roots here after Peter urges her to stop acting like a snob.|18x3
+- To win her back, Carter arrives dressed as an ordinary working man, and Peter gives the game away.|18x3
+- Carter topples a line of parked trucks and is about to be beaten when Babs steps in.|18x3
+- Babs takes him back and says that she is done with her old life.|18x3
+- Peter leans on a post and brings down the bar, plus the buildings beside it.|18x3
+= 18x3|Babs was not born rich
+= 18x3|Carter goes undercover as a trucker
+= 18x3|The bar falls like dominoes
+= 18x3|Scenery shifts at the bar
+# mcswiggan|McSwiggan Village|Out of town|Ireland|5x10
+> Peter's roots lead to a green hillside, a small pub, and the biggest drunk in town.
+- Peter and Brian travel here to find Mickey McFinnigan, the man Thelma had an affair with decades ago.|5x10
+- Mickey is the town drunk, which the locals treat as a position of honor.|5x10
+- Everyone gathers at the pub, and that is where Peter finds him.|5x10
+- Mickey laughs off the claim until Peter beats him in a drinking contest.|5x10
+- Father and son celebrate with a song about drunken Irish dads.|5x10
+= 5x10|Bony-fingered nun
+= 5x10|The Irish pub's grim name
+= 5x10|County Cork
+= 5x10|The harp takes effort too
+# geronimos|Geronimo's Palace|Out of town|New York|1x6
+> A quick bathroom break cost the Griffins their car.
+- The family stops at this Native American casino on the way to the scouts' main office in Manhattan.|1x6
+- Lois is hooked on gambling almost at once and loses the car.|1x6
+- Peter says that he is Native American in hopes of getting it back.|1x6
+- The casino's boss, Leonard Cornfeathers, invents a vision quest to test him.|1x6
+- Peter goes into the wilderness with Chris, meets the Fonz in a vision, and finally listens to his son.|1x6
+= 1x6|The casino plot came from real cases
+= 1x6|Guest voices at the casino
+= 1x6|Chief Grand Cherokee
+= 1x6|Peter's spirit guide is the Fonz
+# dungarees|Dungarees County Work Camp|Out of town|Georgia|10x8
+> The guys left home to escape their chores and were handed shovels.
+- A crooked sheriff stops Peter, Joe, Quagmire, and Cleveland on the way to New Orleans and plants drugs in their trunk.|10x8
+- Their two-week sentence grows by thirty days, and another inmate warns that it may never end.|10x8
+- The work includes digging ditches and breaking rocks.|10x8
+- Joe tips himself out of his wheelchair to distract the guards while the group runs.|10x8
+- The house where they find keys to their shackles belongs to the sheriff.|10x8
+- They ride a freight train home, where Joe has the Quahog police waiting.|10x8
+= 10x8|What dungarees are
+= 10x8|Peter's prison number is close to Banner's
+= 10x8|Sleeping like a log
+= 10x8|The four friends hit the road again
+# queso|QuESO|Work|Quahog|23x15
+> Quahog's own space program has a mission to Mars and a name that sounds like a dip.
+- Commander Bensinger is in charge, and the plan is to ship Earth's losers to Mars.|23x15
+- Consuela gets excited about the name until Tom Tucker explains that no cheese is involved.|23x15
+- Meg signs up because her family and neighbors make her feel unwanted.|23x15
+- She wins the seat when Seamus is ruled out for his wooden limbs.|23x15
+- Lois climbs aboard, and the extra weight drops the rocket into the ocean.|23x15
+= 23x15|Seamus loses on a technicality
+= 23x15|Keith David runs the mission
+= 23x15|Why the rocket crashes
+= 23x15|A fake trainer at QuESO
+= 23x15|Peter's cargo for Mars
+# prestons-cabin|Preston's Cabin|Out of town|Mooseattackee, Maine|22x10
+> Five nights, too many guests, and three towels.
+- Peter and Lois win a stay at the boss's cabin by cheating at the company egg toss with an egg that was already boiled.|22x10
+- Peter invites all their friends and their families, and Quagmire arrives with a packed schedule.|22x10
+- The schedule makes Peter miss the bear show at Art's Trading Post, which then shuts down forever.|22x10
+- The general store in town is so tiny that the owner is always right behind you.|22x10
+- Peter burns Quagmire's schedule and takes part of the cabin with it.|22x10
+- Preston does not mind the damage, since he hates Maine and only wanted the address for a shell company.|22x10
+- The whole trip is a dream Peter has after his heart gives out at the egg toss.|22x10
 `;

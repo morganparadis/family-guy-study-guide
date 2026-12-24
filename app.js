@@ -690,5 +690,5 @@ addEventListener('keydown', e => {
     else if (flipped && (e.key === '1' || e.key === '2')) grade(e.key === '2');
   } else if (view === 'trivia' && store.quiz && store.quiz.i < store.quiz.qs.length && /^[1-4]$/.test(e.key)) answer(+e.key - 1);
 });
-tune(); route();
+tune(); route(); startEggs({ $, esc, calm, tube, cutHref, epHref, byCode, gags, people, niche, lore, pickSome, cuts, videos: VIDEOS });
 }

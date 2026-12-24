@@ -1,0 +1,29 @@
+/* Secrets: the card that says what you found, the list in the footer, and what each one does to the page. */
+.poke{cursor:pointer;pointer-events:auto}.poke:focus-visible{outline:4px solid var(--k);outline-offset:4px}
+#eggsay{position:fixed;z-index:60;right:16px;bottom:16px;width:min(380px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;background:#fffaf0;color:var(--k);border:4px solid var(--k);padding:16px 18px;display:grid;gap:10px}
+#eggsay .code{color:var(--deep)}#eggsay h2{font-size:26px}#eggsay .row{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}#eggsay .btn{display:grid;place-items:center;text-decoration:none}#eggsay .lk{min-height:44px}
+#egglist{width:min(620px,calc(100vw - 24px));max-height:85vh;border:4px solid var(--k);background:#fffaf0;color:var(--k);padding:22px}#egglist::backdrop{background:rgba(0,0,0,.6)}
+#egglist ul{margin:16px 0}#egglist li{border-top:3px solid var(--k);padding:10px 0;font-size:16px}#egglist li b{display:block}#egglist li:not(.got) b{color:var(--soft)}#egglist .row{display:flex;gap:18px;align-items:center}#egglist .lk{min-height:44px}
+.eggfly{position:fixed;inset:0;z-index:50;overflow:hidden;pointer-events:none}.eggfly svg{position:absolute;width:calc(44px + 40px*var(--b));animation-delay:var(--d)!important;animation-fill-mode:both!important}
+.eggfly.fall svg{left:calc(var(--a)*96%);top:-100px;animation:eggfall 4s linear}.eggfly.across svg{left:-100px;top:calc(var(--a)*85%);animation:eggacross 3.6s linear}
+.eggfly.roll svg{left:-110px;bottom:calc(var(--a)*70%);animation:eggroll 4.4s linear}.eggfly.kick svg{width:240px;left:-260px;top:34%;animation:eggkick 1.1s ease-in-out;animation-delay:0s!important}
+.eggfly.burst svg{left:46%;top:36%;animation:eggburst 1.7s ease-out;animation-delay:calc(var(--d)*.12)!important}
+@keyframes eggfall{to{transform:translate(calc((var(--b) - .5)*260px),calc(100vh + 200px)) rotate(420deg)}}
+@keyframes eggacross{25%{transform:translate(30vw,-40px)}50%{transform:translate(58vw,30px)}75%{transform:translate(85vw,-30px)}to{transform:translate(calc(100vw + 220px),0)}}
+@keyframes eggroll{to{transform:translateX(calc(100vw + 240px)) rotate(900deg)}}
+@keyframes eggkick{45%{transform:translateX(calc(50vw + 60px)) rotate(-24deg)}to{transform:translateX(0)}}
+@keyframes eggburst{from{opacity:1}to{transform:translate(calc((var(--a) - .5)*130vw),calc((var(--b) - .3)*120vh)) rotate(500deg);opacity:0}}
+.eggtube{position:fixed;z-index:49;left:2vw;bottom:-6px;width:min(190px,36vw);pointer-events:none;animation:eggrise 9s both}.eggtube svg{overflow:visible}
+.eggtube .t1{transform-origin:100px 420px;animation:eggsway .9s ease-in-out infinite alternate}.eggtube .t2{transform-origin:100px 212px;animation:eggsway .55s ease-in-out infinite alternate-reverse}.eggtube .al{transform-origin:72px 110px;animation:eggsway .3s infinite alternate}.eggtube .ar{transform-origin:128px 110px;animation:eggsway .34s infinite alternate-reverse}
+@keyframes eggsway{from{transform:rotate(-20deg)}to{transform:rotate(20deg)}}@keyframes eggrise{0%,100%{transform:translateY(105%)}10%,90%{transform:none}}
+.eggphony{display:inline-block;margin-left:.4em;font:400 .5em "Lilita One","Arial Black",sans-serif;color:#fff;background:var(--red);border:3px solid var(--k);padding:2px 8px;transform:rotate(-6deg);vertical-align:middle}
+.egg-couch #v-explore .couch{animation:eggbounce .7s}.egg-rug #v-explore .rug{animation:eggwave .9s}.egg-stairs main,.egg-shake main{animation:eggthud .28s 6}.egg-shake main{animation-iteration-count:3}
+@keyframes eggbounce{30%{transform:scale(1.04,.86) translateY(14px)}60%{transform:scale(.98,1.06) translateY(-10px)}}@keyframes eggwave{30%{transform:rotate(-3deg) scaleY(.7)}65%{transform:rotate(2deg) scaleY(1.12)}}@keyframes eggthud{40%{transform:translateY(9px)}}
+.egg-wiggle :is(h1,h2,h3){animation:eggwiggle .3s 5}@keyframes eggwiggle{25%{transform:rotate(-1.5deg)}75%{transform:rotate(1.5deg)}}
+.egg-kick main{animation:egglean .7s .45s}@keyframes egglean{35%{transform:translateX(34px) rotate(2deg)}}
+.egg-scratch main{animation:eggscratch .15s 10}@keyframes eggscratch{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.egg-breathe main{animation:eggbreathe 2.1s ease-in-out 3}@keyframes eggbreathe{50%{transform:scale(.985)}}
+main{transition:filter .8s}.egg-green main{filter:sepia(.7) hue-rotate(55deg) saturate(1.7)}.egg-multi main{filter:hue-rotate(150deg) saturate(1.3)}.egg-mirror main{transform:scaleX(-1)}
+#v-explore .room{transition:filter .8s}.egg-night #v-explore .room{filter:brightness(.62) saturate(.8) hue-rotate(12deg)}.egg-night #v-explore .tv,.egg-night #v-explore .ask{filter:brightness(1.45)}
+@media(max-width:640px){#eggsay{right:8px;bottom:8px;width:calc(100vw - 16px);max-height:62vh;padding:12px 14px}}
+@media(prefers-reduced-motion:reduce){main,#v-explore .room{transition:none}}
