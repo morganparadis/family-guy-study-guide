@@ -1,6 +1,7 @@
 // Generated sound for the car: engine, tires, crashes, props breaking. No recordings: every sample is computed here.
-// The engine is a set of short loops (four engine speeds, on and off the gas) built from firing pulses pushed through
-// exhaust resonances, then crossfaded by rpm and load while a simple gearbox makes the pitch climb and drop.
+// The engine is a sum of smooth tones, one for each multiple of the engine's turning speed, shaped by how a car body
+// muffles sound. Loops for four engine speeds, on and off the gas, all hold the same number of turns, so they stay in
+// step while they crossfade. Under steady driving the engine settles back and road noise takes over.
 // car.audio = { context, master, engine } lets music share the same AudioContext. Everything is silent until setOn(true).
 
 // One voice per car. cyl = cylinders, idle/red = rpm range, res = [Hz, Q, gain] exhaust resonances.
@@ -15,7 +16,7 @@ export const VOICES = {
   couch:  { electric: true, idle: 1200, red: 9000, gears: 1, noise: 0.05, level: 0.7 },
 };
 export const ENGINE_VOLUME = 0.4;
-const BANDS = 4;
+const BANDS = 4, TURNS = 40, LOOP_RATE = 22050; // engine loops hold nothing above 3 kHz, so a low rate is plenty and quick to make
 export const bandRpm = (v, i) => v.idle * Math.pow(v.red / v.idle, i / (BANDS - 1));
 
 const seeded = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
@@ -54,27 +55,22 @@ export const renderEngineLoop = (v, rpm, load, sr) => {
     biquad(nz, sr, 'band', Math.min(1400, f0 * 4), 1.2, v.noise * 6 * (0.5 + 0.5 * load), y);
     return finish(y, v.level * (load ? 1 : 0.7));
   }
-  const cycleHz = rpm / 120, cycles = Math.max(4, Math.round(cycleHz * 1.05)), L = Math.round(sr * cycles / cycleHz), fireHz = cycleHz * v.cyl;
-  const exc = new Float32Array(L), air = new Float32Array(L), tick = new Float32Array(L);
-  const fixed = seeded(v.cyl * 31 + 5), cylGain = [], pat = v.pattern || Array.from({ length: v.cyl }, (_, k) => k / v.cyl);
-  for (let k = 0; k < v.cyl; k++) cylGain.push(1 + v.uneven * (fixed() * 2 - 1));
-  const width = Math.max(0.0012, Math.min(0.007, 0.42 / fireHz)) * sr, vary = load ? 0.1 : 0.1 + v.burble;
-  for (let c = 0; c < cycles; c++) for (let k = 0; k < v.cyl; k++) {
-    const at = ((c + pat[k] + v.jitter * (rnd() - 0.5) / v.cyl) / cycleHz) * sr;
-    let amp = cylGain[k] * (1 + vary * (rnd() * 2 - 1));
-    if (!load) { const r = rnd(); if (r < v.burble * 0.25) amp *= 0.25; else if (r > 1 - v.burble * 0.22) amp *= 1.9; }       // coasting: weak beats and the odd pop
-    const n = Math.ceil(width) + 1, start = Math.floor(at);
-    for (let i = 0; i < n; i++) { const u = (i + start - at) / width; if (u < 0 || u > 1) continue; const s = Math.sin(Math.PI * Math.pow(u, 0.7)); exc[((start + i) % L + L) % L] += amp * s * s; }
-    if (v.clatter) { const m = Math.round(sr * 0.0022); for (let i = 0; i < m; i++) tick[((start + i) % L + L) % L] += (rnd() * 2 - 1) * Math.sin(Math.PI * i / m) * amp; }     // diesel knock
+  const cycleHz = rpm / 120, L = Math.round(sr * TURNS / cycleHz), y = new Float32Array(L), air = new Float32Array(L);
+  const fixed = seeded(v.cyl * 31 + 5), pat = v.pattern || Array.from({ length: v.cyl }, (_, k) => k / v.cyl), power = pat.map(() => 1 + v.uneven * (fixed() * 2 - 1));
+  const bright = (load ? 2.3 : 1.2) * (v.clatter ? 1.4 : 1), body = f => { let g = 0.3; for (const [hz, , a] of v.res) { const o = Math.log2(f / hz) / 0.75; g += a * Math.exp(-o * o); } return g / (1 + Math.pow(f / 900, 2)); };
+  for (let k = 1; k <= v.cyl * 9; k++) {
+    const f = k * cycleHz, phase = 2 * Math.PI * fixed(), turnA = 1 + Math.floor(fixed() * 3), turnB = 4 + Math.floor(fixed() * 5), pa = 6.28 * fixed(), pb = 6.28 * fixed(); if (f > 2400) break;
+    let re = 0, im = 0; for (let c = 0; c < pat.length; c++) { re += power[c] * Math.cos(2 * Math.PI * k * pat[c]); im += power[c] * Math.sin(2 * Math.PI * k * pat[c]); }
+    const amp = Math.hypot(re, im) / v.cyl * Math.exp(-k / v.cyl / bright) * body(f); if (amp < 0.0015) continue;
+    // each tone swells and fades slowly at its own pace, which is what keeps it from sounding like an organ
+    const w = 2 * Math.PI * k * TURNS / L, cw = Math.cos(w), sw = Math.sin(w), step = 2 * Math.PI / L; let c = Math.cos(phase), q = Math.sin(phase), g = 0;
+    for (let n = 0; n < L; n++) { if (!(n & 63)) g = amp * (1 + 0.22 * Math.sin(turnA * step * n + pa) + 0.16 * Math.sin(turnB * step * n + pb)); y[n] += q * g; const t = c * cw - q * sw; q = c * sw + q * cw; c = t; }
   }
-  let env = 0; const rel = Math.exp(-1 / (0.012 * sr));
-  for (let pass = 0; pass < 2; pass++) for (let i = 0; i < L; i++) { env = Math.max(exc[i], env * rel); if (pass) air[i] = (rnd() * 2 - 1) * (0.25 + env); }
-  const y = new Float32Array(L), dark = load ? 1 : 0.55;
-  v.res.forEach(([f, q, g], j) => biquad(exc, sr, 'band', f, q, g * (j ? dark : 1) * 6, y));
-  biquad(exc, sr, 'low', 60, 0.7, v.sub * 1.6, y);
-  biquad(air, sr, 'band', v.noiseHz, 0.9, v.noise * (0.35 + 0.65 * load) * 6, y);
-  if (v.clatter) { const t2 = biquad(tick, sr, 'band', 1500, 1.1); biquad(t2, sr, 'low', 2600, 0.7, v.clatter * (0.6 + 0.4 * load) * 5, y); }
-  return finish(biquad(y, sr, 'low', load ? 2600 : 1500, 0.6), v.level * (load ? 1 : 0.72));
+  let sq = 0; for (let n = 0; n < L; n++) sq += y[n] * y[n]; const loud = Math.sqrt(sq / L), beat = 2 * Math.PI * v.cyl * TURNS / L;
+  for (let n = 0; n < L; n++) air[n] = (rnd() * 2 - 1) * (0.7 + 0.3 * Math.sin(beat * n)) * loud;                                  // breath of the intake
+  biquad(air, sr, 'band', v.noiseHz, 0.7, v.noise * (0.6 + load) * 5, y);
+  if (v.clatter) { const tick = new Float32Array(L); for (let n = 0; n < L; n++) tick[n] = (rnd() * 2 - 1) * Math.pow(0.5 + 0.5 * Math.sin(beat * n), 6) * loud; biquad(tick, sr, 'band', 1300, 1, v.clatter * 2.4, y); }
+  return finish(y, v.level * (load ? 1 : 0.8));
 };
 
 // Gearbox and rev counter: turns speed and throttle into rpm and load. Pure numbers, so it can be tested without sound.
@@ -85,14 +81,14 @@ export const makeRevs = () => {
     let want, load = thr;
     if (v.gears <= 1) want = v.idle * 0.5 + (v.red - v.idle * 0.5) * Math.min(1.05, speed / vmax);
     else {
-      const top = g => vmax * (0.24 + 0.82 * Math.pow((g + 1) / v.gears, 1.35));
+      const top = g => vmax * (0.34 + 1.3 * Math.pow((g + 1) / v.gears, 1.35));
       if (s.reversing) r.gear = 0;
       const frac = speed / top(r.gear);
       want = v.idle + span * Math.min(1.04, frac);
       if (thr > 0.1 && r.gear === 0) want = Math.max(want, v.idle + span * 0.22 * thr);            // clutch slip pulling away
       if (r.shift <= 0) {
-        if (r.gear < v.gears - 1 && frac > 0.66 + 0.26 * thr) { r.gear++; r.shift = 0.3; }
-        else if (r.gear > 0 && speed < top(r.gear - 1) * (0.42 + 0.3 * thr)) { r.gear--; r.shift = 0.14; }
+        if (r.gear < v.gears - 1 && frac > 0.54 + 0.22 * thr) { r.gear++; r.shift = 0.3; }
+        else if (r.gear > 0 && speed < top(r.gear - 1) * (0.34 + 0.2 * thr)) { r.gear--; r.shift = 0.14; }
       }
       if (r.shift > 0) { r.shift -= dt; load *= 0.45; }                                       // ease off for the change, not cut out
     }
@@ -117,24 +113,25 @@ export const buildGraph = (ac, opts = {}) => {
   const body = ac.createGain(); body.gain.value = 0; body.connect(tone);
 
   let voice = null, vmax = 36, bank = null; const revs = makeRevs(), cache = new Map();
-  const buffer = (data) => { const b = ac.createBuffer(1, data.length, sr); b.getChannelData(0).set(data); return b; };
+  const buffer = (data) => { const b = ac.createBuffer(1, data.length, LOOP_RATE); b.getChannelData(0).set(data); return b; };
   const setVoice = (id, top) => {
     const v = VOICES[id] || VOICES.hatch; vmax = top || vmax;
     if (v === voice) return;
     voice = v;
     if (bank) { const old = bank, t = now(); old.out.gain.setTargetAtTime(0, t, 0.05); setTimeout(() => { for (const b of old.list) { try { b.src.stop(); } catch (e) { /* already stopped */ } } old.out.disconnect(); }, 500); }
-    if (!cache.has(id)) { const set = []; for (let i = 0; i < BANDS; i++) for (const load of [1, 0]) set.push({ i, load, buf: buffer(renderEngineLoop(v, bandRpm(v, i), load, sr)) }); cache.set(id, set); }
+    if (!cache.has(id)) { const set = []; for (let i = 0; i < BANDS; i++) for (const load of [1, 0]) set.push({ i, load, buf: buffer(renderEngineLoop(v, bandRpm(v, i), load, LOOP_RATE)) }); cache.set(id, set); }
     const out = ac.createGain(); out.gain.value = 0; out.connect(body); out.gain.setTargetAtTime(1, now(), 0.08);
-    bank = { out, list: cache.get(id).map(e => { const src = ac.createBufferSource(), g = ac.createGain(); src.buffer = e.buf; src.loop = true; g.gain.value = 0; src.connect(g); g.connect(out); src.start(0, Math.random() * e.buf.duration * 0.5); return { ...e, src, g }; }) };
-    revs.rpm = v.idle; revs.gear = 0;
+    const begin = now() + 0.03, first = v.idle * (v.gears <= 1 ? 0.5 : 0.96);
+    bank = { out, list: cache.get(id).map(e => { const src = ac.createBufferSource(), g = ac.createGain(); src.buffer = e.buf; src.loop = true; g.gain.value = 0; src.connect(g); g.connect(out); src.playbackRate.value = first / bandRpm(v, e.i); src.start(begin); return { ...e, src, g }; }) };
+    revs.rpm = first; revs.gear = 0;
   };
 
   // tires: a soft squeal made of two narrow bands of noise, and a low rumble for grass
   const nb = ac.createBuffer(1, sr * 2, sr), nd = nb.getChannelData(0), nr = seeded(9); for (let i = 0; i < nd.length; i++) nd[i] = nr() * 2 - 1;
   const noise = ac.createBufferSource(); noise.buffer = nb; noise.loop = true; noise.start();
-  const band = (f, q) => { const b = ac.createBiquadFilter(); b.type = 'bandpass'; b.frequency.value = f; b.Q.value = q; const g = ac.createGain(); g.gain.value = 0; noise.connect(b); b.connect(g); g.connect(fxBus); return { b, g }; };
-  const sq1 = band(780, 9), sq2 = band(1180, 12), hiss = band(420, 0.8), rumble = band(150, 0.9);
-  let wob = 0;
+  const band = (f, q, to = fxBus) => { const b = ac.createBiquadFilter(); b.type = 'bandpass'; b.frequency.value = f; b.Q.value = q; const g = ac.createGain(); g.gain.value = 0; noise.connect(b); b.connect(g); g.connect(to); return { b, g }; };
+  const sq1 = band(780, 9), sq2 = band(1180, 12), hiss = band(420, 0.8), rumble = band(150, 0.9), road = band(170, 0.5, engine), wind = band(520, 0.4, engine);
+  let wob = 0, was = 0, push = 0, drift = 0;
 
   const env = (g, t, peak, attack, decay) => { g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + attack); g.gain.setTargetAtTime(0, t + attack, decay / 4); };
   const burst = (t, f0, f1, q, peak, decay, type = 'lowpass') => {
@@ -166,16 +163,21 @@ export const buildGraph = (ac, opts = {}) => {
   const update = (dt, s, slide, quiet, volume = ENGINE_VOLUME) => {
     const t = now(), v = voice; if (!v || !bank) return;
     revs.step(dt, v, vmax, s);
+    const pace = Math.abs(s.forward || 0), gain = dt > 0 ? (pace - was) / dt : 0; was = pace;
+    push += (Math.max(0, Math.min(1, gain / 4)) - push) * Math.min(1, dt * 2.5);                       // 1 = really speeding up, 0 = holding steady
+    drift += (Math.random() - 0.5) * dt * 0.5 - drift * dt * 1.5; const turning = revs.rpm * (1 + drift);
     const x = Math.max(0, Math.min(BANDS - 1, (BANDS - 1) * Math.log(Math.max(revs.rpm, v.idle) / v.idle) / Math.log(v.red / v.idle))), lo = Math.min(BANDS - 2, Math.floor(x)), f = Math.max(0, Math.min(1, (x - lo - 0.3) / 0.4)), load = revs.load;
     for (const b of bank.list) {
       const wBand = b.i === lo ? Math.cos(f * Math.PI / 2) : b.i === lo + 1 ? Math.sin(f * Math.PI / 2) : 0, wLoad = b.load ? Math.sqrt(load) : Math.sqrt(1 - load);
       b.g.gain.setTargetAtTime(wBand * wLoad, t, 0.03);
-      b.src.playbackRate.setTargetAtTime(Math.max(0.4, Math.min(2.2, revs.rpm / bandRpm(v, b.i))), t, 0.03);
+      b.src.playbackRate.setTargetAtTime(turning / bandRpm(v, b.i), t, 0.03);
     }
     const rev = (revs.rpm - v.idle) / (v.red - v.idle);
-    tone.frequency.setTargetAtTime(360 + 650 * rev + 480 * load, t, 0.12);
-    let lvl = 0.3 + 0.16 * rev + 0.3 * load; if (v.electric) lvl *= Math.min(1, 0.12 + Math.abs(s.forward || 0) / 6 + load * 0.5);
+    tone.frequency.setTargetAtTime(420 + 600 * rev + 700 * load * push, t, 0.15);
+    let lvl = 0.26 + 0.08 * rev + load * (0.05 + 0.19 * push); if (v.electric) lvl *= Math.min(1, 0.12 + Math.abs(s.forward || 0) / 6 + load * 0.5);
     body.gain.setTargetAtTime(quiet ? 0 : lvl, t, 0.07);
+    const air = quiet || s.airborne ? 0 : Math.min(1, pace / 36);
+    road.g.gain.setTargetAtTime(air * 0.17, t, 0.2); wind.g.gain.setTargetAtTime(air * air * 0.07, t, 0.25);
     engine.gain.setTargetAtTime(Math.max(0, Math.min(1, volume)), t, 0.1);
     // tires
     const soft = s.surface === 'grass' || s.surface === 'dirt', sp = s.speed || 0, sk = quiet || s.airborne || soft ? 0 : Math.min(1, slide);
