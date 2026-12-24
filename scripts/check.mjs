@@ -57,6 +57,9 @@ const videos = load('videos.js', 'VIDEOS');
 if (new Set(videos.map(v => v[0])).size !== videos.length) fail('a video is listed twice');
 for (const [id, say, code, name] of videos) { if (!/^[\w-]{11}$/.test(id) || !say || (code && !keys.has(code))) fail('video', id, code); if (name && ![...cuts, ...refs, ...notes].some(x => x[0] + 'x' + x[1] === code && (x[2] === name || x[4] === name)) && !lore.some(x => x[1] === name && x[3].split(',').includes(code))) fail('video entry', code, name); }
 for (const l of load('guides.js', 'GUIDES_RAW').trim().split(/\r?\n/)) if (l[0] === '#' ? l.split('|').length !== 3 : !l.split(',').every(c => keys.has(c))) fail('watch list', l);
+const fakes = load('fakes.js', 'FAKES_RAW').trim().split(/\r?\n/).map(l => l.split('|'));
+for (const f of fakes) if (f.length !== 2 || f[1].length < 60 || f[1].length > 175 || cuts.some(x => x[2] === f[0])) fail('made-up cutaway', f.join('|'));
+if (new Set(fakes.map(f => f[0])).size !== fakes.length) fail('two made-up cutaways share a title');
 const places = load('places.js', 'PLACES'), extra = load('places.js', 'PLACE_CLIPS'), ids = new Set([...clips, ...extra].map(c => c[1])), words = s => s.split(' ').filter(Boolean);
 if (ids.size !== clips.length + extra.length || extra.some(c => !c[2])) fail('place clips repeat a clip or lack a caption');
 const drawn = fs.readFileSync(new URL('../town-map.js', import.meta.url), 'utf8'), entries = new Set([...cuts.map(x => x[0] + 'x' + x[1] + '|' + x[2]), ...refs.map(x => x[0] + 'x' + x[1] + '|' + x[4]), ...notes.map(x => x[0] + 'x' + x[1] + '|' + x[4]), ...lore.flatMap(x => x[3].split(',').map(k => k + '|' + x[1]))]);
@@ -70,6 +73,12 @@ for (const x of places) {
     for (const n of m.notes) if (!entries.has(n)) fail('place entry', x.slug, n);
   }
 }
+const KINDS = ['Shop', 'Food & drink', 'School', 'Work', 'Fun', 'Stay', 'Health', 'Worship', 'Home', 'Out of town'], spotSlugs = new Set(places.map(p => p.slug)); let spotN = 0;
+for (const l of load('spots.js', 'SPOTS_RAW').trim().split(/\r?\n/).filter(Boolean)) { const p = l.slice(2).split('|');
+  if (l[0] === '#') { spotN++; if (p.length !== 5 || !KINDS.includes(p[2]) || !keys.has(p[4]) || spotSlugs.has(p[0])) fail('more places', l); spotSlugs.add(p[0]); }
+  else if (l[0] === '-') { if (p.length !== 2 || (p[1] && !p[1].split(',').every(c => keys.has(c.trim())))) fail('more places', l); }
+  else if (l[0] === '=') { if (!entries.has(l.slice(2))) fail('more places entry', l); } else if (l[0] !== '>' || p.length !== 1) fail('more places', l); }
+console.log(spotN, 'more places');
 console.log(places.length, 'places,', places.flatMap(x => x.rooms.flatMap(m => words(m.clips))).length, 'clips on the map');
 console.log(Object.keys(stills).length, 'episode stills, none for:', [...keys].filter(k => !stills[k]).join(', '));
 console.log(notes.filter(x => x[2] === 'R').length, 'more references,', notes.filter(x => x[2] === 'L').length, 'more lore entries');

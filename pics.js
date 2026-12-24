@@ -1,7 +1,7 @@
 // Chooses the picture for any entry: the clip of that exact moment, else a photo of the thing being joked about, else the
 // character it is about, else a scene from its episode. Used by app.js in the browser and by scripts/pages.mjs.
-// Every picture says what it shows: { src, alt, tag, credit, clip, x, y, z, exact }.
-const makePics = ({ clips, stills, refPics, people, FACE, PIC }) => {
+// Every picture says what it shows: { src, alt, tag, credit, film, clip, x, y, z, exact }.
+const makePics = ({ clips, videos = [], stills, refPics, people, FACE, PIC }) => {
   const bySlug = new Map(), byEp = new Map(), push = (m, k, v) => m.has(k) ? m.get(k).push(v) : m.set(k, [v]);
   for (const c of clips) { push(bySlug, c[0], c); if (c[3]) push(byEp, c[3], c); }
   const tv = (id, kind) => `https://static.tvmaze.com/uploads/images/${kind}/${Math.floor(id / 2500)}/${id}.jpg`;
@@ -32,7 +32,9 @@ const makePics = ({ clips, stills, refPics, people, FACE, PIC }) => {
   // a known name inside a title: "Mila Kunis pitched Meg's makeover"
   const refIn = text => { const w = String(text || '').split(/\s+/); for (let n = 5; n > 0; n--) for (let i = 0; i + n <= w.length; i++) { const t = w.slice(i, i + n).join(' ').replace(/['’]s$|[,.:;?!)"]+$/g, '').replace(/^["(]+/, ''); if ((n > 1 || (i && t.length > 6)) && /^[A-Z0-9]/.test(t) && refPics[t]) return ref(t); } return null; };
   const once = (p, used) => { if (!p || !used) return p; if (used.has(p.src)) return null; used.add(p.src); return p; }; // one photo or logo per list
-  const exact = (e, name) => { const c = e && (byEp.get(e.s + 'x' + e.e) || []).find(c => c[4] && c[4].split(';').includes(name)); return c ? ofClip(c, '', true) : null; };
+  // a video of that exact moment comes before a silent clip of it
+  const films = new Map(videos.filter(v => v[3]).map(v => [v[2] + '|' + v[3], v])), film = (e, name) => { const v = e && (films.get(e.s + 'x' + e.e + '|' + name) || films.get(key(e) + '|' + name)); return v ? { src: `https://i.ytimg.com/vi/${v[0]}/hqdefault.jpg`, alt: v[1], tag: '', film: v, exact: true } : null; };
+  const exact = (e, name) => { const f = film(e, name); if (f) return f; const c = e && (byEp.get(e.s + 'x' + e.e) || []).find(c => c[4] && c[4].split(';').includes(name)); return c ? ofClip(c, '', true) : null; };
   const someone = (e, title, text, by, used) => { const s = whoIn(title) || whoIn(text) || (by || []).map(n => names.get(n)).find(s => s && (PIC[s] || FACE[s])); return s ? who(s, title + text, e, used) : null; };
   const any = f => (...a) => f(...a) || who(['peter', 'lois', 'stewie', 'brian', 'chris', 'meg'][hash(JSON.stringify(a.map(x => x?.title || x?.name || (typeof x === 'string' ? x : '')))) % 6], 'x');
   return {
