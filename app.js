@@ -140,7 +140,7 @@ const related = (a, b) => { const x = stem(a), y = stem(b); return x.startsWith(
 const build = () => {
   if (+store.level > 3) return buildHard();
   const lv = +store.level, n = +store.len, [lo, hi] = RANGES[store.range], ok = s => s >= lo && s <= hi;
-  const pool = fresh(refs.filter(r => ok(r.s))), ff = store.range ? [] : fresh(facts.filter(x => lv === 1 ? x.level === 1 : lv === 2 ? x.level <= 2 : x.level === 2 || x.level === 3));
+  const pool = fresh(refs.filter(r => ok(r.s))), ff = store.range ? [] : fresh(facts.filter(x => x.level === lv));
   const seas = fresh(eps.filter(e => e.e && ok(e.s) && !new RegExp('season ' + e.s, 'i').test(e.title)));
   const mix = { 1: [.5, .5, 0, 0], 2: [.3, .45, .25, 0], 3: [.2, .2, .4, .2] }[lv], take = mix.map(m => Math.round(m * n));
   const pics = store.range ? [] : fresh(cast.filter(x => x.name !== x.roles[0])).slice(0, Math.round(n / 10));

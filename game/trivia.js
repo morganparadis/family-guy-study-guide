@@ -55,7 +55,7 @@ export const buildTrivia = ctx => {
       const t = rec.topics[q.topic || 'Other'] ||= { right: 0, wrong: 0 };
       if (right) { streak++; rec.right++; t.right++; rec.best = Math.max(rec.best, streak); downs = 0; if (++ups >= 3 && q.level >= level) { ups = 0; level = Math.min(5, level + 1); }
         const m = rec.missed[q.id]; if (m && --m.n <= 0) delete rec.missed[q.id]; }
-      else { streak = 0; rec.wrong++; t.wrong++; ups = 0; if (++downs >= 2) { downs = 0; level = Math.max(1, level - 1); }
+      else { streak = 0; rec.wrong++; t.wrong++; ups = 0; if (++downs >= 2) { downs = 0; level = Math.max(Math.min(2, level), level - 1); /* misses never drop a player to the Casual questions */ }
         if (q.id) { session?.miss(q.id); const m = rec.missed[q.id] ||= { n: 0, q: slim(q) }; m.n++; m.q = slim(q); m.t = Date.now();
           const ids = Object.keys(rec.missed); if (ids.length > 40) { ids.sort((a, b) => rec.missed[a].n - rec.missed[b].n || rec.missed[a].t - rec.missed[b].t); delete rec.missed[ids[0]]; } }
         missed.push({ question: q, picked }); if (missed.length > 60) missed.shift(); }
