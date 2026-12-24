@@ -292,11 +292,18 @@ const about = c => {
 };
 const VIA = '<p class="via">Pictures from <a href="https://giphy.com/family-guy">Family Guy\'s verified GIPHY account</a></p>';
 
+// a lore entry without its own clip shows the character its title names, else a scene from its episode, else the first character it mentions
+const FIRST_NAMES = { peter: 'Peter', lois: 'Lois', chris: 'Chris', meg: 'Meg', stewie: 'Stewie', brian: 'Brian', quagmire: 'Quagmire', cleveland: 'Cleveland', joe: 'Joe', bonnie: 'Bonnie', carter: 'Carter', mort: 'Mort', herbert: 'Herbert', consuela: 'Consuela', bruce: 'Bruce' };
+let named;
+const whoIn = text => { named ||= people.filter(p => p.slug !== 'death' && p.slug !== 'god' && (PIC[p.slug] || FACE[p.slug])).flatMap(p => [p.name, FIRST_NAMES[p.slug]].filter(Boolean).map(n => [p.slug, new RegExp('(?<!Jimmy |The )\\b' + n.replace(/[.*+?()]/g, '\\$&') + '\\b(?! Show)' + (n.includes(' ') ? '' : '(?! (?!Griffin|Swanson|Brown|Pewterschmidt|Goldman)[A-Z])'))]));
+  let best, at = 1e9; for (const [s, r] of named) { const i = text.search(r); if (i >= 0 && i < at) { at = i; best = s; } } return best; };
+const lorePic = x => { const t = whoIn(x.title); if (t) return faceOf(t); const ep = x.eps.find(e => STILLS[e.s + 'x' + e.n]); if (ep) return scene(ep); const b = whoIn(x.text); return b ? faceOf(b) : ''; };
+
 // ---- one row for each kind of thing ----
 const rows = {
   cut: c => `<li>${tile(code(c.ep), cutHref(c), shotFor(c.ep, c.title))}<div><h3><a href="${cutHref(c)}">${esc(c.title)}</a></h3><p>${esc(c.text)}</p>${c.ref ? `<p class="meta">Spoofs ${esc(c.ref)}</p>` : ''}</div></li>`,
   ref: r => `<li>${tile(code(r.ep), epHref(r.ep), shotFor(r.ep, r.target))}<div><h3>${esc(r.target)}</h3><p>${esc(r.clue)}</p></div></li>`,
-  lore: x => `<li>${tile(x.eps[0] ? code(x.eps[0]) : 'Lore', x.eps[0] ? epHref(x.eps[0]) : '#lore', x.eps.map(e => shotFor(e, x.title)).find(Boolean))}<div><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p><p class="meta">${esc(x.cat)}</p></div></li>`,
+  lore: x => { const c = x.eps.map(e => shotFor(e, x.title)).find(Boolean); return `<li>${tile(x.eps[0] ? code(x.eps[0]) : 'Lore', x.eps[0] ? epHref(x.eps[0]) : '#lore', c, c ? undefined : lorePic(x))}<div><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p><p class="meta">${esc(x.cat)}</p></div></li>`; },
   gag: g => `<li>${tile('Gag', '#gags/' + g.i, g.at.map(x => shotFor(x.ep, g.name)).find(Boolean))}<div><h3><a href="#gags/${g.i}">${esc(g.name)}</a></h3><p>${esc(g.about)}</p><p class="meta">In ${plural(g.at.length, 'episode')}</p></div></li>`,
   who: p => `<li>${tile('Who', '#who/' + p.slug, FACE[p.slug] && shots(p.slug)[FACE[p.slug][1]], PIC[p.slug] ? faceOf(p.slug) : undefined)}<div><h3><a href="#who/${p.slug}">${esc(p.name)}</a></h3><p>${esc(p.role)}</p></div></li>`,
   ep: e => `<li>${tile(code(e), epHref(e), null, scene(e))}<div><h3><a href="${epHref(e)}">${esc(e.title)}</a></h3><p>${esc(e.about)}</p></div></li>`
