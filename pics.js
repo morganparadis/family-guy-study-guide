@@ -31,14 +31,15 @@ const makePics = ({ clips, stills, refPics, people, FACE, PIC }) => {
   };
   // a known name inside a title: "Mila Kunis pitched Meg's makeover"
   const refIn = text => { const w = String(text || '').split(/\s+/); for (let n = 5; n > 0; n--) for (let i = 0; i + n <= w.length; i++) { const t = w.slice(i, i + n).join(' ').replace(/['’]s$|[,.:;?!)"]+$/g, '').replace(/^["(]+/, ''); if ((n > 1 || (i && t.length > 6)) && /^[A-Z0-9]/.test(t) && refPics[t]) return ref(t); } return null; };
+  const once = (p, used) => { if (!p || !used) return p; if (used.has(p.src)) return null; used.add(p.src); return p; }; // one photo or logo per list
   const exact = (e, name) => { const c = e && (byEp.get(e.s + 'x' + e.e) || []).find(c => c[4] && c[4].split(';').includes(name)); return c ? ofClip(c, '', true) : null; };
   const someone = (e, title, text, by, used) => { const s = whoIn(title) || whoIn(text) || (by || []).map(n => names.get(n)).find(s => s && (PIC[s] || FACE[s])); return s ? who(s, title + text, e, used) : null; };
   const any = f => (...a) => f(...a) || who(['peter', 'lois', 'stewie', 'brian', 'chris', 'meg'][hash(JSON.stringify(a.map(x => x?.title || x?.name || (typeof x === 'string' ? x : '')))) % 6], 'x');
   return {
     any: (seed = '') => any(() => null)(seed), clip: ofClip, scene, ref, who, whoIn, exact,
-    cut: any((c, used) => exact(c.ep, c.title) || ref(c.ref) || someone(c.ep, c.title, c.text, c.by, used) || moment(c.ep, used)),
-    refer: any((e, target, text, used) => exact(e, target) || ref(target) || someone(e, '', text, [], used) || moment(e, used)),
-    lore: any((x, used) => x.eps.map(e => exact(e, x.title)).find(Boolean) || refIn(x.title) || someone(x.eps[0], x.title, '', [], used) || refIn(x.text) || someone(x.eps[0], '', x.text, [], used) || x.eps.map(e => moment(e, used)).find(Boolean) || who('peter', x.title)),
-    fact: any((p, f, used) => { const other = whoIn(f.text.replaceAll(p.name, '')); return refIn(f.text) || (other && other !== p.slug ? who(other, f.text, f.eps[0], used) : null) || who(p.slug, f.text, f.eps[0], used) || f.eps.map(e => scene(e)).find(Boolean); }),
+    cut: any((c, used) => exact(c.ep, c.title) || once(ref(c.ref), used) || someone(c.ep, c.title, c.text, c.by, used) || moment(c.ep, used)),
+    refer: any((e, target, text, used) => exact(e, target) || once(ref(target), used) || someone(e, '', text, [], used) || moment(e, used)),
+    lore: any((x, used) => x.eps.map(e => exact(e, x.title)).find(Boolean) || once(refIn(x.title), used) || someone(x.eps[0], x.title, '', [], used) || once(refIn(x.text), used) || someone(x.eps[0], '', x.text, [], used) || x.eps.map(e => moment(e, used)).find(Boolean) || who('peter', x.title)),
+    fact: any((p, f, used) => { const other = whoIn(f.text.replaceAll(p.name, '')); return once(refIn(f.text), used) || (other && other !== p.slug ? who(other, f.text, f.eps[0], used) : null) || who(p.slug, f.text, f.eps[0], used) || f.eps.map(e => scene(e)).find(Boolean); }),
   };
 };
