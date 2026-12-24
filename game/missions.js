@@ -1,6 +1,7 @@
 // Story missions. Every round is one question from trivia.js, answered by driving: arches, rings, signs, vans, crates.
 // buildMissions(ctx) returns { list, active, start(id), quit(), update }. The words are in missions-data.js, the shapes and HUD in missions-fx.js.
 // A mission runs as one async script. It only ever waits through until() and guard(), so quitting or failing stops it at once.
+import { NAMES } from './buildings-names.js';
 import { MISSIONS, CHAPTERS, TYPES, TEXT } from './missions-data.js';
 import { makeFx, COLORS, LETTERS } from './missions-fx.js';
 
@@ -181,7 +182,7 @@ export const buildMissions = ctx => {
         if (raw && (raw.kind === 'where' || raw.kind === 'place') && raw.options[raw.answer] === name) {
           const others = here.filter(l => l !== lot).sort((a, b) => (raw.options.includes(placeName(b.slug)) - raw.options.includes(placeName(a.slug))) || far(a, lot) - far(b, lot)).slice(0, 3);
           const picks = [lot, ...others].sort((a, b) => a.x - b.x || a.z - b.z); // west to east, so the list reads like the street
-          r.base = raw; q = { ...raw, options: picks.map(l => placeName(l.slug)), answer: picks.indexOf(lot) }; where = picks.map(mouth); place = true;
+          r.base = raw; q = { ...raw, options: picks.map(l => NAMES[l.slug] || placeName(l.slug)), answer: picks.indexOf(lot) }; where = picks.map(mouth); place = true;
         } else if (raw) { // nothing asks "where" about this place: drive there and answer a question about it at the curb
           const f = front(lot), side = Math.atan2(f.x - car.x, f.z - car.z); r.q = raw; H.step(TEXT.toPlace(name));
           return arch(r, raw, { x: f.x, z: f.z, heading: f.road ? (() => { const p = net.at(f.road, f.s), way = Math.sin(side) * p.tx + Math.cos(side) * p.tz >= 0 ? 1 : -1; return Math.atan2(p.tx * way, p.tz * way); })() : side }, Math.round(25 + far(f, car) / 7));

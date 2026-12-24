@@ -9,6 +9,7 @@ import { makeParts } from './buildings-parts.js';
 import { makeHouses } from './buildings-houses.js';
 import { makePlaces, makeAtlas } from './buildings-places.js';
 import { makeSheet, makeFigures, makeTags, AWNINGS, SHOPS } from './buildings-signs.js';
+import { NAMES } from './buildings-names.js';
 import { makeLandmarks, makeBoards, landmarkSize, landmarkSlugs } from './buildings-landmarks.js';
 export { landmarkSize, landmarkSlugs }; // the lot size each named place needs
 
@@ -86,7 +87,7 @@ export const buildTown = ctx => {
       gutter: r() < .7 ? trim : '#e6e6e0', foundMat: bf ? 'brick' : 'concrete', found: bf ? k.tint(brick, .8) : '#aeaaa0', brick, deck: ['#8e9aa3', '#a79d8a', '#7d8a80', '#b9b2a3'][r() * 4 | 0], garage: r() < .6 ? '#ffffff' : k.tint(trim, 1) }; };
   // the height to build at and how deep the foundation must go, from the land under a footprint given in the current frame
   const seat = (x0, x1, z0, z1, lift) => { let hi = -1e9, lo = 1e9; for (const x of [x0, (x0 + x1) / 2, x1]) for (const z of [z0, (z0 + z1) / 2, z1]) { const q = k.toWorld(x, 0, z), y = heightAt(q[0], q[2]); if (y > hi) hi = y; if (y < lo) lo = y; } return { y: hi + lift, fd: hi - lo + lift + .5 }; };
-  const words = [...Array(SHOPS).keys()], word = (l, r) => { const w = fresh(l, 'word', words, r, 260); note({ x: l.x, z: l.z, word: w, fill: l.fill || l.town }); return w; }; // no shop type twice on the same stretch
+  const words = SHOPS, word = (l, r) => { const w = fresh(l, 'word', words, r, 260); note({ x: l.x, z: l.z, word: w, fill: l.fill || l.town }); return w; }; // no shop type twice on the same stretch
 
   const house = (l, r, side, i) => {
     const drive = l.drive || { u: side * (l.w / 2 - 3.4), w: 3.4, len: Math.min(l.d * .58, 15) }, du = Math.abs(drive.u), lo = -l.w / 2 + 1.3, hi = du - drive.w / 2 - .45;
@@ -177,7 +178,7 @@ export const buildTown = ctx => {
   // ---- named places: a floating name tag, a dot on the map, and the name on screen the first time the car comes near on each visit ----
   const spots = typeof SPOTS === 'object' && SPOTS ? SPOTS : {}, tags = makeTags(ctx, group), near = new Map(), pins = ctx.play?.pins;
   const title = t => t.charAt(0).toUpperCase() + t.slice(1);
-  lots.forEach(l => { if (!l.slug || near.has(l.slug)) return; const name = l.label || spots[l.slug]?.[2] || title(l.slug), c = Math.cos(l.rot || 0), s = Math.sin(l.rot || 0), v = l.d / 2 - 2.5, x = l.x + s * v, z = l.z + c * v;
+  lots.forEach(l => { if (!l.slug || near.has(l.slug)) return; const name = NAMES[l.slug] || l.label || spots[l.slug]?.[2] || title(l.slug), c = Math.cos(l.rot || 0), s = Math.sin(l.rot || 0), v = l.d / 2 - 2.5, x = l.x + s * v, z = l.z + c * v;
     tags.add(l.slug, name, x, heightAt(x, z) + (HOME[l.slug] ? 9 : 7), z); near.set(l.slug, { slug: l.slug, name, x, z, inside: false });
     if (pins && !pins.has('place:' + l.slug)) pins.set('place:' + l.slug, { x: l.x, z: l.z, color: '#fffdf2', shape: 'dot', place: l.slug, label: name }); });
   const busy = () => { const t = ctx.trivia; return !!(t && (t.cardOpen || t.open || t.asking)); };

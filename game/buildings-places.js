@@ -1,5 +1,5 @@
 // Shops and landmarks, plus the one painted sheet they share: sign boards, house numbers, vents, shop-window displays, toy-block letters.
-// All original and generic: signs carry plain words for what a shop sells.
+// The designs are original; the names on the signs come from the show.
 import { PX, NX, PY, NY, PZ, NZ, SIDES } from './buildings-kit.js';
 import { ST } from './buildings-parts.js';
 
@@ -116,7 +116,7 @@ export const makePlaces = (k, p, atlas, sheet, figure) => {
   // Preschool: low, bright, wide eaves, colored posts, a bell cupola. Front wall at z = 0; the play yard is drawn by the town beside it.
   const TOY = ['#e53935', '#1e88e5', '#43a047', '#fdd835', '#fb8c00', '#8e24aa'];
   const preschool = W => { const hw = W / 2, D = 10, h = 3.1, P = S.P;
-    body(-hw, hw, -D, 0, h, { mat: 'stucco', col: '#ffd95e', boards: false }); box('stucco', -hw - .05, -.02, -D - .05, hw + .05, .95, .05, '#4aa3df', NY); ring(-hw, hw, -D, 0, .95, 1.05, .08, '#ffffff');
+    body(-hw, hw, -D, 0, h, { mat: 'siding', col: '#a8453c', boards: false }); box('stucco', -hw - .05, -.02, -D - .05, hw + .05, .95, .05, '#74302b', NY); ring(-hw, hw, -D, 0, .95, 1.05, .08, '#ffffff');
     const g = hip({ x0: -hw, x1: hw, z0: -D, z1: 0, y: h, rise: 1.9, ov: 1, col: '#d6453d' });
     front(0, () => { [-hw + 1.6, -hw + 3.9, 2.6 + 1.3, hw - 1.6].forEach((x, i) => win(x, 1.05, 1.7, 1.45, { n: 2, trim: TOY[i % 6], c: .15 }));
       for (const s of [-.6, .6]) panel('door' + (s < 0 ? 0 : 3), s - .6, 0, s + .6, 2.2, .03); for (const x of [-1.38, -.06, 1.2]) box('trim', x, 0, 0, x + .18, 2.38, .12, '#ffffff', NZ | SIDES); box('trim', -1.42, 2.2, 0, 1.42, 2.42, .14, '#ffffff', NZ);

@@ -1,28 +1,27 @@
 // What makes a building obvious from a moving car: each shop type's color, its big sign lettering, the giant figure on its roof,
-// and the floating name tags over named places. All original, generic shapes; shops are made-up kinds, never brands.
+// and the floating name tags over named places. The shapes are original; the names are places from the show.
 import { PX, NX, PY, NY, PZ, NZ, SIDES } from './buildings-kit.js';
+import { FONT, paintBoard } from './buildings-names.js';
 
-export const WORDS = ['BAKERY', 'HARDWARE', 'BOOKS', 'DINER', 'PHARMACY', 'LAUNDRY', 'FLORIST', 'PIZZA', 'BARBER', 'TOYS', 'CAFE', 'MARKET', 'SHOES', 'PET SHOP', 'ICE CREAM', 'VIDEO', 'DELI', 'RECORDS', 'BIKES', 'TAILOR', 'DONUTS', 'ANTIQUES', 'CHURCH', 'PRESCHOOL'];
-export const SHOPS = 22; // the first 22 words are shops
+// The ordinary shops, each named for a shop seen in the show. The figure on the roof goes with the kind of shop.
+export const WORDS = ["FJURG'S\nSWEDISH BAKERY", 'MEGA HARDWARE', "NARREN'S BOOKS", 'QUAHOG DINER', 'QUAHOG\nDISPENSARY', 'DUDS & SUDS', 'QUAHOG\nNATURAL FOODS', 'PIZZA PALACE', 'HAIRY STYLES', 'QUAHOG\nPUPPET STORE', 'QUAHOG CAFE', 'QUAHOG MARKET', 'ELIZABETH SHOE', "WHAT'S THAT SMELL?\nPET STORE", 'CREAM QUEEN', 'LACKLUSTER\nVIDEO', "CLEVELAND'S\nDELI", 'ALL SALES\nARE VINYL', 'QUAHOG\nSPORTING GOODS', 'DONATO\nTAILORING', "MIKE'S DONUTS", 'QUAHOG\nTHRIFT STORE',
+  'SAINT SUSAN\nSAINT JAMES', 'LITTLE CLAM\nPRE-SCHOOL', 'THE CAKE SHOP', 'QUAHOG BOOKS', 'NIFTY FIFTIES\nDINER', "SPENCER'S\nCLEANERS", "LUIGI'S", 'HARBOR CAFE', 'QUAHOG VIDEO', "MURRAY'S DELI",
+  'AUNT MAUDE\'S\nPIES', 'PETER\'S WIFE\'S\nCOOKIES', 'PLAYDATE BOOKS', 'FLAPPY JACK\'S\nHOUSE OF PANCAKES', 'THE BOOTH DINER', 'BIG PETE\'S\nHOUSE OF MUNCH', 'QUAHOG GRILL', 'TONY\'S\nPIZZERIA', 'COFFEE HUT', 'NEW DAY\nCOFFEE', 'HIGH TIDES\nCOFFEE SHOP', 'VIDEO WORLD', 'QUAHOG SPA', 'QUAHOG\nANIMAL CLINIC', 'MADELEINE\'S\nBOUTIQUE', 'BRITCHES\nAND HOSE', 'JACK\'S\nJOKE SHOP', 'MALT SHOPPE', 'BRICKENMORTAR\nELECTRONICS', 'WU\'S CHINESE\nRESTAURANT', 'LOBSTER SHANTY', 'HIGHLAND PARK\nMARKET', 'ART\'S\nTRADING POST', 'KITCHENWARE\nUNLIMITED', 'QUAHOG BISTRO', 'QUAHOG\nCIRCUIT SHACK'];
+const KIND = { 24: 0, 25: 2, 26: 3, 27: 5, 28: 7, 29: 10, 30: 15, 31: 16, 32: 0, 33: 0, 34: 2, 35: 3, 36: 3, 37: 3, 38: 3, 39: 7, 40: 10, 41: 10, 42: 10, 43: 15, 44: 6, 45: 4, 46: 19, 47: 19, 48: 9, 49: 14, 50: 15, 51: 3, 52: 3, 53: 11, 54: 21, 55: 1, 56: 10, 57: 15 }; // the later shops borrow the figure of an earlier one of the same kind
+export const SHOPS = WORDS.map((_, i) => i).filter(i => i !== 22 && i !== 23); // 22 and 23 are the church and the preschool
 export const AWNINGS = ['#c62828', '#1b6e4a', '#1e4f9c', '#e0a21b', '#7b2d8b', '#d2571e'];
-// per word: main color, awning (index above), window display (0 round food, 1 boxes, 2 bottles, 3 clothes, 4 plants, 5 discs), pale wall tint
-export const THEMES = [['#c9742b', 5, 0, '#f6dfb8'], ['#c62828', 0, 1, '#e9dccb'], ['#1e4f9c', 2, 1, '#d7e1ee'], ['#b3261e', 0, 0, '#f0e6d6'], ['#1b8a4a', 1, 2, '#e4f1e2'], ['#2a8fc4', 2, 3, '#dcebf3'],
-  ['#c2338b', 4, 4, '#f6dfe9'], ['#d2571e', 5, 0, '#f7e2c0'], ['#c62828', 0, 2, '#e6ecf2'], ['#e0a21b', 3, 1, '#fbf0c4'], ['#6b4423', 3, 0, '#eadbc6'], ['#2e7d32', 1, 2, '#e2efd5'],
-  ['#7b2d8b', 4, 3, '#eadff0'], ['#1a7f86', 1, 4, '#d8eeee'], ['#e0569a', 4, 0, '#fbe3ee'], ['#3a3a8c', 2, 1, '#dedff0'], ['#d99a1b', 3, 2, '#f8edc8'], ['#2b2b33', 0, 5, '#dcdce0'],
-  ['#d2571e', 5, 5, '#f4e3d2'], ['#7a2e5d', 4, 3, '#efdde6'], ['#e0569a', 3, 0, '#fdeccf'], ['#6a5a2a', 1, 5, '#ebe4cc'], ['#ffffff', 0, 0, '#ffffff'], ['#ffe066', 0, 0, '#ffffff']];
-const FONT = '"Lilita One", "Arial Black", Impact, sans-serif';
-const luma = h => { const n = parseInt(h.slice(1), 16); return ((n >> 16) * .3 + ((n >> 8) & 255) * .55 + (n & 255) * .15) / 255; };
+// per word: sign color, awning (index above), window display (0 round food, 1 boxes, 2 bottles, 3 clothes, 4 plants, 5 discs), wall color, lettering color if not the usual
+export const THEMES = [['#f4ecd0', 3, 0, '#d9b25a'], ['#e0701f', 5, 1, '#ead9b5'], ['#5a2420', 0, 1, '#c9a58c'], ['#f4efe3', 0, 0, '#a8564a'], ['#1b8a4a', 1, 2, '#dfe3dc'], ['#1f3f6a', 2, 3, '#d9a878'],
+  ['#2e6b3a', 1, 4, '#c98a62'], ['#8e1f2a', 0, 0, '#b8564a', '#ffd23f'], ['#7fd0c4', 1, 2, '#9fc4cc'], ['#e0a21b', 4, 1, '#fbf0c4'], ['#fbf0c4', 3, 0, '#e6d3a0'], ['#b3261e', 1, 2, '#d9c29a'],
+  ['#f4efe3', 0, 3, '#ead9b5', '#a8241c'], ['#f4efe3', 1, 4, '#d0c090'], ['#e0569a', 4, 0, '#fbdce8'], ['#2a4fa0', 3, 1, '#8aa8d8', '#ffd23f'], ['#8fd8bc', 0, 2, '#b8523a', '#b3261e'], ['#7a1f24', 0, 5, '#b86a60'],
+  ['#c62828', 5, 5, '#c9a58c'], ['#2b2b33', 0, 3, '#8a3a40', '#ffd23f'], ['#f0c23c', 5, 0, '#e6bd74'], ['#f4efe3', 1, 5, '#c0705a'], ['#ffffff', 0, 0, '#ffffff'], ['#f4efe3', 0, 0, '#ffffff'],
+  ['#4a2a20', 0, 0, '#d9c0a0', '#ffe9c0'], ['#d9b25a', 2, 1, '#e0c890'], ['#c62828', 0, 0, '#d7e6ea'], ['#e9efe4', 1, 3, '#b8644a'], ['#fbf7ea', 1, 0, '#a8564a', '#c62828'], ['#7a3b30', 5, 0, '#b86a58'], ['#f7efc8', 1, 1, '#7a5a4a'], ['#2e6b3a', 1, 2, '#d8c8a8'],
+  ['#fbf7ea', 0, 0, '#d9b9a0', '#a8241c'], ['#c98a45', 5, 0, '#f3e3cc'], ['#2a8fc4', 2, 1, '#dcebf3'], ['#1e4f9c', 3, 0, '#e9d8b0', '#ffd23f'], ['#b3261e', 0, 0, '#d9dde0'], ['#f0c23c', 5, 0, '#b8644a'], ['#2b2b33', 0, 2, '#a8705a', '#ffb040'], ['#2e7d32', 1, 0, '#f0e0c8'], ['#4a2f1b', 1, 0, '#cfc2a0', '#ffe9c0'], ['#e8b23a', 3, 0, '#c9d6d9'], ['#1e5f8c', 2, 0, '#d9e6e6'], ['#7b2d8b', 4, 5, '#cfc6dc', '#ffd23f'], ['#1a7f86', 1, 4, '#d9b8b0'], ['#f4f4f0', 1, 2, '#c9dcd0', '#1b6e4a'], ['#e9a6c4', 4, 3, '#f3e3e8'], ['#6b4423', 5, 3, '#e0d0b0', '#ffe9c0'], ['#7b2d8b', 3, 1, '#f0dc90', '#ffd23f'], ['#7fd0c4', 0, 0, '#fbe8ee'], ['#d2261e', 0, 1, '#d4d6dc'], ['#b3121a', 0, 0, '#d9b070', '#ffd23f'], ['#1e4f7c', 2, 0, '#a9b8bd', '#ffb0a0'], ['#2e7d32', 1, 2, '#e2d8b8'], ['#8a5a34', 5, 1, '#cbb48a', '#ffe9c0'], ['#3a7fa8', 2, 2, '#e4e0d4'], ['#5a1f2a', 0, 2, '#e6dcc8', '#ffe9c0'], ['#c62828', 0, 1, '#d8cdb8']];
 
 // One sheet of sign boards, each 512 x 128 (4 to 1): shop words in their colors.
 export const makeSheet = THREE => {
-  const W = 1024, H = 2048, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d');
-  const paint = () => { g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
-    WORDS.forEach((t, i) => { const x = (i % 2) * 512, y = (i >> 1) * 128, bg = THEMES[i][0], dark = luma(bg) < .62;
-      g.fillStyle = '#111'; g.fillRect(x, y, 512, 128); g.fillStyle = bg; g.fillRect(x + 9, y + 9, 494, 110); g.fillStyle = 'rgba(255,255,255,.16)'; g.fillRect(x + 9, y + 9, 494, 26); g.fillStyle = 'rgba(0,0,0,.13)'; g.fillRect(x + 9, y + 96, 494, 23);
-      let px = 96; g.font = `${px}px ${FONT}`; const wd = g.measureText(t).width; if (wd > 440) { px = px * 440 / wd; g.font = `${px}px ${FONT}`; }
-      g.save(); g.translate(x + 256, y + 68); if (wd < 330) g.scale(Math.min(1.35, 400 / wd), 1);
-      if (dark) { g.strokeStyle = '#111'; g.lineWidth = px * .16; g.strokeText(t, 0, 0); g.fillStyle = i === 3 || i === 7 ? '#ffe066' : '#ffffff'; } else g.fillStyle = i === 23 ? '#d3302f' : '#16161d';
-      g.fillText(t, 0, 0); g.restore(); }); };
+  const W = 1024, H = 4096, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d');
+  const paint = () => WORDS.forEach((t, i) => paintBoard(g, (i % 2) * 512, (i >> 1) * 128, t, THEMES[i][0], THEMES[i][4]));
   paint(); const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
   document.fonts?.load(`40px ${FONT}`).then(() => { paint(); tex.needsUpdate = true; }).catch(() => {});
   return { tex, cell: i => [((i % 2) * 512 + 2) / W, 1 - ((i >> 1) * 128 + 126) / H, ((i % 2) * 512 + 510) / W, 1 - ((i >> 1) * 128 + 2) / H] };
@@ -62,7 +61,7 @@ export const makeFigures = k => {
       disc(0, 2.15, .42, .44, '#f6f1e2', .06); beam(M, [0, 2.15, .47], [0, 2.47, .47], .05, '#17171c'); beam(M, [0, 2.15, .47], [.22, 2.05, .47], .05, '#17171c'); box(M, -.36, .55, .42, .36, 1.55, .44, '#2b1a0c', NZ); beam(M, [0, 1.5, .46], [.12, .95, .46], .04, '#d7b23c'); disc(.12, .9, .46, .15, '#d7b23c', .05, 8); },
   ];
   // Draw word i's figure on a short stand at (x, y, z), turned a little so flat ones read from the road.
-  return (i, x, y, z, s = 1, turn = .5) => at(x, y, z, 0, () => { box(M, -.5, 0, -.4, .5, .3, .4, '#3a3a3e', NY); at(0, .3, 0, turn, F[i % SHOPS], false, s); });
+  return (i, x, y, z, s = 1, turn = .5) => at(x, y, z, 0, () => { box(M, -.5, 0, -.4, .5, .3, .4, '#3a3a3e', NY); at(0, .3, 0, turn, F[KIND[i] ?? i], false, s); });
 };
 
 // Floating name tags for named places: a white box with a thick black edge and the HUD's lettering. They face the camera and fade away up close.

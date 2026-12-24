@@ -20,12 +20,14 @@ const CONTROLS = [
   ['Camera', 'C', 'Y', 'Camera button'],
   ['Back on the road', 'R', 'Select', 'Reset button'],
   ['All sound', 'M', 'Start', 'Sound button'],
+  ['Map of the town', 'T', 'In the pause menu', 'Tap the round map'],
   ['Garage (spend coins)', 'G', 'In the pause menu', 'Tap the next car, under the coins'],
   ['Music', 'N', 'In the options', 'In the options and on the pause screen'],
   ['Pause and menu', 'P or Escape', 'Press either stick', 'Pause button, top left'],
   ['In the menus', 'Arrows or Tab to move, Enter to choose, Escape to go back', 'D-pad or stick to move, A to choose, B to go back', 'Tap'],
 ];
 
+import { makeMap } from './map.js';
 import { MUSIC_VOLUME } from './music.js';
 import { ENGINE_VOLUME } from './car-audio.js';
 export const buildMenu = ctx => {
@@ -77,11 +79,14 @@ export const buildMenu = ctx => {
       + big('open', 'Missions', missions().length ? `${medals()} of ${missions().length} with a medal` : 'Not ready yet', '', 'missions')
       + big('open', 'Tape shelf', `${ctx.collect?.total?.() ?? 0} of ${tapes().length || 30} clips unlocked`, '', 'shelf')
       + big('open', 'Garage', `Spend your coins. ${save.cars.length} of ${ctx.car?.cars?.length || 1} cars`, '', 'garage')
+      + big('open', 'Map of Quahog', 'Every place, and directions to it', '', 'map')
       + big('open', 'Study record', 'Your answers by topic', '', 'record');
-    return `<button class="btn go dx-drive" data-act="go" data-v="drive" data-k="go:drive" data-first>${lead}</button><ul class="dx-list${extra ? '' : ' five'}">${main}</ul>
+    return `<button class="btn go dx-drive" data-act="go" data-v="drive" data-k="go:drive" data-first>${lead}</button><ul class="dx-list${extra ? ' seven' : ''}">${main}</ul>
 <div class="row dx-last"><button class="btn" data-act="open" data-v="options" data-k="open:options">Options</button>${first ? '' : '<button class="btn" data-act="go" data-v="title" data-k="go:title">Title screen</button>'}${!first && ctx.music ? `<button class="btn" data-act="music" data-k="music" aria-pressed="${musicOn()}">Music: ${musicOn() ? 'on' : 'off'}</button>` : ''}<a class="btn" data-k="site" href="../">Back to the Study Guide</a></div>`;
   };
+  const map = makeMap(ctx, esc);
   const screens = {
+    map: map.screen(() => close()),
     title: () => ({ back: false, head: `<div class="dx-brand"><img src="../header-logo.webp" width="1100" height="270" alt="Family Guy Study Guide"></div>`,
       html: `<div class="dx-name"><h1 id="dx-h">The Driving Exam</h1><p class="tag">Study the show by driving. Every answer is a turn of the wheel.</p></div>
 <ul class="dx-facts"><li><b>${num(save.coins)}</b> coins</li><li><b>${num(rightAt(1))}</b> right answers</li><li><b>${ctx.collect?.total?.() ?? 0}</b> of ${tapes().length || 30} tapes</li></ul>
@@ -234,6 +239,7 @@ ${done ? `<p class="note" role="status"><b>${d.picked === q.answer ? 'Right!' : 
     e.stopImmediatePropagation();                                                    // the game underneath hears none of it
     if (k === 'Tab') { const list = focusables(), i = list.indexOf(doc.activeElement); root.classList.add('keys'); e.preventDefault(); if (list.length) list[(i + (e.shiftKey ? -1 : 1) + list.length) % list.length].focus(); }
     else if (k === 'Escape' || (k === 'Backspace' && !typing)) { e.preventDefault(); stack.length === 1 && stack[0].name === 'pause' ? close() : back(); }
+    else if (k === 'KeyT' && !typing && !e.repeat && stack[stack.length - 1].name === 'map') { e.preventDefault(); back(); }
     else if (k === 'KeyP' && stack[0]?.name === 'pause' && stack.length === 1) { e.preventDefault(); close(); }
     else if (k.startsWith('Arrow') && !typing) { e.preventDefault(); move(k === 'ArrowLeft' ? -1 : k === 'ArrowRight' ? 1 : 0, k === 'ArrowUp' ? -1 : k === 'ArrowDown' ? 1 : 0); }
     else if (/^(Digit|Numpad)[1-4]$/.test(k) && stack[stack.length - 1].name === 'ask') { e.preventDefault(); acts.pick(+k.slice(-1) - 1); }
@@ -285,6 +291,9 @@ ${done ? `<p class="note" role="status"><b>${d.picked === q.answer ? 'Right!' : 
   };
   quest.addEventListener('click', () => { if (stack.length || play.busy || ctx.trivia?.asking || ctx.trivia?.busy) return; hud.setPaused(true); if (!stack.length) open('pause'); open('missions'); });
   addEventListener('keydown', e => { if (e.code !== 'KeyG' || e.repeat || e.ctrlKey || e.metaKey || e.altKey || stack.length) return; toGarage(); });
+  // the map: T, or a tap on the round one. It also opens in the middle of a mission, but not over a question.
+  const toMap = () => { if (stack.length || hud.paused || ctx.trivia?.asking || ctx.trivia?.cardOpen) return; open('map'); };
+  hud.onMap = toMap; addEventListener('keydown', e => { if (e.code !== 'KeyT' || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return; toMap(); });
   play.on('coins', d => { if (d?.n > 0 && !save.options.coinTip && !play.busy && !stack.length) { save.options.coinTip = true; play.keep(); hud.message('Coins buy new cars!', 3200); } });
   const tickGoal = () => { const hide = !!(play.busy || stack.length || ctx.trivia?.busy); if (goals.hidden !== hide) goals.hidden = hide; if (!hide && --goalT <= 0) { goalT = 15; drawGoal(); drawQuest(); } };
   // while driving: pressing a stick opens the pause menu
@@ -292,7 +301,7 @@ ${done ? `<p class="note" role="status"><b>${d.picked === q.answer ? 'Right!' : 
   let drove = 0, wasAt = 0;
   const turnTip = () => { const now = performance.now(), dt = Math.min(.1, (now - wasAt) / 1000); wasAt = now; if (save.options.turnTip || stack.length || play.busy || ctx.trivia?.active) return;
     if ((ctx.car?.state?.speed || 0) > 5) drove += dt; if (drove > 14) { save.options.turnTip = true; play.keep(); hud.message(matchMedia('(pointer: coarse)').matches ? 'Tight corner? Hold DRIFT while you turn' : 'Tight corner? Hold SPACE, or SHIFT to drift', 6000); } };
-  const update = () => { tickGoal(); turnTip(); const p = [...(navigator.getGamepads?.() || [])].find(p => p?.connected), on = !!(p && (p.buttons[10]?.pressed || p.buttons[11]?.pressed)); if (on && !padWas && !stack.length) open('pause'); padWas = on; held.s = on; held.a = !!p?.buttons[0]?.pressed; held.b = !!p?.buttons[1]?.pressed; };
+  const update = dt => { tickGoal(); turnTip(); map.update(dt || 0); const p = [...(navigator.getGamepads?.() || [])].find(p => p?.connected), on = !!(p && (p.buttons[10]?.pressed || p.buttons[11]?.pressed)); if (on && !padWas && !stack.length) open('pause'); padWas = on; held.s = on; held.a = !!p?.buttons[0]?.pressed; held.b = !!p?.buttons[1]?.pressed; };
 
   // the pause button and the P key belong to the HUD; its pause becomes this menu
   ctx.el.addEventListener('game-pause', e => { if (e.detail?.paused) { if (!stack.length && !ctx.trivia?.asking) open('pause'); } else if (stack.length && !hidden) close(); });
@@ -302,5 +311,5 @@ ${done ? `<p class="note" role="status"><b>${d.picked === q.answer ? 'Right!' : 
   if (save.car && save.car !== ctx.car?.id) { try { ctx.car?.setCar?.(save.car); } catch { /* the starter will do */ } }
   applyOptions(false);
   open('title');
-  return { open, close, ask, update, rules: GARAGE, get screen() { return stack.length ? stack[stack.length - 1].name : null; }, el: root };
+  return { open, close, ask, update, map, rules: GARAGE, get screen() { return stack.length ? stack[stack.length - 1].name : null; }, el: root };
 };
