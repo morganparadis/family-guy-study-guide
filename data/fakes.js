@@ -61,4 +61,42 @@ Knight at the car wash|A knight rides through an automatic car wash and pays ext
 The substitute ventriloquist|A substitute ventriloquist calls in sick, so the dummy does the whole show reading from cards.
 Cleveland's slow alarm clock|Cleveland owns an alarm clock that wakes him by gently describing the morning until he feels ready.
 Peter's boomerang trial|Peter throws a boomerang in court as evidence, and the trial has to wait for it to come back.
+Peter's rental canoe|Peter tries to return a canoe three years late, and the clerk calmly adds up the fee on a very long abacus.
+The world's worst lighthouse tour|A tour guide leads a group up four hundred steps, then remembers he left the key at the bottom.
+Beethoven's noisy neighbor|Beethoven bangs on the wall to quiet the man next door, who turns out to be practicing the triangle.
+Stewie the mattress salesman|Stewie walks a nervous couple through his showroom and insults them until they buy the floor model.
+Peter's coat of arms|Peter orders a family crest by mail and gets a shield showing two hams and a parking meter.
+The impatient sundial|A Roman stares at a sundial on a cloudy day and tells his boss he has no idea if he is late.
+Quagmire's lost umbrella|Quagmire files a report about a missing umbrella, and the officer needs four extra pages for the details.
+Bigfoot's shoe store|Bigfoot asks a shoe clerk for a size up, and the clerk quietly walks out the back door and drives away.
+The careful bull|A bull tiptoes through a china shop, buys one teacup, and asks whether they do gift wrapping.
+Chris's lemonade merger|Chris's lemonade stand is bought out by a larger lemonade stand, and he is asked to train his replacement.
+Peter the crossing gate|Peter fills in for a railroad crossing gate and takes his arm down early because he has an itch.
+Haunted timeshare|Two ghosts sit through a ninety-minute sales pitch just to get the free toaster.
+The knight's zipper|A knight in full armor asks to be excused, and the battle waits forty minutes for him to come back.
+Joe's stakeout potluck|Joe turns a stakeout into a potluck, and the suspect comes over to ask who made the bean dip.
+Sherlock's missing keys|Sherlock Holmes solves six crimes on his street while failing to find his own house keys.
+Peter's canned echo|Peter sells cans of echo by the roadside, and every customer comes back with the same complaint twice.
+Cleveland the hot air balloonist|Cleveland apologizes to each house he floats past, one at a time, across the whole county.
+Meg's surprise party|Meg walks into her own surprise party, and everybody shouts that they are here for the other tenant.
+Peter's personal cloud|Peter hires a small rain cloud to follow his boss, but it falls for the receptionist.
+The beekeeper's divorce|A judge splits forty thousand bees evenly between a couple, counting them out one by one.
+Vampire at the tanning salon|A vampire uses a free tanning coupon, and the attendant sweeps up and stamps his card.
+Brian the wine judge|Brian describes a wine for eleven minutes before someone tells him he has been drinking the rinse water.
+The marching band's wrong turn|A marching band misses a corner and plays its way through a dental office, a bank, and a lake.
+Peter's snow globe|Peter lives inside a snow globe for a week and leaves a one-star review about the earthquakes.
+Zeus and the light switch|Zeus throws a lightning bolt at a lamp because he does not want to get out of bed.
+Stewie's strongly worded parrot|Stewie trains a parrot to deliver threats, but it will only repeat the store's return policy.
+The slow-motion fencer|Two fencers agree to duel in slow motion, and the referee goes home, sleeps, and comes back.
+Lois's coupon binder|Lois hands over so many coupons that the store owes her a cashier.
+The apologetic catapult|A castle under attack receives a boulder with a handwritten note saying sorry about the last one.
+Peter's bowling funeral|Peter holds a full funeral for a bowling ball and is asked to stop rolling it down the aisle.
+Moon landing valet|An astronaut steps onto the moon and finds a valet waiting to park the lander.
+The backup Santa's reindeer|A bench of substitute reindeer watch the big night on television and pretend they are not upset.
+Quagmire's lawn gnome|A lawn gnome in Quagmire's yard slowly turns itself to face the street.
+The librarian's rock band|A band made up of librarians plays a whole concert without anybody hearing a note.
+Peter's sandcastle mortgage|Peter takes out a loan on a sandcastle, and the bank repossesses it with a bucket.
+Genghis Khan's carpool|Genghis Khan and three warriors share one horse because of the carpool lane.
+The nervous tightrope walker|A tightrope walker reaches the middle, takes a phone call from the bank, and is put on hold.
+Chris versus the automatic door|Chris holds an automatic door open for so long that the store puts him on the schedule.
 `;

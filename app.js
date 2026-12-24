@@ -384,15 +384,28 @@ const playSeason = a => {
 $('results').addEventListener('pointerover', e => { const a = e.target.closest('.seasons a'); if (a && e.pointerType === 'mouse') playSeason(a); else if (!a) stopSeason(); });
 $('results').addEventListener('pointerleave', stopSeason);
 $('results').addEventListener('focusin', e => { const a = e.target.closest('.seasons a'); if (a?.matches(':focus-visible')) playSeason(a); else if (!a) stopSeason(); });
-const shotCard = c => { const ep = byCode(c[3]); return `<li>${play(c)}<h3><a href="${epHref(ep)}">${code(ep)}: ${esc(ep.title)}</a></h3><p>${esc(c[2])}</p></li>`; };
+// name that episode: an official scene with sound, four episodes to pick from, then what else happens in it
+const bigWords = t => norm(t).split(/[^a-z0-9]+/).filter(w => w.length > 3), guessable = VIDEOS.filter(v => { const x = v[2] && byCode(v[2]), say = norm(v[1]); return x && x.about && !/episode|season|throwback/.test(say) && !bigWords(x.title).some(w => say.includes(w)); });
+let scenes = [], onAir, streak = 0;
+const nextScene = () => { if (!scenes.length) scenes = shuffle(guessable); const v = scenes.pop(), ep = byCode(v[2]); onAir = { v, ep, said: null, picks: shuffle([ep, ...pickSome(eps.filter(e => e !== ep && e.n && Math.abs(e.s - ep.s) < 4 && e.title !== ep.title), 3)]) }; };
+const drawGuess = () => {
+  if (!onAir) nextScene(); const { v, ep, said, picks } = onAir, right = said === ep, cut = said && ep.cuts.length && pickSome(ep.cuts, 1)[0];
+  if (!said) $('guess').innerHTML = `<h2>Name that episode</h2><div class="gs"><div>${tube(v)}<p class="say">${esc(v[1])}</p></div><div class="gp"></div></div><p class="via">Scenes play with sound in YouTube's player, from the show's official channels. <a href="videos/">All the videos</a></p>`;
+  $('guess').querySelector('.gp').innerHTML = `<p class="gq" role="status">${said ? (right ? `Right! ${streak > 1 ? `That is ${streak} in a row.` : ''}` : `No, that is from “${esc(ep.title)}.”`) : 'Press play, then pick where it is from.'}</p>${said ? '' : `<div class="gb">${picks.map((e, i) => `<button class="btn" data-g="${i}">${esc(e.title)}</button>`).join('')}</div>`}${said ? `<h3><a href="${epHref(ep)}">${code(ep)}: ${esc(ep.title)}</a></h3><p>${esc(ep.about)}</p>${cut ? `<p>Also in this one: <a href="${cutHref(cut)}">${esc(cut.title)}</a>. ${esc(cut.text)}</p>` : ''}<button class="btn" data-g="next">Next scene</button>` : ''}`;
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest('#guess [data-g]'); if (!b) return; const next = b.dataset.g === 'next';
+  if (next) nextScene(); else { onAir.said = onAir.picks[b.dataset.g]; streak = onAir.said === onAir.ep ? streak + 1 : 0; }
+  drawGuess(); $('guess').querySelector(next ? '.yt button' : '.gp [data-g]').focus({ preventScroll: !next });
+});
 const drawResults = () => {
   const el = $('results'); el.classList.toggle('home', !query.trim());
   if (!query.trim()) {
     const used = new Set(), facts = pickSome(lore, 40).map(x => [x, pics.lore(x, used)]).filter(f => f[1]).slice(0, 3);
-    el.innerHTML = `<div class="band hall"><h2>Straight from the show</h2><ul class="shots">${pickSome(CLIPS.filter(c => c[3]), 6).map(shotCard).join('')}</ul><button class="btn more" id="again">Show me six more</button></div>
-    <div class="band yarn"><h2>Pull a thread</h2><ul class="dyk">${pickSome(ARCS, 3).map(a => `<li><a href="#story/${a.id}" tabindex="-1" aria-hidden="true">${showPic(arcPic(a))}</a><h3><a href="#story/${a.id}">${esc(a.name)}</a></h3><p>${esc(a.hook)}</p></li>`).join('')}</ul><a class="btn more" href="#story">See how all ${ARCS.length} storylines tie together</a></div>
+    el.innerHTML = `<div class="band yarn"><h2>Pull a thread</h2><ul class="dyk">${pickSome(ARCS, 3).map(a => `<li><a href="#story/${a.id}" tabindex="-1" aria-hidden="true">${showPic(arcPic(a))}</a><h3><a href="#story/${a.id}">${esc(a.name)}</a></h3><p>${esc(a.hook)}</p></li>`).join('')}</ul><a class="btn more" href="#story">See how all ${ARCS.length} storylines tie together</a></div>
     <div class="band shelf"><h2>Cutaways by season</h2><div class="seasons">${seasons.map(seasonCell).join('')}</div></div>
-    <div class="band rugs"><h2>Did you know?</h2><ul class="dyk">${facts.map(([x, pic]) => `<li>${pic.clip && pic.exact ? play(pic.clip) : showPic(pic)}<h3>${esc(x.title)}</h3><p>${esc(x.text)}${credit(pic)}</p></li>`).join('')}</ul><a class="btn more" href="#lore">All the deep lore</a></div>`; return;
+    <div class="band rugs"><h2>Did you know?</h2><ul class="dyk">${facts.map(([x, pic]) => `<li>${pic.clip && pic.exact ? play(pic.clip) : showPic(pic)}<h3>${esc(x.title)}</h3><p>${esc(x.text)}${credit(pic)}</p></li>`).join('')}</ul><a class="btn more" href="#lore">All the deep lore</a></div>
+    <div class="band hall" id="guess"></div>`; drawGuess(); return;
   }
   const all = lookup(query), n = k => all.filter(o => !k || o.kind === k).length; if (tab && !n(tab)) tab = '';
   const hit = all.filter(o => !tab || o.kind === tab);
@@ -403,7 +416,7 @@ const drawResults = () => {
 const setSearch = q => { query = q; tab = ''; shown = 25; $('q').value = q; drawResults(); };
 let wait; $('q').addEventListener('input', e => { clearTimeout(wait); wait = setTimeout(() => { query = e.target.value; tab = ''; shown = 25; drawResults(); }, 140); });
 $('find').addEventListener('submit', e => { e.preventDefault(); clearTimeout(wait); setSearch($('q').value); $('results').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); });
-$('results').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'more') { shown += 25; drawResults(); } else if (b.id === 'again') drawResults(); else if ('tab' in b.dataset) { tab = b.dataset.tab; shown = 25; drawResults(); } });
+$('results').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'more') { shown += 25; drawResults(); } else if ('tab' in b.dataset) { tab = b.dataset.tab; shown = 25; drawResults(); } });
 // oddly specific cutaways that have a clip: what you might type, and where it goes
 const NICHE = [['cat doing eye surgery', '20x1', 'Take your cat to work day'], ['truth or dare with madonna', '18x17', 'Truth or Dare with Madonna'], ['camping with one direction', '14x19', 'One Direction'], ['stewie eats play-doh', '20x6', 'Eating Play-Doh'], ['peter late to normandy', '16x16', 'Late to Normandy'], ['fart balloon animals', '18x12', 'Fart balloon animals'], ['how\'s waldo', '18x2', 'How\'s Waldo'], ['pizza with a new yorker', '16x19', 'Pizza with a New Yorker'], ['russian version of rocky iv', '16x7', 'Russian Rocky IV'], ['toilet that flushes too hard', '16x8', 'High-powered toilet'], ['kid who fights dirty at karate', '18x11', 'Dirty karate fighter'], ['baby\'s first haircut', '20x4', 'Baby\'s first haircut'], ['meg\'s creepy black hole sun smile', '19x6', 'Black Hole Sun'], ['peter as an nfl referee', '20x13', 'NFL referee'], ['jet skiing with chris', '19x1', 'Jet skiing with Chris'], ['chris as a twitch streamer', '21x7', 'Twitch streamer']]
   .map(([say, ep, t]) => ({ say, cut: byCode(ep).cuts.find(c => c.title === t) }));
