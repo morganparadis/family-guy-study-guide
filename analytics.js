@@ -1,7 +1,7 @@
-// Google Analytics. It stays off until ID holds a real measurement ID (it looks like G-XXXXXXXXXX), and it
+// Google Analytics. It
 // only ever runs on the live site, so previews and tests are not counted. The ID is public by design.
 (() => {
-  const ID = '';
+  const ID = 'G-RJQC112177';
   if (!/^G-[A-Z0-9]+$/.test(ID) || !/^(www\.)?familyguystudyguide\.com$/.test(location.hostname)) return;
   if (navigator.globalPrivacyControl || navigator.doNotTrack === '1') return; // the visitor has asked not to be tracked
   window.dataLayer = window.dataLayer || [];

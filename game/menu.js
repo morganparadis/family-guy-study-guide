@@ -87,7 +87,7 @@ export const buildMenu = ctx => {
 <ul class="dx-facts"><li><b>${num(save.coins)}</b> coins</li><li><b>${num(rightAt(1))}</b> right answers</li><li><b>${ctx.collect?.total?.() ?? 0}</b> of ${tapes().length || 30} tapes</li></ul>
 ${places(true, 'Drive')}
 <p class="dx-turns">${matchMedia('(pointer: coarse)').matches ? 'Tight corner? Hold <b>DRIFT</b> while you turn.' : 'Tight corner? Hold <b>Space</b> to whip around it, or <b>Shift</b> to drift and keep your speed.'}</p>
-<p class="via">A fan-made study game, not connected to the show or its makers. The town, cars, and missions are original. The show appears only as official clips.</p>` }),
+<p class="via">A fan-made study game, not connected to the show or its makers. The town, cars, and missions are original. The show appears only as official clips. Google Analytics counts visits.</p>` }),
     pause: () => ({ title: 'Paused', back: false,
       html: places(false, 'Keep driving', play.busy && play.busy !== 'daily' && ctx.missions?.quit ? big('go', 'Quit the mission', 'You keep your coins', '', 'quit-mission') : '') }),
     missions: () => { const list = missions(), groups = new Map(); for (const m of list) groups.has(m.chapter) ? groups.get(m.chapter).push(m) : groups.set(m.chapter, [m]);
