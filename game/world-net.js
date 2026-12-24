@@ -11,12 +11,12 @@ export const EDGE = 26;         // the car can go this far past the edge of town
 export const PAD_SIDE = 1.5, PAD_FRONT = 3.5, FALL_FRONT = 3; // each lot's level pad: inset from the sides and back, inset from the front, and the front slope
 export const WATER = -3.1;      // height of every water surface
 const FILLET = 4.2, REACH = 26, CELL = 26, HILL = 1, BED = WATER - 1.4;
-const HOME = [2045, 1130, 2745, 1690]; // the first neighborhood, in map units: the only blocks with ordinary houses and shops so far
+const HOME = [455, 1130, 1155, 1690]; // the first neighborhood, in map units: the only blocks with ordinary houses and shops so far
 // Where each place stands on the site's town map (the front step, in map units). The same table as SPOT in town-map.js.
-const PLACES = { preschool: [1978, 1330], park: [1826, 1354], school: [1985, 1535], church: [2290, 1562], pharmacy: [1630, 1391], clam: [1620, 1235], market: [2770, 1575], mall: [2678, 1846], bowling: [2320, 1790],
-  theater: [1271, 1146], library: [1720, 1062], cityhall: [1423, 971], court: [1287, 1041], museum: [1298, 963], news: [1389, 1154], police: [1173, 956], ballpark: [800, 960], hospital: [1220, 1410], brewery: [850, 1230],
-  toy: [605, 985], harbor: [825, 1610], mansion: [500, 1705], airport: [405, 432], zoo: [1860, 660], cemetery: [1630, 670], burger: [1905, 1120], pets: [2800, 1150], superstore: [2990, 1612], rink: [2850, 895],
-  records: [1402, 1050], coffee: [1565, 1060], therapy: [1862, 1024], fuzzy: [1120, 1165], fire: [1040, 1290], minimart: [2930, 1428], cheesie: [1800, 1792], golf: [2250, 300], retire: [1600, 455], funland: [1080, 425] };
+const PLACES = { preschool: [1222, 1330], park: [1374, 1354], school: [1215, 1535], church: [817, 1562], pharmacy: [1570, 1391], clam: [1580, 1235], market: [430, 1575], mall: [522, 1846], bowling: [880, 1790],
+  theater: [1929, 1146], library: [1480, 1062], cityhall: [1777, 971], court: [1913, 1041], museum: [1902, 963], news: [1811, 1154], police: [2027, 956], ballpark: [2400, 960], hospital: [1980, 1410], brewery: [2350, 1230],
+  toy: [2595, 985], harbor: [2375, 1610], mansion: [2700, 1705], airport: [2795, 432], zoo: [1340, 660], cemetery: [1570, 670], burger: [1295, 1120], pets: [400, 1150], superstore: [210, 1612], rink: [350, 895],
+  records: [1798, 1050], coffee: [1635, 1060], therapy: [1338, 1024], fuzzy: [2080, 1165], fire: [2160, 1290], minimart: [270, 1428], cheesie: [1400, 1792], golf: [950, 300], retire: [1600, 455], funland: [2120, 425] };
 
 export const makeNet = ctx => {
   const { city, AREA, ORIGIN } = ctx, MW = city.W || 3200, MH = city.H || 2100, INSET = 30;
@@ -185,6 +185,21 @@ export const makeNet = ctx => {
     for (const flip of [1, -1]) for (const [r, p] of by) for (let k = 0; k < 90 && !named[slug]; k++) { const l = lotAt(r, p.s + (k % 2 ? -1 : 1) * Math.ceil(k / 2) * 3, p.side * flip, size.w, size.d, { slug, kind: 'shop', town: true }); if (fits(l, true)) named[slug] = keep(l); }
     if (!named[slug]) missing.push(slug);
   }
+  // then ordinary houses along the rest of the town's streets (shops along the wide ones), by the same rules as the first neighborhood but spaced a little wider
+  { const r2 = ctx.random(7331), thr = WALK + .35;
+    const quick = l => { // the same test as fits(), made cheap: a street cannot get into a lot without crossing its edge, so only the edge is walked
+      if (dist(l.x, l.z) < thr) return false; const P = corners(l); for (const q of P) if (!inTown(q[0], q[1], -3) || dist(q[0], q[1]) < thr) return false;
+      const list = lotsAt(l.x, l.z); if (list) for (const o of list) if (!apart(l, o, 1.6)) return false;
+      if (nearWater(l.x, l.z)) { if (wet(l.x, l.z) > .01) return false; for (const q of P) if (wet(q[0], q[1]) > .01) return false; }
+      for (let e = 0; e < 4; e++) { const a = P[e], b = P[(e + 1) % 4], n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 2); for (let i = 1; i < n; i++) if (dist(a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n) < thr) return false; }
+      return true; };
+    for (const r of [...roads].sort((a, b) => a.w - b.w || a.id - b.id)) if (r.w < 30) for (const side of [1, -1]) {
+      const shop = r.w >= 20; let s = 5 + r2() * 8;
+      while (s < r.len - 5) { const w = shop ? 24 + Math.floor(r2() * 4) * 2 : 20 + Math.floor(r2() * 3) * 2, d = shop ? 26 : 25 + Math.floor(r2() * 3) * 1.5, p = at(r, s + w / 2);
+        if (inHome(p.x, p.z, 0)) { s += 10; continue; }
+        const l = lotAt(r, s + w / 2, side, w, d, shop ? { kind: 'shop', fill: true } : { fill: true });
+        if (quick(l)) { keep(l); s += w + 2.2 + r2() * 5 + (r2() < .14 ? 18 + r2() * 30 : 0); } else s += 3; }
+    } }
   // each lot gets a driveway down one side and a level pad to build on
   lots.forEach((l, i) => {
     const c = Math.cos(l.rot), s = Math.sin(l.rot), side = l.slug ? (l.slug === 'brown' ? -1 : 1) : rnd() < .5 ? -1 : 1, u = side * (l.w / 2 - 3.4), len = l.kind === 'shop' ? 9 : Math.min(l.d * .58, 15);

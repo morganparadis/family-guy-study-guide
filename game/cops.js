@@ -128,6 +128,8 @@ export const buildCops = ctx => {
     let vmax = c.leaving ? 10 : seen || unseen < 2.5 ? 15.5 + 2.3 * stars : 11, tx = c.x + Math.sin(c.heading) * 10, tz = c.z + Math.cos(c.heading) * 10;
     if (c.sees && d < 30 && !c.leaving) { // close and in view: straight at the player, or a little ahead to cut them off
       const lead = (i % 2 && stars >= 3 ? 1.5 : .25) * Math.min(1.5, d / 14); tx = ps.x + Math.sin(ps.heading) * pv * lead; tz = ps.z + Math.cos(ps.heading) * pv * lead;
+      const hs = Math.sin(ps.heading), hc = Math.cos(ps.heading), back = dx * hs + dz * hc, side = dx * hc - dz * hs;                  // where the player is from here: ahead, and across
+      if (back > 2 && d < 20 && pv > 5) { const o = Math.abs(side) > .5 ? -Math.sign(side) : i % 2 ? 1 : -1; tx += hc * o * 3.4; tz -= hs * o * 3.4; } // right behind: hang off one corner, not in front of the camera
       if (d < 11) vmax = Math.min(vmax, Math.max(0, pv + (d - 5.2) * 1.6));                                                           // settle in beside them instead of plowing through
     } else if (follow(c, 6 + c.speed * .45)) { tx = c.tx; tz = c.tz; if (c.ri >= c.route.length - 1 && Math.hypot(tx - c.x, tz - c.z) < 7) vmax = Math.min(vmax, 3); }
     steerTo(c, tx, tz, quiz ? 0 : vmax, dt);

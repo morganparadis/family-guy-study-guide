@@ -1,7 +1,9 @@
 // Shared rules for the 3D game. 1 world unit = 1 meter = 1 unit on the town map. y is up.
 // World x = map x - ORIGIN.x, world z = map y - ORIGIN.z.
-export const ORIGIN = { x: 2355, z: 1400 };
-export const AREA = { x0: 2045, z0: 1130, x1: 2745, z1: 1690 }; // the part of the map with traffic, coins, and missions, in map units
+export const ORIGIN = { x: 882, z: 1400 };
+// The part of the map in play (traffic, coins, props, mission starts), in map units: all of Quahog.
+const ALL = !(typeof location === 'object' && /[?&]area=home\b/.test(location.search || '')); // ?area=home tests the first neighborhood alone
+export const AREA = ALL ? { x0: 0, z0: 0, x1: 3200, z1: 2100 } : { x0: 455, z0: 1130, x1: 1155, z1: 1690 };
 export const toWorld = (mx, my) => [mx - ORIGIN.x, my - ORIGIN.z];
 export const inArea = (mx, my, pad = 0) => mx > AREA.x0 - pad && mx < AREA.x1 + pad && my > AREA.z0 - pad && my < AREA.z1 + pad;
 export const random = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };

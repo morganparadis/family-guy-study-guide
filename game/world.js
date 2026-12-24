@@ -11,7 +11,7 @@ const CH = 192;      // a block of land is a square this wide
 const SHOW = 680;    // every block this near the car is there (the camera sees 620 m)
 const AHEAD = 3;     // blocks are made for where the car will be in this many seconds
 const KEEP = 1000;   // blocks farther than this are thrown away
-const FIRST = 440;   // made before the game starts; the rest of the first view follows in the next moments
+const FIRST = 360;   // made before the game starts; the rest of the first view follows in the next moments
 const SLICE = 3;     // milliseconds a frame spent making blocks
 
 export const buildWorld = ctx => {
@@ -26,12 +26,14 @@ export const buildWorld = ctx => {
   // ---- blocks ----
   const blocks = new Map(), key = (i, j) => i * 4096 + j;
   const away = (i, j, x, z) => Math.hypot(Math.max(i * CH - x, x - (i + 1) * CH, 0), Math.max(j * CH - z, z - (j + 1) * CH, 0)); // from a point to the nearest part of a block
+  const SMALL = { flowers: 230, trunks: 400, marks: 430, curb: 430 }; // the small things in a block are only drawn this near (in the haze beyond, they cannot be made out)
   const make = function* (i, j) {
-    const b = { i, j, group: new THREE.Group(), tris: [0, 0, 0] }, g = yield* ground.build(i, j); yield;
+    const b = { i, j, group: new THREE.Group(), tris: [0, 0, 0], small: [] }, g = yield* ground.build(i, j); yield;
     const m = marks.build(i, j); yield;
     const t = yield* green.build(i, j);
     for (const mesh of g.meshes) b.group.add(mesh); if (m) b.group.add(m.mesh); for (const mesh of t.meshes) b.group.add(mesh);
     b.tris[0] = g.tris; b.tris[1] = m ? m.tris : 0; b.tris[2] = t.tris; stats.triangles.ground += b.tris[0]; stats.triangles.marks += b.tris[1]; stats.triangles.green += b.tris[2];
+    for (const mesh of b.group.children) { const far = SMALL[mesh.name]; if (far) { b.small.push(mesh); mesh.userData.far = far; mesh.visible = away(i, j, px, pz) < far; } }
     b.group.matrixAutoUpdate = false; group.add(b.group); blocks.set(key(i, j), b); stats.blocks = blocks.size; stats.made++;
   };
   const drop = b => { group.remove(b.group); for (const mesh of b.group.children) mesh.geometry.dispose(); blocks.delete(key(b.i, b.j));
@@ -63,6 +65,7 @@ export const buildWorld = ctx => {
     if (!blocks.has(key(i, j)) && ground.has(i, j)) { finish(); while (work(x, z, x, z, 120, 1e9)); idleX = 1e9; } // the car has jumped somewhere new: the land under it comes first
     if (job || Math.abs(x - idleX) + Math.abs(z - idleZ) > 6) { if (!work(x, z, x + vx * AHEAD, z + vz * AHEAD, SHOW, SLICE)) { idleX = x; idleZ = z; } }
     if (++tick >= 20) { tick = 0; for (const b of blocks.values()) if (away(b.i, b.j, x, z) > KEEP) { drop(b); break; } } // one at a time is plenty
+    if (tick % 5 === 2) for (const b of blocks.values()) { const d = away(b.i, b.j, x, z), list = b.small; for (let n = 0; n < list.length; n++) list[n].visible = d < list[n].userData.far; }
   };
   // lots also carry: y (ground height of the level pad), street, and drive { x, z, w, len, side } (the driveway)
   // blocks (the land made so far) and parts (the three makers) are here for tests

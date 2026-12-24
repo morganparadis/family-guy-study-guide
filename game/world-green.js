@@ -39,7 +39,7 @@ export const makeGreen = (ctx, net, CH = 192, OUT = 176) => {
   const inLot = (x, z, grow) => { const list = net.lotsAt(x, z); if (list) for (const l of list) { const px = x - l.x, pz = z - l.z; if (Math.abs(px * l.c - pz * l.s2) < l.w / 2 + grow && Math.abs(px * l.s2 + pz * l.c) < l.d / 2 + grow) return true; } return false; };
   const homely = (x, z) => x > home.x0 - EDGE && x < home.x1 + EDGE && z > home.z0 - EDGE && z < home.z1 + EDGE; // the first neighborhood keeps its thick planting; the open land beyond is sparser
   const grove = (x, z) => .5 + .5 * Math.sin(x * .031 + Math.sin(z * .027) * 2) * Math.sin(z * .036 + Math.sin(x * .022) * 2);
-  const blocks = new Map(), block = (x, z) => { const k = Math.floor(x / CH) * 4096 + Math.floor(z / CH); let p = blocks.get(k); if (!p) blocks.set(k, p = { trees: [], bushes: [], hedge: [] }); return p; };
+  const blocks = new Map(), block = (x, z) => { const k = Math.floor(x / CH) * 4096 + Math.floor(z / CH); let p = blocks.get(k); if (!p) blocks.set(k, p = { trees: [], bushes: [], hedge: [], beds: [] }); return p; };
   let trees = 0, bushes = 0;
   // near water a tree or bush is only penciled in (shore: true); whether it stands on dry land is settled when its block is made
   const plant = (x, z, kind, size, solid, shore) => { const t = SHAPES[kind], sy = size * (.9 + rnd() * .25); trees++;
@@ -63,19 +63,17 @@ export const makeGreen = (ctx, net, CH = 192, OUT = 176) => {
       k.pos.push(x + px * co + pz * si, y + p[i + 1] * sy, z - px * si + pz * co); k.nor.push((nx * co + nz * si) * l, ny * l, (-nx * si + nz * co) * l); k.uv.push(u[j], u[j + 1]); k.col.push(c[i] * r, c[i + 1] * gr, c[i + 2] * b); } };
   const tone = o => [o.tone * (.92 + .22 * o.warm), o.tone * (1.02 - .06 * o.warm), o.tone * (.86 - .3 * o.warm)];
 
-  // ---- flower beds in the front yards ----
-  { const bed = kit(), flowers = [], COLORS = [[1, .25, .25], [1, .82, .15], [1, 1, 1], [1, .5, .75], [.62, .4, .95], [1, .55, .15]];
-    for (const l of net.lots) { if (l.kind !== 'house' || rnd() < .3) continue;
-      const c = Math.cos(l.rot), s = Math.sin(l.rot), u = -l.drive.side * (l.w / 2 - 4.6 - rnd() * 2), v = l.d / 2 - 1.9, x = l.x + u * c + v * s, z = l.z - u * s + v * c, a = 1.5 + rnd() * .8, b = .62, hue = COLORS[Math.floor(rnd() * 6)], hue2 = COLORS[Math.floor(rnd() * 6)];
-      const rim = []; for (let i = 0; i < 10; i++) { const t = i / 10 * 6.2832, du = Math.cos(t) * a, dv = Math.sin(t) * b, wx = x + du * c + dv * s, wz = z - du * s + dv * c; rim.push([wx, heightAt(wx, wz) + .035, wz]); }
-      const top = [x, heightAt(x, z) + .11, z];
-      for (let i = 0; i < 10; i++) { const p = rim[i], q = rim[(i + 9) % 10]; for (const w of [top, p, q]) { bed.pos.push(w[0], w[1], w[2]); bed.nor.push(0, 1, 0); bed.uv.push(w[0] / 2, w[2] / 2); const k = w === top ? 1 : .8; bed.col.push(k, k, k); } }
-      for (let i = 0; i < 11; i++) { const t = rnd() * 6.2832, r = Math.sqrt(rnd()) * .85, du = Math.cos(t) * a * r, dv = Math.sin(t) * b * r, wx = x + du * c + dv * s, wz = z - du * s + dv * c, leaf = i % 4 === 3;
-        flowers.push({ x: wx, y: heightAt(wx, wz) + (leaf ? .16 : .3 + rnd() * .14), z: wz, s: leaf ? .17 : .1 + rnd() * .04, c: leaf ? [.25, .62, .2] : rnd() < .7 ? hue : hue2 }); } }
-    const m = new THREE.Mesh(geo(bed), own('dirt')); m.receiveShadow = true; m.geometry.computeBoundingSphere(); group.add(m); tris += bed.pos.length / 9;
-    const f = new THREE.InstancedMesh(new THREE.OctahedronGeometry(1, 0), new THREE.MeshLambertMaterial({ color: '#ffffff' }), flowers.length);
-    flowers.forEach((o, i) => { f.setMatrixAt(i, M.compose(P.set(o.x, o.y, o.z), Q.setFromAxisAngle(UP, o.x * 7), S.set(o.s, o.s * (o.c[1] > .6 && o.c[0] < .3 ? 1.4 : .8), o.s))); f.setColorAt(i, tint.setRGB(o.c[0], o.c[1], o.c[2])); });
-    f.computeBoundingSphere(); group.add(f); tris += flowers.length * 8; }
+  // ---- flower beds in the front yards: laid out with their block; the earth goes in with the trunks, the blooms get a plain mesh of their own ----
+  const COLORS = [[1, .25, .25], [1, .82, .15], [1, 1, 1], [1, .5, .75], [.62, .4, .95], [1, .55, .15]], bloom = new THREE.MeshLambertMaterial({ vertexColors: true }), OCT = new THREE.OctahedronGeometry(1, 0).attributes.position.array;
+  for (const l of net.lots) if (l.kind === 'house') block(l.x, l.z).beds.push(l);
+  const bed = (wood, flowers, l) => { const r = ctx.random(9001 + l.id * 31); if (r() < (l.fill ? .55 : .3)) return;
+    const c = l.c, s = l.s2, u = -l.drive.side * (l.w / 2 - 4.6 - r() * 2), v = l.d / 2 - 1.9, x = l.x + u * c + v * s, z = l.z - u * s + v * c, a = 1.5 + r() * .8, b = .62, hue = COLORS[Math.floor(r() * 6)], hue2 = COLORS[Math.floor(r() * 6)];
+    const rim = []; for (let i = 0; i < 10; i++) { const t = i / 10 * 6.2832, du = Math.cos(t) * a, dv = Math.sin(t) * b, wx = x + du * c + dv * s, wz = z - du * s + dv * c; rim.push([wx, heightAt(wx, wz) + .035, wz]); }
+    const top = [x, heightAt(x, z) + .11, z];
+    for (let i = 0; i < 10; i++) { const p = rim[i], q = rim[(i + 9) % 10]; for (const w of [top, p, q]) { wood.pos.push(w[0], w[1], w[2]); wood.nor.push(0, 1, 0); wood.uv.push(w[0] / 2, w[2] / 2); const k = w === top ? .62 : .5; wood.col.push(k, k * .8, k * .62); } }
+    for (let i = 0; i < 11; i++) { const t = r() * 6.2832, rad = Math.sqrt(r()) * .85, du = Math.cos(t) * a * rad, dv = Math.sin(t) * b * rad, wx = x + du * c + dv * s, wz = z - du * s + dv * c, leaf = i % 4 === 3;
+      const y = heightAt(wx, wz) + (leaf ? .16 : .3 + r() * .14), sz = leaf ? .17 : .1 + r() * .04, col = leaf ? [.25, .62, .2] : r() < .7 ? hue : hue2, sy = sz * (leaf ? 1.4 : .8), co = Math.cos(wx * 7), si = Math.sin(wx * 7);
+      for (let q = 0; q < OCT.length; q += 3) { const ox = OCT[q], oy = OCT[q + 1], oz = OCT[q + 2], k = .78 + .22 * oy; flowers.pos.push(wx + (ox * co + oz * si) * sz, y + oy * sy, wz + (-ox * si + oz * co) * sz); flowers.nor.push(ox * co + oz * si, oy, -ox * si + oz * co); flowers.uv.push(0, 0); flowers.col.push(col[0] * k, col[1] * k, col[2] * k); } } };
 
   // ---- the edge: a hedge all the way round, with striped barriers wherever a street crosses it and a gap where it meets the water ----
   const STEP = 3.2, line = [], ROAD = 1, GAP = 2;
@@ -109,12 +107,13 @@ export const makeGreen = (ctx, net, CH = 192, OUT = 176) => {
   // ---- one block's trees, bushes, and stretch of hedge ----
   const build = function* (ci, cj) {
     const p = blocks.get(ci * 4096 + cj), meshes = []; let n = 0; if (!p) return { meshes, tris: 0 };
-    const leaf = kit(), wood = kit(), hedge = kit(), rail = kit(); let shade = false, count = 0;
+    const leaf = kit(), wood = kit(), hedge = kit(), rail = kit(), flowers = kit(); let shade = false, count = 0;
     for (const o of p.trees) { if (o.shore) { if (wet(o.x, o.z) > 0) continue; if (o.solid) { o.solid = false; solids.add({ x: o.x, z: o.z, hx: .34 * o.s, hz: .34 * o.s, rot: 0, h: 3 }); } }
       const y = heightAt(o.x, o.z) - .12; bake(leaf, SHAPES[o.kind].g, o.x, y, o.z, o.rot, o.s, o.sy, o.s, ...tone(o)); bake(wood, TRUNK, o.x, y, o.z, 0, o.r, o.h, o.r, 1, 1, 1); if (o.kind < 5) shade = true; if (++count % 12 === 0) yield; }
     for (const o of p.bushes) { if (o.shore && wet(o.x, o.z) > 0) continue; bake(leaf, BUSH.g, o.x, heightAt(o.x, o.z) - .06, o.z, o.x, o.s, o.s * (.8 + o.w * .4), o.s, ...tone({ tone: o.tone, warm: o.w })); shade = true; }
     for (const q of p.hedge) { fence(hedge, rail, q); if (++count % 12 === 0) yield; }
-    for (const [k, mat, shadow, name] of [[leaf, leaves, shade, 'leaves'], [wood, bark, false, 'trunks'], [hedge, leaves, true, 'hedge'], [rail, railMat, true, 'barriers']]) { if (!k.pos.length) continue;
+    for (const l of p.beds) { bed(wood, flowers, l); if (++count % 6 === 0) yield; }
+    for (const [k, mat, shadow, name] of [[leaf, leaves, shade, 'leaves'], [wood, bark, false, 'trunks'], [hedge, leaves, true, 'hedge'], [rail, railMat, true, 'barriers'], [flowers, bloom, false, 'flowers']]) { if (!k.pos.length) continue;
       const m = new THREE.Mesh(geo(k), mat); m.name = name; m.castShadow = shadow; m.receiveShadow = name === 'hedge'; m.matrixAutoUpdate = false; m.geometry.computeBoundingSphere(); meshes.push(m); n += k.pos.length / 9; }
     return { meshes, tris: n };
   };

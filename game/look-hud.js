@@ -86,15 +86,18 @@ export const makeHud = (ctx, { reduced }) => {
   const fit = () => el.classList.toggle('touch', touch || !!host.querySelector('.drive.touch')); fit(); setTimeout(fit, 0); setTimeout(fit, 1500); addEventListener('resize', fit); // on-screen driving controls own the bottom of the screen
   hud.hint(touch ? 'Steer and drive with the on-screen controls. Collect coins to buy new cars!' : '<b>W A S D</b> or <b>arrow keys</b> to drive &nbsp; <b>Space</b> handbrake &nbsp; <b>C</b> camera &nbsp; <b>R</b> reset &nbsp; <b>P</b> pause &nbsp; <b>G</b> garage', 10000);
 
-  // ---- minimap: the streets are drawn once, then a round window follows the car ----
-  const SCALE = .62, PAD = 150, roads = ctx.city?.roads || [], A = ctx.AREA || { x0: 0, z0: 0, x1: 1, z1: 1 }, O = ctx.ORIGIN || { x: 0, z: 0 };
-  let base = null, k = 1;
-  const drawBase = () => {
-    k = SCALE * Math.min(2, devicePixelRatio || 1); const w = Math.ceil((A.x1 - A.x0 + PAD * 2) * k), h = Math.ceil((A.z1 - A.z0 + PAD * 2) * k);
-    base = doc.createElement('canvas'); base.width = w; base.height = h; const g = base.getContext('2d');
-    g.fillStyle = '#8fd05e'; g.fillRect(0, 0, w, h); g.fillStyle = '#a5dc72'; g.fillRect(PAD * k, PAD * k, w - PAD * 2 * k, h - PAD * 2 * k);
-    g.setTransform(k, 0, 0, k, (PAD - A.x0) * k, (PAD - A.z0) * k); g.lineJoin = g.lineCap = 'round';
-    const near = roads.filter(road => road.n?.some(q => q.x > A.x0 - PAD && q.x < A.x1 + PAD && q.y > A.z0 - PAD && q.y < A.z1 + PAD)).sort((a, b) => a.w - b.w);
+  // ---- minimap: the streets round the car are drawn onto a square of map, a round window follows the car, and the square is redrawn when the car nears its edge ----
+  const SCALE = .62, HALF = 320, roads = ctx.city?.roads || [], A = ctx.AREA || { x0: 0, z0: 0, x1: 1, z1: 1 }, O = ctx.ORIGIN || { x: 0, z: 0 }, MW = ctx.city?.W, MH = ctx.city?.H;
+  const boxes = roads.map(road => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const q of road.n || []) { if (q.x < x0) x0 = q.x; if (q.x > x1) x1 = q.x; if (q.y < y0) y0 = q.y; if (q.y > y1) y1 = q.y; } return [x0 - road.w, y0 - road.w, x1 + road.w, y1 + road.w]; });
+  const order = roads.map((_, i) => i).sort((a, b) => roads[a].w - roads[b].w);
+  let base = null, k = 1, bx = 1e9, bz = 1e9; // the square's middle, in map units
+  const drawBase = (mx, mz) => {
+    k = SCALE * Math.min(2, devicePixelRatio || 1); const w = Math.ceil(HALF * 2 * k); bx = mx; bz = mz;
+    if (!base) base = doc.createElement('canvas'); if (base.width !== w) base.width = base.height = w; const g = base.getContext('2d');
+    g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#8fd05e'; g.fillRect(0, 0, w, w);
+    g.setTransform(k, 0, 0, k, (HALF - mx) * k, (HALF - mz) * k); g.lineJoin = g.lineCap = 'round';
+    g.fillStyle = '#a5dc72'; if (MW) g.fillRect(0, 0, MW, MH); else g.fillRect(A.x0, A.z0, A.x1 - A.x0, A.z1 - A.z0); // the town is a shade lighter than the land outside it
+    const near = order.filter(i => roads[i].n && boxes[i][0] < mx + HALF && boxes[i][2] > mx - HALF && boxes[i][1] < mz + HALF && boxes[i][3] > mz - HALF).map(i => roads[i]);
     const path = road => { g.beginPath(); road.n.forEach((q, i) => i ? g.lineTo(q.x, q.y) : g.moveTo(q.x, q.y)); };
     for (const road of near) { path(road); g.strokeStyle = '#111'; g.lineWidth = road.w + 7; g.stroke(); }
     for (const road of near) { path(road); g.strokeStyle = road.w > 30 ? '#f0b43c' : road.w > 17 ? '#fff3b8' : '#fff'; g.lineWidth = road.w; g.stroke(); }
@@ -116,13 +119,13 @@ export const makeHud = (ctx, { reduced }) => {
   const drawMap = s => {
     const size = Math.round(mapCv.clientWidth * Math.min(2, devicePixelRatio || 1)); if (!size) return;
     if (size !== mapSize) { mapSize = mapCv.width = mapCv.height = size; }
-    if (!base) drawBase();
+    const mx = (s.x || 0) + O.x, mz = (s.z || 0) + O.z; if (!base || Math.abs(mx - bx) > HALF / 2 || Math.abs(mz - bz) > HALF / 2 || base.width !== Math.ceil(HALF * 2 * SCALE * Math.min(2, devicePixelRatio || 1))) drawBase(mx, mz);
     const c = size / 2, zoom = size / (210 * k), h = s.heading || 0, up = !reduced(); // about 105 m to the rim
     mg.setTransform(1, 0, 0, 1, 0, 0); mg.fillStyle = '#8fd05e'; mg.fillRect(0, 0, size, size);
-    mg.translate(c, c); if (up) mg.rotate(h - Math.PI); mg.scale(zoom, zoom); mg.translate(-((s.x || 0) + O.x - A.x0 + PAD) * k, -((s.z || 0) + O.z - A.z0 + PAD) * k); mg.drawImage(base, 0, 0);
+    mg.translate(c, c); if (up) mg.rotate(h - Math.PI); mg.scale(zoom, zoom); mg.translate(-(mx - bx + HALF) * k, -(mz - bz + HALF) * k); mg.drawImage(base, 0, 0);
     // the route (yellow with a black edge), then the pins, then the car on top
     const sc = zoom * k, route = ctx.play?.route, pins = ctx.play?.pins;
-    if (route && route.length > 1) { mg.scale(k, k); mg.translate(O.x - A.x0 + PAD, O.z - A.z0 + PAD); // now in plain world meters
+    if (route && route.length > 1) { mg.scale(k, k); mg.translate(O.x - bx + HALF, O.z - bz + HALF); // now in plain world meters
       mg.beginPath(); for (let i = 0; i < route.length; i++) { const q = route[i]; i ? mg.lineTo(q[0], q[1]) : mg.moveTo(q[0], q[1]); }
       mg.lineJoin = mg.lineCap = 'round'; mg.strokeStyle = '#111'; mg.lineWidth = size * .085 / sc; mg.stroke(); mg.strokeStyle = '#ffd60a'; mg.lineWidth = size * .045 / sc; mg.stroke(); }
     mg.setTransform(1, 0, 0, 1, c, c);

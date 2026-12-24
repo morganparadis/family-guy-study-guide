@@ -4,6 +4,7 @@
 //   route(ax, az, bx, bz, o?)   a list of [x, z] along the lanes from a to b. o.heading prefers leaving the way you already face.
 //   length(route)               its length in meters
 //   at(edge, t, out)            point and direction at t meters along an edge: out = { x, z, dx, dz, i }
+//   prep(node)                  works out which turns cross at a corner (node.clash, node.until, lane.hold, lane.clear); call it before using them
 //   edges, lanes, nodes         the raw network, for traffic and tests
 // An edge is { id, kind: 'lane'|'turn', pts [x0, z0, x1, z1, ...], cum, len, from, to, next [edges], speed, lim, road, w, turn }.
 // Plain math, no three.js. heading 0 faces +z and grows toward +x, like everything else.
@@ -45,9 +46,11 @@ export const makeGraph = ctx => {
     return [a[0] + dx * t, a[1] + dz * t, dx / l, dz / l];
   };
   // distance from a point to a piece's center line, and where along it: [d, s]
-  const toPiece = (P, x, z) => {
-    let best = 1e9, bs = 0;
-    for (let i = 1; i < P.p.length; i++) { const a = P.p[i - 1], b = P.p[i], ux = b[0] - a[0], uz = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * ux + (z - a[1]) * uz) / (ux * ux + uz * uz || 1))), d = Math.hypot(x - a[0] - ux * t, z - a[1] - uz * t);
+  // lo and hi, when given, are the stretch of the piece (in road distance) worth looking at: a long street is not walked end to end
+  const toPiece = (P, x, z, lo = -1e9, hi = 1e9) => {
+    let best = 1e9, bs = 0, i0 = 1; const S = P.s, n = P.p.length;
+    if (lo > S[0]) { let a = 0, b = n - 1; while (b - a > 1) { const m = a + b >> 1; S[m] <= lo ? a = m : b = m; } i0 = Math.max(1, a); }
+    for (let i = i0; i < n && S[i - 1] <= hi; i++) { const a = P.p[i - 1], b = P.p[i], ux = b[0] - a[0], uz = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * ux + (z - a[1]) * uz) / (ux * ux + uz * uz || 1))), d = Math.hypot(x - a[0] - ux * t, z - a[1] - uz * t);
       if (d < best) { best = d; bs = P.s[i - 1] + (P.s[i] - P.s[i - 1]) * t; } }
     return [best, bs];
   };
@@ -69,24 +72,28 @@ export const makeGraph = ctx => {
   for (const P of pieces) for (const end of [0, 1]) {
     if (end ? P.cut1 : P.cut0) continue; const n = P.p.length - 1, e = P.p[end ? n : 0], es = P.s[end ? n : 0];
     if (marks.some(m => m.P === P && Math.abs(m.s - es) < 20)) continue; // it already crosses something right here
-    let best = null; for (const O of pieces) { if (O.road === P.road) continue; const [d, s] = toPiece(O, e[0], e[1]); if (d < O.road.hw + P.road.hw + 4 && (!best || d < best[1])) best = [O, d, s]; }
+    let best = null; for (const O of pieces) { if (O.road === P.road) continue; const m = O.road.hw + P.road.hw + 4; if (e[0] < O.box[0] - m || e[0] > O.box[1] + m || e[1] < O.box[2] - m || e[1] > O.box[3] + m) continue; const [d, s] = toPiece(O, e[0], e[1]); if (d < O.road.hw + P.road.hw + 4 && (!best || d < best[1])) best = [O, d, s]; }
     if (best) { const c = center(best[0], best[2]); join(mark(P, es, c[0], c[1]), mark(best[0], best[2], c[0], c[1])); }
   }
   // corners that sit on top of each other are one corner
   for (let i = 0; i < marks.length; i++) for (let j = i + 1; j < marks.length; j++) { const a = marks[i], b = marks[j];
     if (Math.hypot(a.x - b.x, a.z - b.z) < 9 || (a.P === b.P && Math.abs(a.s - b.s) < 26)) join(i, j); }
 
-  const nodes = [], byGroup = new Map();
-  marks.forEach((m, i) => { const g = find(i); let N = byGroup.get(g); if (!N) { N = { id: nodes.length, x: 0, z: 0, n: 0, kind: 'corner', arms: [], ins: [], outs: [], owner: null, line: [] }; byGroup.set(g, N); nodes.push(N); }
-    N.x += m.x; N.z += m.z; N.n++; let on = m.P.at.find(q => q.node === N); if (!on) m.P.at.push(on = { node: N, lo: m.s, hi: m.s }); on.lo = Math.min(on.lo, m.s); on.hi = Math.max(on.hi, m.s); });
+  let nodes = [];
+  const build = () => { nodes = []; const byGroup = new Map(); for (const P of pieces) P.at = [];
+  marks.forEach((m, i) => { const g = find(i); let N = byGroup.get(g); if (!N) { N = { id: nodes.length, x: 0, z: 0, n: 0, kind: 'corner', arms: [], ins: [], outs: [], owner: null, line: [], pieces: [] }; byGroup.set(g, N); nodes.push(N); }
+    if (!N.pieces.includes(m.P)) N.pieces.push(m.P);
+    N.x += m.x; N.z += m.z; N.n++; let on = m.P.at.find(q => q.node === N); if (!on) m.P.at.push(on = { node: N, lo: m.s, hi: m.s, m: i }); on.lo = Math.min(on.lo, m.s); on.hi = Math.max(on.hi, m.s); });
   for (const N of nodes) { N.x /= N.n; N.z /= N.n; }
   // ends of streets: a place to turn round
   for (const P of pieces) {
     P.at.sort((a, b) => a.lo - b.lo); const s0 = P.s[0], s1 = P.s[P.s.length - 1];
-    const cap = (s, cut) => { const c = center(P, s), N = { id: nodes.length, x: c[0], z: c[1], kind: cut ? 'gate' : 'end', arms: [], ins: [], outs: [], owner: null, line: [] }; nodes.push(N); return { node: N, lo: s, hi: s, cap: true }; };
+    const cap = (s, cut) => { const c = center(P, s), N = { id: nodes.length, x: c[0], z: c[1], kind: cut ? 'gate' : 'end', arms: [], ins: [], outs: [], owner: null, line: [], pieces: [P] }; nodes.push(N); return { node: N, lo: s, hi: s, cap: true }; };
     if (!P.at.length || P.at[0].lo - s0 > MIN_ARM) P.at.unshift(cap(s0, P.cut0));
     if (P.at[P.at.length - 1].cap ? P.at.length === 1 : s1 - P.at[P.at.length - 1].hi > MIN_ARM) P.at.push(cap(s1, P.cut1));
   }
+  };
+  build();
 
   // ---- 3. lanes between the corners ----
   const edges = [], lanes = [];
@@ -94,12 +101,18 @@ export const makeGraph = ctx => {
   // how far from a corner along P (stepping by dir) the lanes are clear of the crossing streets
   const clearAt = (P, on, dir, limit) => {
     const N = on.node, off = offOf(P.road), s0 = dir > 0 ? on.hi : on.lo; if (on.cap) return s0 + dir * Math.min(limit, off + .8);
-    const others = pieces.filter(O => O !== P && O.road !== P.road && O.at.some(q => q.node === N));
+    const others = []; for (const O of N.pieces) if (O !== P && O.road !== P.road) { const q = O.at.find(q => q.node === N); others.push([O, q.lo - limit - 40, q.hi + limit + 40]); }
     for (let d = 0; d < limit; d += .75) { const c = center(P, s0 + dir * d); let ok = true;
-      for (const O of others) for (const k of [-1, 1]) { if (toPiece(O, c[0] - c[3] * off * k, c[1] + c[2] * off * k)[0] < O.road.hw + 1.4) { ok = false; break; } }
+      for (const [O, lo, hi] of others) for (const k of [-1, 1]) { if (toPiece(O, c[0] - c[3] * off * k, c[1] + c[2] * off * k, lo, hi)[0] < O.road.hw + 1.4) { ok = false; break; } }
       if (ok) return s0 + dir * d; }
     return s0 + dir * limit;
   };
+  // Two corners so close that no lane fits between them clear of the crossing streets (a wide street crossed at a slant, with a side street
+  // joining a few meters on) are one corner: otherwise the short lane between them lies across the other street's lanes and cars meet on it.
+  for (let round = 0; round < 5; round++) { let joined = false;
+    for (const P of pieces) for (let i = 1; i < P.at.length; i++) { const a = P.at[i - 1], b = P.at[i], span = b.lo - a.hi; if (a.cap || b.cap || span > 35 || find(a.m) === find(b.m)) continue; // (farther apart than that they stay two corners: one corner 100 m across has turns that leave the road)
+      if (clearAt(P, b, -1, span) - clearAt(P, a, 1, span) < 9) { join(a.m, b.m); joined = true; } }
+    if (!joined) break; build(); }
   const finish = e => { // lengths, speed limits for bends, and a slot in the list
     const n = e.pts.length / 2; e.cum = new Float32Array(n); for (let i = 1; i < n; i++) e.cum[i] = e.cum[i - 1] + Math.hypot(e.pts[i * 2] - e.pts[i * 2 - 2], e.pts[i * 2 + 1] - e.pts[i * 2 - 1]);
     e.len = e.cum[n - 1]; e.lim = new Float32Array(n).fill(e.speed);
@@ -112,7 +125,8 @@ export const makeGraph = ctx => {
   const lane = (P, sa, sb, from, to) => { // from sa to sb along P (either way), keeping right
     const r = P.road, off = offOf(r), dir = sb > sa ? 1 : -1, ss = [sa]; for (const s of dir > 0 ? P.s : [...P.s].reverse()) if ((s - sa) * dir > .6 && (sb - s) * dir > .6) ss.push(s); ss.push(sb);
     const pts = []; for (const s of ss) { const c = center(P, s), tx = c[2] * dir, tz = c[3] * dir; pts.push(c[0] - tz * off, c[1] + tx * off); }
-    const e = finish({ kind: 'lane', pts: Float32Array.from(pts), from, to, speed: speedOf(r), road: r.name || '', w: r.w, roadId: r.id, piece: P, turn: 0 }); lanes.push(e); from.outs.push(e); to.ins.push(e); return e;
+    const run = Math.abs(sb - sa), top = run < 45 ? Math.min(speedOf(r), Math.max(5, Math.sqrt(4.8 * Math.max(3, run - 7)))) : speedOf(r); // on a short stretch between two corners, no faster than a car can stop from before the next one
+    const e = finish({ kind: 'lane', pts: Float32Array.from(pts), from, to, speed: top, road: r.name || '', w: r.w, roadId: r.id, piece: P, turn: 0 }); lanes.push(e); from.outs.push(e); to.ins.push(e); return e;
   };
   for (const P of pieces) for (let i = 1; i < P.at.length; i++) {
     const a = P.at[i - 1], b = P.at[i], span = b.lo - a.hi, half = Math.max(1, span * .42);
@@ -141,7 +155,8 @@ export const makeGraph = ctx => {
           if (w < worst - .05) { worst = w; pts = list; } if (worst < -1.1) break;
         }
         // turn: 1 right, -1 left, 0 straight on
-        const t = finish({ kind: 'turn', pts: Float32Array.from(pts), from: N, to: N, node: N, speed: th < .35 ? Math.min(a.speed, b.speed) : 7.5, road: b.road, w: b.w, turn: th < .35 ? 0 : ang > 0 ? 1 : -1, uturn: b === a.twin });
+        let run = 0; for (let i = 2; i < pts.length; i += 2) run += Math.hypot(pts[i] - pts[i - 2], pts[i + 1] - pts[i - 1]); // a long sweep across a wide corner is taken faster than a tight turn, so it does not hold the corner up
+        const t = finish({ kind: 'turn', pts: Float32Array.from(pts), from: N, to: N, node: N, speed: th < .35 ? Math.min(a.speed, b.speed) : run > 30 ? Math.min(a.speed, b.speed, 7.5 + (run - 30) * .1) : 7.5, road: b.road, w: b.w, turn: th < .35 ? 0 : ang > 0 ? 1 : -1, uturn: b === a.twin });
         t.next.push(b); a.next.push(t); t.into = b;
         t.stop = N.kind === 'corner' && !(mainRoad && a.piece.road === mainRoad && b.piece.road === mainRoad);
       }
@@ -193,17 +208,31 @@ export const makeGraph = ctx => {
   const toLine = (e, x, z) => { let m = 1e9; for (let i = 1; i < e.pts.length / 2; i++) { const ax = e.pts[i * 2 - 2], az = e.pts[i * 2 - 1], ux = e.pts[i * 2] - ax, uz = e.pts[i * 2 + 1] - az, t = Math.max(0, Math.min(1, ((x - ax) * ux + (z - az) * uz) / (ux * ux + uz * uz || 1))); m = Math.min(m, Math.hypot(x - ax - ux * t, z - az - uz * t)); } return m; };
   const apart = (a, b) => { let m = 1e9; for (let i = 0; i < a.pts.length; i += 2) m = Math.min(m, toLine(b, a.pts[i], a.pts[i + 1])); for (let i = 0; i < b.pts.length; i += 2) m = Math.min(m, toLine(a, b.pts[i], b.pts[i + 1])); return m; };
   const spot = {};
-  for (const N of nodes) {
-    const T = N.turns = []; for (const a of N.ins) for (const t of a.next) { t.k = T.length; t.inn = a; T.push(t); }
-    const n = T.length; N.clash = new Uint8Array(n * n); N.inside = [];
-    for (let i = 0; i < n; i++) for (let j = i; j < n; j++) N.clash[i * n + j] = N.clash[j * n + i] = i === j || T[i].into === T[j].into || T[i].inn === T[j].inn || apart(T[i], T[j]) < 2.3 ? 1 : 0;
+  for (const N of nodes) { const T = N.turns = []; for (const a of N.ins) for (const t of a.next) { t.k = T.length; t.inn = a; T.push(t); } N.inside = []; N.clash = null; for (const a of N.ins) a.hold = .4; for (const b of N.outs) b.clear = 0; }
+  // Worked out for a corner the first time a car comes near it (about half a millisecond), so a big town does not pay for every corner at the start.
+  // is (x, z) within lim of the line of e? The box around the line throws out most of the askers at once.
+  const boxOf = e => { let b = e.box; if (!b) { b = e.box = [1e9, -1e9, 1e9, -1e9]; for (let i = 0; i < e.pts.length; i += 2) { const px = e.pts[i], pz = e.pts[i + 1]; if (px < b[0]) b[0] = px; if (px > b[1]) b[1] = px; if (pz < b[2]) b[2] = pz; if (pz > b[3]) b[3] = pz; } } return b; };
+  const touch = (a, b, lim) => { const A = boxOf(a), B = boxOf(b); return A[0] - lim <= B[1] && B[0] - lim <= A[1] && A[2] - lim <= B[3] && B[2] - lim <= A[3]; };
+  // a long sweeping turn has a point every meter; for these tests every third one draws the same line to within a hand's width, which `close` allows for
+  const coarse = e => { if (e.thin) return e.thin; const n = e.pts.length / 2, k = n > 40 ? 3 : 1; if (k < 2) return e.thin = e.pts; const out = []; for (let i = 0; i < n - 1; i += k) out.push(e.pts[i * 2], e.pts[i * 2 + 1]); out.push(e.pts[n * 2 - 2], e.pts[n * 2 - 1]); return e.thin = Float32Array.from(out); };
+  const close = (e, x, z, lim) => {
+    const b = boxOf(e);
+    if (x < b[0] - lim || x > b[1] + lim || z < b[2] - lim || z > b[3] + lim) return false; const P = coarse(e), l2 = P === e.pts ? lim * lim : (lim + .15) * (lim + .15);
+    for (let i = 2; i < P.length; i += 2) { const ax = P[i - 2], az = P[i - 1], ux = P[i] - ax, uz = P[i + 1] - az; let t = ((x - ax) * ux + (z - az) * uz) / (ux * ux + uz * uz || 1); t = t < 0 ? 0 : t > 1 ? 1 : t; const dx = x - ax - ux * t, dz = z - az - uz * t; if (dx * dx + dz * dz < l2) return true; }
+    return false; };
+  const nearTurn = (a, b, lim) => { for (let i = 0; i < a.pts.length; i += 2) if (close(b, a.pts[i], a.pts[i + 1], lim)) return true; for (let i = 0; i < b.pts.length; i += 2) if (close(a, b.pts[i], b.pts[i + 1], lim)) return true; return false; };
+  const prep = N => {
+    if (N.clash) return N; const T = N.turns;
+    const n = T.length; N.clash = new Uint8Array(n * n);
+    for (let i = 0; i < n; i++) for (let j = i; j < n; j++) N.clash[i * n + j] = N.clash[j * n + i] = i === j || T[i].into === T[j].into || T[i].inn === T[j].inn || (touch(T[i], T[j], 2.3) && nearTurn(T[i], T[j], 2.3)) ? 1 : 0;
     // until[i * n + j]: how far along turn i a car must be before turn j is clear of it
     N.until = new Float32Array(n * n).fill(-1);
     for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { if (!N.clash[i * n + j]) continue; if (i === j || T[i].into === T[j].into) { N.until[i * n + j] = 1e9; continue; }
-      let far = 0; for (let q = 0; q < T[i].pts.length / 2; q++) if (toLine(T[j], T[i].pts[q * 2], T[i].pts[q * 2 + 1]) < 2.7) far = T[i].cum[q] + 1.3; N.until[i * n + j] = far; }
-    for (const a of N.ins) { let back = 0; for (let d = 0; d <= Math.min(16, a.len * .5); d += .5) { at(a, a.len - d, spot); for (const t of T) if (t.inn !== a && toLine(t, spot.x, spot.z) < 2.5) { back = d + .5; break; } } a.hold = back + .4; }
-    for (const b of N.outs) { let fwd = 0; for (let d = 0; d <= Math.min(16, b.len * .5); d += .5) { at(b, d, spot); for (const t of T) if (t.into !== b && toLine(t, spot.x, spot.z) < 2.5) { fwd = d + .5; break; } } b.clear = fwd; }
-  }
+      const m = T[i].pts.length / 2, k = Math.ceil(m / 60); let far = 0; for (let q = 0; q < m; q += k) if (close(T[j], T[i].pts[q * 2], T[i].pts[q * 2 + 1], 2.7)) far = T[i].cum[Math.min(m - 1, q + k - 1)] + 1.3; N.until[i * n + j] = far; }
+    for (const a of N.ins) { let back = 0; for (let d = 0; d <= Math.min(16, a.len * .5); d += .5) { at(a, a.len - d, spot); for (const t of T) if (t.inn !== a && close(t, spot.x, spot.z, 2.5)) { back = d + .5; break; } } a.hold = back + .4; }
+    for (const b of N.outs) { let fwd = 0; for (let d = 0; d <= Math.min(16, b.len * .5); d += .5) { at(b, d, spot); for (const t of T) if (t.into !== b && close(t, spot.x, spot.z, 2.5)) { fwd = d + .5; break; } } b.clear = fwd; }
+    return N;
+  };
 
   // ---- 6. routes ----
   const cost = new Float64Array(edges.length), came = new Int32Array(edges.length), done = new Uint8Array(edges.length), heap = [];
@@ -244,5 +273,5 @@ export const makeGraph = ctx => {
   };
   const length = r => { let L = 0; for (let i = 1; i < (r ? r.length : 0); i++) L += Math.hypot(r[i][0] - r[i - 1][0], r[i][1] - r[i - 1][1]); return L; };
 
-  return { near, route, length, at, closest, hit, edges, lanes, nodes, pieces, area: R };
+  return { near, route, length, at, closest, hit, prep, edges, lanes, nodes, pieces, area: R };
 };

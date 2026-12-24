@@ -69,10 +69,16 @@ const NAMES = ['Maple Avenue', 'Elm Street', 'Oak Street', 'Birch Lane', 'Cedar 
 
 export const buildProps = ctx => {
   const { THREE, scene, solids, city, AREA, ORIGIN } = ctx, world = ctx.world || {};
-  const rnd = ctx.random(4242), fr = ctx.random(977), R = (a, b) => a + rnd() * (b - a), pick = a => a[Math.floor(rnd() * a.length)];
+  let rnd = ctx.random(4242); const fr = ctx.random(977), R = (a, b) => a + rnd() * (b - a), pick = a => a[Math.floor(rnd() * a.length)];
   const calm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches, few = calm ? .35 : 1;
   const BX = { x0: AREA.x0 - ORIGIN.x, z0: AREA.z0 - ORIGIN.z, x1: AREA.x1 - ORIGIN.x, z1: AREA.z1 - ORIGIN.z };
   const inB = (x, z, pad = 0) => x > BX.x0 - pad && x < BX.x1 + pad && z > BX.z0 - pad && z < BX.z1 + pad;
+  // The first neighborhood is laid out first, exactly as it was when it was all there was, so nothing in it moves when more of the town is opened.
+  // The rest of the town is then laid out around it from its own run of random numbers.
+  const HB = (() => { const h = world.net?.home; return h ? { x0: Math.max(h.x0, BX.x0), z0: Math.max(h.z0, BX.z0), x1: Math.min(h.x1, BX.x1), z1: Math.min(h.z1, BX.z1) } : BX; })();
+  const inH = (x, z, pad = 0) => x > HB.x0 - pad && x < HB.x1 + pad && z > HB.z0 - pad && z < HB.z1 + pad;
+  const more = HB.x0 > BX.x0 + 1 || HB.x1 < BX.x1 - 1 || HB.z0 > BX.z0 + 1 || HB.z1 < BX.z1 - 1; // is there town beyond the first neighborhood?
+  let allow = (x, z) => inH(x, z, -3);
   const spawn = world.spawn || { x: 0, z: 0, heading: 0 };
 
   // ---- roads: center lines in world meters ----
@@ -81,8 +87,9 @@ export const buildProps = ctx => {
     const pts = String(r.d || '').slice(1).split('L').map(s => { const [x, y] = s.trim().split(/[ ,]+/).map(Number); return [x - ORIGIN.x, y - ORIGIN.z]; }).filter((q, i, a) => q[0] === q[0] && (!i || Math.hypot(q[0] - a[i - 1][0], q[1] - a[i - 1][1]) > .5));
     if (pts.length < 2 || !pts.some(q => inB(q[0], q[1], 60))) return;
     const s = [0]; for (let i = 1; i < pts.length; i++) s.push(s[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
-    roads.push({ id, i: roads.length, w: r.w, hw: r.w / 2, pts, s, len: s[s.length - 1], raw: r.name });
+    roads.push({ id, i: 0, w: r.w, hw: r.w / 2, pts, s, len: s[s.length - 1], raw: r.name, home: pts.some(q => inH(q[0], q[1], 60)) });
   });
+  roads.sort((a, b) => (b.home - a.home) || a.id - b.id); roads.forEach((r, i) => { r.i = i; }); const homeRoads = roads.filter(r => r.home), restRoads = more ? roads : [];
   let spare = 0; const title = s => s.replace(/\b[a-z]/g, c => c.toUpperCase());
   for (const r of roads) r.name = r.raw === 'highway' ? 'Shore Highway' : r.raw ? title(r.raw) : NAMES[spare++ % NAMES.length];
   const at = (r, s) => {
@@ -129,7 +136,7 @@ export const buildProps = ctx => {
   const drives = (world.lots || []).filter(l => l.drive).map(l => ({ x: l.x, z: l.z, c: Math.cos(l.rot || 0), s: Math.sin(l.rot || 0), u: l.drive.u, hw: l.drive.w / 2 + .2, v0: l.d / 2 - l.drive.len - .2, v1: l.d / 2 + 3.3 }));
   const onDrive = (x, z) => { for (const l of drives) { const px = x - l.x, pz = z - l.z; if (px * px + pz * pz > 1600) continue; const u = px * l.c - pz * l.s - l.u, v = px * l.s + pz * l.c; if (u > -l.hw && u < l.hw && v > l.v0 && v < l.v1) return true; } return false; };
   const free = (x, z, hx, hz, rot, on, gap = .12) => {
-    if (!inB(x, z, -3) || Math.hypot(x - spawn.x, z - spawn.z) < 9) return false;
+    if (!allow(x, z) || Math.hypot(x - spawn.x, z - spawn.z) < 9) return false;
     const c = Math.cos(rot), s = Math.sin(rot), nu = Math.max(1, Math.ceil(hx / .6)), nv = Math.max(1, Math.ceil(hz / .6));
     for (let i = -nu; i <= nu; i++) for (let j = -nv; j <= nv; j++) { const u = hx * i / nu, v = hz * j / nv; if (!on.includes(surf(x + u * c + v * s, z - u * s + v * c))) return false; }
     if (on !== ROAD) for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) if (onDrive(x + hx * i * c + hz * j * s, z - hx * i * s + hz * j * c)) return false;
@@ -170,16 +177,19 @@ export const buildProps = ctx => {
     return null;
   };
 
+  const sites = [];
   // 1. lamps, poles with wires, hydrants, and speed signs along every street
-  for (const r of roads) {
-    const side = rnd() < .5 ? 1 : -1;
-    for (let s = 12 + rnd() * 10; s < r.len - 8; s += 40 + rnd() * 6) { const c = curbSpot(r, s, side, .75); if (c) put('lamp', 'lamp', c.x, c.z, yaw(-c.nx, -c.nz), WALK); }
+  // (s0, s1 is the stretch of the street to do: all of it in the first neighborhood, 150 m at a time in the rest of the town)
+  const roadJob = (r, s0 = 0, s1 = 1e9) => {
+    const side = r.side ??= rnd() < .5 ? 1 : -1, end = Math.min(s1, r.len - 8); let first = null, tail = null;
+    for (let s = s0 + 12 + rnd() * 10; s < end; s += 40 + rnd() * 6) { const c = curbSpot(r, s, side, .75); if (c) put('lamp', 'lamp', c.x, c.z, yaw(-c.nx, -c.nz), WALK); }
     if (r.w <= 20) { let last = null;
-      for (let s = 30 + rnd() * 10; s < r.len - 8; s += 44 + rnd() * 5) { const c = curbSpot(r, s, -side, .8), p = c && put('pole', rnd() < .3 ? 'poleCan' : 'pole', c.x, c.z, Math.atan2(-c.tz, c.tx), WALK);
-        if (p && last && Math.hypot(p.x - last.x, p.z - last.z) < 64) wires.push({ a: last, b: p, id: -1 }); last = p || null; } }
-    for (let s = 20 + rnd() * 40; s < r.len - 8; s += 80 + rnd() * 40) { const sd = rnd() < .5 ? 1 : -1, c = curbSpot(r, s, sd, .7); if (c) put('hydrant', rnd() < .7 ? 'hydrant' : 'hydrantYellow', c.x, c.z, yaw(-c.nx, -c.nz), WALK); }
-    if (r.w < 30) for (let s = 60 + rnd() * 60; s < r.len - 30; s += 170 + rnd() * 80) for (const dir of [1, -1]) { const q = at(r, s + dir * 12), c = curbSpot(r, s + dir * 12, -dir, .6); if (c) put('limit', 'limit', c.x, c.z, yaw(-q.tx * dir, -q.tz * dir), WALK); }
-  }
+      for (let s = s0 + 30 + rnd() * 10; s < end; s += 44 + rnd() * 5) { const c = curbSpot(r, s, -side, .8), p = c && put('pole', rnd() < .3 ? 'poleCan' : 'pole', c.x, c.z, Math.atan2(-c.tz, c.tx), WALK);
+        if (p && last && Math.hypot(p.x - last.x, p.z - last.z) < 64) wires.push({ a: last, b: p, id: -1 }); last = p || null; if (p) { first ||= p; tail = p; } } }
+    for (let s = s0 + 20 + rnd() * 40; s < end; s += 80 + rnd() * 40) { const sd = rnd() < .5 ? 1 : -1, c = curbSpot(r, s, sd, .7); if (c) put('hydrant', rnd() < .7 ? 'hydrant' : 'hydrantYellow', c.x, c.z, yaw(-c.nx, -c.nz), WALK); }
+    if (r.w < 30) for (let s = s0 + 60 + rnd() * 60; s < Math.min(s1, r.len - 30); s += 170 + rnd() * 80) for (const dir of [1, -1]) { const q = at(r, s + dir * 12), c = curbSpot(r, s + dir * 12, -dir, .6); if (c) put('limit', 'limit', c.x, c.z, yaw(-q.tx * dir, -q.tz * dir), WALK); }
+    return [first, tail];
+  };
   // 2. stop signs, carrying both street names, where a street ends on or crosses another
   const stopAt = (r, sJ, dir, o) => { // r is driven toward the junction at sJ, in direction dir along its line
     for (const back of [3.4, 5.4, 7.4, 9.4]) {
@@ -188,18 +198,17 @@ export const buildProps = ctx => {
       if (put('stop', 'stop|' + r.name + '|' + o.name, q.x + nx * (pr.edge + .65), q.z + nz * (pr.edge + .65), yaw(-dx, -dz), WALK)) return;
     }
   };
-  for (const r of roads) if (r.w < 30) {
-    for (const end of [0, 1]) { const e = r.pts[end ? r.pts.length - 1 : 0]; roadEdge(e[0], e[1], r.i); if (hitRoad >= 0 && hitMid < roads[hitRoad].hw + 3) stopAt(r, end ? r.len : 0, end ? 1 : -1, roads[hitRoad]); }
+  const stopJob = (r, s0 = 0, s1 = 1e9) => { if (r.w >= 30) return;
+    for (const end of [0, 1]) { if (end ? s1 < r.len : s0 > 0) continue; const e = r.pts[end ? r.pts.length - 1 : 0]; roadEdge(e[0], e[1], r.i); if (hitRoad >= 0 && hitMid < roads[hitRoad].hw + 3) stopAt(r, end ? r.len : 0, end ? 1 : -1, roads[hitRoad]); }
     let was = -1;
-    for (let s = 14; s < r.len - 14; s += 1.5) { const q = at(r, s); roadEdge(q.x, q.z, r.i); const o = hitRoad >= 0 && hitMid < 1.6 ? roads[hitRoad] : null;
+    for (let s = Math.max(14, s0); s < Math.min(s1, r.len - 14); s += 1.5) { const q = at(r, s); roadEdge(q.x, q.z, r.i); const o = hitRoad >= 0 && hitMid < 1.6 ? roads[hitRoad] : null;
       if (o && o.i !== was && (r.w < o.w || (r.w === o.w && r.id > o.id))) { stopAt(r, s, 1, o); stopAt(r, s, -1, o); }
       was = o ? o.i : -1; }
-  }
+  };
   // 3. roadwork with a jump: cones, barricades, drums, pipe, and a plank kicker over a dirt pile
-  const sites = [];
-  { let best = null;
-    for (let n = 0; n < 400 && !best; n++) { const r = pick(roads); if (r.w > 16 || r.len < 80) continue; const s = R(36, r.len - 40), q = at(r, s), far = Math.hypot(q.x - spawn.x, q.z - spawn.z);
-      if (far < 55 || far > 170 || !inB(q.x, q.z, -30)) continue; let ok = true;
+  const works = (RD, inB, farMax, nSites) => { for (let k = 0; k < nSites; k++) { let best = null;
+    for (let n = 0; n < 400 && !best; n++) { const r = pick(RD); if (r.w > 16 || r.len < 80) continue; const s = R(36, r.len - 40), q = at(r, s), far = Math.hypot(q.x - spawn.x, q.z - spawn.z);
+      if (far < 55 || far > farMax || !inB(q.x, q.z, -30) || !allow(q.x, q.z) || sites.some(o => Math.hypot(o.x - q.x, o.z - q.z) < 320)) continue; let ok = true;
       for (let d = -28; d <= 32 && ok; d += 4) { const e = at(r, s + d); roadEdge(e.x, e.z, r.i); if (hitRoad >= 0 && hitMid < roads[hitRoad].hw + 8) ok = false; if (Math.abs(e.tx * q.tx + e.tz * q.tz) < .985) ok = false; }
       if (ok) best = { r, s }; }
     if (best) { const { r, s } = best, q = at(r, s), nx = -q.tz, nz = q.tx, pr = profile(q.x, q.z, nx, nz);
@@ -214,10 +223,10 @@ export const buildProps = ctx => {
         { const [x, z] = P(-25, e - .7); put('workSign', 'workSign', x, z, yaw(-q.tx, -q.tz), ROAD); }
         { const [x, z] = P(29, -e + .7); put('workSign', 'workSign', x, z, yaw(q.tx, q.tz), ROAD); }
       } }
-  }
+  } };
   // 4. every lot: mailbox, cans, lawn things, and a fence or hedge round the edge
   const lots = world.lots || [], MAILS = ['mailboxA', 'mailboxA', 'mailboxB', 'mailboxC', 'mailboxBrick', 'mailboxModern', 'mailboxModern2'];
-  for (const l of lots) {
+  const lotJob = l => {
     const w = l.w || 20, d = l.d || 24, c = Math.cos(l.rot || 0), s = Math.sin(l.rot || 0), rot = l.rot || 0;
     const L = (u, v) => [l.x + u * c + v * s, l.z - u * s + v * c], side = l.drive?.side || (rnd() < .5 ? 1 : -1), du = l.drive ? l.drive.u : side * (w / 2 - 3.4), dw = l.drive ? l.drive.w : 3.4;
     const tryAt = (type, geo, u, v, turn, on, more) => { const [x, z] = L(u, v); return put(type, geo, x, z, turn, on, more); };
@@ -233,7 +242,7 @@ export const buildProps = ctx => {
         if (rnd() < .3) tryAt('mailDrop', 'mailDrop', R(w * .25, w * .35), v1 - .8, rot, WALK);
         for (let u = -w / 2 + 2; u < w / 2 - 1; u += 6) if (Math.abs(u - du) > dw / 2 + 1) tryAt('meter', 'meter', u, v1 - .55, rot, WALK);
       }
-      continue;
+      return;
     }
     // mailbox on the strip of grass by the sidewalk, next to the driveway
     { const u = du - side * (dw / 2 + R(.7, 1.3)); for (let v = d / 2 + .5; v > d / 2 - .6; v -= .1) if (tryAt('mailbox', pick(MAILS), u, v, rot, GRASS)) break; }
@@ -253,15 +262,29 @@ export const buildProps = ctx => {
       for (const sd of [-1, 1]) for (let v = -d / 2 + 1.5; v < d / 2 - 1.3; v += 2.4) tryAt(type, geo, sd * (w / 2 - inset), v, along + (sd > 0 ? Math.PI : 0), GRASS, { gap: 0 });
       if (back) for (let u = -w / 2 + 1.9; u < w / 2 - 1.5; u += 2.4) tryAt(type, geo, u, -d / 2 + inset, rot + Math.PI, GRASS, { gap: 0 });
       if (front) for (let u = -w / 2 + 1.9; u < w / 2 - 1.5; u += 2.4) if (Math.abs(u - du) > dw / 2 + 1.5) tryAt(type, geo, u, d / 2 - inset - .1, rot, GRASS, { gap: 0 }); }
-  }
+  };
   // 5. a few dirt mounds on open grass, to jump
-  for (let n = 0, made = 0; n < 500 && made < 3; n++) {
-    const x = R(BX.x0 + 20, BX.x1 - 20), z = R(BX.z0 + 20, BX.z1 - 20); if (Math.hypot(x - spawn.x, z - spawn.z) < 40 || roadEdge(x, z) < 9 || bumps.some(b => Math.hypot(b.x - x, b.z - z) < 60)) continue;
+  const mounds = (BX, nMounds, tries) => { for (let n = 0, made = 0; n < 500 * tries && made < nMounds; n++) {
+    const x = R(BX.x0 + 20, BX.x1 - 20), z = R(BX.z0 + 20, BX.z1 - 20); if (Math.hypot(x - spawn.x, z - spawn.z) < 40 || !allow(x, z) || roadEdge(x, z) < 9 || bumps.some(b => Math.hypot(b.x - x, b.z - z) < 60)) continue;
     let ok = true; for (let a = 0; a < 6.28 && ok; a += .5) for (const rr of [2.5, 5.5]) if (surf(x + Math.cos(a) * rr, z + Math.sin(a) * rr) !== 'grass') ok = false;
     if (!ok || solids.near(x, z, 7).length) continue; probe.x = x; probe.z = z; probe.hx = probe.hz = 5.5; probe.rot = 0;
     for (const l of lots) if (Math.hypot(l.x - x, l.z - z) < 40 && sat(probe, { x: l.x, z: l.z, hx: (l.w || 20) / 2, hz: (l.d || 24) / 2, rot: l.rot || 0 }, 1)) { ok = false; break; }
     for (const p of props) if (Math.hypot(p.x - x, p.z - z) < 7) { ok = false; break; }
     if (ok) { bumps.push({ x, z, tx: 1, tz: 0, f: mound, kind: 'mound' }); made++; }
+  } };
+  // the first neighborhood, all at once
+  for (const r of homeRoads) roadJob(r); for (const r of homeRoads) stopJob(r); works(homeRoads, inH, 170, 1); for (const l of lots) lotJob(l); mounds(HB, 3, 1);
+  // The rest of the town: its street works and jumps now (traffic and the coins need to know about them), everything else a little each frame,
+  // nearest the car first and always well out of sight. Each piece of work has its own run of random numbers, so the town comes out the same whatever the order.
+  const jobs = []; let cap = props.length;
+  if (more) {
+    rnd = ctx.random(4243); allow = (x, z) => inB(x, z, -3) && !inH(x, z, -3); works(restRoads, inB, 1e9, 5); mounds(BX, 12, 8);
+    const inside = (x, z) => inH(x, z, -25); let km = 0;
+    for (const r of restRoads) { r.side ??= r.id & 1 ? 1 : -1; r.parts = [];
+      for (let s0 = 0, k = 0; s0 < r.len; s0 += 150, k++) { const s1 = Math.min(r.len, s0 + 150), a = at(r, s0), m = at(r, (s0 + s1) / 2), b = at(r, s1); if (inside(a.x, a.z) && inside(m.x, m.z) && inside(b.x, b.z)) continue;
+        km += (s1 - s0) / 1000; jobs.push({ x: m.x, z: m.z, r, k, s0, s1, l: null, stop: false, seed: 60000 + r.id * 64 + k }); if (r.w < 30) jobs.push({ x: m.x, z: m.z, r, k, s0, s1, l: null, stop: true, seed: 0 }); } }
+    let n = 0; for (const l of lots) { n++; if (inside(l.x, l.z)) continue; jobs.push({ x: l.x, z: l.z, r: null, k: 0, s0: 0, s1: 0, l, stop: false, seed: 9000 + n }); }
+    cap = props.length + Math.min(60000, Math.round(2000 + lots.length * 24 + km * 150));
   }
 
   // ---- shapes ----
@@ -299,10 +322,12 @@ export const buildProps = ctx => {
 
   // ---- one batched mesh for everything ----
   const shapes = new Map(), shape = key => { if (!shapes.has(key)) { const g = key.startsWith('stop|') ? M.stop(key.split('|')[1], key.split('|')[2]) : SHAPES[key](); shapes.set(key, { g, id: -1 }); } return shapes.get(key); };
-  for (const p of props) shape(p.geo); if (wires.length) shape('wire'); shape('coin'); for (const k in POOL) shape(k);
+  for (const p of props) shape(p.geo); if (wires.length || jobs.length) shape('wire'); shape('coin'); for (const k in POOL) shape(k);
+  if (jobs.length) for (const k in SHAPES) shape(k); // every shape the rest of the town may use
   const bumpGeos = bumps.map(bumpShape);
   let nv = 0, ni = 0; for (const s of shapes.values()) { nv += s.g.attributes.position.count; ni += s.g.index.count; } for (const g of bumpGeos) { nv += g.attributes.position.count; ni += g.index.count; }
-  const poolN = Object.values(POOL).reduce((a, b) => a + b, 0) + COINS, total = props.length + wires.length + bumps.length + poolN;
+  const poolN = Object.values(POOL).reduce((a, b) => a + b, 0) + COINS, total = cap + (jobs.length ? cap >> 2 : wires.length) + bumps.length + poolN;
+  if (jobs.length) { const g = M.stop('Maple Avenue', 'Elm Street'); nv += g.attributes.position.count * 700; ni += g.index.count * 700; g.dispose(); } // room for the stop signs still to come
   const material = new THREE.MeshLambertMaterial({ map: models.atlas, vertexColors: true });
   const mesh = new THREE.BatchedMesh(total + 4, nv + 16, ni + 16, material);
   mesh.frustumCulled = false; mesh.sortObjects = false; mesh.perObjectFrustumCulled = true; mesh.castShadow = true; mesh.receiveShadow = true; mesh.name = 'props';
@@ -312,10 +337,12 @@ export const buildProps = ctx => {
   const _m = new THREE.Matrix4(), _p = new THREE.Vector3(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _s = new THREE.Vector3(), _c = new THREE.Color(), _x = new THREE.Vector3(), _y = new THREE.Vector3(), _z = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0), ZERO = new THREE.Matrix4().makeScale(0, 0, 0);
   const stand = p => { _m.compose(_p.set(p.x, p.y, p.z), _q.setFromAxisAngle(UP, p.rot), _s.set(p.s, p.s, p.s)); mesh.setMatrixAt(p.id, _m); };
   for (const p of props) { p.id = mesh.addInstance(shape(p.geo).id); stand(p); solids.add(p.solid); }
-  for (const w of wires) { // a span from the top of one pole to the next
+  const span = w => { // a span from the top of one pole to the next
     w.id = mesh.addInstance(shape('wire').id); const a = w.a, b = w.b; _x.set(b.x - a.x, b.y - a.y, b.z - a.z); const len = _x.length(); _x.normalize(); _z.crossVectors(_x, UP).normalize(); _y.crossVectors(_z, _x);
     _m.makeBasis(_x.multiplyScalar(len), _y, _z).setPosition(a.x, a.y + 8.5, a.z); mesh.setMatrixAt(w.id, _m); (a.wires ||= []).push(w); (b.wires ||= []).push(w);
-  }
+  };
+  for (const w of wires) span(w);
+  let wiresIn = wires.length, propsIn = props.length, spans = wires.length;
   bumps.forEach((b, i) => { const id = mesh.addInstance(mesh.addGeometry(bumpGeos[i])); _m.makeTranslation(b.x, baseH(b.x, b.z), b.z); mesh.setMatrixAt(id, _m); });
 
   // ---- pools: loose bits and coins, reused round and round ----
@@ -418,9 +445,34 @@ export const buildProps = ctx => {
   };
 
   // ---- every frame ----
-  const sprinklers = props.filter(p => p.type === 'sprinkler'), wet = []; let scanT = 0, backT = 0, sprayAcc = 0, sweep = -1;
+  const sprinklers = props.filter(p => p.type === 'sprinkler'), wet = [], clock = typeof performance === 'object' ? () => performance.now() : () => 0;
+  // one piece of the rest of the town: lay it out, then give the new things their shapes and make them solid. They start hidden; the sweep below shows them.
+  const anyStop = () => { for (const [k, v] of shapes) if (k.startsWith('stop|') && v.id >= 0) return v.id; return shape('limit').id; };
+  const runJob = j => {
+    rnd = ctx.random(j.seed);
+    if (j.l) lotJob(j.l); else if (j.stop) stopJob(j.r, j.s0, j.s1); else { const ends = roadJob(j.r, j.s0, j.s1); j.r.parts[j.k] = ends;
+      for (const [a, b] of [[j.r.parts[j.k - 1]?.[1], ends[0]], [ends[1], j.r.parts[j.k + 1]?.[0]]]) if (a && b && Math.hypot(a.x - b.x, a.z - b.z) < 64) wires.push({ a, b, id: -1 }); }
+    for (; propsIn < props.length; propsIn++) { const p = props[propsIn], sh = shape(p.geo);
+      if (sh.id < 0) { try { sh.id = mesh.addGeometry(sh.g); } catch (e) { sh.id = anyStop(); } } // out of room: a sign that is already there
+      p.id = mesh.addInstance(sh.id); stand(p); p.seen = false; mesh.setVisibleAt(p.id, false); solids.add(p.solid); if (p.type === 'sprinkler') sprinklers.push(p); }
+    for (; wiresIn < wires.length; wiresIn++) if (spans < cap >> 2) { spans++; span(wires[wiresIn]); }
+  };
+  const moreTown = (cx, cz, ms = 3) => {
+    const t0 = clock(); let room = ms;
+    while (jobs.length && props.length < cap - 80) {
+      let best = 0, bd = 1e18; for (let i = 0; i < jobs.length; i++) { const j = jobs[i], d = (j.x - cx) ** 2 + (j.z - cz) ** 2; if (d < bd) { bd = d; best = i; } }
+      if (bd < 420 * 420) room = Math.max(ms, 6); // the car is getting close to ground that is not done yet: hurry
+      const j = jobs[best]; jobs[best] = jobs[jobs.length - 1]; jobs.pop(); runJob(j);
+      if (clock() - t0 > room) break;
+    }
+    if (props.length >= cap - 80) jobs.length = 0;
+  }; let scanT = 0, backT = 0, sprayAcc = 0, sweep = -1;
+  // while the game is paused or a menu is up, nothing calls update: the rest of the town is then laid out on a timer instead
+  let lastX = spawn.x, lastZ = spawn.z, lastT = -1e9;
+  if (jobs.length && typeof setTimeout === 'function') { const idle = () => { if (!jobs.length || !group.parent) return; if (clock() - lastT > 200) moreTown(lastX, lastZ, 12); setTimeout(idle, 40); }; setTimeout(idle, 300); }
   api.update = (dt, state) => {
     time += dt; const cx = state?.x ?? 0, cy = (state?.y ?? 0) + .6, cz = state?.z ?? 0;
+    if (jobs.length) { moreTown(cx, cz); lastX = cx; lastZ = cz; lastT = clock(); }
     for (let i = active.length - 1; i >= 0; i--) if (!stepProp(active[i], dt)) { active[i] = active[active.length - 1]; active.pop(); }
     // loose bits
     if (bitsOn) for (let i = 0; i < bits.length; i++) { const b = bits[i]; if (!b.on) continue;
@@ -459,14 +511,14 @@ export const buildProps = ctx => {
     // far things are not drawn: a rolling sweep, a slice of the list each frame (all of it the first time)
     if (props.length) { // the faster the car, the farther ahead they show: the circle grows and slides down the road
       const v = Math.min(55, Math.abs(state?.speed || 0)), w = 1 + v / 60, sx = cx + (state?.vx || 0) * 1.6, sz = cz + (state?.vz || 0) * 1.6, w2 = w * w;
-      for (let n = sweep < 0 ? props.length : Math.min(props.length, 500); n > 0; n--) { sweep = (sweep + 1) % props.length; const p = props[sweep]; if (p.state === GONE) continue;
+      for (let n = sweep < 0 ? props.length : Math.min(props.length, Math.max(500, props.length >> 4)); n > 0; n--) { sweep = (sweep + 1) % props.length; const p = props[sweep]; if (p.state === GONE) continue;
       const show = (p.x - sx) ** 2 + (p.z - sz) ** 2 < p.far2 * w2; if (show !== p.seen) { p.seen = show; mesh.setVisibleAt(p.id, show); } } }
     // smashed things come back once they have had their time and the car is far away and not facing them
     backT -= dt; if (backT <= 0) { backT = .5; const fx = Math.sin(state?.heading || 0), fz = Math.cos(state?.heading || 0), ahead2 = (150 + Math.abs(state?.speed || 0) * 5) ** 2;
       for (let i = down.length - 1; i >= 0; i--) { const p = down[i], ox = p.x - cx, oz = p.z - cz, d2 = ox * ox + oz * oz; if (!p.done || time - p.tDown < RESPAWN || d2 < FAR * FAR || (d2 < ahead2 && ox * fx + oz * fz > 0)) continue; bringBack(p); down[i] = down[down.length - 1]; down.pop(); } }
   };
   // for tests and tuning
-  api.debug = { props, wires, bumps, sites, counts, roads, mesh, models, TYPES, shape, SHAPES, pools: () => ({ bitsOn, coinsOn, active: active.length, down: down.length }), hit,
+  api.debug = { props, wires, bumps, sites, counts, roads, mesh, models, pending: () => jobs.length, room: () => cap, TYPES, shape, SHAPES, pools: () => ({ bitsOn, coinsOn, active: active.length, down: down.length }), hit,
     restore: () => { for (let i = down.length - 1; i >= 0; i--) { const p = down[i]; const k = active.indexOf(p); if (k >= 0) active.splice(k, 1); bringBack(p); } down.length = 0; } };
   return api;
 };

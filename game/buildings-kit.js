@@ -4,27 +4,38 @@ export const PX = 1, NX = 2, PY = 4, NY = 8, PZ = 16, NZ = 32, SIDES = PY | NY;
 
 export const makeKit = (THREE, chunked = new Set(), TS = .25) => {
   const buckets = new Map(), colors = new Map(), WHITE = [1, 1, 1];
-  let T = { a: 1, b: 0, c: 0, d: 1, x: 0, y: 0, z: 0, s: 1, f: false }, chunk = 0, tris = 0;
+  let T = { a: 1, b: 0, c: 0, d: 1, x: 0, y: 0, z: 0, s: 1, f: false }, chunk = 0, part = 0, tris = 0;
   const col = h => { if (!h) return WHITE; if (typeof h !== 'string') return h; let c = colors.get(h); if (!c) { const k = new THREE.Color(h); colors.set(h, c = [k.r, k.g, k.b]); } return c; };
   const tint = (h, f) => { const c = col(h); return [c[0] * f, c[1] * f, c[2] * f]; };
-  const get = m => { const key = (chunked.has(m) ? chunk : 'all') + '|' + m; let b = buckets.get(key); if (!b) buckets.set(key, b = { m, p: [], n: [], u: [], c: [], i: [], count: 0 }); return b; };
+  // Everything is kept apart per map chunk. The materials in `chunked` (the big ones) are split again by the part of the chunk they are in.
+  // In far mode everything goes into one plain mesh per chunk, painted with each material's own average color (farTint), and what has none is left out.
+  let f0 = 1, f1 = 1, f2 = 1, farTint = () => null;
+  const get = m => { let name = m; f0 = f1 = f2 = 1;
+    if (far) { const t = farTint(m); if (!t) return null; f0 = t[0]; f1 = t[1]; f2 = t[2]; name = 'far'; }
+    const k = chunk, key = (chunked.has(name) ? k + ':' + part : k) + '|' + name; let b = buckets.get(key); if (!b) buckets.set(key, b = { m: name, k, p: [], n: [], u: [], c: [], i: [], count: 0 }); return b; };
 
+  // Far mode: anything thinner than LIM meters across its second-widest side is left out, so a distant building is just its walls and roof.
+  let far = false, flat = false; const LIM = 1.5; // flat: a window or door being drawn in far mode, kept as one plain patch
+  const thin = (a, b, c) => { a = Math.abs(a); b = Math.abs(b); c = Math.abs(c); return (a + b + c - Math.max(a, b, c) - Math.min(a, b, c)) * T.s < LIM; };
+  const thinP = P => { let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, z0 = 1e9, z1 = -1e9; for (const p of P) { if (p[0] < x0) x0 = p[0]; if (p[0] > x1) x1 = p[0]; if (p[1] < y0) y0 = p[1]; if (p[1] > y1) y1 = p[1]; if (p[2] < z0) z0 = p[2]; if (p[2] > z1) z1 = p[2]; } return thin(x1 - x0, y1 - y0, z1 - z0); };
   // A flat face. Points go counterclockwise seen from outside. Without uv the texture is laid on by size: one tile per 4 m, rows level.
   const poly = (m, P, color, uv) => {
+    if (far && !flat && thinP(P)) return;
     const n = P.length; let nx = 0, ny = 0, nz = 0;
     for (let i = 0; i < n; i++) { const p = P[i], q = P[(i + 1) % n]; nx += (p[1] - q[1]) * (p[2] + q[2]); ny += (p[2] - q[2]) * (p[0] + q[0]); nz += (p[0] - q[0]) * (p[1] + q[1]); }
     const l = Math.hypot(nx, ny, nz); if (l < 1e-9) return; nx /= l; ny /= l; nz /= l;
     let tx = 1, tz = 0; const h = Math.hypot(nx, nz); if (h > .02) { tx = nz / h; tz = -nx / h; }
     const bx = ny * tz, by = nz * tx - nx * tz, bz = -ny * tx;
-    const b = get(m), c = col(color), base = b.count, wnx = (T.a * nx + T.b * nz) / T.s, wnz = (T.c * nx + T.d * nz) / T.s;
+    const b = get(m); if (!b) return; const c = col(color), base = b.count, wnx = (T.a * nx + T.b * nz) / T.s, wnz = (T.c * nx + T.d * nz) / T.s;
     for (let i = 0; i < n; i++) { const p = P[i];
-      b.p.push(T.a * p[0] + T.b * p[2] + T.x, T.s * p[1] + T.y, T.c * p[0] + T.d * p[2] + T.z); b.n.push(wnx, ny, wnz); b.c.push(c[0], c[1], c[2]);
+      b.p.push(T.a * p[0] + T.b * p[2] + T.x, T.s * p[1] + T.y, T.c * p[0] + T.d * p[2] + T.z); b.n.push(wnx, ny, wnz); b.c.push(c[0] * f0, c[1] * f1, c[2] * f2);
       if (uv) b.u.push(uv[i][0], uv[i][1]); else b.u.push((p[0] * tx + p[2] * tz) * TS, (p[0] * bx + p[1] * by + p[2] * bz) * TS); }
     for (let i = 1; i < n - 1; i++) T.f ? b.i.push(base, base + i + 1, base + i) : b.i.push(base, base + i, base + i + 1);
     b.count += n; tris += n - 2;
   };
   // The same, turned to face away from the point ref, so the order of the points does not matter.
   const polyO = (m, P, color, ref, uv) => {
+    if (far && thinP(P)) return;
     const n = P.length; let nx = 0, ny = 0, nz = 0, cx = 0, cy = 0, cz = 0;
     for (let i = 0; i < n; i++) { const p = P[i], q = P[(i + 1) % n]; nx += (p[1] - q[1]) * (p[2] + q[2]); ny += (p[2] - q[2]) * (p[0] + q[0]); nz += (p[0] - q[0]) * (p[1] + q[1]); cx += p[0]; cy += p[1]; cz += p[2]; }
     if (nx * (cx / n - ref[0]) + ny * (cy / n - ref[1]) + nz * (cz / n - ref[2]) < 0) { P = [...P].reverse(); if (uv) uv = [...uv].reverse(); }
@@ -34,6 +45,7 @@ export const makeKit = (THREE, chunked = new Set(), TS = .25) => {
 
   // A box from corner to corner. skip leaves faces out (PX, NX, PY, NY, PZ, NZ).
   const box = (m, x0, y0, z0, x1, y1, z1, color, skip = 0) => {
+    if (far && thin(x1 - x0, y1 - y0, z1 - z0)) return;
     if (x0 > x1) [x0, x1] = [x1, x0]; if (y0 > y1) [y0, y1] = [y1, y0]; if (z0 > z1) [z0, z1] = [z1, z0];
     if (!(skip & PZ)) poly(m, [[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], color);
     if (!(skip & NZ)) poly(m, [[x1, y0, z0], [x0, y0, z0], [x0, y1, z0], [x1, y1, z0]], color);
@@ -44,10 +56,12 @@ export const makeKit = (THREE, chunked = new Set(), TS = .25) => {
   };
   // A flat picture facing +z at depth z; uv = [u0, v0, u1, v1].
   const panel = (m, x0, y0, x1, y1, z, color, uv = [0, 0, 1, 1]) => {
+    if (far) { if (!/^(window|door)/.test(m) || (x1 - x0) * (y1 - y0) * T.s * T.s < .5) return; flat = true; poly(m, [[x0, y0, z + .1], [x1, y0, z + .1], [x1, y1, z + .1], [x0, y1, z + .1]], color); flat = false; return; }
     const [u0, v0, u1, v1] = uv; poly(m, [[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]], color, T.f && (m === 'decal' || m === 'signs') ? [[u1, v0], [u0, v0], [u0, v1], [u1, v1]] : [[u0, v0], [u1, v0], [u1, v1], [u0, v1]]);
   };
   // A square bar from p to q, w wide and h tall.
   const beam = (m, p, q, w, color, h = w, caps = false) => {
+    if (far && Math.max(w, h) * T.s < LIM) return;
     let dx = q[0] - p[0], dy = q[1] - p[1], dz = q[2] - p[2]; const l = Math.hypot(dx, dy, dz); if (l < 1e-6) return; dx /= l; dy /= l; dz /= l;
     let sx = dz, sz = -dx, sl = Math.hypot(sx, sz); if (sl < 1e-4) { sx = 1; sz = 0; sl = 1; } sx /= sl; sz /= sl;
     const ux = -sz * dy, uy = sz * dx - sx * dz, uz = sx * dy, a = w / 2, b = h / 2;
@@ -58,6 +72,7 @@ export const makeKit = (THREE, chunked = new Set(), TS = .25) => {
   };
   // A lumpy ball for bushes and treetops.
   const blob = (m, cx, cy, cz, rx, ry, rz, color, seg = 6, seed = 1) => {
+    if (far && thin(rx * 2, ry * 2, rz * 2)) return;
     const lat = [1.0, .3, -.55], ring = lat.map((a, k) => { const out = []; for (let i = 0; i < seg; i++) { const t = (i + (k % 2) * .5) / seg * Math.PI * 2, j = .86 + .28 * Math.abs(Math.sin(seed * 12.9898 + i * 78.233 + k * 37.719) * 43758.5453 % 1);
       out.push([cx + Math.cos(t) * Math.cos(a) * rx * j, cy + Math.sin(a) * ry * j, cz + Math.sin(t) * Math.cos(a) * rz * j]); } return out; }), ref = [cx, cy, cz], c = col(color);
     const top = [cx, cy + ry * 1.02, cz];
@@ -68,9 +83,10 @@ export const makeKit = (THREE, chunked = new Set(), TS = .25) => {
 
   // A smooth lumpy ball for bushes: shared corners with rounded normals, darker toward the ground.
   const ball = (m, cx, cy, cz, rx, ry, rz, color, seg = 5, seed = 1) => {
-    const lat = [1.0, .3, -.55], shade = [1.05, .86, .6], b = get(m), c = col(color), base = b.count, V = [];
+    if (far && thin(rx * 2, ry * 2, rz * 2)) return;
+    const lat = [1.0, .3, -.55], shade = [1.05, .86, .6], b = get(m); if (!b) return; const c = col(color), base = b.count, V = [];
     const put = (x, y, z, f) => { const nx = (x - cx) / rx, ny = (y - cy) / ry + .4, nz = (z - cz) / rz, wx = T.a * nx + T.b * nz, wy = T.s * ny, wz = T.c * nx + T.d * nz, l = Math.hypot(wx, wy, wz) || 1;
-      b.p.push(T.a * x + T.b * z + T.x, T.s * y + T.y, T.c * x + T.d * z + T.z); b.n.push(wx / l, wy / l, wz / l); b.c.push(c[0] * f, c[1] * f, c[2] * f); b.u.push((x + z) * TS, y * TS); V.push([x, y, z]); };
+      b.p.push(T.a * x + T.b * z + T.x, T.s * y + T.y, T.c * x + T.d * z + T.z); b.n.push(wx / l, wy / l, wz / l); b.c.push(c[0] * f * f0, c[1] * f * f1, c[2] * f * f2); b.u.push((x + z) * TS, y * TS); V.push([x, y, z]); };
     put(cx, cy + ry * 1.02, cz, 1.18);
     lat.forEach((a, k) => { for (let i = 0; i < seg; i++) { const t = (i + (k % 2) * .5) / seg * Math.PI * 2, j = .86 + .28 * Math.abs(Math.sin(seed * 12.9898 + i * 78.233 + k * 37.719) * 43758.5453 % 1); put(cx + Math.cos(t) * Math.cos(a) * rx * j, cy + Math.sin(a) * ry * j, cz + Math.sin(t) * Math.cos(a) * rz * j, shade[k]); } });
     const tri = (i, j, k2) => { const p = V[i], q = V[j], r = V[k2], ux = q[0] - p[0], uy = q[1] - p[1], uz = q[2] - p[2], vx = r[0] - p[0], vy = r[1] - p[1], vz = r[2] - p[2];
@@ -83,9 +99,9 @@ export const makeKit = (THREE, chunked = new Set(), TS = .25) => {
   };
 
   // Smooth shapes for sign figures. raw() takes corners, their normals, colors (one, or one per corner), and triangles; it turns each triangle to match its normals.
-  const raw = (m, V, N, C, F) => { const b = get(m), base = b.count, each = Array.isArray(C[0]);
+  const raw = (m, V, N, C, F) => { if (far && thinP(V)) return; const b = get(m); if (!b) return; const base = b.count, each = Array.isArray(C[0]);
     for (let i = 0; i < V.length; i++) { const p = V[i], n = N[i], c = each ? C[i] : C, wx = T.a * n[0] + T.b * n[2], wy = T.s * n[1], wz = T.c * n[0] + T.d * n[2], l = Math.hypot(wx, wy, wz) || 1;
-      b.p.push(T.a * p[0] + T.b * p[2] + T.x, T.s * p[1] + T.y, T.c * p[0] + T.d * p[2] + T.z); b.n.push(wx / l, wy / l, wz / l); b.c.push(c[0], c[1], c[2]); b.u.push((p[0] + p[2]) * TS, p[1] * TS); }
+      b.p.push(T.a * p[0] + T.b * p[2] + T.x, T.s * p[1] + T.y, T.c * p[0] + T.d * p[2] + T.z); b.n.push(wx / l, wy / l, wz / l); b.c.push(c[0] * f0, c[1] * f1, c[2] * f2); b.u.push((p[0] + p[2]) * TS, p[1] * TS); }
     for (const [i, j, q] of F) { const p = V[i], e = V[j], r = V[q], ux = e[0] - p[0], uy = e[1] - p[1], uz = e[2] - p[2], vx = r[0] - p[0], vy = r[1] - p[1], vz = r[2] - p[2];
       const out = (uy * vz - uz * vy) * (N[i][0] + N[j][0] + N[q][0]) + (uz * vx - ux * vz) * (N[i][1] + N[j][1] + N[q][1]) + (ux * vy - uy * vx) * (N[i][2] + N[j][2] + N[q][2]) > 0;
       out !== T.f ? b.i.push(base + i, base + j, base + q) : b.i.push(base + i, base + q, base + j); tris++; }
@@ -121,6 +137,8 @@ export const makeKit = (THREE, chunked = new Set(), TS = .25) => {
   const localY = wy => (wy - T.y) / T.s;
   const heading = () => Math.atan2(T.b, T.d);   // which way the frame's +z points in the world
 
+  // Turns everything written so far into meshes and starts afresh. group is a Group, or a function that gives the Group for a chunk.
+  const FLAT = /^(path|glass|far|decal|signs|garage|window|door\d)/; // lie flat on a wall or the ground, or are too far off: no shadow of their own
   const meshes = (mats, group) => {
     const out = [];
     for (const b of buckets.values()) { if (!b.i.length) continue;
@@ -128,9 +146,9 @@ export const makeKit = (THREE, chunked = new Set(), TS = .25) => {
       g.setAttribute('position', new THREE.Float32BufferAttribute(b.p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(b.n, 3));
       g.setAttribute('uv', new THREE.Float32BufferAttribute(b.u, 2)); g.setAttribute('color', new THREE.Float32BufferAttribute(b.c, 3));
       g.setIndex(b.count > 65535 ? new THREE.Uint32BufferAttribute(b.i, 1) : new THREE.Uint16BufferAttribute(b.i, 1)); g.computeBoundingSphere(); g.computeBoundingBox();
-      const mesh = new THREE.Mesh(g, mats[b.m] || mats.trim); mesh.name = 'town-' + b.m; mesh.castShadow = b.m !== 'path' && b.m !== 'glass'; mesh.receiveShadow = true; mesh.matrixAutoUpdate = false;
-      group.add(mesh); out.push(mesh); }
+      const mesh = new THREE.Mesh(g, mats[b.m] || mats.trim); mesh.name = 'town-' + b.m; mesh.castShadow = !FLAT.test(b.m); mesh.receiveShadow = true; mesh.matrixAutoUpdate = false;
+      (typeof group === 'function' ? group(b.k) : group).add(mesh); out.push(mesh); }
     buckets.clear(); return out;
   };
-  return { poly, polyO, up, box, panel, beam, blob, ball, raw, orb, tube, torus, at, toWorld, localY, heading, col, tint, meshes, setChunk: c => { chunk = c; }, flipped: () => T.f, scale: () => T.s, tris: () => tris };
+  return { poly, polyO, up, box, panel, beam, blob, ball, raw, orb, tube, torus, at, toWorld, localY, heading, col, tint, meshes, setChunk: (c, p = 0) => { chunk = c; part = p; }, setFar: (on, tint) => { far = !!on; if (tint) farTint = tint; }, flipped: () => T.f, scale: () => T.s, tris: () => tris };
 };

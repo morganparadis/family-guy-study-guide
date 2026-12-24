@@ -121,7 +121,8 @@ export const buildTraffic = ctx => {
   const safe = (gap, v) => gap <= 0 ? 0 : Math.sqrt(v * v + 2 * 3.2 * gap);
 
   const drive = (c, dt, ps) => {
-    let e = c.edge; const dEnd = e.len - c.t; let vt = e.lim[c.i < e.lim.length ? c.i : e.lim.length - 1] * c.temper, hard = false;
+    let e = c.edge; if (e.kind === 'lane') { if (!e.to.clash) graph.prep(e.to); if (!e.from.clash) graph.prep(e.from); } // corners are worked out the first time a car needs them
+    const dEnd = e.len - c.t; let vt = e.lim[c.i < e.lim.length ? c.i : e.lim.length - 1] * c.temper, hard = false;
     // the car ahead in this lane, or just past the corner
     let lead = null, gap = 1e9;
     for (const o of e.cars) if (o !== c && (o.t > c.t || (o.t === c.t && o.id > c.id)) && o.t - c.t < gap) { gap = o.t - c.t; lead = o; }
@@ -333,6 +334,9 @@ export const buildTraffic = ctx => {
   // fill the streets before the first frame; the title screen covers it
   { look(); const ps = ctx.car?.state || world.spawn || { x: 0, z: 0, heading: 0 }; for (let k = 0; k < 600 && cars.length < target; k++) trySpawn(ps, true); }
 
+  // The corners are worked out a few at a time once the game is up, nearest the start first, so none is left to do on the frame a car first needs it.
+  if (typeof setTimeout === 'function') { const sp = ctx.world?.spawn || { x: 0, z: 0 }, todo = graph.nodes.slice().sort((a, b) => Math.hypot(b.x - sp.x, b.z - sp.z) - Math.hypot(a.x - sp.x, a.z - sp.z));
+    const tick = () => { if (!group.parent) return; let n = 0; while (todo.length && n < 1) { const N = todo.pop(); if (!N.clash) { graph.prep(N); n++; } } if (todo.length) setTimeout(tick, 30); }; setTimeout(tick, 400); }
   const api = { group, cars, parked, graph, models, obstacles, update, shove, sight, unseen, audio, stats, motion, modes: { DRIVE, FREE, RECOVER, PARKED, STRANDED },
     setDensity(n) { target = Math.round(clamp(+n || 0, 0, 1) * MOVING); }, get density() { return target / MOVING; },
     keepClear(a, on) { const drop = z => { const i = keep.indexOf(z); if (i >= 0) { keep.splice(i, 1); keepVer++; } };
