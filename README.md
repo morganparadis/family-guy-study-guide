@@ -13,7 +13,7 @@ A fan-made Family Guy encyclopedia and study app.
 - **Deep lore:** retcons, hidden details, cut scenes, and callbacks
 - **Map of Quahog:** an original city map to drag and zoom, with driving distances. Point at one of 44 places for a clip from it, or open it for all of its clips, pictures, and stories
 - **Gag map:** running gags, characters, and themes joined by strings to the episodes they appear in
-- **Trivia and flashcards:** five difficulty levels, up to one where you type every answer
+- **Trivia and flashcards:** original questions at five difficulty levels, up to one where you type every answer
 
 Progress is saved in your browser, on that device only.
 
@@ -46,7 +46,7 @@ node scripts/stamp.mjs   # run last, before every publish, so browsers load the 
 
 ## Sources
 
-Cutaways (`data/cutaways.js`), lore (`data/lore.js`), the full episode notes (`data/notes.js`), and character files (`data/characters.js`) are adapted and reworded from the fan-written [Family Guy Wiki](https://familyguy.fandom.com), and the text in those files is shared under [CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/), like the original. They have not been checked against the episodes themselves.
+Cutaways (`data/cutaways.js`), lore (`data/lore.js`), the full episode notes (`data/notes.js`), and character files (`data/characters.js`) are adapted and reworded from the fan-written [Family Guy Wiki](https://familyguy.fandom.com), and the text in those files is shared under [CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/), like the original. Some episode notes also draw on English Wikipedia season and episode articles and English Wikiquote season pages, both CC BY-SA, and are written fresh. They have not been checked against the episodes themselves.
 
 A picture only appears next to an entry when the clip is from that exact moment. Pictures listed in `data/clips.js` load from GIPHY's servers and come from the show's [verified account](https://giphy.com/family-guy) or Fox's verified [FOX TV](https://giphy.com/foxtv) and [AniDom](https://giphy.com/anidom) accounts. Longer scenes on the town map play in YouTube's own player, from the show's official [Family Guy](https://www.youtube.com/@FamilyGuyFOX) and [AniDom](https://www.youtube.com/@AniDom) channels, and load only when somebody presses play. The image files are not in this repo, and should not be added. GIPHY's terms allow personal, non-commercial use.
 

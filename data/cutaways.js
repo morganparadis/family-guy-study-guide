@@ -2568,6 +2568,7 @@ const CUTAWAYS_RAW = String.raw`
 18|19|American version of The Office|Peter Griffin, Adam|In Eden, Adam asks when God will create the American remake of The Office.|The Office|bible garden sitcom british michael scott
 18|19|Nighttime security guard|Chris Griffin|Chris plans to save reading the Bible for a quiet night job guarding a building.||watchman desk flashlight bored book
 18|19|Dianetics|Chris Griffin|Chris gives a Scientology book credit for his being straight.|Dianetics|l ron hubbard religion church reading
+18|19|Brian chained in the gully|Stewie Griffin|The family realizes they evacuated without Brian. Stewie says he left him chained in the backyard, and Brian is shown fighting the rising water.||hurricane flood forgotten dog chain backyard storm
 18|20|Sirius XM host|Stewie Griffin|Stewie likens Chris to a personality on satellite radio.|Sirius XM|broadcast dj microphone car talk
 18|20|Biggest Boy|Peter Griffin|Peter dreams that Chris takes a prize for size at the State Fair.||ribbon contest livestock pig farm fat
 18|20|Honest about the witches|Stewie Griffin|Stewie claims the same honesty he once showed in dealing with the witches of Salem.|Salem witch trials|massachusetts puritans burning colonial accuse

@@ -5,7 +5,7 @@ import vm from 'node:vm';
 const load = (f, v) => vm.runInNewContext(fs.readFileSync(new URL('../data/' + f, import.meta.url), 'utf8') + ';' + v);
 const EP = load('episodes.js', 'EPISODES'), TYPES = ['Movies', 'TV', 'Music', 'Books & stage', 'History & news', 'Brands & games', 'People', 'Sports', 'Places'];
 const lines = s => s.trim().split('\n').map(l => l.split('|'));
-const refs = lines(load('references.js', 'REFERENCES_RAW')), facts = [...lines(load('facts.js', 'FACTS_RAW')), ...lines(load('hard.js', 'HARD_RAW'))];
+const refs = lines(load('references.js', 'REFERENCES_RAW')), facts = [...lines(load('facts.js', 'FACTS_RAW')), ...lines(load('hard.js', 'HARD_RAW')), ...[['episodes', 'EPISODES'], ['cutaways', 'CUTAWAYS'], ['people', 'PEOPLE']].flatMap(([f, n]) => lines(load(`quiz-${f}.js`, `QUIZ_${n}_RAW`)))].filter(f => f[0]);
 let bad = 0; const fail = (...a) => { bad++; console.log('FAIL', ...a); };
 const norm = s => s.toLowerCase().replace(/[’']/g, '').replace(/&(nbsp;)?/g, 'and').replace(/[^a-z0-9]+/g, ' ').trim();
 const seen = new Set();
@@ -18,7 +18,7 @@ for (const r of refs) {
   if (seen.has(id)) fail('duplicate', id); seen.add(id);
   if (clue && norm(clue).includes(norm(target))) fail('clue gives away the answer', id);
 }
-for (const f of facts) if (f.length !== 5 || f[2].split(';').length !== 3 || f[2].split(';').some(w => f[1].split('~').includes(w.trim()))) fail('fact', f[0]);
+for (const f of facts) if (f.length < 5 || f.length > 6 || (f[5] && f[5].split(';;').length !== 3) || f[2].split(';').length !== 3 || f[2].split(';').some(w => f[1].split('~').includes(w.trim()))) fail('fact', f[0]);
 if (new Set(facts.map(f => f[0])).size !== facts.length) fail('duplicate fact question');
 const dir = process.argv[2];
 if (dir) {
@@ -47,7 +47,7 @@ for (const l of people) { const x = l.slice(2).split('|'); if (l[0] === '#') { i
 for (const [who, id] of load('clips.js', 'CLIPS')) if (who && !slugs.has(who)) fail('clip has no character file', who, id);
 const clips = load('clips.js', 'CLIPS'), stills = load('stills.js', 'STILLS'), count = {}, keys = new Set();
 const gagAt = new Set(); let gagName; for (const l of load('gags.js', 'GAGS_RAW').trim().split('\n')) if (l[0] === '#') gagName = l.slice(2).split('|')[0]; else gagAt.add(l.split('|')[0].replace(/[a-z]$/, '') + '|' + gagName);
-for (const c of clips) { codes(c[3], c[1]); for (const n of (c[4] || '').split(';')) if (n && !cuts.some(x => x[0] + 'x' + x[1] === c[3] && x[2] === n) && !refs.some(x => x[0] + 'x' + x[1] === c[3] && x[4] === n) && !gagAt.has(c[3] + '|' + n)) fail('clip entry', c[3], n); }
+for (const c of clips) { codes(c[3], c[1]); for (const n of (c[4] || '').split(';')) if (n && !cuts.some(x => x[0] + 'x' + x[1] === c[3] && x[2] === n) && !refs.some(x => x[0] + 'x' + x[1] === c[3] && x[4] === n) && !gagAt.has(c[3] + '|' + n) && !notes.some(x => x[0] + 'x' + x[1] === c[3] && x[4] === n) && !lore.some(x => x[3].split(',').includes(c[3]) && x[1] === n)) fail('clip entry', c[3], n); }
 for (const x of EP) { const k = x[0] + 'x' + x[1]; count[k] = (count[k] || 0) + 1; keys.add(k + (count[k] > 1 ? 'b' : '')); }
 for (const k in stills) if (!keys.has(k) || !(stills[k] > 0)) fail('still', k);
 if (new Set(Object.values(stills)).size !== Object.keys(stills).length) fail('two episodes share a still');

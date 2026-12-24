@@ -239,4 +239,7 @@ Deaths and returns|How many times has Peter died?|Peter says that Reddit credits
 Deaths and returns|Francis Griffin's inaccurate grave|The headstone of Peter's stepfather says he lasted from season 1 to season 5. He first appeared on television in season 2, although that episode was made as part of the first production run.|24x5,2x2,5x10
 Deaths and returns|The ending that kills the whole family|Season 21's brewery heist story closes with every Griffin dying of carbon monoxide poisoning. Peter had taken the batteries out of the detector to power a souvenir.|21x18
 Deaths and returns|Mort finds love after Muriel|Years after his wife was murdered at a dinner party, Mort Goldman marries again. His parents, last seen in the episode where Horace died, are among the wedding guests.|19x14,9x1,11x19
+Behind the scenes|Pushed to 9:30|In fall 2019, Fox gave its 8:30 Sunday slot to the new cartoons Bless the Harts and Duncanville. Bob's Burgers moved to 9:00, and Family Guy landed at 9:30.|18x1
+Behind the scenes|The creator pitched the 400th|The story for the 400th episode, in which an online fan mob turns on Stewie, came from Seth MacFarlane himself.|21x8
+Behind the scenes|Two holiday specials before the premiere|Season 23 opened on Hulu, not Fox. A Halloween special arrived on October 14, 2024, and a second holiday special on November 25, 2024. The Fox run began on February 16, 2025.|23x1
 `;

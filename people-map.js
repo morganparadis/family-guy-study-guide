@@ -69,17 +69,21 @@ const drawPeopleMap = (() => {
       if (!wide && at.size) path(`M9 ${hub.b.toFixed()}V${(spot([...at.values()].at(-1)).y - 14).toFixed()}`, 'trunk'); // one line down the edge on a phone
     } else if (wide) {
       const mid = box.width / 2;
-      for (const t of ties) {
-        const a = spot(at.get(t.a)), b = spot(at.get(t.b)), ax = (a.l + a.r) / 2, bx = (b.l + b.r) / 2, on = hot && (t.a === hot || t.b === hot), cls = on ? 'on' : hot ? 'cool' : '';
+      for (const t of hot ? tiesOf(hot) : []) { // no strings until somebody is pointed at, or they cover the whole board
+        const a = spot(at.get(t.a)), b = spot(at.get(t.b)), ax = (a.l + a.r) / 2, bx = (b.l + b.r) / 2, cls = 'on';
         const zone = x => x < box.width * .25 ? 0 : x > box.width * .75 ? 2 : 1, za = zone(ax), zb = zone(bx);
         if (za === zb && za !== 1) { const x1 = za ? a.l : a.r, x2 = za ? b.l : b.r, c = za ? -70 : 70; path(`M${x1.toFixed()} ${a.y.toFixed()}C${(x1 + c).toFixed()} ${a.y.toFixed()} ${(x2 + c).toFixed()} ${b.y.toFixed()} ${x2.toFixed()} ${b.y.toFixed()}`, t.kind, cls); }
-        else if (za === zb) { if (on) path(`M${ax.toFixed()} ${a.y.toFixed()}L${bx.toFixed()} ${b.y.toFixed()}`, t.kind, cls); }
+        else if (za === zb) { path(`M${ax.toFixed()} ${a.y.toFixed()}L${bx.toFixed()} ${b.y.toFixed()}`, t.kind, cls); }
         else { const right = ax < bx; path(curve(right ? a.r : a.l, a.y, right ? b.l : b.r, b.y), t.kind, cls); }
       }
     }
     svg.innerHTML = out.sort((x, y) => x.includes(' on') - y.includes(' on') || x.includes('hot') - y.includes('hot')).join('');
-    const near = !now && hot ? new Set(tiesOf(hot).map(t => t.to.slug).concat(hot)) : null;
-    for (const [slug, n] of at) n.classList.toggle('dim', !!near && !near.has(slug));
+    const near = new Map(!now && hot ? tiesOf(hot).map(t => [t.to.slug, t.kind]) : []);
+    if (!now) for (const [slug, n] of at) {
+      const kind = near.get(slug);
+      n.classList.toggle('dim', !!hot && !kind && slug !== hot);
+      if (kind) { n.dataset.tie = KIND[kind]; n.style.setProperty('--tie', `var(--${kind})`); } else { delete n.dataset.tie; n.style.removeProperty('--tie'); }
+    }
   };
 
   const episodes = p => {
@@ -95,7 +99,7 @@ const drawPeopleMap = (() => {
     const group = ([name, list]) => { const l = (list ? list.split(' ').map(s => app.person.get(s)).filter(Boolean) : app.people.filter(p => !placed.has(p.slug))).filter(p => !inCore.has(p.slug)); return l.length ? `<h3>${name}</h3>${l.map(node).join('')}` : ''; };
     $$('.pm-web').innerHTML = `<svg class="pm-strings" aria-hidden="true"></svg><div class="pm-side pm-l">${LEFT.map(group).join('')}</div>
       <div class="pm-hub pm-core"><h2 tabindex="-1">Best connected</h2><div>${core.map(node).join('')}</div></div><div class="pm-side pm-r">${RIGHT.map(group).join('')}</div>`;
-    $$('.pm-say').innerHTML = `${app.people.length} characters and ${app.plural(ties.length, 'connection')}. Pick someone to see only the people they know<span class="pm-hint">, or point at them to light up their strings</span>.`;
+    $$('.pm-say').innerHTML = `${app.people.length} characters and ${app.plural(ties.length, 'connection')}. Pick someone to see only the people they know<span class="pm-hint">, or point at them to see their strings</span>.`;
     $$('.pm-more').innerHTML = '<p>Compiled from fan-written notes, so some meetings and appearances are missing.</p>';
   };
   const one = p => {

@@ -327,6 +327,7 @@ const REFERENCES_RAW = String.raw`
 17|16|Movies|title|A Few Good Men|The episode's name bends this courtroom drama's most famous line.
 17|19|Movies|title|Girl, Interrupted|Meg becomes an internet celebrity in an episode named like this Winona Ryder film.
 17|19|Movies|scene|The Shining|Joe and Chris discover they share a psychic gift from this film.
+18|1|Movies|plot|The Poseidon Adventure|A rogue wave flips a cruise ship, and the survivors climb toward the hull, as in this 1972 disaster film.
 18|2|TV|scene|Shark Tank|The guys drunkenly pitch an idea on this show and do not remember it.
 18|2|Movies|scene|Night at the Museum|Quagmire and Ida laugh together over this Ben Stiller film.
 18|4|TV|scene|BoJack Horseman|Peter's extra reboot ideas include a parody of this animated Netflix show.
@@ -384,6 +385,7 @@ const REFERENCES_RAW = String.raw`
 21|13|Brands & games|scene|Donkey Kong|Chris and Peter build this game's levels on the front of the house.
 21|13|Movies|title|Single White Female|Peter is mistaken for a lone parent in an episode named like this thriller.
 22|3|TV|scene|Blue Bloods|Extras on this police drama get close to Tom Selleck.
+22|5|Movies|scene|The Shining|The closing shot of Stewie frozen solid copies the last image of Jack Torrance in this horror film.
 22|8|TV|title|Breaking Bad|The second Family Guy episode name to put an oven into this drama.
 22|9|TV|title|The King of Queens|The Christmas episode joins this Kevin James sitcom to a Tolkien book.
 22|9|TV|scene|Frosty the Snowman|Peter sits down for this holiday special and finds the TV missing.
@@ -404,6 +406,7 @@ const REFERENCES_RAW = String.raw`
 24|8|Books & stage|plot|The Odd Couple|One of three stage productions: Felix moves in with Oscar.
 24|8|Books & stage|plot|Hamlet|One of three stage productions: a prince is upset about his mother's remarriage.
 24|10|Movies|title|A Million Ways to Die in the West|This western spoof's name nods to Seth MacFarlane's own 2014 comedy.
+24|10|Movies|plot|Western films|Peter leads a band of gunslingers guarding a rich man's train journey in an episode-long spoof of this genre.
 24|12|Brands & games|scene|G.I. Joe|Dr. Hartman finds a childhood action figure somewhere surprising.
 24|15|History & news|plot|French Revolution|Chris is the king and Meg is his queen in one of Brian's history lessons.
 24|15|Movies|scene|Moulin Rouge!|The royal parties borrow their music from this Baz Luhrmann film.
