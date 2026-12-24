@@ -21,3 +21,13 @@ export const makeSolids = () => {
     near: (x, z, r) => { const out = new Set(); each({ x, z, hx: r, hz: 0 }, k => cells.get(k)?.forEach(b => out.add(b))); return [...out]; },
   };
 };
+// Is a real graphics card doing the drawing? With hardware acceleration switched off, the browser paints every pixel on the
+// processor, which can bring a whole computer to a crawl. No answer at all counts as no card.
+export const software = (() => {
+  try {
+    const gl = document.createElement('canvas').getContext('webgl2'); if (!gl) return true;
+    const ext = gl.getExtension('WEBGL_debug_renderer_info'), name = String(gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
+    return /swiftshader|llvmpipe|softpipe|basic render|software/i.test(name);
+  } catch { return true; }
+})();

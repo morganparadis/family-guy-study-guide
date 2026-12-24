@@ -1,7 +1,7 @@
 // Gives every local script, stylesheet, and icon in index.html a ?v= tag made from its contents,
 // so browsers never mix files from two versions of the site.
 // Run before publishing: node scripts/stamp.mjs   (add --check to only verify)
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 
 const root = new URL('../', import.meta.url);
@@ -13,10 +13,22 @@ const next = page.replace(/(src|href)="([\w./-]+\.(?:js|css|webp|png))(?:\?v=\w+
   count++;
   return `${attr}="${file}?v=${tag(file)}"`;
 });
+// The game's modules import each other by plain names, so an import map gives all of them one shared version.
+const gamePage = new URL('game/index.html', root), gameText = readFileSync(gamePage, 'utf8');
+const files = readdirSync(new URL('game/', root)).filter(f => /\.(js|css)$/.test(f) && f[0] !== '_').sort();
+const version = createHash('sha256').update(files.map(f => tag('game/' + f)).join()).digest('hex').slice(0, 10);
+const gameNext = gameText
+  .replace(/(<script type="importmap">)([\s\S]*?)(<\/script>)/, (_, a, json, z) => {
+    const kept = Object.entries(JSON.parse(json).imports).filter(([k]) => !k.startsWith('./'));
+    return a + JSON.stringify({ imports: Object.fromEntries([...kept, ...files.filter(f => f.endsWith('.js')).map(f => ['./' + f, `./${f}?v=${version}`])]) }) + z;
+  })
+  .replace(/src="(\.\.\/[\w./-]+\.js)(?:\?v=\w+)?"/g, (_, f) => `src="${f}?v=${tag(f.slice(3))}"`)
+  .replace(/src="main\.js(?:\?v=\w+)?"/, `src="main.js?v=${version}"`);
 if (process.argv.includes('--check')) {
-  if (next !== page) { console.error('index.html has old version tags. Run: node scripts/stamp.mjs'); process.exit(1); }
+  if (next !== page || gameNext !== gameText) { console.error('Old version tags. Run: node scripts/stamp.mjs'); process.exit(1); }
   console.log(`${count} version tags, all current`);
 } else {
   writeFileSync(new URL('index.html', root), next);
+  writeFileSync(gamePage, gameNext);
   console.log(`${count} files tagged`);
 }

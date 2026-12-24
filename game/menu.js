@@ -29,7 +29,7 @@ export const buildMenu = ctx => {
   const { THREE, play } = ctx, save = play.save, hud = ctx.look.hud, doc = document;
   save.options ||= {}; save.mastery ||= {}; if (!Array.isArray(save.cars) || !save.cars.length) save.cars = [(ctx.car?.cars || []).find(c => GARAGE[c.id] === null)?.id || ctx.car?.cars?.[0]?.id || 'wagon'];
   const starter = () => (ctx.car?.cars || []).find(c => GARAGE[c.id] === null)?.id || ctx.car?.cars?.[0]?.id || 'wagon';
-  for (const [id, href] of [['dx-css', new URL('./menu.css', import.meta.url).href], ['dx-font', 'https://fonts.googleapis.com/css2?family=Lilita+One&family=Libre+Franklin:wght@400;600;800&display=swap']]) if (!doc.getElementById(id)) { const l = doc.createElement('link'); l.id = id; l.rel = 'stylesheet'; l.href = href; doc.head.append(l); }
+  for (const [id, href] of [['dx-css', new URL('./menu.css' + new URL(import.meta.url).search, import.meta.url).href], ['dx-font', 'https://fonts.googleapis.com/css2?family=Lilita+One&family=Libre+Franklin:wght@400;600;800&display=swap']]) if (!doc.getElementById(id)) { const l = doc.createElement('link'); l.id = id; l.rel = 'stylesheet'; l.href = href; doc.head.append(l); }
   const root = doc.createElement('div'); root.className = 'dx'; root.hidden = true;
   root.innerHTML = '<div class="dx-screen" role="dialog" aria-modal="true" aria-labelledby="dx-h" tabindex="-1"></div><p class="sr" role="status" aria-live="polite"></p>';
   doc.body.append(root);                                   // on the page, not in the game box, whose touch handling would swallow taps
@@ -41,6 +41,7 @@ export const buildMenu = ctx => {
   try { Object.defineProperty(ctx.look, 'reducedMotion', { get: calm, configurable: true }); } catch { /* the look keeps its own answer */ }
   const applyOptions = sound => {
     hud.el.classList.toggle('calm', calm());
+    if ((save.options.graphics || 'auto') !== ctx.look.quality.choice) ctx.look.quality.choose(save.options.graphics);
     if (save.options.view != null) ctx.car?.setView?.(save.options.view);
     if (sound && save.options.sound != null) { try { ctx.car?.setSound?.(!!save.options.sound); } catch { /* sound needs a tap first */ } }
     if (sound && ctx.music) { try { if (save.options.music != null) ctx.music.setOn?.(!!save.options.music); ctx.music.setVolume?.(save.options.musicVolume ?? .5); } catch { /* music needs a tap first */ } }
@@ -118,6 +119,7 @@ ${places(true, 'Drive')}
       return { title: 'Options', html: `<div class="dx-opts">
 <fieldset><legend>Engine and sound effects</legend><div class="row" role="radiogroup" aria-label="Engine and sound effects">${pick('sound', 'on', 'On', sound)}${pick('sound', 'off', 'Off', !sound)}</div>${slide('engineVolume', 'Engine and effects volume', o.engineVolume ?? .6)}</fieldset>
 ${ctx.music ? `<fieldset><legend>Music</legend><div class="row" role="radiogroup" aria-label="Music">${pick('music', 'on', 'On', musicOn())}${pick('music', 'off', 'Off', !musicOn())}</div>${slide('musicVolume', 'Music volume', o.musicVolume ?? .5)}</fieldset>` : ''}
+<fieldset><legend>Graphics</legend><p>Automatic lowers the detail when the game runs slowly. Low is the fastest.</p><div class="row" role="radiogroup" aria-label="Graphics">${pick('graphics', 'auto', 'Automatic', !o.graphics || o.graphics === 'auto')}${pick('graphics', 'low', 'Low', o.graphics === 'low')}${pick('graphics', 'high', 'High', o.graphics === 'high')}</div></fieldset>
 <fieldset><legend>Camera</legend><div class="row" role="radiogroup" aria-label="Camera">${pick('view', '0', 'Far', !o.view)}${pick('view', '1', 'Close', o.view === 1)}</div></fieldset>
 <fieldset><legend>Question arches in free roam</legend><p>How often an arch with a question pops up while you are just driving around.</p><div class="row" role="radiogroup" aria-label="Question arches in free roam">${pick('gates', 'often', 'Often', o.gates === 'often')}${pick('gates', 'normal', 'Now and then', !o.gates || o.gates === 'normal')}${pick('gates', 'rare', 'Rarely', o.gates === 'rare')}</div></fieldset>
 <fieldset><legend>Reduced motion</legend><p>Turns off camera shake, the speed zoom, speed lines, and the turning car in the garage.</p><div class="row" role="radiogroup" aria-label="Reduced motion">${pick('calm', 'auto', 'Follow my device', o.calm == null)}${pick('calm', 'on', 'On', o.calm === true)}${pick('calm', 'off', 'Off', o.calm === false)}</div></fieldset>

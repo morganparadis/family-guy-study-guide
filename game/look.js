@@ -19,6 +19,8 @@ const STEPS = [
   { ratio: 1, shadow: 1024, view: 400, reach: 48 },
   { ratio: .75, shadow: 1024, view: 300, reach: 42 },
   { ratio: .6, shadow: 512, view: 240, reach: 36 },
+  { ratio: .5, shadow: 0, view: 170, reach: 30 }, // no shadows from here down
+  { ratio: .4, shadow: 0, view: 110, reach: 30 },
 ];
 // Material recipe for each name. Anything not listed is a plain matte surface with its painted picture.
 const KIND = {
@@ -40,7 +42,8 @@ export const makeLook = ctx => {
   const motion = matchMedia('(prefers-reduced-motion: reduce)'), reduced = () => motion.matches, coarse = matchMedia('(pointer: coarse)').matches;
 
   // ---- renderer ----
-  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+  const software = !!ctx.software, FLOOR = STEPS.length - 1;
+  const renderer = new THREE.WebGLRenderer({ antialias: !software, powerPreference: 'high-performance' });
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.1; // leaves saturated colors alone, only tames the very brightest
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -49,13 +52,15 @@ export const makeLook = ctx => {
   const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
 
   // ---- quality ----
-  const quality = { level: -1, pixelRatio: 1, shadowSize: 2048, viewDistance: 620, shadowReach: 75, fps: 60, locked: false, capped: false,
+  const quality = { level: -1, pixelRatio: 1, shadowSize: 2048, viewDistance: 620, shadowReach: 75, fps: 60, locked: false, capped: false, software, choice: 'auto',
     get reducedMotion() { return reduced(); },
     set(level) { level = Math.max(0, Math.min(STEPS.length - 1, level | 0)); if (level === quality.level) return; const s = STEPS[level]; quality.level = level;
       quality.pixelRatio = Math.min(devicePixelRatio || 1, s.ratio); quality.viewDistance = s.view; quality.shadowReach = s.reach;
-      if (quality.shadowSize !== s.shadow || !sun.shadow.map) { quality.shadowSize = s.shadow; sun.shadow.mapSize.set(s.shadow, s.shadow); sun.shadow.map?.dispose(); sun.shadow.map = null; }
+      sun.castShadow = s.shadow > 0;
+      if (s.shadow && (quality.shadowSize !== s.shadow || !sun.shadow.map)) { quality.shadowSize = s.shadow; sun.shadow.mapSize.set(s.shadow, s.shadow); sun.shadow.map?.dispose(); sun.shadow.map = null; }
       const c = sun.shadow.camera; c.left = c.bottom = -s.reach; c.right = c.top = s.reach; c.updateProjectionMatrix();
-      scene.fog.near = s.view * .3; scene.fog.far = s.view * .97; size.w = 0; } };
+      scene.fog.near = s.view * .3; scene.fog.far = s.view * .97; size.w = 0; },
+    choose(v) { quality.choice = v === 'low' || v === 'high' ? v : 'auto'; slow = good = drops = acc = frames = 0; warm = 1; quality.capped = quality.locked = tried = done = false; quality.set(v === 'low' ? FLOOR - 1 : v === 'high' ? 0 : START); } };
 
   // ---- light ----
   const sunDir = new THREE.Vector3(.5, .78, .38).normalize();
@@ -198,19 +203,19 @@ export const makeLook = ctx => {
   };
 
   // Frame times decide the quality step. Hidden tabs and loading hitches are ignored.
-  // If two steps down make no difference, something else is holding the frame rate (a throttled tab, a 30 Hz screen, battery saver),
-  // so the picture goes back to where it started and stays there.
+  // Very slow frames count too: they are the ones that matter most. A bad spell skips steps instead of taking them one at a time.
+  // If two steps down make no difference on a mildly slow screen (a 30 Hz screen, battery saver), the picture goes back to where it started.
   let lastT = 0, acc = 0, frames = 0, slow = 0, good = 0, warm = 2.5, tried = false, sinceUp = 99, baseAvg = 0, baseLevel = 0, drops = 0, done = false;
   const limit = coarse ? 40 : 21.5;
   const measure = now => {
-    const ms = now - lastT; lastT = now; if (!(ms > 0) || ms > 120) return;
+    const ms = Math.min(1000, now - lastT), gap = now - lastT; lastT = now; if (!(ms > 0) || gap > 2500 || document.hidden) return;
     if (warm > 0) { warm -= ms / 1000; return; }
-    acc += ms; frames++; if (acc < 1500) return;
-    const avg = acc / frames; acc = frames = 0; quality.fps = Math.round(1000 / avg); sinceUp += 1.5; if (done) return;
-    if (avg > limit) { good = 0; if (++slow < 2) return; slow = 0;
-      if (drops >= 2 && avg > baseAvg * .9) { done = quality.locked = quality.capped = true; quality.set(baseLevel); return; }
-      if (quality.level >= STEPS.length - 1) return;
-      if (!drops) { baseAvg = avg; baseLevel = quality.level; } drops++; if (sinceUp < 12) quality.locked = true; quality.set(quality.level + 1); warm = 1; }
+    acc += ms; frames++; if (acc < 1500 || frames < 4) return;
+    const avg = acc / frames; acc = frames = 0; quality.fps = Math.round(1000 / avg); sinceUp += 1.5; if (done || quality.choice !== 'auto') return;
+    if (avg > limit) { good = 0; const bad = avg > 45; if (++slow < (bad ? 1 : 2)) return; slow = 0;
+      if (drops >= 2 && avg > baseAvg * .9 && avg < 42) { done = quality.locked = quality.capped = true; quality.set(baseLevel); return; }
+      if (quality.level >= FLOOR) return;
+      if (!drops) { baseAvg = avg; baseLevel = quality.level; } drops++; if (sinceUp < 12) quality.locked = true; quality.set(quality.level + (avg > 90 ? 3 : bad ? 2 : 1)); warm = .7; }
     else { slow = drops = 0; if (avg < limit * .82 && quality.level > 0 && !quality.locked && !tried && (good += 1.5) > 20) { tried = true; good = 0; sinceUp = 0; quality.set(quality.level - 1); warm = 1; } }
   };
 
@@ -223,7 +228,8 @@ export const makeLook = ctx => {
     renderer.render(scene, camera); measure(performance.now());
   };
 
-  quality.set(coarse ? (Math.min(innerWidth, innerHeight) < 600 ? 2 : 1) : (devicePixelRatio || 1) > 1.5 ? 1 : 0);
+  const START = software ? FLOOR : coarse ? (Math.min(innerWidth, innerHeight) < 600 ? 2 : 1) : (devicePixelRatio || 1) > 1.5 ? 1 : 0;
+  quality.set(START);
   update(0, null);
   return { renderer, sun, fill, sky, env, tex, mat, update, render, hud, quality, shadowNear, get reducedMotion() { return reduced(); }, names: Object.keys(P).concat(Object.keys(KIND).filter(n => !P[n])) };
 };
