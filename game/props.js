@@ -116,7 +116,9 @@ export const buildProps = ctx => {
   const bumps = [], smooth = t => t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t);
   const kicker = (u, v) => { const a = u < -6 ? 0 : u <= 0 ? (t => t * t * (1.5 - .5 * t))((u + 6) / 6) : 1 - smooth(u / 3.2); return 1.25 * a * (1 - smooth((Math.abs(v) - 1.5) / 1.3)); };
   const mound = (u, v) => 1.05 * (1 - smooth(Math.hypot(u, v) / 4.6));
-  const bumpAt = (x, z) => { let h = 0; for (let i = 0; i < bumps.length; i++) { const b = bumps[i], dx = x - b.x, dz = z - b.z; if (dx * dx + dz * dz > 64) continue; const e = b.f(dx * b.tx + dz * b.tz, dz * b.tx - dx * b.tz); if (e > h) h = e; } return h; };
+  // the big ramps: a painted deck 8 m long, a lip 2.1 m up, and dirt behind it that can be driven up the wrong way without a crash
+  const launch = (u, v) => { const a = u < -8 ? 0 : u <= 0 ? (t => t * t * (1.5 - .5 * t))((u + 8) / 8) : 1 - smooth(u / 4.5); return 2.1 * a * (1 - smooth((Math.abs(v) - 2.3) / 1.6)); };
+  const bumpAt = (x, z) => { let h = 0; for (let i = 0; i < bumps.length; i++) { const b = bumps[i], dx = x - b.x, dz = z - b.z; if (dx * dx + dz * dz > (b.r2 || 64)) continue; const e = b.f(dx * b.tx + dz * b.tz, dz * b.tx - dx * b.tz); if (e > h) h = e; } return h; };
   const heightAt = (x, z) => baseH(x, z) + bumpAt(x, z);
   if (world.heightAt) { try { world.heightAt = heightAt; } catch (e) { /* a frozen world keeps its own ground: the jumps are then only scenery */ } }
 
@@ -272,13 +274,29 @@ export const buildProps = ctx => {
     for (const p of props) if (Math.hypot(p.x - x, p.z - z) < 7) { ok = false; break; }
     if (ok) { bumps.push({ x, z, tx: 1, tz: 0, f: mound, kind: 'mound' }); made++; }
   } };
+  // 6. ramps on open ground close to a street, each with room to get up to speed and a clear place to come down
+  const ramps = [], rampJob = (B, want, tries, gap) => { const r = ctx.random(7331 + want), say = (a, b) => a + r() * (b - a); let made = 0;
+    for (let n = 0; n < tries && made < want; n++) {
+      const x = say(B.x0 + 45, B.x1 - 45), z = say(B.z0 + 45, B.z1 - 45), turn = say(0, 6.283); if (surf(x, z) !== 'grass' || Math.hypot(x - spawn.x, z - spawn.z) < 35 || ramps.some(b => Math.hypot(b.x - x, b.z - z) < gap) || bumps.some(b => Math.hypot(b.x - x, b.z - z) < 30)) continue;
+      const e = roadEdge(x, z); if (e < 10 || e > 60 || solids.near(x, z, 9).length) continue;
+      const by = lots.filter(l => Math.hypot(l.x - x, l.z - z) < 85);
+      for (let k = 0; k < 12; k++) { const a = turn + k * Math.PI / 6, tx = Math.sin(a), tz = Math.cos(a); let ok = true;
+        for (let u = -30; u <= 42 && ok; u += 3) for (const v of [-3, 0, 3]) { const px = x + tx * u - tz * v, pz = z + tz * u + tx * v, s = surf(px, pz); if (s === 'water' || (u > -10 && u < 6 && s !== 'grass') || city?.water?.(px + ORIGIN.x, pz + ORIGIN.z, 5)) { ok = false; break; } }
+        if (!ok || Math.abs(baseH(x - tx * 30, z - tz * 30) - baseH(x, z)) > 2 || baseH(x + tx * 36, z + tz * 36) - baseH(x, z) > 1.2) continue;
+        probe.x = x + tx * 6; probe.z = z + tz * 6; probe.hx = 3; probe.hz = 36; probe.rot = a;
+        if (by.some(l => sat(probe, { x: l.x, z: l.z, hx: (l.w || 20) / 2, hz: (l.d || 24) / 2, rot: l.rot || 0 }, .5))) continue;
+        if (solids.near(probe.x, probe.z, 37).some(b => !b.onHit && sat(probe, b, .5))) continue;
+        probe.hx = 4.6; probe.hz = 9; probe.x = x; probe.z = z; if (props.some(p => Math.hypot(p.x - x, p.z - z) < 14 && sat(probe, p.box, .3))) continue;
+        const b = { x, z, tx, tz, f: launch, kind: 'ramp', r2: 90 }; ramps.push(b); made++; break; } }
+    return made; };
   // the first neighborhood, all at once
   for (const r of homeRoads) roadJob(r); for (const r of homeRoads) stopJob(r); works(homeRoads, inH, 170, 1); for (const l of lots) lotJob(l); mounds(HB, 3, 1);
   // The rest of the town: its street works and jumps now (traffic and the coins need to know about them), everything else a little each frame,
   // nearest the car first and always well out of sight. Each piece of work has its own run of random numbers, so the town comes out the same whatever the order.
   const jobs = []; let cap = props.length;
   if (more) {
-    rnd = ctx.random(4243); allow = (x, z) => inB(x, z, -3) && !inH(x, z, -3); works(restRoads, inB, 1e9, 5); mounds(BX, 12, 8);
+    rnd = ctx.random(4243); allow = (x, z) => inB(x, z, -3) && !inH(x, z, -3); works(restRoads, inB, 1e9, 5); mounds(BX, 12, 8); rampJob({ x0: spawn.x - 330, x1: spawn.x + 330, z0: spawn.z - 330, z1: spawn.z + 330 }, 5, 40000, 90); rampJob(BX, 32, 60000, 170);
+    bumps.push(...ramps); for (const b of ramps) for (const v of [-3.6, 3.6]) put('drum', 'drum', b.x - b.tx * 9 - b.tz * v, b.z - b.tz * 9 + b.tx * v, 0, GRASS);
     const inside = (x, z) => inH(x, z, -25); let km = 0;
     for (const r of restRoads) { r.side ??= r.id & 1 ? 1 : -1; r.parts = [];
       for (let s0 = 0, k = 0; s0 < r.len; s0 += 150, k++) { const s1 = Math.min(r.len, s0 + 150), a = at(r, s0), m = at(r, (s0 + s1) / 2), b = at(r, s1); if (inside(a.x, a.z) && inside(m.x, m.z) && inside(b.x, b.z)) continue;
@@ -303,11 +321,11 @@ export const buildProps = ctx => {
   };
   // the ground of a jump, drawn from the same height function the car drives on
   const bumpShape = b => {
-    const P = [], N = [], U = [], I = [], P2 = [], N2 = [], U2 = [], I2 = [], y0 = baseH(b.x, b.z), kick = b.kind === 'kicker', u0 = kick ? -6.5 : -5, u1 = kick ? 3.5 : 5, v0 = kick ? -3 : -5, v1 = -v0, st = .5;
+    const P = [], N = [], U = [], I = [], P2 = [], N2 = [], U2 = [], I2 = [], y0 = baseH(b.x, b.z), big = b.kind === 'ramp', kick = big || b.kind === 'kicker', u0 = big ? -8.5 : kick ? -6.5 : -5, u1 = big ? 5 : kick ? 3.5 : 5, v0 = big ? -4 : kick ? -3 : -5, v1 = -v0, st = .5, dw = big ? 2.5 : 1.25, d0 = big ? -7.5 : -5.5, P3 = [], N3 = [], U3 = [], I3 = [];
     const yAt = (u, v) => { const x = b.x + u * b.tx - v * b.tz, z = b.z + u * b.tz + v * b.tx, e = b.f(u, v); return [x - b.x, baseH(x, z) + e - y0 + (e > .02 ? .03 : -.08), z - b.z]; };
     for (let u = u0; u < u1 - .01; u += st) for (let v = v0; v < v1 - .01; v += st) {
       if (b.f(u, v) + b.f(u + st, v) + b.f(u, v + st) + b.f(u + st, v + st) < .01) continue;
-      const deck = kick && u >= -5.5 && u < 0 && Math.abs(v + st / 2) < 1.25, p = deck ? P2 : P, nn = deck ? N2 : N, uu = deck ? U2 : U, ii = deck ? I2 : I, k = p.length / 3;
+      const deck = kick && u >= d0 && u < 0 && Math.abs(v + st / 2) < dw, red = deck && big && ((u + 20 + Math.abs(v + st / 2)) % 3) < 1.5, p = red ? P3 : deck ? P2 : P, nn = red ? N3 : deck ? N2 : N, uu = red ? U3 : deck ? U2 : U, ii = red ? I3 : deck ? I2 : I, k = p.length / 3;
       const a = yAt(u, v), c = yAt(u + st, v), d = yAt(u + st, v + st), e = yAt(u, v + st), lift = deck ? .05 : 0;
       const nx = (c[1] - a[1]) * -1, nz = (e[1] - a[1]) * -1, nl = Math.hypot(nx, st, nz); // slope of this cell
       for (const q of [a, c, d, e]) { p.push(q[0], q[1] + lift, q[2]); nn.push((nx * b.tx - nz * b.tz) / nl, st / nl, (nx * b.tz + nz * b.tx) / nl); }
@@ -315,8 +333,8 @@ export const buildProps = ctx => {
     }
     const geo = (p, n, u, i) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(u, 2)); g.setIndex(i); return g; };
     const out = new models.B().add(geo(P, N, U, I), { color: '#8a6747', tile: 'dirt' });
-    if (P2.length) { out.add(geo(P2, N2, U2, I2), { color: '#c79a62', tile: 'wood', flat: true });
-      for (const v of [-1.25, 1.25]) for (let u = -5.5; u < -.2; u += .5) { const a = yAt(u, v), c = yAt(u + .5, v), mx = (a[0] + c[0]) / 2, mz = (a[2] + c[2]) / 2; out.box(.56, .09, .09, { at: [mx, (a[1] + c[1]) / 2 + .06, mz], rot: [0, Math.atan2(-b.tz, b.tx), Math.atan2(c[1] - a[1], .5)], color: '#8a6238', tile: 'wood' }); } }
+    if (P2.length) { out.add(geo(P2, N2, U2, I2), { color: big ? '#ffd60a' : '#c79a62', tile: 'wood', flat: true }); if (P3.length) out.add(geo(P3, N3, U3, I3), { color: '#d2161e', tile: 'wood', flat: true });
+      for (const v of [-dw, dw]) for (let u = d0; u < -.2; u += .5) { const a = yAt(u, v), c = yAt(u + .5, v), mx = (a[0] + c[0]) / 2, mz = (a[2] + c[2]) / 2; out.box(.56, .09, .09, { at: [mx, (a[1] + c[1]) / 2 + .06, mz], rot: [0, Math.atan2(-b.tz, b.tx), Math.atan2(c[1] - a[1], .5)], color: '#8a6238', tile: 'wood' }); } }
     return out.done();
   };
 
@@ -470,7 +488,11 @@ export const buildProps = ctx => {
   // while the game is paused or a menu is up, nothing calls update: the rest of the town is then laid out on a timer instead
   let lastX = spawn.x, lastZ = spawn.z, lastT = -1e9;
   if (jobs.length && typeof setTimeout === 'function') { const idle = () => { if (!jobs.length || !group.parent) return; if (clock() - lastT > 200) moreTown(lastX, lastZ, 12); setTimeout(idle, 40); }; setTimeout(idle, 300); }
+  let air = null; api.burst = burst;
   api.update = (dt, state) => {
+    // time in the air pays, by how far the car flew
+    if (state?.airborne) { if (!air) air = { x: state.x, z: state.z, t: 0 }; air.t += dt; } else if (air) { const far = Math.hypot(state.x - air.x, state.z - air.z), t = air.t; air = null;
+      if (t > .65 && far > 8 && far < 120 && ctx.play?.earn) { const n = Math.min(40, Math.round(far * .6)) * (ctx.trivia?.multiplier ?? 1); ctx.play.earn(n, 'jump'); ctx.look?.hud?.message?.(`${far > 28 ? 'Huge jump' : 'Big air'}! ${Math.round(far * 3.281)} feet, +${Math.trunc(n)}`, 2000); ctx.play.emit('jump', { far, t }); } }
     time += dt; const cx = state?.x ?? 0, cy = (state?.y ?? 0) + .6, cz = state?.z ?? 0;
     if (jobs.length) { moreTown(cx, cz); lastX = cx; lastZ = cz; lastT = clock(); }
     for (let i = active.length - 1; i >= 0; i--) if (!stepProp(active[i], dt)) { active[i] = active[active.length - 1]; active.pop(); }
@@ -518,7 +540,7 @@ export const buildProps = ctx => {
       for (let i = down.length - 1; i >= 0; i--) { const p = down[i], ox = p.x - cx, oz = p.z - cz, d2 = ox * ox + oz * oz; if (!p.done || time - p.tDown < RESPAWN || d2 < FAR * FAR || (d2 < ahead2 && ox * fx + oz * fz > 0)) continue; bringBack(p); down[i] = down[down.length - 1]; down.pop(); } }
   };
   // for tests and tuning
-  api.debug = { props, wires, bumps, sites, counts, roads, mesh, models, pending: () => jobs.length, room: () => cap, TYPES, shape, SHAPES, pools: () => ({ bitsOn, coinsOn, active: active.length, down: down.length }), hit,
+  api.debug = { props, wires, bumps: bumps.filter(b => b.kind !== 'ramp'), ramps, sites, counts, roads, mesh, models, pending: () => jobs.length, room: () => cap, TYPES, shape, SHAPES, pools: () => ({ bitsOn, coinsOn, active: active.length, down: down.length }), hit,
     restore: () => { for (let i = down.length - 1; i >= 0; i--) { const p = down[i]; const k = active.indexOf(p); if (k >= 0) active.splice(k, 1); bringBack(p); } down.length = 0; } };
   return api;
 };

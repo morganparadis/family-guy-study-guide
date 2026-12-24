@@ -73,18 +73,18 @@ export const buildTrivia = ctx => {
   // a short chime, only when the player has turned the car's sound on
   let ac = null;
   const chime = good => { try { if (!ctx.car?.fx?.soundOn) return; ac ||= new (window.AudioContext || window.webkitAudioContext)(); const t = ac.currentTime;
-    (good ? [[660, 0], [880, .09], [1320, .18]] : [[330, 0], [262, .14]]).forEach(([f, d]) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = good ? 'triangle' : 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0, t + d); g.gain.linearRampToValueAtTime(.16, t + d + .02); g.gain.exponentialRampToValueAtTime(.001, t + d + .3); o.connect(g); g.connect(ac.destination); o.start(t + d); o.stop(t + d + .32); }); } catch (e) { /* no sound is fine */ } };
+    (good ? [[660, 0], [880, .09], [1320, .18]] : [[330, 0], [262, .14]]).forEach(([f, d]) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = good ? 'triangle' : 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0, t + d); g.gain.linearRampToValueAtTime(.07, t + d + .02); g.gain.exponentialRampToValueAtTime(.001, t + d + .3); o.connect(g); g.connect(ac.destination); o.start(t + d); o.stop(t + d + .32); }); } catch (e) { /* no sound is fine */ } };
 
   // ---- what is up now: one question at a time ----
   let job = null, queued = null, roam = 0, nextOffer = 7, probe = 0;
   const lost = t => ({ right: false, picked: -1, time: t || 0, coins: 0, streak, canceled: true });
-  const done = (j, result) => { if (job === j) job = null; if (j.pin) play.pins.delete('trivia'); j.resolve(result); if (queued && !job) { const n = queued; queued = null; n(); } };
+  const done = (j, result) => { if (job === j) job = null; play.pins.delete('gates'); play.gateRoute = null; j.resolve(result); if (queued && !job) { const n = queued; queued = null; n(); } };
   const startRead = (j, result, why) => { // the answer and the reason stay up until read; no timer runs meanwhile
     j.phase = 'read'; j.result = result; j.readAll = j.read = readTime(j.shown || j.q, j.shownPick ?? result.picked) * (result.skipped ? .75 : 1); result.note = noteOf(result);
     ui.banner.result(j.shown || j.q, { right: result.right, picked: j.shownPick ?? result.picked, note: result.note }, headOf(result, why)); if (!result.skipped) chime(result.right);
   };
   const endRead = j => { ui.banner.hide(); arches.lower(); done(j, j.result); };
-  const finish = (j, picked, why) => { const r = settle(j.q, picked, j.t, j.o); arches.mark(j.q.answer, picked); startRead(j, r, why); };
+  const finish = (j, picked, why) => { const r = settle(j.q, picked, j.t, j.o); arches.mark(j.q.answer, picked); play.pins.delete('gates'); play.gateRoute = null; startRead(j, r, why); };
   const dist = at => { const s = car()?.state; return s && at ? Math.hypot(at.x - s.x, at.z - s.z) : 0; };
 
   const askCard = (q, o, resolve, parent) => {
@@ -95,6 +95,9 @@ export const buildTrivia = ctx => {
       onPick: i => { result = settle(q, i, j.t + (performance.now() - t0) / 1000, o); chime(result.right); j.phase = 'read'; return { right: result.right, picked: i, note: noteOf(result), head: headOf(result, 'time') }; },
       onClose: () => { if (hold) c.freeze(false); done(j, result || lost(j.t)); } });
   };
+  // the way to the arches, for the map; returns how many meters it is by road
+  const wayTo = (j, at) => { j.wayT = 1.2; const s = car()?.state, g = ctx.traffic?.graph; play.gateRoute = null; if (!s || !at) return 0; const straight = Math.hypot(at.x - s.x, at.z - s.z); if (!g || straight < 25) return straight;
+    try { const r = g.route(s.x, s.z, at.x, at.z, { heading: s.heading }); if (r && r.length > 1) { play.gateRoute = r; return Math.min(straight * 3 + 60, Math.max(straight, g.length(r))); } } catch { /* the straight line will do */ } return straight; };
   const startGates = (q, o, resolve) => {
     const s = car()?.state, cards = save.options.cards === true || save.options.cards === 'on';
     const tooLong = q.q.length > 140 || q.options.some(x => String(x).length > 40); // a long one is asked on a card instead
@@ -106,8 +109,8 @@ export const buildTrivia = ctx => {
       if (!o.at || dist(o.at) < 16) return askCard(q, o, resolve);
       ui.banner.show(q, { title: o.title || 'Pop quiz', streak: streakText(), timed: j.left > 0, how: 'Drive to the marker to answer.' }); return;
     }
-    arches.raise(q, spot); j.far0 = dist(spot);
-    if (!o.at) { j.pin = true; play.pins.set('trivia', { x: spot.x, z: spot.z, color: '#ffd60a', shape: 'star', edge: true }); }
+    arches.raise(q, spot); j.far0 = dist(spot); const way = wayTo(j, spot); if (j.left) j.left = Math.max(j.left, 15 + way / 6); j.total = j.left; // time to read it, then to drive there at a gentle 13 mph
+    play.pins.set('gates', arches.pin());
     ui.banner.show(q, { title: o.title || 'Pop quiz', streak: streakText(), timed: j.left > 0 });
   };
   const drop = () => { // take down whatever is up, without an answer
@@ -131,11 +134,12 @@ export const buildTrivia = ctx => {
     if (j && j.phase === 'read') { if (j.mode !== 'card') { j.read -= dt; ui.banner.time(j.read / j.readAll); if (j.read <= 0) endRead(j); } }
     else if (j && j.mode === 'gates') {
       j.t += dt; const info = arches.info; ui.banner.far(info.dist, info.bearing);
-      if (j.left) { j.left -= dt; ui.banner.time(j.left / j.o.seconds); }
+      if (j.left) { j.left -= dt; ui.banner.time(j.left / j.total); }
+      if ((j.wayT -= dt) <= 0) wayTo(j, arches.spot);
       if (info.dist > j.last + .005 && info.dist > 50) j.away += dt; else j.away = Math.max(0, j.away - dt * 2); j.last = info.dist;
       if (hit) finish(j, hit.picked, 'around');
       else if (j.left < 0 || (j.o.seconds > 0 && j.left <= 0)) finish(j, -1, 'time');
-      else if (info.dist > Math.max(j.far0, 60) + (j.o.at ? 150 : 45) || (!j.o.at && j.away > 6)) finish(j, -1, 'left');
+      else if (info.dist > Math.max(j.far0, 60) + (j.o.at ? 150 : 130) || (!j.o.at && j.away > 14)) finish(j, -1, 'left');
     } else if (j && j.mode === 'walk') {
       j.t += dt; const d = dist(j.o.at); ui.banner.far(d, Math.atan2(j.o.at.x - s.x, j.o.at.z - s.z) - (s.heading || 0));
       if (j.left) { j.left -= dt; ui.banner.time(j.left / j.o.seconds); if (j.left <= 0) { j.mode = 'gates'; return finish(j, -1, 'time'); } }

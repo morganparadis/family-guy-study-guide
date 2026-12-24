@@ -5,7 +5,7 @@
 
 // One voice per car. cyl = cylinders, idle/red = rpm range, res = [Hz, Q, gain] exhaust resonances.
 export const VOICES = {
-  wagon:  { cyl: 6, idle: 720, red: 5400, gears: 5, res: [[92, 3, 1], [190, 3, 0.65], [410, 2.5, 0.28]], sub: 0.6, noise: 0.08, noiseHz: 600, jitter: 0.04, uneven: 0.08, burble: 0.25, level: 1 },
+  wagon:  { cyl: 6, idle: 640, red: 4200, gears: 5, res: [[84, 2, 1], [168, 2, 0.5], [340, 1.8, 0.16]], sub: 0.8, noise: 0.05, noiseHz: 480, jitter: 0.02, uneven: 0.06, burble: 0.1, level: 1 },
   hatch:  { cyl: 4, idle: 850, red: 6000, gears: 5, res: [[105, 3, 1], [215, 3.5, 0.7], [470, 3, 0.32]], sub: 0.5, noise: 0.1, noiseHz: 700, jitter: 0.05, uneven: 0.12, burble: 0.3, level: 1 },
   pickup: { cyl: 6, idle: 650, red: 4800, gears: 4, res: [[78, 3.5, 1], [160, 3, 0.75], [350, 2.5, 0.3]], sub: 0.8, noise: 0.14, noiseHz: 520, jitter: 0.07, uneven: 0.2, burble: 0.4, level: 1.05 },
   city:   { cyl: 2, idle: 1150, red: 7000, gears: 4, res: [[135, 4, 1], [290, 3.5, 0.6], [640, 3, 0.26]], sub: 0.25, noise: 0.07, noiseHz: 900, jitter: 0.06, uneven: 0.22, burble: 0.35, level: 0.9 },
@@ -14,6 +14,7 @@ export const VOICES = {
   van:    { cyl: 4, idle: 760, red: 3900, gears: 5, res: [[84, 4, 1], [172, 3.5, 0.7], [380, 3, 0.3]], sub: 0.7, noise: 0.1, noiseHz: 560, jitter: 0.03, uneven: 0.1, burble: 0.15, clatter: 0.22, level: 1.05 },
   couch:  { electric: true, idle: 1200, red: 9000, gears: 1, noise: 0.05, level: 0.7 },
 };
+export const ENGINE_VOLUME = 0.4;
 const BANDS = 4;
 export const bandRpm = (v, i) => v.idle * Math.pow(v.red / v.idle, i / (BANDS - 1));
 
@@ -90,16 +91,16 @@ export const makeRevs = () => {
       want = v.idle + span * Math.min(1.04, frac);
       if (thr > 0.1 && r.gear === 0) want = Math.max(want, v.idle + span * 0.22 * thr);            // clutch slip pulling away
       if (r.shift <= 0) {
-        if (r.gear < v.gears - 1 && frac > 0.66 + 0.26 * thr) { r.gear++; r.shift = 0.24; }
+        if (r.gear < v.gears - 1 && frac > 0.66 + 0.26 * thr) { r.gear++; r.shift = 0.3; }
         else if (r.gear > 0 && speed < top(r.gear - 1) * (0.42 + 0.3 * thr)) { r.gear--; r.shift = 0.14; }
       }
-      if (r.shift > 0) { r.shift -= dt; load = 0; }
+      if (r.shift > 0) { r.shift -= dt; load *= 0.45; }                                       // ease off for the change, not cut out
     }
     if ((s.airborne || s.wheelspin > 0.25) && thr > 0.2) want = Math.max(want, v.idle + span * (0.55 + 0.4 * thr));
-    const up = span * (2.2 + 1.5 * thr), down = span * 2.6;
+    const up = span * (1.2 + 0.9 * thr), down = span * 1.3;
     r.rpm += Math.max(-down * dt, Math.min(up * dt, want - r.rpm));
     r.rpm = Math.max(v.idle * (v.gears <= 1 ? 0.5 : 0.96), Math.min(v.red * 1.04, r.rpm));
-    r.load += (load - r.load) * Math.min(1, dt * 14);
+    r.load += (load - r.load) * Math.min(1, dt * 7);
     return r;
   };
   return r;
@@ -162,25 +163,25 @@ export const buildGraph = (ac, opts = {}) => {
   };
 
   // Call every frame. s = physics state, slide 0..1, quiet = paused, volume = the player's engine volume 0..1.
-  const update = (dt, s, slide, quiet, volume = 0.6) => {
+  const update = (dt, s, slide, quiet, volume = ENGINE_VOLUME) => {
     const t = now(), v = voice; if (!v || !bank) return;
     revs.step(dt, v, vmax, s);
-    const x = Math.max(0, Math.min(BANDS - 1, (BANDS - 1) * Math.log(Math.max(revs.rpm, v.idle) / v.idle) / Math.log(v.red / v.idle))), lo = Math.min(BANDS - 2, Math.floor(x)), f = x - lo, load = revs.load;
+    const x = Math.max(0, Math.min(BANDS - 1, (BANDS - 1) * Math.log(Math.max(revs.rpm, v.idle) / v.idle) / Math.log(v.red / v.idle))), lo = Math.min(BANDS - 2, Math.floor(x)), f = Math.max(0, Math.min(1, (x - lo - 0.3) / 0.4)), load = revs.load;
     for (const b of bank.list) {
       const wBand = b.i === lo ? Math.cos(f * Math.PI / 2) : b.i === lo + 1 ? Math.sin(f * Math.PI / 2) : 0, wLoad = b.load ? Math.sqrt(load) : Math.sqrt(1 - load);
       b.g.gain.setTargetAtTime(wBand * wLoad, t, 0.03);
       b.src.playbackRate.setTargetAtTime(Math.max(0.4, Math.min(2.2, revs.rpm / bandRpm(v, b.i))), t, 0.03);
     }
     const rev = (revs.rpm - v.idle) / (v.red - v.idle);
-    tone.frequency.setTargetAtTime(520 + 1500 * rev + 1300 * load, t, 0.06);
-    let lvl = 0.62 + 0.38 * load; if (v.electric) lvl *= Math.min(1, 0.12 + Math.abs(s.forward || 0) / 6 + load * 0.5);
+    tone.frequency.setTargetAtTime(360 + 650 * rev + 480 * load, t, 0.12);
+    let lvl = 0.3 + 0.16 * rev + 0.3 * load; if (v.electric) lvl *= Math.min(1, 0.12 + Math.abs(s.forward || 0) / 6 + load * 0.5);
     body.gain.setTargetAtTime(quiet ? 0 : lvl, t, 0.07);
     engine.gain.setTargetAtTime(Math.max(0, Math.min(1, volume)), t, 0.1);
     // tires
     const soft = s.surface === 'grass' || s.surface === 'dirt', sp = s.speed || 0, sk = quiet || s.airborne || soft ? 0 : Math.min(1, slide);
     wob += dt; const bend = 1 + 0.05 * Math.sin(wob * 5.1) + 0.03 * Math.sin(wob * 13.7) + Math.min(0.25, sp * 0.007);
     sq1.b.frequency.setTargetAtTime(780 * bend, t, 0.06); sq2.b.frequency.setTargetAtTime(1180 * bend, t, 0.06);
-    sq1.g.gain.setTargetAtTime(sk * 0.9, t, 0.07); sq2.g.gain.setTargetAtTime(sk * sk * 0.5, t, 0.07); hiss.g.gain.setTargetAtTime(sk * 0.12, t, 0.07);
+    sq1.g.gain.setTargetAtTime(sk * 0.32, t, 0.1); sq2.g.gain.setTargetAtTime(sk * sk * 0.16, t, 0.1); hiss.g.gain.setTargetAtTime(sk * 0.12, t, 0.07);
     rumble.g.gain.setTargetAtTime(quiet || s.airborne || !soft ? 0 : Math.min(0.5, sp * 0.03), t, 0.1);
   };
   return { ac, master, engine, fxBus, setVoice, update, thump, smash, revs };
@@ -202,7 +203,7 @@ export const makeAudio = (ctx) => {
     try { ctx.play && ctx.play.emit && ctx.play.emit('sound', { on }); } catch (e) { /* nobody listening */ }
     return on;
   };
-  const volume = () => { const o = ctx.play && ctx.play.save && ctx.play.save.options, v = o ? o.engineVolume : undefined; return typeof v === 'number' && v === v ? Math.max(0, Math.min(1, v)) : 0.6; };
+  const volume = () => { const o = ctx.play && ctx.play.save && ctx.play.save.options, v = o ? o.engineVolume : undefined; return typeof v === 'number' && v === v ? Math.max(0, Math.min(1, v)) : ENGINE_VOLUME; };
   if (ctx.play && ctx.play.on) ctx.play.on('smash', e => { if (graph && on) graph.smash(e && e.coins > 20 ? 1.3 : 1); });
   return {
     setOn, get on() { return on; },

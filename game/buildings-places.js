@@ -173,7 +173,7 @@ export const makePlaces = (k, p, atlas, sheet, figure) => {
   };
   // Window with a half-round top, for the church. x is its center, y its sill.
   const archTop = (x, yt, r, tc, c = .13) => { const N = 7, arc = (rad, z) => Array.from({ length: N + 1 }, (_, i) => { const a = Math.PI * i / N; return [x + Math.cos(a) * rad, yt + Math.sin(a) * rad, z]; }), O = arc(r + c, .1), W0 = arc(r + c, 0);
-    poly('trim', O, tc); poly('trim', arc(r, .105), '#4f86bd'); box('trim', x - .03, yt, .1, x + .03, yt + r, .12, tc, NZ | NY); box('trim', x - r, yt - .03, .1, x + r, yt + .04, .125, tc, NZ);
+    poly('trim', O, tc); poly('trim', arc(r, .12), '#4f86bd'); box('trim', x - .03, yt, .1, x + .03, yt + r, .145, tc, NZ | NY); box('trim', x - r, yt - .03, .1, x + r, yt + .04, .16, tc, NZ);
     for (let i = 0; i < N; i++) polyO('trim', [W0[i], W0[i + 1], O[i + 1], O[i]], tc, [x, yt, .05]); };
   const arched = (x, y, w, h, tc = '#ffffff') => { const c = .13, x0 = x - w / 2, x1 = x + w / 2, yt = y + h;
     panel('window' + S.win, x0, y, x1, yt, .03); box('trim', x0 - c, y, 0, x0, yt, .1, tc, NZ | SIDES); box('trim', x1, y, 0, x1 + c, yt, .1, tc, NZ | SIDES); box('trim', x0 - c - .05, y - .12, 0, x1 + c + .05, y, .18, tc, NZ); archTop(x, yt, w / 2, tc); };
@@ -184,12 +184,12 @@ export const makePlaces = (k, p, atlas, sheet, figure) => {
     body(-tw, tw, tb, tz, th, { frieze: true }); ring(-tw, tw, tb, tz, 5.9, 6.1, .05, P.trim); ring(-tw, tw, tb, tz, th, by, .22, P.trim);
     box('siding', -bw, by, zc - bw, bw, by + bh, zc + bw, P.wall, SIDES); ring(-bw, bw, zc - bw, zc + bw, by + bh - .2, by + bh + .1, .18, P.trim);
     for (const [x, z] of [[-bw, zc - bw], [bw, zc - bw], [-bw, zc + bw], [bw, zc + bw]]) box('trim', x - .1, by, z - .1, x + .1, by + bh - .2, z + .1, P.trim, SIDES);
-    const louver = () => { box('trim', -.62, by + .4, 0, .62, by + 2.05, .05, P.trim, NZ); panel('decal', -.5, by + .52, .5, by + 1.93, .055, null, atlas.vent); };
+    const louver = () => { box('trim', -.62, by + .4, 0, .62, by + 2.05, .05, P.trim, NZ); panel('decal', -.5, by + .52, .5, by + 1.93, .075, null, atlas.vent); };
     front(zc + bw, louver); back(zc - bw, louver); right(bw, louver, zc); left(-bw, louver, zc);
     spire(-bw, bw, zc - bw, zc + bw, by + bh + .1, 6.2, .2, P.roof); beam('trim', [0, by + bh + 6.1, zc], [0, by + bh + 7, zc], .07, '#3a3632'); blob('trim', 0, by + bh + 7.05, zc, .16, .16, .16, '#d7b23c', 5, 4);
     front(tz, () => { for (const s of [-1, 1]) panel('door' + (s < 0 ? 0 : 0), s < 0 ? -.82 : 0, 0, s < 0 ? 0 : .82, 2.4, .03); for (const x of [-.98, .82]) box('trim', x, 0, 0, x + .16, 2.4, .11, P.trim, NZ | SIDES); box('trim', -.03, 0, .03, .03, 2.4, .06, P.trim, NZ);
       archTop(0, 2.4, .82, P.trim, .16); lamp(-1.3, 1.75); lamp(1.3, 1.75); box('concrete', -1, -.06, 0, 1, 0, .2, '#b9b4aa', NZ | NY);
-      const disc = (r, z) => Array.from({ length: 10 }, (_, i) => [Math.cos(i * Math.PI / 5) * r, 7.6 + Math.sin(i * Math.PI / 5) * r, z]); poly('trim', disc(.72, .05), P.trim); poly('trim', disc(.54, .055), '#4f86bd'); box('trim', -.03, 7.06, .055, .03, 8.14, .07, P.trim, NZ); box('trim', -.54, 7.57, .055, .54, 7.63, .07, P.trim, NZ);
+      const disc = (r, z) => Array.from({ length: 10 }, (_, i) => [Math.cos(i * Math.PI / 5) * r, 7.6 + Math.sin(i * Math.PI / 5) * r, z]); poly('trim', disc(.72, .05), P.trim); poly('trim', disc(.54, .07), '#4f86bd'); box('trim', -.03, 7.06, .055, .03, 8.14, .095, P.trim, NZ); box('trim', -.54, 7.57, .055, .54, 7.63, .11, P.trim, NZ);
       const d2 = disc(.72, 0), d1 = disc(.72, .05); for (let i = 0; i < 10; i++) polyO('trim', [d2[i], d2[(i + 1) % 10], d1[(i + 1) % 10], d1[i]], P.trim, [0, 7.6, .02]); arched(0, 3.9, .8, 1.5); });
     right(tw, () => arched(0, 3.9, .7, 1.5), zc + .5); left(-tw, () => arched(0, 3.9, .7, 1.5), zc + .5);
     front(0, () => { arched(-3.4, 1.3, .95, 2.4); arched(3.4, 1.3, .95, 2.4); });

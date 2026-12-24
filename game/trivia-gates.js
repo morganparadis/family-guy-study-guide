@@ -36,6 +36,7 @@ export const makeGates = (ctx, { calm = () => false } = {}) => {
     g.setAttribute('position', new THREE.Float32BufferAttribute([w, y0, -z, -w, y0, -z, -w, y1, -z, w, y1, -z, -w, y0, z, w, y0, z, w, y1, z, -w, y1, z], 3));
     g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1], 2)); g.setIndex([0, 1, 2, 0, 2, 3, 4, 5, 6, 4, 6, 7]); return g; };
   const frameMat = new THREE.MeshLambertMaterial({ vertexColors: true });
+  const BEAMGEO = new THREE.CylinderGeometry(.75, .75, 54, 10, 1, true);
   const lanes = COLORS.map(([letter, hex, ink], i) => {
     const g = new THREE.Group(), canvas = document.createElement('canvas'); canvas.width = 512; canvas.height = 320;
     const tex = new THREE.CanvasTexture(canvas); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = maxAniso;
@@ -45,7 +46,9 @@ export const makeGates = (ctx, { calm = () => false } = {}) => {
     const strip = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: hex, transparent: true, opacity: .5, depthWrite: false, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }));
     strip.geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array((SEG + 1) * 6), 3)); const ix = []; for (let k = 0; k < SEG; k++) ix.push(k * 2, k * 2 + 1, k * 2 + 2, k * 2 + 1, k * 2 + 3, k * 2 + 2); strip.geometry.setIndex(ix); strip.frustumCulled = false; strip.renderOrder = 2;
     g.add(frame, sign, curtain); group.add(g, strip);
-    return { i, letter, hex, ink, g, frame, sign, curtain, strip, canvas, tex, width: 0, text: '', rise: 0, wob: 0 };
+    // a tall column of the answer's color, so the arches can be found from streets away; it fades out close up
+    const beam = new THREE.Mesh(BEAMGEO, new THREE.MeshBasicMaterial({ color: hex, transparent: true, opacity: .5, side: THREE.DoubleSide, depthWrite: false, fog: false, toneMapped: false })); beam.position.y = CLEAR + SIGN + 27; beam.castShadow = beam.receiveShadow = false; g.add(beam);
+    return { i, letter, hex, ink, beam, g, frame, sign, curtain, strip, canvas, tex, width: 0, text: '', rise: 0, wob: 0 };
   });
   // the sign: a big letter in a white disc, then the answer as large as it fits
   const paint = (L, text) => {
@@ -93,7 +96,7 @@ export const makeGates = (ctx, { calm = () => false } = {}) => {
     let best = null; const clears = !!ctx.traffic;       // traffic.js moves parked cars out of trivia.zones
     const consider = (road, s, dir, cost, run = 44) => { const c = okAt(road, s, dir, n, run); if (!c || (c.blocked && !clears)) return false; c.cost = cost + c.blocked * 40; if (!best || c.cost < best.cost) best = c; return !c.blocked; };
     const hx = Math.sin(car.heading || 0), hz = Math.cos(car.heading || 0), v = Math.abs(car.speed || 0);
-    const want = Math.max(58, Math.min(330, 42 + v * 6.5)), least = Math.max(36, v * 4.5); // about 7 seconds to read and pick a lane, whatever the speed, and never under 4.5
+    const want = Math.max(120, Math.min(480, 70 + v * 12)), least = Math.max(65, v * 9); // about 14 seconds to read and pick a lane without slowing down, whatever the speed, and never under 9
     const sweep = (cx, cz, lo, hi, score) => { for (const road of net.roads) for (let s = 14; s < road.len - 14; s += 10) { const p = net.at(road, s), dx = p.x - cx, dz = p.z - cz, d = Math.hypot(dx, dz); if (d < lo || d > hi) continue; const ax = p.x - car.x, az = p.z - car.z; consider(road, s, p.tx * ax + p.tz * az >= 0 ? 1 : -1, score(d, dx, dz)); } };
     if (at) {
       const hit = net.nearest(at.x, at.z);
@@ -146,6 +149,8 @@ export const makeGates = (ctx, { calm = () => false } = {}) => {
     if (pick === answer && pick >= 0) { const L = lanes[pick], d = flipped ? -10 : 10; burst(L.g.position.x + spot.fx * d, L.g.position.y + 1, L.g.position.z + spot.fz * d); } // the confetti goes off just past the arch, where the driver is looking
     for (let i = 0; i < n; i++) { const L = lanes[i]; L.strip.visible = false; L.wob = i === pick && pick !== answer ? 1 : 0; if (i !== answer) { L.sign.material.color.setScalar(.45); L.curtain.material.opacity = .06; } else L.curtain.material.opacity = .45; }
   };
+  // what the minimap draws: the colors in a row across the street, from the (lx, lz) side to the other
+  const pin = () => spot && { x: spot.x, z: spot.z, lx: spot.fz, lz: -spot.fx, colors: Array.from({ length: n }, (_, k) => lanes[flipped ? n - 1 - k : k].hex), shape: 'gates', edge: true };
   const lower = () => { if (state !== 'off') { state = 'down'; clock = 0; zones.length = 0; } };
   const hideNow = () => { state = 'off'; group.visible = false; zones.length = 0; spot = null; };
 
@@ -162,6 +167,7 @@ export const makeGates = (ctx, { calm = () => false } = {}) => {
     if (state === 'down') { if (clock > (still ? .02 : .5)) hideNow(); return null; }
     const dx = car.x - spot.x, dz = car.z - spot.z, along = dx * spot.fx + dz * spot.fz, lat = dx * spot.fz - dz * spot.fx; // lat grows to the left of the first driver
     info.dist = Math.hypot(dx, dz); info.along = along;
+    { const o = state === 'up' ? Math.max(0, Math.min(1, (info.dist - 22) / 40)) * .55 : 0; for (let i = 0; i < n; i++) { const b = lanes[i].beam; b.visible = o > .01; b.material.opacity = o; } }
     { const h = car.heading || 0, bx = -dx, bz = -dz, f = bx * Math.sin(h) + bz * Math.cos(h), r = bz * Math.sin(h) - bx * Math.cos(h); info.bearing = Math.atan2(-r, f); }
     let hit = null;
     if (state === 'up') {
@@ -175,5 +181,5 @@ export const makeGates = (ctx, { calm = () => false } = {}) => {
     prevAlong = along; prevLat = lat; prevX = car.x; prevZ = car.z;
     return hit;
   };
-  return { group, find, raise, mark, lower, hideNow, update, zones, info, get active() { return state === 'up'; }, get standing() { return state !== 'off'; }, get spot() { return spot; }, lanes };
+  return { group, find, raise, pin, mark, lower, hideNow, update, zones, info, get active() { return state === 'up'; }, get standing() { return state !== 'off'; }, get spot() { return spot; }, lanes };
 };

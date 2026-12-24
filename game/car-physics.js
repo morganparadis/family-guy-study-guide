@@ -53,8 +53,12 @@ export const circleBox = (cx, cz, r, b) => {
   return hit;
 };
 
-export const makePhysics = ({ heightAt, surfaceAt, solids, spawn, spec }) => {
-  let P = { ...SPEC, ...spec }, K = 34 * P.spring, DAMP = 2.9 * Math.sqrt(P.spring), SAG = G / (4 * K);
+// Every car turns in this much harder than its own numbers say, so a street corner can be taken without crawling.
+const tune = s => ({ ...s, grip: s.grip * 1.6, yawResp: s.yawResp * 1.35, steerMax: Math.min(0.78, s.steerMax * 1.15), roll: s.roll * 0.63 });
+
+// lane(x, z, heading) may return a better { x, z, heading } to come back to after a reset: the right-hand lane, facing along it.
+export const makePhysics = ({ heightAt, surfaceAt, solids, spawn, spec, lane }) => {
+  let P = tune({ ...SPEC, ...spec }), K = 34 * P.spring, DAMP = 2.9 * Math.sqrt(P.spring), SAG = G / (4 * K);
   const corner = [[0, 0], [0, 0], [0, 0], [0, 0]];   // [toward right, toward front]: FL FR RL RR (right = +)
   const fit = () => { const hw = P.track / 2, hl = P.wheelbase / 2; [[-hw, hl], [hw, hl], [-hw, -hl], [hw, -hl]].forEach((c, i) => { corner[i][0] = c[0]; corner[i][1] = c[1]; }); K = 34 * P.spring; DAMP = 2.9 * Math.sqrt(P.spring); SAG = G / (4 * K); };
   fit();
@@ -118,6 +122,8 @@ export const makePhysics = ({ heightAt, surfaceAt, solids, spawn, spec }) => {
       }
     }
     if (!best) best = spawn ? [spawn.x, spawn.z, spawn.heading || 0] : [0, 0, 0];
+    const l = !toSpawn && lane ? lane(best[0], best[1], best[2]) : null;
+    if (l && Math.hypot(l.x - best[0], l.z - best[1]) < 16 && !blocked(l.x, l.z, l.heading)) best = [l.x, l.z, l.heading];
     place(best[0], best[1], best[2]);
     s.resets++;
     events.push({ type: 'reset', x: s.x, z: s.z });
@@ -216,13 +222,14 @@ export const makePhysics = ({ heightAt, surfaceAt, solids, spawn, spec }) => {
 
     // --- steering: quick, and it tightens as the car slows ---
     const speed0 = Math.hypot(vf, vl);
-    const rate = (Math.abs(want) > Math.abs(s.steer) || want * s.steer < 0) ? 5.5 : 8;
+    const dr = !!inp.drift && !hb && speed0 > 5 && vf > 0 && !air;      // drift held: the tail steps out, the engine keeps pulling
+    const rate = (Math.abs(want) > Math.abs(s.steer) || want * s.steer < 0) ? 7.5 : 10;
     s.steer += clamp(want - s.steer, -rate * dt, rate * dt);
     const av = Math.abs(vf);
     let lock = Math.min(P.steerMax, Math.atan(P.wheelbase * P.grip * 0.96 * Math.sqrt(sfGrip) / Math.max(1, av * av)));
     lock = Math.min(P.steerMax, lock * (1 + 1.6 * (1 - gripF)) + 0.05 * (1 - gripF));   // a sliding car turns in harder
     s.lock = lock;
-    let yawT = -vf * Math.tan(s.steer * lock) / P.wheelbase;
+    let yawT = -vf * Math.tan(s.steer * lock) / P.wheelbase * (dr ? 1.25 : 1);
     const slip = Math.atan2(vl, Math.max(2, av));
     s.slip = speed0 > 2 ? slip : 0;
     // in a slide, ease the nose back toward the way the car is going when the player lets go of the wheel
@@ -247,7 +254,7 @@ export const makePhysics = ({ heightAt, surfaceAt, solids, spawn, spec }) => {
     } else slideT = 0;
 
     // --- grip ---
-    const gripGoal = hb ? P.slideGrip : (s.drifting && thr > 0.3 && Math.abs(want) > 0.3 ? P.powerGrip : 1);
+    const gripGoal = hb ? P.slideGrip : dr && (Math.abs(want) > 0.15 || s.drifting) ? Math.min(0.62, P.slideGrip * 1.2) : (s.drifting && thr > 0.3 && Math.abs(want) > 0.3 ? P.powerGrip : 1);
     gripF += clamp(gripGoal - gripF, -9 * dt, 3.2 * dt);
     let grip = P.grip * sfGrip * gripF * trac;
     if (Math.abs(slip) > 0.9) grip *= 1 + 3 * (Math.abs(slip) - 0.9);
@@ -289,7 +296,7 @@ export const makePhysics = ({ heightAt, surfaceAt, solids, spawn, spec }) => {
     const scrub = clamp(-vl, -grip * dt, grip * dt), before2 = Math.hypot(vf, vl);
     vl += scrub;
     // a slide keeps most of its speed (the tires turn the car's path, they do not just rub speed away)
-    if (!s.braking && vf > 1) vf += (before2 - Math.hypot(vf, vl)) * 0.75;
+    if (!s.braking && vf > 1) vf += (before2 - Math.hypot(vf, vl)) * (dr ? 0.9 : 0.75);
     const aLat = scrub / dt;                       // toward the right
     // a spinning rear end on throttle pushes the car along its nose when sliding
     s.vx = fx * vf + rx * vl; s.vz = fz * vf + rz * vl;
@@ -354,7 +361,7 @@ export const makePhysics = ({ heightAt, surfaceAt, solids, spawn, spec }) => {
   if (spawn) place(spawn.x, spawn.z, spawn.heading || 0); else place(0, 0, 0);
   if (spawn && blocked(s.x, s.z, s.heading)) { reset(); s.resets = 0; events.length = 0; }
   // Change to another car's numbers without moving it.
-  const setSpec = (next) => { P = { ...SPEC, ...next }; fit(); s.y += 0.04; gripF = 1; };
+  const setSpec = (next) => { P = tune({ ...SPEC, ...next }); fit(); s.y += 0.04; gripF = 1; };
   return { s, step, reset, place, events, corner, setSpec, get spec() { return P; } };
 };
 

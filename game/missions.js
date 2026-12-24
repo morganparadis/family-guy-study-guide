@@ -44,6 +44,8 @@ export const buildMissions = ctx => {
     const way = (best.x - from.x) * best.tx + (best.z - from.z) * best.tz >= 0 ? 1 : -1;
     return { x: best.x, z: best.z, heading: Math.atan2(best.tx * way, best.tz * way), c: best };
   };
+  // how far off a question should stand so it can be read without slowing down, whatever the speed
+  const reading = (least, secs) => Math.max(least, Math.min(380, 40 + Math.abs(car.speed || 0) * secs));
   // n street points between near and wide meters away, as far from each other as they can be
   const spread = (n, near, wide, from = car, easy = false) => { // easy: only ends a van can drive to without doubling back
     let pool = cands.filter(c => { const d = far(c, from); return d > near && d < wide; }); const out = [], g = graph();
@@ -167,7 +169,7 @@ export const buildMissions = ctx => {
 
   const MODES = {
     async gates(r, round) {
-      const q = need(r, { level: round.level, short: true }), at = ahead(r.m.drone ? 85 : 70, r.m.drone ? 110 : 60);
+      const q = need(r, { level: round.level, short: true }), at = ahead(reading(110, 11), r.m.drone ? 110 : 60);
       H.step(TEXT.pickGate);
       return arch(r, q, at, Math.round(22 + far(at, car) / 7));
     },
@@ -197,7 +199,7 @@ export const buildMissions = ctx => {
     },
 
     async smash(r, round) {
-      const q = need(r, { level: round.level, short: true }), at = ahead(62, 48), c = at.c, way = Math.cos(at.heading) * c.tz + Math.sin(at.heading) * c.tx >= 0 ? 1 : -1, n = q.options.length;
+      const q = need(r, { level: round.level, short: true }), at = ahead(reading(75, 8), 48), c = at.c, way = Math.cos(at.heading) * c.tz + Math.sin(at.heading) * c.tx >= 0 ? 1 : -1, n = q.options.length;
       const wide = Math.min(c.hw + 1.5, 9), lanes = (n > 3 ? [-.75, -.25, .25, .75] : n > 2 ? [-.56, 0, .56] : [-.4, .4]).sort(() => rnd() - .5), signs = [];
       for (let i = 0; i < n; i++) { // each sign has its own strip of the street, one every 13 meters, so none hides another
         const p = net.at(c.road, Math.max(6, Math.min(c.road.len - 6, c.s + way * i * 13))), off = lanes[i] * wide;

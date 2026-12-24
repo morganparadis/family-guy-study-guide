@@ -56,7 +56,7 @@ export const makeSynth = ac => {
 
   // ---- plucked string (Karplus-Strong): a burst of noise goes round a delay the length of one wave, losing a little each lap ----
   const strings = new Map();
-  const STRING = { gtr: { secs: 1.8, bright: .75, pick: .13, t60: [2.6, 1.3], sub: 0 }, bass: { secs: 1.3, bright: .2, pick: .28, t60: [1.5, 1], sub: .55 } };
+  const STRING = { gtr: { secs: 1.8, bright: .75, pick: .13, t60: [2.6, 1.3], sub: 0 }, bass: { secs: 1.1, bright: .38, pick: .22, t60: [1, .7], sub: .12 } };
   const pluck = (kind, m) => {
     const key = kind + m; let got = strings.get(key); if (got) return got;
     const S = STRING[kind], f = hz(m), k = Math.min(1, Math.max(0, (m - 40) / 48)), s = .5 - .3 * k;   // high strings lose less brightness per lap
@@ -94,7 +94,7 @@ export const makeSynth = ac => {
     if (send) { const s = gain(send); out.connect(s); s.connect(wet); }
     return strips[name] = { input, out };
   };
-  strip('bass', .7, 0, .03, [filter('highpass', 48), filter('peaking', 120, .8, 2), filter('lowpass', 2100)]);
+  strip('bass', .44, 0, .03, [filter('highpass', 85), filter('peaking', 420, .8, 2), filter('lowpass', 2600)]);
   const trem = gain(1); lfo(5.3, .1, trem.gain);
   const slap = node(ac.createDelay, d => { d.delayTime.value = .105; }), slapG = gain(.16);
   strip('gtr', .5, -.28, .26, [filter('highpass', 130), filter('peaking', 2300, 1.1, 6), filter('lowpass', 6500), trem]);

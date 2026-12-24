@@ -18,7 +18,12 @@ export const makeCar = (ctx) => {
   const { THREE, scene } = ctx, world = ctx.world || {}, solids = ctx.solids || { near: () => [] };
   const heightAt = (x, z) => { const h = world.heightAt ? world.heightAt(x, z) : 0; return h === h ? h : 0; };
   let kind = carById(ctx.play && ctx.play.save ? ctx.play.save.car : 'wagon'), spec = { ...SPEC, ...kind.spec };
-  const phys = makePhysics({ heightAt: world.heightAt, surfaceAt: world.surfaceAt, solids, spawn: world.spawn, spec });
+  const phys = makePhysics({ heightAt: world.heightAt, surfaceAt: world.surfaceAt, solids, spawn: world.spawn, spec, lane: (x, z, heading) => {
+    const o = {}, g = ctx.traffic?.graph; if (!g || !g.near(x, z, o) || !(o.d < 14) || !o.edge) return null;
+    if (Math.cos(o.heading - heading) >= 0) return o;                                          // already the lane going our way; otherwise the one across the center line
+    const hw = o.edge.w / 2, off = 2 * Math.min(hw * 0.47, hw - 1.6);
+    return { x: o.x + Math.cos(o.heading) * off, z: o.z - Math.sin(o.heading) * off, heading: o.heading + Math.PI };
+  } });
   // group stays the same object for the whole game; the model inside it is swapped by setCar
   const p = phys.s, group = new THREE.Group(), fx = makeFx(ctx);
   let model = buildCarModel(ctx, spec, kind.design), frozen = false;
@@ -27,17 +32,24 @@ export const makeCar = (ctx) => {
   const motion = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   const calm = () => ctx.look && 'reducedMotion' in ctx.look ? !!ctx.look.reducedMotion : motion.matches;
 
-  const camera = new THREE.PerspectiveCamera(60, 16 / 9, 0.3, 900);
+  const camera = new THREE.PerspectiveCamera(60, 16 / 9, 0.45, 900);
   const cam = { yaw: p.heading, yawV: 0, y: p.y, limit: VIEWS[0].dist, view: 0, dist: VIEWS[0].dist, height: VIEWS[0].height, side: 0, shake: 0, fov: 60, snap: true, back: false };
 
   const state = { car: kind.id, frozen: false, x: p.x, y: p.y, z: p.z, heading: p.heading, speed: 0, steer: 0, braking: false, drifting: false, airborne: false, reversing: false, forward: 0, surface: 'road', mph: 0 };
   let message = null;
+  const opts = ctx.play?.save ? ctx.play.save.options ||= {} : null;
+  if (opts && opts.audio !== 2) { opts.audio = 2; delete opts.sound; if (opts.musicVolume === .5) delete opts.musicVolume; if (opts.engineVolume === .6) delete opts.engineVolume; } // saves from when music was louder and the engine started off
   const say = (t) => { try { ctx.look && ctx.look.hud && ctx.look.hud.message && ctx.look.hud.message(t, 1400); } catch (e) { /* no HUD yet */ } };
   const input = makeInput(ctx, {
     camera: () => { cam.view = (cam.view + 1) % VIEWS.length; },
     reset: () => { if (!frozen) phys.reset(); },
-    sound: () => { input.setSound(audio.setOn(!audio.on)); },
+    sound: () => { const on = audio.setOn(!audio.on); input.setSound(on); if (opts) { opts.sound = on; ctx.play.keep?.(); } },
   });
+  // Sound is on unless the player turned it off. Browsers only allow it after the first key press or tap.
+  Object.defineProperty(fx, 'soundOn', { get: () => audio.on });
+  input.setSound(!opts || opts.sound !== false);
+  const wake = () => { for (const t of WAKE) removeEventListener(t, wake, true); if (!opts || opts.sound !== false) input.setSound(audio.setOn(true)); };
+  const WAKE = ['pointerdown', 'keydown', 'touchend']; for (const t of WAKE) addEventListener(t, wake, { capture: true, passive: true });
 
   if (ctx.play && ctx.play.on) ctx.play.on('sound', e => input.setSound(!!(e && e.on)));     // keeps the button right when music or a menu flips the switch
   // pose before and after the latest physics step, blended so motion is smooth at any frame rate

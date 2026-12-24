@@ -41,10 +41,27 @@ export const makeGreen = (ctx, net, CH = 192, OUT = 176) => {
   const grove = (x, z) => .5 + .5 * Math.sin(x * .031 + Math.sin(z * .027) * 2) * Math.sin(z * .036 + Math.sin(x * .022) * 2);
   const blocks = new Map(), block = (x, z) => { const k = Math.floor(x / CH) * 4096 + Math.floor(z / CH); let p = blocks.get(k); if (!p) blocks.set(k, p = { trees: [], bushes: [], hedge: [], beds: [] }); return p; };
   let trees = 0, bushes = 0;
+  // ---- knocking them over: at a crawl a tree stops the car, any faster and it goes down ----
+  const FELL = 4, REGROW = 150000, falling = [];
+  const stand = o => { o.sol ||= { x: o.x, z: o.z, hx: .34 * o.s, hz: .34 * o.s, rot: 0, h: 3, onHit: (speed, vx, vz) => fell(o, speed, vx, vz) }; solids.add(o.sol); };
+  const one = o => { const leaf = kit(), wood = kit(), g = new THREE.Group(); bake(leaf, SHAPES[o.kind].g, 0, 0, 0, o.rot, o.s, o.sy, o.s, ...tone(o)); bake(wood, TRUNK, 0, 0, 0, 0, o.r, o.h, o.r, 1, 1, 1); // a tree of its own
+    for (const [k, mat] of [[leaf, leaves], [wood, bark]]) { const m = new THREE.Mesh(geo(k), mat); m.castShadow = true; g.add(m); } g.position.set(o.x, heightAt(o.x, o.z) - .12, o.z); return g; };
+  const fell = (o, speed, vx, vz) => {
+    if (o.down) return true; if (!(speed > FELL) || !(o.own || o.at)) return false;
+    const l = Math.hypot(vx, vz) || 1; o.down = performance.now(); solids.remove(o.sol);
+    if (o.at) for (const [mesh, a, b] of o.at) { const at = mesh?.geometry.attributes.position; if (!at) continue; for (let i = a; i < b; i += 3) { at.array[i] = at.array[a]; at.array[i + 1] = at.array[a + 1]; at.array[i + 2] = at.array[a + 2]; } at.addUpdateRange(a, b - a); at.needsUpdate = true; } // fold it away inside its block
+    const g = o.own || one(o); if (!o.own) group.add(g); falling.push({ o, g, t: 0, ang: .05, vel: .7 + speed * .06, axis: new THREE.Vector3(vz / l, 0, -vx / l), dx: vx / l, dz: vz / l, hit: 0 });
+    const p = ctx.props; p?.burst?.('box', o.x, g.position.y + 1.4, o.z, vx * .5, vz * .5, 1.6); ctx.play?.emit?.('smash', { x: o.x, z: o.z, kind: 'tree', coins: 0 }); return true; };
+  const update = dt => { for (let i = falling.length - 1; i >= 0; i--) { const f = falling[i]; f.t += dt;
+      if (f.hit < 2) { f.vel += 3.2 * Math.sin(f.ang) * dt; f.ang += f.vel * dt; if (f.ang > 1.42) { f.ang = 1.42; if (!f.hit) for (const q of [2.5, 4.5]) ctx.props?.burst?.('box', f.o.x + f.dx * q * f.o.s, f.g.position.y + .3, f.o.z + f.dz * q * f.o.s, 0, 0, .6); f.hit++; f.vel = f.hit < 2 ? -f.vel * .16 : 0; f.t = 0; } f.g.quaternion.setFromAxisAngle(f.axis, f.ang); }
+      else if (f.t > 5) { f.g.position.y -= dt * 1.6; if (f.t > 7.5) { group.remove(f.g); for (const m of f.g.children) m.geometry.dispose(); falling.splice(i, 1); } } } };
+  // a tree that belongs to a building's grounds (a park, a schoolyard): planted once, however often the building is made again
+  const grown = new Set(), grow = (x, z, s) => { const id = Math.round(x * 4) + ',' + Math.round(z * 4); if (grown.has(id)) return; grown.add(id); const kind = [0, 3, 1][grown.size % 3], t = SHAPES[kind], size = Math.min(1.3, .82 * s);
+    const o = { x, z, kind, s: size, sy: size, rot: x + z, tone: .9 + (Math.abs(x * 7) % 1) * .2, warm: Math.abs(z * 3) % 1, r: t.trunkR * size, h: t.trunkH * size + .6 * size }; o.own = one(o); group.add(o.own); stand(o); };
   // near water a tree or bush is only penciled in (shore: true); whether it stands on dry land is settled when its block is made
   const plant = (x, z, kind, size, solid, shore) => { const t = SHAPES[kind], sy = size * (.9 + rnd() * .25); trees++;
-    block(x, z).trees.push({ x, z, kind, s: size, sy, rot: rnd() * 6.283, tone: .82 + rnd() * .3, warm: rnd(), r: t.trunkR * size, h: t.trunkH * sy + .6 * size, shore, solid: solid && shore });
-    if (solid && !shore) solids.add({ x, z, hx: .34 * size, hz: .34 * size, rot: 0, h: 3 }); };
+    const o = { x, z, kind, s: size, sy, rot: rnd() * 6.283, tone: .82 + rnd() * .3, warm: rnd(), r: t.trunkR * size, h: t.trunkH * sy + .6 * size, shore, solid: solid && shore }; block(x, z).trees.push(o);
+    if (solid && !shore) stand(o); };
   const bush = (x, z, s, shore) => { bushes++; block(x, z).bushes.push({ x, z, s, w: rnd(), tone: .8 + rnd() * .3, shore }); };
   for (let x = B.x0 - EDGE - 64; x < B.x1 + EDGE + 64; x += 13) for (let z = B.z0 - EDGE - 64; z < B.z1 + EDGE + 64; z += 13) {
     const px = x + rnd() * 11, pz = z + rnd() * 11, o = outside(px, pz), pick = rnd(), size = .85 + rnd() * .5, r2 = rnd(), r3 = rnd();
@@ -107,14 +124,16 @@ export const makeGreen = (ctx, net, CH = 192, OUT = 176) => {
   // ---- one block's trees, bushes, and stretch of hedge ----
   const build = function* (ci, cj) {
     const p = blocks.get(ci * 4096 + cj), meshes = []; let n = 0; if (!p) return { meshes, tris: 0 };
-    const leaf = kit(), wood = kit(), hedge = kit(), rail = kit(), flowers = kit(); let shade = false, count = 0;
-    for (const o of p.trees) { if (o.shore) { if (wet(o.x, o.z) > 0) continue; if (o.solid) { o.solid = false; solids.add({ x: o.x, z: o.z, hx: .34 * o.s, hz: .34 * o.s, rot: 0, h: 3 }); } }
-      const y = heightAt(o.x, o.z) - .12; bake(leaf, SHAPES[o.kind].g, o.x, y, o.z, o.rot, o.s, o.sy, o.s, ...tone(o)); bake(wood, TRUNK, o.x, y, o.z, 0, o.r, o.h, o.r, 1, 1, 1); if (o.kind < 5) shade = true; if (++count % 12 === 0) yield; }
+    const leaf = kit(), wood = kit(), hedge = kit(), rail = kit(), flowers = kit(), made = []; let shade = false, count = 0;
+    for (const o of p.trees) { if (o.shore) { if (wet(o.x, o.z) > 0) continue; if (o.solid) { o.solid = false; stand(o); } }
+      o.at = null; if (o.down) { if (performance.now() - o.down < REGROW) continue; o.down = 0; stand(o); }
+      const y = heightAt(o.x, o.z) - .12, l0 = leaf.pos.length, w0 = wood.pos.length; bake(leaf, SHAPES[o.kind].g, o.x, y, o.z, o.rot, o.s, o.sy, o.s, ...tone(o)); bake(wood, TRUNK, o.x, y, o.z, 0, o.r, o.h, o.r, 1, 1, 1); if (o.sol) made.push([o, l0, leaf.pos.length, w0, wood.pos.length]); if (o.kind < 5) shade = true; if (++count % 12 === 0) yield; }
     for (const o of p.bushes) { if (o.shore && wet(o.x, o.z) > 0) continue; bake(leaf, BUSH.g, o.x, heightAt(o.x, o.z) - .06, o.z, o.x, o.s, o.s * (.8 + o.w * .4), o.s, ...tone({ tone: o.tone, warm: o.w })); shade = true; }
     for (const q of p.hedge) { fence(hedge, rail, q); if (++count % 12 === 0) yield; }
     for (const l of p.beds) { bed(wood, flowers, l); if (++count % 6 === 0) yield; }
     for (const [k, mat, shadow, name] of [[leaf, leaves, shade, 'leaves'], [wood, bark, false, 'trunks'], [hedge, leaves, true, 'hedge'], [rail, railMat, true, 'barriers'], [flowers, bloom, false, 'flowers']]) { if (!k.pos.length) continue;
       const m = new THREE.Mesh(geo(k), mat); m.name = name; m.castShadow = shadow; m.receiveShadow = name === 'hedge'; m.matrixAutoUpdate = false; m.geometry.computeBoundingSphere(); meshes.push(m); n += k.pos.length / 9; }
+    { const L = meshes.find(m => m.name === 'leaves'), T = meshes.find(m => m.name === 'trunks'); for (const [o, a, b, c, d] of made) o.at = [[L, a, b], [T, c, d]]; }
     return { meshes, tris: n };
   };
 
@@ -137,5 +156,5 @@ export const makeGreen = (ctx, net, CH = 192, OUT = 176) => {
       for (const w of ny * l > 0 ? [a, b, c, a, c, d] : [a, c, b, a, d, c]) { hk.pos.push(w[0], w[1], w[2]); hk.nor.push(nx * .5, ny * .5 + .5, nz * .5); hk.uv.push(w[0] / 16, w[2] / 16); const s = [.95, .8, .68, .6][w[3]]; hk.col.push(s * .9, s, s * 1.02); } }
     const hills = new THREE.Mesh(geo(hk), own('grass')); hills.name = 'hills'; group.add(hills); tris += hk.pos.length / 9; }
 
-  return { group, build, tris, trees, bushes };
+  return { group, build, update, grow, tris, trees, bushes };
 };

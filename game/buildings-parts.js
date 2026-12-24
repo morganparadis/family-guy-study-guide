@@ -100,7 +100,7 @@ export const makeParts = (k, atlas) => {
 
   const lamp = (x, y) => { box('trim', x - .1, y + .22, 0, x + .1, y + .28, .25, '#2a2a2e', NZ); box('trim', x - .075, y, .06, x + .075, y + .22, .21, '#fff1b0', PY); };
   const number = (x, y, n) => { const d = String(n), w = .14, W = d.length * w + .1; box('trim', x - W / 2, y - .14, 0, x + W / 2, y + .14, .03, '#1d1d22', NZ);
-    [...d].forEach((ch, i) => { const j = k.flipped() ? d.length - 1 - i : i; panel('decal', x - W / 2 + .05 + j * w, y - .1, x - W / 2 + .05 + (j + 1) * w, y + .1, .034, null, atlas.digit(+ch)); }); };
+    [...d].forEach((ch, i) => { const j = k.flipped() ? d.length - 1 - i : i; panel('decal', x - W / 2 + .05 + j * w, y - .1, x - W / 2 + .05 + (j + 1) * w, y + .1, .05, null, atlas.digit(+ch)); }); };
 
   // Door at floor level: x is its center.
   const door = (x, o = {}) => {
@@ -163,7 +163,7 @@ export const makeParts = (k, atlas) => {
   };
   const post = (x, z, y0, y1, o = {}) => {
     const P = S.P, c = o.col || P.trim, w = o.w || .22;
-    if (o.pier) { box(o.pierMat || 'brick', x - .3, y0, z - .3, x + .3, y0 + o.pier, z + .3, o.pierCol || P.brick, NY); box('concrete', x - .35, y0 + o.pier, z - .35, x + .35, y0 + o.pier + .09, z + .35, '#cbc6bb'); y0 += o.pier + .09; }
+    if (o.pier) { box(o.pierMat || 'brick', x - .32, y0, z - .32, x + .32, y0 + o.pier, z + .32, o.pierCol || P.brick, NY); box('concrete', x - .35, y0 + o.pier, z - .35, x + .35, y0 + o.pier + .09, z + .35, '#cbc6bb'); y0 += o.pier + .09; }
     box('trim', x - w / 2, y0, z - w / 2, x + w / 2, y1, z + w / 2, c, SIDES);
     box('trim', x - w / 2 - .05, y0, z - w / 2 - .05, x + w / 2 + .05, y0 + .2, z + w / 2 + .05, c, NY); box('trim', x - w / 2 - .05, y1 - .14, z - w / 2 - .05, x + w / 2 + .05, y1, z + w / 2 + .05, c, PY);
     if (o.brackets) for (const s of [-1, 1]) beam('trim', [x + s * .1, y1 - .55, z], [x + s * .55, y1 - .12, z], .07, c, .07);
@@ -173,7 +173,7 @@ export const makeParts = (k, atlas) => {
     const P = S.P, { x0, x1, z0, z1 } = o, dy = o.deck ?? -.1, by = o.beam ?? 2.45, xs = o.xs || [x0 + .2, x1 - .2], gap = o.gap || [0, 0], dc = o.deckCol || P.deck, zp = z1 - .2;
     const gl = Math.min(S.ground(x0, z1), S.ground(x1, z1), S.ground((x0 + x1) / 2, z1));
     box('planks', x0, dy - .2, z0, x1, dy, z1, dc, NZ | NY); box('trim', x0 + .1, Math.min(gl - .3, dy - .5), z0, x1 - .1, dy - .2, z1 - .1, tint(P.trim, .62), NZ | SIDES);
-    for (const x of [x0 + .2, x1 - .2]) box(o.pierMat || 'brick', x - .2, Math.min(gl - .3, dy - .5), zp - .2, x + .2, dy - .2, z1 - .02, P.brick, SIDES);
+    for (const x of [x0 + .2, x1 - .2]) box(o.pierMat || 'brick', x - .22, Math.min(gl - .3, dy - .5), zp - .2, x + .22, dy - .2, z1 + .02, P.brick, SIDES);
     if (o.roof !== 'none') {
       for (const x of xs) post(x, zp, dy, by, o.post);
       box('trim', x0, by, zp - .13, x1, by + .3, zp + .13, P.trim, 0); for (const x of [x0 + .13, x1 - .13]) if (!o.open?.includes(x < (x0 + x1) / 2 ? 'l' : 'r')) box('trim', x - .13, by, z0, x + .13, by + .3, zp - .13, P.trim, NZ | PZ);
@@ -221,7 +221,7 @@ export const makeParts = (k, atlas) => {
     const g = .18, rr = o.rise ?? .55, A = [a[0] - g, yt, 0], B = [b[0] - g * .5, yt, d + g], C = [c[0] + g * .5, yt, d + g], E = [e[0] + g, yt, 0], At = [a[0] + .1, yt + rr, 0], Bt = [b[0], yt + rr, .12], Ct = [c[0], yt + rr, .12], Et = [e[0] - .1, yt + rr, 0], rc = o.roofCol || P.roof, r2 = [x, yt - 1, d / 3];
     polyO('shingles', [A, B, Bt, At], rc, r2); polyO('shingles', [B, C, Ct, Bt], rc, r2); polyO('shingles', [C, E, Et, Ct], rc, r2); polyO('shingles', [At, Bt, Ct, Et], rc, r2); polyO('trim', [A, B, C, E], P.soffit, [x, yt + 1, d / 2]);
   };
-  const vent = (x, y, w = .5, h = .7) => { box('trim', x - w / 2 - .07, y - .07, 0, x + w / 2 + .07, y + h + .07, .06, S.P.trim, NZ); panel('decal', x - w / 2, y, x + w / 2, y + h, .065, null, atlas.vent); };
+  const vent = (x, y, w = .5, h = .7) => { box('trim', x - w / 2 - .07, y - .07, 0, x + w / 2 + .07, y + h + .07, .06, S.P.trim, NZ); panel('decal', x - w / 2, y, x + w / 2, y + h, .08, null, atlas.vent); };
   const antenna = (x, y, z) => { const c = '#9aa0a6'; beam('trim', [x, y, z], [x, y + 2.3, z], .06, c); for (let i = 0; i < 4; i++) beam('trim', [x - .55 + i * .09, y + 2.2 - i * .28, z], [x + .55 - i * .09, y + 2.2 - i * .28, z], .04, c); beam('trim', [x, y + 1.25, z - .4], [x, y + 2.25, z + .4], .04, c); };
   const stack = (x, y, z) => { box('trim', x - .06, y - .3, z - .06, x + .06, y + .45, z + .06, '#55585c', NY); };
   const roofVent = (x, y, z) => { box('trim', x - .22, y - .2, z - .22, x + .22, y + .16, z + .22, '#6a6d70', NY); box('trim', x - .28, y + .16, z - .28, x + .28, y + .22, z + .28, '#55585c'); };

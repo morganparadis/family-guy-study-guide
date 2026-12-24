@@ -38,6 +38,7 @@ export const buildTown = ctx => {
   const heightAt = world?.heightAt || (() => 0), lots = world?.lots || [], random = ctx.random || (s => () => (s = (s * 16807 + 11) % 2147483647) / 2147483647);
   S.ground = (x, z) => { const q = k.toWorld(x, 0, z); return k.localY(heightAt(q[0], q[2])); };
   let walls = null; // where the solid boxes of the square being built are kept (null once the square has them)
+  S.grow = world?.parts?.green?.grow; // yard trees come from the same place as all the others, so they can be knocked down
   S.sol = (x0, x1, z0, z1, h) => { const q = k.toWorld((x0 + x1) / 2, 0, (z0 + z1) / 2), s = k.scale(), b = { x: q[0], z: q[2], hx: Math.abs(x1 - x0) / 2 * s, hz: Math.abs(z1 - z0) / 2 * s, rot: k.heading(), h: (h + S.fd) * s, kind: 'building' }; if (walls) { solids?.add(b); walls.push(b); } };
 
   // ---- materials: the shared looks, copied so each face can carry its own paint color ----
@@ -56,12 +57,13 @@ export const buildTown = ctx => {
   DOORS.forEach((c, i) => { mats['door' + i] = look.mat('door', { color: c }); });
   mats.decal = plain.clone(); mats.decal.vertexColors = false; mats.decal.map = atlas.tex; mats.decal.name = 'town-decal';
   mats.signs = plain.clone(); mats.signs.vertexColors = false; mats.signs.map = sheet.tex; mats.signs.name = 'town-signs';
+  for (const m of [mats.decal, mats.signs]) { m.polygonOffset = true; m.polygonOffsetFactor = -1; m.polygonOffsetUnits = -6; } // pictures laid on a wall always win against the wall
   mats.rail = plain.clone(); Object.assign(mats.rail, { map: atlas.railTex, alphaTest: .5, side: THREE.DoubleSide, shadowSide: THREE.DoubleSide, name: 'town-rail' });
 
   // landmarks and their sign sheet are only set up when the map has a lot for one
   const OLD = { preschool: 1, church: 1 }, wantsLand = l => l.slug && !HOME[l.slug] && l.kind !== 'house' && !OLD[l.slug] && landmarkSlugs.includes(l.slug);
   const boards = lots.some(wantsLand) ? makeBoards(THREE) : null, land = boards && makeLandmarks(k, p, boards, figure);
-  if (boards) { mats.boards = plain.clone(); mats.boards.vertexColors = false; mats.boards.map = boards.tex; mats.boards.name = 'town-boards'; }
+  if (boards) { mats.boards = plain.clone(); mats.boards.vertexColors = false; mats.boards.map = boards.tex; mats.boards.name = 'town-boards'; mats.boards.polygonOffset = true; mats.boards.polygonOffsetFactor = -1; mats.boards.polygonOffsetUnits = -6; }
   const OWNWALK = { park: 1, zoo: 1, funland: 1, cemetery: 1, ballpark: 1, mansion: 1 };
 
   // ---- which design and which colors: never the same as a near neighbor ----

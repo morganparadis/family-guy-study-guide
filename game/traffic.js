@@ -243,7 +243,7 @@ export const buildTraffic = ctx => {
   // ---- sound: a short honk, only while the player has sound on ----
   const audio = () => { if (!ctx.car?.fx?.soundOn) return null; if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch { return null; } } if (ac.state === 'suspended') ac.resume().catch(() => {}); return ac; };
   const honk = c => { stats.honks++; play?.emit('honked', { x: c.x, z: c.z }); const a = audio(), ps = ctx.car?.state; if (!a || !ps) return;
-    const t = a.currentTime, g = a.createGain(), vol = .16 / (1 + Math.hypot(c.x - ps.x, c.z - ps.z) / 14); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .02); g.gain.setValueAtTime(vol, t + .28); g.gain.linearRampToValueAtTime(0, t + .34); g.connect(a.destination);
+    const t = a.currentTime, g = a.createGain(), vol = .06 / (1 + Math.hypot(c.x - ps.x, c.z - ps.z) / 14); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .02); g.gain.setValueAtTime(vol, t + .28); g.gain.linearRampToValueAtTime(0, t + .34); g.connect(a.destination);
     for (const f of [392 + c.k * 14, 494 + c.k * 14]) { const o = a.createOscillator(); o.type = 'square'; o.frequency.value = f; const lp = a.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1700; o.connect(lp); lp.connect(g); o.start(t); o.stop(t + .36); } };
 
   // ---- coming and going ----

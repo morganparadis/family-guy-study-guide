@@ -84,7 +84,7 @@ export const makeHud = (ctx, { reduced }) => {
   addEventListener('keydown', e => { if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return; if (e.code === 'KeyP' || e.code === 'Escape') { e.preventDefault(); hud.togglePause(); } else hintEl.classList.contains('off') || (clearTimeout(hintTimer), hintTimer = setTimeout(() => hintEl.classList.add('off'), 2500)); });
   const touch = matchMedia('(pointer: coarse)').matches;
   const fit = () => el.classList.toggle('touch', touch || !!host.querySelector('.drive.touch')); fit(); setTimeout(fit, 0); setTimeout(fit, 1500); addEventListener('resize', fit); // on-screen driving controls own the bottom of the screen
-  hud.hint(touch ? 'Steer and drive with the on-screen controls. Collect coins to buy new cars!' : '<b>W A S D</b> or <b>arrow keys</b> to drive &nbsp; <b>Space</b> handbrake &nbsp; <b>C</b> camera &nbsp; <b>R</b> reset &nbsp; <b>P</b> pause &nbsp; <b>G</b> garage', 10000);
+  hud.hint(touch ? 'Steer and drive with the on-screen controls. Hold DRIFT for tight turns. Collect coins to buy new cars!' : '<b>W A S D</b> or <b>arrow keys</b> to drive &nbsp; hold <b>Space</b> for tight turns &nbsp; hold <b>Shift</b> to drift &nbsp; <b>C</b> camera &nbsp; <b>R</b> reset &nbsp; <b>P</b> pause &nbsp; <b>G</b> garage', 10000);
 
   // ---- minimap: the streets round the car are drawn onto a square of map, a round window follows the car, and the square is redrawn when the car nears its edge ----
   const SCALE = .62, HALF = 320, roads = ctx.city?.roads || [], A = ctx.AREA || { x0: 0, z0: 0, x1: 1, z1: 1 }, O = ctx.ORIGIN || { x: 0, z: 0 }, MW = ctx.city?.W, MH = ctx.city?.H;
@@ -108,6 +108,13 @@ export const makeHud = (ctx, { reduced }) => {
     if (!p || !isFinite(p.x) || !isFinite(p.z)) return;
     const dx = (p.x - pv.sx) * pv.sc, dz = (p.z - pv.sz) * pv.sc, size = pv.size, r = size * .058, rim = size / 2 - r * 1.7, col = p.color || '#ffd60a';
     let x = dx * pv.cos - dz * pv.sin, y = dx * pv.sin + dz * pv.cos; const d = Math.hypot(x, y);
+    if (p.colors) { // answer arches: every color in a row, in the order they stand across the street
+      const q = size * .05, n = p.colors.length, far = d > rim - q; let ax = p.lx * pv.cos - p.lz * pv.sin, ay = p.lx * pv.sin + p.lz * pv.cos;
+      if (far) { const ux = x / d, uy = y / d, side = ax * -uy + ay * ux >= 0 ? 1 : -1, w = q * 1.5, e = size / 2 - q * 2.9; x = ux * e; y = uy * e; ax = -uy * side; ay = ux * side; // held at the rim, with a black tip pointing the way
+        mg.fillStyle = '#111'; mg.beginPath(); mg.moveTo(x + ux * q * 2.7, y + uy * q * 2.7); mg.lineTo(x - uy * w, y + ux * w); mg.lineTo(x + uy * w, y - ux * w); mg.closePath(); mg.fill(); }
+      const at = i => [x + ax * ((n - 1) / 2 - i) * q * 1.75, y + ay * ((n - 1) / 2 - i) * q * 1.75];
+      mg.lineCap = 'round'; mg.strokeStyle = '#111'; mg.lineWidth = q * 2.6; mg.beginPath(); mg.moveTo(...at(0)); mg.lineTo(...at(n - 1)); mg.stroke();
+      p.colors.forEach((c, i) => { mg.fillStyle = c; mg.beginPath(); mg.arc(...at(i), q * .86, 0, 6.2832); mg.fill(); }); return; }
     mg.lineJoin = 'round'; mg.strokeStyle = '#111'; mg.fillStyle = col; mg.lineWidth = size * .028;
     if (d > rim) { if (!p.edge) return; x *= rim / d; y *= rim / d; const ux = x / rim, uy = y / rim, w = r * 1.05; // arrow: tip toward the pin
       mg.beginPath(); mg.moveTo(x + ux * r * 1.55, y + uy * r * 1.55); mg.lineTo(x - ux * r * .7 - uy * w, y - uy * r * .7 + ux * w); mg.lineTo(x - ux * r * .7 + uy * w, y - uy * r * .7 - ux * w); mg.closePath(); mg.stroke(); mg.fill(); return; }
@@ -124,12 +131,13 @@ export const makeHud = (ctx, { reduced }) => {
     mg.setTransform(1, 0, 0, 1, 0, 0); mg.fillStyle = '#8fd05e'; mg.fillRect(0, 0, size, size);
     mg.translate(c, c); if (up) mg.rotate(h - Math.PI); mg.scale(zoom, zoom); mg.translate(-(mx - bx + HALF) * k, -(mz - bz + HALF) * k); mg.drawImage(base, 0, 0);
     // the route (yellow with a black edge), then the pins, then the car on top
-    const sc = zoom * k, route = ctx.play?.route, pins = ctx.play?.pins;
+    const sc = zoom * k, route = ctx.play?.gateRoute || ctx.play?.route, pins = ctx.play?.pins;
     if (route && route.length > 1) { mg.scale(k, k); mg.translate(O.x - bx + HALF, O.z - bz + HALF); // now in plain world meters
       mg.beginPath(); for (let i = 0; i < route.length; i++) { const q = route[i]; i ? mg.lineTo(q[0], q[1]) : mg.moveTo(q[0], q[1]); }
       mg.lineJoin = mg.lineCap = 'round'; mg.strokeStyle = '#111'; mg.lineWidth = size * .085 / sc; mg.stroke(); mg.strokeStyle = '#ffd60a'; mg.lineWidth = size * .045 / sc; mg.stroke(); }
     mg.setTransform(1, 0, 0, 1, c, c);
-    if (pins && pins.size) { pv.sx = s.x || 0; pv.sz = s.z || 0; pv.cos = up ? Math.cos(h - Math.PI) : 1; pv.sin = up ? Math.sin(h - Math.PI) : 0; pv.sc = sc; pv.size = size; pins.forEach(drawPin); }
+    if (pins && pins.size) { pv.sx = s.x || 0; pv.sz = s.z || 0; pv.cos = up ? Math.cos(h - Math.PI) : 1; pv.sin = up ? Math.sin(h - Math.PI) : 0; pv.sc = sc; pv.size = size; const g = pins.get('gates'); // while arches are up, no other arrow competes with them
+      pins.forEach((p, id) => { if (p !== g && !(g && p.edge && (id.startsWith('mission:') || (id === 'mission-target' && Math.hypot(p.x - g.x, p.z - g.z) < 60)))) drawPin(p); }); if (g) drawPin(g); }
     mg.setTransform(1, 0, 0, 1, c, c); if (!up) mg.rotate(Math.PI - h); const a = size * .085;
     mg.beginPath(); mg.moveTo(0, -a * 1.5); mg.lineTo(a, a); mg.lineTo(0, a * .45); mg.lineTo(-a, a); mg.closePath(); mg.lineJoin = 'round'; mg.lineWidth = size * .04; mg.strokeStyle = '#111'; mg.stroke(); mg.fillStyle = '#d2161e'; mg.fill();
   };

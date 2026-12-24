@@ -13,18 +13,21 @@ const CONTROLS = [
   ['Steer', 'A D or left and right arrows', 'Left stick or D-pad', 'Steering pad, bottom left'],
   ['Gas', 'W or up arrow', 'Right trigger', 'Gas pedal, bottom right'],
   ['Brake and reverse', 'S or down arrow', 'Left trigger', 'Brake pedal, bottom right'],
-  ['Handbrake', 'Space', 'A, B, or X', 'Handbrake pedal'],
+  ['Tight turn', 'Hold Space while turning', 'Hold A while turning', 'Hold DRIFT while turning'],
+  ['Drift and keep your speed', 'Hold Shift while turning', 'Hold B or X while turning', 'Hold DRIFT while turning'],
   ['Answer a question', 'Drive through an arch, or press 1 to 4 on a card', 'Drive through an arch, or pick on a card', 'Drive through an arch, or tap an answer'],
   ['Look back', 'B or Q', 'Bumpers', ''],
   ['Camera', 'C', 'Y', 'Camera button'],
   ['Back on the road', 'R', 'Select', 'Reset button'],
-  ['Sound effects', 'M', 'Start', 'Sound button'],
+  ['All sound', 'M', 'Start', 'Sound button'],
   ['Garage (spend coins)', 'G', 'In the pause menu', 'Tap the next car, under the coins'],
   ['Music', 'N', 'In the options', 'In the options and on the pause screen'],
   ['Pause and menu', 'P or Escape', 'Press either stick', 'Pause button, top left'],
   ['In the menus', 'Arrows or Tab to move, Enter to choose, Escape to go back', 'D-pad or stick to move, A to choose, B to go back', 'Tap'],
 ];
 
+import { MUSIC_VOLUME } from './music.js';
+import { ENGINE_VOLUME } from './car-audio.js';
 export const buildMenu = ctx => {
   const { THREE, play } = ctx, save = play.save, hud = ctx.look.hud, doc = document;
   save.options ||= {}; save.mastery ||= {}; if (!Array.isArray(save.cars) || !save.cars.length) save.cars = [(ctx.car?.cars || []).find(c => GARAGE[c.id] === null)?.id || ctx.car?.cars?.[0]?.id || 'wagon'];
@@ -44,9 +47,9 @@ export const buildMenu = ctx => {
     if ((save.options.graphics || 'auto') !== ctx.look.quality.choice) ctx.look.quality.choose(save.options.graphics);
     if (save.options.view != null) ctx.car?.setView?.(save.options.view);
     if (sound && save.options.sound != null) { try { ctx.car?.setSound?.(!!save.options.sound); } catch { /* sound needs a tap first */ } }
-    if (sound && ctx.music) { try { if (save.options.music != null) ctx.music.setOn?.(!!save.options.music); ctx.music.setVolume?.(save.options.musicVolume ?? .5); } catch { /* music needs a tap first */ } }
+    if (sound && ctx.music) { try { if (save.options.music != null) ctx.music.setOn?.(!!save.options.music); ctx.music.setVolume?.(save.options.musicVolume ?? MUSIC_VOLUME); } catch { /* music needs a tap first */ } }
   };
-  const musicOn = () => !!(save.options.music ?? ctx.music?.on ?? true);
+  const soundOn = () => save.options.sound !== false, musicOn = () => soundOn() && !!(save.options.music ?? ctx.music?.on ?? true);
   const setOption = (k, v) => { save.options[k] = v; play.keep(); applyOptions(k === 'sound' || k === 'music' || k === 'musicVolume'); play.emit('options', { ...save.options }); };
   play.on('answer', a => { if (a?.right) { const l = a.level || 1; save.mastery[l] = (save.mastery[l] || 0) + 1; play.keep(); } });
   const rightAt = level => Object.entries(save.mastery).reduce((n, [l, c]) => n + (+l >= level ? c : 0), 0);
@@ -83,6 +86,7 @@ export const buildMenu = ctx => {
       html: `<div class="dx-name"><h1 id="dx-h">The Driving Exam</h1><p class="tag">Study the show by driving. Every answer is a turn of the wheel.</p></div>
 <ul class="dx-facts"><li><b>${num(save.coins)}</b> coins</li><li><b>${num(rightAt(1))}</b> right answers</li><li><b>${ctx.collect?.total?.() ?? 0}</b> of ${tapes().length || 30} tapes</li></ul>
 ${places(true, 'Drive')}
+<p class="dx-turns">${matchMedia('(pointer: coarse)').matches ? 'Tight corner? Hold <b>DRIFT</b> while you turn.' : 'Tight corner? Hold <b>Space</b> to whip around it, or <b>Shift</b> to drift and keep your speed.'}</p>
 <p class="via">A fan-made study game, not connected to the show or its makers. The town, cars, and missions are original. The show appears only as official clips.</p>` }),
     pause: () => ({ title: 'Paused', back: false,
       html: places(false, 'Keep driving', play.busy && play.busy !== 'daily' && ctx.missions?.quit ? big('go', 'Quit the mission', 'You keep your coins', '', 'quit-mission') : '') }),
@@ -91,7 +95,7 @@ ${places(true, 'Drive')}
 <button class="btn ${m.locked ? '' : 'go'}" data-act="mission" data-v="${esc(m.id)}" data-k="m:${esc(m.id)}"${m.locked ? ' aria-disabled="true"' : ''}>${m.locked ? 'Locked' : m.medal ? 'Play again' : 'Start'}<span class="sr">: ${esc(m.title)}</span></button></li>`).join('')}</ul></section>`).join('')
         : '<p class="note">The missions are still being set up. Free roam, the tapes, and the daily run all work now.</p>' }; },
     shelf: () => { const all = tapes(), open = all.filter(t => t.unlocked).length, wait = all.filter(t => t.found && !t.unlocked).length;
-      return { title: 'Tape shelf', html: `<p><b>${open} of ${all.length}</b> clips unlocked${wait ? `, ${wait} waiting for the right answer` : ''}. Tapes are hidden around town: behind houses, on top of jumps, and out past the last streets. Find one, say which episode it is from, and the clip is yours to watch.</p>
+      return { title: 'Tape shelf', html: `<p><b>${open} of ${all.length}</b> clips unlocked${wait ? `, ${wait} waiting for the right answer` : ''}. Tapes are hidden around town: behind houses and out past the last streets. Find one, say which episode it is from, and the clip is yours to watch.</p>
 <ul class="dx-shelf">${all.map(t => t.unlocked ? `<li><button class="tape" data-act="tape" data-v="${t.id}" data-k="t:${t.id}"><span class="pic"><img src="https://media.giphy.com/media/${t.id}/200_s.gif" alt="" loading="lazy"></span><b>Tape ${t.n}</b><span>${esc(t.ep.code)}: ${esc(t.ep.title)}</span><span class="sr">. Watch the clip</span></button></li>`
         : t.found ? `<li><button class="tape locked" data-act="retry" data-v="${t.id}" data-k="t:${t.id}"><span class="pic" aria-hidden="true">?</span><b>Tape ${t.n}</b><span>Found. Answer its question to unlock it.</span></button></li>`
         : `<li><div class="tape lost"><span class="pic" aria-hidden="true">${t.n}</span><b>Tape ${t.n}</b><span>Not found. ${esc(t.hint)}.</span></div></li>`).join('')}</ul>${VIA}` }; },
@@ -114,11 +118,11 @@ ${places(true, 'Drive')}
 <section class="dx-chapter"><h2>By topic</h2>${t.length ? `<ul class="dx-bars">${t.map(x => `<li><span>${esc(x.name)}</span><span class="bar" role="img" aria-label="${x.right} of ${x.total} right"><i style="width:${Math.round(x.right / x.total * 100)}%"></i></span><small>${x.right} of ${x.total} right, ${Math.round(x.right / x.total * 100)}%</small></li>`).join('')}</ul>` : '<p class="note">Nothing yet. Answer a few questions and your record shows up here, topic by topic.</p>'}</section>
 <section class="dx-chapter"><h2>Right answers by level</h2><ul class="dx-bars">${[1, 2, 3, 4, 5].map(l => `<li><span>Level ${l}</span><span>${num(save.mastery[l])} right</span></li>`).join('')}</ul><p class="meta">Cars in the garage unlock with right answers at harder levels.</p></section>
 <section class="dx-chapter"><h2>Missed most</h2>${miss.length ? missedHtml(miss) : '<p class="note">No misses on record. Either you are very good or you have not started.</p>'}</section>` }; },
-    options: () => { const o = save.options, sound = !!ctx.car?.fx?.soundOn, pick = (k, v, label, on) => `<button class="btn" role="radio" aria-checked="${on}" data-act="opt" data-o="${k}" data-v="${v}" data-k="${k}:${v}">${label}</button>`,
+    options: () => { const o = save.options, sound = soundOn(), pick = (k, v, label, on) => `<button class="btn" role="radio" aria-checked="${on}" data-act="opt" data-o="${k}" data-v="${v}" data-k="${k}:${v}">${label}</button>`,
         slide = (k, label, v) => `<label class="dx-slide"><span>${label}</span><input type="range" min="0" max="100" step="5" value="${Math.round(v * 100)}" data-o="${k}" data-k="${k}" aria-label="${label}, 0 to 100"><output>${Math.round(v * 100)}</output></label>`;
       return { title: 'Options', html: `<div class="dx-opts">
-<fieldset><legend>Engine and sound effects</legend><div class="row" role="radiogroup" aria-label="Engine and sound effects">${pick('sound', 'on', 'On', sound)}${pick('sound', 'off', 'Off', !sound)}</div>${slide('engineVolume', 'Engine and effects volume', o.engineVolume ?? .6)}</fieldset>
-${ctx.music ? `<fieldset><legend>Music</legend><div class="row" role="radiogroup" aria-label="Music">${pick('music', 'on', 'On', musicOn())}${pick('music', 'off', 'Off', !musicOn())}</div>${slide('musicVolume', 'Music volume', o.musicVolume ?? .5)}</fieldset>` : ''}
+<fieldset><legend>Sound</legend><p>Turns everything on or off: engine, effects, and music.</p><div class="row" role="radiogroup" aria-label="Sound">${pick('sound', 'on', 'On', sound)}${pick('sound', 'off', 'Off', !sound)}</div>${slide('engineVolume', 'Engine and effects volume', o.engineVolume ?? ENGINE_VOLUME)}</fieldset>
+${ctx.music ? `<fieldset><legend>Music</legend><div class="row" role="radiogroup" aria-label="Music">${pick('music', 'on', 'On', musicOn())}${pick('music', 'off', 'Off', !musicOn())}</div>${slide('musicVolume', 'Music volume', o.musicVolume ?? MUSIC_VOLUME)}</fieldset>` : ''}
 <fieldset><legend>Graphics</legend><p>Automatic lowers the detail when the game runs slowly. Low is the fastest.</p><div class="row" role="radiogroup" aria-label="Graphics">${pick('graphics', 'auto', 'Automatic', !o.graphics || o.graphics === 'auto')}${pick('graphics', 'low', 'Low', o.graphics === 'low')}${pick('graphics', 'high', 'High', o.graphics === 'high')}</div></fieldset>
 <fieldset><legend>Camera</legend><div class="row" role="radiogroup" aria-label="Camera">${pick('view', '0', 'Far', !o.view)}${pick('view', '1', 'Close', o.view === 1)}</div></fieldset>
 <fieldset><legend>Question arches in free roam</legend><p>How often an arch with a question pops up while you are just driving around.</p><div class="row" role="radiogroup" aria-label="Question arches in free roam">${pick('gates', 'often', 'Often', o.gates === 'often')}${pick('gates', 'normal', 'Now and then', !o.gates || o.gates === 'normal')}${pick('gates', 'rare', 'Rarely', o.gates === 'rare')}</div></fieldset>
@@ -203,7 +207,7 @@ ${done ? `<p class="note" role="status"><b>${d.picked === q.answer ? 'Right!' : 
     car: v => { stack[stack.length - 1].data = { id: v }; draw('car:' + v); },
     'car-use': v => { ctx.car.setCar(v); save.car = v; play.keep(); play.emit('car', { id: v }); draw('car:' + v); tell('Now driving the ' + (ctx.car.cars.find(c => c.id === v)?.name || 'car')); },
     'car-buy': v => { const rule = GARAGE[v] || { level: 3, right: 20, price: 700 }; if (save.cars.includes(v) || rightAt(rule.level) < rule.right || !play.spend(rule.price)) return; save.cars.push(v); play.keep(); acts['car-use'](v); },
-    opt: (v, el) => { const k = el.dataset.o; setOption(k, k === 'sound' ? v === 'on' : k === 'view' ? +v : k === 'calm' ? (v === 'auto' ? null : v === 'on') : k === 'music' ? v === 'on' : v); draw(el.dataset.k); },
+    opt: (v, el) => { const k = el.dataset.o; if (k === 'music' && v === 'on') save.options.sound = true; setOption(k, k === 'sound' ? v === 'on' : k === 'view' ? +v : k === 'calm' ? (v === 'auto' ? null : v === 'on') : k === 'music' ? v === 'on' : v); draw(el.dataset.k); },
     music: () => { setOption('music', !musicOn()); draw('music'); tell('Music ' + (musicOn() ? 'on' : 'off')); },
     share: () => { navigator.share({ text: stack[stack.length - 1].data.share }).catch(() => {}); },
     copy: () => { const t = stack[stack.length - 1].data.share, out = panel.querySelector('#dx-shared'), fail = () => { out.textContent = t; }; try { navigator.clipboard.writeText(t).then(() => { out.textContent = 'Copied. Paste it anywhere.'; }, fail); } catch { fail(); } },
@@ -273,7 +277,11 @@ ${done ? `<p class="note" role="status"><b>${d.picked === q.answer ? 'Right!' : 
   const tall = matchMedia('(orientation:portrait) and (max-width:700px)');
   const tickGoal = () => { const hide = !!(play.busy || stack.length || (tall.matches && ctx.trivia?.busy)); if (goal.hidden !== hide) goal.hidden = hide; if (!hide && --goalT <= 0) { goalT = 15; drawGoal(); } };
   // while driving: pressing a stick opens the pause menu
-  const update = () => { tickGoal(); const p = [...(navigator.getGamepads?.() || [])].find(p => p?.connected), on = !!(p && (p.buttons[10]?.pressed || p.buttons[11]?.pressed)); if (on && !padWas && !stack.length) open('pause'); padWas = on; held.s = on; held.a = !!p?.buttons[0]?.pressed; held.b = !!p?.buttons[1]?.pressed; };
+  // early in the first drive, once: how to get round a corner
+  let drove = 0, wasAt = 0;
+  const turnTip = () => { const now = performance.now(), dt = Math.min(.1, (now - wasAt) / 1000); wasAt = now; if (save.options.turnTip || stack.length || play.busy || ctx.trivia?.active) return;
+    if ((ctx.car?.state?.speed || 0) > 5) drove += dt; if (drove > 14) { save.options.turnTip = true; play.keep(); hud.message(matchMedia('(pointer: coarse)').matches ? 'Tight corner? Hold DRIFT while you turn' : 'Tight corner? Hold SPACE, or SHIFT to drift', 6000); } };
+  const update = () => { tickGoal(); turnTip(); const p = [...(navigator.getGamepads?.() || [])].find(p => p?.connected), on = !!(p && (p.buttons[10]?.pressed || p.buttons[11]?.pressed)); if (on && !padWas && !stack.length) open('pause'); padWas = on; held.s = on; held.a = !!p?.buttons[0]?.pressed; held.b = !!p?.buttons[1]?.pressed; };
 
   // the pause button and the P key belong to the HUD; its pause becomes this menu
   ctx.el.addEventListener('game-pause', e => { if (e.detail?.paused) { if (!stack.length && !ctx.trivia?.asking && !ctx.trivia?.busy) open('pause'); } else if (stack.length && !hidden) close(); });

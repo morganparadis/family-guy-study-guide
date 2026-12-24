@@ -61,24 +61,25 @@ export const buildSong = def => {
   const chordHit = (b, part, pos, len, c, center, v, o) => voicing(c, center, part === 'gtr' ? [1, 3, 2] : [1, 2, 3]).forEach((n, k) => add(b, part, pos, len, n, v, { ...o, late: (o?.late || 0) + (part === 'gtr' ? k * .009 : 0) }));
   const under = (top, c) => { const out = [top]; for (let n = top - 3, last = top; out.length < 3 && n > top - 14; n--) if (c.pcs.includes(mod(n)) && last - n >= 3) { out.push(n); last = n; } return out; };
 
-  let low = 40;                                                 // the bass player's last note
-  const inRange = n => n < 31 ? n + 12 : n > 52 ? n - 12 : n;
+  let low = 45;                                                 // the bass player's last note
+  const inRange = n => { while (n < 38) n += 12; while (n > 55) n -= 12; return n; }; // kept up where it bounces and does not growl
   for (let b = 0; b < N; b++) {
     const bar = bars[b], F = bar.sec.feel, o = bar.o, lv = (k, d) => ({ lo: (F[k] || d)[0], hi: (F[k] || d)[1] });
     // ---- bass ----
     if (F.bass === 'walk') for (let beat = 0; beat < 4; beat++) {
       const pos = beat * 2, c = chordAt(b, pos), nx = chordAt(b, pos + 2), starts = beat === 0 || chordAt(b, pos - 2) !== c; let n;
-      if (starts) n = near(c.root, 41);
-      else if (nx !== c) { const to = near(nx.root, 41), r = rnd(); n = r < .45 ? to - 1 : r < .8 ? to + 1 : r < .9 ? to + 2 : near(nx.root + 7, low); if (n === low) n = to + (n < to ? 1 : -1); }
-      else { const up = low < 43 + (rnd() - .5) * 6, opts = c.steps.map(s => near(c.root + s, low + (up ? 4 : -4))).filter(x => x !== low && Math.abs(x - low) < 8); n = opts.length ? opts[Math.floor(rnd() * opts.length)] : near(c.root + 7, low); }
-      n = inRange(n); add(b, 'bass', pos, 2, n, beat % 2 ? .82 : .74, { gate: .86 });
+      if (starts) n = near(c.root, 45);
+      else if (nx !== c) { const to = near(nx.root, 45), r = rnd(); n = r < .15 ? to - 1 : r < .4 ? to + 2 : near(nx.root + 7, low); if (n === low) n = to + (n < to ? 1 : -1); }
+      else { const up = low < 47 + (rnd() - .5) * 6, opts = c.steps.map(s => near(c.root + s, low + (up ? 4 : -4))).filter(x => x !== low && Math.abs(x - low) < 8); n = opts.length ? opts[Math.floor(rnd() * opts.length)] : near(c.root + 7, low); }
+      n = inRange(n); add(b, 'bass', pos, 2, n, beat % 2 ? .82 : .74, { gate: .62 });
       if (rnd() < (def.swing > .64 ? .3 : .16) && beat % 2) add(b, 'bass', pos + 1, 1, rnd() < .5 ? n : inRange(near(c.root + 7, n)), .42, { stac: true });
       low = n;
     }
-    else if (F.bass === 'two') { for (const half of [0, 4]) { const c = chordAt(b, half), root = inRange(near(c.root, 40)); add(b, 'bass', half, 3, half && chordAt(b, 0) === c ? inRange(near(c.root + 7, 38)) : root, .8, { gate: .8 }); } if (rnd() < .5) add(b, 'bass', 7, 1, inRange(near(chordAt(b, 8).root, 40) + (rnd() < .5 ? -1 : 2)), .5); }
+    else if (F.bass === 'two') { for (const half of [0, 4]) { const c = chordAt(b, half), root = inRange(near(c.root, 40)); add(b, 'bass', half, 3, half && chordAt(b, 0) === c ? inRange(near(c.root + 7, 43)) : root, .8, { gate: .55 }); } if (rnd() < .5) add(b, 'bass', 7, 1, inRange(near(chordAt(b, 8).root, 40) + (rnd() < .5 ? -1 : 2)), .5); }
+    else if (F.bass === 'bounce') for (const p of [0, 2, 4, 6]) { const c = chordAt(b, p), root = inRange(near(c.root, 45)); add(b, 'bass', p, 1, p % 4 ? inRange(near(c.root + 7, 45)) : root, p % 4 ? .62 : .8, { gate: .7, ...lv('bassLv', [1, 9]) }); if (p === 6 && rnd() < .4) add(b, 'bass', 7, 1, inRange(near(c.root + 9, 45)), .5, { gate: .6 }); } // oom-pah
     else if (F.bass === 'surf') for (let p = 0; p < 8; p++) {
       const c = chordAt(b, p), nx = chordAt(b, 8), root = inRange(near(c.root, 40)), to = inRange(near(nx.root, 40)); let n = root;
-      if (p === 4 && bar.i % 2) n = inRange(near(c.root + 7, 38)); if (p === 3 && bar.i % 4 === 1) n = root + 12;
+      if (p === 4 && bar.i % 2) n = inRange(near(c.root + 7, 38)); if (p === 3 && bar.i % 4 === 1 && root < 44) n = root + 12;
       if (nx !== c && p === 6) n = to + (to > root ? -2 : 2); if (nx !== c && p === 7) n = to + (to > root ? -1 : 1);
       add(b, 'bass', p, 1, n, p % 2 ? .62 : p % 4 ? .72 : .84, { gate: .8, ...lv('bassLv', [1, 9]) });
     }
@@ -203,19 +204,19 @@ const SONGS = {
     },
     form: ['intro', 'A', { s: 'A', dbl: 'organ' }, 'B', 'A', 'solo', { s: 'B', lead: 'whistle' }, { s: 'A', dbl: 'vibes' }, 'turn'], loop: 1 },
 
-  // The chase, in D minor. One star is bass, hat, and a ticking guitar. Each star adds a layer: riff and full drums, organ, horns, then a high wail and bells.
-  chase: { name: 'Blue Lights', bpm: 164, swing: .5, key: 2, minor: true, feel: { bass: 'surf', drums: 'chase', comp: 'mute', compLv: [1, 1], organ: 'skank', organLv: [3, 9] },
+  // The chase, a silly caper in D major. One star is bass, hat, and a ticking guitar. Each star adds a layer: riff and full drums, organ, horns, then a high wail and bells.
+  chase: { name: 'Blue Lights', bpm: 164, swing: .5, key: 2, feel: { bass: 'bounce', drums: 'chase', comp: 'mute', compLv: [1, 1], organ: 'skank', organLv: [3, 9] },
     sections: {
-      C1: { chords: 'Dm | Dm | Bb | A7 | Dm | Dm | Gm | A7', brassLo: 4,
-        brass: '-:8 | -:5 f5. a5:2! | -:8 | -:5 e5. g5:2! | -:8 | -:5 a5. d6:2! | -:8 | a5. - a5. - a5:2! -:2',
-        more: [{ by: 'gtr', lo: 2, vel: .85, notes: 'd3:2 a3 d4 - c4 a3 f3 | g3 a3 - f3 d3:2 - a2 | bb2:2 f3 bb3 - a3 f3 d3 | e3 g3 - e3 c#3:2 - a2 | d3:2 a3 d4 - c4 a3 f3 | g3 a3 - c4 d4:2 - d3 | g2:2 d3 g3 - f3 d3 bb2 | a2 c#3 e3 g3 a3:2! -:2' },
-          { by: 'organ', lo: 5, vel: .7, notes: 'a5:8 | _:4 f5:2 g5:2 | f5:6 d5:2 | e5:6 -:2 | a5:6 c6:2 | d6:4 c6:2 a5:2 | bb5:6 g5:2 | a5:4 -:4' },
-          { by: 'vibes', lo: 5, vel: .7, notes: 'a5:8 | _:4 f5:2 g5:2 | f5:6 d5:2 | e5:6 -:2 | a5:6 c6:2 | d6:4 c6:2 a5:2 | bb5:6 g5:2 | a5:4 -:4' }] },
-      C2: { chords: 'Gm | Gm | Dm | Dm | Bb | Bb | A7 | A7', brassLo: 4,
-        brass: '-:8 | -:5 d5. g5:2! | -:8 | -:5 f5. a5:2! | -:8 | -:5 f5. bb5:2! | e5:4 g5:4 | a5:2 c#6:2! -:4',
-        more: [{ by: 'gtr', lo: 2, vel: .85, notes: 'g2:2 d3 g3 - f3 d3 bb2 | c3 d3 - bb2 g2:2 - d3 | d3:2 a3 d4 - c4 a3 f3 | g3 a3 - f3 d3:2 - a2 | bb2:2 f3 bb3 - a3 f3 d3 | d3 f3 - d3 bb2:2 - bb2 | a2:2 e3 a3 - g3 e3 c#3 | a2 c#3 e3 g3 a3:2! -:2' },
-          { by: 'organ', lo: 5, vel: .7, notes: 'd6:6 bb5:2 | g5:6 -:2 | f5:4 a5:4 | d6:6 -:2 | f6:4 d6:2 bb5:2 | d6:6 -:2 | c#6:4 e6:4 | a5:4 -:4' },
-          { by: 'vibes', lo: 5, vel: .7, notes: 'd6:6 bb5:2 | g5:6 -:2 | f5:4 a5:4 | d6:6 -:2 | f6:4 d6:2 bb5:2 | d6:6 -:2 | c#6:4 e6:4 | a5:4 -:4' }] },
+      C1: { chords: 'D6 | D6 | Bm7 | A7 | D6 | D6 | G6 | A7', brassLo: 4,
+        brass: '-:8 | -:5 f#5. a5:2! | -:8 | -:5 e5. g5:2! | -:8 | -:5 a5. d6:2! | -:8 | a5. - a5. - a5:2! -:2',
+        more: [{ by: 'gtr', lo: 2, vel: .85, notes: 'd3:2 a3 d4 - c#4 a3 f#3 | g3 a3 - f#3 d3:2 - a2 | b2:2 f#3 b3 - a3 f#3 d3 | e3 g3 - e3 c#3:2 - a2 | d3:2 a3 d4 - c#4 a3 f#3 | g3 a3 - c#4 d4:2 - d3 | g2:2 d3 g3 - f#3 d3 b2 | a2 c#3 e3 g3 a3:2! -:2' },
+          { by: 'organ', lo: 5, vel: .7, notes: 'a5:8 | _:4 f#5:2 g5:2 | f#5:6 d5:2 | e5:6 -:2 | a5:6 c#6:2 | d6:4 c#6:2 a5:2 | b5:6 g5:2 | a5:4 -:4' },
+          { by: 'vibes', lo: 5, vel: .7, notes: 'a5:8 | _:4 f#5:2 g5:2 | f#5:6 d5:2 | e5:6 -:2 | a5:6 c#6:2 | d6:4 c#6:2 a5:2 | b5:6 g5:2 | a5:4 -:4' }] },
+      C2: { chords: 'G6 | G6 | D6 | D6 | Bm7 | Bm7 | A7 | A7', brassLo: 4,
+        brass: '-:8 | -:5 d5. g5:2! | -:8 | -:5 f#5. a5:2! | -:8 | -:5 f#5. b5:2! | e5:4 g5:4 | a5:2 c#6:2! -:4',
+        more: [{ by: 'gtr', lo: 2, vel: .85, notes: 'g2:2 d3 g3 - f#3 d3 b2 | c#3 d3 - b2 g2:2 - d3 | d3:2 a3 d4 - c#4 a3 f#3 | g3 a3 - f#3 d3:2 - a2 | b2:2 f#3 b3 - a3 f#3 d3 | d3 f#3 - d3 b2:2 - b2 | a2:2 e3 a3 - g3 e3 c#3 | a2 c#3 e3 g3 a3:2! -:2' },
+          { by: 'organ', lo: 5, vel: .7, notes: 'd6:6 b5:2 | g5:6 -:2 | f#5:4 a5:4 | d6:6 -:2 | f#6:4 d6:2 b5:2 | d6:6 -:2 | c#6:4 e6:4 | a5:4 -:4' },
+          { by: 'vibes', lo: 5, vel: .7, notes: 'd6:6 b5:2 | g5:6 -:2 | f#5:4 a5:4 | d6:6 -:2 | f#6:4 d6:2 b5:2 | d6:6 -:2 | c#6:4 e6:4 | a5:4 -:4' }] },
     },
     form: ['C1', 'C2'], loop: 0 },
 

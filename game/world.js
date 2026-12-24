@@ -58,6 +58,7 @@ export const buildWorld = ctx => {
 
   ctx.scene.add(group);
   const update = (dt, s) => {
+    green.update(dt);
     const x = s && s.x === s.x ? s.x : px, z = s && s.z === s.z ? s.z : pz;
     if (dt > 0) { const jx = (x - px) / dt, jz = (z - pz) / dt; if (Math.hypot(jx, jz) < 90) { vx += (jx - vx) * .15; vz += (jz - vz) * .15; } else vx = vz = 0; }
     px = x; pz = z;

@@ -87,9 +87,11 @@ export const buildCops = ctx => {
     quiz = false; };
   // arches to shake them off, when nothing else is asking questions
   const shake = ps => { const trivia = ctx.trivia; if (!trivia?.gates || !trivia?.question || play?.busy || trivia.active || trivia.cardOpen || trivia.asking) return;
-    const m = traffic.motion, v = m?.v || 0, s = m && v > 2 ? m.dx : Math.sin(ps.heading), k = m && v > 2 ? m.dz : Math.cos(ps.heading), far = Math.max(85, 45 + v * 6.5); if (!graph.near(ps.x + s * far, ps.z + k * far, spot) || spot.d > 40) return; // time to read the question at any speed
+    // straight ahead on this street if there is room, else the next good street in front of the car; with neither, it waits for a better moment
+    const ahead = p => { const dx = p.x - ps.x, dz = p.z - ps.z, d = Math.hypot(dx, dz) || 1; return (dx * Math.sin(ps.heading) + dz * Math.cos(ps.heading)) / d > .75; };
+    const at = trivia.arches?.find(ps, { n: 4, strict: true }) || trivia.arches?.find(ps, { n: 4 }); if (!at || !ahead(at)) return;
     try { const q = trivia.question({ level: clamp(stars, 1, 5) }); if (!q) return; gateBusy = true; say('Shake them off: drive through the right answer', 2600);
-      Promise.resolve(trivia.gates({ question: q, at: { x: spot.x, z: spot.z }, seconds: 22, title: 'Shake them off' })).catch(() => {}).finally(() => { gateBusy = false; gateT = 20; }); } catch { gateBusy = false; } };
+      Promise.resolve(trivia.gates({ question: q, at: { x: at.x, z: at.z }, seconds: 40, title: 'Shake them off' })).catch(() => {}).finally(() => { gateBusy = false; gateT = 20; }); } catch { gateBusy = false; } };
 
   // ---- hits ----
   function rammed(c, vx, vz) { // the player drove into a patrol car
@@ -145,7 +147,7 @@ export const buildCops = ctx => {
   const siren = near => { const on = !!ctx.car?.fx?.soundOn; if (!sir) { if (!on || near > 200) return; const ac = traffic.audio(); if (!ac) return;
       const o = ac.createOscillator(), lfo = ac.createOscillator(), depth = ac.createGain(), lp = ac.createBiquadFilter(), g = ac.createGain(); o.type = 'triangle'; o.frequency.value = 640; lfo.frequency.value = .42; depth.gain.value = 130; lfo.connect(depth); depth.connect(o.frequency);
       lp.type = 'lowpass'; lp.frequency.value = 1500; g.gain.value = 0; o.connect(lp); lp.connect(g); g.connect(ac.destination); o.start(); lfo.start(); sir = { ac, g }; }
-    const t = sir.ac.currentTime, vol = on && near < 200 ? .07 / (1 + near / 22) : 0; sir.g.gain.cancelScheduledValues(t); sir.g.gain.setTargetAtTime(vol, t, .1); sir.g.gain.setTargetAtTime(0, t + .4, .12); };
+    const t = sir.ac.currentTime, vol = on && near < 200 ? .03 / (1 + near / 22) : 0; sir.g.gain.cancelScheduledValues(t); sir.g.gain.setTargetAtTime(vol, t, .1); sir.g.gain.setTargetAtTime(0, t + .4, .12); };
 
   const draw = (c, n, left, right) => { const a = M.mesh.instanceMatrix.array, o = n * 16, sh = Math.sin(c.heading), ch = Math.cos(c.heading), p = -(c.pitch + c.dive), sp = Math.sin(p), cp = Math.cos(p), sr = Math.sin(c.roll), cr = Math.cos(c.roll);
     a[o] = cr * ch + sr * sp * sh; a[o + 1] = sr * cp; a[o + 2] = -cr * sh + sr * sp * ch; a[o + 3] = 0; a[o + 4] = -sr * ch + cr * sp * sh; a[o + 5] = cr * cp; a[o + 6] = sr * sh + cr * sp * ch; a[o + 7] = 0;

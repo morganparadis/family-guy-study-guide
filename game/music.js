@@ -2,10 +2,11 @@
 // Free roam rotates three songs. A mission plays the same song faster with more players. Police stars bring the chase tune, one layer per star.
 // A question card gets a quiet vamp, the title screen has its own theme, and answers, missions, tapes, and new cars get short stings.
 // Songs change on a beat with a cross-fade. Notes are scheduled a third of a second ahead by a timer, so a slow frame never makes the band stumble.
-// Options: ctx.play.save.options.music (on unless false) and .musicVolume (0 to 1, default .5). N turns the music on and off, Shift+N skips to the next song.
+// Options: ctx.play.save.options.music (on unless false) and .musicVolume (0 to 1, default MUSIC_VOLUME). The sound switch (M) silences it too. N turns the music on and off, Shift+N skips to the next song.
 import { makeSynth } from './music-synth.js';
 import { song, sting, ROAM, IDS, STING_IDS } from './music-songs.js';
 
+export const MUSIC_VOLUME = .25;
 const AHEAD = .32, EVERY = 45;
 const LEVEL = { title: 1, think: .6, chase: 1, roam: .9, mission: 1 };
 
@@ -31,7 +32,7 @@ export const buildMusic = ctx => {
   const play = ctx.play, opts = play.save.options ||= {}, hud = ctx.look?.hud;
   let ac = null, synth = null, own = false, outG = null, duckG = null, tone = null, decks = [], deckN = 0, stingDeck = null;
   let cur = null, old = null, timer = 0, touched = false, lock = 0, roam = Math.floor(Math.random() * ROAM.length), starsEv = 0, duck = 1, duckSet = 1, outSet = -1, toneSet = 0, lastSting = '', lastStingAt = -9, mode = 'roam';
-  let on = opts.music !== false, volume = typeof opts.musicVolume === 'number' ? Math.min(1, Math.max(0, opts.musicVolume)) : .5;
+  let on = opts.music !== false, volume = typeof opts.musicVolume === 'number' ? Math.min(1, Math.max(0, opts.musicVolume)) : MUSIC_VOLUME;
   const saved = new Map(), want = { id: '', level: 1, mul: 1 };
   const starGetter = () => { const c = ctx.cops; return c && Object.getOwnPropertyDescriptor(c, 'stars')?.get ? c.stars | 0 : starsEv; };
   const choose = () => {
@@ -51,8 +52,9 @@ export const buildMusic = ctx => {
     cur = makePlayer(s, deck, at, !fromTop && ROAM.includes(id) && saved.has(id) ? saved.get(id) : 0, want.level, want.mul);
     lock = at + 1.3;
   };
+  const soundOn = () => own || ctx.car?.audio?.on !== false;
   const tick = () => {
-    if (!synth || !on || document.hidden) return;
+    if (!synth || !on || document.hidden || !soundOn()) return;
     if (ac.state !== 'running') { ac.resume?.().catch?.(() => {}); return; }
     const now = ac.currentTime; choose();
     if (cur && cur.t0 + 4 * cur.beat < now - .2) { cur.t0 = now + .1; cur.i = 0; old = null; }       // fell far behind (tab was asleep): pick the bar up again
@@ -76,14 +78,14 @@ export const buildMusic = ctx => {
       const shared = ctx.car?.audio?.context || ctx.car?.fx?.context;
       own = !(shared && typeof shared.createGain === 'function'); ac = own ? new (window.AudioContext || window.webkitAudioContext)() : shared;
       synth = makeSynth(ac); tone = ac.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = toneSet = 20000; outG = ac.createGain(); outG.gain.value = 0; duckG = ac.createGain();
-      synth.out.connect(tone); tone.connect(outG); outG.connect(duckG); duckG.connect(ac.destination);
+      synth.out.connect(tone); tone.connect(outG); outG.connect(duckG); duckG.connect((!own && ctx.car?.audio?.master) || ac.destination); // under the sound switch
       decks = [synth.makeDeck(), synth.makeDeck(), synth.makeDeck()]; stingDeck = synth.makeDeck();
       timer = setInterval(tick, EVERY); tick();
     } catch (e) { console.warn('music is not running:', e.message); synth = null; on = false; }
   };
   const quiet = () => { if (!synth) return; outSet = -1; outG.gain.setTargetAtTime(0, ac.currentTime, .04); if (own) setTimeout(() => { if ((!on || document.hidden) && ac.state === 'running') ac.suspend(); }, 250); };
   const stingNow = id => {
-    if (!synth || !on || document.hidden || ac.state !== 'running') return;
+    if (!synth || !on || document.hidden || !soundOn() || ac.state !== 'running') return;
     const now = ac.currentTime; if (id === lastSting && now - lastStingAt < .25) return;
     lastSting = id; lastStingAt = now; playSting(synth, id, now + .02, fold(cur ? cur.s.key : 0), stingDeck);
   };
@@ -102,7 +104,7 @@ export const buildMusic = ctx => {
   addEventListener('keydown', e => {
     if (e.code !== 'KeyN' || e.repeat || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName) || e.target?.isContentEditable) return;
     if (e.shiftKey && on) { hud?.message?.('Next song: ' + api.next()); return; }
-    api.setOn(!on); hud?.message?.(on ? 'Music on' : 'Music off');
+    if (touched && !soundOn()) { opts.sound = true; ctx.car?.setSound?.(true); api.setOn(true); } else api.setOn(!on); hud?.message?.(on ? 'Music on' : 'Music off');
   });
   document.addEventListener('visibilitychange', () => { if (!synth) return; if (document.hidden) quiet(); else if (on) { if (own) ac.resume(); tick(); } });
   play.on('answer', d => stingNow(d.right ? 'right' : 'wrong'));

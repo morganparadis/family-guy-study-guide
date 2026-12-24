@@ -16,7 +16,7 @@ export const buildCollect = ctx => {
   const ground = (x, z) => { const h = world.heightAt(x, z); return h === h ? h : 0; };   // looked up each time: jumps are added on top of the world's ground
   const say = (t, ms) => hud.message(t, ms);
   const pop = (hz, len = .09) => { // a short blip when you pick something up, only if the car's sound is on
-    try { if (!ctx.car?.fx?.soundOn) return; const A = pop.a ||= new (window.AudioContext || window.webkitAudioContext)(), o = A.createOscillator(), g = A.createGain(); o.type = 'square'; o.frequency.value = hz; g.gain.value = .04; g.gain.setTargetAtTime(0, A.currentTime + len, .03); o.connect(g).connect(A.destination); o.start(); o.stop(A.currentTime + len + .2); } catch { /* no sound */ }
+    try { if (!ctx.car?.fx?.soundOn) return; const A = pop.a ||= new (window.AudioContext || window.webkitAudioContext)(), o = A.createOscillator(), g = A.createGain(); o.type = 'square'; o.frequency.value = hz; g.gain.value = .022; g.gain.setTargetAtTime(0, A.currentTime + len, .03); o.connect(g).connect(A.destination); o.start(); o.stop(A.currentTime + len + .2); } catch { /* no sound */ }
   };
 
   // ---- where the car can get to ----
@@ -66,20 +66,20 @@ export const buildCollect = ctx => {
     for (const pass of [0, 1]) for (const c of order) { if (out.length === 30 || ids.has(c[1]) || (!pass && seen.has(c[3]))) continue; seen.add(c[3]); ids.add(c[1]); out.push(c); }
     return out;
   };
-  const SPOT_KIND = { jump: 'On top of a jump', edge: 'Out past the last houses', behind: 'Behind the houses', open: 'Off the road' };
+  const SPOT_KIND = { edge: 'Out past the last houses', behind: 'Behind the houses', open: 'Off the road' };
   const pickSpots = n => {
     const rnd = ctx.random(9917), spots = [], far = (x, z, d) => spots.every(s => (s.x - x) ** 2 + (s.z - z) ** 2 > d * d);
     const take = (list, most, gap, kind) => { let got = 0; for (const c of list) { if (got >= most || spots.length >= n) break; if (far(c.x, c.z, gap)) { spots.push({ x: c.x, z: c.z, kind }); got++; } } };
-    const jumps = []; for (const b of ctx.props?.debug?.bumps || []) if (gridReach(b.x, b.z)) jumps.push({ x: b.x, z: b.z });
+    const jumps = [...(ctx.props?.debug?.bumps || []), ...(ctx.props?.debug?.ramps || [])], onJump = (x, z) => jumps.some(b => (b.x - x) ** 2 + (b.z - z) ** 2 < 225); // never on or right by a jump
     const edge = [], behind = [], open = [];
     for (let z = gz0 + 2; z < gz0 + GH; z += 3) for (let x = gx0 + 2; x < gx0 + GW; x += 3) {
       if (!gridReach(x, z) || !gridReach(x + 1, z) || !gridReach(x - 1, z) || !gridReach(x, z + 1) || !gridReach(x, z - 1)) continue;
-      const d = net.dist(x, z), out = net.outside(x, z);
+      if (onJump(x, z)) continue; const d = net.dist(x, z), out = net.outside(x, z);
       if (out > 6 && d > 8) edge.push({ x, z }); else if (out <= 0 && d >= 15) behind.push({ x, z }); else if (out <= 0 && d >= 7) open.push({ x, z });
     }
     const mix = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
-    for (const a of [jumps, edge, behind, open]) mix(a);
-    take(jumps, 5, 40, 'jump'); take(edge, 7, 90, 'edge');
+    for (const a of [edge, behind, open]) mix(a);
+    take(edge, 7, 90, 'edge');
     for (let gap = 70; spots.length < n && gap > 8; gap *= .8) { take(behind, n, gap, 'behind'); if (gap < 30) take(open, n, gap, 'open'); }
     return spots;
   };
@@ -112,6 +112,12 @@ export const buildCollect = ctx => {
   };
   const pickUp = async t => {
     save.found.push(t.id); play.keep(); showTapes(); play.pins.delete('tape:' + t.id); pop(880, .16);
+    if (mustWait()) { say('Tape grabbed! Its question comes in a moment.', 2600); waiting.push(t); return; }
+    await askNow(t);
+  };
+  // a tape can be grabbed any time but during a mission. In a chase, a pop quiz, or the daily run, its question waits its turn.
+  const waiting = [], mustWait = () => !!(asking || play.busy || ctx.trivia?.active || ctx.trivia?.cardOpen || (ctx.cops?.stars || 0) > 0);
+  const askNow = async t => {
     const r = await quiz(t, `Tape ${t.n} of ${tapes.length} found`);
     if (r?.right) { say(`Tape unlocked! ${total()} of ${tapes.length}`, 2600); setTimeout(() => ctx.menu?.open?.('shelf', { play: t.id }), 900); }
     else say('The tape is on your shelf. Try it again there.', 3200);
@@ -141,7 +147,7 @@ export const buildCollect = ctx => {
         if (pts.length >= 6) addLine(pts); s += 95 + rnd() * 70; dir = -dir; }
     }
     tapes.forEach((t, n) => { // every other tape has a trail: the flood's own way back toward the street, thinned out
-      if (n % 2 || t.kind === 'jump') return; const pts = []; let k = cellOf(t.x, t.z);
+      if (n % 2) return; const pts = []; let k = cellOf(t.x, t.z);
       for (let i = 0; k >= 0 && i < 34; i++, k = from[k]) if (i >= 9 && i % 5 === 4) pts.push([cx(k), cz(k)]);
       if (pts.length >= 3) addLine(pts);
     });
@@ -219,7 +225,7 @@ export const buildCollect = ctx => {
   play.on('mission-start', () => run.on && quitDaily());
 
   // ---- every frame ----
-  let spin = 0, pinT = 0, nagT = 0, clockT = 0;
+  let waitT = 0, spin = 0, pinT = 0, nagT = 0, clockT = 0;
   const update = (dt, car) => {
     spin = (spin + dt * 2.6) % (Math.PI * 2); nagT -= dt;
     // coins near the car turn, and the ones it touches are picked up
@@ -237,8 +243,9 @@ export const buildCollect = ctx => {
     // tapes turn and bob; touching one asks its question
     for (let i = 0; i < tapes.length; i++) { const t = tapes[i]; if (t.found) continue; const d2 = (t.x - car.x) ** 2 + (t.z - car.z) ** 2; if (d2 > 40000) continue;
       Q.setFromAxisAngle(UP, spin * .6 + i).multiply(TILT); P.set(t.x, t.y + 1.3 + Math.sin(spin * 2 + i) * .12, t.z); tapeMesh.setMatrixAt(i, M.compose(P, Q, S)); touched = true;
-      if (d2 < 7.3 && Math.abs(t.y - car.y) < 3 && !asking) { if (play.busy) { if (nagT < 0) { nagT = 5; say('A tape! Come back for it when you are free.', 2200); } } else pickUp(t); }
+      if (d2 < 7.3 && Math.abs(t.y - car.y) < 3) { if (play.busy && play.busy !== 'daily') { if (nagT < 0) { nagT = 5; say('A tape! Come back for it when you are free.', 2200); } } else pickUp(t); }
     }
+    if (waiting.length && !mustWait()) { if ((waitT += dt) > 1) { waitT = 0; askNow(waiting.shift()); } } else waitT = 0;
     tapeMesh.instanceMatrix.needsUpdate = true;
     // a tape close by shows on the minimap, so the last few meters are a hunt and not a guess
     if ((pinT -= dt) < 0) { pinT = .5; for (const t of tapes) { const id = 'tape:' + t.id, close = !t.found && (t.x - car.x) ** 2 + (t.z - car.z) ** 2 < 55 * 55; if (close && !play.pins.has(id)) play.pins.set(id, { x: t.x, z: t.z, color: '#ffd60a', shape: 'star', edge: false }); else if (!close && play.pins.has(id)) play.pins.delete(id); } }
