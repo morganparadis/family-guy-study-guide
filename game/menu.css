@@ -1,0 +1,167 @@
+/* The game's menus, in the study guide's look: red, yellow, black, and white, thick black lines, square corners. */
+.dx{position:fixed;inset:0;z-index:60;display:grid;place-items:center;grid-template:minmax(0,1fr)/minmax(0,1fr);background:rgba(17,17,17,.62);color:#111;font:17px/1.45 "Libre Franklin",system-ui,sans-serif;--k:#111;--red:#d2161e;--deep:#a80f16;--sun:#ffd60a;
+  padding:max(env(safe-area-inset-top),14px) max(env(safe-area-inset-right),14px) max(env(safe-area-inset-bottom),14px) max(env(safe-area-inset-left),14px);-webkit-text-size-adjust:100%}
+.dx[hidden]{display:none}
+.dx *{box-sizing:border-box;min-width:0}
+.dx [hidden]{display:none!important}
+.dx h1,.dx h2,.dx .toon{font-family:"Lilita One","Arial Black",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+.dx h1{font-size:clamp(26px,4.4vw,40px)}.dx h2{font-size:clamp(21px,3vw,27px)}.dx h3{margin:0;font-size:18px;line-height:1.25;font-weight:800}
+.dx p{margin:0}.dx ul,.dx ol{list-style:none;margin:0;padding:0}.dx a{color:inherit}.dx img,.dx video{display:block;max-width:100%}
+.dx .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.dx :focus{outline:none}
+.dx :focus-visible,.dx.keys :focus{outline:4px solid var(--k);outline-offset:3px}
+.dx .dx-top :focus-visible,.dx.keys .dx-top :focus{outline-color:#fff;outline-offset:2px}
+
+/* one screen: a red bar with the name, then a white page that scrolls */
+.dx-screen{display:flex;flex-direction:column;width:min(100%,860px);max-height:100%;background:#fff;border:4px solid var(--k);box-shadow:8px 8px 0 var(--k);overflow:hidden;position:relative}
+.dx-top{flex:none;display:flex;align-items:center;gap:12px;min-height:60px;padding:6px 14px;background:var(--red);color:#fff;border-bottom:4px solid var(--k);position:relative;z-index:3}
+.dx-top h1{flex:1}
+.dx-coins{flex:none;font-family:"Lilita One","Arial Black",sans-serif;font-size:19px;background:#fff;color:var(--k);border:3px solid var(--k);padding:2px 10px;white-space:nowrap}
+.dx-body{flex:1;overflow-y:auto;grid-auto-rows:max-content;overscroll-behavior:contain;padding:18px;display:grid;gap:16px;align-content:start;position:relative;z-index:1}
+
+.dx button,.dx .btn{font:inherit;color:var(--k);cursor:pointer;touch-action:manipulation}
+.dx .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:8px 20px;border:3px solid var(--k);border-radius:0;background:#fff;font-weight:800;text-decoration:none;text-align:center}
+.dx .btn:hover{background:var(--sun)}
+.dx .btn.go{background:var(--red);color:#fff}.dx .btn.go:hover{background:var(--deep)}
+.dx .btn.sun{background:var(--sun)}.dx .btn.sun:hover{background:#fff}
+.dx .btn[aria-disabled=true]{background:#fff;color:#55504a;border-style:dashed;cursor:default}
+.dx .btn[aria-pressed=true],.dx .btn[aria-checked=true]{background:var(--k);color:#fff}
+.dx .btn small{display:block;font-weight:600;font-size:14px}
+.dx-back{flex:none;min-height:44px!important;padding:4px 14px!important}
+.dx .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.dx .meta{color:#55504a;font-size:15px}
+.dx .note{border:3px solid var(--k);background:var(--sun);padding:10px 14px;font-weight:600}
+.dx .via{font-size:14px;color:#55504a}
+
+/* the title and pause screens: one big button, a grid of equal ones, then a smaller last row */
+.dx .dx-drive{width:100%;min-height:68px;font-family:"Lilita One","Arial Black",sans-serif;font-weight:400;font-size:30px;letter-spacing:.03em}
+.dx-list{display:grid;gap:10px;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:1fr}
+.dx-list li{display:grid;grid-column:span 2}
+.dx-list.five li:nth-child(-n+2){grid-column:span 3}
+.dx-list .btn{flex-direction:column;justify-content:center;gap:0;align-items:flex-start;text-align:left;min-height:64px;font-size:18px}
+.dx-last{justify-content:center}
+.dx-last .btn{min-height:44px;padding:4px 18px;font-size:15px}
+.on-title .via{text-align:center}
+/* nothing of the game's own readouts shows around or under an open screen */
+body.dx-open .hud,body.dx-open .drive{visibility:hidden}
+
+/* title */
+.on-title .dx-brand{flex:none;background:var(--red);border-bottom:4px solid var(--k);padding:8px 16px;display:flex;justify-content:center}
+.on-title .dx-brand img{height:clamp(52px,11vh,92px);width:auto}
+.on-title .dx-name{display:grid;gap:8px;justify-items:center;text-align:center}
+.on-title h1{font-size:clamp(34px,7vw,60px);color:var(--k)}
+.on-title .tag{background:var(--sun);border:3px solid var(--k);padding:4px 14px;font-weight:800}
+.dx-facts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.dx-facts li{border:3px solid var(--k);padding:2px 10px;font-weight:600;font-size:15px}.dx-facts b{font-family:"Lilita One","Arial Black",sans-serif;font-weight:400;font-size:18px}
+
+/* rows of things: missions, missed questions, records */
+.dx-rows{display:grid;gap:0;border:3px solid var(--k)}
+.dx-rows>li{display:grid;gap:6px 14px;grid-template-columns:1fr auto;align-items:center;padding:12px 14px}
+.dx-rows>li+li{border-top:3px solid var(--k)}
+.dx-rows>li>div{display:grid;gap:4px}
+.dx-chapter{display:grid;gap:8px}
+.medal{display:inline-flex;vertical-align:middle;align-items:center;gap:6px;font-weight:800;font-size:15px;white-space:nowrap}
+.medal i{width:26px;height:26px;border-radius:50%;border:3px solid var(--k);background:#fff;display:inline-block;flex:none}
+.medal.m3 i{background:var(--sun)}.medal.m2 i{background:#fff;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 6px var(--k)}.medal.m1 i{background:var(--red)}.medal.m0 i{border-style:dashed}
+
+/* study record */
+.dx-bars{display:grid;gap:10px}
+.dx-bars li{display:grid;grid-template-columns:minmax(90px,1fr) 2fr;gap:4px 12px;align-items:center}
+.dx-bars .bar{height:22px;border:3px solid var(--k);background:#fff}.dx-bars .bar i{display:block;height:100%;background:var(--red);border-right:3px solid var(--k)}.dx-bars .bar i[style="width:0%"]{border:0}
+.dx-bars span{font-weight:600}.dx-bars small{grid-column:1/-1;color:#55504a;font-size:14px;margin-top:-4px}
+.dx-big{display:flex;flex-wrap:wrap;gap:10px}
+.dx-big li{flex:1 1 120px;border:3px solid var(--k);padding:8px 12px}.dx-big b{display:block;font-family:"Lilita One","Arial Black",sans-serif;font-weight:400;font-size:30px;line-height:1.1}
+.dx-missed li{grid-template-columns:1fr}
+.dx-missed .ans{font-weight:800}
+
+/* tape shelf */
+.dx-shelf{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(138px,1fr))}
+.dx-shelf li{display:grid}
+.dx-shelf .tape{display:grid;gap:4px;align-content:start;text-align:left;padding:0 0 8px;border:3px solid var(--k);background:#fff;font-size:14px;line-height:1.3;min-height:132px}
+.dx-shelf .tape>*{padding:0 8px}
+.dx-shelf .tape .pic{padding:0;aspect-ratio:16/10;border-bottom:3px solid var(--k);background:var(--k);display:grid;place-items:center;color:#fff;font-family:"Lilita One","Arial Black",sans-serif;font-size:30px;overflow:hidden}
+.dx-shelf .tape .pic img{width:100%;height:100%;object-fit:cover}
+.dx-shelf .tape b{font-family:"Lilita One","Arial Black",sans-serif;font-weight:400;font-size:17px}
+.dx-shelf button.tape:hover{background:var(--sun)}
+.dx-shelf .tape.locked .pic{background:var(--sun);color:var(--k)}
+.dx-shelf .tape.lost{border-style:dashed;color:#55504a}.dx-shelf .tape.lost .pic{background:#fff;color:#55504a;border-bottom-style:dashed}
+.dx-watch{display:grid;gap:10px;justify-items:start}
+.dx-watch .clip{position:relative;border:4px solid var(--k);background:var(--k);width:min(100%,560px);justify-self:center}
+.dx-watch video{width:100%;max-height:52vh;object-fit:contain}
+.dx-watch .clip .btn{position:absolute;left:8px;bottom:8px;min-height:44px;padding:4px 14px}
+.dx-watch .cap{font-weight:600}
+
+/* garage: the car is drawn by the game itself, through a window in the page */
+.dx.on-garage{background:none}
+.on-garage .dx-screen{background:none;box-shadow:8px 8px 0 var(--k),0 0 0 200vmax rgba(17,17,17,.62)}
+.on-garage .dx-body{background:none;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.on-garage .dx-body>*{position:relative;z-index:1}
+.dx-stage{aspect-ratio:16/10;border:4px solid var(--k);box-shadow:0 0 0 200vmax #fff;z-index:0!important;align-self:start;min-height:120px;width:100%}
+.dx-cars{grid-column:1/-1;display:flex;gap:8px;overflow-x:auto;padding:4px;margin:-4px;scrollbar-width:thin}
+.dx-cars .btn{flex:none;flex-direction:column;gap:0;min-width:104px;padding:6px 12px}
+.dx-car{display:grid;gap:10px;align-content:start}
+.dx-stats{display:grid;gap:6px}
+.dx-stats li{display:grid;grid-template-columns:92px 1fr;gap:10px;align-items:center;font-weight:600;font-size:15px}
+.dx-stats .pips{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;height:16px}.dx-stats .pips i{border:2px solid var(--k);background:#fff}.dx-stats .pips i.on{background:var(--red)}
+
+/* options */
+.dx-slide{display:grid;grid-template-columns:1fr minmax(120px,2fr) 3ch;gap:6px 12px;align-items:center;font-weight:600}
+.dx-slide input{width:100%;height:44px;margin:0;accent-color:#d2161e;cursor:pointer}
+.dx-slide output{font-family:"Lilita One","Arial Black",sans-serif;font-size:19px;text-align:right}
+@media (max-width:600px){.dx-slide{grid-template-columns:1fr 3ch}.dx-slide span{grid-column:1/-1}}
+.dx-opts{display:grid;gap:14px}
+.dx-opts fieldset{border:3px solid var(--k);margin:0;padding:10px 14px 14px;display:grid;gap:8px}
+.dx-opts legend{font-family:"Lilita One","Arial Black",sans-serif;font-size:20px;padding:0 8px}
+.dx-keys{border-collapse:collapse;width:100%;font-size:15px}
+.dx-keys th,.dx-keys td{border:2px solid var(--k);padding:6px 8px;text-align:left;vertical-align:top}.dx-keys thead th{background:var(--k);color:#fff}.dx-keys tbody th{font-weight:800}
+.dx-scroll{overflow-x:auto}
+
+/* results and question cards */
+.dx-score{display:grid;gap:6px;justify-items:center;text-align:center}
+.dx-score .n{font-family:"Lilita One","Arial Black",sans-serif;font-size:clamp(46px,9vw,76px);line-height:1;color:var(--red);-webkit-text-stroke:3px var(--k);paint-order:stroke fill}
+.dx-score .best{background:var(--sun);border:3px solid var(--k);padding:2px 12px;font-weight:800}
+.dx-ask{display:grid;gap:10px}
+.dx-ask .q{font-size:20px;font-weight:800;line-height:1.3}
+.dx-ask ol{display:grid;gap:8px}
+.dx-ask ol .btn{width:100%;justify-content:flex-start;text-align:left;font-weight:600}
+.dx-ask ol .btn b{flex:none;width:30px;height:30px;display:grid;place-items:center;background:var(--k);color:#fff;font-family:"Lilita One","Arial Black",sans-serif;font-weight:400}
+.dx-ask .btn.right{background:var(--sun)}.dx-ask .btn.wrong{background:var(--k);color:#fff;text-decoration:line-through}
+
+/* phones */
+@media (max-width:600px),(max-height:480px){
+  .dx{padding:0;place-items:stretch}
+  .dx-screen{width:100%;height:100%;max-height:none;border:0;box-shadow:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+  .dx-body{padding:14px}
+}
+@media (max-width:600px){
+  .on-garage .dx-body{grid-template-columns:1fr}
+  .dx-rows>li{grid-template-columns:1fr}
+  .dx-list li,.dx-list.five li:nth-child(-n+2){grid-column:span 6}
+  .dx-list{grid-auto-rows:auto}
+  .dx-bars li{grid-template-columns:1fr}
+}
+@media (max-height:480px){
+  .dx-top{min-height:48px;padding:3px 14px}.dx-top h1{font-size:24px}
+  .on-title .dx-screen{flex-direction:row}
+  .on-title .dx-brand{flex:0 0 34%;border-bottom:0;border-right:4px solid var(--k);align-items:center}
+  .on-title .dx-brand img{height:auto;width:100%}
+  .on-title h1{font-size:34px}
+  .dx-list{gap:8px}.dx-list .btn{min-height:48px;font-size:16px;padding:4px 12px}.dx-list .btn small{font-size:13px}.dx .dx-drive{min-height:50px;font-size:24px}
+  .dx-body{gap:10px;padding:10px 14px}
+  .dx-stage{aspect-ratio:auto;height:min(46vh,190px)}
+  .dx-watch video{max-height:44vh}
+}
+@media (prefers-reduced-motion:no-preference){.dx .btn{transition:background-color .12s}}
+/* the game's speed lines go away when the player asks for less motion */
+.hud.calm .lines{display:none}
+
+/* what the coins are for, on the driving screen */
+.dx-how{grid-column:1/-1;margin:0}
+.hud .goal{position:absolute;left:max(env(safe-area-inset-left),calc(var(--u)*.8));top:calc(max(env(safe-area-inset-top),var(--u)*.8) + var(--u)*4.9 + 40px);width:calc(var(--u)*13.5);min-width:150px;min-height:44px;padding:calc(var(--u)*.45) calc(var(--u)*.7) calc(var(--u)*.6);display:grid;gap:3px;text-align:left;background:#fff;border-radius:calc(var(--u)*.9);font-family:"Libre Franklin",system-ui,sans-serif;font-weight:600;font-size:max(12px,calc(var(--u)*.92));line-height:1.2}
+.hud .goal[hidden]{display:none}
+.hud .goal b{font-family:"Lilita One","Arial Black",sans-serif;font-weight:400;font-size:max(14px,calc(var(--u)*1.2));line-height:1.1;margin-bottom:2px}
+.hud .goal .gl span+span{white-space:nowrap}.hud .goal .gl{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.hud .goal .gb{display:block;height:max(8px,calc(var(--u)*.6));border:2px solid #111;border-radius:99px;background:#e6e6e6;overflow:hidden}
+.hud .goal .gb i{display:block;height:100%;background:#ffd60a}.hud .goal .gb.full i{background:#58c93f}
+.hud .goal.can{background:#ffd60a}.hud .goal .gk{border:2px solid #111;border-radius:.35em;padding:0 .45em;background:#fff}
+.hud.touch .goal .gk{display:none}

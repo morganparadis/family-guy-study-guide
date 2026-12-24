@@ -1,0 +1,142 @@
+// The heads-up display: coins, speedometer, round minimap, messages, controls hint, pause.
+// Plain DOM over the canvas, in the site's style: red, yellow, thick black outlines, chunky letters.
+const CSS = `
+.hud{position:absolute;inset:0;pointer-events:none;z-index:5;font-family:"Lilita One","Arial Black",Impact,system-ui,sans-serif;color:#fff;user-select:none;-webkit-user-select:none;
+  --u:clamp(.62rem,1.9vmin,1rem);padding:max(env(safe-area-inset-top),calc(var(--u)*.8)) max(env(safe-area-inset-right),calc(var(--u)*.8)) max(env(safe-area-inset-bottom),calc(var(--u)*.8)) max(env(safe-area-inset-left),calc(var(--u)*.8));box-sizing:border-box}
+.hud *{box-sizing:border-box}
+.hud .ink{-webkit-text-stroke:calc(var(--u)*.42) #111;paint-order:stroke fill;text-shadow:0 calc(var(--u)*.2) 0 #111;letter-spacing:.02em}
+.hud .tl{position:absolute;left:inherit;top:inherit;display:flex;gap:calc(var(--u)*.6);align-items:center;left:max(env(safe-area-inset-left),calc(var(--u)*.8));top:max(env(safe-area-inset-top),calc(var(--u)*.8))}
+.hud .coins{display:flex;align-items:center;gap:calc(var(--u)*.5);height:calc(var(--u)*3.4);padding:0 calc(var(--u)*1) 0 calc(var(--u)*.35);background:#d2161e;border:calc(var(--u)*.3) solid #111;border-radius:99px;box-shadow:0 calc(var(--u)*.3) 0 #111;font-size:calc(var(--u)*2)}
+.hud .coin{width:calc(var(--u)*2.4);height:calc(var(--u)*2.4);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3a0 0 18%,#ffd60a 19% 58%,#e0a800 59%);border:calc(var(--u)*.26) solid #111;display:grid;place-items:center;color:#111;font-size:calc(var(--u)*1.4);line-height:1}
+.hud .coins.pop .coin{animation:hud-pop .28s ease-out}
+.hud button{pointer-events:auto;font:inherit;color:#111;cursor:pointer;background:#ffd60a;border:calc(var(--u)*.3) solid #111;border-radius:calc(var(--u)*.7);box-shadow:0 calc(var(--u)*.3) 0 #111;touch-action:manipulation}
+.hud button:hover{background:#fff}.hud button:active{transform:translateY(calc(var(--u)*.2));box-shadow:0 calc(var(--u)*.1) 0 #111}
+.hud button:focus-visible{outline:4px solid #fff;outline-offset:2px}
+.hud .pause{width:calc(var(--u)*3.4);height:calc(var(--u)*3.4);min-width:44px;min-height:44px;display:grid;place-items:center;padding:0}
+.hud .pause i{display:block;width:38%;height:42%;border:solid #111;border-width:0 calc(var(--u)*.45)}
+.hud .map{position:absolute;right:max(env(safe-area-inset-right),calc(var(--u)*.8));top:max(env(safe-area-inset-top),calc(var(--u)*.8));width:calc(var(--u)*9.4);height:calc(var(--u)*9.4);border-radius:50%;border:calc(var(--u)*.36) solid #111;box-shadow:0 0 0 calc(var(--u)*.3) #ffd60a,0 0 0 calc(var(--u)*.56) #111,0 calc(var(--u)*.7) 0 calc(var(--u)*.3) rgba(17,17,17,.35);background:#8fd05e;overflow:hidden}
+.hud .map canvas{width:100%;height:100%;display:block}
+.hud .speed{position:absolute;right:max(env(safe-area-inset-right),calc(var(--u)*.8));bottom:max(env(safe-area-inset-bottom),calc(var(--u)*.8));width:calc(var(--u)*10);height:calc(var(--u)*10)}
+.hud .speed svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 calc(var(--u)*.3) 0 rgba(17,17,17,.4))}
+.hud .speed text{font-family:inherit;paint-order:stroke fill;stroke:#111;stroke-linejoin:round}
+.hud .msg{position:absolute;left:50%;top:16%;transform:translateX(-50%);max-width:86%;text-align:center;font-size:calc(var(--u)*3.1);line-height:1.05;color:#ffd60a;opacity:0;transition:opacity .25s}
+.hud .msg.on{opacity:1}.hud .msg.on.bounce{animation:hud-in .35s cubic-bezier(.2,1.6,.4,1)}
+.hud .hint{position:absolute;left:50%;bottom:max(env(safe-area-inset-bottom),calc(var(--u)*1.2));transform:translateX(-50%);max-width:min(70%,34rem);padding:calc(var(--u)*.55) calc(var(--u)*1.1);background:#fff;color:#111;border:calc(var(--u)*.3) solid #111;border-radius:calc(var(--u)*.9);box-shadow:0 calc(var(--u)*.3) 0 #111;font-size:calc(var(--u)*1.25);text-align:center;transition:opacity .6s;line-height:1.25}
+.hud .hint b{display:inline-block;background:#ffd60a;border:2px solid #111;border-radius:.35em;padding:0 .35em;margin:0 .1em;font-weight:400}
+.hud .hint.off{opacity:0}
+.hud .lines{position:absolute;inset:0;opacity:0;background:repeating-conic-gradient(from 0deg at 50% 46%,rgba(255,255,255,0) 0 2.2deg,rgba(255,255,255,.75) 2.5deg 2.8deg,rgba(255,255,255,0) 3.1deg 7deg);-webkit-mask-image:radial-gradient(ellipse at 50% 46%,transparent 46%,#000 96%);mask-image:radial-gradient(ellipse at 50% 46%,transparent 46%,#000 96%)}
+.hud .veil{position:absolute;inset:0;display:none;place-items:center;align-content:center;gap:calc(var(--u)*1.2);background:rgba(17,17,17,.55);pointer-events:auto;text-align:center}
+.hud.paused .veil{display:grid}
+.hud .veil h2{margin:0;font-weight:400;font-size:calc(var(--u)*5);color:#ffd60a}
+.hud .veil button{font-size:calc(var(--u)*2);padding:calc(var(--u)*.5) calc(var(--u)*1.8);min-height:48px;justify-self:center}
+.hud .slot{position:absolute;inset:0;pointer-events:none}
+.hud .slot-question{inset:auto;top:max(env(safe-area-inset-top),calc(var(--u)*.8));left:calc(var(--u)*16.5);right:calc(var(--u)*16.5);display:flex;flex-direction:column;align-items:center;text-align:center;overflow-wrap:anywhere;max-height:30%}
+.hud .slot-question>*{max-width:min(100%,46rem)}
+@media (orientation:portrait) and (max-width:700px){.hud .slot-question{top:calc(max(env(safe-area-inset-top),var(--u)*.8) + max(var(--u)*10.6,var(--u)*4.3 + 52px));left:max(env(safe-area-inset-left),calc(var(--u)*.8));right:max(env(safe-area-inset-right),calc(var(--u)*.8));max-height:26%}}
+.hud:has(.slot-question:not(:empty)) .hint{opacity:0}
+.hud:has(.slot-question:not(:empty)) .msg{top:36%}
+@keyframes hud-pop{40%{transform:scale(1.35) rotate(-12deg)}}
+@keyframes hud-in{from{transform:translateX(-50%) scale(.5)}}
+@media (max-width:560px){.hud .hint{bottom:calc(var(--u)*12);max-width:86%}}
+.hud.touch .hint{bottom:auto;top:calc(max(env(safe-area-inset-top),var(--u)*.8) + var(--u)*11.5);max-width:84%}
+@media (orientation:landscape){.hud.touch .hint{top:max(env(safe-area-inset-top),calc(var(--u)*.8));max-width:44%}}
+.hud.touch .msg{top:30%}
+@media (prefers-reduced-motion:reduce){.hud .msg,.hud .hint{transition:none}.hud .coins.pop .coin,.hud .msg.on.bounce{animation:none}}
+`;
+
+export const makeHud = (ctx, { reduced }) => {
+  const host = ctx.el || document.body, doc = document, MPH = 2.23694, TOP = 120;
+  if (!doc.getElementById('hud-font')) { // the site's display face, with system fallbacks if it cannot load
+    const l = doc.createElement('link'); l.id = 'hud-font'; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Lilita+One&display=swap'; doc.head.append(l);
+    const s = doc.createElement('style'); s.id = 'hud-css'; s.textContent = CSS; doc.head.append(s);
+  }
+  const el = doc.createElement('div'); el.className = 'hud';
+  const ticks = Array.from({ length: 13 }, (_, i) => { const a = (-210 + i * 20) * Math.PI / 180, big = i % 2 === 0, r0 = big ? 33 : 36, x = Math.cos(a), y = Math.sin(a); return `<line x1="${(x * r0).toFixed(1)}" y1="${(y * r0).toFixed(1)}" x2="${(x * 41).toFixed(1)}" y2="${(y * 41).toFixed(1)}" stroke="${i > 9 ? '#ffd60a' : '#fff'}" stroke-width="${big ? 3.4 : 2}" stroke-linecap="round"/>`; }).join('');
+  el.innerHTML = `<div class="lines" aria-hidden="true"></div>
+<div class="tl"><div class="coins" role="status" aria-label="Coins"><span class="coin" aria-hidden="true">$</span><span class="ink n">0</span></div><button class="pause" type="button" aria-label="Pause" title="Pause (P)"><i></i></button></div>
+<div class="map" aria-hidden="true"><canvas></canvas></div>
+<div class="speed" aria-hidden="true"><svg viewBox="-52 -52 104 104"><circle r="48" fill="#111"/><circle r="44" fill="#d2161e"/><circle r="44" fill="none" stroke="#a80f16" stroke-width="7" stroke-dasharray="46 400" transform="rotate(52)"/>
+<path d="M-38.1 22A44 44 0 0 0 38.1 22L30 40H-30Z" fill="#111"/>${ticks}
+<g class="needle"><path d="M-3.2 0L0 -37L3.2 0Z" fill="#ffd60a" stroke="#111" stroke-width="2.4" stroke-linejoin="round"/></g><circle r="6.5" fill="#111"/><circle r="2.6" fill="#ffd60a"/>
+<text class="mph" y="36" text-anchor="middle" font-size="19" fill="#fff" stroke-width="4.5">0</text><text y="17" text-anchor="middle" font-size="7.5" fill="#ffd60a" stroke-width="2.4">MPH</text></svg></div>
+<div class="msg ink" role="status" aria-live="polite"></div>
+<div class="hint" role="note"></div>
+<div class="veil"><h2 class="ink">Paused</h2><button type="button" class="resume">Keep driving</button></div>`;
+  if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+  host.append(el);
+  const $ = q => el.querySelector(q), coinsEl = $('.coins'), nEl = $('.n'), msgEl = $('.msg'), hintEl = $('.hint'), needle = $('.needle'), mphEl = $('.mph'), linesEl = $('.lines'), mapCv = $('.map canvas');
+
+  const slots = new Map();
+  let coinCount = 0, msgTimer = 0, hintTimer = 0, paused = false, shownMph = -1, spin = 0;
+  const hud = {
+    el, onPause: null,
+    get paused() { return paused; },
+    coins(n) { n = Math.max(0, Math.round(+n || 0)); if (n === coinCount) return; const up = n > coinCount; coinCount = n; nEl.textContent = n.toLocaleString('en-US'); coinsEl.setAttribute('aria-label', n + ' coins'); if (up && !reduced()) { coinsEl.classList.remove('pop'); void coinsEl.offsetWidth; coinsEl.classList.add('pop'); } },
+    message(text, ms = 2400) { clearTimeout(msgTimer); if (!text) { msgEl.classList.remove('on'); return; } msgEl.textContent = text; msgEl.classList.remove('on', 'bounce'); void msgEl.offsetWidth; msgEl.classList.add('on'); if (!reduced()) msgEl.classList.add('bounce'); msgTimer = setTimeout(() => msgEl.classList.remove('on'), ms); },
+    hint(html, ms = 9000) { clearTimeout(hintTimer); hintEl.innerHTML = html || ''; hintEl.classList.toggle('off', !html); if (html && ms) hintTimer = setTimeout(() => hintEl.classList.add('off'), ms); },
+    setPaused(on, quiet) { on = !!on; if (on === paused) return; paused = on; el.classList.toggle('paused', on); $('.pause').setAttribute('aria-label', on ? 'Resume' : 'Pause'); if (on) $('.resume').focus({ preventScroll: true }); else $('.resume').blur();
+      if (!quiet) { try { hud.onPause?.(on); } catch (e) { console.warn('pause callback failed', e); } host.dispatchEvent(new CustomEvent('game-pause', { detail: { paused: on } })); } },
+    togglePause() { hud.setPaused(!paused); },
+    // An empty box other systems fill. 'question' is the banner at top center; any other name is a full-screen layer.
+    slot(name) { name = String(name || 'misc').replace(/[^\w-]/g, ''); let box = slots.get(name); if (!box) { box = doc.createElement('div'); box.className = 'slot slot-' + name; box.dataset.slot = name; el.insertBefore(box, el.querySelector('.veil')); slots.set(name, box); } return box; },
+  };
+  $('.pause').addEventListener('click', () => hud.togglePause()); $('.resume').addEventListener('click', () => hud.setPaused(false));
+  addEventListener('keydown', e => { if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return; if (e.code === 'KeyP' || e.code === 'Escape') { e.preventDefault(); hud.togglePause(); } else hintEl.classList.contains('off') || (clearTimeout(hintTimer), hintTimer = setTimeout(() => hintEl.classList.add('off'), 2500)); });
+  const touch = matchMedia('(pointer: coarse)').matches;
+  const fit = () => el.classList.toggle('touch', touch || !!host.querySelector('.drive.touch')); fit(); setTimeout(fit, 0); setTimeout(fit, 1500); addEventListener('resize', fit); // on-screen driving controls own the bottom of the screen
+  hud.hint(touch ? 'Steer and drive with the on-screen controls. Collect coins to buy new cars!' : '<b>W A S D</b> or <b>arrow keys</b> to drive &nbsp; <b>Space</b> handbrake &nbsp; <b>C</b> camera &nbsp; <b>R</b> reset &nbsp; <b>P</b> pause &nbsp; <b>G</b> garage', 10000);
+
+  // ---- minimap: the streets are drawn once, then a round window follows the car ----
+  const SCALE = .62, PAD = 150, roads = ctx.city?.roads || [], A = ctx.AREA || { x0: 0, z0: 0, x1: 1, z1: 1 }, O = ctx.ORIGIN || { x: 0, z: 0 };
+  let base = null, k = 1;
+  const drawBase = () => {
+    k = SCALE * Math.min(2, devicePixelRatio || 1); const w = Math.ceil((A.x1 - A.x0 + PAD * 2) * k), h = Math.ceil((A.z1 - A.z0 + PAD * 2) * k);
+    base = doc.createElement('canvas'); base.width = w; base.height = h; const g = base.getContext('2d');
+    g.fillStyle = '#8fd05e'; g.fillRect(0, 0, w, h); g.fillStyle = '#a5dc72'; g.fillRect(PAD * k, PAD * k, w - PAD * 2 * k, h - PAD * 2 * k);
+    g.setTransform(k, 0, 0, k, (PAD - A.x0) * k, (PAD - A.z0) * k); g.lineJoin = g.lineCap = 'round';
+    const near = roads.filter(road => road.n?.some(q => q.x > A.x0 - PAD && q.x < A.x1 + PAD && q.y > A.z0 - PAD && q.y < A.z1 + PAD)).sort((a, b) => a.w - b.w);
+    const path = road => { g.beginPath(); road.n.forEach((q, i) => i ? g.lineTo(q.x, q.y) : g.moveTo(q.x, q.y)); };
+    for (const road of near) { path(road); g.strokeStyle = '#111'; g.lineWidth = road.w + 7; g.stroke(); }
+    for (const road of near) { path(road); g.strokeStyle = road.w > 30 ? '#f0b43c' : road.w > 17 ? '#fff3b8' : '#fff'; g.lineWidth = road.w; g.stroke(); }
+  };
+  let mapSize = 0, mapT = 0; const mg = mapCv.getContext('2d'), pv = { sx: 0, sz: 0, cos: 1, sin: 0, sc: 1, size: 1 };
+  // One pin. Inside the window it is a dot, star, or ring; an 'edge' pin outside is held at the rim as an arrow pointing the way.
+  const drawPin = p => {
+    if (!p || !isFinite(p.x) || !isFinite(p.z)) return;
+    const dx = (p.x - pv.sx) * pv.sc, dz = (p.z - pv.sz) * pv.sc, size = pv.size, r = size * .058, rim = size / 2 - r * 1.7, col = p.color || '#ffd60a';
+    let x = dx * pv.cos - dz * pv.sin, y = dx * pv.sin + dz * pv.cos; const d = Math.hypot(x, y);
+    mg.lineJoin = 'round'; mg.strokeStyle = '#111'; mg.fillStyle = col; mg.lineWidth = size * .028;
+    if (d > rim) { if (!p.edge) return; x *= rim / d; y *= rim / d; const ux = x / rim, uy = y / rim, w = r * 1.05; // arrow: tip toward the pin
+      mg.beginPath(); mg.moveTo(x + ux * r * 1.55, y + uy * r * 1.55); mg.lineTo(x - ux * r * .7 - uy * w, y - uy * r * .7 + ux * w); mg.lineTo(x - ux * r * .7 + uy * w, y - uy * r * .7 - ux * w); mg.closePath(); mg.stroke(); mg.fill(); return; }
+    mg.beginPath();
+    if (p.shape === 'star') { for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * .62 : r * 1.45; i ? mg.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q) : mg.moveTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } mg.closePath(); mg.stroke(); mg.fill(); }
+    else if (p.shape === 'ring') { mg.arc(x, y, r * 1.15, 0, 6.2832); mg.lineWidth = size * .062; mg.stroke(); mg.strokeStyle = col; mg.lineWidth = size * .03; mg.stroke(); }
+    else { mg.arc(x, y, r, 0, 6.2832); mg.stroke(); mg.fill(); }
+  };
+  const drawMap = s => {
+    const size = Math.round(mapCv.clientWidth * Math.min(2, devicePixelRatio || 1)); if (!size) return;
+    if (size !== mapSize) { mapSize = mapCv.width = mapCv.height = size; }
+    if (!base) drawBase();
+    const c = size / 2, zoom = size / (210 * k), h = s.heading || 0, up = !reduced(); // about 105 m to the rim
+    mg.setTransform(1, 0, 0, 1, 0, 0); mg.fillStyle = '#8fd05e'; mg.fillRect(0, 0, size, size);
+    mg.translate(c, c); if (up) mg.rotate(h - Math.PI); mg.scale(zoom, zoom); mg.translate(-((s.x || 0) + O.x - A.x0 + PAD) * k, -((s.z || 0) + O.z - A.z0 + PAD) * k); mg.drawImage(base, 0, 0);
+    // the route (yellow with a black edge), then the pins, then the car on top
+    const sc = zoom * k, route = ctx.play?.route, pins = ctx.play?.pins;
+    if (route && route.length > 1) { mg.scale(k, k); mg.translate(O.x - A.x0 + PAD, O.z - A.z0 + PAD); // now in plain world meters
+      mg.beginPath(); for (let i = 0; i < route.length; i++) { const q = route[i]; i ? mg.lineTo(q[0], q[1]) : mg.moveTo(q[0], q[1]); }
+      mg.lineJoin = mg.lineCap = 'round'; mg.strokeStyle = '#111'; mg.lineWidth = size * .085 / sc; mg.stroke(); mg.strokeStyle = '#ffd60a'; mg.lineWidth = size * .045 / sc; mg.stroke(); }
+    mg.setTransform(1, 0, 0, 1, c, c);
+    if (pins && pins.size) { pv.sx = s.x || 0; pv.sz = s.z || 0; pv.cos = up ? Math.cos(h - Math.PI) : 1; pv.sin = up ? Math.sin(h - Math.PI) : 0; pv.sc = sc; pv.size = size; pins.forEach(drawPin); }
+    mg.setTransform(1, 0, 0, 1, c, c); if (!up) mg.rotate(Math.PI - h); const a = size * .085;
+    mg.beginPath(); mg.moveTo(0, -a * 1.5); mg.lineTo(a, a); mg.lineTo(0, a * .45); mg.lineTo(-a, a); mg.closePath(); mg.lineJoin = 'round'; mg.lineWidth = size * .04; mg.strokeStyle = '#111'; mg.stroke(); mg.fillStyle = '#d2161e'; mg.fill();
+  };
+
+  hud.update = (dt, s = {}) => {
+    const mph = Math.abs(s.speed || 0) * MPH, shown = Math.round(mph);
+    if (shown !== shownMph) { shownMph = shown; mphEl.textContent = shown; }
+    needle.setAttribute('transform', `rotate(${(-120 + Math.min(1.04, mph / TOP) * 240).toFixed(1)})`);
+    if (!reduced()) { const f = Math.max(0, Math.min(1, (mph - 58) / 45)); spin = (spin + dt * 220) % 7; linesEl.style.opacity = (f * .5).toFixed(2); if (f) linesEl.style.transform = `rotate(${spin.toFixed(2)}deg) scale(1.25)`; } else linesEl.style.opacity = 0;
+    if ((mapT -= dt) <= 0) { mapT = 1 / 24; drawMap(s); }
+  };
+  return hud;
+};

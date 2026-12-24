@@ -1,0 +1,21 @@
+// Shared rules for the 3D game. 1 world unit = 1 meter = 1 unit on the town map. y is up.
+// World x = map x - ORIGIN.x, world z = map y - ORIGIN.z.
+export const ORIGIN = { x: 2355, z: 1400 };
+export const AREA = { x0: 2045, z0: 1130, x1: 2745, z1: 1690 }; // the part of the map with traffic, coins, and missions, in map units
+export const toWorld = (mx, my) => [mx - ORIGIN.x, my - ORIGIN.z];
+export const inArea = (mx, my, pad = 0) => mx > AREA.x0 - pad && mx < AREA.x1 + pad && my > AREA.z0 - pad && my < AREA.z1 + pad;
+export const random = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+
+// Solid things. add({ x, z, hx, hz, rot, h, onHit }) is a box with half sizes hx and hz, turned by rot about y.
+// near(x, z, r) lists the boxes whose cells touch that circle. onHit(speed, vx, vz) returns true if the box gives way.
+export const makeSolids = () => {
+  const cells = new Map(), S = 24, key = (i, j) => i + ',' + j;
+  const span = b => { const r = Math.hypot(b.hx, b.hz); return [Math.floor((b.x - r) / S), Math.floor((b.x + r) / S), Math.floor((b.z - r) / S), Math.floor((b.z + r) / S)]; };
+  const each = (b, f) => { const [a, c, d, e] = span(b); for (let i = a; i <= c; i++) for (let j = d; j <= e; j++) f(key(i, j)); };
+  return {
+    add: b => { b.rot ||= 0; each(b, k => cells.has(k) ? cells.get(k).add(b) : cells.set(k, new Set([b]))); return b; },
+    remove: b => each(b, k => cells.get(k)?.delete(b)),
+    move(b, x, z, rot = b.rot) { this.remove(b); b.x = x; b.z = z; b.rot = rot; return this.add(b); },
+    near: (x, z, r) => { const out = new Set(); each({ x, z, hx: r, hz: 0 }, k => cells.get(k)?.forEach(b => out.add(b))); return [...out]; },
+  };
+};

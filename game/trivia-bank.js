@@ -1,0 +1,110 @@
+// The question bank. The game asks only the hand-written questions in data/facts.js (FACTS_RAW, levels 1 to 3),
+// data/hard.js (HARD_RAW, levels 4 and 5), and data/quiz-*.js (MORE_RAW, all levels): question | right answer~other spellings | wrong; wrong; wrong | level | detail.
+// Nothing is generated here. This file reads those two lists as they are when the game starts, works out what
+// each question is about (characters, seasons, episodes, places), and picks which one to ask next.
+// Plain math and strings, so it also runs in Node for checking.
+export const Q_MAX = 92, OPT_MAX = 28;   // what fits on the arches: question and answer lengths
+export const LEVELS = { 1: 'Casual viewer', 2: 'Regular', 3: 'Superfan', 4: 'Obsessed', 5: 'Freakin\' impossible' };
+const norm = s => { s = String(s).toLowerCase(); if (/[^\x00-\x7f]/.test(s)) s = s.normalize('NFD').replace(/[\u0300-\u036f\u2019]/g, ''); return s.includes("'") ? s.replace(/'/g, '') : s; };
+const flat = s => norm(s).replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim();
+const dot = s => /[.!?]["')]?$/.test(s) ? s : s + '.';
+const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+export const seeded = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const hash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return h | 0; };
+export const seenKey = id => (hash(id) >>> 0).toString(36);   // the short name a question is remembered by in the saved game
+const shuffle = (a, rnd) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+// words in a question that point at a place whose name is rarely said in full
+const WORDS = { clam: 'drunken clam', brewery: 'pawtucket brewery|brewery', school: 'james woods high|high school', hospital: 'hospital', pharmacy: 'pharmacy', church: 'church', police: 'police station', court: 'courthouse|courtroom', cityhall: 'city hall', airport: 'airport', news: 'channel 5|newsroom|news desk', burger: 'mcburgertown', cemetery: 'cemetery', harbor: 'harbor', bowling: 'bowling alley', mansion: 'pewterschmidt mansion|mansion', zoo: 'zoo', library: 'library', museum: 'museum', mall: 'mall' };
+
+export const makeBank = d => {
+  const lines = s => String(s || '').trim().split('\n').filter(l => l.trim() && !/^\s*(\/\/|#)/.test(l));
+  // ---- what a question can be about ----
+  const eps = (d.EPISODES || []).map(([s, e, title]) => ({ s, e, title, key: s + 'x' + e, f: flat(title || '') })).filter(e => e.title);
+  const people = []; for (const l of String(d.CHARACTERS_RAW || '').split('\n')) if (l[0] === '#') { const [slug, name] = l.slice(2).split('|'); if (!slug || !name) continue;
+    const one = slug.split('-').length === 1 && name.split(/\s+/).find(w => norm(w) === slug), alias = [...new Set([name, one].filter(Boolean))];
+    people.push({ slug, name, re: new RegExp('(^|[^A-Za-z])(' + alias.map(esc).join('|') + ')(?![A-Za-z])') }); }
+  const places = (d.PLACES || []).map(p => { const names = [p.name, p.label, p.short].filter(Boolean).map(n => flat(n).replace(/^the /, '')); return { slug: p.slug, name: p.name, names, words: [...names, ...(WORDS[p.slug] || '').split('|').filter(Boolean)] }; });
+  const placeOf = answer => { const a = flat(answer).replace(/^the /, ''); return places.find(p => p.names.includes(a)) || null; };
+
+  // ---- the questions, word for word from the two lists ----
+  const items = [], byId = new Map();
+  const read = (raw, from) => { for (const l of lines(raw)) {
+    const [q, ans, wrong, level, extra, reasons = ''] = l.split('|').map(x => (x || '').trim()); if (!q || !ans) continue;
+    const spell = ans.split('~').map(x => x.trim()).filter(Boolean), a = spell[0], taken = new Set(spell.map(flat)), opts = [], told = reasons.split(';;').map(x => x.trim()), notes = {};
+    (wrong || '').split(';').forEach((w, i) => { if (told[i]) notes[w.trim()] = told[i]; }); // column 6: why each wrong answer is wrong
+    for (const w of (wrong || '').split(';').map(x => x.trim()).filter(Boolean)) { const k = flat(w); if (!taken.has(k)) { taken.add(k); opts.push(w); } } // a wrong answer may not be another spelling of the right one, or come twice
+    const id = 'fact:' + q; if (opts.length < 1 || byId.has(id)) continue;
+    const lv = Math.max(1, Math.min(5, Math.round(+level) || (from === 'hard' ? 4 : 2))), text = q + ' ' + a + ' ' + extra, f = ' ' + flat(text) + ' ';
+    const who = people.filter(p => p.re.test(text)).map(p => p.slug), mine = eps.filter(e => e.f.length > 5 && text.includes('"') && f.includes(' ' + e.f + ' '));
+    const seasons = new Set(mine.map(e => e.s)); for (const m of text.matchAll(/\bseason (\d{1,2})\b/gi)) seasons.add(+m[1]);
+    const at = placeOf(a), near = places.filter(p => p === at || p.words.some(w => f.includes(' ' + w + ' '))).map(p => p.slug);
+    const topic = at ? 'Places' : /\b(voic(e|es|ed|ing)|actor|actress|writer|wrote|written|directed|creator|created|composer|network|aired|emmy)\b/i.test(text) ? 'Behind the scenes' : mine.length ? 'Episodes' : who.length ? 'Characters' : 'Show facts';
+    const it = { id, key: id, seen: seenKey(id), kind: 'fact', own: true, from, level: lv, topic, q, a, wrong: opts.slice(0, 3), extra, notes, who, seasons: [...seasons], eps: mine.map(e => e.key), places: near, place: at ? at.slug : '',
+      short: q.length <= Q_MAX && a.length <= OPT_MAX && opts.slice(0, 3).every(o => o.length <= OPT_MAX), link: mine[0] ? '../#ep/' + mine[0].key : at ? '../#town/' + at.slug : who[0] ? '../#who/' + who[0] : '../#cards' };
+    items.push(it); byId.set(id, it);
+  } };
+  read(d.FACTS_RAW, 'facts'); read(d.HARD_RAW, 'hard'); read(d.MORE_RAW || '', 'more');
+
+  const make = (it, rnd = Math.random) => {
+    if (typeof it === 'string') it = byId.get(it); if (!it) return null;
+    const options = shuffle([it.a, ...it.wrong], rnd);
+    return { id: it.id, q: it.q, options, answer: options.indexOf(it.a), why: it.extra ? `${dot(it.a)} ${dot(it.extra)}` : `The answer is ${dot(it.a)}`, reason: it.extra ? dot(it.extra) : '', notes: options.map(o => it.notes[o] || ''), link: it.link, level: it.level, kind: 'fact', topic: it.topic, short: it.short, own: true, ep: it.eps[0] || '', season: it.seasons[0] || 0, place: it.place };
+  };
+  // what `about` means: a season number, a character slug, or a place slug (a few slugs are both)
+  const person = new Set(people.map(p => p.slug)), spot = new Set(places.map(p => p.slug));
+  const aboutKind = a => a == null || a === '' ? '' : /^\d+$/.test(String(a)) ? 'season' : person.has(a) && spot.has(a) ? 'both' : person.has(a) ? 'who' : spot.has(a) ? 'place' : 'none';
+  const isAbout = (it, a) => { const k = aboutKind(a); return k === 'season' ? it.seasons.includes(+a) : (k === 'who' || k === 'both') && it.who.includes(a) || (k === 'place' || k === 'both') && it.places.includes(a); };
+  const about = a => items.filter(it => isAbout(it, String(a)));
+  return { items, byId, make, about, aboutKind, isAbout, people, places, eps, kinds: ['fact'], topics: [...new Set(items.map(it => it.topic))], size: items.length };
+};
+
+// ---- which question comes next ----
+// seen: { [seenKey]: turn number } kept in the saved game, so the whole set goes round before anything repeats.
+// A narrow request (level, about, kind) is widened in this order: topic, neighboring level, missed questions due
+// for review, then whatever was seen longest ago. It returns null only when there are no questions at all.
+const PLACE_KINDS = ['where', 'place', 'places'];
+export const makeSession = (bank, rnd = Math.random, seen = {}, saved = () => {}) => {
+  const missed = []; let turn = 0, count = 0;
+  for (const k of Object.keys(seen)) turn = Math.max(turn, seen[k]);
+  { const live = new Set(bank.items.map(it => it.seen)); for (const k of Object.keys(seen)) if (!live.has(k)) delete seen[k]; } // questions that were rewritten or removed are forgotten
+  const mark = it => { seen[it.seen] = ++turn; saved(); };
+  const pickOf = list => list[Math.floor(rnd() * list.length)];
+  return {
+    seen, missed, asked: { delete: key => { const it = bank.byId.get(key); if (it) { delete seen[it.seen]; saved(); } } },
+    next(opts = {}) {
+      if (!bank.items.length) return null;
+      const level = Math.max(1, Math.min(5, Math.round(+opts.level || 2))), avoid = new Set(opts.avoid ? [...opts.avoid] : []);
+      const kinds = opts.kind ? [].concat(opts.kind).map(k => String(k).toLowerCase()) : null, wantPlace = !!kinds && kinds.some(k => PLACE_KINDS.includes(k)), topics = kinds ? kinds.filter(k => bank.topics.some(t => t.toLowerCase() === k)) : [];
+      const ak = bank.aboutKind(opts.about), byAbout = !!ak && ak !== 'none', narrow = byAbout || wantPlace || topics.length > 0;
+      const onTopic = it => (!byAbout || bank.isAbout(it, String(opts.about))) && (wantPlace ? it.topic === 'Places' : !topics.length || topics.includes(it.topic.toLowerCase()));
+      const base = bank.items.filter(it => !avoid.has(it.id) && !avoid.has(it.a)), pool = opts.short ? base.filter(it => it.short) : base;
+      const use = pool.length ? pool : base.length ? base : bank.items; // never empty-handed: a long question goes on a card instead
+      const fresh = it => !(it.seen in seen); count++;
+      const give = (it, how) => { const q = bank.make(it, rnd); mark(it); if (how) q[how] = true; if (narrow && !onTopic(it)) q.loose = true; return q; };
+      // a missed question comes back after a few others, when it fits the request
+      const due = missed.findIndex(m => m.due <= count && bank.byId.has(m.id) && use.includes(bank.byId.get(m.id)) && onTopic(bank.byId.get(m.id)));
+      if (due >= 0 && rnd() < .25) return give(bank.byId.get(missed.splice(due, 1)[0].id), 'again');
+      // 1. the request as asked   2. any topic, same level   3. neighboring levels, on topic first
+      let list = use.filter(it => it.level === level && fresh(it) && onTopic(it)); if (list.length) return give(pickOf(list));
+      if (narrow) { list = use.filter(it => it.level === level && fresh(it)); if (list.length) return give(pickOf(list)); }
+      for (let far = 1; far < 5; far++) for (const on of narrow ? [true, false] : [false]) { list = use.filter(it => Math.abs(it.level - level) === far && fresh(it) && (!on || onTopic(it))); if (list.length) return give(pickOf(list)); }
+      // 4. a missed question that is due   5. the one seen longest ago, nearest the request first
+      const late = missed.findIndex(m => m.due <= count && bank.byId.has(m.id) && use.includes(bank.byId.get(m.id)));
+      if (late >= 0) return give(bank.byId.get(missed.splice(late, 1)[0].id), 'again');
+      const rank = it => (seen[it.seen] || 0) + (onTopic(it) ? 0 : 1e9) + Math.abs(it.level - level) * 1e10; let best = use[0];
+      for (const it of use) if (rank(it) < rank(best)) best = it;
+      return give(best, 'repeat');
+    },
+    miss(id) { if (bank.byId.has(id) && !missed.some(m => m.id === id)) missed.push({ id, due: count + 25 }); }, // 25 later, so it reads as review and not a repeat
+    reset() { for (const k of Object.keys(seen)) delete seen[k]; missed.length = 0; turn = 0; saved(); },
+  };
+};
+
+// the same questions for everybody on one date, with the levels spread evenly from 1 up to 5
+export const dailySet = (bank, date, n = 10, short = true) => {
+  const rnd = seeded(hash('daily ' + date)), out = [], used = new Set();
+  for (let i = 0; i < n; i++) { const level = 1 + Math.floor(i * 5 / n); let got = null;
+    for (const wantShort of short ? [true, false] : [false]) { for (let far = 0; far < 5 && !got; far++) { const list = shuffle(bank.items.filter(it => Math.abs(it.level - level) === far && !used.has(it.id) && (!wantShort || it.short)), rnd); if (list.length) got = list[0]; } if (got) break; }
+    if (!got) break; used.add(got.id); out.push(bank.make(got, rnd)); }
+  return out;
+};

@@ -13,6 +13,7 @@ A fan-made Family Guy encyclopedia and study app.
 - **Deep lore:** retcons, hidden details, cut scenes, and callbacks
 - **Map of Quahog:** an original city map to drag and zoom, with driving distances. Point at one of 44 places for a clip from it, or open it for all of its clips, pictures, and stories
 - **Gag map:** running gags, characters, and themes joined by strings to the episodes they appear in
+- **The Driving Exam:** a 3D driving game around an original Quahog, where original trivia questions steer the missions. Built with [three.js](https://threejs.org)
 - **Trivia and flashcards:** original questions at five difficulty levels, up to one where you type every answer
 
 Progress is saved in your browser, on that device only.
