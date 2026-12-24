@@ -1,5 +1,6 @@
 // Writes a plain page for every episode, cutaway, and character, so search engines and links can reach each one:
-// episodes/<slug>/, cutaways/<slug>/, characters/<slug>/, a list of each kind, and sitemap.xml. The words come from the same data files as the site.
+// episodes/<slug>/, cutaways/<slug>/, characters/<slug>/, plus clips/, lore/, and references/ (by kind and by what is
+// referenced), a list of each, and sitemap.xml. The words come from the same data files as the site.
 // Run after changing data: node scripts/pages.mjs   (add --check to only verify)
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
 import vm from 'node:vm';
@@ -26,8 +27,9 @@ for (const l of lines(D.CHARACTERS_RAW)) {
 const person = new Map(people.map(p => [p.slug, p])), named = new Map(people.map(p => [p.name, p]));
 for (const l of lines(D.TIES_RAW)) { const [a, b, , text, c] = l.split('|'), A = person.get(a), B = person.get(b), ep = c && at.get(c.trim().replace('x', '|')); if (A && B) { A.ties.push({ to: B, text, ep }); B.ties.push({ to: A, text, ep }); } }
 for (const l of lines(D.REFERENCES_RAW)) { const [s, e, type, , target, text] = l.split('|'); at.get(s + '|' + e).refs.push({ type, title: target, text }); }
-for (const l of lines(D.LORE_RAW)) { const [, title, text, codes] = l.split('|'); for (const c of codes ? codes.split(',') : []) at.get(c.trim().replace('x', '|')).lore.push({ title, text }); }
-for (const l of lines(D.NOTES_RAW)) { const [s, e, kind, type, title, text] = l.split('|'); at.get(s + '|' + e)[kind === 'R' ? 'refs' : 'lore'].push({ type, title, text }); }
+const lore = [];
+for (const l of lines(D.LORE_RAW)) { const [cat, title, text, codes] = l.split('|'), on = codes ? codes.split(',').map(c => at.get(c.trim().replace('x', '|'))) : [], x = { cat, title, text, eps: on }; lore.push(x); for (const e of on) e.lore.push(x); }
+for (const l of lines(D.NOTES_RAW)) { const [s, e, kind, type, title, text] = l.split('|'); const ep = at.get(s + '|' + e); if (kind === 'R') ep.refs.push({ type, title, text }); else { const x = { cat: type, title, text, eps: [ep] }; ep.lore.push(x); lore.push(x); } }
 
 const still = (x, size) => { const id = D.STILLS[x.key]; return id && `https://static.tvmaze.com/uploads/images/${size}/${Math.floor(id / 2500)}/${id}.jpg`; };
 const shot = (x, name) => D.CLIPS.find(c => c[3] === x.s + 'x' + x.e && c[4]?.split(';').includes(name));
@@ -51,7 +53,7 @@ const shell = ({ up, path, title, about, image, data, main, thin }) => `<!DOCTYP
 <body class="page">
 <header>
   <a class="brand" href="${up}" aria-label="Family Guy Study Guide, home"><img class="logo" src="${up}header-logo.webp" width="1100" height="270" alt=""></a>
-  <nav aria-label="Main"><a class="drive" href="${up}game/">Drive</a><a href="${up}episodes/">Episodes</a><a href="${up}cutaways/">Cutaways</a><a href="${up}characters/">Characters</a><a href="${up}#trivia">Trivia</a></nav>
+  <nav aria-label="Main"><a class="drive" href="${up}game/">Drive</a><a href="${up}clips/">Clips</a><a href="${up}cutaways/">Cutaways</a><a href="${up}references/">References</a><a href="${up}lore/">Lore</a><a href="${up}characters/">Characters</a><a href="${up}episodes/">Episodes</a><a href="${up}#trivia">Trivia</a></nav>
 </header>
 <main>
 ${main}
@@ -69,10 +71,16 @@ ${main}
 const list = (l, f) => `<ul class="facts">${l.map(x => `<li><div>${f(x)}</div></li>`).join('\n')}</ul>`;
 const crumbs = l => ({ '@type': 'BreadcrumbList', itemListElement: l.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) });
 const files = new Map();
+// what the show references, with everything about it in one place. A page of its own takes four entries, and real people do not get one.
+const topics = new Map();
+{ const add = (type, title, x) => { const k = slug(title); if (!k) return; if (!topics.has(k)) topics.set(k, { slug: k, names: {}, types: {}, all: [] }); const t = topics.get(k); t.names[title] = (t.names[title] || 0) + 1; if (type) t.types[type] = (t.types[type] || 0) + 1; t.all.push(x); };
+  for (const x of eps) { for (const q of x.refs) add(q.type, q.title, { ep: x, title: q.title, text: q.text }); for (const c of x.cuts) if (c.ref) add('', c.ref, { ep: x, cut: c, title: c.title, text: c.text }); }
+  const top = o => Object.entries(o).sort((a, b) => b[1] - a[1])[0]?.[0]; for (const t of topics.values()) { t.name = top(t.names); t.type = top(t.types); t.page = t.all.length > 3 && t.type && t.type !== 'People'; } }
+const topicLink = (name, up) => topics.get(slug(name || ''))?.page ? `<a href="${up}references/${slug(name)}/">${esc(name)}</a>` : esc(name);
 eps.forEach((x, i) => {
   const path = `episodes/${x.slug}/`, img = still(x, 'original_untouched'), prev = eps[i - 1], next = eps[i + 1], app = `../../#ep/${x.key}`;
   const have = [x.cuts.length && plural(x.cuts.length, 'cutaway'), x.refs.length && plural(x.refs.length, 'reference'), x.lore.length && plural(x.lore.length, 'lore entry', 'lore entries')].filter(Boolean);
-  const column = [x.refs.length && `<h2>${plural(x.refs.length, 'reference')}</h2>${list(x.refs, r => `<h3>${esc(r.title)}</h3><p>${esc(r.text)}</p>`)}`, x.lore.length && `<h2 class="sec">Lore from this episode</h2>${list(x.lore, r => `<h3>${esc(r.title)}</h3><p>${esc(r.text)}</p>`)}`].filter(Boolean).join('\n');
+  const column = [x.refs.length && `<h2>${plural(x.refs.length, 'reference')}</h2>${list(x.refs, r => `<h3>${topicLink(r.title, '../../')}</h3><p>${esc(r.text)}</p>`)}`, x.lore.length && `<h2 class="sec">Lore from this episode</h2>${list(x.lore, r => `<h3>${esc(r.title)}</h3><p>${esc(r.text)}</p>`)}`].filter(Boolean).join('\n');
   files.set(path + 'index.html', shell({ up: '../../', path, image: img,
     title: `${x.title} (Family Guy ${x.code}): Cutaways and References`, about: short(`${x.where} of Family Guy. ${x.about}`, 158),
     data: [{ '@type': 'TVEpisode', name: x.title, ...(x.e ? { episodeNumber: x.e } : {}), datePublished: x.date, description: x.about, url: SITE + path, ...(img ? { image: img } : {}), partOfSeason: { '@type': 'TVSeason', seasonNumber: x.s }, partOfSeries: { '@type': 'TVSeries', name: 'Family Guy' } }, crumbs([['Family Guy Study Guide', SITE], ['Episodes', SITE + 'episodes/'], [x.title, SITE + path]])],
@@ -108,7 +116,7 @@ cuts.forEach((c, i) => {
     title: `${c.title}: Family Guy Cutaway (${x.code})`, about: short(`${c.text} A cutaway from "${x.title}," ${x.where.toLowerCase()} of Family Guy.`, 158),
     data: [{ '@type': 'TVClip', name: c.title, description: c.text, url: SITE + path, partOfEpisode: { '@type': 'TVEpisode', name: x.title, ...(x.e ? { episodeNumber: x.e } : {}), url: `${SITE}episodes/${x.slug}/` }, partOfSeason: { '@type': 'TVSeason', seasonNumber: x.s }, partOfSeries: { '@type': 'TVSeries', name: 'Family Guy' } }, crumbs([['Family Guy Study Guide', SITE], ['Cutaways', SITE + 'cutaways/'], [`Season ${x.s}`, `${SITE}cutaways/season-${x.s}/`], [c.title, SITE + path]])],
     main: `<div class="top pic cutaway"><div><span class="code">Cutaway from ${x.code}</span><h1>${esc(c.title)}</h1><p>${esc(c.text)}</p>
-<dl><dt>Episode</dt><dd><a href="../../episodes/${x.slug}/">${esc(x.title)}</a>, ${day(x.date)}</dd>${c.by.length ? `<dt>Set up by</dt><dd>${c.by.map(n => whoLink(n)).join(', ')}</dd>` : ''}${c.ref ? `<dt>Spoofs</dt><dd>${esc(c.ref)}</dd>` : ''}</dl><div class="row do"><a class="btn go" href="../../#cut/${x.key}/${slug(c.title)}">${clip ? 'Play the clip' : 'Open it in the study guide'}</a></div></div>${pic ? `<figure><img src="${pic}" alt="${esc(clip ? clip[2] : 'Scene from ' + x.title)}">${clip ? '' : '<figcaption>There is no clip of this cutaway here yet. This is another scene from the same episode.</figcaption>'}</figure>` : ''}</div>
+<dl><dt>Episode</dt><dd><a href="../../episodes/${x.slug}/">${esc(x.title)}</a>, ${day(x.date)}</dd>${c.by.length ? `<dt>Set up by</dt><dd>${c.by.map(n => whoLink(n)).join(', ')}</dd>` : ''}${c.ref ? `<dt>Spoofs</dt><dd>${topicLink(c.ref, '../../')}</dd>` : ''}</dl><div class="row do"><a class="btn go" href="../../#cut/${x.key}/${slug(c.title)}">${clip ? 'Play the clip' : 'Open it in the study guide'}</a></div></div>${pic ? `<figure><img src="${pic}" alt="${esc(clip ? clip[2] : 'Scene from ' + x.title)}">${clip ? '' : '<figcaption>There is no clip of this cutaway here yet. This is another scene from the same episode.</figcaption>'}</figure>` : ''}</div>
 <div class="body"><h2>What the episode is about</h2><p>${esc(x.about)}</p>
 <div class="${left && here ? 'two sec' : 'sec'}">${left ? `<div>${left}</div>` : ''}${here ? `<div>${here}</div>` : ''}</div>
 <div class="turn">${prev ? `<a href="../${prev.slug}/">Previous: ${esc(prev.title)}</a>` : '<span></span>'}${next ? `<a href="../${next.slug}/">Next: ${esc(next.title)}</a>` : ''}</div></div>` }));
@@ -149,13 +157,58 @@ files.set('characters/index.html', shell({ up: '../', path: 'characters/', title
   main: `<div class="top"><div><h1>Family Guy characters</h1><p>${people.length} files, from the Griffins to people you forgot existed.</p></div></div>
 <div class="body"><ul class="facts">${people.map(p => { const f = face(p); return `<li>${f ? `<div class="pic">${f.html}<div>` : '<div><div>'}<h3><a href="${p.slug}/">${esc(p.name)}</a></h3><p>${esc(p.role)}</p></div></div></li>`; }).join('\n')}</ul></div>` }));
 
-files.set('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ['', 'game/', 'episodes/', 'cutaways/', 'characters/', ...eps.map(x => `episodes/${x.slug}/`), ...people.map(p => `characters/${p.slug}/`), ...withCuts.map(s => `cutaways/season-${s}/`), ...cuts.filter(c => !isThin(c)).map(c => `cutaways/${c.slug}/`)].map(p => `  <url><loc>${SITE}${p}</loc></url>\n`).join('') + '</urlset>\n');
+// ---- references ----
+const epLink = (x, up) => `<a href="${up}episodes/${x.slug}/">${x.code}, ${esc(x.title)}</a>`, more = new Set();
+const page = (path, o) => { more.add(path); const up = '../'.repeat(path.split('/').length - 1); files.set(path + 'index.html', shell({ up, path, ...o, data: [...(o.data || []), crumbs([['Family Guy Study Guide', SITE], ...o.trail.map(([n, q]) => [n, SITE + q])])] })); };
+const paged = topicsOf => [...topicsOf].filter(t => t.page).sort((a, b) => b.all.length - a.all.length || a.name.localeCompare(b.name));
+const hot = paged(topics.values()), KINDS = { TV: 'TV shows', Movies: 'Movies', Music: 'Music', 'Brands & games': 'Brands and games', 'Books & stage': 'Books and stage', 'History & news': 'History and news', Places: 'Places', Sports: 'Sports', People: 'Real people' };
+const kindSlug = t => 'kind-' + slug(t), refsIn = t => eps.flatMap(x => x.refs.filter(q => q.type === t).map(q => ({ ...q, ep: x }))), allRefs = eps.reduce((a, x) => a + x.refs.length, 0);
+for (const t of hot) { const kin = hot.filter(q => q !== t && q.type === t.type).slice(0, 12), n = t.all.length;
+  page(`references/${t.slug}/`, { title: `Family Guy ${t.name} References: All ${n} We Have Found`, about: short(`Every ${t.name} reference and joke we have found in Family Guy, ${n} in all, with the episode for each. ${t.all[0].text}`, 158), trail: [['References', 'references/'], [t.name, `references/${t.slug}/`]],
+    main: `<div class="top"><div><span class="code">${esc(KINDS[t.type] || t.type)}</span><h1>${esc(t.name)} references in Family Guy</h1><p>${n} so far, in the order they aired. The first is in ${epLink(t.all[0].ep, '../../')}.</p></div></div>
+<div class="body">${list(t.all, q => `<h3>${q.cut ? `<a href="../../cutaways/${q.cut.slug}/">${esc(q.title)}</a>` : esc(q.ep.title)}</h3><p>${esc(q.text)}</p><p class="meta">${q.cut ? 'Cutaway from ' : ''}${epLink(q.ep, '../../')}</p>`)}
+${kin.length ? `<h2 class="sec">More ${esc((KINDS[t.type] || t.type).toLowerCase().replace('tv', 'TV'))} the show jokes about</h2><ul class="names">${kin.map(q => `<li><a href="../${q.slug}/">${esc(q.name)}</a> <span class="meta">${q.all.length}</span></li>`).join('')}</ul>` : ''}</div>` }); }
+for (const [t, name] of Object.entries(KINDS)) { const l = refsIn(t), by = new Map(); for (const q of l) { const k = slug(q.title); by.has(k) ? by.get(k).push(q) : by.set(k, [q]); } const sorted = [...by.values()].sort((a, b) => a[0].title.replace(/^(the|a) /i, '').localeCompare(b[0].title.replace(/^(the|a) /i, '')));
+  const low = name.toLowerCase().replace('tv', 'TV'), path = `references/${kindSlug(t)}/`;
+  page(path, { title: `Family Guy References: ${name}, A to Z`, about: `${count(l.length)} Family Guy references to ${low}, listed A to Z with the episodes they are in.`, trail: [['References', 'references/'], [name, path]],
+    main: `<div class="top"><div><h1>Family Guy references: ${esc(low)}</h1><p>${count(l.length)} references to ${count(by.size)} different ${t === 'Music' ? 'songs and acts' : t === 'History & news' ? 'events' : t === 'People' ? 'people. These are the show\'s jokes, not facts about anyone' : low}, A to Z.</p></div></div>
+<div class="body"><ul class="names">${sorted.map(g => `<li>${topicLink(g[0].title, '../../')} <span class="meta">${[...new Set(g.map(q => q.ep))].slice(0, 6).map(x => `<a href="../../episodes/${x.slug}/">${x.code}</a>`).join(', ')}</span></li>`).join('\n')}</ul></div>` }); }
+page('references/', { title: `Family Guy References: ${count(allRefs)} Movies, Shows, Songs, and More`, about: `What was that a reference to? ${count(allRefs)} Family Guy references explained, from Star Wars and The Simpsons to one-second jokes, with the episode for each.`, trail: [['References', 'references/']],
+  main: `<div class="top"><div><h1>Family Guy references</h1><p>${count(allRefs)} of them, explained. Pick what the show was joking about, or <a href="../">describe the joke</a> to find it.</p></div></div>
+<div class="body"><h2>What Family Guy references most</h2><ul class="names">${hot.map(t => `<li><a href="${t.slug}/">${esc(t.name)}</a> <span class="meta">${t.all.length}</span></li>`).join('')}</ul>
+<h2 class="sec">By kind</h2><ul class="names">${Object.entries(KINDS).map(([t, n]) => `<li><a href="${kindSlug(t)}/">${esc(n)}</a> <span class="meta">${count(refsIn(t).length)}</span></li>`).join('')}</ul></div>` });
+
+// ---- lore ----
+const LORE = { 'Contradictions and retcons': 'Where the show contradicts itself or quietly rewrites its own past.', 'Time travel and other universes': 'Road trips through time, other universes, and what they broke.', 'Deaths and returns': 'Who died, who came back, and how the show explained it.', 'Banned, cut, and changed': 'Scenes that were pulled, trimmed, or reworded.', 'Quahog history': 'How the town came to be, true or not.', 'Callbacks across seasons': 'Jokes that pay off years later.', 'Hidden details': 'Signs, backgrounds, and one-frame gags.', 'Places and things': 'The spots and objects that keep turning up.', 'Behind the scenes': 'Who made it, who voiced it, and what changed on the way.', 'Small facts': 'The little things only a rewatch turns up.' };
+const loreItem = (x, up) => `<h3>${esc(x.title)}</h3><p>${esc(x.text)}</p>${x.eps.length ? `<p class="meta">${x.eps.slice(0, 5).map(e => epLink(e, up)).join('; ')}</p>` : ''}`, EACH = 200;
+const cats = Object.keys(LORE).map(c => [c, lore.filter(x => x.cat === c)]); if (cats.reduce((a, c) => a + c[1].length, 0) !== lore.length) throw new Error('a kind of lore has no page');
+for (const [c, l] of cats) { const n = Math.ceil(l.length / EACH), at0 = `lore/${slug(c)}/`;
+  for (let i = 0; i < n; i++) { const path = i ? `${at0}${i + 1}/` : at0, up = i ? '../../../' : '../../', to = k => (i ? '../' : '') + (k ? `${k + 1}/` : '') || './', l2 = l.slice(i * EACH, (i + 1) * EACH);
+    page(path, { title: `Family Guy Lore: ${c}${i ? `, Page ${i + 1}` : ''}`, about: short(`${LORE[c]} ${count(l.length)} pieces of Family Guy lore${i ? `, page ${i + 1} of ${n}` : ''}, including "${l2[0].title}" and "${l2[1].title}."`, 158), trail: [['Lore', 'lore/'], [c, at0]],
+      main: `<div class="top"><div><span class="code">Family Guy lore</span><h1>${esc(c)}</h1><p>${esc(LORE[c])} ${count(l.length)} entries${n > 1 ? `, page ${i + 1} of ${n}` : ''}.</p>${n > 1 ? `<nav class="jump" aria-label="Pages">${Array.from({ length: n }, (_, k) => `<a href="${to(k)}"${k === i ? ' aria-current="page"' : ''}>${k + 1}</a>`).join('')}</nav>` : ''}</div></div>
+<div class="body">${list(l2, x => loreItem(x, up))}<div class="turn">${i ? `<a href="${to(i - 1)}">Previous page</a>` : `<a href="../">All the lore</a>`}${i < n - 1 ? `<a href="${to(i + 1)}">Next page</a>` : ''}</div></div>` }); } }
+page('lore/', { title: `Family Guy Lore: ${count(lore.length)} Hidden Details, Retcons, and Secrets`, about: `Deep Family Guy lore: ${count(lore.length)} entries on contradictions, deaths, time travel, banned scenes, callbacks, and hidden details, with the episode for each.`, trail: [['Lore', 'lore/']],
+  main: `<div class="top"><div><h1>Family Guy lore</h1><p>${count(lore.length)} entries on what the show changed, hid, contradicted, or hoped you forgot.</p></div></div>
+<div class="body">${cats.map(([c, l], i) => `<h2${i ? ' class="sec"' : ''}><a href="${slug(c)}/">${esc(c)}</a></h2><p>${esc(LORE[c])}</p>${list(l.slice(0, 4), x => loreItem(x, '../'))}<p><a href="${slug(c)}/">All ${count(l.length)}</a></p>`).join('\n')}</div>` });
+
+// ---- clips ----
+const clipTile = (c, up) => { const x = c[3] && at.get(c[3].replace('x', '|')), names = (c[4] || '').split(';'), cut = x?.cuts.find(q => names.includes(q.title));
+  return `<li><div class="clip" data-clip="${c[1]}"><img src="https://media.giphy.com/media/${c[1]}/480w_s.jpg" alt="${esc(c[2])}" loading="lazy"><button aria-label="Play: ${esc(c[2])}"></button></div><p>${cut ? `<a href="${up}cutaways/${cut.slug}/">${esc(c[2])}</a>` : esc(c[2])}</p>${x ? `<p class="meta">${epLink(x, up)}</p>` : ''}</li>`; };
+const tiles = (l, up) => `<ul class="shots wide">${l.map(c => clipTile(c, up)).join('\n')}</ul>`, PLAY = `<script>document.addEventListener('click', e => { const b = e.target.closest('.clip button'); if (!b) return; const d = b.parentElement; let v = d.querySelector('video'); if (!v) { const i = d.querySelector('img'); v = Object.assign(document.createElement('video'), { src: 'https://media.giphy.com/media/' + d.dataset.clip + '/giphy.mp4', poster: i.src, muted: true, loop: true, playsInline: true }); v.setAttribute('aria-label', i.alt); i.replaceWith(v); d.classList.add('vid'); } if (v.paused) { v.play(); d.classList.add('on'); } else { v.pause(); d.classList.remove('on'); } b.setAttribute('aria-label', (v.paused ? 'Play: ' : 'Pause: ') + v.getAttribute('aria-label')); });</script>`;
+const via = '<p class="via">Clips play from <a href="https://giphy.com/family-guy">Family Guy\'s verified GIPHY account</a>. They are short and have no sound.</p>', groups = people.map(p => [p, D.CLIPS.filter(c => c[0] === p.slug)]).filter(g => g[1].length), big = groups.filter(g => g[1].length > 9), few = D.CLIPS.filter(c => !big.some(g => g[0].slug === c[0]));
+for (const [p, l] of big) { const path = `clips/${p.slug}/`; page(path, { title: `${p.name} Clips: ${l.length} Family Guy Moments`, about: short(`${l.length} official Family Guy clips of ${p.name}, most with the episode they come from. Including: ${l[0][2]}.`, 158), image: `https://media.giphy.com/media/${l[0][1]}/480w_s.jpg`, trail: [['Clips', 'clips/'], [p.name, path]],
+  main: `<div class="top"><div><span class="code">Family Guy clips</span><h1>${esc(p.name)} clips</h1><p>${l.length} official clips. Click one to play it, or read <a href="../../characters/${p.slug}/">the file on ${esc(p.name)}</a>.</p></div></div>\n<div class="body">${tiles(l, '../../')}${via}</div>${PLAY}` }); }
+page('clips/', { title: `Family Guy Clips: ${D.CLIPS.length} Official Clips by Character and Episode`, about: `${D.CLIPS.length} official Family Guy clips, sorted by character, with the episode most of them come from. Peter, Stewie, Brian, Quagmire, and more.`, image: `https://media.giphy.com/media/${big[0][1][0][1]}/480w_s.jpg`, trail: [['Clips', 'clips/']],
+  main: `<div class="top"><div><h1>Family Guy clips</h1><p>${D.CLIPS.length} official clips, by character. Click one to play it, or <a href="../">describe the moment</a> you are looking for.</p></div></div>
+<div class="body">${big.map(([p, l], i) => `<h2${i ? ' class="sec"' : ''}><a href="${p.slug}/">${esc(p.name)} clips</a></h2>${tiles(l.slice(0, 6), '../')}<p><a href="${p.slug}/">All ${l.length} ${esc(p.name)} clips</a></p>`).join('\n')}<h2 class="sec">Everyone else</h2>${tiles(few, '../')}${via}</div>${PLAY}` });
+
+files.set('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ['', 'game/', 'episodes/', 'characters/', 'cutaways/', ...more, ...eps.map(x => `episodes/${x.slug}/`), ...people.map(p => `characters/${p.slug}/`), ...withCuts.map(s => `cutaways/season-${s}/`), ...cuts.filter(c => !isThin(c)).map(c => `cutaways/${c.slug}/`)].map(p => `  <url><loc>${SITE}${p}</loc></url>\n`).join('') + '</urlset>\n');
 
 const same = (f, text) => existsSync(new URL(f, root)) && read(f).replace(/\r\n/g, '\n') === text, old = [...files].filter(([f, t]) => !same(f, t)), extra = [];
 for (const [kind, l] of [['episodes', eps], ['cutaways', cuts], ['characters', people]]) {
   if (new Set(l.map(x => x.slug)).size !== l.length) throw new Error(`two ${kind} share an address`);
-  if (existsSync(new URL(kind + '/', root))) for (const d of readdirSync(new URL(kind + '/', root))) if (d !== 'index.html' && !files.has(`${kind}/${d}/index.html`)) extra.push(`${kind}/${d}`);
 }
+for (const kind of ['episodes', 'cutaways', 'characters', 'references', 'lore', 'clips']) if (existsSync(new URL(kind + '/', root))) for (const f of readdirSync(new URL(kind + '/', root), { recursive: true })) { const q = `${kind}/${String(f).replace(/\\/g, '/')}`; if (q.endsWith('.html') && !files.has(q)) extra.push(q); }
 if (extra.length) console.log('No longer used:', extra.join(', '));
 if (process.argv.includes('--check')) { if (old.length || extra.length) { console.error(`${old.length} pages are out of date. Run: node scripts/pages.mjs`); process.exit(1); } console.log(`${files.size} generated files, all current`); }
 else { for (const [f, t] of old) { mkdirSync(new URL('./', new URL(f, root)), { recursive: true }); writeFileSync(new URL(f, root), t); } console.log(`${old.length} written, ${files.size} in all`); }
