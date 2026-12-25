@@ -3287,4 +3287,135 @@ const GAGS_RAW = String.raw`
 16x18|A hoverboard rider is texting when the bus comes
 18x5|A bus ends the fight between Brian and Quagmire
 20x1|Lois hits Doug
+# Liam Neeson|gag|The show mocked his cowboy accent for years. Then he came over in person.
+5x6|He tries to play an American cowboy
+12x11|The real man shows up
+13x17|He threatens Peter and sets off his own cutaway
+15x4|He is in a photo in Lois's dressing room
+# Thanksgiving|theme|One turkey, one family, and very little to be thankful for by dessert.
+10x6|Kevin Swanson turns out to be alive, right at the table
+12x7|Peter pictures Lois carving the bird
+13x5|Peter eats the turkey the night before
+14x6|Peter's sister comes to dinner
+18x8|Quagmire has dinner with inflatable guests
+24x14|Peter ruins the family football game
+# Diapers|gag|Stewie can build a time machine, but this remains a two-person job.
+1x4|Peter has not recovered from the last one
+2x11|Stewie models a designer line
+2x18|The comics page finds a new use
+4x22|Peter tries the adult kind
+5x13|Brian is the one who ends up wearing them
+7x4|A dropped one sits there, forgotten
+13x3|Stewie goes European
+21x13|Peter changes one to a power ballad
+22x7|There is a rash, and there is a cream
+24x1|The Swansons run out and use a plastic bag
+24x2|Nobody has changed Stewie since October
+# Toilet trouble|gag|The most dangerous room in the house is also the smallest.
+4x11|Barney Rubble's model is brought up for comparison
+5x13|Stewie and Brian watch a training video hosted by Roy Scheider
+6x12|Peter misses
+7x3|Mort takes a time machine for a restroom
+8x20|Han confesses to clogging one in Cloud City
+10x5|Peter makes the same mistake with the time machine that Mort did
+12x20|Peter times the flushes to "Slow Ride"
+16x8|One flushes much too hard
+19x17|One apartment has a Hungry Hungry Hippos model
+21x18|Brian remembers a special plunger from Germany
+22x4|Peter finds the softest seat in the world
+22x10|Lois and her cereal block the one at the cabin
+# Elephants|gag|They never forget, and neither do the people who invite one to stay.
+8x3|Peter hosts an exchange student who is an elephant
+14x12|One pulls up in a pink mustache as Lois's party ends
+19x8|Horton hears a different Who
+24x9|Brian thinks that they live in Cuba
+# Ducks and geese|gag|A steady supply of waterfowl, most of them there for a pun.
+4x22|A duck boat costs Peter the race to Fenway Park
+8x12|One of the founding fathers was a duck
+10x3|Peter hears "Portuguese" and pictures a porch full of geese
+10x16|Peter fears that the campers are sitting ducks
+12x10|Stewie plays the golden goose
+12x21|Peter joins a round of Duck, Duck, Goose
+13x13|Mayor West leaves with ducks on his feet
+19x12|Some ducks are invited to the Boston Tea Party
+23x6|Brian breaks a duck boat so that Quagmire can save it
+# Lobsters and crabs|gag|From the B-52's to a crab that would not leave the house.
+2x12|Stewie goes for a swim in the tank at the Lobster Shanty
+4x5|Peter sings "Rock Lobster" to cheer up Cleveland
+10x1|Peter once took some lobsters up in a helicopter
+10x3|The song comes back as "Iraq Lobster"
+10x6|The giant crab has finally moved out
+12x18|Chris picks out a lobster and gets a kiss
+21x15|A crab is one of two witnesses to an oil spill
+# Squid and octopuses|gag|Eight arms or ten, and none of them helping.
+2x3|Stewie turns into an octopus after Y2K
+2x6|The Griffins have a giant squid, and they ignore it
+7x16|A psychic says that Joe used to be an octopus
+13x13|Peter is feeling as low as a squid on the sea floor
+# Snakes|gag|They hiss, they choke, and one of them is Tony Robbins.
+3x16|The fire extinguisher is full of toy ones
+3x22|Tony Robbins swallows Peter whole
+13x15|One complains about an elderly Indiana Jones
+18x19|Noah would like to leave them behind
+19x9|Lois waits like a cobra for the family to need her
+21x11|Peter's can of snakes trick comes in two sizes
+21x16|The pet shop has one that is not well
+# Raccoons|gag|Small hands, no training, and somehow always employed.
+3x12|One will not stop attacking Peter
+10x15|Peter buys a raccoon translator
+17x20|Peter lets one do his accounting
+18x18|One accepts Lois's egg salad from Peter
+20x16|The vet's office has one as a janitor and one posing as a doctor
+23x7|They taught Peter how to throw
+# Penguins|gag|Always dressed for something nicer than what is happening.
+2x7|Peter gives Anna one as a talking best friend
+3x22|The Batman villain is delighted by a bus full of nuns
+9x6|Penguin Publishing sends a difficult man
+13x1|Lois and Marge discuss a sequel that nobody made
+21x15|Stewie's stuffed one has a troubling past
+# Bicycles|gag|Two wheels are two more than most of this town can handle.
+2x6|Peter looks back on his first one
+9x15|Peter and Mayor West go for a ride as brothers
+12x5|Peter shouts the name of a salad at a man in Italy
+12x21|Stewie remembers one from the Muppets
+13x5|Peter and Brian steal one, and it eats Peter's pants
+13x14|The man who made the penny-farthing is in a great mood
+19x4|A pair of giant Swedish legs teaches spin class
+21x12|There were only three horses, so Cleveland takes one of these
+# Taxis|gag|The meter is running, and something about the driver is wrong.
+2x16|Peter meets some characters from an old sitcom
+3x1|Brian leaves his own party in one
+3x18|Bamm-Bamm grew up to drive one
+4x23|Brian drives one
+15x5|Angry drivers set Peter's car on fire
+15x10|The guys take the one that Lois called
+16x18|The driver looks nearly dead and then suddenly fine
+19x20|Cleveland drives one in Havana
+20x9|The driver seems to have lost his face in the war
+# Elevators|gag|A small room, a long silence, and somebody Peter should not be talking to.
+3x13|Carter would sooner be stuck in one with Nathan Lane
+6x1|The Death Star's plays light jazz
+12x19|"Love in an Elevator" plays while a spider gives away concert tickets
+15x2|Peter shared one with Jay-Z on a bad night
+16x20|Peter makes small talk while God picks a floor
+17x14|Peter takes the stairs to avoid somebody, and it does not go well
+# Skydiving and parachutes|gag|Jumping is easy. Peter keeps forgetting about the other part.
+2x4|Brian jumps as part of living life to the fullest
+2x14|Two men drift down and worry about their boss in bad Spanish
+4x20|Stewie lets Brian pack his
+9x1|Mayor West comes to dinner by parachute
+11x15|Peter takes it up and meets Mahmoud
+16x2|A jump ends Peter's friendship with Stryker Foxx
+16x3|The nanny throws Stewie out of a jet, and he loves it
+22x12|Lap Band gets away under an ad for Ozempic
+23x1|Peter jumps with a very small Tom Cruise
+# Haircuts|gag|Just a little off the top has never once been what happened.
+4x9|Brian loses all of his fur
+11x7|Felicity cuts hers, and Chris needs support
+12x4|Brian gets shaved again
+14x1|Peter has to do something about Javier Bardem
+17x6|Chris learns how to raise the chair, and that is the whole course
+18x15|A manual shows Stewie in several of Chris Hemsworth's
+20x4|Stewie gets ready for his first one
+21x9|Lois has to get a bowl cut to be forgiven
 `;
