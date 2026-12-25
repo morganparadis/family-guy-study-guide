@@ -399,7 +399,8 @@ export const buildProps = ctx => {
   const jet = (x, y, z, power) => { let j = jets[0]; for (const k of jets) { if (!k.on) { j = k; break; } if (k.t > j.t) j = k; } j.on = true; j.x = x; j.y = y; j.z = z; j.t = 0; j.life = 9 * power + 2; j.power = power; j.acc = 0; };
 
   // ---- getting hit ----
-  const api = { group, smashed: 0, coins: 0, update: null };
+  const api = { group, smashed: 0, coins: 0, update: null,
+    lift: b => { bumps.push(b); return () => { const i = bumps.indexOf(b); if (i >= 0) bumps.splice(i, 1); }; } }; // raises the ground for a while: { x, z, tx, tz, f(u, v), r2 }. Returns a way to put it back
   const active = [], down = []; let time = 0;
   const hit = (p, speed, vx, vz) => {
     if (p.state !== IDLE && p.state !== WOBBLE) return true;

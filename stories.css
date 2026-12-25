@@ -1,0 +1,17 @@
+/* The whole story of an episode as a comic strip (.tale), and the game "Put the story in order" (.pl-). Generated episode pages use this file too. */
+.tale{list-style:none;margin:16px 0 34px;padding:0;display:flex;flex-wrap:wrap;gap:12px;counter-reset:beat}
+.tale li{--in:#ffd60a;counter-increment:beat;flex:1 1 270px;display:flex;flex-direction:column;border:4px solid var(--k);background:#fff;color:#111}
+.tale .t-B{--in:#8fc6f0}.tale .t-C{--in:#8fd19a}.tale .t-open,.tale .t-end{--in:#d3b3ec}
+.tale .has{flex:2 1 520px;flex-direction:row}
+.t-say{flex:1 1 0;display:flex;flex-direction:column}
+.t-say b{display:flex;align-items:center;gap:10px;background:var(--in);border-bottom:4px solid var(--k);padding:5px 12px 5px 5px;font:400 18px/1.15 "Lilita One","Arial Black",sans-serif}
+.t-say b::before{content:counter(beat);flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#fff;border:3px solid var(--k)}
+.t-say p{margin:auto 0;padding:14px 16px;font-size:17px;line-height:1.45;max-width:62ch}
+.t-pic{position:relative;flex:1 1 0;max-width:400px;min-height:190px;border-right:4px solid var(--k);overflow:hidden;background:var(--in)}
+.t-pic .clip,.t-pic .face,.t-pic>img{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0;aspect-ratio:auto}.t-pic img,.t-pic video{width:100%;height:100%;object-fit:cover}
+@media(min-width:601px){.t-pic .face img{transform:scale(calc(var(--z,1)*1.23))}} /* video frames have black bars above and below, which a tall panel would show */
+.pl-ep{display:grid;grid-template-columns:190px minmax(0,1fr);gap:16px;align-items:center;max-width:860px;width:100%;margin-inline:auto;text-align:left}
+.pl-ep>img,.pl-ep>.face{width:100%;aspect-ratio:16/9;height:auto;object-fit:cover;border:4px solid var(--k)}.pl-ep p{margin-top:6px}
+#play .pl-ep~.or-list.told li{grid-template-columns:minmax(0,1fr)}
+@media(max-width:600px){.tale .has{flex:1 1 100%;flex-direction:column}.t-pic{flex:none;max-width:none;min-height:0;aspect-ratio:16/9;border-right:0;border-bottom:4px solid var(--k)}.pl-ep{grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:start}}
+.t-in{flex:1;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0}.t-in>p:only-child{grid-column:1/-1}.t-who{display:grid;gap:6px;padding:12px 0 12px 12px}.t-who .face{width:58px;height:58px;border:3px solid var(--k);border-radius:50%}

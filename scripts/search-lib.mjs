@@ -24,7 +24,7 @@ export const loadSite = (root = new URL('../', import.meta.url)) => {
   box.fgLate = Object.assign(() => new Promise(() => {}), { has: () => true, ahead() {}, fetch() {} });
   for (const f of files) {
     let code = read(f);
-    if (f === 'app.js') code = code.replace(/\}\s*$/, ';globalThis.SITE_TEST = { grow: () => { for (const x of readFacts()) facts.push(x); markSeasons(); addNotes(); if (typeof absorb === "function") CANON = readCanon(byCode); }, lookup, docs: () => typeof search === "function" ? search().docs() : typeof finder === "undefined" ? docs : finder.docs(), rows, eps, cuts, allRefs, lore, people, gags, facts, norm, answer: typeof findAnswer === "function" ? findAnswer : null, answerCard: typeof answerCard === "function" ? answerCard : null };\n}');
+    if (f === 'app.js') code = code.replace(/\}\s*$/, ';globalThis.SITE_TEST = { grow: () => { for (const x of readFacts()) facts.push(x); markSeasons(); addNotes(); if (typeof addSongs === "function") addSongs(); if (typeof readStories === "function") readStories(); if (typeof absorb === "function") CANON = readCanon(byCode); }, lookup, docs: () => typeof search === "function" ? search().docs() : typeof finder === "undefined" ? docs : finder.docs(), rows, eps, cuts, allRefs, lore, people, gags, facts, norm, answer: typeof findAnswer === "function" ? findAnswer : null, answerCard: typeof answerCard === "function" ? answerCard : null };\n}');
     vm.runInContext(code, box, { filename: f });
   }
   if (!box.SITE_TEST) throw new Error('app.js did not hand over its search');

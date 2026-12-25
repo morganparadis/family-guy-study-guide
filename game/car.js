@@ -19,7 +19,7 @@ export const makeCar = (ctx) => {
   const { THREE, scene } = ctx, world = ctx.world || {}, solids = ctx.solids || { near: () => [] };
   const heightAt = (x, z) => { const h = world.heightAt ? world.heightAt(x, z) : 0; return h === h ? h : 0; };
   let kind = carById(ctx.play && ctx.play.save ? ctx.play.save.car : 'wagon'), spec = { ...SPEC, ...kind.spec };
-  const phys = makePhysics({ heightAt: world.heightAt, surfaceAt: world.surfaceAt, solids, spawn: world.start || world.spawn, spec, lane: (x, z, heading) => {
+  const phys = makePhysics({ heightAt: world.heightAt, surfaceAt: world.surfaceAt && ((x, z) => (ctx.paved && ctx.paved(x, z)) || world.surfaceAt(x, z)), solids, spawn: world.start || world.spawn, spec, lane: (x, z, heading) => {
     const o = {}, g = ctx.traffic?.graph; if (!g || !g.near(x, z, o) || !(o.d < 14) || !o.edge) return null;
     if (Math.cos(o.heading - heading) >= 0) return o;                                          // already the lane going our way; otherwise the one across the center line
     const hw = o.edge.w / 2, off = 2 * Math.min(hw * 0.47, hw - 1.6);
@@ -169,9 +169,9 @@ export const makeCar = (ctx) => {
     let slideSound = 0;
     for (let i = 0; i < 4; i++) {
       const w = model.wheels[i], cr = phys.corner[i][0], cf = phys.corner[i][1], wy = prev.wy[i] + (p.wheelY[i] - prev.wy[i]) * a;
-      w.pivot.position.y = spec.wheelR + pose.pitch * cf - pose.roll * cr + wy;
-      if (i < 2) w.pivot.rotation.y = -p.steer * (0.1 + (p.lock || 0) * 0.85);
-      w.spin.rotation.x = spinAngle;
+      w.pivot.position.y = w.own ? w.r + pose.pitch * w.own[1] + pose.roll * w.own[0] + wy : spec.wheelR + pose.pitch * cf - pose.roll * cr + wy;
+      if (w.turns) w.pivot.rotation.y = -p.steer * (0.1 + (p.lock || 0) * 0.85);
+      w.spin.rotation.x = w.r === spec.wheelR ? spinAngle : (w.at = ((w.at || 0) + p.spinRate * spec.wheelR / w.r * (paused ? 0 : dt)) % (Math.PI * 2));      // a bigger wheel turns slower
       if (paused) continue;
       // marks, smoke, dust
       const wx = pose.x + rxh * cr + fxh * cf, wz = pose.z + rzh * cr + fzh * cf, rear = i > 1, onGround = p.wheelOn[i] && !p.airborne;
@@ -185,6 +185,8 @@ export const makeCar = (ctx) => {
       while (puffT[i] >= 1) { puffT[i] -= 1; (road ? fx.smoke : fx.dust)(wx, p.wheelGround[i], wz, p.vx, p.vz, road ? 0.6 + 0.4 * strength : 1); if (p.surface === 'grass' && p.speed > 7 && Math.random() < (calm() ? 0.15 : 0.55)) fx.leaf(wx, p.wheelGround[i], wz, p.vx, p.vz); }
     }
     model.lights(p.braking, p.reversing);
+    if (model.turner) model.turner.rotation.y = model.wheels[0].pivot.rotation.y;
+    if (model.spinner && !paused) model.spinner.rotation.y = (model.spinner.rotation.y + dt * (calm() ? 1 : 3 + Math.min(16, p.speed * 0.6))) % (Math.PI * 2);
     audio.update(dt, p, slideSound, paused);
     placeCamera(dt, pose, inp);
     fx.update(paused ? 0 : dt, camera);

@@ -1,6 +1,6 @@
 # What fans really type, and what should come back. Used by scripts/check-search.mjs.
 # query | anything on this list counts as right, separated by " / "
-#   ep 1x2 (that episode)   who slug   gag, arc, spot, canon, cut, ref, or lore, then its exact title
+#   ep 1x2 (that episode)   who slug   gag, arc, spot, canon, cut, ref, lore, song, or guest, then its exact title
 #   =pattern (a question: the text of the answer or result has to say this)   ~1x2 pattern (an entry from that episode that says this)
 # misspelled names
 quagmyre | who quagmire
@@ -248,3 +248,16 @@ piano | gag The piano at home
 submarine | ~\d+x\d+ submarine
 lightsaber | ~\d+x\d+ (light ?saber|Star Wars)
 gopher bazooka | clip Peter aiming a bazooka at a hole in the lawn / ~20x4 gopher
+# songs and guest stars
+surfin bird | song Surfin' Bird / song Surfin' Bird, the origin / ~7x2 Surfin
+gotta give up the toad | song Gotta Give Up the Toad
+this house is freakin sweet | song This House Is Freakin' Sweet
+all i really want for christmas song | song All I Really Want for Christmas
+cats in the cradle singing trees | song Cat's in the Cradle
+lois sings youll never know | song You'll Never Know
+frank sinatra jr restaurant song | song At Frank Sinatra's Restaurant (Jr.)
+patrick stewart guest star | guest Patrick Stewart
+ray liotta | guest Ray Liotta
+tony danza as himself | guest Tony Danza
+valerie bertineli | guest Valerie Bertinelli
+ed asner | guest Ed Asner

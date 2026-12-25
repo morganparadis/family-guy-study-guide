@@ -8,7 +8,7 @@ const arg = n => process.argv.find(a => a.startsWith('--' + n)), files = arg('fi
 const S = loadSite(other ? pathToFileURL(other.replace(/\/?$/, '/')) : undefined), code = e => e && e.s + 'x' + e.n, flat = h => String(h).replace(/<[^>]+>/g, ' ').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ');
 S.lookup('warm up');
 const text = o => flat(S.rows[o.kind](o.x, new Set())), name = o => o.x.title || o.x.target || o.x.name;
-const epsOf = o => [o.x.ep, ...(o.x.eps || []), o.kind === 'ep' && o.x, o.x.first?.ep, o.x.later?.ep].filter(Boolean).map(code);
+const epsOf = o => [o.x.ep, ...(o.kind === 'guest' ? o.x.all.map(a => a.ep) : o.x.eps || []), o.kind === 'ep' && o.x, o.x.first?.ep, o.x.later?.ep].filter(Boolean).map(code);
 const fits = want => {
   if (want[0] === '=') { const r = new RegExp(want.slice(1), 'i'); return o => r.test(o.card ? o.text : text(o)); }
   if (want[0] === '~') { const [, at, re] = want.match(/^~(\S+) (.*)$/), a = new RegExp(`^${at}$`), r = new RegExp(re, 'i'); return o => (o.card ? o.eps || [] : epsOf(o)).some(e => a.test(e)) && r.test(o.card ? o.text : text(o)); }

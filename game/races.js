@@ -106,7 +106,8 @@ export const buildRaces = ctx => {
   const results = () => { const r = run, id = r.id, trial = r.trial; give(); run = null; ending = { id }; ctx.car.freeze(true); const off = fn => () => { H.endOff(); letGo(); fn?.(); };
     H.end({ ...r.card, buttons: [['Keep driving', off()], [trial ? 'Try again' : 'Race again', off(() => start(id, trial))], ...(trial ? [] : [['Time trial', off(() => start(id, true))]])] }); };
   const letGo = () => { if (!ending) return; ending = null; ctx.car.freeze(false); };
-  const quit = () => { if (ending) { H.endOff(); letGo(); } if (!run) return false; const r = run; try { if (r.ask || T()?.busy) T()?.cancel?.(); } catch { /* none up */ } give(); run = null; ctx.car.freeze(false); say(r.trial ? 'Time trial stopped' : 'You left the race', 1600); return true; };
+  // show: a race that is already over still gets its results
+  const quit = show => { if (show && run?.phase === 'over') { results(); return true; } if (ending) { H.endOff(); letGo(); } if (!run) return false; const r = run; try { if (r.ask || T()?.busy) T()?.cancel?.(); } catch { /* none up */ } give(); run = null; ctx.car.freeze(false); say(r.trial ? 'Time trial stopped' : 'You left the race', 1600); return true; };
 
   play.on('answer', e => { const r = run; if (!r || !r.ask || (e?.id !== undefined && e.id !== r.ask.q.id)) return; const q = r.ask.q; r.ask = null; if (e.right) { r.right++; r.boost = BOOST; shout('Boost!', 'Right answer', false, 1.3); tone(220, 880, .5, 0, 'sawtooth', .035); }
     else { r.missed.push({ q: q.q, picked: e.picked >= 0 ? q.options[e.picked] : '', answer: q.options[q.answer], why: q.why, link: q.link }); if (e.picked >= 0) { r.slow = .7; shout('Wrong arch', 'You lose a little speed', true, 1.3); } } });
@@ -143,7 +144,7 @@ export const buildRaces = ctx => {
     const btns = H.top.querySelector('.mis-brief .mis-btns'); if (btns) { const b = doc.createElement('button'); b.type = 'button'; b.className = 'rc-trial'; b.textContent = 'Time trial'; b.addEventListener('click', e => { e.stopPropagation(); start(d.id, true); }); btns.append(b); } };
   const hidePins = () => { const on = !play.busy; if (!on) for (const s of spots) s.beacon.obj.visible = false; for (const s of spots) if (on !== play.pins.has('race:' + s.id)) { if (on) play.pins.set('race:' + s.id, s.pin); else play.pins.delete('race:' + s.id); } };
   let wasBusy = null;
-  const update = dt => { if (popT > 0 && (popT -= dt) <= 0) pop.hidden = true; if (ending && !H.open) letGo(); if (play.busy !== wasBusy) { wasBusy = play.busy; hidePins(); farT = 0; } if (run) race(dt); else roam(dt); stunts.update(dt, !!run); };
+  const update = dt => { if (popT > 0 && (popT -= dt) <= 0) pop.hidden = true; if (ending && !H.open) letGo(); if (play.busy !== wasBusy) { wasBusy = play.busy; hidePins(); farT = 0; } if (run) race(dt); else roam(dt); stunts.update(dt, !!run || play.busy === 'cup'); };
   const view = d => { const m = save.best[d.id] || {}, c = courseOf(d.id); return { id: d.id, title: d.title, level: d.level, brief: d.brief, miles: c ? c.goal / 1609 : 0, laps: d.laps || 1, rivals: d.rivals, medal: m.medal || 0, place: m.place || 0, time: m.time || 0, trial: m.trial || 0, trialMedal: m.trialMedal || 0, times: c?.times || null }; };
   const go = v => { const [kind, id] = v.split(':'); quit(); return kind === 'ramp' ? stunts.goTo(id) : start(id, kind === 'trial'); };
   const line = () => { const n = Object.values(save.best).reduce((a, m) => a + (m.medal > 0) + (m.trialMedal > 0), 0) + Object.values(save.stunts).filter(m => m.medal > 0).length; return n ? `${n} of ${spots.length * 2 + stunts.list().length} medals` : 'Rivals, ghosts, and big jumps'; };

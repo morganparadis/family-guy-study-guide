@@ -55,6 +55,7 @@ export const buildTrivia = ctx => {
   const settle = (q, picked, time, o = {}) => {
     const right = o.right ?? picked === q.answer, skipped = !right && picked < 0 && !!o.optional; let coins = 0;
     if (!skipped) {
+      if (right && q.id && seasonGot && !save.right?.[hash(q.q)]) for (const n of bank?.byId.get(q.id)?.seasons || []) seasonGot[n] = (seasonGot[n] || 0) + 1;
       if (right && q.id) (save.right ||= {})[hash(q.q)] = 1; // the site adds these to its count of questions gotten right
       const t = rec.topics[q.topic || 'Other'] ||= { right: 0, wrong: 0 };
       if (right) { streak++; rec.right++; t.right++; rec.best = Math.max(rec.best, streak); downs = 0; if (++ups >= 3 && q.level >= level) { ups = 0; level = Math.min(5, level + 1); }
@@ -70,6 +71,9 @@ export const buildTrivia = ctx => {
     play.emit('answer', { id: q.id, right, level: q.level || level, streak, time, picked, skipped });
     return { right, picked, time, coins, streak, skipped, question: q };
   };
+  // How many different questions about a season have been gotten right, ever. Counted once from the saved record, then kept up by settle().
+  let seasonGot = null;
+  const seasonRight = n => { if (!bank) return 0; if (!seasonGot) { seasonGot = {}; const got = save.right || {}; for (const it of bank.items) if (it.seasons.length && got[hash(it.q)]) for (const s of it.seasons) seasonGot[s] = (seasonGot[s] || 0) + 1; } return seasonGot[n] || 0; };
   const streakText = () => streak >= 2 ? `${streak} in a row${multiplierOf(streak) > 1 ? ' \u00d7' + multiplierOf(streak) : ''}` : '';
   const noteOf = r => r.skipped ? 'No answer this time. It does not count against you.' : r.right ? `${r.coins ? '+' + r.coins + ' coins. ' : ''}${r.streak > 1 ? r.streak + ' in a row' + (multiplierOf(r.streak) > 1 ? ', coins \u00d7' + multiplierOf(r.streak) : '') + '.' : ''}` : '';
   const headOf = (r, why) => r.right ? one(YES) : r.picked < 0 ? (why === 'time' ? 'Out of time.' : why === 'left' ? 'You drove off.' : 'Missed the arches.') : one(NO);
@@ -159,7 +163,7 @@ export const buildTrivia = ctx => {
   };
 
   return {
-    update, question, gates, card, reveal, record, cancel: drop,
+    update, question, gates, card, reveal, record, seasonRight, cancel: drop,
     daily: (date = play.day(), n = 10) => dailySet(open(), date, n, true),
     get streak() { return streak; }, get multiplier() { return multiplierOf(streak); },
     get level() { return level; }, set level(v) { level = Math.max(2, Math.min(5, Math.round(+v || 2))); rec.level = level; ups = downs = 0; },
