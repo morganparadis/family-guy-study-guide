@@ -34,7 +34,6 @@ await stage(.79, 'Putting up the fences...');
 const scenery = ctx.scenery = buildScenery(ctx); // fences, paving, fields, dock gear, shore plants, skyline
 await stage(.84, 'Warming up the wagon...');
 const car = ctx.car = makeCar(ctx);           // car, controls, chase camera
-if (play.save.options.sound !== false) void car.audio.context; // opening the sound device stops the picture for about a second, so it is done here and not at the first tap. It stays silent until then
 let warm = null; try { warm = makeWarm(ctx); } catch (e) { console.warn('warm:', e.message); }
 await window.questionFiles; // the systems below read the question files (see index.html)
 const systems = [];
