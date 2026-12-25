@@ -37,7 +37,7 @@ const CSS = `
 .mis button.alt{background:#fff}
 .mis a{color:#0b57d0;pointer-events:auto}
 .mis-end{position:absolute;inset:0;display:grid;place-items:center;background:rgba(17,17,17,.55);pointer-events:auto;padding:calc(var(--u)*1)}
-.mis-sheet{width:min(100%,40rem);max-height:100%;overflow:auto;padding:calc(var(--u)*1.2);background:#fff;border:calc(var(--u)*.34) solid #111;border-radius:calc(var(--u)*1.2);box-shadow:0 calc(var(--u)*.5) 0 #111;text-align:center}
+.mis-sheet{width:min(100%,40rem);max-height:100%;overflow:auto;overscroll-behavior:contain;padding:calc(var(--u)*1.2);background:#fff;border:calc(var(--u)*.34) solid #111;border-radius:calc(var(--u)*1.2);box-shadow:0 calc(var(--u)*.5) 0 #111;text-align:center}
 .mis-medal{display:inline-grid;place-items:center;width:calc(var(--u)*6);height:calc(var(--u)*6);margin:calc(var(--u)*.6) auto 0;border:calc(var(--u)*.34) solid #111;border-radius:50%;font-size:calc(var(--u)*1.2);line-height:1;background:#e6e6e6;box-shadow:0 calc(var(--u)*.3) 0 #111}
 .mis-medal.m1{background:#d98a4b}.mis-medal.m2{background:#d9dde2}.mis-medal.m3{background:#ffd60a}
 .mis-stats{display:flex;flex-wrap:wrap;justify-content:center;gap:calc(var(--u)*.5) calc(var(--u)*1.6);margin-top:calc(var(--u)*.7);font-size:calc(var(--u)*1.4)}
@@ -67,10 +67,12 @@ const CSS = `
 .mis-top.touch .mis-card{bottom:auto;top:calc(max(env(safe-area-inset-top),var(--u)*.8) + var(--u)*11.4)}
 @media (orientation:landscape){.mis-top.touch .mis-card{top:calc(var(--u)*1);width:min(46%,36rem)}}
 .mis-top.touch button span[aria-hidden]{display:none}
-.mis-top.touch :is(.mis-card small,.mis-card ol,.mis-medal,.mis-missed li,.mis-from figcaption,.mis-won small){font-size:max(13px,calc(var(--u)*1.15))}.mis-top.touch :is(.mis-card p,.mis-end p,.mis-missed li b,.mis-from b){font-size:max(14px,calc(var(--u)*1.25))}
-.hud.touch :is(.mis-title,.mis-panel:not(.docked) .mis-step,.docked:has(.mis-pips:empty) .mis-step,.mis-opts li){font-size:max(13px,calc(var(--u)*1.2))}
-.hud.touch .mis-meter span,.hud.touch .docked .mis-step{font-size:max(13px,calc(var(--u)*1.05))}.mis-top.touch .mis-from small{font-size:13px}
+@media (orientation:portrait) and (max-width:700px){body:has(.mis-top.touch .mis-card:not([hidden])) .hud.touch :is(.goals,.mis-panel.docked){visibility:hidden}}
+.mis-top.touch :is(.mis-card small,.mis-card ol,.mis-medal,.mis-missed li,.mis-from figcaption,.mis-won small){font-size:max(var(--min,13px),calc(var(--u)*1.15))}.mis-top.touch :is(.mis-card p,.mis-end p,.mis-missed li b,.mis-from b){font-size:max(14px,calc(var(--u)*1.25))}
+.hud.touch :is(.mis-title,.mis-panel:not(.docked) .mis-step,.docked:has(.mis-pips:empty) .mis-step,.mis-opts li){font-size:max(var(--min,13px),calc(var(--u)*1.2))}
+.hud.touch .mis-meter span,.hud.touch .docked .mis-step{font-size:max(var(--min,13px),calc(var(--u)*1.05))}.mis-top.touch .mis-from small{font-size:14px}.mis-top.touch .mis-stats{font-size:max(14px,calc(var(--u)*1.4))}
 @media (orientation:landscape) and (min-width:640px){.mis-top.touch .mis-card{width:min(44%,36rem)}}
+@media (orientation:landscape) and (max-height:520px){.mis-top.touch .mis-card{max-height:calc(100% - var(--u)*2);overflow:auto;overscroll-behavior:contain;padding-block:calc(var(--u)*.5)}.mis-top.touch .mis-brief small{display:none}.mis-top.touch .mis-card .mis-btns{position:sticky;bottom:0;margin-top:calc(var(--u)*.4);padding-block:2px 4px;background:#fff}}
 `;
 
 export const makeFx = ctx => {

@@ -21,7 +21,7 @@ export const readGhost = (text, ox, oz) => { const n = Math.floor((text || '').l
 const CSS = `
 .rc-pos{font:400 calc(var(--u)*2.2)/1 ${FONT};color:#d2161e;white-space:nowrap}.rc-pos small{font-size:.5em;color:#111}
 .docked .rc-pos{font-size:calc(var(--u)*1.7)}
-.hud.touch .rc-pos small{font-size:max(13px,.5em)}.hud.touch .docked:has(.rc-pos:not([hidden])) .mis-step{font-size:max(13px,calc(var(--u)*1.05))}
+.hud.touch .rc-pos small{font-size:max(var(--min,13px),.5em)}.hud.touch .docked:has(.rc-pos:not([hidden])) .mis-step{font-size:max(var(--min,13px),calc(var(--u)*1.05))}
 .rc-count{position:absolute;left:50%;top:23%;transform:translate(-50%,-50%);font:400 calc(var(--u)*11)/1 ${FONT};color:#ffd60a;-webkit-text-stroke:calc(var(--u)*.7) #111;paint-order:stroke fill;pointer-events:none;z-index:7}
 @media (orientation:landscape) and (max-height:520px){.rc-count{top:15%;font-size:calc(var(--u)*8)}}
 .rc-count.go{color:#58c93f}.rc-count[hidden],.rc-rush[hidden],.rc-pop[hidden]{display:none}

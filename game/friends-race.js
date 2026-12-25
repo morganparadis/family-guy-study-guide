@@ -11,7 +11,7 @@ const CSS = `
 .mis-top .fg-card{z-index:3}.mis-top .fg-card.up{bottom:auto;top:calc(max(env(safe-area-inset-top),var(--u)*.8) + var(--u)*1)}.mis-top .fg-card[hidden]{display:none}
 .hud.touch.carded :is(.fixer,.hint,.sight,.slot-question){visibility:hidden}@media (orientation:landscape){.hud.touch.carded .msg{top:44%}}@media (orientation:portrait) and (max-width:700px){.hud.touch.carded .goals{visibility:hidden}}
 .fg-table{width:100%;margin-top:calc(var(--u)*.8);border-collapse:collapse;text-align:left;font:700 max(14px,calc(var(--u)*1.25))/1.3 "Libre Franklin",system-ui,sans-serif}
-.fg-table th,.fg-table td{padding:.35em .5em;border-top:2px solid #111;overflow-wrap:anywhere}.fg-table thead th{border:0;font-size:.85em}.mis-top.touch .fg-table thead th{font-size:max(13px,.85em)}.fg-table .me{background:#ffd60a}.fg-table td:nth-child(n+3),.fg-table th:nth-child(n+3){text-align:right;white-space:nowrap}
+.fg-table th,.fg-table td{padding:.35em .5em;border-top:2px solid #111;overflow-wrap:anywhere}.fg-table thead th{border:0;font-size:.85em}.mis-top.touch .fg-table thead th{font-size:max(var(--min,13px),.85em)}.fg-table .me{background:#ffd60a}.fg-table td:nth-child(n+3),.fg-table th:nth-child(n+3){text-align:right;white-space:nowrap}
 @media (orientation:landscape) and (max-height:520px){.mis-top.touch .mis-sheet:has(.fg-list) .mis-medal{display:none}.mis-top.touch .fg-table td{padding-block:.15em}}
 .mis-sheet .mis-btns button:disabled{opacity:.55;cursor:default}`;
 

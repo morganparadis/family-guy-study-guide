@@ -73,7 +73,7 @@ export const buildCup = ctx => {
   // how far along the car is: on the course, or on the shortcut, which stands for the way round it
   const follow = (live, dt) => { const r = run, c = r.c, lim = gateAt(r.gate) + 14, at = c.locate(car.x, car.z, r.prog - 30, Math.min(lim, r.prog + 70), r.prog), w = c.point(at.s).w; let s = at.s, side = at.side, d = at.d - w; r.cutting = false;
     if (d > 0) { const m = r.prog - Math.floor(r.prog / c.lap) * c.lap; if (m > c.cut.from - 40 && m < c.cut.to + 20) { const q = c.onCut(car.x, car.z); if (q.d < CUT_W + 3) { s = Math.min(lim, r.prog - m + q.s); side = 0; d = 0; r.cutting = true; } } }
-    if (d < 7) { r.prog = s; r.side = side; r.offT = 0; } else if (live && (r.offT += dt) > 3) { r.offT = -4; say('Off the course. Press R to get back', 3000); } };
+    if (d < 7) { r.prog = s; r.side = side; r.offT = 0; } else if (live && (r.offT += dt) > 3) { r.offT = -4; say(hud.el.classList.contains('touch') ? 'Off the course. Tap the round arrow to get back' : 'Off the course. Press R to get back', 3000); } };
   const update = dt => { const r = run; if (!r) return; const c = r.c; if (popT > 0 && (popT -= dt) <= 0) pop.hidden = true; const itemsOn = play.save.options.items !== false; r.set.update(dt, calm(), itemsOn);
     if (r.phase === 'count') { r.left -= dt; const n = Math.ceil(r.left); if (n < r.beep && n <= 3) { r.beep = n; if (n > 0) { count.textContent = n; count.className = 'rc-count' + (calm() ? ' calm' : ''); count.hidden = true; void count.offsetWidth; count.hidden = false; tone(440, 440, .16); } } rivals.update(dt, r, false, onBump, onDone);
       if (r.left <= 0) { r.phase = 'go'; r.goT = .9; count.textContent = 'Go!'; count.classList.add('go'); ctx.car.freeze(false); tone(880, 880, .5); } return; }

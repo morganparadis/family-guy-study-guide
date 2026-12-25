@@ -24,13 +24,14 @@ const STYLE = `
 .fr-keys{display:flex;flex-wrap:wrap;gap:4px}.dx .fr-keys .btn{min-width:44px;min-height:44px;padding:2px 8px}
 .fr-people{border:3px solid #111}.fr-people li{display:flex;align-items:center;gap:10px;padding:8px 12px;font-weight:700;overflow-wrap:anywhere}.fr-people li+li{border-top:2px solid #111}.fr-people small{margin-left:auto;font-weight:600;color:#55504a;white-space:nowrap}
 .fr-people i{flex:none;width:18px;height:18px;border:3px solid #111;border-radius:50%}
-.hud .fr-chip{position:absolute;right:max(env(safe-area-inset-right),calc(var(--u)*.8));top:calc(max(env(safe-area-inset-top),var(--u)*.8) + var(--u)*11.2);min-height:44px;padding:calc(var(--u)*.4) calc(var(--u)*.8);background:#fff;text-align:left;font-size:max(13px,calc(var(--u)*1.15));line-height:1.2;max-width:calc(var(--u)*14)}
+.hud .fr-chip{position:absolute;right:max(env(safe-area-inset-right),calc(var(--u)*.8));top:calc(max(env(safe-area-inset-top),var(--u)*.8) + var(--u)*11.2);min-height:44px;padding:calc(var(--u)*.4) calc(var(--u)*.8);background:#fff;text-align:left;font-size:max(var(--min,13px),calc(var(--u)*1.15));line-height:1.2;max-width:calc(var(--u)*14)}
 .hud .fr-chip span{display:flex;align-items:center;gap:.4em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hud .fr-chip i{flex:none;width:.8em;height:.8em;border:2px solid #111;border-radius:50%}
 @media (orientation:portrait) and (min-width:350px) and (max-width:700px){.drive.touch.chipped .tools{gap:4px}
 .hud.touch .fr-chip{top:calc(max(env(safe-area-inset-top),var(--u)*.8) + var(--u)*4.3);right:calc(max(env(safe-area-inset-right),var(--u)*.8) + var(--u)*9.4 + 10px);width:min(80px,calc(100vw - 313px));padding:0 2px;display:flex;flex-wrap:wrap;gap:2px 1px;justify-content:center;align-content:center}
-.hud.touch .fr-chip span{font-size:0;gap:0}.hud.touch .fr-chip span:first-child{flex:0 0 100%;justify-content:center}.hud.touch .fr-chip span:first-child::before{content:"Drive";font-size:13px}.hud.touch .fr-chip i{width:9px;height:9px;border-width:1.5px}}
+.hud.touch .fr-chip span{font-size:0;gap:0}.hud.touch .fr-chip span:first-child{flex:0 0 100%;justify-content:center}.hud.touch .fr-chip span:first-child::before{content:"Drive";font-size:14px}.hud.touch .fr-chip i{width:9px;height:9px;border-width:1.5px}}
 @media (orientation:portrait) and (min-width:375px) and (max-width:700px){.hud.touch .fr-chip span:first-child::before{content:"Friends"}}
-@media (orientation:landscape) and (max-height:520px){.hud.touch .fr-chip{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;align-content:center;padding:2px 4px;width:calc(var(--u)*9.4)}.hud.touch .fr-chip span{font-size:0;gap:0}.hud.touch .fr-chip span:first-child{flex:0 0 100%;justify-content:center}.hud.touch .fr-chip span:first-child::before{content:"Friends";font-size:13px}.hud.touch .fr-chip i{width:12px;height:12px}}
+@media (orientation:landscape) and (max-height:520px){.hud.touch .fr-chip{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;align-content:center;padding:2px 4px;width:calc(var(--u)*9.4)}.hud.touch .fr-chip span{font-size:0;gap:0}.hud.touch .fr-chip span:first-child{flex:0 0 100%;justify-content:center}.hud.touch .fr-chip span:first-child::before{content:"Friends";font-size:14px}.hud.touch .fr-chip i{width:12px;height:12px}}
+@media (orientation:landscape) and (max-height:520px){.hud.touch:has(.wanted.on) .fr-chip{top:calc(max(env(safe-area-inset-top),var(--u)*.8) + var(--u)*10.7 + 56px)}}
 .hud .fr-chip[hidden]{display:none!important}`;
 
 export const buildFriends = ctx => {

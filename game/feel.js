@@ -20,7 +20,7 @@ const CSS = `
 .hud .goals{transition:opacity .2s}
 .hud .goals.slim{width:auto;max-width:calc(var(--u)*17);justify-items:start;gap:calc(var(--u)*.35);opacity:.88}
 .hud .goals.slim .goal{min-height:0;max-width:100%;padding:calc(var(--u)*.12) calc(var(--u)*.55);border-width:calc(var(--u)*.2);border-radius:99px;box-shadow:none}
-.hud .goals.slim .goal b{font-size:max(13px,calc(var(--u)*.95));margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud .goals.slim .goal b{font-size:max(var(--min,13px),calc(var(--u)*.95));margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hud .goals.slim .gl,.hud .goals.slim .gb{display:none}
 @keyframes bm-full{to{stroke:#fff3a0}}
 @keyframes feel-in{from{transform:translateX(-50%) scale(.5)}}

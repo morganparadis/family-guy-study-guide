@@ -29,7 +29,7 @@ export const startRun = (ctx, mine, double, over) => {
   const off = play.on('answer', e => { if (phase !== 'ask' || !q || e.id !== q.id || how) return; card = !!T.cardOpen; how = e.right ? 'right' : e.picked < 0 ? 'none' : 'wrong';
     if (rematch) { if (how === 'right') { climb.skipTo(SAFE[0]); mine.got = ''; } if (how !== 'none') rematch = ''; } else if (how !== 'none') climb.answer(how === 'right'); mine.best = Math.max(mine.best, climb.rung); draw(); });
   const ask = at => { phase = 'ask'; how = ''; card = false; q = rematch ? T.bank.make(rematch) : T.question({ level: climb.next.level, short: true }); if (!q) return finish('none');
-    const mineQ = q, title = rematch ? 'Rematch: the one that got you' : `Hot seat, rung ${climb.rung + 1}: ${n(climb.next.pot)} coins`;
+    const mineQ = q, title = rematch ? 'Rematch: the one that got you' : `${ctx.look.hud.el.classList.contains('touch') ? 'Rung' : 'Hot seat, rung'} ${climb.rung + 1}: ${n(climb.next.pot)} coins`;
     Promise.resolve(T.gates({ question: q, title, seconds: SECONDS, coins: false, note, ...(at ? { at } : {}) })).then(() => { if (ended || q !== mineQ) return;
       if (!how) { if (++lost > 3) return finish('take'); phase = 'wait'; t = 1.5; return; }                     // something took the arches down before an answer
       if (how === 'none' || climb.out || climb.rung >= TOP) return finish(climb.out ? 'wrong' : how === 'none' ? 'none' : 'top');

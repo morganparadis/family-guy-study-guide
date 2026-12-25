@@ -160,7 +160,7 @@ body.dx-open .hud,body.dx-open .drive{visibility:hidden}
   .on-title .dx-brand{flex:0 0 34%;border-bottom:0;border-right:4px solid var(--k);align-items:center}
   .on-title .dx-brand img{height:auto;width:100%}
   .on-title h1{font-size:34px}
-  .dx-list{gap:8px}.dx-list .btn{min-height:48px;font-size:16px;padding:4px 12px}.dx-list .btn small{font-size:13px}.dx .dx-drive{min-height:50px;font-size:24px}
+  .dx-list{gap:8px}.dx-list .btn{min-height:48px;font-size:16px;padding:4px 12px}.dx-list .btn small{font-size:14px}.dx .dx-drive{min-height:50px;font-size:24px}
   .dx-body{gap:10px;padding:10px 14px}
   .dx-stage{aspect-ratio:auto;height:min(46vh,190px)}
   .dx-watch video{max-height:44vh}
@@ -173,7 +173,7 @@ body.dx-open .hud,body.dx-open .drive{visibility:hidden}
 .dx-how{grid-column:1/-1;margin:0}
 .hud .goals{position:absolute;left:max(env(safe-area-inset-left),calc(var(--u)*.8));top:calc(max(env(safe-area-inset-top),var(--u)*.8) + var(--u)*4.9 + 40px);width:calc(var(--u)*13.5);min-width:150px;display:grid;gap:calc(var(--u)*.6)}
 .hud .goals[hidden]{display:none}
-.hud .goal{min-height:44px;padding:calc(var(--u)*.45) calc(var(--u)*.7) calc(var(--u)*.6);display:grid;gap:3px;text-align:left;background:#fff;border-radius:calc(var(--u)*.9);font-family:"Libre Franklin",system-ui,sans-serif;font-weight:600;font-size:max(13px,calc(var(--u)*.92));line-height:1.2}
+.hud .goal{min-height:44px;padding:calc(var(--u)*.45) calc(var(--u)*.7) calc(var(--u)*.6);display:grid;gap:3px;text-align:left;background:#fff;border-radius:calc(var(--u)*.9);font-family:"Libre Franklin",system-ui,sans-serif;font-weight:600;font-size:max(var(--min,13px),calc(var(--u)*.92));line-height:1.2}
 .hud .goal[hidden]{display:none}
 .hud .goal b{font-family:"Lilita One","Arial Black",sans-serif;font-weight:400;font-size:max(14px,calc(var(--u)*1.2));line-height:1.1;margin-bottom:2px}
 .hud .goal .gl span+span{white-space:nowrap}.hud .goal .gl{display:flex;justify-content:space-between;gap:8px;align-items:center}
@@ -205,7 +205,7 @@ body.dx-open .hud,body.dx-open .drive{visibility:hidden}
 .dxm-key i.you{border-radius:0;clip-path:polygon(50% 0,100% 100%,50% 78%,0 100%);border:0}
 .dxm-list ul{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:8px!important}
 .dx .dxm-list .btn{width:100%;justify-content:space-between;text-align:left;border:0;min-height:44px;padding:6px 10px;font-size:16px;line-height:1.2}
-.dx .dxm-list .btn small{flex:none;font-size:13px}
+.dx .dxm-list .btn small{flex:none;font-size:13px}@media (pointer:coarse),(max-width:700px),(max-height:520px){.dx .dxm-list .btn small{font-size:14px}}
 .dx .dxm-list .btn:focus-visible,.dx.keys .dxm-list .btn:focus{outline-offset:-4px}
 @media (max-width:700px){.on-map .dx-body{grid-template:minmax(0,1fr) 34%/minmax(0,1fr)}.dxm-list{border-left:0;border-top:4px solid var(--k)}.dxm-key{padding:6px 12px!important}}
 @media (max-height:480px) and (min-width:560px){.on-map .dx-body{grid-template:minmax(0,1fr)/minmax(0,1fr) 220px}.dxm-list{border-top:0;border-left:4px solid var(--k)}.dxm-card>p:not(.meta){display:none}}
