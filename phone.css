@@ -1,11 +1,14 @@
 /* Easier to use everywhere: names for screen readers, and room for fingers on phones. Loaded last. */
 .sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.st-mark.is-start{background:#2a7d3c}
 @media(max-width:760px),(max-height:500px){
   nav>a.drive,nav>a.purse-tab{min-height:44px;display:grid;place-content:center}nav>a.purse-tab{display:flex;align-items:center;gap:3px;min-width:44px}
   .pin,.login{min-height:44px}
   .row>.lk,.after .lk,.after>a,.body>.lk,.turn>a,.tm-back a,.pm-go a,footer .lk{min-height:44px;display:inline-flex;align-items:center}
   .tm-list li{padding:0}.tm-list a{display:block;padding:9px 0}.tm-list li:has(span) a{padding-bottom:3px}.tm-list li span{padding-bottom:9px}
+  .tg-say dd a{padding-block:9px}
+  #next,[data-next],[data-more],[data-on],[data-fake="next"]{scroll-margin-bottom:16px}
+  /* the words on the TV end where a line ends, with room for the episode under them */
+  #v-explore .set>.cap{height:auto;min-height:147px}#v-explore .cap .meta a{padding-block:9px}
   .ttl,.lk,.crumbs a,.gm-back a{min-height:44px}.crumbs a{display:inline-flex;align-items:center}
   .pm-eps li{padding:0!important}.pm-eps a{display:block;padding:10px 0}#v-map .pm-node{min-height:48px}#v-map .pm-go a{padding:0}
   .rk-list p{display:flex;flex-wrap:wrap;gap:0 4px}.rk-list p a:not([data-account-link]){display:inline-flex!important}.rk-list p a{min-height:44px;align-items:center}html[data-account] .rk-list p [data-account-link]{display:inline-flex!important}
@@ -32,7 +35,10 @@
 @media(pointer:coarse) and (max-width:1000px){#v-story .st-name{font-size:14px;letter-spacing:-.01em}}
 /* the footer waits below the screen while a page loads, so it is not shoved down a moment later */
 main{min-height:100vh;min-height:100svh}
-@media(max-width:374px){nav>a,.menu>button{padding-inline:5px}nav>a.drive{padding-inline:7px}nav>a.purse-tab{padding-inline:7px}}
+/* "pts" goes under the number, so a big number does not push the menu off the side of a small phone */
+@media(max-width:400px){nav>a.purse-tab{flex-direction:column;justify-content:center;gap:0;line-height:1.05}.purse-tab span{line-height:1}.purse-tab span::after{font-size:13px}}
+@media(max-width:374px){nav>a,.menu>button{padding-inline:5px}nav>a.drive,nav>a.purse-tab{padding-inline:6px}}
+@media(max-width:340px){header nav>a:not(.drive),header .menu>button{padding-inline:3px}nav>a.drive,nav>a.purse-tab{margin-right:0}.menu>button::after{margin-left:5px}}
 /* a phone on its side is short: pop-ups leave some of the page showing */
 @media(max-height:500px){.event{grid-template-columns:64px minmax(0,1fr) 40px;padding:8px}#eggsay{max-height:calc(100vh - 16px)}}
 /* the map takes every drag, so on a phone held sideways it leaves a strip of page to scroll by */
