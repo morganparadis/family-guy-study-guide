@@ -75,8 +75,8 @@ export const makeGreen = (ctx, net, CH = 192, OUT = 176) => {
     if (r3 < (thick ? .08 : .03)) { const bx = px + 2.5 + r2 * 2, bz = pz - 2 + r3 * 9; if (dist(bx, bz) > WALK + 1 && !inLot(bx, bz, 1) && outside(bx, bz) < EDGE - 3) bush(bx, bz, .55 + r2 * .55, shore); }
   }
   // Open land beside the streets between one lot and the next gets thickets: a few bushes of different sizes. They are not solid, so nothing about the driving changes.
-  { const r = ctx.random(5150); for (let x = B.x0; x < B.x1; x += 19) for (let z = B.z0; z < B.z1; z += 19) { const px = x + r() * 17, pz = z + r() * 17, go = r(), n = 3 + (r() * 3 | 0), d = dist(px, pz);
-    if (go > .62 || homely(px, pz) || d < WALK + 4 || d > WALK + 42 || inLot(px, pz, 3) || outside(px, pz) > EDGE - 8 || nearWater(px, pz)) continue;
+  { const r = ctx.random(5150); for (let x = B.x0; x < B.x1; x += 24) for (let z = B.z0; z < B.z1; z += 24) { const px = x + r() * 21, pz = z + r() * 21, go = r(), n = 2 + (r() * 3 | 0), d = dist(px, pz);
+    if (go > .5 || homely(px, pz) || d < WALK + 4 || d > WALK + 42 || inLot(px, pz, 3) || outside(px, pz) > EDGE - 8 || nearWater(px, pz)) continue;
     for (let i = 0; i < n; i++) { const a = r() * 6.283, o = i ? 1.3 + r() * 1.6 : 0, bx = px + Math.cos(a) * o, bz = pz + Math.sin(a) * o; if (!inLot(bx, bz, 1.5) && dist(bx, bz) > WALK + 1.5) { bushes++; block(bx, bz).bushes.push({ x: bx, z: bz, s: i ? .6 + r() * .6 : 1.2 + r() * .7, w: r(), tone: .78 + r() * .3 }); } } } }
   // the trees along the streets (scenery.js says where and which). They become solid when standRow is called, after the ramps have found their places.
   const row = []; for (const q of streetTrees(ctx, net)) { plant(q.x, q.z, q.kind, q.size, false, false); const o = block(q.x, q.z).trees.at(-1); o.tint = q.tint; o.sol = { x: o.x, z: o.z, hx: .3 * o.s, hz: .3 * o.s, rot: 0, h: 3, onHit: (speed, vx, vz) => fell(o, speed, vx, vz) }; row.push(o); }
