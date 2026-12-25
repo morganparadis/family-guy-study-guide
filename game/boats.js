@@ -42,6 +42,7 @@ export const buildBoats = ctx => {
   const flash = () => { if (calm()) return; wipe.classList.remove('go'); void wipe.offsetWidth; wipe.classList.add('go'); };
 
   // ---- getting in and out ----
+  play.on('car', () => { if (riding) car.sound?.setVoice('muscle', TOP * 1.15); });                                   // another car from the garage waits on the dock; the boat keeps its own sound
   const base = { update: car.update, placeAt: car.placeAt, reset: car.physics.reset };
   const board = (d = dock) => {
     if (riding) return true; if (play.busy) { say('Finish what you are doing first'); return false; } if (ctx.cops?.stars > 0) { say('Lose the police first'); return false; }

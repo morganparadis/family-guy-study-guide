@@ -12,7 +12,7 @@ const makeGagMap = app => {
   const faves = [...new Set([...FAVES.map(f => named.get(f)).filter(Boolean), ...big])].slice(0, SHOW);
   const order = new Map(eps.map((e, i) => [e, i])), inOrder = g => [...g.at].sort((a, b) => order.get(a.ep) - order.get(b.ep));
   const key = ep => ep.s + 'x' + ep.n, count = ep => (gagsIn.get(ep) || []).length;
-  let kind = '', q = '', shown = SHOW, pick = null, peek = null, built = false, back = null, moved = false, touch = false, tipFor = null;
+  let kind = '', q = '', shown = SHOW, pick = null, peek = null, built = false, back = null, moved = false, keyed = false, step = null, touch = false, tipFor = null;
   const open = () => !$('v-gags').hidden, isGag = p => !!p?.at;
 
   // ---- pictures: the gag itself, else the person or thing it is named for, else a scene from one of its episodes, and the tag says which ----
@@ -126,9 +126,10 @@ const makeGagMap = app => {
     light(true);
     if (!moved) { back = null; return; }
     // the router goes to the top of the page first; this then puts the reader where they were looking
-    moved = false; const was = back; if (!pick) back = null;
+    moved = false; const was = back, stay = step; step = null; if (!pick) back = null;
     requestAnimationFrame(() => {
-      if (pick) { const top = $('gm-web').getBoundingClientRect().top + scrollY - 14; scrollTo(0, top); $('gm-name').focus({ preventScroll: true }); }
+      if (stay) { scrollTo(0, stay.y); $('gm-ep').focus({ preventScroll: true }); }
+      else if (pick) { const top = $('gm-web').getBoundingClientRect().top + scrollY - 14; scrollTo(0, top); $('gm-name').focus({ preventScroll: true }); }
       else { if (was) scrollTo(0, was.y); (isGag(had) && $('gm-left').querySelector(`[data-g="${had.i}"]`) || $('gm-q')).focus({ preventScroll: !!was }); }
       strings();
     });
@@ -150,7 +151,10 @@ const makeGagMap = app => {
     } else if (touch) hideTip();
   });
   $('gm-q').addEventListener('input', e => { q = e.target.value.trim(); shown = SHOW; peek = null; if (pick) { pick = null; $('v-gags').classList.remove('gm-on'); $('gm-ep').value = ''; history.replaceState(history.state, '', '#gags'); } hideTip(); drawBoard(); light(); });
-  $('gm-ep').addEventListener('change', e => { if (!pick) back = { y: scrollY }; go(e.target.value); });
+  // the arrow keys pick an episode at every press, so the menu keeps the focus and the page stays where it is
+  $('gm-ep').addEventListener('pointerdown', () => { keyed = false; });
+  $('gm-ep').addEventListener('keydown', e => { keyed = e.key !== 'Enter' && e.key !== ' '; });
+  $('gm-ep').addEventListener('change', e => { if (!pick) back = { y: scrollY }; step = keyed ? { y: scrollY } : null; go(e.target.value); });
   // pointing at a photo, or moving to it with the keyboard, tries its strings on
   const cardOf = el => el.closest?.('#gm-left .gm-card'), gagOf = el => gags[cardOf(el).dataset.g];
   $('gm-left').addEventListener('pointerover', e => { if (e.pointerType !== 'touch' && !SHAPE.matches) look(cardOf(e.target) ? gagOf(e.target) : null); });

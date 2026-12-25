@@ -290,7 +290,7 @@ const STORIES_4_RAW = String.raw`
 20|19|A|The bleeding stops the next day, and Stewie draws a new conclusion: he and Rupert are expecting. Brian tries to scare him out of it by bringing up the weight that he would gain.
 20|19|B|The guys learn to ride and rope, and then West sends them out on a cattle run alone. A bear attacks them, steals Peter's hat, and leaves their pride in pieces.
 20|19|A|After pretending to end the pregnancy with a drink of vitamins and Dr Pepper, Stewie admits that he knew the truth all along. He still buys himself a gift of designer boots.
-20|19|B|The guys set a trap and bring down the bear, and inside the costume is Mayor West. He was testing them the whole time, and they passed.
+20|19|B|The guys set a trap and bring down the bear, and inside the costume is Mayor Wild West. He was testing them the whole time, and they passed.
 20|19|end|Lois, Bonnie, and Donna try the women's version of the ranch and find it dull. Lois says that the men's was better, and the mayor compares it to the two versions of Ghostbusters.
 20|20|open|Preston Lloyd has to save the brewery's deal with its New Jersey distributor. A test tells him who his least useful employee is, so he takes Peter along on the business trip to Atlantic City.
 20|20|A|The guys tell Peter that business trips are mostly free time, so he hides them in his car. Preston drives slowly and stops at every historical marker on the way.

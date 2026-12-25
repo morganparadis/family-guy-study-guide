@@ -117,7 +117,7 @@ export const buildCollect = ctx => {
     else say('The tape is on your shelf. Try it again there.', 3200);
   };
   // from the shelf: another go at a tape that is found but still locked
-  const retry = async id => { const t = byId.get(id); return t && t.found && !t.unlocked ? quiz(t, `Tape ${t.n}: try again`) : null; };
+  const retry = async id => { const t = byId.get(id); if (ctx.trivia?.reading) ctx.trivia.cancel(); /* the game is paused, so an answer still being read would never make way */ return t && t.found && !t.unlocked ? quiz(t, `Tape ${t.n}: try again`) : null; };
 
   const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), P = new THREE.Vector3(), S = new THREE.Vector3(1, 1, 1), UP = new THREE.Vector3(0, 1, 0), NONE = new THREE.Matrix4().makeScale(0, 0, 0), TILT = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -.3);
   const tp = tapeParts(ctx), rp = ringParts(ctx);
