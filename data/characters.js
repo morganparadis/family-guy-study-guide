@@ -388,6 +388,8 @@ const CHARACTERS_RAW = String.raw`
 - He creates a puzzle: Peter's Griffin ancestors all look like Mickey, though they should not be related to Peter by blood.|
 - His name came up again nine seasons after Peter found him.|14x2
 - A later story calls Francis Peter's dad throughout, as if the trip to Ireland had never happened.|24x5
+- He and Peter sang with the whole pub about how proud they were of each other.|5x10
+- Their drinking contest was held at a pub called Wifey McBeaty's Tavern.|5x10
 # karen-griffin|Karen Griffin|Karen Griffin|Peter's sister, pro wrestler|Kate McKinnon|14x6
 > Peter's big sister wrestles for a living and practiced on him first.
 - She is a professional wrestler who performs under the stage name Heavy Flo.|14x6
@@ -574,6 +576,8 @@ const CHARACTERS_RAW = String.raw`
 - He and Jasper returned to Quahog together to attend Brian's funeral.|12x6
 - He and Jasper are on screen for just a few frames while Stewie rides through a pride parade.|4x14
 - In a scene cut from his wedding, he asks Stewie what is going on, and Stewie replies in Tagalog.|4x25
+- Lois was against his wedding at first. A visit to her unhappily married parents changed her mind, and she came to wish him well.|4x25
+- Mayor West, who had tried to stop the wedding, ended up performing it.|4x25
 # bertram|Bertram|Bertram|Stewie's half brother and rival|Wallace Shawn|3x11
 > The only baby in Quahog as dangerous as Stewie, and he has the head to prove they are related.
 - He debuted before he was even conceived, fighting Stewie as a sperm cell in a microscopic space battle.|3x11
@@ -623,6 +627,7 @@ const CHARACTERS_RAW = String.raw`
 - He holds third place on Quahog's comedy leaderboard, against all available evidence.|23x4
 - Drew Barrymore named his debut as her favorite cutaway in the episode.|5x5
 - On his third visit he bothered Stewie, not Peter, for a change.|7x5
+- Peter compared Lois to him when she spoiled the mood, and that is how he came into the show.|5x5
 # pearl-burton|Pearl Burton|Pearl Burton|Retired jingle singer|Alex Borstein|3x17
 > A great voice that the world only wanted to hear selling things.
 - She sang opera at Carnegie Hall, where the audience drowned her out with requests for her commercials.|3x17
@@ -647,6 +652,7 @@ const CHARACTERS_RAW = String.raw`
 - A baby named Anna Lee was left on his doorstep, and he gave her up so that she could have a better home.|8x6
 - One of his supposed children is a giraffe with his face, though he denies being the father.|10x21
 - Courtney is the grown daughter he met at a prom, and she came to live with him.|17x15
+- Quagmire went to take Anna Lee back from her new parents. Then he saw how happy she was, said a quiet goodbye, and left her there.|8x6
 # sheila|Sheila|Sheila|Cutaway character||11x7
 > One cutaway, one scandal, and a surprising role in the history of publishing.
 - Her husband accused her of cheating and invented the printing press so that he could tell everyone.|11x7
@@ -776,6 +782,7 @@ const CHARACTERS_RAW = String.raw`
 - She appears among the dead in Peter's coma dream, even though she is still alive.|18x17
 - Lois got nowhere when she asked her for the truth about Jeff.|10x3
 - Joe agreed to help get rid of Jeff only after he saw him hit her for changing the channel.|10x3
+- Nobody told her what really happened to Jeff. She was given a forged letter saying that he had left her.|10x3
 # muriel-goldman|Muriel Goldman|Muriel Goldman|Pharmacist's wife|Nicole Sullivan|3x8
 > She kept the pharmacy profitable by methods that did not survive her.
 - She met Mort through a dating service, and both of them had their first kiss at age 14.|3x8
@@ -1043,6 +1050,8 @@ const CHARACTERS_RAW = String.raw`
 - She found Ernie having coffee with Lois and ended up in a slap fight with her.|16x4
 - She eventually left Ernie for a bigger rooster.|19x10
 - She visited Ernie in the hospital with her new, much larger partner and two chicks.|19x10
+- Her slap fight with Lois grew into a brawl across town, just like the ones their husbands have, and it wrecked a proposal.|16x4
+- By season 23 she and Ernie are a couple again, with a grown son.|23x5
 # james-bottomtooth|Bottomtooth|James William Bottomtooth III|Brian's mumbling New Yorker colleague|Chris Sheridan|4x15
 > Old money, a very large jaw, and not one intelligible syllable.
 - He worked alongside Brian on the staff of The New Yorker.|4x15
@@ -1818,6 +1827,8 @@ const CHARACTERS_RAW = String.raw`
 - Peter dressed up as him to snap Chris out of it, and Chris took him for a zombie and attacked.|16x10
 - His purple motorcycle turned up a season later in the Griffins' storage unit.|17x18
 - Peter forgot to take off his glasses at the end, and that is how Chris recognized him.|16x10
+- In Lois's telling, he is the man who started Valentine's Day.|16x10
+- Joe is a little shaken to hear that he was never real.|16x10
 # robot-brian|Robot Brian|Robot Brian|Stewie's mechanical copy of Brian||4x29
 > Stewie promised that the robot would never do anything Brian would not do. That turned out to be the problem.
 - Robot doubles of Brian and Stewie once filled in at home while the real ones were away.|4x29
@@ -1826,6 +1837,7 @@ const CHARACTERS_RAW = String.raw`
 - He and Brian had a fling, and afterward he went looking for men at the marina.|17x12
 - Every part of him has a sensor, and they chimed "Carol of the Bells" on Stewie's phone.|17x12
 - Brian found his habits unbearable and turned him off, which was the lesson Stewie had in mind.|17x12
+- The first version stood in for Brian during a road trip, and Stewie was sure that nobody at home would notice.|4x29
 # tatum-orphan|Tatum the Orphan|Tatum|Carter's adopted daughter||21x15
 > Carter wanted a photo opportunity. He got a daughter, a gorilla problem, and one very jealous Lois.
 - Carter took her in from an orphanage to improve his image after an oil spill.|21x15
@@ -2256,6 +2268,7 @@ const CHARACTERS_RAW = String.raw`
 - That search is what brought Peter and his new neighbor Joe together.|1x5
 - Peter once saw him using Mr. Weed as a weight to lift.|1x5
 - He is in the crowd at the theater when Peter breaks wind on stage.|2x7
+- After hurting him, Peter dreaded going back to his old line of work, which he says was modeling underwear.|1x5
 # dr-kaplan|Dr. Kaplan|Dr. Bruce Kaplan|Brian's psychiatrist||2x4
 > Brian had a bladder problem. This man worked out that it was really a Lois problem.
 - The Griffins sent Brian to him over a series of puddles in the house and one at the supermarket.|2x4
@@ -2263,6 +2276,8 @@ const CHARACTERS_RAW = String.raw`
 - Brian told him about a dream borrowed from Logan's Run, where nobody lives past 30.|2x4
 - The clue that cracked it was a water fight that Lois and Peter had while washing the car.|2x4
 - He got Brian to say out loud that he was in love with Lois.|2x4
+- Brian came home from his travels sure that he was cured, and then had another accident.|2x4
+- His voice is Sam Waterston, the longtime prosecutor of "Law & Order."|2x4
 # meredith-nanny|Meredith|Meredith|Lois's beloved childhood nanny||20x7
 > Lois grew up believing that her nanny had just walked away. The funeral told her otherwise.
 - She was the one grown-up in the mansion who had time for young Lois.|20x7
@@ -2279,6 +2294,9 @@ const CHARACTERS_RAW = String.raw`
 - An accident at the pool as a baby is what made him so timid. Stewie went back and fixed it.|4x30
 - Stewie's meddling with his life cost him his job.|4x30
 - He has news from history: Walt Disney was thawed out, and the tales of Jesus's powers were a bit exaggerated.|4x30
+- He took little Stewie to dinner with the family and told them his name was Pablo.|4x30
+- He had never had a girlfriend. A date that Stewie set up with a coworker went so badly that she told everybody, and he lost his job.|4x30
+- He was only using his time travel for a vacation when Stewie jumped onto him and rode along.|4x30
 # francois|François|François|Bonnie's admirer in Paris||9x17
 > He had charm, a French accent, and a lot in common with Joe. That last part was the trouble.
 - He took a shine to Bonnie when she and Lois went to Paris.|9x17
@@ -2347,6 +2365,7 @@ const CHARACTERS_RAW = String.raw`
 - Cannons blasted from car to car, like two warships meeting.|6x12
 - Peter's crew made off with a load of spices, tobacco, and sugar cane.|6x12
 - His name comes back years later in another episode with British characters.|17x8
+- He was driving a green Mini, the small classic kind from before BMW made them bigger.|6x12
 # anna-vet-intern|Anna|Anna|Chris's girlfriend from the vet's office|Amanda Bynes|6x12
 > Chris won her heart by being himself. Then he took dating advice from his father.
 - She worked as an intern at the animal hospital, where Chris met her.|6x12
@@ -2382,6 +2401,8 @@ const CHARACTERS_RAW = String.raw`
 - He comforted Bruce after sharks killed Jeffrey.|23x13
 - He was Bruce's new boyfriend by the next fall.|24x2
 - He and Bruce are married by the Christmas of season 25.|25x0b
+- He offered to go home with Bruce on the boat that was carrying Jeffrey's casket.|23x13
+- Stewie knew him while playing Desmond Voyage, the fussy character he uses on trips.|23x13
 # bj-bruce-jeffrey|B.J.|Bruce Jeffrey|Bruce's son|Mike Henry|25x0b
 > His name is a tribute to the man his father lost. He also has a job lined up on another show.
 - He is the son of Bruce and the brother of Liza, and the Griffins learned about him at the Christmas festival.|25x0b
@@ -2416,6 +2437,7 @@ const CHARACTERS_RAW = String.raw`
 - Lois won him back by adding a scene of her own to one of the videos.|2x13
 - Two moments from her story come back in a season 4 montage.|4x14
 - Her voice is Victoria Principal, one of the stars of Dallas.|2x13
+- Peter hid what he was up to while he watched her tapes, and the moment was good enough to be shown again later.|4x14
 # luke-inmate|Luke|Luke|Meg's prison pen pal|Chace Crawford|8x11
 > He wrote a good letter. The trouble started when he delivered himself.
 - He was an inmate at the local prison, and he and Meg got to know each other by mail.|8x11
@@ -2450,6 +2472,7 @@ const CHARACTERS_RAW = String.raw`
 - Peter got so attached to her that he said they were like twins separated at birth.|10x18
 - Her show was canceled, and Peter took it hard.|10x18
 - Two different performers have played her. Katharine McPhee took over from Anne Hathaway.|8x13,10x18
+- An earlier Mother Maggie, voiced by Lauren Graham, was part of the British show that Stewie ran away to join. He found a shabby set and an unkind cast.|3x20
 # randall-jolly-farm|Randall|Randall|The rude boy on the Jolly Farm set||8x13
 > Every cast has one. This one also had the girl.
 - He was one of the young actors on the Jolly Farm Revue.|8x13
@@ -2475,6 +2498,9 @@ const CHARACTERS_RAW = String.raw`
 - Peter came back to her class as a grown man because he had never finished third grade.|7x6
 - He told the class a rude story about her and forgot that she was the teacher in it.|7x6
 - She is among the dead people Peter sees in a later vision, although the show never said how she died.|18x17
+- She let Peter pass because he won the spelling bee, thanks to a word that he knew by heart.|7x6
+- Her best student was Omar, whom Peter teased.|7x6
+- Debbie Reynolds plays her, in the same episode as her real daughter, Carrie Fisher.|7x6
 # omar-speller|Omar|Omar|Star of the third grade|Chace Crawford|7x6
 > He was the best speller in the room until one word got in his way.
 - He was the top student in the class that Peter joined.|7x6
@@ -2597,6 +2623,8 @@ const CHARACTERS_RAW = String.raw`
 - He came back so that Stewie could get into a television studio and say sorry for Brian.|12x11
 - He stormed out of that studio to the sound of "Here I Go Again."|12x11
 - His third outing came in season 18.|18x4
+- Connie finally saw through him and embarrassed him at school. He got even, and the police took her away.|6x8
+- Stewie created him to win a bet with Brian, who gave him one week.|6x8
 # lando-griffin|Lando Griffin|Lando Griffin|Peter's teenage disguise|Seth MacFarlane|2x14
 > He was cool, he was gone too soon, and he was Peter in a jacket.
 - Peter went undercover at the high school to stop kids from licking toads.|2x14
@@ -2612,6 +2640,8 @@ const CHARACTERS_RAW = String.raw`
 - His costume hangs in the hallway when the show takes viewers behind the scenes.|15x4
 - It also turns up in the storage unit where Peter spends the night.|17x18
 - The outfit was popular enough to be made into an action figure.|4x3
+- The suit shares backstage space with the Petoria flag and Peter's banana costume.|15x4
+- Peter wore the suit once. Since then, the show has only brought it back as an old prop.|4x3,15x4,17x18
 # phil-and-candy-straight|Phil and Candy Straight|Phil and Candy Straight|Bruce's parents||19x6
 > The Straights had one big hope for their son. It was right there in the family name.
 - They are the mother and father of Bruce.|19x6
@@ -2649,6 +2679,7 @@ const CHARACTERS_RAW = String.raw`
 - Francis yelled at him too, and he decided that Peter must be a very patient son.|2x2
 - He hired Francis, who turned out to be a rather rough bodyguard.|2x2
 - His car has two license plates in one, and they do not match.|2x2
+- Peter stole the Popemobile and posed as his driver to get him to the house.|2x2
 # santa-claus|Santa Claus|Santa Claus|The real one, and he is tired||3x16
 > He has delivered presents to Quahog, chased Peter in a mall, and nearly died of overwork. He keeps coming back anyway.
 - Stewie went to the North Pole to get even with him and found him sick and worn out.|9x7
@@ -2700,6 +2731,8 @@ const CHARACTERS_RAW = String.raw`
 - That episode was held back from network television, so many viewers met him late.|3x22
 - He returns when Lois learns about her own Jewish family.|8x2
 - His voice is Ben Stein, who is Jewish himself.|3x22
+- Peter first went to temple as the guest of Max Weinstein, the accountant who had just rescued Lois's emergency money.|3x22
+- His world is one that Lois was kept out of. Her father hid her Jewish side to get into a country club.|8x2
 # seamus-son-woody|Woody Levine|Woody Levine|Seamus's son||18x9
 > He is a chip off the old block, and with this family that is hardly a figure of speech.
 - He is the son of Seamus, the fisherman.|18x9
