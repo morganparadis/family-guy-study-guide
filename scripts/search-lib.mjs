@@ -18,10 +18,13 @@ export const loadSite = (root = new URL('../', import.meta.url)) => {
     setTimeout: () => 0, clearTimeout() {}, setInterval: () => 0, clearInterval() {}, requestAnimationFrame: () => 0, cancelAnimationFrame() {}, requestIdleCallback: () => 0, crypto: globalThis.crypto, TextEncoder, fetch: () => new Promise(() => {}) };
   box.window = box.self = box.globalThis = box;
   vm.createContext(box);
-  const files = [...read('index.html').matchAll(/<script\b[^>]*\bsrc="([\w./-]+\.js)/g)].map(m => m[1]).filter(f => !/account|analytics|corrections/.test(f));
+  // the files a page loads when it is opened (data-late) come after the ones that are always there, and app.js goes last so all of them are ready for the test
+  const tags = [...read('index.html').matchAll(/<script\b[^>]*\bsrc="([\w./-]+\.js)[^>]*>/g)].map(m => ({ f: m[1], late: / data-late/.test(m[0]) })).filter(t => !/account|analytics|corrections/.test(t.f));
+  const files = [...tags.filter(t => !t.late && t.f !== 'app.js'), ...tags.filter(t => t.late), ...tags.filter(t => t.f === 'app.js')].map(t => t.f);
+  box.fgLate = Object.assign(() => new Promise(() => {}), { has: () => true, ahead() {}, fetch() {} });
   for (const f of files) {
     let code = read(f);
-    if (f === 'app.js') code = code.replace(/\}\s*$/, ';globalThis.SITE_TEST = { grow: () => { for (const x of readFacts()) facts.push(x); markSeasons(); addNotes(); if (typeof addSongs === "function") addSongs(); if (typeof readStories === "function") readStories(); }, lookup, docs: () => typeof finder === "undefined" ? docs : finder.docs(), rows, eps, cuts, allRefs, lore, people, gags, facts, norm, answer: typeof findAnswer === "function" ? findAnswer : null, answerCard: typeof answerCard === "function" ? answerCard : null };\n}');
+    if (f === 'app.js') code = code.replace(/\}\s*$/, ';globalThis.SITE_TEST = { grow: () => { for (const x of readFacts()) facts.push(x); markSeasons(); addNotes(); if (typeof addSongs === "function") addSongs(); if (typeof readStories === "function") readStories(); if (typeof absorb === "function") CANON = readCanon(byCode); }, lookup, docs: () => typeof search === "function" ? search().docs() : typeof finder === "undefined" ? docs : finder.docs(), rows, eps, cuts, allRefs, lore, people, gags, facts, norm, answer: typeof findAnswer === "function" ? findAnswer : null, answerCard: typeof answerCard === "function" ? answerCard : null };\n}');
     vm.runInContext(code, box, { filename: f });
   }
   if (!box.SITE_TEST) throw new Error('app.js did not hand over its search');
