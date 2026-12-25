@@ -8,6 +8,7 @@ const CUTAWAYS_RAW = String.raw`
 1|1|Peter's first fart|Peter Griffin|Quizzed about disabilities at the welfare office, Peter looks back on passing gas for the first time at 30.||flatulence late bloomer gassy
 1|1|Drunk Clinton|Peter Griffin|Peter's oversized welfare check makes him picture a tipsy Bill Clinton at work in the government.|Bill Clinton|president white house money alcohol
 1|1|Diff'rent Strokes excuse|Peter Griffin|Peter points to a dark storyline from the sitcom Diff'rent Strokes to excuse his own bad behavior.|Diff'rent Strokes|arnold willis seventies eighties special episode
+1|1|Jan tells on Greg||The Griffins watch a Brady Bunch scene in which Jan snitches to her parents about Greg smoking.|The Brady Bunch|cigarette tattle very special episode sitcom
 1|2|Road Runner gets run over|Brian Griffin|Brian brings up a Southwest road trip on which the cartoon Road Runner ends up under the car.|Looney Tunes|wile coyote desert bird driving roadkill
 1|2|Fast Animals, Slow Children|Peter Griffin|Fox airs a reality show whose title says it all: speedy animals against kids who cannot keep up.|Fox reality specials|chase predator parody network
 1|2|It's a girl|Peter Griffin|While preparing Meg for life's letdowns, Peter thinks back to the letdown of learning he had a daughter.||birth hospital baby disappointment father
@@ -16,6 +17,8 @@ const CUTAWAYS_RAW = String.raw`
 1|2|Peter gives up candy|Brian Griffin|Brian doubts Peter can quit TV, citing a failed attempt to quit candy with a Willy Wonka twist.|Willy Wonka & the Chocolate Factory|sweets chocolate addiction withdrawal
 1|2|Scooby-Doo Murder Files|Peter Griffin|Peter imagines the Scooby-Doo gang handling a much grimmer kind of case than usual.|Scooby-Doo|shaggy velma mystery machine detective crime
 1|2|Charles Manson watches TV|Peter Griffin|Peter writes off television as something Charles Manson must sit in front of all day.|Charles Manson|cult killer prison couch
+1|2|Ensign Ricky's bad odds||On the Star Trek episode Peter will not turn off, Captain Kirk warns his landing party that somebody will probably die, and young Ensign Ricky can guess who.|Star Trek|redshirt kirk shatner landing party doomed crewman
+1|2|Ponch misses everything||In a CHiPs scene, Officer Ponch flirts with a blonde driver while a drive-by shooting and a truck full of illegal cargo go by behind him.|CHiPs|highway patrol motorcycle erik estrada cop
 1|3|West Side Story gang fight|Peter Griffin|Talking to Meg about fitting in, Peter remembers a street gang that fights with choreographed finger snaps.|West Side Story|musical dancing jets sharks rumble
 1|3|Hanson's bus breaks down|Lois Griffin|Lois compares Meg's good mood to the day a bus stalled outside the Griffin house, courtesy of the band Hanson.|Hanson|brothers pop music tour nineties
 1|3|Peter is a terrible liar|Brian Griffin|Brian offers proof that Peter has never been able to tell a convincing lie.||fib dishonest excuse caught
@@ -31,6 +34,7 @@ const CUTAWAYS_RAW = String.raw`
 1|4|Cleveland and Quagmire's night out|Peter Griffin|Housebound Peter tries to picture what his buddies Cleveland and Quagmire are doing without him.||nasty friends bar evening
 1|4|Baby Peter's teething pains|Peter Griffin|Peter explains that his mother treated his sore baby gums with alcohol.||thelma infant booze liquor childhood
 1|4|Leslie Uggams mix-up|Peter Griffin|Peter boasts he could have dated Lola Falana, but the woman he meets is actually Leslie Uggams.|Leslie Uggams; Lola Falana|singer actress celebrity mistaken identity
+1|4|John Wilkes Booth's Mentos ad||A sunny candy commercial on the Griffins' TV stars John Wilkes Booth on the night he goes after President Lincoln.|Mentos; John Wilkes Booth|abraham lincoln theater assassination freshmaker mint
 1|5|The former neighbor|Peter Griffin|Peter grumbles about the previous guy next door, who took a toaster on loan and kept it.||borrowed appliance moved kitchen
 1|5|Peter the Calvin Klein model|Peter Griffin|After hurting Guillermo, Peter dreads a return to his supposed former career modeling for Calvin Klein.|Calvin Klein ads|underwear fashion commercial photo
 1|5|The missing bingo ball|Lois Griffin|To make Quahog sound thrilling to Bonnie, Lois tells of the day bingo was short an "I."||lost letter game boring church
@@ -85,6 +89,7 @@ const CUTAWAYS_RAW = String.raw`
 2|3|Founding fathers slap fight|Peter Griffin|Peter wonders how America's founders would have resolved arguments without guns, and gets a slapping match.|Founding Fathers of the United States|history colonial wigs washington weapons
 2|3|Bulimia clinic counselor|Peter Griffin|Exile from New Quahog reminds Peter of his dismissal from a counseling job at an eating disorder clinic.||kicked out fired therapy insensitive
 2|3|Peter feeds Tom Selleck||Peter is shown on Magnum, P.I., giving food to its star, Tom Selleck.|Magnum, P.I.|magnum mustache selleck food hawaii detective
+2|3|Peter beats the Trix rabbit||Peter ambushes the cartoon rabbit who never gets any cereal, then eats the whole bowl himself.|Trix|breakfast mascot bunny silly
 2|4|Peter's intervention|Peter Griffin|Talk of staging an intervention over the puddles on the floor takes Peter back to his own.||addiction family confront urine help
 2|4|The Lindbergh baby|Peter Griffin|Thinking about potty training mishaps, Peter offers an explanation for the vanished Lindbergh baby.|Lindbergh kidnapping|charles aviator toilet missing history
 2|4|Peter uses the potty alone|Peter Griffin|Peter fondly remembers the milestone of going to the bathroom without any help.||toilet training proud grown
@@ -106,6 +111,7 @@ const CUTAWAYS_RAW = String.raw`
 2|6|Titanic without death|Brian Griffin|Brian argues that dying is necessary, and a deathless version of Titanic shows the problem.|Titanic|ship ocean iceberg jack rose drowning
 2|6|If Hitler were still alive|Death|Death makes the case for his job by showing a world in which Hitler never died.|Adolf Hitler|dictator grim reaper alternate history
 2|6|Dawson's Creek|Peter Griffin|Standing in for Death, Peter pictures the teen drama whose cast he has been assigned to kill.|Dawson's Creek|joey pacey wb nineties actors
+2|6|60 Minutes After Dark||The serious news show gets a racy late-night edition, and reporter Lesley Stahl makes a bawdy remark about a colleague.|60 Minutes; Lesley Stahl|cbs newsmagazine spicy adult
 2|7|Einstein at the patent office|Lois Griffin|Lois says great minds often begin in dull jobs, with Albert Einstein's patent office days as proof.|Albert Einstein|scientist inventor clerk genius relativity
 2|7|God invents Shrinky Dinks|Peter Griffin|Peter credits God with creating Shrinky Dinks, but Albert Einstein attacks him over the invention.|Shrinky Dinks; Albert Einstein|toy craft patent idea stolen
 2|7|Peter's creativity montage|Peter Griffin|Peter dabbles in painting, sculpture, and music, and all his art circles back to one crude subject.||artist statue phallic canvas song
@@ -195,6 +201,7 @@ const CUTAWAYS_RAW = String.raw`
 2|18|Ulysses S. Griffin|Peter Griffin|Peter tells of a Civil War-era forebear named Ulysses S. Griffin.|Ulysses S. Grant|general union drinking ancestor lee
 2|18|Family torture|Lois Griffin|Lois says being stuck in the house reminds her of when the family was tortured.||prisoner trapped captive pain siege
 2|18|Brian sticks by Peter|Brian Griffin|Brian points out that he has remained loyal to Peter through some terrible moments.||friendship loyalty hard times dog
+2|18|Feed the children of Petoria||Susan Sarandon hosts a charity appeal for the hungry children of Peter's new country, which means Stewie.|Susan Sarandon|tim robbins starving donate commercial
 2|19|Memories of Brown|Brian Griffin|Brian reminisces about his days as a student at Brown University.|Brown University|college ivy league campus dorm
 2|19|Stewie can't reach the death ray|Stewie Griffin|Being so little keeps Stewie from getting the death ray he is after.||short height amusement ride weapon tiny
 2|19|Bum fight|Lois Griffin|Lois worries that without college, Meg faces a grim future posing in a bikini at street brawls.||homeless brawl university poor tramp
@@ -220,6 +227,7 @@ const CUTAWAYS_RAW = String.raw`
 2|21|Lost in Space dad|Peter Griffin|Peter promises to be a better father than the one on Lost in Space.|Lost in Space|robot will robinson sci-fi sixties
 2|21|Quagmire alone with mom|Glenn Quagmire|Quagmire looks back on a boyhood with only his mother around.||childhood glenn single parent home
 2|21|Peter's robot twin|Peter Griffin|Training Cleveland Jr. at golf would be Peter's proudest feat since he beat his mechanical double.||android duplicate fight evil clone
+2|21|A prank on Little House||The family watches Little House on the Prairie, where somebody plays a mean trick on the blind daughter.|Little House on the Prairie|frontier ingalls mary blindness
 3|1|Behind the Music: Leif Garrett|Brian Griffin|Listless Brian has seen Leif Garrett's Behind the Music so often that he can recite it exactly.|Behind the Music; Leif Garrett|vh1 documentary quoting depressed rerun
 3|1|Brian and Toucan Sam|Brian Griffin|Brian tries out for a Froot Loops commercial, reading his part beside Toucan Sam.|Froot Loops|cereal audition bird nose mascot
 3|1|Vacation in Purgatory|Peter Griffin|With a free week coming, Peter suggests the family return to last year's destination, Purgatory.||afterlife waiting limbo catholic travel
@@ -251,6 +259,7 @@ const CUTAWAYS_RAW = String.raw`
 3|5|Stewie performs "Rocket Man"|Stewie Griffin|Stewie offers Meg lessons in cool with a spoken-word "Rocket Man" in the style of William Shatner.|"Rocket Man"; William Shatner|elton john smoking stool performance
 3|5|Meg stays at Mr. Berler's|Meg Griffin|Meg visits Mr. Berler's home overnight and leaves with the answers to a test.||teacher school exam cheating
 3|5|Mom has her ways|Lois Griffin|Lois has an unexplained talent for obtaining things, such as the plans to the DiMico home.||blueprints house spy break in
+3|5|Jesus and Moses with guns||A history film at the National Gun Association shows Jesus and Moses beating the Romans with firearms.|National Rifle Association|nra bible propaganda movie weapons
 3|6|Peter's anniversary gift|Meg Griffin|Meg brings up an earlier present that Peter gave Lois for their anniversary.||marriage terrible romantic wrapped
 3|6|Peter fails simple tasks|Lois Griffin|Lois complains that even the easiest job is beyond Peter, and gives an example.||errand chore incompetent husband
 3|6|Worse things than this|Peter Griffin|Peter puts troubles in perspective by noting that the world also contains spiders.||bugs arachnid fear scared creepy
@@ -258,12 +267,14 @@ const CUTAWAYS_RAW = String.raw`
 3|7|Julie Andrews cuts loose|Lois Griffin|Lois plans to get wild in the manner of Julie Andrews, who famously bared all on film.|Julie Andrews; S.O.B.|actress topless movie mary poppins
 3|7|Lois the sideshow attraction|Lois Griffin|Lois remembers a stretch of her life spent as a carnival sideshow act.||circus freak tent performer
 3|7|Stewie shoots hoops|Stewie Griffin|Stewie explains that his sore back comes from playing basketball.||court dunk sports injury ball
+3|7|Speed 3: Glacier of Doom||Peter watches an invented third Speed movie whose title promises a glacier.|Speed 2: Cruise Control|action sequel ice slow film
 3|8|Disc gun at the wedding|Peter Griffin|Peter remembers bringing a toy disc shooter to Cleveland's wedding.||loretta church ceremony plastic
 3|8|Stewie the grease monkey|Stewie Griffin|A session of tricycle repairs leaves Stewie feeling like a real auto mechanic.||garage car tools oil wrench
 3|8|Peter meets Christopher Columbus|Peter Griffin|Peter recalls Brian bringing him along to see Christopher Columbus.|Christopher Columbus|explorer director ship 1492
 3|9|Dinner with Margot Kidder|Peter Griffin|Peter thinks back on a meal with Superman actress Margot Kidder that went badly.|Margot Kidder|lois lane restaurant celebrity breakdown
 3|9|Peter on The Electric Company|Peter Griffin|Peter remembers starting work on the educational kids' series The Electric Company.|The Electric Company|pbs silhouette syllables reading seventies
 3|9|Meatball in the vacuum|Peter Griffin|Peter ranks the Black Knight with another jerk, the repairman who worked on their vacuum.||clog cleaner handyman appliance
+3|9|Match Game gets easy||Chris watches an old Match Game in which host Gene Rayburn's question about forgetful Freddy practically fills in its own blank.|Match Game|gene rayburn brett somers rerun quiz panel
 3|10|Meg is humiliated at school|Meg Griffin|Meg shares a story of being embarrassed in front of her schoolmates.||bullying students teased cafeteria
 3|10|The SeaWorld trip|Meg Griffin|Meg thinks back on a day the Griffins spent at SeaWorld.|SeaWorld|whale shamu aquarium vacation park
 3|10|Peter's time on the ocean|Peter Griffin|Peter brags about how experienced he is out at sea.||sailor boat ship water fishing
@@ -296,6 +307,8 @@ const CUTAWAYS_RAW = String.raw`
 3|14|Thomas Griffin, philosopher|Peter Griffin|Peter recalls a celebrated thinker several generations back in the Griffin family tree.||ancestor wisdom deep thoughts colonial
 3|14|Stewie advises O.J. Simpson|Stewie Griffin|Stewie plants a terrible idea in the head of O.J. Simpson.|O.J. Simpson|football trial nineties advice
 3|14|Fried chicken from Cindi|Peter Griffin|Peter's daydream about a cheerleader copies a famous movie fantasy, but fried chicken flies out in place of rose petals.|American Beauty|fantasy food petals cheer
+3|14|Ireland before alcohol||A look at Ireland before drinking arrived shows a gleaming land of space-age machines.|The Jetsons|irish heritage future flying technology whiskey beer
+3|14|Dennis Miller loses Peter||Peter watches a Dennis Miller spoof stuffed with big words and obscure history, but the only word that stumps him is "rant."|Dennis Miller Live|comedian talk show vocabulary monologue
 3|15|Sweatin' to Books on Tape|Peter Griffin|Peter exercises to a Richard Simmons workout set to audiobooks rather than oldies.|Richard Simmons; Sweatin' to the Oldies|aerobics fitness video shorts
 3|15|The missing deaf team|Tom Tucker|Covering the Special People's Games, Tom Tucker wonders where the deaf athletes have gone.|Special Olympics|stadium announcement hearing news sports
 3|15|John, Yoko, and Stewie|Stewie Griffin|Stewie warns Brian that he will get what John Lennon got, hinting at his role with Yoko Ono.|John Lennon; Yoko Ono|beatles breakup threat music
@@ -305,6 +318,7 @@ const CUTAWAYS_RAW = String.raw`
 3|17|Peter cheers people up|Peter Griffin|Peter's idea of comforting someone was a vow to solve the JonBenét Ramsey case.|JonBenét Ramsey case|investigation promise parents tactless
 3|17|Apple juice for wine|Brian Griffin|Brian serves Stewie apple juice and persuades him that he is drinking wine.||drunk fake placebo glass tipsy
 3|17|Brian at Hickory Farms|Brian Griffin|Brian looks back on the most miserable job of his life, at Hickory Farms.|Hickory Farms|sausage cheese mall samples store
+3|17|Grizzly Adams and Ben||Peter watches the 1970s mountain man show, with Grizzly Adams and his bear Ben reimagined as a couple.|The Life and Times of Grizzly Adams|beard wilderness romance
 3|18|Sexy party|Stewie Griffin|Stewie daydreams about hosting a very glamorous, very grown-up bash.||music dancing underwear guests invitation
 3|18|Linda Evans is nowhere|Stewie Griffin|Stewie predicts Olivia Fuller will fade away like Linda Evans, shown by her total absence.|Linda Evans|dynasty actress forgotten career empty
 3|18|Grown-up cartoon child stars|Peter Griffin|Peter says child stars do fine, but Elroy Jetson gets tossed from a bar and collected by Bamm-Bamm Rubble.|The Jetsons; The Flintstones|drunk cab hanna-barbera washed up
@@ -324,6 +338,8 @@ const CUTAWAYS_RAW = String.raw`
 3|22|Fiddler on the Roof|Peter Griffin|On the way out of temple, Peter thinks of another great Jewish musical moment.|Fiddler on the Roof|broadway violin tevye tradition
 3|22|Tony Robbins|Peter Griffin, Lois Griffin|Peter promises Lois that his plan is not as foolish as his encounter with motivational speaker Tony Robbins.|Tony Robbins|self-help giant teeth seminar
 3|22|Stewie loses to Sinbad|Stewie Griffin|Stewie resents a Star Search defeat at the hands of comedian Sinbad.|Star Search; Sinbad|stand-up talent competition ed mcmahon
+3|22|Lifetime's new slogan||A spoof of the Lifetime channel leans on every stereotype about its shows, then declares it television for idiots.|Lifetime|women network promo channel
+3|22|Jerry and George repeat themselves||Lois and Brian watch a Seinfeld clip in which Jerry and George do nothing but say each other's words back.|Seinfeld|sitcom costanza echo diner
 4|1|Peter in The Passion of the Christ|Peter Griffin|Peter pictures himself playing Jesus in Mel Gibson's crucifixion drama.|The Passion of the Christ|cross movie bible roman
 4|1|Beyond Bed Bath & Beyond|Peter Griffin|Peter explores the store's mysterious "Beyond" department and learns what lies inside.|Bed Bath & Beyond|space portal shopping retail door
 4|1|The Honeymooners|Peter Griffin|Peter expects his trip with Lois to resemble the classic sitcom The Honeymooners.|The Honeymooners|ralph kramden alice moon black white
@@ -365,6 +381,7 @@ const CUTAWAYS_RAW = String.raw`
 4|5|Superman's S|6|Peter wants Cleveland to explain the letter on Superman's chest.|Superman|logo costume krypton symbol
 4|5|John Edward's psychic show|Lois Griffin|Lois remembers how stressful it was to take Peter to a taping by psychic John Edward.|John Edward; Crossing Over|medium dead audience spirits
 4|5|Quagmire's old friendship|Glenn Quagmire|Quagmire thinks back to how things were before he fell out with his friend.||cleveland buddies nostalgia affair past
+4|5|Bewitched meets the exorcists||Cleveland and Stewie watch a Bewitched episode that suddenly breaks into the priests' chant from The Exorcist.|Bewitched; The Exorcist|samantha endora witch sitcom demon
 4|6|The Vagina Monologues|Peter Griffin|Peter ranks family game night above a performance of The Vagina Monologues.|The Vagina Monologues|play theater feminist women stage
 4|6|Peter locks his keys out|Brian Griffin|Brian recalls Peter locking himself inside his car with the keys on the outside.||stupid trapped door vehicle window
 4|6|Fire trucks and ambulances|Peter Griffin|Peter describes a nature documentary he saw in which the wildlife were emergency vehicles.|National Geographic|siren animals wild engine mating
@@ -374,6 +391,8 @@ const CUTAWAYS_RAW = String.raw`
 4|6|Stewie's regrettable joke|Stewie Griffin|Falling for Brian's handshake trick embarrasses Stewie more than the offensive joke he once tried to tell.||fooled awkward crowd racist prank
 4|6|Rocky Dennis|Peter Griffin|After splashing Lois with hot fryer oil, Peter compares her unkindly to the teen from Mask.|Mask; Rocky Dennis|burn face cher kitchen
 4|6|Stewie's iPod commercial|Peter Griffin|Peter says losing the kids is worse than Stewie's turn in a silhouette-style iPod ad.|iPod commercials|apple dancing music earbuds shadow
+4|6|A very sleepy Jake and the Fatman||In a spoof of the crime drama, Jason McCabe is too drowsy and too busy thinking about food to solve anything.|Jake and the Fatman|detective william conrad nap hungry
+4|6|Dan Rather whistles||Stewie watches the evening news, where anchor Dan Rather whistles like a kettle as he talks.|Dan Rather; CBS Evening News|newscaster teapot speech
 4|7|Peter becomes a man|Peter Griffin|Peter thinks back to the event that marked his passage into manhood.||coming of age puberty growing up
 4|7|Quagmire does a favor|Glenn Quagmire|Quagmire has to trade some personal favors to get a spot on a dating show.|The Bachelorette|producer casting audition reality
 4|7|Chris, Doug, and the Snorks|Chris Griffin|Chris expects a bond with his talking pimple like none since the undersea Snorks.|Snorks|acne cartoon eighties underwater friends
@@ -469,6 +488,7 @@ const CUTAWAYS_RAW = String.raw`
 4|15|Ashlee Simpson cheats|Stewie Griffin|Stewie excuses cheating as common, with a jab at Ashlee Simpson's lip-sync mishap.|Ashlee Simpson; Saturday Night Live|singer live concert caught
 4|15|Steve and Helen make up|Man at party|A party guest tells Brian that a quarreling couple reconciles with great passion.||argument lovers reunite bedroom loud
 4|15|Brian's Rocky IV training|Brian Griffin|Brian decides to prepare for his final on his own, with a workout montage out of Rocky IV.|Rocky IV|studying snow siberia drago exam
+4|15|Bill Cosby's aerobics class||Bill Cosby leads a workout for a room of men dressed just like him, with moves made from his mannerisms.|The Cosby Show|sweater exercise fitness video
 4|16|The Bridges of Madison County|Stewie Griffin|Stewie shares his dream of becoming a photographer of Madison County's covered bridges.|The Bridges of Madison County|clint eastwood meryl streep iowa romance
 4|16|The Sand People choir|Peter Griffin|Peter hates the brewery as much as singing in a choir of Star Wars desert raiders.|Star Wars|tusken tatooine desert music robes
 4|16|Cleveland interviews Penélope Cruz|Cleveland Brown|Cleveland praises hard work, using his days as an E! reporter with Penélope Cruz.|Penélope Cruz; E!|red carpet actress spanish accent
@@ -486,6 +506,7 @@ const CUTAWAYS_RAW = String.raw`
 4|17|Paul Shaffer fire alarm|Peter Griffin|Peter sets Patrick off like a fire alarm that features bandleader Paul Shaffer.|Paul Shaffer|letterman keyboard late show bell
 4|17|Tara Reid's surgeon|Brian Griffin|Brian calls hiding Patrick a worse fiasco than Peter's work as cosmetic surgeon to Tara Reid.|Tara Reid|implants plastic doctor american pie
 4|17|Brian finds George W. Bush|Brian Griffin|Brian proves his tracking nose by locating the president in the wake of Hurricane Katrina.|George W. Bush; Hurricane Katrina|hiding treehouse new orleans disaster
+4|17|Outbid by one dollar||Lois watches The Price Is Right as a contestant curses at the rival who bid just one dollar more.|The Price Is Right|game show bleep swear angry
 4|18|Tainted holy water|Francis Griffin|Francis cannot see how blessed water might go bad, so we learn where it has been.||church baptism priest germs dirty
 4|18|Stewie's bath with Kathy Bates|Stewie Griffin|Stewie finds baptism as unpleasant as sharing bathwater with actress Kathy Bates.|Kathy Bates|hot tub misery older woman
 4|18|Face/Off|Peter Griffin|Peter muddles his Travolta films and pictures Brian and Stewie trading faces.|Face/Off; John Travolta|nicolas cage swap action surgery
@@ -500,6 +521,9 @@ const CUTAWAYS_RAW = String.raw`
 4|18|Stewie on helium|Lois Griffin|A spin inside a ball makes Stewie as dizzy as the party where he inhaled gas.||balloon squeaky voice whippets high
 4|18|Cousin Mary's wedding|Francis Griffin|Peter's new church shames Francis as much as his conduct at Cousin Mary's wedding did.||embarrassing family ceremony father reception
 4|18|Opposites Attract|Brian Griffin|Brian tells Francis that unlike partners can click, referencing Paula Abdul's duet with a cartoon cat.|Paula Abdul's "Opposites Attract"|mc skat kat music video dance
+4|18|Aquaman's errands||The Griffins watch a cartoon in which Aquaman orders sea creatures to run silly errands for him.|Aquaman|fish superhero super friends ocean chores
+4|18|The hens of The View||Brian makes Stewie watch The View, where the hosts cluck like hens and one of them lays an egg.|The View|chicken talk show barn
+4|18|Jaws goes to Fire Island||Peter watches a fifth Jaws movie that does not really exist, with the shark on Fire Island.|Jaws|sequel vacation beach film
 4|19|Hanging out with the Rock|Stewie Griffin|With Brian laid up, Stewie is left with only "The Rock" for company.|Dwayne Johnson|wrestler pebble stone friend boring
 4|19|Joe's wheelchair ramp|Peter Griffin|To get Brian inside, Peter helps himself to the ramp from Joe's house.||borrow neighbor disabled stuck porch
 4|19|Sunshine Bear|Meg Griffin|Meg's stuffed animals flee, though Sunshine Bear would rather die than go back to her.||toy plush friends lonely escape
@@ -514,6 +538,7 @@ const CUTAWAYS_RAW = String.raw`
 4|20|Internet porn night|Peter Griffin|Peter turns down a reunion because Sundays are set aside for adult websites.||computer online calendar busy schedule
 4|20|Big shot Peter|Peter Griffin|Peter dreams of being an important man whom everyone admires.||rich successful boss reunion impress
 4|20|Peter's $30,000 statue|Lois Griffin|Lois brings up a costly, tasteless sculpture Peter bought of Harriet Tubman with Gwyneth Paltrow.|Harriet Tubman; Gwyneth Paltrow|art money waste expensive bizarre
+4|20|Condensation||Lois watches a very dry BBC Four program called "Condensation."|BBC Four|british boring television show
 4|21|Kebert Xela|Brian Griffin|Peter's Wheel of Fortune win is odd, but Brian has seen a stranger game show moment with Alex Trebek.|Jeopardy!; Alex Trebek; Superman's Mr. Mxyzptlk|backwards name host vanish trick
 4|21|The Great Space Coaster|Peter Griffin|Peter thinks his new maid will outdo even his magical ride on the Great Space Coaster.|The Great Space Coaster|children's show eighties puppets flying
 4|21|Alec Baldwin feeds his brothers|Lois Griffin|Struggling to nurse Stewie, Lois sympathizes with Alec Baldwin, imagined nursing the other Baldwins.|Alec Baldwin; Baldwin brothers|breastfeeding milk actor siblings
@@ -785,6 +810,8 @@ const CUTAWAYS_RAW = String.raw`
 5|14|M. Night Shyamalan's commercial|Peter Griffin|Peter hires M. Night Shyamalan to direct an ad for his restaurant.|M. Night Shyamalan|twist ending sixth sense director
 5|14|Ben Stiller's life lesson|Peter Griffin|Peter expects a cop-filled restaurant to top the day Ben Stiller showed him how to be himself.|Ben Stiller|actor comedian advice police
 5|14|M.C. Escher's rap video|Peter Griffin|Peter finds Joe's friends filling the restaurant stranger than a hip-hop video by M.C. Escher.|M.C. Escher / Relativity|stairs optical illusion artist music
+5|14|The endless Maude theme||The Maude theme song will not stop, as the singers add one famous woman from history after another.|Maude|bea arthur sitcom opening long
+5|14|Tyra Banks and the iguana||The host of America's Next Top Model gets so mad at a contestant that a giant iguana comes out of her mouth.|America's Next Top Model; Tyra Banks|lizard yelling fashion
 5|15|Feeding the homeless|Peter Griffin|Peter gripes that playing the church organ is dull and recalls working to feed the homeless.||soup kitchen charity shelter volunteer
 5|15|Stewie meets Jesus|Stewie Griffin|Stewie imagines how an encounter with Jesus would go.||christ religion church bible
 5|15|Wasted Meg|Lois Griffin|Lois worries that the family lacks morals, and an intoxicated Meg makes her point.||drunk teenager party values
@@ -796,6 +823,7 @@ const CUTAWAYS_RAW = String.raw`
 5|15|WNBA|Brian Griffin|Brian ranks the state of Texas below women's professional basketball.|WNBA|sports league game dunk
 5|15|Senior citizen adult film|Chris Griffin|Chris calls sneaking onto the Crawford Ranch kinkier than adult movies aimed at the elderly.||old people retirement bush texas
 5|15|Canadian film festival|Peter Griffin|Peter had always assumed his end would come during a festival of Canadian movies.||cinema canada boring theater death
+5|15|Now It's Just Getting Sad||An ad promotes a new sitcom for Julia Louis-Dreyfus, and even its title makes fun of the so-called Seinfeld curse.|Julia Louis-Dreyfus; Seinfeld|elaine commercial flop promo
 5|16|Dragged off|Stewie Griffin|Stewie notes that other groups before the Griffins have been hauled away against their wishes.||captured forced taken kidnapped
 5|16|Following the Braveheart speech|Stewie Griffin|Stewie boasts of his persuasive powers, having once spoken right after the Braveheart hero.|Braveheart|william wallace scottish battle mel gibson
 5|16|John Footpenis|Lois Griffin|Lois argues that the founding fathers never intended bad schools, bringing one oddly named patriot to mind.|John Hancock / Declaration of Independence|colonial signature history america
@@ -806,6 +834,7 @@ const CUTAWAYS_RAW = String.raw`
 5|16|Butt-Scratchers|Peter Griffin|To help cover Chris's tuition, Peter hopes to return to hawking butt-scratchers.||stadium vendor yelling baseball job selling
 5|16|Lois and Meg's night job|Lois Griffin|Lois tells Chris about the late shift that she and Meg have been working.||money evening employment mother daughter
 5|16|Following fat people with a tuba|Stewie Griffin|Stewie describes a job trailing overweight pedestrians and providing tuba accompaniment.||music instrument walking oompah brass
+5|16|How I Met Your Father||A twist on How I Met Your Mother has Ted and Barney, voiced by their real actors, end up kissing each other.|How I Met Your Mother|neil patrick harris josh radnor sitcom
 5|17|The Price Is Right yodeler|Peter Griffin|Peter rates the family vacation above one spent with the mountain climber from The Price Is Right.|The Price Is Right|cliffhangers game show bob barker
 5|17|Peter as Salieri|Stewie Griffin, Peter Griffin|Peter does his own take on the jealous composer Antonio Salieri.|Amadeus|mozart classical music piano envy
 5|17|Free oil for Adam West|Mayor West|Mayor West discloses that the Quahog refinery supplies him with complimentary oil for his hair.|Adam West|grooming pollution corruption perk
@@ -829,6 +858,7 @@ const CUTAWAYS_RAW = String.raw`
 6|2|The founders' can-do spirit|Stewie Griffin|Stewie urges Brian to be like the founding fathers, whose Benjamin Franklin undercuts equality with a prejudiced exception.|Declaration of Independence|colonial history jefferson congress antisemitism
 6|2|Meg's phone job|Meg Griffin|Meg finds employment as an operator on an adult telephone line.||call customer work awkward
 6|2|Bucky LaGrange|Chris Griffin|Chris believes Meg was dealt a worse hand than a baseball player without arms.||sports athlete disabled bat pitcher
+6|2|The movie with the endless title||A Lifetime movie warns women that men are terrible and will hurt them, and it takes a very long title to do it.|Lifetime|tv film channel women
 6|3|Jack Black's last movie|Peter Griffin|Peter calls women at The Drunken Clam a greater catastrophe than Jack Black's latest film.|Jack Black|bar flop comedy actor
 6|3|Cleveland hates cutaways|Cleveland Brown|Cleveland complains about shows that keep cutting away for pointless nonsense.||meta fourth wall self-referential irony
 6|3|Colin Farrell|Stewie Griffin|Stewie tells Brian that even Colin Farrell has more value than he does.|Colin Farrell|irish actor insult useless
@@ -1027,6 +1057,7 @@ const CUTAWAYS_RAW = String.raw`
 7|13|Distracting Trumpet|Chris Griffin|Chris wants to take Connie to a movie pairing Chazz Palminteri with Paul Sorvino.|Chazz Palminteri / Paul Sorvino|mafia gangster film jazz music
 7|13|One-legged guest|Chris Griffin|Chris fears another embarrassment like the time Peter met a visitor with one leg.||amputee awkward dinner rude
 7|13|Seagull at an Adam Sandler movie|Meg Griffin|Meg plots to make Chris a social reject, with a seagull at an Adam Sandler film as her yardstick.|Adam Sandler|bird theater outcast comedy
+7|13|Lady and the Tramp and Michael Vick||Lois and Brian watch a version of the Disney romance that adds Michael Vick, the football player convicted in a dogfighting case.|Lady and the Tramp; Michael Vick|dogs spaghetti cartoon dark
 7|14|Non-praying mantis|Stewie Griffin|Stewie says Brian doesn't fit in, much like a mantis with no interest in prayer.||insect atheist bug church outsider
 7|14|Brian's dates since Jillian|Brian Griffin|Brian insists to Stewie that he has been seeing people since his split from Jillian.||dating ex breakup women dinner
 7|14|Lois ruins Kix|Peter Griffin|Peter begs Lois not to spoil Jillian's big day for him as she spoiled Kix.|Kix|cereal breakfast mother healthy
@@ -1074,6 +1105,7 @@ const CUTAWAYS_RAW = String.raw`
 8|6|1950s food|Stewie Griffin|Stewie says peanut paste is a healthier diet than what Americans ate in the 1950s.||dinner family lard retro nutrition
 8|6|Palestinian alarm clock|Peter Griffin|Peter finds the ham radio more useless than an alarm clock from Palestine.||explosion wake up middle east bomb
 8|6|Peter's radical surgery|Peter Griffin|Peter tells Quagmire to commit to a decision, as he did with an extreme enhancement procedure.||penis enlargement operation doctor
+8|6|Fred Flintstone gets pulled over||A police chase show catches Fred Flintstone driving drunk.|The Flintstones; World's Wildest Police Videos|bedrock dui cops cartoon arrest
 8|7|Statler without Waldorf|Peter Griffin|Peter says losing Cleveland leaves the guys incomplete, like one Muppet heckler without the other.|The Muppet Show|balcony old men critics puppets
 8|7|Other people's kids|Peter Griffin|Peter says Brian annoys Quagmire as much as parents who constantly discuss their children.||bragging photos coworkers boring
 8|7|London Gentlemen's Club|Peter Griffin|Peter says that without Cleveland, the guys are as dull as a stuffy British club.||england stodgy tea cigars aristocrats
@@ -1084,10 +1116,12 @@ const CUTAWAYS_RAW = String.raw`
 8|7|Black Jesus, part two|Peter Griffin|Peter directs a prayer to both God and Black Jesus.||religion church faith worship
 8|7|Recipe for disaster|Stewie Griffin|Stewie says courting Quagmire's friendship is as risky as bringing flowers into an office of overweight women.||bouquet delivery secretaries stampede
 8|7|Lewis, Clark, and the map ripper|Brian Griffin|Lewis and Clark travel with a man who shreds maps, a partnership Brian expects to outdo with Quagmire.|Lewis and Clark Expedition|explorers sacagawea paper torn west
+8|7|The Rat Pack's worst songs||An infomercial at the Clam sells the crooner songs that Frank Sinatra, Dean Martin, and their pals should never have recorded.|The Rat Pack|sammy davis album commercial singers offensive
 8|8|Chris Matthews's big head|Stewie Griffin|Stewie says Brian's ego has outgrown even the head of Chris Matthews.|Chris Matthews|hardball msnbc pundit news host
 8|8|Animals killing animals|Peter Griffin|Peter notes that creatures in the wild take each other's lives constantly.||nature predator murder dog accident
 8|8|Peter on the swing set|Lois Griffin|Lois says Consuela's stubbornness exceeds that of Peter on a playground swing.||park refusing maid childish
 8|8|Dark Curious George book|Stewie Griffin|Stewie says Brian is more shaken than when he read an unsettling Curious George story.|Curious George|monkey children's story teacher disturbing
+8|8|The lawyer at 555-5555||A lawyer's Spanish-language commercial gives a phone number that is nothing but fives.||attorney ad telephone television
 8|9|Come to the Caribbean|Peter Griffin|Peter imagines Carter taking his yacht on a voyage to the Caribbean.||boat islands sailing tourism vacation
 8|9|Hamburger Helper|Peter Griffin|Peter offers Carter friendship and assistance, in the spirit of the Hamburger Helper mascot.|Hamburger Helper|talking glove hand food dinner
 8|9|German bedtime story|Peter Griffin|Peter calls Lois more depressing than the tales told to German children at night.|Grimms' Fairy Tales|grim kids scary struwwelpeter
@@ -1108,6 +1142,7 @@ const CUTAWAYS_RAW = String.raw`
 8|11|Crazy meets crazier|Stewie Griffin|Stewie says Meg and Luke resemble an unhinged woman who finds an even more unhinged man.||couple relationship prison boyfriend dating
 8|11|Corporate stock photos|Chris Griffin|Chris misses the days when Meg was as predictable as the pictures on a business website.||office handshake diverse smiling generic
 8|11|Chinese NASCAR|Meg Griffin|Meg tells Brian that China is worth visiting now that it has stock car racing.|NASCAR|asia track drivers stereotype
+8|11|Drunk Billy flies the news chopper||Channel 5's helicopter is in the hands of Drunk Billy, who crashes it into some water skiers.||pilot traffic report wilhelm scream lake
 8|12|Starlight Express|Lois Griffin, Peter Griffin|Peter wishes the family had seen him in Starlight Express, a finer Sunday than hiking in the woods.|Starlight Express|roller skates musical train andrew lloyd webber
 8|12|Stewie Defeats Truman|Stewie Griffin|Stewie ponders a return to politics now that an earlier campaign disgrace has faded from memory.|Dewey Defeats Truman|newspaper headline election president 1948
 8|12|Duck founding father|Stewie Griffin|Stewie tells Chris to seize the day, citing a waterfowl among America's founders.||colonial bird declaration bread quack
@@ -1136,6 +1171,7 @@ const CUTAWAYS_RAW = String.raw`
 8|16|Highlights in history|Tom Tucker|Tom's tribute to the past covers the Battle of Hastings, the Ottoman Empire, and the dawn of television.|Battle of Hastings / Ottoman Empire|montage news 1066 tribute
 8|16|Reverse gas|Peter Griffin|Peter claims the unusual ability to draw his farts back in.||backwards talent inhale silly
 8|16|Jason Mraz|Peter Griffin|Peter owns up to a history of blunders, including one that involves Jason Mraz.|Jason Mraz|singer guitar hat mistake
+8|16|Henry Kissinger tells the story||The family watches a sitcom like How I Met Your Mother, but Henry Kissinger is the narrator and nobody can follow his accent.|How I Met Your Mother; Henry Kissinger|german diplomat voice parody
 8|18|Adam West laugh break, part two|Glenn Quagmire|This time, Quagmire's joke is what gives Mayor West the giggles.|Adam West|laughing pause batman recurring
 8|18|Aquaman's secret identity|Peter Griffin|Peter speaks of his idol Aquaman and the hero's everyday name, Arthur Curry.|Aquaman|superhero dc disguise ocean fish
 8|18|Family in debt|Peter Griffin|Peter says Quagmire refuses to face facts about his father, like a household drowning in bills.||denial credit cards money spending
@@ -1169,6 +1205,7 @@ const CUTAWAYS_RAW = String.raw`
 9|2|European adult film|Brian Griffin|Brian would choose a European adult movie over reading Rush Limbaugh's book.|Rush Limbaugh|foreign conservative radio author
 9|2|Stan Smith's boost|Brian Griffin|Brian embraces conservative politics and gets encouragement from the CIA man from the show American Dad.|American Dad!|republican crossover agent cartoon
 9|2|McCain and Limbaugh, mystery solvers|Brian Griffin, John McCain|John McCain tells Brian how he and Rush Limbaugh once cracked cases as a team.|Scooby-Doo / John McCain|detectives gang clues van senator
+9|2|Mike and Carol talk in bed||The Griffins watch a Brady Bunch scene with Mike and Carol chatting in bed. Shelley Long, who played Carol in the movies, does her voice.|The Brady Bunch|sitcom parents bedroom
 9|3|Peter hates PBS|Peter Griffin|Peter makes his dislike of public television clear.|PBS|pledge drive educational channel broadcasting
 9|3|Diabeto|Peter Griffin|Peter says Lois's mother hands cooking to a maid who needs medicine for her overweight son.||diabetes insulin child servant rich
 9|3|Peter's body lags behind|Peter Griffin|Peter is so grossed out that his body falls out of step with his own reaction.||eww disgusted freak out delayed panic
@@ -1237,6 +1274,7 @@ const CUTAWAYS_RAW = String.raw`
 9|15|Short Alaska summers|Lois Griffin|Lois mentions how quickly summer comes and goes in Alaska.||cold winter season snow brief
 9|15|Pigeon at an ad agency|Peter Griffin|Peter calls Lois as stubborn as a pigeon that works in advertising.||bird office marketing meeting
 9|15|Thomas Edison and Nikola Tesla|Peter Griffin|Peter consoles Carol about being cheated by pointing to the raw deal between Edison and Tesla.|Thomas Edison and Nikola Tesla|inventors electricity stolen credit rivalry
+9|15|The Family Ties sequel||Steven and Elyse Keaton return in a made-up later episode of Family Ties, with Michael Gross and Meredith Baxter in their old roles.|Family Ties|keaton eighties sitcom reunion
 9|16|The last word on the moon|Stewie Griffin|Stewie says Brian must always have the final say, like a ground controller during the moon landing.|Apollo 11 moon landing|nasa astronaut radio houston argument
 9|16|Annoying joke|Brian Griffin|Brian gets under Stewie's skin by thinking up a gag about a Planned Parenthood office on Halloween.|Planned Parenthood|clinic thought groan costume
 9|16|Real genius|Stewie Griffin|Stewie ranks himself among true geniuses such as Thomas Edison.|Thomas Edison|inventor smart light bulb
@@ -1248,6 +1286,8 @@ const CUTAWAYS_RAW = String.raw`
 9|17|Peter's improbable history montage|Peter Griffin|Peter covers a string of historical subjects, from pioneers and Henry VIII to an extremely flamboyant music video.|Dancing in the Street (David Bowie and Mick Jagger)|homeschool class teacher mormon king joseph smith
 9|17|Mime-on-mime violence|François|François admits Paris has its problems too, namely mimes attacking other mimes.||france crime silent invisible fight
 9|17|Back to school|Peter Griffin|Peter lets Lois know the kids have returned to the classroom.||education students rodney dangerfield
+9|17|Aladdin V: Jafar Answers the Census||In a made-up fifth Aladdin movie, the villain Jafar fills out his census forms.|Aladdin|disney vizier paperwork
+9|17|Muppet sightseeing|Lois Griffin|Lois suggests seeing the sights the way the Muppets would, and she and Bonnie turn into Muppets for a moment.|The Muppets|puppet paris tour bonnie
 9|18|Getting the Death Star idea|Darth Vader, Stewie Griffin|Vader, played by Stewie, says he was in the room when Emperor Palpatine dreamed up the Death Star.|Star Wars|space weapon inspiration sphere
 9|18|Han jobs|Luke Skywalker, Chris Griffin|Luke, played by Chris, talks up the web-based job agency run by Han Solo.|Star Wars|employment website careers pun
 9|18|Making the Kessel Run|Han Solo, Peter Griffin|Han Solo, played by Peter, brags that owning the Millennium Falcon has done wonders for his love life.|Star Wars|spaceship pickup line women parsecs
@@ -1262,6 +1302,7 @@ const CUTAWAYS_RAW = String.raw`
 10|1|Stewie's mobile|Lois Griffin|Lois frets that sudden lottery wealth is making Stewie and Brian behave oddly.||crib toy rich spoiled baby
 10|1|Chris's expensive tastes|Lois Griffin|Lois is also concerned that Chris now enjoys extremely pricey things.||luxury rich spoiled lottery money
 10|1|Lobster flight|Peter Griffin|Having treated lobsters to a helicopter ride, Peter hopes his caviar will like the trip equally well.||seafood flying chopper rich lottery
+10|1|Star Trek, edited for goats||Peter, Brian, and Chris watch a cut of The Wrath of Khan made for goats, with Kirk's famous yell turned into a bleat.|Star Trek II: The Wrath of Khan|captain kirk scream animal
 10|2|G.I. José|Peter Griffin|Peter is let down when he misses out on watching a show called G.I. José.|G.I. Joe|cartoon soldier action latino parody
 10|2|Stewie saw Lady Gaga|Stewie Griffin|Stewie comforts Brian through a bad trip by saying he survived something worse: seeing Lady Gaga undressed.|Lady Gaga|singer drugs hallucination mushrooms pop star
 10|2|Family shouting match|Stewie Griffin|Stewie compares the Griffins' bickering to a quarrel between an Italian man and a Black woman.||argument yelling fight stereotypes
@@ -1350,6 +1391,7 @@ const CUTAWAYS_RAW = String.raw`
 10|12|The Boy Who Cried Wolf|Meg Griffin|Meg compares Lois to the shepherd boy whose false alarms cost him everyone's trust.|The Boy Who Cried Wolf|fable aesop liar sheep
 10|12|Thelma and Louise|Lois Griffin, Peter Griffin|Lois feels like one half of Thelma and Louise until Peter mentions how their trip finished.|Thelma & Louise|cliff car movie fugitives
 10|12|Peter marries the prince||The episode closes with the 2011 royal wedding, except that Peter has been superimposed in the bride's place beside Prince William.|Wedding of Prince William and Kate Middleton|royal wedding bride prince william kate ending
+10|12|Dracula in San Francisco||Count Dracula has a close call with HIV while he is in San Francisco.|Dracula|count blood aids bay area
 10|13|Good Night, and Good Luck|Peter Griffin|Peter explains how the title of Good Night, and Good Luck fooled him into walking out early.|Good Night, and Good Luck|movie theater george clooney leaving
 10|13|Tom Tucker's Hollywood flashback|Tom Tucker|Tom Tucker reminisces about his time trying to make it in Hollywood.||actor anchor past michael myers fame
 10|13|Peter Griffin Cadillac|Tom Tucker|Tom Tucker mixes Peter up with a different man of the same name.|Cadillac|car dealer salesman commercial mistaken identity
@@ -1386,6 +1428,7 @@ const CUTAWAYS_RAW = String.raw`
 10|16|Peter versus the Riddler|Peter Griffin|Peter threatens Patrick Pewterschmidt with the same treatment he once gave the Riddler.|Batman|villain question mark puzzle threat
 10|16|Anal-retentive bandits|Joe Swanson|Joe likens the killer they are after to a crew of extremely fussy bandits.||neat tidy robbers perfectionist outlaws western
 10|16|Scary teenagers|Peter Griffin|Peter argues for giving Patrick a chance, citing how he conquered his fear of intimidating teens.||youths afraid kids street
+10|16|Peter's M*A*S*H moment||Peter eats a baby in a very dark take on Hawkeye's terrible memory from the last episode of M*A*S*H.|M*A*S*H|alan alda finale bus chicken
 10|17|A night without Peter|Peter Griffin|Peter thinks back to the previous occasion when his friends went out and left him behind.||guys quagmire joe excluded clam
 10|17|Kitten and gorilla|Peter Griffin|Peter notes that introducing a kitten to a gorilla failed to land him in the newspaper.|Koko the gorilla|ape cat zoo animals photo
 10|17|Fender guard|Lois Griffin|Lois tells Brian he used to hang in the garage as a cushion for Peter's car.||bumper parking dog tennis ball
@@ -1523,6 +1566,7 @@ const CUTAWAYS_RAW = String.raw`
 11|9|Funny waiter|Stewie Griffin|Stewie will not be sorry to leave behind a waiter who believes he is hilarious.||restaurant jokes server annoying table
 11|9|Who wore it better|Stewie Griffin|Stewie is sorry that he lost his chance to outdress Jessica Alba.|Jessica Alba|fashion magazine outfit dress comparison
 11|9|First marital aid|Peter Griffin|Peter remembers a bedroom device that his great-grandfather came up with.||invention ancestor antique griffin
+11|9|Canadian Horror Story||A gag imagines American Horror Story as a Canadian show.|American Horror Story|canada scary fx series
 11|10|Theater kid|Peter Griffin|Peter reveals that he did some theater of his own in the past.||drama stage acting school performer
 11|10|The other brother|Chris Griffin|Chris hopes that he fits into his seat better than he did on an earlier occasion.||theater chair squeeze tight fat
 11|10|Understudies|Stewie Griffin|Stewie complains about shows that swap in an understudy at the last moment.||replacement actor stage broadway performance
@@ -1541,6 +1585,7 @@ const CUTAWAYS_RAW = String.raw`
 11|11|Doctors make mistakes|Peter Griffin|Peter says that nobody is perfect, and that doctors are no exception.||surgery hospital error medical malpractice
 11|11|It's a Wonderful Life|Glenn Quagmire|Quagmire resolves to sleep with a man, in a bit that evokes It's a Wonderful Life.|It's a Wonderful Life|george bailey bridge christmas divorce
 11|11|Peter's Spanish soap opera|Peter Griffin|To prove men can be passionate, Peter reminds Quagmire of his role in a Spanish soap opera.|Telenovelas|latino drama actor romance television
+11|11|Peter's idea of Beowulf|Peter Griffin|Peter hears the title Beowulf and pictures another Teen Wolf movie, with Scott Baio as the star.|Teen Wolf; Scott Baio|harvard english epic werewolf
 11|12|Peter's sleep apnea|Peter Griffin|Peter worries that his strange breathing at night might kill him.||snoring bed choking health
 11|12|Victorian stripper|Peter Griffin|Peter thinks of a stripper from the Victorian era as a way to keep himself and Lois in bed.||corset old-fashioned dance ankle burlesque
 11|12|Ringo as Prince Charming|Brian Griffin|Brian says every woman pictures Prince Charming differently, and for one of them he is Ringo Starr.|Ringo Starr|beatles drummer fairy tale romance
@@ -1577,6 +1622,7 @@ const CUTAWAYS_RAW = String.raw`
 11|15|Chameleon hiding on Courtney Love|Peter Griffin|Peter promises to go unnoticed undercover, comparing himself to a chameleon hiding on Courtney Love.|Courtney Love|lizard camouflage singer disguise
 11|15|Australian in a Jewish bakery|Peter Griffin|Peter compares his skill at blending in to that of an Australian inside a Jewish bakery.||undercover disguise accent deli bread
 11|15|Ending with Nathan Lane|Peter Griffin|Mahmoud's gun reminds Peter of how he always expected an embrace with Nathan Lane to end.|Nathan Lane|actor hostage broadway death held
+11|15|Peter lands in Angry Birds||Peter skydives straight into a level of the phone game and flattens every pig but one.|Angry Birds|parachute mobile app green pigs
 11|16|Tricia's mom reviews her report|Tricia Takanawa|Tricia Takanawa endures her mother's harsh opinion of her news story.||asian reporter parent criticism television
 11|16|Channeling anger|Peter Griffin|Peter copes with his temper by having the family bathe together.||tub water rage calm soap
 11|16|Realistic home economics|Meg Griffin|Meg describes a home economics course that was a little too true to life.||class school cooking marriage teacher
@@ -1627,6 +1673,7 @@ const CUTAWAYS_RAW = String.raw`
 11|19|Crazy like a serial killer|Stewie Griffin|Stewie judges Peter to be every bit as unhinged as a serial killer.||murderer insane psycho basement
 11|19|Kathleen Turner's mirror|Peter Griffin|Peter says they will pardon Joe in time, as Kathleen Turner's mirror eventually pardoned her.|Kathleen Turner|actress aging reflection forgiveness looks
 11|19|Siblings like the Mannings|Meg Griffin|Meg tells Chris that brothers and sisters stay loyal, pointing to the Manning family.|Peyton and Eli Manning|football quarterback nfl support
+11|19|Joanie's new boyfriend||Joanie Cunningham has a new boyfriend in a gag built on the spinoff Joanie Loves Chachi.|Joanie Loves Chachi|happy days emily osment sitcom
 11|20|Outsourced bullies|Chris Griffin|Chris says his school's bullies are so overworked that their duties have been sent to India.||call center phone harassment offshore
 11|20|Andy Griffith|Brian Griffin|Brian warns that innocent appearances can deceive, with Andy Griffith's wholesome show as his example.|The Andy Griffith Show|mayberry sheriff small town whistle
 11|20|Being scared|Meg Griffin, Chris Griffin|Meg cannot think of a time when she was more frightened, but Chris can.||fear afraid terrified memory siblings
@@ -1771,6 +1818,7 @@ const CUTAWAYS_RAW = String.raw`
 12|11|Fired surgeon|Brian Griffin|Brian argues that dumping a writer mid-show is like dismissing a surgeon while the patient is still open.||hospital doctor operating room tv
 12|11|Marvin Gaye's father|Brian Griffin|Brian rates himself a poorer parent than singer Marvin Gaye's father, who infamously killed his son.|Marvin Gaye|motown soul dad shooting
 12|11|Yearbook page|Peter Griffin|In a dark joke, Peter wonders whether his death would earn him a whole page in the school yearbook.||photo memorial tribute dead student
+12|11|Welcome back to Saving Private Ryan||Quagmire watches the war movie on TV, and an announcer brings viewers back to it after a commercial break.|Saving Private Ryan|world war ii normandy network voice
 12|12|First hybrid car|Peter Griffin|Peter excuses a blunder by pointing to the inventors behind the original hybrid car.||prius engineers electric gas mistake vehicle
 12|12|Dramatic garage door reveals|Peter Griffin|Stuck in a dull work meeting, Peter wishes he were home making grand entrances as the garage door rises.||opener driveway remote office bored entrance
 12|12|Fire drill|Angela|Peter argues he should be excused from the office fire drill because he is literally ablaze.||burning flames brewery angela alarm evacuation
@@ -1794,6 +1842,7 @@ const CUTAWAYS_RAW = String.raw`
 12|13|Little league umpire|Peter Griffin|Peter can't believe Heaven let him in, seeing as youth baseball has already banned him from umpiring.||kids strike home plate sports ban
 12|13|Celebrity baby photographer|Peter Griffin|Peter figures his past photographing famous people's infants has prepared him to get a grin out of coach Bill Belichick.|Bill Belichick|patriots football camera portrait
 12|13|1920s solo flight|Peter Griffin|Peter calls Belichick's smile his proudest feat since flying alone across the Atlantic in the twenties.|Charles Lindbergh|airplane pilot ocean aviator paris vintage
+12|13|John Wayne's last movie||John Wayne stars in "Big Bill Doyle," a made-up Western that the show presents as his final film.|John Wayne|cowboy the shootist duke
 12|14|Insanity practice|Peter Griffin|Offered a fishing trip with Chris, Peter prefers to stay in and rehearse being insane.||crazy asylum plea father son boat
 12|14|Unspoken bond|Peter Griffin|Peter explains that every close connection he makes goes entirely without words.||silent friendship nod quiet stranger
 12|14|Carter's leg|lois Griffin|Lois tells the family how a mishap at the mall left her father hurt.||injury broken escalator pewterschmidt shopping cast
@@ -1854,6 +1903,7 @@ const CUTAWAYS_RAW = String.raw`
 12|19|Peter goes to the bank|Meg Griffin|Meg tells the story of tagging along with her father on a bank errand.||teller money deposit line daughter
 12|19|Ugly Boy Scout|Stewie Griffin|Lois's reminder that life can be hard leads to a homely scout having a rough time.|Boy Scouts|uniform kid badge cookies unattractive
 12|19|Comedy ball|--|Mayor West watches Brian lose his resolve about living outside and finds it hilarious.||adam laugh crystal dog house yard
+12|19|Aerosmith tickets for flies||A spider lures flies into its web by offering them free tickets to an Aerosmith concert.|Aerosmith|love in an elevator insect trap
 12|20|Slow Ride flushing|Lois Griffin|Lois is glad Peter has a new pastime, since his old one was timing toilet flushes to a Foghat song.|Slow Ride by Foghat|bathroom rock music hobby 1970s
 12|20|Orphanage|Peter Griffin|Peter informs Cleveland that his former home was turned into a place for orphans.||kids parentless brown house children next door
 12|20|House with small kids|Glenn Quagmire|Quagmire decides a home overrun by little children still beats one stuffed with junk.||hoarder toddlers mess clutter noise
