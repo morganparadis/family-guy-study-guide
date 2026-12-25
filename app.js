@@ -504,7 +504,7 @@ $('eseen').addEventListener('change', () => { epShown = 40; drawEps(); });
 
 // long lists start short, with a button that opens the rest
 const FIRST = 8, longList = items => `<ul class="facts">${items.slice(0, FIRST).join('')}</ul>${items.length > FIRST + 2 ? `<ul class="facts rest" hidden>${items.slice(FIRST).join('')}</ul><button class="btn all" data-rest>Show all ${items.length}</button>` : items.length > FIRST ? `<ul class="facts rest">${items.slice(FIRST).join('')}</ul>` : ''}`;
-document.addEventListener('click', e => { const b = e.target.closest('[data-rest]'); if (!b) return; const u = b.previousElementSibling; u.hidden = false; b.remove(); const h = u.querySelector('h3 a, h3, p'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } });
+document.addEventListener('click', e => { const b = e.target.closest('[data-rest]'); if (!b) return; const u = b.previousElementSibling; u.hidden = false; b.remove(); const h = u.querySelector('h3 a, h2, h3, p'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } });
 // places on the town map, for the episode, character, and storyline pages
 const spotCards = l => `<ul class="tm-spots">${l.map(({ x, say, k }) => `<li><a href="#town/${x.slug}">${drawTown.art(x.slug) || (e => e ? scene(e) : '')([k, x.first, ...(x.facts || []).flatMap(f => f.eps)].map(c => c && byCode(c)).find(e => e && scene(e)))}${esc(x.name)}</a><p>${esc(say)}</p></li>`).join('')}</ul>`;
 const placeChips = codes => { const n = new Map(); for (const k of new Set(codes)) for (const { x } of TOWN.inEp(k)) n.set(x, (n.get(x) || 0) + 1); const l = [...n].sort((a, b) => b[1] - a[1]).slice(0, 10); return l.length ? `<h3 class="toon sub">Places these episodes visit</h3><ul class="tm-chips">${l.map(([x, k]) => `<li><a href="#town/${x.slug}">${esc(x.name)}${k > 1 ? ` <span>${k}</span>` : ''}</a></li>`).join('')}</ul>` : ''; };
@@ -583,7 +583,7 @@ $('wall').innerHTML = [...hung.slice(0, 5), ...shuffle([...regulars, ...others])
 
 // ---- routing and keys ----
 const kit = { byCode, epHref, cutHref, code, esc, plural, still, scene, faceOf, people, person, play, shotFor, calm, placeChips, card, cardGrid, showPic, pics }; // and CANON, from absorb
-document.addEventListener('click', e => { const s = e.target.closest('[data-clash]')?.dataset.clash; if (s) setTimeout(() => document.getElementById('clash-' + s)?.scrollIntoView(), 60); });
+document.addEventListener('click', e => { const s = e.target.closest('[data-clash]')?.dataset.clash; if (s) setTimeout(() => { const c = document.getElementById('clash-' + s), rest = c?.closest('[hidden]'); if (rest?.matches('.clashes')) { rest.hidden = false; rest.nextElementSibling.remove(); } c?.scrollIntoView(); }, 60); });
 let catNow; const CAT = () => catNow ||= makeCatalog(allRefs, cuts, norm);
 const PLAY = startPlay({ scene, esc, plural, shuffle, faceOf, person, people, facts, store, save, calm, clips: CLIPS, playClip: play, epHref, byCode, pickNote, factQ, eps, course: { cuts, refs: allRefs, lore, pics, norm, card, showPic, cutHref, shareRow, site: SITE }, startQuiz: async lv => { try { await need('trivia'); } catch { location.hash = 'trivia'; return; } store.level = lv; store.len = '10'; store.range = ''; store.only = ''; store.quiz = null; start(); location.hash = 'trivia'; } });
 document.addEventListener('click', e => { const b = e.target.closest('button[data-left]'); if (!b) return; Object.assign(store, { level: b.dataset.left, len: '10', range: '', only: 'left', quiz: null }); start(); if (location.hash === '#trivia') scrollTo(0, 0); else location.hash = 'trivia'; });
@@ -636,7 +636,7 @@ const route = () => {
   shut(); document.querySelectorAll('video').forEach(v => v.pause()); document.querySelectorAll('iframe').forEach(f => f.remove());
   if (!open) { for (const v in views) $('v-' + v).hidden = true; scrollTo(0, 0); if (waiting !== at) { waiting = at; const mine = () => waiting === at && location.hash === at; need(page).then(() => { if (mine()) { waiting = ''; route(); } }, () => { if (mine()) { waiting = ''; $('wait').innerHTML = SORRY; } }); } return; }
   waiting = '';
-  $('play-h').hidden = !rest || rest === 'clam'; stopSeason(); views[view](rest, sub); if (location.hash !== at) return; // an address that does not exist was sent on, and gets drawn on its own
+  $('play-h').hidden = !rest || rest === 'clam' || at === '#play/course'; stopSeason(); views[view](rest, sub); if (location.hash !== at) return; // an address that does not exist was sent on, and gets drawn on its own
   if (view === 'explore') run($('screen').querySelector('.vid'));
   const name = view === 'ep' ? byCode(rest || '')?.title : view === 'cut' ? byCode(rest || '')?.cuts.find(c => cutSlug(c.title) === sub)?.title : view === 'song' ? SONGS.find(rest, sub)?.title : view === 'who' ? person.get(rest)?.name : (view === 'story' && ARCS.find(a => a.id === rest)?.name) || (view === 'town' && (TOWN.by.get(rest) || TOWN.AWAY.find(a => a.slug === rest))?.name) || (view === 'catalog' && CAT().by.get(rest)?.name) || (view === 'guests' && guestData(kit).bySlug.get(rest)?.name) || NAMES[view];
   document.title = name ? name + ' - Family Guy Study Guide' : 'Family Guy Clips, Lore, References, and Cutaways | Family Guy Study Guide'; scrollTo(0, 0); PLAY.visit(view, rest, sub);
