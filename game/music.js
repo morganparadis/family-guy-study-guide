@@ -79,12 +79,12 @@ export const buildMusic = ctx => {
     if (stock?.sr !== sr) stock = makeStock(sr); const k = stock, had = new Set(), line = then ? inTurnNow : inTurn;
     const parts = id => song(id).bars.flatMap(b => b.events).filter(e => !k.has(e.i, e.n) && !had.has(e.i + e.n) && had.add(e.i + e.n)).map(e => () => k.make(e.i, e.n));
     const first = ['title', ROAM[roam]], rest = ['think', 'chase', ...ROAM.filter(id => id !== ROAM[roam])];
-    line(() => k.room(), () => k.hiss(), ...first.map(id => () => song(id)), () => { line(...first.flatMap(parts), ...(then ? [then] : [])); inTurn(...rest.map(id => () => song(id)), () => inTurn(...rest.flatMap(parts))); });
+    line(() => k.room(), () => k.hiss(), ...first.map(id => () => song(id)), () => { line(...first.flatMap(parts), ...(then ? [then] : [])); inTurn(...rest.map(id => () => song(id)), () => inTurn(...rest.flatMap(parts), ...STING_IDS.flatMap(id => sting(id).events).filter(e => !k.has(e.i, e.n)).map(e => () => k.make(e.i, e.n)))); });
   };
   if (on && opts.sound !== false) ready(48000); // nearly every sound device runs at this rate, and start() checks
   const start = () => {
     if (synth || starting || !on || !touched) return; starting = true;
-    const shared = ctx.car?.audio?.context; ready(shared?.sampleRate || stock?.sr || 48000, () => { starting = false; begin(); });
+    const shared = ctx.car?.audio?.context; ready(shared?.sampleRate || stock?.sr || 48000, () => setTimeout(() => { starting = false; begin(); }, 120)); // the press itself may start a drive, so the band sets up a moment after it
   };
   const begin = () => {
     if (synth || !on) return;

@@ -253,6 +253,7 @@ ${done ? `<p class="note" role="status"><b>${d.picked === q.answer ? 'Right!' : 
 
   // starting one thing ends whatever else is going on. Only one of them can be running, so the order does not matter
   const stopAll = () => { ctx.collect?.quitDaily?.(); for (const k of ['first', 'friends', 'cup', 'chases', 'races', 'boats', 'extras', 'missions']) ctx[k]?.quit?.(); ctx.missions?.fx?.hud?.brief?.(null); }; // and the offer of a race or mission you are parked on
+  let landing = false;
   const acts = {
     back, open: v => open(v),
     go: v => { if (v === 'title') return open('title'); close(); if (v === 'daily') { stopAll(); ctx.collect?.startDaily?.(); } else if (v === 'quit-daily') ctx.collect?.quitDaily?.(); else if (v === 'first') { stopAll(); ctx.first?.start?.(); } else if (v === 'skip-first') ctx.first?.skip?.(); else if (v === 'quit-mission') (ctx.first?.active && !ctx.first.racing && ctx.first.quit()) || ctx.friends?.quit?.() || ctx.cup?.quit?.(true) || ctx.chases?.quit?.() || ctx.races?.quit?.(true) || ctx.boats?.quit?.() || ctx.extras?.quit?.() || ctx.missions?.quit?.(); else if (v === 'shift' || v === 'feud') { if (ctx.extras?.active !== v) stopAll(); ctx.extras?.[v === 'shift' ? 'startShift' : 'startFeud']?.(); } },
@@ -260,7 +261,9 @@ ${done ? `<p class="note" role="status"><b>${d.picked === q.answer ? 'Right!' : 
     boats: v => { close(); if (v === 'land') ctx.boats?.quit?.(); else if (v === 'stop') ctx.boats?.stop?.(); else map.go('harbor'); },
     cup: v => { if (v.startsWith('level:')) { ctx.cup.go(v); return draw('cl:' + v.slice(6)); } close(); try { stopAll(); ctx.cup.go(v); } catch (e) { console.warn('cup did not start', e); } },
     chase: v => { close(); try { stopAll(); ctx.chases?.start?.(v); } catch (e) { console.warn('chase did not start', e); } },
-    mission: v => { close(); try { stopAll(); ctx.missions?.start?.(v); } catch (e) { console.warn('mission did not start', e); } },
+    // the menu stays up for the blink it takes to make the land at the start, so the game does not stop once it is gone
+    mission: async v => { if (landing) return; const s = ctx.missions?.spots?.find(o => o.m.id === v); landing = true; try { if (s) await ctx.world.ready?.(s.x, s.z); } finally { landing = false; } if (!up) return;
+      close(); try { stopAll(); ctx.missions?.start?.(v); } catch (e) { console.warn('mission did not start', e); } },
     tape: (v, el) => { if (el.hasAttribute('data-swap')) { stack[stack.length - 1].data = { id: v }; draw(el.dataset.k); } else open('tape', { id: v }); },
     retry: async v => { const r = await aside(() => ctx.collect.retry(v)); if (r?.right && stack.length) open('tape', { id: v }); },
     video: (v, el) => { const vid = panel.querySelector('video'); vid.paused ? vid.play().catch(() => {}) : vid.pause(); },

@@ -92,6 +92,7 @@ export const renderEngineLoop = (v, rpm, load, sr) => {
 
 // The loops of one car, made once: two for each engine speed, on and off the gas. They are plain numbers and need no sound device.
 const loops = new Map(), loopOf = (v, n) => { let set = loops.get(v); if (!set) loops.set(v, set = []); return set[n] ||= renderEngineLoop(v, bandRpm(v, n >> 1), n & 1 ? 0 : 1, LOOP_RATE); };
+let grit = null; const noiseOf = sr => { if (grit?.length === sr * 2) return grit; const d = grit = new Float32Array(sr * 2), r = seeded(9); for (let i = 0; i < d.length; i++) d[i] = r() * 2 - 1; return d; }; // two seconds of noise for tires, wind, and crashes
 const missing = v => { const set = loops.get(v) || []; return Array.from({ length: BANDS * 2 }, (_, n) => n).filter(n => !set[n]); };
 
 // Gearbox and rev counter: turns speed and throttle into rpm and load. Pure numbers, so it can be tested without sound.
@@ -150,7 +151,7 @@ export const buildGraph = (ac, opts = {}) => {
   };
 
   // tires: a soft squeal made of two narrow bands of noise, and a low rumble for grass
-  const nb = ac.createBuffer(1, sr * 2, sr), nd = nb.getChannelData(0), nr = seeded(9); for (let i = 0; i < nd.length; i++) nd[i] = nr() * 2 - 1;
+  const nb = ac.createBuffer(1, sr * 2, sr); nb.getChannelData(0).set(noiseOf(sr));
   const noise = ac.createBufferSource(); noise.buffer = nb; noise.loop = true; noise.start();
   const band = (f, q, to = fxBus) => { const b = ac.createBiquadFilter(); b.type = 'bandpass'; b.frequency.value = f; b.Q.value = q; const g = ac.createGain(); g.gain.value = 0; noise.connect(b); b.connect(g); g.connect(to); return { b, g }; };
   const sq1 = band(780, 9), sq2 = band(1180, 12), hiss = band(420, 0.8), rumble = band(150, 0.9), road = band(170, 0.5, engine), wind = band(520, 0.4, engine);
@@ -234,7 +235,7 @@ export const makeAudio = (ctx) => {
   return {
     setOn, get on() { return on; },
     setVoice: (car, vmax) => { id = car; top = vmax; if (graph) graph.setVoice(id, top); },
-    update: (dt, s, slide, quiet) => { if (!open) { open = true; const v = VOICES[id] || VOICES.hatch; if (wantsOn()) inTurnNow(...missing(v).map(n => () => loopOf(v, n))); go(); } /* the town is on screen: get the engine ready behind the title */
+    update: (dt, s, slide, quiet) => { if (!open) { open = true; const v = VOICES[id] || VOICES.hatch; if (wantsOn()) inTurnNow(...missing(v).map(n => () => loopOf(v, n)), () => noiseOf(48000)); go(); } /* the town is on screen: get the engine ready behind the title */
       if (graph && on) graph.update(dt, s, slide, quiet, volume()); },
     thump: (p) => { if (graph && on) graph.thump(p); },
     smash: (k) => { if (graph && on) graph.smash(k); },

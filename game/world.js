@@ -51,10 +51,13 @@ export const buildWorld = ctx => {
     return true; };
   const finish = () => { if (job) { while (!job.next().done); job = null; } };
 
+  // the land around a place the car is about to be put, made a little at a time. Resolves when it is all there
+  const ready = (x, z) => new Promise(ok => { const piece = () => { if (work(x, z, x, z, 120, 6)) setTimeout(piece, 16); else ok(); }; piece(); });
+
   // ---- the first view ----
   const spawn = net.spawn; let px = spawn.x, pz = spawn.z, vx = 0, vz = 0, idleX = 1e9, idleZ = 1e9, tick = 0;
   timed('blocks', () => { while (work(px, pz, px, pz, FIRST, 1e9)); });
-  const fill = () => { if (work(px, pz, px + vx * AHEAD, pz + vz * AHEAD, SHOW, 10)) setTimeout(fill, 0); }; setTimeout(fill, 0); // the far part of the first view, made while the game is still getting ready
+  const fill = () => { if (work(net.start.x, net.start.z, net.start.x, net.start.z, 120, 10) || work(px, pz, px + vx * AHEAD, pz + vz * AHEAD, SHOW, 10)) setTimeout(fill, 0); }; setTimeout(fill, 0); // the far part of the first view, made while the game is still getting ready. Where the car waits comes first, so nothing is missing when the drive starts
 
   ctx.scene.add(group);
   const update = (dt, s) => {
@@ -70,5 +73,5 @@ export const buildWorld = ctx => {
   };
   // lots also carry: y (ground height of the level pad), street, and drive { x, z, w, len, side } (the driveway)
   // blocks (the land made so far) and parts (the three makers) are here for tests
-  return { group, heightAt: net.heightAt, surfaceAt: net.surfaceAt, spawn, start: net.start, lots: net.lots, update, net, stats, blocks, parts: { ground, marks, green } };
+  return { group, heightAt: net.heightAt, surfaceAt: net.surfaceAt, spawn, start: net.start, lots: net.lots, update, ready, net, stats, blocks, parts: { ground, marks, green } };
 };
