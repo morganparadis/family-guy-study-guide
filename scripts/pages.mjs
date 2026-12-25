@@ -64,11 +64,12 @@ const page0 = ({ up, path, title, about, image, data, main, thin }) => `<!DOCTYP
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': data }).replace(/</g, '\\u003c')}</script>
 </head>
 <body class="page">
+<a class="skip" href="#main">Skip to the page</a>
 <header>
   <a class="brand" href="${up}" aria-label="Family Guy Study Guide, home"><img class="logo" src="${up}header-logo.webp" width="1100" height="270" alt=""></a>
   <nav aria-label="Main"><a class="drive" href="${up}game/">Drive</a><a href="${up}clips/">Clips</a><a href="${up}videos/">Videos</a><a href="${up}cutaways/">Cutaways</a><a href="${up}references/">References</a><a href="${up}lore/">Lore</a><a href="${up}canon/">Canon</a><a href="${up}characters/">Characters</a><a href="${up}episodes/">Episodes</a><a href="${up}#trivia">Trivia</a></nav>
 </header>
-<main>
+<main id="main" tabindex="-1">
 ${main}
 </main>
 <footer>

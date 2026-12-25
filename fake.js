@@ -32,7 +32,7 @@ const drawFake = kit => {
     const q = g.qs[g.i], done = g.pick !== null, c = q.real, ok = done && g.pick === !!c;
     const film = done && c && kit.videosIn(c.ep).find(v => v[3] === c.title);
     el.innerHTML = `<div class="row" style="justify-content:space-between"><b>Cutaway ${g.i + 1} of ${g.qs.length}</b><b>${g.right} right${fakeRec.streak > 1 ? `, ${fakeRec.streak} in a row` : ''}</b></div><div class="bar"><i style="width:${(g.i + done) / g.qs.length * 100}%"></i></div>
-    <div class="card"><p class="q">${esc(q.text)}</p>${done ? `<div aria-live="polite"><p class="typed ${ok ? 'yes' : 'no'}">${ok ? 'Right.' : 'Nope.'} ${c ? 'This one is real.' : 'We made this one up.'}</p>
+    <div class="card"><p class="q">${esc(q.text)}</p>${done ? `<div data-told><p class="typed ${ok ? 'yes' : 'no'}">${ok ? 'Right.' : 'Nope.'} ${c ? 'This one is real.' : 'We made this one up.'}</p>
       ${c ? `<p><a href="${kit.cutHref(c)}">${esc(c.title)}</a>, from <a href="${kit.epHref(c.ep)}">"${esc(c.ep.title)}"</a> (${kit.code(c.ep)}).</p>${film ? `<figure>${kit.tube(film)}</figure>` : kit.scene(c.ep, 'original_untouched') ? `<figure>${kit.scene(c.ep, 'original_untouched')}<figcaption>A scene from the same episode.</figcaption></figure>` : ''}` : ''}</div>` : ''}</div>
     <div class="row">${done ? `<button class="btn go" data-fake="next">${g.i + 1 < g.qs.length ? 'Next cutaway' : 'See results'}</button>` : '<button class="btn go" data-fake="real">Real</button><button class="btn" data-fake="made">Fake</button>'}<button class="lk" data-fake="quit">Quit</button></div>`;
   }

@@ -36,6 +36,10 @@ const askedAbout = function* (facts, people) {
 // a saved game with a damaged part keeps everything else: any part that is not the kind of thing it should be starts over
 const mend = (fresh, had) => { const out = { ...fresh, ...(had && typeof had === 'object' ? had : {}) }, kind = v => v === null || v === undefined ? '' : Array.isArray(v) ? 'list' : typeof v; for (const k in fresh) if (kind(fresh[k]) && kind(out[k]) !== kind(fresh[k])) out[k] = fresh[k]; return out; };
 
+// Screen readers miss words that are put on the page together with the box that holds them, like the right answer to a question.
+// So anything drawn with data-told is also said here, once, in a line that is always on the page. data-told="wait" is for lists that change with every letter typed.
+let toldAt, toldLast = ''; const aloud = (t, wait) => { const p = document.getElementById('aloud'); if (!p || !t || (wait && t === toldLast)) return; clearTimeout(toldAt); p.textContent = ''; toldAt = setTimeout(() => { toldLast = t; p.textContent = t; }, wait ? 900 : 120); };
+
 const startPlay = h => {
   const { esc, plural, shuffle, faceOf, person, people, facts, store, save, calm, clips, playClip, epHref, byCode, pickNote, factQ, eps } = h;
   const blank = () => ({ all: 0, now: null, book: {}, sort: {}, streak: 0, last: '', daily: {}, punch: {}, wear: {}, who: {}, seen: {}, best: {}}), F = store.play = mend(blank(), store.play), el = () => document.getElementById('play');
@@ -55,7 +59,23 @@ const startPlay = h => {
 
   // ---- points, and the little note that pops up when you win some ----
   const stub = document.createElement('div'); stub.className = 'stub'; stub.setAttribute('role', 'status'); document.body.append(stub); let gone;
-  const tell = t => { stub.textContent = t; stub.classList.remove('up'); void stub.offsetWidth; stub.classList.add('up'); clearTimeout(gone); gone = setTimeout(() => stub.classList.remove('up'), 2600); };
+  // Neither note may sit on a question or its answers. Each goes to the bottom of the screen, or to the top when a question is down there, and when there is no room at all it waits.
+  const PLAYING = '.ans,.mem,.guess,.gb,[data-check],[data-next],[data-more],[data-on],[data-fake="real"],[data-fake="next"],#type,#flip,#got';
+  const questions = () => [...document.querySelectorAll('main .pop,#guess .gs'), ...[...document.querySelectorAll('main .stage')].filter(s => s.offsetParent && s.querySelector(PLAYING) && !s.querySelector('.end')).flatMap(s => [...s.children])].filter(x => x.offsetParent).map(x => x.getBoundingClientRect()).filter(r => r.height && r.bottom > 0 && r.top < innerHeight);
+  const clear = box => {
+    const q = questions(), w = box.offsetWidth, free = () => { const l = box.offsetLeft - (box === stub ? w / 2 : 0), t = box.offsetTop; return !q.some(r => r.left < l + w + 8 && r.right > l - 8 && r.top < t + box.offsetHeight + 8 && r.bottom > t - 8); };
+    if (free()) return true; box.classList.toggle('high'); if (free()) return true; box.classList.toggle('high'); return false;
+  };
+  const late = []; let minding = 0, upAt = 0;
+  const mind = () => {
+    if (!note.hidden) note.classList.toggle('held', !clear(note) && !note.contains(document.activeElement));
+    if (stub.classList.contains('up') && !clear(stub)) { stub.classList.remove('up'); if (Date.now() - upAt < 1200) late.unshift(stub.textContent); }
+    if (late.length && !stub.classList.contains('up')) { stub.textContent = late[0]; if (clear(stub)) { late.shift(); upAt = Date.now(); void stub.offsetWidth; stub.classList.add('up'); clearTimeout(gone); gone = setTimeout(() => stub.classList.remove('up'), 2600); } }
+    if (note.hidden && !late.length && !stub.classList.contains('up')) { clearInterval(minding); minding = 0; }
+  };
+  const watch = () => { minding ||= setInterval(mind, 150); mind(); };
+  const heard = new WeakSet(); new MutationObserver(() => { for (const x of document.querySelectorAll('main [data-told]')) if (!heard.has(x)) { heard.add(x); aloud([...x.children].map(c => c.textContent).join(' ').trim() || x.textContent.trim(), x.dataset.told === 'wait'); } }).observe(document.getElementById('main'), { childList: true, subtree: true });
+  const tell = t => { for (let i = late.length; i--;) if (late[i][0] === '+') late.splice(i, 1); stub.classList.remove('up'); late.push(t); watch(); }; // news of points gives way to newer news
   const count = () => document.querySelectorAll('[data-tix]').forEach(x => { x.textContent = F.now.toLocaleString('en-US'); });
   const shown = n => [...document.querySelectorAll('.end-pay')].some(x => x.offsetParent && x.textContent.startsWith(`+${n.toLocaleString('en-US')} `)); // the box at the end of a game says it already
   const win = (n, why = '') => { if (n < 1) return; const was = rank(F.all); F.all += n; F.now += n; save(); count(); const is = rank(F.all); if (is > was) tell(`You moved up: ${RANKS[is][1]}!`); else setTimeout(() => { if (!shown(n)) tell(`+${plural(n, 'point')}${why ? ' ' + why : ''}`); }); if (is > was) party(); punches(); };
@@ -87,15 +107,15 @@ const startPlay = h => {
     ['bruce', 'Bruce is calling the raffle tonight, and oh, it is your number.', 11], ['seamus', 'Seamus pays you back the points he owed you. You never lent him any.', 6], ['joe', 'Joe runs your license plate. You are clean, and he is a little let down.', 7], ['greased-up-deaf-guy', 'The Greased-up Deaf Guy slides past with some of your points. Nobody could hold on to him.', -5], ['angela', 'Angela signs your brewery time sheet without looking at it.', 9], ['principal-shepherd', 'Principal Shepherd lost the grades, so everybody gets extra credit.', 10], ['rupert', 'Rupert saw the whole thing and says nothing. He slips you a photo.', 'photo'],
     ['jerome', 'Jerome slides one down the bar to you. There are points under the coaster.', 6], ['kool-aid-man', 'The Kool-Aid Man comes through the wall, sees your face, and pays for the wall.', 12], ['chris', 'Chris found a photo in his laundry pile and thinks it might be yours.', 'photo'], ['lois', 'Lois is giving piano lessons for points today. You are very bad. She pays you to stop.', 9]].filter(x => faceOf(x[0]));
   const note = document.createElement('div'); note.className = 'event'; note.hidden = true; note.setAttribute('role', 'status'); document.body.append(note); let from = null; note.addEventListener('focusin', e => { if (!note.contains(e.relatedTarget)) from = e.relatedTarget; });
-  const shutNote = () => { const inside = note.contains(document.activeElement); note.hidden = true; if (inside) (from?.offsetParent ? from : document.getElementById('main')).focus({ preventScroll: true }); from = null; }; note.onclick = e => { if (e.target.closest('a')) note.hidden = true; else if (e.target.closest('button')) shutNote(); }; addEventListener('keydown', e => { if (e.key === 'Escape' && !note.hidden && !document.querySelector('dialog[open],.menu [aria-expanded=true]')) shutNote(); });
+  const shutNote = () => { const inside = note.contains(document.activeElement); note.hidden = true; if (inside) (from?.getClientRects().length ? from : document.getElementById('main')).focus({ preventScroll: true }); from = null; }; note.onclick = e => { if (e.target.closest('a')) note.hidden = true; else if (e.target.closest('button')) shutNote(); }; addEventListener('keydown', e => { if (e.key === 'Escape' && !note.hidden && !document.querySelector('dialog[open],.menu [aria-expanded=true]')) shutNote(); });
   const happen = () => {
     if (!note.hidden) return; F.evN = (F.evN || 0) + 1; const [s, say, pay] = shuffle(EVENTS.filter(x => x[0] !== F.evLast))[0]; F.evLast = s; let end;
     if (pay === 'photo') { const g = give(); end = g.old ? `It is ${person.get(g.s).name}, and you had that one: +4 points` : `New yearbook photo: ${person.get(g.s).name}`; } else { const n = pay < 0 ? -Math.min(-pay, F.now) : pay; F.now += n; if (n > 0) F.all += n; end = n < 0 ? `You lost ${plural(-n, 'point')}` : n ? `+${n} points` : 'You had no points to lose'; }
-    save(); count(); note.innerHTML = `${faceOf(s)}<div><strong>Something happened!</strong><p>${esc(say)}</p><b>${esc(end)}</b></div><button aria-label="Close">\u00d7</button>`; note.hidden = false; punches();
+    save(); count(); note.innerHTML = `${faceOf(s)}<div><strong>Something happened!</strong><p>${esc(say)}</p><b>${esc(end)}</b></div><button aria-label="Close">\u00d7</button>`; note.hidden = false; watch(); punches();
   };
 
   // said once, and it stays until it is closed or another page opens
-  const warn = t => { note.innerHTML = `${faceOf('stewie') || '<span></span>'}<div><strong>Not being saved</strong><p>${esc(t)}</p></div><button aria-label="Close">\u00d7</button>`; note.hidden = false; };
+  const warn = t => { note.innerHTML = `${faceOf('stewie') || '<span></span>'}<div><strong>Not being saved</strong><p>${esc(t)}</p></div><button aria-label="Close">\u00d7</button>`; note.hidden = false; watch(); };
 
   // ---- trophies ----
   const eggs = () => { try { return JSON.parse(localStorage.getItem('fg-secrets')).length || 0; } catch { return 0; } }, tapes = () => { try { const t = JSON.parse(localStorage.getItem('fg-drive-v1')).tapes; return (Array.isArray(t) ? t : Object.keys(t || {})).length; } catch { return 0; } }, seen = k => Object.keys(F.seen).filter(x => x.startsWith(k + '/')).length, tops = () => Object.values(F.who).filter(n => n >= 9).length;
@@ -137,7 +157,7 @@ const startPlay = h => {
   const ask = (g, over) => { // g: { name, qs, i, right, secs, pick }
     const q = g.qs[g.i], done = g.pick != null, ok = done && q.opts[g.pick] === q.a;
     el().innerHTML = `<div class="row spread"><b>${esc(g.name)}: ${g.i + 1} of ${g.qs.length}</b><b>${g.right} right</b></div><div class="bar"><i style="width:${(g.i + done) / g.qs.length * 100}%"></i></div>
-    <div class="card">${q.tag ? `<p class="meta">${esc(q.tag)}</p>` : ''}<p class="q" id="ask-q">${esc(q.q)}</p><div class="ans" role="group" aria-labelledby="ask-q">${q.opts.map((o, i) => `<button data-pick="${i}"${done ? ' disabled' : ''} class="${done ? o === q.a ? 'yes' : i === g.pick ? 'no' : '' : ''}">${esc(o)}${done && o === q.a ? ' (correct)' : done && i === g.pick ? ' (your answer)' : ''}</button>`).join('')}</div>${done ? `<div role="status"><p><b>${ok ? 'Right.' : 'Not quite.'}</b> ${esc(q.extra || '')}</p>${ok ? '' : (n => n && `<p class="whynot">${n}</p>`)(pickNote(q, q.opts[g.pick])) || ''}</div>` : ''}</div>
+    <div class="card">${q.tag ? `<p class="meta">${esc(q.tag)}</p>` : ''}<p class="q" id="ask-q">${esc(q.q)}</p><div class="ans" role="group" aria-labelledby="ask-q">${q.opts.map((o, i) => `<button data-pick="${i}"${done ? ' disabled' : ''} class="${done ? o === q.a ? 'yes' : i === g.pick ? 'no' : '' : ''}">${esc(o)}${done && o === q.a ? ' (correct)' : done && i === g.pick ? ' (your answer)' : ''}</button>`).join('')}</div>${done ? `<div data-told><p><b>${ok ? 'Right.' : 'Not quite.'}</b> ${esc(q.extra || '')}</p>${ok ? '' : (n => n && `<p class="whynot">${n}</p>`)(pickNote(q, q.opts[g.pick])) || ''}</div>` : ''}</div>
     <div class="row">${done ? `<button class="btn go" data-next>${g.i + 1 < g.qs.length ? 'Next question' : 'See how you did'}</button>` : ''}<a class="lk" href="${g.exit || '#play'}">${g.leave || 'Leave the game'}</a></div>`;
     if (!done) g.from = performance.now();
     el().onclick = e => {
@@ -175,11 +195,11 @@ const startPlay = h => {
         const next = el().querySelector('[data-next]'); if (next) next.textContent = 'Checking the owner...'; await loadOwners(true); const o = owners?.get(s), blind = !owners || ownersLost, open = o?.fresh === false, held = open && g.right >= HOLD, beats = held || (g.right > 0 && (!o || g.right > o.score || (g.right === o.score && secs < +o.secs))); if (game !== g) return;
         el().innerHTML = `${endBox({ pic: mugOf(s), head: `${g.right} of 10 in ${clock(secs)}`, pay: paid, stamp: g.right === 10 ? 'Perfect!' : !blind && beats && !o?.mine ? 'Top score!' : g.right > 8 ? 'Nice!' : '', say: `${blind ? (g.right > was ? `That is your best on ${esc(p.name)}.` : `Your best on ${esc(p.name)} is ${F.who[s]}.`) + (fgScores.on && g.right > 0 ? ' We could not check who owns them right now, but you can still add your score.' : '') : o?.mine ? (held ? `You defended your spot. Sign your name to keep ${esc(p.name)} this week.` : beats ? 'You beat your own record.' : `You still own ${esc(p.name)}.`) : beats ? `${held ? 'It is a new week. ' : o ? `That beats ${esc(o.name)}. ` : ''}Sign your name and ${esc(p.name)} is yours.` : o ? `${esc(o.name)} still owns ${esc(p.name)} with ${o.score} of 10 in ${clock(+o.secs)}.${open && o.score >= HOLD ? ` Get ${HOLD} right this week and you take over.` : ''}` : `Nobody owns ${esc(p.name)} yet. Get at least one right and you can.`}`, row: `<button class="btn go" data-again>Play again</button><a class="btn" href="#who/${s}">Study up on ${esc(p.name)}</a><a class="lk" href="#play/owners">All the characters</a>` })}${fgScores.on && g.right > 0 ? '<div id="play-post"></div>' : ''}${missed(g)}`; land();
         el().onclick = e => { if (e.target.closest('[data-again]')) { begin(); el().querySelector('[data-pick]').focus({ preventScroll: true }); } }; const post = document.getElementById('play-post');
-        if (post) fgScores.sign(post, { board: 'who-' + s, score: g.right, total: 10, secs }, { name: store.nick, onName: n => { store.nick = n; save(); }, onDone: () => loadOwners(true).then(() => { const x = owners?.get(s); if (x?.mine && !ownersLost) { party(); tell(`You own ${p.name}!`); } post.innerHTML = `<p role="status"><b>${ownersLost ? 'Your score is saved.' : x?.mine ? `${esc(p.name)} is yours until somebody beats you${x.fresh == null ? '' : ' or a new week starts'}.` : 'Saved, but the owner is still ahead.'}</b></p>`; }) });
+        if (post) fgScores.sign(post, { board: 'who-' + s, score: g.right, total: 10, secs }, { name: store.nick, onName: n => { store.nick = n; save(); }, onDone: () => loadOwners(true).then(() => { const x = owners?.get(s); if (x?.mine && !ownersLost) { party(); tell(`You own ${p.name}!`); } post.innerHTML = `<p data-told><b>${ownersLost ? 'Your score is saved.' : x?.mine ? `${esc(p.name)} is yours until somebody beats you${x.fresh == null ? '' : ' or a new week starts'}.` : 'Saved, but the owner is still ahead.'}</b></p>`; }) });
       }); };
     el().innerHTML = `<div class="prize">${mugOf(s)}<div><h2>Who knows ${esc(p.name)} best?</h2><p><b>New questions this week.</b> Ten questions about ${esc(p.name)}, out of the ${pool.length} open this week. Everybody gets the same ${pool.length}, and new ones open ${newIn()}. The most right answers wins, and the clock breaks ties. It only runs while a question is waiting for you.</p>${weekly() ? `<p>Owners hold their spot, but they have to defend it. When new questions open on Monday, the first person to get ${HOLD} or more right takes over, and after that the best score of the week wins.</p>` : ''}<div class="deed-line" data-plate="${s}">${plate(s)}</div><div class="row"><button class="btn go" data-go>Start the clock</button>${back}</div></div></div>${owners ? `<section class="card board"><h3>Best on ${esc(p.name)}</h3><div data-board></div></section>` : ''}`;
     el().onclick = e => { if (e.target.closest('[data-go]')) { begin(); el().querySelector('[data-pick]').focus({ preventScroll: true }); } };
-    const board = el().querySelector('[data-board]'); if (board) fgScores.list(board, 'who-' + s, false); else fillPlates().then(() => { if (owners && el().querySelector('[data-go]') && !el().querySelector('[data-board]')) whoQuiz(s); });
+    const board = el().querySelector('[data-board]'); if (board) fgScores.list(board, 'who-' + s, false); else fillPlates().then(() => { if (owners && el().querySelector('[data-go]') && !el().querySelector('[data-board]')) { const on = el().querySelector('[data-go]') === document.activeElement; whoQuiz(s); if (on) el().querySelector('[data-go]').focus({ preventScroll: true }); } });
   };
   // every character, with a search box, a few filters, and a button that finds a good one to go for
   const isDue = o => o?.fresh === false, flatName = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'\u2019]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
@@ -229,10 +249,10 @@ const startPlay = h => {
     const intro = () => { el().innerHTML = `<h2>Sixty Seconds</h2><p>Answer as many as you can in a minute. A right answer adds one, a wrong one takes one away, and five in a row buys five more seconds. Your score is added to your points.</p><p>${F.best.sprint ? `Your best is ${F.best.sprint}.` : 'No score yet.'}</p><div class="row"><button class="btn go" data-go>Start the clock</button>${back}</div>`; el().onclick = e => { if (e.target.closest('[data-go]')) go(); }; };
     const go = () => {
       const qs = pool(), me = game = { sprint: 1 }; let i = 0, n = 0, top = 0, hot = 0, end = Date.now() + 60000;
-      el().innerHTML = '<div class="row spread"><b data-left>60 seconds</b><b data-n>Score: 0</b></div><div class="bar"><i data-fuse style="width:100%"></i></div><div class="card quick"><p class="q"></p><div class="ans"></div></div><p data-hot role="status"></p>';
+      el().innerHTML = '<div class="row spread"><b data-left>60 seconds</b><b data-n>Score: 0</b></div><div class="bar"><i data-fuse style="width:100%"></i></div><div class="card quick"><p class="q"></p><div class="ans"></div></div><p data-hot></p>';
       const draw = () => { const q = me.q = factQ(qs[i++ % qs.length]), held = !document.activeElement || document.activeElement === document.body || el().contains(document.activeElement); el().querySelector('.q').textContent = q.q; el().querySelector('.ans').innerHTML = q.opts.map((o, k) => `<button data-pick="${k}">${esc(o)}</button>`).join(''); if (held) el().querySelector('[data-pick]').focus({ preventScroll: true }); };
       el().onclick = e => {
-        const b = e.target.closest('[data-pick]'); if (!b || me.wait || me !== game) return; const ok = me.q.opts[+b.dataset.pick] === me.q.a; me.wait = true; mark(me.q.q, ok); if (!ok) (me.miss ||= []).push(me.q); b.className = ok ? 'yes' : 'no'; if (!ok) el().querySelectorAll('.ans button')[me.q.opts.indexOf(me.q.a)].className = 'yes';
+        const b = e.target.closest('[data-pick]'); if (!b || me.wait || me !== game) return; const ok = me.q.opts[+b.dataset.pick] === me.q.a; me.wait = true; mark(me.q.q, ok); if (!ok) (me.miss ||= []).push(me.q); b.className = ok ? 'yes' : 'no'; if (!ok) el().querySelectorAll('.ans button')[me.q.opts.indexOf(me.q.a)].className = 'yes'; aloud(ok ? 'Right.' : `No. ${me.q.a}.`);
         n = Math.max(0, n + (ok ? 1 : -1)); top = Math.max(top, n); hot = ok ? hot + 1 : 0; if (hot && hot % 5 === 0) end += 5000; el().querySelector('[data-n]').textContent = `Score: ${n}`; el().querySelector('[data-hot]').textContent = hot > 1 ? `${hot} in a row${hot % 5 ? '' : '. Five more seconds!'}` : '';
         setTimeout(() => { me.wait = false; if (game === me) draw(); }, ok ? 220 : 900);
       };
@@ -253,7 +273,7 @@ const startPlay = h => {
       el().innerHTML = `<div class="row spread"><b>Zoomed In</b><b>${run ? `${run} in a row` : 'Who is this?'}</b></div><div class="lens">${face}</div><p data-worth role="status">Worth ${worth} points. Zooming out costs one.</p><div class="ans">${opts.map((o, k) => `<button data-pick="${k}">${esc(o.name)}</button>`).join('')}</div><div class="row" data-foot><button class="btn" data-out>Zoom out</button><a class="lk" href="#play">Leave the game</a></div>`;
       const f = el().querySelector('.lens .face'), set = () => f.style.setProperty('--z', (z * (1 + (worth - 1) * .75)).toFixed(2)); set();
       el().onclick = e => {
-        if (e.target.closest('[data-out]') && !done && worth > 1) { worth--; set(); el().querySelector('[data-worth]').textContent = `Worth ${plural(worth, 'point')}.${worth > 1 ? '' : ' That is as far as it goes.'}`; e.target.disabled = worth < 2; return; }
+        if (e.target.closest('[data-out]') && !done && worth > 1) { worth--; set(); el().querySelector('[data-worth]').textContent = `Worth ${plural(worth, 'point')}.${worth > 1 ? '' : ' That is as far as it goes.'}`; e.target.disabled = worth < 2; if (worth < 2) el().querySelector('[data-pick]').focus({ preventScroll: true }); return; }
         const b = e.target.closest('[data-pick]'); if (e.target.closest('[data-more]')) { next(); el().querySelector('[data-pick]').focus({ preventScroll: true }); return; } if (!b || done) return; done = true; const ok = opts[+b.dataset.pick] === p, was = run; f.style.setProperty('--z', z);
         el().querySelectorAll('.ans button').forEach((x, k) => { x.disabled = true; x.className = opts[k] === p ? 'yes' : x === b ? 'no' : ''; }); run = ok ? run + 1 : 0; F.best.zoom = Math.max(F.best.zoom || 0, run); save(); if (ok) win(worth);
         el().querySelector('[data-worth]').innerHTML = `<b>${ok ? 'Right.' : 'Nope.'}</b> <a href="#who/${p.slug}">${esc(p.name)}</a>. ${esc(p.role)}.${!ok && was > 1 ? ` That ends your run at ${was}.` : ''}`; el().querySelector('[data-foot]').innerHTML = `<button class="btn go" data-more>Next face</button>${back}`; el().querySelector('[data-more]').focus({ preventScroll: true });
@@ -272,7 +292,7 @@ const startPlay = h => {
   };
   const colors = () => {
     el().innerHTML = `<h2>Site colors</h2><p>Move up a class and you get a new color for the whole site.</p><ul class="shelf-list">${PAINTS.map(([v, name, at]) => { const on = (F.wear.paint || '') === v, own = rank(F.all) >= at; return `<li><span class="sample ${v}" aria-hidden="true"></span><strong>${name}</strong><small>${own ? 'Yours' : `Comes with ${RANKS[at][1]}, at ${RANKS[at][0].toLocaleString('en-US')} points`}</small><button class="btn${on ? '' : ' go'}" data-paint-it="${v}"${on || !own ? ' disabled' : ''}>${on ? 'In use' : own ? 'Use it' : 'Locked'}</button></li>`; }).join('')}</ul><div class="row">${back}</div>`;
-    el().onclick = e => { const b = e.target.closest('[data-paint-it]'); if (!b) return; F.wear.paint = b.dataset.paintIt; save(); dress(); colors(); };
+    el().onclick = e => { const b = e.target.closest('[data-paint-it]'); if (!b) return; F.wear.paint = b.dataset.paintIt; save(); dress(); colors(); land(true); };
   };
   // who owns the most characters, counted from the owners list
   const honors = async () => {
@@ -392,7 +412,7 @@ const startPlay = h => {
     if (e.target.closest('[data-another]')) { const t = document.createElement('div'); t.innerHTML = popQuiz(kind, id); box.innerHTML = t.firstChild.innerHTML; box.querySelector('[data-popped]').focus({ preventScroll: true }); return; } if (!b) return;
     const q = asks.get(+box.querySelector('[data-n]').dataset.n), pick = q.opts[+b.dataset.popped], ok = pick === q.a, k = hash(q.q).toString(36), first = !(F.popped ||= {})[k]; F.popped[k] = 1; mark(q.q, ok);
     box.querySelectorAll('.ans button').forEach((x, i) => { x.disabled = true; x.className = q.opts[i] === q.a ? 'yes' : x === b ? 'no' : ''; }); const n = pickNote(q, pick);
-    box.insertAdjacentHTML('beforeend', `<div role="status"><p><b>${ok ? 'Right.' : 'Not quite.'}</b> ${esc(q.extra || '')}</p>${!ok && n ? `<p class="whynot">${n}</p>` : ''}</div>${kind === 'week' ? '' : '<button class="btn" data-another>Another one</button>'}`); if (ok && first) win(2); const to = box.querySelector('[data-another],[role=status]'); if (kind === 'week') to.tabIndex = -1; to.focus({ preventScroll: true });
+    box.insertAdjacentHTML('beforeend', `<div${kind === 'week' ? ' data-result' : ' data-result data-told'}><p><b>${ok ? 'Right.' : 'Not quite.'}</b> ${esc(q.extra || '')}</p>${!ok && n ? `<p class="whynot">${n}</p>` : ''}</div>${kind === 'week' ? '' : '<button class="btn" data-another>Another one</button>'}`); if (ok && first) win(2); const to = box.querySelector(kind === 'week' ? '[data-result]' : '[data-another]'); if (kind === 'week') to.tabIndex = -1; to.focus({ preventScroll: true }); if (kind !== 'week') to.scrollIntoView({ block: 'nearest' });
   });
 
   // ---- the course (course.js), made the first time somebody opens it ----
@@ -409,16 +429,17 @@ const startPlay = h => {
   const PAYS = { ep: 1, who: 1, cut: 1, story: 1, canon: 1, town: 1 };
   // the question goes above what the page is about, but never above its title, and on a phone it waits until after the first list
   const settle = (at, quiz) => {
-    if (!matchMedia('(max-width:760px)').matches) { if (at.matches('.body')) at.prepend(quiz); else (at.firstElementChild || at).after(quiz); return; }
+    if (!matchMedia('(max-width:760px)').matches) { const h = at.querySelector(':scope>h1'); if (h) h.after(quiz); else if (at.matches('.body')) at.prepend(quiz); else (at.firstElementChild || at).after(quiz); return; }
     let list = at.matches('.body') ? [...at.children].find(x => x.matches('.cards,.list,.facts,.clashes,.lore,.shots,.faces,.file,.two,.gs-one,.tm-room,.tm-list')) || at.lastElementChild : at.firstElementChild;
     while (list?.nextElementSibling?.matches('.rest,[hidden],[data-rest],.more,.all')) list = list.nextElementSibling;
     if (list) list.after(quiz); else at.prepend(quiz);
   };
-  let pages = 0; const visit = (v, a, b) => {
+  let pages = 0, soon = 0; const visit = (v, a, b) => {
+    clearTimeout(soon); // whatever was about to happen on the last page stays there
     if (v !== 'play') stop(); if (v === 'explore') topBar();
     if (v !== 'play' && v !== 'explore' && v !== 'trivia' && v !== 'fake' && v !== 'scores' && v !== 'cards') { const box = document.getElementById('v-' + v), at = box?.querySelector('.body') || box; if (at && !box.querySelector('[data-pop]')) { const t = document.createElement('div'); t.innerHTML = v === 'cut' ? popQuiz('ep', a) : popQuiz('any', v); if (t.firstChild) settle(at, t.firstChild); } }
     if (PAYS[v] && a) { if (v === 'canon') a = a.split('-')[0] === 'conflicts' ? 'conflicts' : a; const k = v + '/' + a + (b ? '/' + b : ''); if (!F.seen[k]) { F.seen[k] = 1; save(); setTimeout(() => win(1), 500); } }
-    note.hidden = true; if (F.foundDay !== day()) { F.foundDay = day(); F.foundN = 0; F.evN = 0; } pages++; if (pages > 2 && v !== 'play' && v !== 'trivia' && v !== 'fake' && !(/^(town|map|gags)$/.test(v) && matchMedia('(max-width:760px)').matches) && F.evN < 8 && Math.random() < .14) { setTimeout(happen, 900); return; } if (F.foundN >= 8 || v === 'play' || Math.random() > .3) return;
+    note.hidden = true; if (F.foundDay !== day()) { F.foundDay = day(); F.foundN = 0; F.evN = 0; } pages++; if (pages > 2 && v !== 'play' && v !== 'trivia' && v !== 'fake' && !(/^(town|map|gags)$/.test(v) && matchMedia('(max-width:760px)').matches) && F.evN < 8 && Math.random() < .14) { soon = setTimeout(happen, 900); return; } if (F.foundN >= 8 || v === 'play' || Math.random() > .3) return;
     setTimeout(() => { const l = [...document.querySelectorAll(`#v-${v} .shot`)].filter(x => x.offsetParent && !x.querySelector('.lost')); if (!l.length) return; const at = l[Math.floor(Math.random() * Math.min(l.length, 12))], t = document.createElement('button'); t.className = 'lost'; t.setAttribute('aria-label', 'An A plus stamp. Pick it up for 5 points'); t.textContent = 'A+'; t.onclick = e => { e.preventDefault(); e.stopPropagation(); t.remove(); F.foundN++; F.got = (F.got || 0) + 1; win(5, 'found'); }; at.append(t); }, 700);
   };
   // ---- the leaderboard at the very top of the front page ----

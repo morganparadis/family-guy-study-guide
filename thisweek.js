@@ -55,7 +55,7 @@ const startWeek = h => {
   const { esc, code, plural, pics, showPic, card, cardGrid, tube, reel, run, scene, cutHref, epHref, faceOf, day, PLAY } = h, book = weekBook(h), el = document.getElementById('v-week');
   const half = (title, pic, tag, words) => `<section class="tw-one"><h2>${title}</h2><div class="shot">${pic}${tag ? `<span class="tag">${esc(tag)}</span>` : ''}</div><div class="tw-say">${words}</div></section>`;
   document.addEventListener('click', e => { // after each answer, how it is going. On the document, so playground.js has marked the answer first
-    if (!e.target.closest('#v-week [data-popped]')) return; const done = el.querySelectorAll('.pop [role=status]').length, right = done - el.querySelectorAll('.pop .no').length;
+    if (!e.target.closest('#v-week [data-popped]')) return; const done = el.querySelectorAll('.pop [data-result]').length, right = done - el.querySelectorAll('.pop .no').length;
     el.querySelector('.tw-score').textContent = done < 3 ? `${right} right so far, ${3 - done} to go.` : right === 3 ? 'All three right. Nicely done.' : `${right} of 3 right. The ones you missed are waiting in the makeup test.`;
   });
   return id => {

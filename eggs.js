@@ -62,7 +62,7 @@ const startEggs = ({ $, esc, calm, tube, cutHref, epHref, byCode, gags, people, 
   };
   let shown = 0; addEventListener('hashchange', () => { if (!say.hidden && Date.now() - shown > 1500 && matchMedia('(max-width:760px)').matches) hush(); }); // on a phone the card covers half the screen, so it does not follow to the next page
   let from = null; say.addEventListener('focusin', e => { if (!say.contains(e.relatedTarget)) from = e.relatedTarget; });
-  const hush = () => { if (say.contains(document.activeElement)) (from?.offsetParent ? from : $('main')).focus({ preventScroll: true }); from = null; say.hidden = true; say.innerHTML = ''; page.classList.remove('egg-night'); }; // closing the card also turns the lights back on
+  const hush = () => { if (say.contains(document.activeElement)) (from?.getClientRects().length ? from : $('main')).focus({ preventScroll: true }); from = null; say.hidden = true; say.innerHTML = ''; page.classList.remove('egg-night'); }; // closing the card also turns the lights back on
   say.addEventListener('click', e => { if (e.target.closest('a,[data-egg="hush"]')) setTimeout(hush); });
   list.addEventListener('click', e => { const b = e.target.closest('[data-egg]'); if (b?.dataset.egg === 'shut' || e.target === list) list.close(); else if (b) { found.clear(); page.classList.remove('egg-night'); try { localStorage.removeItem(EGG_KEY); } catch { /* nothing saved */ } count(); show(); } });
   $('eggs').addEventListener('click', show); count();

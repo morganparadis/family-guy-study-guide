@@ -53,6 +53,7 @@
   <div id="wait" class="body" role="status" hidden>One moment...</div>
   <section id="v-explore">
     <script>if (/^#./.test(location.hash) && !/^#explore/.test(location.hash)) { document.getElementById('v-explore').hidden = true; document.getElementById('wait').hidden = false; }</script>
+    <p class="sr" role="heading" aria-level="1">Family Guy Study Guide</p>
     <!-- the pieces scripts fill in hold their places here, so nothing jumps -->
     <div id="ranks"><div class="rk"><div class="rk-say"><h2>Think you know Family Guy?</h2><p class="rk-what">A fan-made study guide. Find that cutaway you half remember, then prove you know the rest.</p><p>Ten questions. The best score goes right here.</p><div class="row"><a class="btn go" href="#trivia">Take the quiz</a><button class="btn" data-look>Find a cutaway</button><a class="btn" href="#play/owners">Own a character</a></div></div>
       <div class="rk-list"><h3>Regular trivia, this week</h3><ol><li class="open"><b>1</b><span>Nobody yet</span><em>Yours?</em></li><li class="open"><b>2</b><span>Open</span><em></em></li><li class="open"><b>3</b><span>Open</span><em></em></li></ol><p><a href="#scores">All leaderboards</a> <a href="#play/honors">Honor roll</a> <a data-account-link href="#play/account">Save my progress</a></p></div></div></div>
@@ -67,7 +68,7 @@
         <svg class="leaf" viewBox="0 0 74 440" preserveAspectRatio="none" aria-hidden="true"><g stroke="#111" stroke-width="4" stroke-linejoin="round"><path d="M72 22v384L4 436V4z" fill="#9a5a34"/><path d="M60 54v130l-44 4V44zM60 214v160l-44 18V214z" fill="#7d4526" stroke-width="3"/><circle cx="17" cy="202" r="7" fill="#ffd60a" stroke-width="3"/></g></svg>
       </a>
       <div class="ask">
-        <h1>What was that one cutaway?</h1>
+        <h1 role="heading" aria-level="2">What was that one cutaway?</h1>
         <form id="find" role="search" onsubmit="return false">
           <label for="q">Describe it in your own words</label>
           <div class="field"><input id="q" type="search" placeholder="" autocomplete="off"><button class="btn go">Search</button></div>
@@ -140,6 +141,7 @@
   <section id="v-week" hidden></section>
   <section id="v-cards" hidden><h1 class="sr">Flashcards</h1><div class="scene" data-art="stage"></div><div class="stage" id="cards"></div></section>
 </main>
+<p id="aloud" class="sr" role="status"></p><!-- what screen readers hear: see aloud in playground.js -->
 <footer>
   <a class="flogo" href="#explore" aria-label="Back to the home page"><img src="logo.webp?v=8a166db4e3" width="620" height="755" alt="" loading="lazy"></a>
   <p class="wrong">Browse Family Guy <a href="storylines/">storylines</a>, <a href="lists/">the Lists</a>, <a href="canon/">canon and conflicts</a>, <a href="clips/">clips</a>, <a href="videos/">videos</a>, <a href="gags/">running gags</a>, <a href="places/">places</a>, <a href="guests/">guest stars</a>, <a href="watch/">episode lists</a>, <a href="writers/">writers</a>, <a href="lore/">lore</a>, <a href="references/">references</a>, <a href="cutaways/">cutaways</a>, <a href="songs/">songs</a>, <a href="ontv/">shows, ads, and products on TV in Quahog</a>, <a href="characters/">characters</a>, and <a href="episodes/">episodes</a></p>

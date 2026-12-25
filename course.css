@@ -1,7 +1,7 @@
 /* The course at #play/course: seasons, lessons, final exams, and the report card. */
 .games li.wide{grid-column:1/-1}.games li.wide .pics{height:180px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-#play h2[tabindex]:focus{outline:0}
+#play h2[tabindex="-1"]:focus{outline:0}
 #play:has(>.crumbs,>.units)>:is(p,.row,.bar,.card){max-width:none}#play:has(>.crumbs)>.row .btn,#play:has(>.units)>.row .btn{flex:0 1 auto}
 .crumbs{display:flex;flex-wrap:wrap;gap:4px 22px;font-weight:700}.crumbs a{padding:8px 0}
 .gr{position:relative;display:inline-grid;place-items:center;min-width:46px;height:40px;padding:0 8px;border:3px solid var(--k);background:#fff;color:#111;font:400 24px/1 "Lilita One","Arial Black",sans-serif}

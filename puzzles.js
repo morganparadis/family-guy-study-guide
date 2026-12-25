@@ -127,7 +127,7 @@ const startPuzzles = h => {
         const mine = rows().map(x => l[+x.dataset.i]), good = mine.filter((x, i) => x === want[i]).length, ok = good === N; run = ok ? run + 1 : 0; F.best[o.key] = Math.max(F.best[o.key] || 0, run); F[o.key + 'Day'] = day(); save(); if (ok) { win(4 + Math.min(4, run - 1)); if (run % 5 === 0) party(); }
         list.classList.add('told'); list.innerHTML = want.map((x, i) => { const p = mine.indexOf(x); return `<li class="${p === i ? 'yes' : 'no'}">${pic(x)}<div><p>${esc(x.text)}</p><p class="meta"><b>${p === i ? 'Right spot' : `You had this at number ${p + 1}`}</b> ${note(x)}</p></div></li>`; }).join('');
         list.before(el().querySelector('[data-say]'), el().querySelector('[data-foot]')); if (el().getBoundingClientRect().top < 0) el().scrollIntoView({ block: 'start' }); // the answer reads from the top
-        say(ok ? `${run > 1 ? `Right. That is ${run} in a row.` : 'Right. Get the next one and you have a streak.'}` : `Not quite. ${good ? `${good} of ${N} ${good === 1 ? 'was' : 'were'} in the right spot.` : 'None were in the right spot.'} Here is the real order.`);
+        say(ok ? `${run > 1 ? `Right. That is ${run} in a row.` : 'Right. Get the next one and you have a streak.'}` : `Not quite. ${good ? `${good} of ${N} ${good === 1 ? 'was' : 'were'} in the right spot.` : 'None were in the right spot.'} Here is the real order.`); const s = el().querySelector('[data-say]'); s.removeAttribute('role'); aloud(s.textContent);
         el().querySelector('[data-foot]').innerHTML = `<button class="btn go" data-more>${o.more[ok ? 0 : 1]}</button>${after}${back}`; el().querySelector('[data-more]').focus({ preventScroll: true });
       };
     }; next();

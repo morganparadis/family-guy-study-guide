@@ -96,7 +96,7 @@ const drawPeopleMap = (() => {
 
   const everybody = () => {
     const inCore = new Set(core.map(p => p.slug)), placed = new Set([...LEFT, ...RIGHT].flatMap(g => g[1].split(' ')));
-    const group = ([name, list]) => { const l = (list ? list.split(' ').map(s => app.person.get(s)).filter(Boolean) : app.people.filter(p => !placed.has(p.slug))).filter(p => !inCore.has(p.slug)); return l.length ? `<h3>${name}</h3>${l.map(node).join('')}` : ''; };
+    const group = ([name, list]) => { const l = (list ? list.split(' ').map(s => app.person.get(s)).filter(Boolean) : app.people.filter(p => !placed.has(p.slug))).filter(p => !inCore.has(p.slug)); return l.length ? `<h3 role="heading" aria-level="2">${name}</h3>${l.map(node).join('')}` : ''; };
     $$('.pm-web').innerHTML = `<svg class="pm-strings" aria-hidden="true"></svg><div class="pm-side pm-l">${LEFT.map(group).join('')}</div>
       <div class="pm-hub pm-core"><h2 tabindex="-1">Best connected</h2><div>${core.map(node).join('')}</div></div><div class="pm-side pm-r">${RIGHT.map(group).join('')}</div>`;
     $$('.pm-say').innerHTML = `${app.people.length} characters and ${app.plural(ties.length, 'connection')}. Pick someone to see only the people they know<span class="pm-hint">, or point at them to see their strings</span>.`;
@@ -109,7 +109,7 @@ const drawPeopleMap = (() => {
     for (const g of [...kinds].sort((a, b) => b[1].length - a[1].length)) { const i = size[1] < size[0] ? 1 : 0; sides[i].push(g); size[i] += g[1].length + 1; }
     for (const s of sides) s.sort((a, b) => kinds.indexOf(a) - kinds.indexOf(b));
     const how = t => `<p>${app.esc(t.how)}${t.ep ? ` <span>${epLink(t.ep)}</span>` : ''}</p>`;
-    const side = l => l.map(([k, ts]) => `<h3 class="pm-tag ${k}">${KIND[k]}</h3>${ts.map(t => `<div class="pm-tie">${node(t.to).replace('class="pm-node"', `class="pm-node ${k}" data-kind="${k}"`)}<div class="pm-how">${how(t)}</div></div>`).join('')}`).join('');
+    const side = l => l.map(([k, ts]) => `<h3 class="pm-tag ${k}" role="heading" aria-level="2">${KIND[k]}</h3>${ts.map(t => `<div class="pm-tie">${node(t.to).replace('class="pm-node"', `class="pm-node ${k}" data-kind="${k}"`)}<div class="pm-how">${how(t)}</div></div>`).join('')}`).join('');
     $$('.pm-web').innerHTML = `<svg class="pm-strings" aria-hidden="true"></svg><div class="pm-side pm-l">${side(sides[0])}</div>
       <div class="pm-hub${Math.max(...size) > 13 ? ' tall' : ''}">${pic(p)}<h2 tabindex="-1">${app.esc(p.name)}</h2><p>${app.esc(p.role)}</p><p class="pm-go"><a href="#who/${p.slug}">Open the full file</a><a href="#map">Show everybody</a></p></div>
       <div class="pm-side pm-r">${side(sides[1])}</div>`;

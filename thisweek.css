@@ -8,7 +8,7 @@
 .shot .yt,.tw-cut .shot .clip{border:0;width:100%;height:100%;aspect-ratio:auto}
 .tw-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px}.tw-one h2{margin:0;padding:12px 22px;background:var(--sun);border-bottom:4px solid var(--k);font-size:24px}.tw-one .shot{border-width:0 0 4px;aspect-ratio:16/9}
 #v-week .body>h2{margin-top:44px}.tw-score{font-weight:700;margin-top:6px}
-.tw-qs{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:20px}.tw-qs li{display:grid;grid-template-columns:200px minmax(0,1fr);border:4px solid var(--k);background:#fff}.tw-qs .pop{border:0;margin:0;align-content:center}.tw-qs [role=status]:focus{outline:0}
+.tw-qs{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:20px}.tw-qs li{display:grid;grid-template-columns:200px minmax(0,1fr);border:4px solid var(--k);background:#fff}.tw-qs .pop{border:0;margin:0;align-content:center}.tw-qs [data-result]:focus{outline:0}
 .tw-face{position:relative;border-right:4px solid var(--k);background:var(--sun);overflow:hidden}.tw-face .face{width:100%;height:100%;min-height:200px;aspect-ratio:auto;display:block}.tw-face b{position:absolute;left:0;top:0;min-width:46px;padding:7px 10px;text-align:center;background:var(--red);color:#fff;border:solid var(--k);border-width:0 4px 4px 0;font:400 28px/1 "Lilita One","Arial Black",sans-serif}
 #v-week .stalls{list-style:none;margin:16px 0 0;padding:0}.tw-more{margin-top:20px}.tw-more .btn{flex:0 1 auto}
 @media(max-width:820px){.tw-cut,.tw-two{grid-template-columns:minmax(0,1fr)}.tw-cut .shot{border-width:0 0 4px}}
