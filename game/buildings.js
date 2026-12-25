@@ -19,11 +19,11 @@ const SCHEMES = [['#f4f1e6', '#ffffff', '#23382b', '#8fa58a'], ['#ecd98f', '#fff
   ['#d6a93f', '#fff7e0', '#4a2f1b', '#7f9cb8'], ['#56715c', '#efe6cd', '#2a1d16', '#c9a45c'], ['#8c6b50', '#f3e8d0', '#263328', '#b9c2a0'], ['#e6c3b5', '#ffffff', '#6b3a3a', '#9bb0c4'],
   ['#aec1d0', '#ffffff', '#2d3e55', '#e8d9a0'], ['#f0e4c2', '#8a3b2e', '#8a3b2e', '#93aa8c'], ['#6f7d8a', '#f4f1e6', '#1c1c1c', '#c98a5e'], ['#c98a5e', '#fbf3df', '#3a2a20', '#6f8f7a']];
 const ROOFS = ['#4b4b50', '#5d4b40', '#6b7078', '#414c46', '#7c4638', '#57585e', '#464c59', '#6a5a4a'];
-const DOORS = ['#a3261e', '#1d3557', '#215c3a', '#e0b23a', '#2b2b2b', '#f3efe2'];
+const DOORS = ['#a3261e', '#1d3557', '#215c3a', '#e0b23a', '#2b2b2b', '#f3efe2', '#7a4a2c', '#8f938f', '#e8b51e'], ANY = 6; // the last ones are only for the named homes
 const BRICKS = ['#ffffff', '#e8d4c8', '#f3e2cf', '#d9c9c9', '#ffe9d9'];
-// The named homes are next-door neighbors, so each gets its own house type and paint that no neighbor shares. Original houses from the set.
-const HOME = { griffin: ['gambrel', '#9c3327', '#f6efdc', '#1e1e1e', '#e3cf9d', '#46464b', 'siding'], swanson: ['foursquare', '#55789a', '#ffffff', '#162433', '#c7b27a', '#6a5a4a', 'siding'], brown: ['victorian', '#7fa07a', '#fbf8ee', '#3d2a23', '#d6c58a', '#7c4638', 'siding'],
-  quagmire: ['bungalow', '#dba93a', '#fff7e0', '#4a2f1b', '#7f9cb8', '#414c46', 'siding'], herbert: ['saltbox', '#b9b6ac', '#ffffff', '#7a2222', '#8d9aa6', '#57585e', 'shingles'] };
+// The named homes on Spooner Street, in the colors viewers know: walls, window frames, shutters, accent, roof, wall boards, garage door.
+const GREEN = '#2a5a55', HOME = { griffin: ['griffin', '#f4e08a', '#c98526', '#c98f2c', '#f4e08a', GREEN, 'siding', '#cfcdc4'], swanson: ['swanson', '#a3978c', '#7a6350', '#6b5646', '#a3978c', GREEN, 'siding', '#b98a62'],
+  brown: ['brown', '#e3b4d4', '#f3e9ee', '#7a6358', '#e3b4d4', GREEN, 'siding', '#8c7263'], quagmire: ['quagmire', '#a9c3d2', '#eef3f5', '#5d7687', '#a9c3d2', GREEN, 'siding', '#a98263'], herbert: ['herbert', '#bdb3d3', '#f0ecf4', '#6f6384', '#bdb3d3', GREEN, 'siding'] };
 const CH = 256;      // buildings are grouped by squares of land this wide; a square is built, shown, and let go as one
 const SHOW = 540;    // every lot this near the car has at least the far form of its building: walls and roof only (in the fog beyond, nothing shows)
 const NEAR = 160;    // inside this the full building is made; it is shown until the car is FAR away again
@@ -68,7 +68,7 @@ export const buildTown = ctx => {
   const OWNWALK = { park: 1, zoo: 1, funland: 1, cemetery: 1, ballpark: 1, mansion: 1 };
 
   // ---- which design and which colors: never the same as a near neighbor ----
-  const names = Object.keys(houses.T), done = [], used = {};
+  const names = Object.keys(houses.T).filter(n => !HOME[n]), done = [], used = {};
   const hash = l => (Math.round(l.x * 7.3) * 73856093) ^ (Math.round(l.z * 5.1) * 19349663);
   // The first neighborhood picks by what its neighbors already have, in the order it is built, and remembers each pick so a rebuild comes out the same.
   // Everywhere else a lot picks from its own place on the map, stepping on by one if the lot before it on the street picked the same.
@@ -81,9 +81,9 @@ export const buildTown = ctx => {
     for (const o of options) { let v = r() * .6 + (used[key + o] || 0) * .12; for (const q of done) { const e = Math.hypot(q.x - l.x, q.z - l.z); if (e < reach && q[key] === o) v += 3 * (1 - e / reach) + .5; } if (v < low) { low = v; best = o; } }
     used[key + best] = (used[key + best] || 0) + 1; (l.picks ||= []).push(best); return best; };
   const note = q => { if (!again && !(q.fill)) done.push(q); };
-  const palette = (l, r, home) => { if (home) { const [, wall, trim, shut, accent, roof, wallMat] = home; return { si: -1, wallMat, wall, trim, soffit: k.tint(trim, .8), shut, accent, alt: k.tint(accent, 1.05), roof, doorI: Object.keys(HOME).indexOf(l.slug) % DOORS.length, gutter: trim, foundMat: 'concrete', found: '#aeaaa0', brick: BRICKS[0], deck: '#a79d8a', garage: '#ffffff' }; }
+  const palette = (l, r, home) => { if (home) { const [, wall, frame, shut, accent, roof, wallMat, garage] = home, trim = k.tint(roof, .8); return { si: -1, wallMat, wall, trim, soffit: k.tint(trim, .8), shut, accent, alt: k.tint(accent, 1.05), roof, frame, doorI: 0, gutter: trim, foundMat: 'concrete', found: '#aeaaa0', brick: BRICKS[0], deck: '#a79d8a', garage: garage || '#ffffff' }; }
     const si = fresh(l, 'scheme', SCHEMES.map((_, i) => i), r), [wall, trim, shut, accent] = SCHEMES[si], q = r(), wallMat = q < .1 ? 'shingles' : q < .19 ? 'brick' : 'siding', brick = BRICKS[r() * BRICKS.length | 0], bf = r() < .25;
-    return { si, wallMat, wall: wallMat === 'brick' ? brick : wallMat === 'shingles' ? k.tint(wall, .85) : wall, trim, soffit: k.tint(trim, .8), shut, accent, alt: k.tint(accent, 1.05), roof: fresh(l, 'roof', ROOFS, r, 40), doorI: r() * DOORS.length | 0,
+    return { si, wallMat, wall: wallMat === 'brick' ? brick : wallMat === 'shingles' ? k.tint(wall, .85) : wall, trim, soffit: k.tint(trim, .8), shut, accent, alt: k.tint(accent, 1.05), roof: fresh(l, 'roof', ROOFS, r, 40), doorI: r() * ANY | 0,
       gutter: r() < .7 ? trim : '#e6e6e0', foundMat: bf ? 'brick' : 'concrete', found: bf ? k.tint(brick, .8) : '#aeaaa0', brick, deck: ['#8e9aa3', '#a79d8a', '#7d8a80', '#b9b2a3'][r() * 4 | 0], garage: r() < .6 ? '#ffffff' : k.tint(trim, 1) }; };
   // the height to build at and how deep the foundation must go, from the land under a footprint given in the current frame
   const seat = (x0, x1, z0, z1, lift) => { let hi = -1e9, lo = 1e9; for (const x of [x0, (x0 + x1) / 2, x1]) for (const z of [z0, (z0 + z1) / 2, z1]) { const q = k.toWorld(x, 0, z), y = heightAt(q[0], q[2]); if (y > hi) hi = y; if (y < lo) lo = y; } return { y: hi + lift, fd: hi - lo + lift + .5 }; };
@@ -103,7 +103,7 @@ export const buildTown = ctx => {
       const st = seat(OU + b[0] * s, OU + b[1] * s, OV + b[2] * s, OV + (b[3] - 2) * s, .38);
       k.at(OU, st.y, OV, 0, () => { S.fd = st.fd / s; const end = plan.build();
         if (end) { const fz = (l.d / 2 + .75 - OV) / s, dx = (hi + .5 - OU) / s; // front walk: straight to the sidewalk, or across to the driveway
-          if (plan.att || (r() < .45 && dx - end.x < 9)) p.walk([[end.x, end.z + .05], [end.x, end.z + 1.3], [dx, end.z + 1.3]], 1.15); else if (fz - end.z > .4) p.walk([[end.x, end.z + .05], [end.x, fz]], 1.2); } }, false, s);
+          if (home ? l.slug === 'swanson' : plan.att || (r() < .45 && dx - end.x < 9)) p.walk([[end.x, end.z + .05], [end.x, end.z + 1.3], [dx, end.z + 1.3]], 1.15); else if (fz - end.z > .4) p.walk([[end.x, end.z + .05], [end.x, fz]], 1.2); } }, false, s);
       if (!plan.att && l.d - drive.len > 7.4 && r() < .72) { const gz = l.d / 2 - drive.len - .15, g = houses.garage(r), sg = seat(du - 2.5, du + 2.5, gz - 6.3, gz, .1); S.fd = sg.fd; k.at(du, sg.y, gz, 0, () => g.build()); }
     }, side < 0);
     if (YARD[l.slug]) { const u = -side * (l.w / 2 - 3.2), v = l.d / 2 - 1.5, st = seat(u - 1.6, u + 1.6, v - .1, v + .1, 0), cell = sheet.cell(yardCell(l.slug)); // whose house it is, readable from both directions

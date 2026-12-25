@@ -202,7 +202,7 @@ export const makeNet = ctx => {
     } }
   // each lot gets a driveway down one side and a level pad to build on
   lots.forEach((l, i) => {
-    const c = Math.cos(l.rot), s = Math.sin(l.rot), side = l.slug ? (l.slug === 'brown' ? -1 : 1) : rnd() < .5 ? -1 : 1, u = side * (l.w / 2 - 3.4), len = l.kind === 'shop' ? 9 : Math.min(l.d * .58, 15);
+    const c = Math.cos(l.rot), s = Math.sin(l.rot), side = l.slug ? (/^(brown|griffin|quagmire)$/.test(l.slug) ? -1 : 1) : rnd() < .5 ? -1 : 1, u = side * (l.w / 2 - 3.4), len = l.kind === 'shop' ? 9 : Math.min(l.d * .58, 15);
     // local to world: u runs along the street, v runs from the back (-d/2) to the street (+d/2)
     l.c = c; l.s2 = s; l.id = i;
     l.drive = { side, u, w: l.kind === 'shop' ? 5 : 3.4, len, x: l.x + u * c + (l.d / 2 - len / 2) * s, z: l.z - u * s + (l.d / 2 - len / 2) * c };
