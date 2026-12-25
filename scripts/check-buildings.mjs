@@ -74,7 +74,7 @@ console.log(`houses of the same design within 150 m: ${kin.length} pairs, within
 console.log(`pairs within 150 m with the same shape: ${same.length}; the same shape and wall color: ${alike.length}`);
 if (list) for (const [a, b, d] of alike) console.log(`  ${a.id} ${a.design} / ${b.id} ${b.design}, ${Math.round(d)} m apart on ${a.street || 'a side street'}, ${a.wall} / ${b.wall}, ${a.high} m / ${b.high} m`);
 // ---- shops: one of each, and honest names ----
-const flat = s => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(), data = fs.readdirSync(path.join(root, 'data')).map(f => flat(text('data/' + f).replace(/\\/g, ''))).join(' '), PLAIN = signs.PLAIN || new Set();
+const flat = s => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(), data = fs.readdirSync(path.join(root, 'data')).filter(f => f.endsWith('.js')).map(f => flat(text('data/' + f).replace(/\\/g, ''))).join(' '), PLAIN = signs.PLAIN || new Set();
 const signed = rows.filter(r => r.word !== undefined && r.flats).map(r => r.name); if (new Set(signed).size < signed.length) fail('two working buildings with the same sign');
 for (const r of shops) { if (seen[r.name]) fail(`two shops called ${r.name}`); seen[r.name] = 1; if (!data.includes(flat(r.name)) && !PLAIN.has(r.word)) fail(`"${r.name}" is not in data/ and is not marked as a plain word`); }
 const figs = signs.figureOf ? count(shops, r => signs.figureOf(r.word)) : {}; for (const f in figs) if (figs[f] > 1) fail(`${figs[f]} shops share roof figure ${f}`);
