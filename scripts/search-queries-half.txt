@@ -256,3 +256,9 @@ who replaced mike henry as cleveland | =Arif Zahir
 seth macfarlane missed a flight on 9/11 | =MacFarlane.*(9/11|flight)
 the disney plus halloween special | =Hulu.*[Hh]alloween|[Hh]alloween.*Hulu / ep 23x0 / ep 24x0 / ep 25x0
 stewie spinoff | =Stewie.{0,80}(spinoff|spin-off|own (show|series))|(spinoff|spin-off).{0,60}Stewie
+# names said out loud, and whose it is
+barbra pewtersmith | who barbara
+pewtershmit mansion | spot mansion
+ollie williams's weather | who ollie-williams
+dr. snelling's | =Snelling
+james woods's high school | =James Woods
