@@ -19,6 +19,7 @@ const GAGS_RAW = String.raw`
 18x17|A drag race against Ernie puts Peter in a coma
 19x10|Peter is Ernie's nurse at the hospital
 19x13|Ernie mistakes the Peter robot for the real one
+20x5|Quagmire puts on Peter's briefs and fights him instead
 23x5|Ernie welcomes Meg into his family
 # Cleveland's bathtub|gag|Something wrecks the front of Cleveland's house while he is in the tub, and he slides out with it.
 5x3|The first time it happens
@@ -71,6 +72,7 @@ const GAGS_RAW = String.raw`
 19x13|The Peter robot mixes it with "Bad to the Bone"
 20x2|The Trashmen version plays
 20x5|Quagmire plays it for his passengers over the speakers
+20x13|Brick puts on a whole musical based on it
 # Conway Twitty|gag|When a scene needs a distraction, the show cuts to a real Conway Twitty performance.
 5x13|The first two performances
 6x7|He fills in when Meg is left at the altar
@@ -2094,6 +2096,7 @@ const GAGS_RAW = String.raw`
 3x13|Peter rearranges a Picasso into a normal face
 3x14|Quahog has a Museum of Irish Heritage
 5x11|A Chicago art museum is on Stewie's bucket list
+12x17|Peter spends a business trip in them and comes home cultured
 13x18|Peter makes his own home follow museum manners
 14x11|Peter takes the September 11 museum hard
 16x16|Peter hosts from a television museum, and Don Knotts chases him
@@ -2325,17 +2328,22 @@ const GAGS_RAW = String.raw`
 21x6|Cleveland admits that he does not care for David Blaine
 # Funerals|theme|Somebody has died, and somebody else is about to make it worse.
 3x9|A hand puppet speaks for Mr. Weed so that Peter can get his promotion
+4x21|Quagmire's fake one has to be stopped before the cement dries
 5x9|Stewie imagines a hero's service for Rupert, with bagpipes
 8x2|Peter buries the pieces of a cardboard cutout
 11x19|Brian is shut in the car while everybody mourns Horace
 12x4|Meg pictures how her own would go
+12x12|Peter says goodbye to Thelma and meets her best friend
+12x13|The guys walk into one while they are looking for God
 13x14|Peter daydreams about his own service
 16x18|Mayor West reads from a gossip blog at a millennial's service
 17x1|Brian's wife sits up in her coffin and says that she is fine
 18x18|Stewie and Brian send holograms to Meg's
+19x3|Chris and Stewie bury a squirrel
 19x4|Peter pulls a gun out of Charlton Heston's hands
 20x7|Lois learns the truth about her nanny at the service
 20x15|Quagmire plans one with folded Hawaiian shirts
+20x18|Jamie the handyman's twin turns up at his
 21x16|Chris reads a poem for the parrot
 23x4|A whoopee cushion gets a fiery Viking farewell
 # The lottery|theme|A winning ticket is the start of the trouble, not the end of it.
@@ -3301,6 +3309,7 @@ const GAGS_RAW = String.raw`
 # Stewie gets drunk|gag|He is one year old. Somebody should really be checking his bottle.
 3x17|Brian gives him apple juice and tells him it is wine
 4x28|He drinks for real and drives into the Clam
+5x15|He takes the Communion wine for punch
 8x17|He and Brian share a bottle in a bank vault
 13x3|Cough medicine puts him in a top hat
 21x7|He and Quagmire have too much wine in Paris
@@ -3328,12 +3337,18 @@ const GAGS_RAW = String.raw`
 1x2|Meg runs over William Shatner
 2x4|Brian hits Dean Koontz while living life to the fullest
 3x17|Pearl goes outside for the first time in decades and meets a truck
+4x19|Peter backs over Brian on his way to work
+4x20|Brian pushes Stewie in front of a bus in London
 4x28|A boy chases Stewie's ball and becomes Casper
+5x3|Meg drives the tank over Joe
+8x1|A human Brian gets a few happy steps into our world first
+9x14|Quagmire runs over Brian forward and then in reverse
 10x20|The best lead in Paris runs in front of a bus
 12x6|Brian is hit, and for once it counts
 16x18|A hoverboard rider is texting when the bus comes
 18x5|A bus ends the fight between Brian and Quagmire
 20x1|Lois hits Doug
+23x9|Stewie gets it from Caitlyn Jenner
 # Liam Neeson|gag|The show mocked his cowboy accent for years. Then he came over in person.
 5x6|He tries to play an American cowboy
 12x11|The real man shows up
@@ -3462,7 +3477,9 @@ const GAGS_RAW = String.raw`
 12x4|Brian gets shaved again
 14x1|Peter has to do something about Javier Bardem
 17x6|Chris learns how to raise the chair, and that is the whole course
+18x11|Peter hates Lois's new one and goes to war over it
 18x15|A manual shows Stewie in several of Chris Hemsworth's
+19x16|Peter skips one for so long that animals move in
 20x4|Stewie gets ready for his first one
 21x9|Lois has to get a bowl cut to be forgiven
 # Stewie's ray guns|gag|Most babies get a rattle. Most rattles do not need a power source.
@@ -3584,11 +3601,17 @@ const GAGS_RAW = String.raw`
 # Kidnappings|gag|It happens so often that Quahog should offer punch cards.
 2x2|Peter takes the Pope
 4x10|Peter and Carter take Lois back from a party
+5x9|Stewie is sure that somebody has taken Rupert
+7x8|Stewie and Brian grab Peter and drop him at a camp
+7x16|A king has Griffin Peterson taken on his wedding day
+9x2|Brian grabs Nancy Pelosi to prove his loyalty
 9x8|Stewie holds Brian to protect his kidneys
+10x12|Lois takes a sick boy to the doctor against his parents' wishes
 10x18|Peter answers an ad that was really a trap
 10x20|Meg is taken in Paris
 12x3|Quagmire is held by the woman he married
 12x15|Chris locks Stewie in a backpack
+13x1|Stewie locks up the bully who bothers Bart
 19x15|Lois takes the witnesses
 20x7|Lois's mother is missing the visit because somebody has her
 22x7|Lois and Meg are held in a shared office
@@ -3605,8 +3628,11 @@ const GAGS_RAW = String.raw`
 21x12|His outlaw father rides in after him
 24x11|Stewie goes to a party as Woody, and the boots make him tall
 # The mall|gag|Half the stores are closed, and the Griffins are banned from the other half.
+3x16|The family has to buy every present all over again
 4x1|A car chase goes straight through one
+4x4|A free makeover there turns Meg into somebody new
 4x24|Meg says that she has plans there
+5x7|Stewie goes to laugh at Olivia and falls in love
 5x10|Stewie remembers a Santa who let him down
 8x5|One is on its last legs
 10x21|Peter watches strangers giggle
@@ -3637,6 +3663,7 @@ const GAGS_RAW = String.raw`
 24x1|Lois tried to sue a mall
 # Faking a death|gag|The paperwork is easy. Staying dead is the hard part.
 2x6|Peter puts it on a form to get out of a hospital bill
+2x14|Lando Griffin dies at Deadman's Curve, and he never existed
 4x21|The guys try it to get Quagmire out of a marriage
 8x8|Stewie does it to show Brian that he is loved
 10x6|Kevin Swanson admits that he did it to leave Iraq
@@ -3668,10 +3695,16 @@ const GAGS_RAW = String.raw`
 3x4|The British pub burns, and Horace gets his bar back
 3x16|An ember and a turkey wreck Christmas
 4x3|The Clam burns while Peter chats about TV
+4x30|Stu loses his apartment
+5x7|Stewie burns down the playhouse with Olivia inside
 8x7|Peter burns down Jerome's house
 10x15|Mort's pharmacy burns, with help
+14x9|Peter's peace offering sets Cleveland's house on fire
+15x2|Brian and Stewie burn down their own restaurant
+15x5|Angry cabbies set Peter's car on fire, and he keeps driving it
 15x14|Flaming arrows turn out to be flaming
 16x18|A restaurant burns while everybody looks at a phone
+17x15|Quagmire reads a map with a magnifying glass
 18x3|Stewie burns down the house over a medal
 19x7|Peter burns down the library
 # Refrigerators|gag|The light comes on, and there is somebody in there.
@@ -3716,4 +3749,98 @@ const GAGS_RAW = String.raw`
 11x13|The ending makes Meg cry
 12x16|Joe is carried away in a naval cap
 22x6|The love song plays at the end
+# It was all a dream|gag|Do not get too upset about anything until somebody wakes up.
+2x3|A woman from Dallas dreamed the end of the world
+6x5|Lois's revenge was only a simulation that Stewie had built
+10x17|Stewie put Brian through a whole adventure to test their friendship
+11x17|The dream about the American Dad! family belongs to Hank Hill
+16x2|Peter's career as a stuntman happens during a coma
+19x4|Peter ate some bad oysters on the beach
+19x9|Peter saves Christmas, but only in his sleep
+21x11|Peter's romance with Meg Ryan lasts as long as the movie
+22x10|Peter dreamed the vacation during a heart attack
+# The show runs out of time|gag|Some stories get an ending. Others get cut off.
+10x6|There is no time to find out which Kevin is real
+13x13|Peter hurries Meg along because the show is ending
+16x10|Nobody has an ending, so Billy Joel comes in to sing
+18x1|The ship is sinking, and then everybody is simply home
+18x15|A cartoon about Cleveland fills the last few minutes
+19x1|Chris and Peter walk in as beatniks to finish things off
+19x6|Peter's tiny arms will have to wait
+23x4|Peter and Lois make up as fast as they can
+# Wearing a wire|gag|Nobody in this town should be trusted with a hidden microphone.
+7x9|Peter's shorts out in front of O.J. Simpson
+11x15|Joe asks Peter to wear one among his new friends
+19x5|Peter gives himself away to the Mafia at karaoke
+19x14|Chris wears one to a buffet raid
+# Broken legs|gag|Quahog must have a wonderful view from the hospital windows.
+5x14|A giant robot falls on Peter
+11x17|Quagmire steps into Peter's animal trap
+12x2|Peter falls down the basement stairs in high heels
+13x2|Brian's gives out at the start of a marathon
+15x17|Peter breaks one of Lois's sliding into her and the other driving home
+16x7|Brian loses a fight with a coworker
+18x5|A bus hits Brian in the middle of a fight
+21x7|Lois backs off a cliff for the perfect photo
+24x7|Lois skates off Joe's roof and misses the pool
+# Stewie dressed as a girl|gag|He always says that it is for the plan.
+5x15|He is Stephanie in Texas, and he wins a pageant
+7x14|He is Desiree, Brian's date for the evening
+8x13|He is Karina, star of a children's show
+13x7|He dresses as a woman to get a seat in a Titanic lifeboat
+20x20|He steps in as Juliet on opening night
+# Left behind by the family|gag|They count heads about as carefully as they do everything else.
+4x13|Meg is still floating in a South American river
+5x3|Peter goes to the rink to get Meg and leaves without her
+12x17|Peter comes home from the park with somebody else's baby
+14x18|Peter is left at the mall, where he takes over the kiddie train
+19x17|Meg and Chris are left on their own while everybody else moves out
+# The Griffins sell food|gag|The food is often good. The business never is.
+5x14|A rare coin pays for a restaurant, and Peter bans guests like Joe
+13x3|Lois's bakery needs a loan from Cookie Monster
+15x2|Brian and Stewie open an Italian place with Frank Sinatra Jr.
+15x16|Peter opens a food truck and eats until he cannot leave it
+22x8|Meg's cookies only work when she is crying
+23x6|Stewie and Chris make pizza in an Easy-Bake Oven
+24x2|Lois and Meg run a secret coffee bar on stolen spice
+# Going blind|gag|It never lasts, and nobody learns to be careful.
+4x3|Peter eats too many nickels
+10x11|Brian dates a woman who cannot see that he is a dog
+15x13|Carter needs a guide dog, and Brian enjoys the lifestyle
+20x1|Lois's eye surgery goes wrong, and she makes a brand of it
+# Drones|gag|Quahog looked safer before things started to fly.
+15x6|Peter goes after a bat with an armed one
+15x11|A hawk takes Peter's new one to the wrong yard
+17x3|Stewie has one pointed at Lois when he makes a friend
+21x2|A swarm of delivery drones rescues the family
+21x18|A stunt influencer hangs Brian from one over the ocean
+# Auctions|gag|Somebody should take away Peter's paddle.
+2x1|Peter bids $100 million that he does not have
+10x20|Brian poses as a rich buyer to find Meg
+15x14|The guys lose a castle to the mayor's group
+21x7|Peter and Lois win a weekend in Vermont
+23x14|Lois outbids Bonnie for a romantic trip
+23x16|Peter offers himself for sale
+24x12|Peter swallows the prize item before anyone can buy it
+# Hurricanes|theme|Rhode Island gets more than its share.
+3x4|One spares the Clam, and then the bar burns down anyway
+4x12|Peter sails straight into one for better fishing
+10x2|The family is stuck at home while Brian tries mushrooms
+18x19|The Griffins read the Bible in a motel, and Brian is chained up at home
+# Floods|gag|Check who touched the plumbing last.
+6x7|Meg is sent into the sunken kitchen for a beer
+14x14|Peter drinks from a hydrant and soaks the library
+17x14|Peter sets off the brewery's fire alarm
+20x7|Peter unclogs a toilet with a pitching machine
+21x16|A parrot will not flush
+22x4|A clogged shower nearly drowns Stewie and Brian
+# Balloons and blimps|gag|Anything full of gas suits this show.
+1x1|Peter dumps welfare money from one over the Super Bowl
+3x20|Stewie and Brian borrow a hot-air balloon and land by the Pope
+12x1|Brian and Stewie hunt for treasure from the air
+12x2|Peter's little twin floats off under an orange one
+17x9|Peter attacks a giant beer mascot at a parade
+# Hypnosis|gag|It works, just not the way anybody wanted.
+3x2|Stewie tries it on a whole television audience
+21x4|Peter now responds to the theme from Extra
 `;
