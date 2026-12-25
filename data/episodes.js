@@ -460,5 +460,7 @@ const EPISODES = [
 [24,12,"Lower G.I. Joe","2026-04-26","Damien Fahey",""],
 [24,13,"Friend's Best Man","2026-05-03","Polina Diaz",""],
 [24,14,"Let the Goodtimes Walk","2026-05-10","Matt McElaney",""],
-[24,15,"High School History","2026-05-17","Patrick Meighan",""]
+[24,15,"High School History","2026-05-17","Patrick Meighan",""],
+[25,0,"Happy Hell-o-ween","2026-10-05","Travis Bowe",""],
+[25,0,"The Peter Clause","2026-11-30","Artie Johann",""]
 ];
