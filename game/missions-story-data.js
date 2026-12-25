@@ -166,7 +166,7 @@ export const STORY = [
   { id: 'st-dollar', chapter: 7, ep: '16x4', still: 330915, type: 'follow', title: 'Follow the Money', skip: ['Follow the Money', 'Money'], start: 'park',
     brief: 'One dollar bill, worth a fortune, and it keeps changing hands. Follow the van you believe in and check the places where it might have been spent.',
     steps: ['Follow the right van until the meter fills', 'Then try the burger place and the coffee shop', '3 of 4 passes'],
-    rounds: [{ mode: 'follow', level: 3 }, gate('burger'), stop('coffee'), stop('clam')], need: 3, time: 150, gold: 100, silver: 120, reward: 150,
+    rounds: [{ mode: 'follow', level: 3 }, gate('burger'), stop('coffee'), stop('clam')], need: 3, time: 165, gold: 100, silver: 120, reward: 150,
     truth: 'Carter gives Chris a misprinted dollar worth a fortune. It slips away, and they chase it all over Quahog.' },
 
   // ---- Season 17 and on ----
