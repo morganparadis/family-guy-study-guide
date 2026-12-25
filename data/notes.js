@@ -2265,6 +2265,9 @@ const NOTES_RAW = String.raw`
 5|8|L|Behind the scenes|Guest voices at the junior prom|Drew Barrymore, Garrett Morris, Tamera Mowry, Lisa Wilhoit, Natasha Melnick, and Kerrigan Mahan are among the guests.
 5|8|L|Behind the scenes|MacFarlane's salute to a favorite film|Meg's treatment of the captive Brian in the hotel restages "The King of Comedy," which MacFarlane counts among his favorite movies.
 5|8|L|Hidden details|Police Academy music and logo|Both the academy's emblem and the music that plays as Peter, Quagmire, and Cleveland arrive for training imitate the "Police Academy" films.
+5|8|R|People|Garrett Morris|He shouts Brian's breakup speech at Meg, just as he used to shout the news on Saturday Night Live.
+5|8|R|Places|Cartagena|Mayor West sends the police force to this Colombian city to look for a character from a movie.
+5|8|R|People|Isaac Newton|Peter calls Lois by the scientist's name when she fails to recognize that he is riding a giraffe.
 5|9|R|Sports|Winter X Games|The Aspen skiing story first aired on the weekend that the eleventh edition of this event was held in the same Colorado town.
 5|9|R|TV|Yu-Gi-Oh!|A database lists this cartoon among the favorite shows of Stanford, the man who has Rupert.
 5|9|R|TV|Cold Case|The search for Rupert's buyer reveals that he is a viewer of this crime drama.
@@ -5361,6 +5364,8 @@ const NOTES_RAW = String.raw`
 12|21|L|Behind the scenes|A finale that still won its block|The season ended with 3.88 million viewers, the lowest of the season, yet the episode was the most-watched on Fox's animation block that night.
 7|2|L|Behind the scenes|A writer plays Jesus|Jesus is voiced by staff writer Alec Sulkin, not by one of the visiting celebrities.
 7|3|L|Behind the scenes|A sound editing nomination|Bob Newlan's team was up for a Golden Reel Award for the episode's sound editing. The prize went to Star Wars: The Clone Wars.
+7|3|R|People|Adolf Hitler|Stewie dresses up as him to steal uranium, then has to act as his reflection when the real one appears.
+7|3|R|People|"Mean" Joe Greene|The former football star is the unlikely person who hands over the uranium in 1939 Berlin.
 7|4|L|Behind the scenes|Popular with viewers, not with critics|Almost 10 million people watched, more than for any other episode of season 7. Reviewers were far less happy, and IGN's Ahsan Haque ranked it among the show's weakest in years.
 7|4|L|Banned, cut, and changed|Two different last lines|On television, the closing exchange has Cleveland mention his spinoff. The DVD ends with Quagmire swearing in frustration instead.
 7|4|L|Behind the scenes|Carl is in the cast|Joe Flaherty and Jacob Pressman have small parts, while H. Jon Benjamin returns as Carl, the convenience store clerk.
@@ -5388,6 +5393,13 @@ const NOTES_RAW = String.raw`
 7|13|L|Behind the scenes|A watchdog's weekly pick|The Parents Television Council named this the worst show of its week, but in August 2009, when it was a rerun.
 7|15|L|Behind the scenes|Two Jaws stars, one parody|Richard Dreyfuss and Roy Scheider, who hunted the shark together in Jaws, play grown-up versions of the boys in the Stand by Me story.
 7|15|L|Behind the scenes|The smallest audience of season 7|About 6.4 million people watched, the season's lowest count. It still beat The Simpsons, American Dad!, and King of the Hill that night.
+7|15|R|People|River Phoenix|Quag becomes a Hollywood actor and dies young, which echoes the life of the star who first played Chris Chambers.
+7|15|R|TV|Magnum, P.I.|The Misery story leaves its writer's fate open and finishes with credits in the style of this Hawaii detective show.
+7|15|R|People|David Cassidy|A cheeky poster of the 1970s singer covers the hole that Andy has dug through his cell wall.
+7|15|R|Movies|Star Wars|Andy says that he wants a rock hammer so he can carve figures from these films, and the warden decides to sell them.
+7|15|R|Brands & games|Walmart|Andy warns Red that the hayfield with the buried box may have turned into one of these stores by now. If so, Red should pick up some cheap pants.
+7|15|R|People|Roy Scheider|He is the older voice inside Joey's head, and he starts chatting with Richard Dreyfuss until the boys put a stop to it.
+7|15|R|Places|Zihuatanejo|Andy waits for Red on a beach in this Mexican town, but Red cannot remember the name and never comes.
 8|1|L|Behind the scenes|An Emmy for the storyboards|Director Greg Colton won a 2010 Primetime Emmy for individual achievement in animation, for storyboarding this episode.
 8|1|L|Behind the scenes|The only audience above 10 million|About 10.1 million people watched the season 8 premiere, more than for The Simpsons that night. No later episode that season reached 10 million.
 8|1|L|Behind the scenes|Rated the best of them all|Tom Eames of Digital Spy put this first on a list of the best Family Guy episodes.
@@ -5432,6 +5444,16 @@ const NOTES_RAW = String.raw`
 10|2|L|Behind the scenes|A leftover from the run before|Its code, 8ACX20, shows that it was made with season 9. "Screams of Silence" and "Amish Guy" came from the same earlier batch.
 10|4|L|Behind the scenes|How the news got out|Ryan Reynolds's guest role was announced to television critics at their summer press tour in 2011.
 10|5|L|Behind the scenes|The September 11 jokes drew notice|Writers at Time and Deadline questioned whether the show had gone too far with its altered version of the attacks.
+10|5|R|People|George W. Bush|Without the September 11 attacks to run on, he loses in 2004, goes home to Texas, and brings back the Confederacy.
+10|5|R|People|John Kerry|In the timeline that Brian changes, he beats George W. Bush and becomes president.
+10|5|R|People|Matthew McConaughey|The cutaway of the future is only Peter in an empty white space, saying that he does not like this actor.
+10|5|R|Books & stage|Horton Hears a Who!|One of Stewie's old Japanese children's books is a very bleak take on this Dr. Seuss story.
+10|5|R|Books & stage|The Little Engine That Could|Stewie also owns a Japanese version of this tale in which the train had better make it or be ashamed.
+10|5|R|People|Ryan Seacrest|Brian signs off with the TV host's catchphrase while he is fighting the hijackers.
+10|5|R|Sports|Super Bowl XXXIII|With weak batteries, Stewie and Brian get only as far as this game, where they pocket some of the welfare cash that Peter drops from the blimp.
+10|5|R|Brands & games|Kool-Aid|Stewie and Brian hold up the Kool-Aid Man, so he misses his cue in court and smashes to pieces.
+10|5|R|Brands & games|Eddie Bauer|Stewie proves who he is to his 1999 self by bringing up a private secret about this clothing company's catalog.
+10|5|R|People|Saddam Hussein|Stewie worries that a changed past might have made the Iraqi dictator president.
 10|7|R|Music|Highway to Hell|Peter picks this AC/DC song when he tries to introduce young Ezekiel to rock music.
 10|9|L|Behind the scenes|Used as a stand-in a year later|When "Jesus, Mary and Joseph!" was pulled in December 2012, Fox filled the hole with a repeat of this episode.
 10|10|L|Behind the scenes|Tom Devanney and Joseph Lee's episode|Tom Devanney wrote it and Joseph Lee directed it. The production code is 9ACX03.
@@ -13549,6 +13571,7 @@ const NOTES_RAW = String.raw`
 8|19|L|Small facts|Escape by pencil|To get a guard to open their cell, Peter jabs Cleveland with a pencil.
 8|19|L|Small facts|A candle destroys the headquarters|Peter tosses a candle at a curtain on his way out, and the joke writers' castle goes up in a fireball.
 8|19|L|Small facts|Getaway by handcart|Sal the bellhop does not want to name his source, so he flees through Washington on a handcart and loses the guys.
+8|19|R|Brands & games|March of Dimes|Peter passes up the chance to run this charity's announcement and shows an ape scratching itself instead.
 9|9|R|People|Mary Magdalene|Lois likens herself to this biblical figure when she stands up in church to answer for her old film.
 9|9|L|Small facts|Quest for Fur|This is the title of the adult film that Lois made in college and that Joyce puts on the news.
 9|9|L|Small facts|Joyce's long grudge|Joyce exposes Lois to settle a score from high school, where Lois had once pulled a prank on her.
@@ -14176,6 +14199,7 @@ const NOTES_RAW = String.raw`
 9|11|L|Small facts|Jesse to the rescue|Herbert walks right past the basement window. It is his old dog, Jesse, who notices the prisoners.
 9|11|L|Small facts|A uniform under the sweater vest|When Herbert arrives dressed for battle, Franz strips off his cozy clothes and shows that he has been wearing his own uniform beneath them.
 9|11|L|Small facts|The slowest fight in Quahog|Herbert and Franz have to stop their duel for naps and medication. At one point, Franz cannot get up from the couch.
+9|11|R|History & news|Geneva Convention|Herbert explains that Franz's prison camp ignored the wartime rules for the treatment of prisoners.
 10|11|L|Small facts|Brian is slow to notice|Brian asks Kate out at the bar right away and discovers only afterward that she cannot see.
 10|11|L|Small facts|Stewie suspects a guide dog plot|Stewie's theory is that Kate is only dating Brian to get herself a free seeing-eye dog.
 10|11|L|Small facts|Respect is Brian's excuse|Brian avoids getting intimate with Kate while he is hiding that he is a dog. He tells her that he is being a gentleman.
@@ -14635,6 +14659,8 @@ const NOTES_RAW = String.raw`
 13|6|L|Small facts|Jesus claims it was a lesson|Once his plan with Lois falls through, Jesus congratulates the Griffins on resisting temptation, as if teaching them had been his goal all along.
 13|6|L|Behind the scenes|The man on the raft|Executive producer Steve Callaghan voices a character listed only as "Guy on Raft."
 14|9|L|Small facts|Not a dry eye in court|Cleveland Jr.'s testimony has the whole courtroom crying. Then Carter's lawyer gets up and starts taking him apart.
+14|9|R|People|Chris Brown|Carter's lawyer tries to make Cleveland Jr. look guilty because he has the same last name as this singer.
+14|9|R|People|Jay-Z|The lawyer uses the rapper's words in court as if they were evidence against Cleveland Jr.
 14|15|L|Small facts|Dinner at Glenn Close's|One of Stewie's recurring dreams is a dinner party with Glenn Close as host. Brian gets to chat with her there while Stewie is still on his way.
 14|15|L|Small facts|The nightmares start at preschool|The monster first finds Stewie in a dream about his preschool. After that, it follows him from one dream to the next.
 14|15|L|Small facts|Staying awake does not work|Stewie vows never to sleep again, but he soon nods off. He dreams that he is drowning and that the monster has caught him.
@@ -14895,6 +14921,8 @@ const NOTES_RAW = String.raw`
 5|5|L|Small facts|Lois does the typing|Peter's boss, Angela, threatens to fire him for falling behind. Lois goes to the brewery and types for him until his hand gets better.
 5|5|L|Small facts|Last call is only a suggestion|When the Clam closes for the night, Peter and his friends are not finished drinking, so they carry on at the brewery where he works.
 5|5|L|Small facts|Stewie arranges the dinner|Brian tries to keep Jillian away from his family. Stewie fools her into coming over for dinner, and Lois teases Brian about dating someone so dim.
+5|5|R|Brands & games|Matchbox|Stewie can think of only one thing a grown man might do with Jillian's chest, which is to drive these toy cars over it.
+5|5|R|People|Adolf Hitler|Jillian has just heard of him from a TV program and thinks that somebody ought to stop him.
 12|21|L|Small facts|Smarter brothers are worse|Stewie's older brothers in his British life pick on him, and he cannot outwit them as easily as he does the Griffins.
 12|21|L|Small facts|Raised by the help|Stewie's wealthy new parents leave him with the household staff. That is when he starts to miss the family he erased.
 12|21|L|Time travel and other universes|A rough second draft|The time machine that Stewie builds in Britain is a crude one made from what he can find in the lab, and he is nearly caught before he can use it.
@@ -15259,6 +15287,13 @@ const NOTES_RAW = String.raw`
 4|27|L|Behind the scenes|Viener's second script|John Viener's first script, "Perfect Castaway," had aired the previous September.
 4|27|L|Behind the scenes|Moncrief goes solo|Zac Moncrief had shared the directing on "Peter's Got Woods" and "Brian Sings and Swings." This time the credit was his alone.
 4|27|L|Behind the scenes|Khary Payton lends a hand|Khary Payton is one of the supporting voices, as is Chris Sheridan, one of the show's writers.
+4|27|R|Movies|The Money Pit|After running down The Godfather, Peter sticks up for this Tom Hanks house-repair comedy as the panic room fills with water.
+4|27|R|People|Al Cowlings|He helps Nate Griffin and his family get away from the plantation, a nod to the friend at the wheel in O.J. Simpson's famous car chase.
+4|27|R|People|Laura Bush|The first lady's name is one piece of the very long name given to Lois's plantation-era relative.
+4|27|R|People|Lynne Cheney|The name of the vice president's wife is also packed into what Lois's plantation-era relative is called.
+4|27|R|People|Adolf Hitler|Peter's great-uncle, Peter Hitler, lends a hand with the dictator's Munich speech and gets on his nerves the whole time.
+4|27|R|Books & stage|Book of Exodus|One of Peter's tall tales puts a Griffin in the place of Moses, leading the Israelites out and handing over the Ten Commandments.
+4|27|R|History & news|Big Bang|Peter starts his family history as far back as anyone can, with the birth of the universe.
 4|28|L|Behind the scenes|A rare movie from Fox|This was 20th Century Fox's first animated feature made just for video since "Bartok the Magnificent" in 1999.
 4|28|L|Behind the scenes|$41 million in two weeks|Fans spent more than $41 million on the movie in its first two weeks on sale, which made it one of 2005's top video premieres.
 4|29|L|Behind the scenes|Lion-O and Cheetara return|Larry Kenney and Lynne Lipton, from the original "ThunderCats," voice their characters again.
@@ -15314,7 +15349,10 @@ const NOTES_RAW = String.raw`
 6|11|L|Callbacks across seasons|Dylan stays away for years|Brian's son does not show up again until "Brian's a Bad Father," where he is a teenage TV star.
 6|11|L|Behind the scenes|Smaller parts in the family drama|Chace Crawford is Paul, Erinn Hayes is the mother Brian tries to impress, and Max Burkholder is a child at the magic show.
 6|12|L|Behind the scenes|A season cut short|Because of the 2007-2008 writers' strike, this finale closed season 6 after only 12 episodes.
+6|12|R|Brands & games|Snapple|Peter's parrot repeats what it heard in the car and asks for an empty bottle of this drink, for an unpleasant reason.
 4|20|L|Behind the scenes|Everybody looked up "Shipoopi"|The Television Academy reports that the song's odd title was the most searched word online the day after this aired.
+4|20|R|People|Carol Channing|The Broadway star gets up after every punch until Mike Tyson is too tired to go on, and Brian loses his bet.
+4|20|R|People|Bob Costas|The sportscaster plays himself and interviews Peter and Tom Brady.
 4|1|L|Behind the scenes|An album arrived first|"Family Guy: Live in Vegas" went on sale on April 26, 2005, five days before this comeback. Walter Murphy and his orchestra played on it, and it was nominated for a Grammy for comedy.
 4|2|L|Behind the scenes|Hugh Laurie drops in again|Hugh Laurie is heard here as a TV presenter. He had already played a pub customer in "One If by Clam, Two If by Sea."
 4|23|L|Behind the scenes|Kermit has Fred's voice|Frank Welker plays the frog that Brian meets as his secret source. Welker is also the longtime voice of Fred on "Scooby-Doo."
@@ -15323,6 +15361,8 @@ const NOTES_RAW = String.raw`
 5|10|L|Behind the scenes|The drinking song was up for an Emmy|"My Drunken Irish Dad" was nominated in 2007 for the Emmy for original music and lyrics.
 5|10|L|Behind the scenes|High on MacFarlane's list|Seth MacFarlane has named this as one of his favorites, along with "PTV" and "Road to Rhode Island."
 6|5|L|Behind the scenes|Side by side in the top ten|BBC Three once ranked its ten best Family Guy episodes. "Stewie Kills Lois" came eighth and this one ninth.
+6|5|R|Books & stage|The Mikado|On the DVD, Stewie sings his own version of the "little list" song from this Gilbert and Sullivan operetta.
+6|5|R|People|Dennis Miller|Tom Tucker borrows this comedian's Weekend Update sign-off and scribbles on his papers as he does it.
 2|13|L|Behind the scenes|First among their adventures|IGN once put this at the top of its list of Stewie and Brian's adventures.
 25|0|R|People|Kieran Culkin|The "Succession" star guest-voices the Devil, who is worn out by his own job.
 25|0|R|Movies|Lady Mobster|An ad for this 1988 TV movie plays in Hell, where having to watch it counts as a punishment.
