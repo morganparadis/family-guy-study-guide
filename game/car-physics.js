@@ -256,7 +256,7 @@ export const makePhysics = ({ heightAt, surfaceAt, solids, spawn, spec, lane }) 
     // --- grip ---
     const gripGoal = hb ? P.slideGrip : dr && (Math.abs(want) > 0.15 || s.drifting) ? Math.min(0.62, P.slideGrip * 1.2) : (s.drifting && thr > 0.3 && Math.abs(want) > 0.3 ? P.powerGrip : 1);
     gripF += clamp(gripGoal - gripF, -9 * dt, 3.2 * dt);
-    let grip = P.grip * sfGrip * gripF * trac;
+    let grip = P.grip * sfGrip * gripF * trac * (s.weather || 1); // rain and snow: sky.js
     if (Math.abs(slip) > 0.9) grip *= 1 + 3 * (Math.abs(slip) - 0.9);
     s.gripNow = sfGrip * gripF;
 

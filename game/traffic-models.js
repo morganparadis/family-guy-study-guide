@@ -131,10 +131,11 @@ export const buildTrafficModels = ctx => {
 
   // One shared material. The shader swaps in each car's own paint and lights its lamps.
   const material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .36, metalness: .22, envMap: ctx.look?.env || null, envMapIntensity: .9 });
-  material.onBeforeCompile = sh => {
+  material.name = 'traffic'; material.onBeforeCompile = sh => {
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float part;\nattribute vec3 aPaint;\nattribute vec3 aLamp;\nvarying float vGlow;\nvarying float vGlass;')
       .replace('#include <color_vertex>', 'vColor = part > .5 && part < 1.5 ? color * aPaint : color;\nvGlow = part < 1.5 ? 0. : part < 2.5 ? .22 + aLamp.x * 1.7 : part < 3.5 ? aLamp.y * 2.2 : part < 4.5 ? aLamp.z * 2.2 : part < 5.5 ? .55 : 0.;\nvGlass = part > 5.5 ? 1. : 0.;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vGlow;\nvarying float vGlass;').replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, .8, vGlass);').replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\nmetalnessFactor *= 1. - vGlass;').replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += vColor * vGlow;');
+    ctx.look?.air?.U.patch.call(material, sh);
   };
   material.customProgramCacheKey = () => 'traffic-cars-2';
 

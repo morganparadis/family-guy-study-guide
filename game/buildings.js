@@ -10,6 +10,7 @@ import { makeHouses } from './buildings-houses.js';
 import { makePlaces, makeAtlas } from './buildings-places.js';
 import { makeSheet, makeFigures, makeTags, AWNINGS, YARD, yardCell } from './buildings-signs.js';
 import { NAMES } from './buildings-names.js';
+import { december, xmasMaterial } from './sky-xmas.js';
 import { makeLandmarks, makeBoards, landmarkSize, landmarkSlugs } from './buildings-landmarks.js';
 export { landmarkSize, landmarkSlugs }; // the lot size each named place needs
 
@@ -49,7 +50,7 @@ export const buildTown = ctx => {
     garage: own('garage', white), path: own('concrete', white, { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), glass: look.mat('glass'), windowLit: look.mat('windowLit'), fence: own('fence', white) };
   for (let i = 0; i < 4; i++) mats['window' + i] = look.mat('window', { variant: i });
   // the far form of a building is one plain mesh: each material is stood in for by its own average color
-  mats.far = plain; const tints = new Map(), SKIP = /^(path|glass|decal|signs|awning\d|rail|boards)$/;
+  mats.far = plain; const tints = new Map(), SKIP = /^(path|glass|xmas|decal|signs|awning\d|rail|boards)$/;
   const farTint = m => { let t = tints.get(m); if (t !== undefined) return t; t = null;
     if (!SKIP.test(m)) { const mat = mats[m] || plain, c = mat.color || { r: 1, g: 1, b: 1 }; t = [c.r, c.g, c.b]; const img = mat.map?.image;
       if (img && img.width) try { const cv = document.createElement('canvas'); cv.width = cv.height = 8; const g = cv.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0, 8, 8); const d = g.getImageData(0, 0, 8, 8).data, lin = v => Math.pow(v / 255, 2.2); let r = 0, gr = 0, b = 0; for (let i = 0; i < d.length; i += 4) { r += lin(d[i]); gr += lin(d[i + 1]); b += lin(d[i + 2]); } t = [t[0] * r / 64, t[1] * gr / 64, t[2] * b / 64]; } catch (e) { /* keep the plain color */ } }
@@ -59,6 +60,7 @@ export const buildTown = ctx => {
   mats.decal = plain.clone(); mats.decal.vertexColors = false; mats.decal.map = atlas.tex; mats.decal.name = 'town-decal';
   mats.signs = plain.clone(); mats.signs.vertexColors = false; mats.signs.map = sheet.tex; mats.signs.name = 'town-signs';
   for (const m of [mats.decal, mats.signs]) { m.polygonOffset = true; m.polygonOffsetFactor = -1; m.polygonOffsetUnits = -6; } // pictures laid on a wall always win against the wall
+  if (december) mats.xmas = xmasMaterial(THREE, look.air.U);
   mats.rail = plain.clone(); Object.assign(mats.rail, { map: atlas.railTex, alphaTest: .5, side: THREE.DoubleSide, shadowSide: THREE.DoubleSide, name: 'town-rail' });
 
   // landmarks and their sign sheet are only set up when the map has a lot for one
@@ -137,7 +139,7 @@ export const buildTown = ctx => {
   const one = (i, full) => { // the building on lot i, in its far or full form
     const l = lots[i], r = random(hash(l) + 17), side = l.drive?.side ?? (r() < .5 ? -1 : 1), b = l.block, L = b.lv[full], before = k.tris();
     k.setChunk(b.key + (full ? 'n' : 'f'), full ? (l.x - b.i * CH > CH / 2 ? 1 : 0) + (l.z - b.j * CH > CH / 2 ? 2 : 0) : 0); // the full form's biggest mesh is cut in four, so less of it is drawn when only part is in view
-    k.setFar(!full, farTint); k.peak(true); walls = b.solid ? null : b.walls; again = !!l.built; turn = 0;
+    k.setFar(!full, farTint); k.peak(true); walls = b.solid ? null : b.walls; again = !!l.built; turn = 0; S.xmas = december && full ? [1, 2, 3, 4, 1, 2, 0][own1(l, 'xmas', 7)] : 0;
     try { k.at(l.x, 0, l.z, l.rot || 0, () => { if (l.slug && !HOME[l.slug] && l.kind !== 'house') landmark(l, r, side, i); else if (l.kind === 'shop') shop(l, r, side, i); else house(l, r, side, i); }); }
     catch (e) { console.warn('buildings: lot', i, l.slug || l.kind, e); }
     const n = k.tris() - before; if (full) { l.tris = n; l.top = k.peak(); if (l.slug) lift?.(l); } l.built = true; L.tris += n; stats.triangles += n; stats.built[full]++; walls = null;

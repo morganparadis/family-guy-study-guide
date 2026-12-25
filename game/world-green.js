@@ -146,7 +146,7 @@ export const makeGreen = (ctx, net, CH = 192, OUT = 176) => {
       for (const [ax, az, bx, bz] of per) { const L = Math.hypot(bx - ax, bz - az), n = Math.round(L / 12); for (let i = 0; i < n; i++) { if (wet(ax + (bx - ax) * (i + .5) / n, az + (bz - az) * (i + .5) / n) > .5) continue; const p = [i / n, (i + 1) / n].map(t => { const x = ax + (bx - ax) * t, z = az + (bz - az) * t; return [x, base(x, z) - 1, z, (run + L * t) / 46]; });
         for (const [w, top] of [[p[0], 0], [p[1], 0], [p[1], 1], [p[0], 0], [p[1], 1], [p[0], 1]]) { k.pos.push(w[0], w[1] + top * h, w[2]); k.nor.push(0, 1, 0); k.uv.push(w[3], top * .98 + .01); k.col.push(tone, tone, tone); } } run += L; } };
     wall(EDGE + 66, 15, 1); wall(EDGE + 104, 24, .8);
-    const m = new THREE.Mesh(geo(k), new THREE.MeshLambertMaterial({ map: tex, alphaTest: .5, vertexColors: true })); m.name = 'treeline'; group.add(m); tris += k.pos.length / 9;
+    const m = new THREE.Mesh(geo(k), new THREE.MeshLambertMaterial({ map: tex, alphaTest: .5, vertexColors: true })); m.name = m.material.name = 'treeline'; group.add(m); tris += k.pos.length / 9;
     // hills: three rings climbing away from the last ground square
     const hk = kit(), N = Math.max(120, Math.round((B.x1 - B.x0 + B.z1 - B.z0) / 22)), R = [[OUT - 14, 0, 0], [OUT + 80, 26, .5], [OUT + 230, 62, 1], [OUT + 420, 20, 1]], cx = (B.x0 + B.x1) / 2, cz = (B.z0 + B.z1) / 2, hx = (B.x1 - B.x0) / 2, hz = (B.z1 - B.z0) / 2;
     const at = (i, j) => { const t = i / N * 6.2832, c = Math.cos(t), s = Math.sin(t), [grow, h, vary] = R[j], e = 4, rad = Math.pow(Math.pow(Math.abs(c) / (hx + grow), e) + Math.pow(Math.abs(s) / (hz + grow), e), -1 / e); // a rounded box

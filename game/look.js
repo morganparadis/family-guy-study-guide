@@ -10,6 +10,8 @@
 //     and its shadows are a pixel or two wide, so it is switched off here.
 import { makePainters } from './look-tex.js';
 import { makeHud } from './look-hud.js';
+import { patchMaterials } from './sky-shade.js';
+import { skyShader } from './sky-dome.js';
 
 const SKY = { top: '#1f6fe0', mid: '#55a8f2', horizon: '#cfeafb', haze: '#c4e3f6' };
 // Quality steps, best first. Slow frames move down a step; a long smooth spell tries one step back up.
@@ -38,7 +40,7 @@ const SMALL = /^town-trim$/; // meshes by name whose shadows are too thin to see
 const GROUND = { grass: [.26, .2], asphalt: [.12, .06, 1], dirt: [.16, .12], sidewalk: [.08, .04], concrete: [.08, .04] }; // [slow drift, meter-scale mottling, repair patches] // how strongly tone drifts across the world
 
 export const makeLook = ctx => {
-  const { THREE, scene } = ctx, host = ctx.el || document.body, random = ctx.random || (s => () => (s = (s * 16807 + 11) % 2147483647) / 2147483647);
+  const { THREE, scene } = ctx, U = patchMaterials(THREE), host = ctx.el || document.body, random = ctx.random || (s => () => (s = (s * 16807 + 11) % 2147483647) / 2147483647);
   const motion = matchMedia('(prefers-reduced-motion: reduce)'), reduced = () => motion.matches, coarse = matchMedia('(pointer: coarse)').matches;
 
   // ---- renderer ----
@@ -87,24 +89,7 @@ export const makeLook = ctx => {
     return cv;
   };
   const cloudTex = new THREE.CanvasTexture(cloudCanvas()); cloudTex.wrapS = cloudTex.wrapT = THREE.RepeatWrapping; cloudTex.anisotropy = maxAniso; cloudTex.premultiplyAlpha = true;
-  const skyMat = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, depthTest: false, fog: false,
-    uniforms: { top: { value: new THREE.Color(SKY.top) }, mid: { value: new THREE.Color(SKY.mid) }, low: { value: new THREE.Color(SKY.horizon) }, sunDir: { value: sunDir }, clouds: { value: cloudTex }, drift: { value: new THREE.Vector2() } },
-    vertexShader: 'varying vec3 vDir; void main(){ vDir = position; gl_Position = (projectionMatrix * vec4(mat3(viewMatrix) * position, 1.)).xyww; }',
-    fragmentShader: `uniform vec3 top, mid, low, sunDir; uniform sampler2D clouds; uniform vec2 drift; varying vec3 vDir;
-      vec3 lin(vec3 c){ return pow(c, vec3(2.2)); }
-      void main(){ vec3 d = normalize(vDir); float h = max(d.y, 0.);
-        vec3 c = mix(low, mid, smoothstep(0., .2, h)); c = mix(c, top, smoothstep(.12, .85, h));
-        float s = max(dot(d, sunDir), 0.); c += vec3(1., .82, .5) * pow(s, 10.) * .16;
-        vec2 uv = d.xz / (h * .55 + .2); // a gently domed layer: smaller overhead, fuller toward the horizon
-        vec4 far = texture2D(clouds, uv.yx * .47 + drift * .6 + .37), near = texture2D(clouds, uv * .3 + drift);
-        float fade = smoothstep(.015, .16, d.y);
-        c = mix(c, mix(lin(far.rgb / max(far.a, .004)), low, .3), far.a * fade * .8 * smoothstep(.6, .15, h));
-        c = mix(c, lin(near.rgb / max(near.a, .004)), near.a * fade * mix(1., .85, smoothstep(.45, .95, h)));
-        c += vec3(1., .95, .75) * (smoothstep(.9988, .9993, s) + pow(s, 500.) * .6);
-        gl_FragColor = vec4(c, 1.);
-        #include <tonemapping_fragment>
-        #include <colorspace_fragment>
-      }` });
+  const skyMat = skyShader(THREE, SKY, sunDir.clone(), cloudTex);
   const sky = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 16), skyMat); sky.frustumCulled = false; sky.renderOrder = -1e4; sky.name = 'sky'; sky.matrixAutoUpdate = false; scene.add(sky);
 
   // ---- a small painted surrounding for shiny paint, chrome, and glass to mirror ----
@@ -140,8 +125,7 @@ export const makeLook = ctx => {
 
   // Ground materials drift in tone across the world and mix in a larger copy of themselves, so no tile pattern shows.
   const drift = (m, [amt, fine, patches]) => { m.onBeforeCompile = s => {
-    s.vertexShader = 'varying vec2 vWxz;\n' + s.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vec4 wq = vec4(transformed, 1.);\n #ifdef USE_INSTANCING\n wq = instanceMatrix * wq;\n #endif\n vWxz = (modelMatrix * wq).xz;');
-    s.fragmentShader = `varying vec2 vWxz;
+    s.fragmentShader = `#define vWxz vSk.xz
       float h21(vec2 p){ p = fract(p * vec2(.1031, .1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }
       float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h21(i), h21(i + vec2(1, 0)), f.x), mix(h21(i + vec2(0, 1)), h21(i + vec2(1, 1)), f.x), f.y); }
       ` + s.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
@@ -155,7 +139,7 @@ export const makeLook = ctx => {
         ${patches ? `vec2 pc = vWxz / vec2(3.1, 2.3), ci = floor(pc), cf = fract(pc); float ph = h21(ci + 5.), pw = .18 + .3 * h21(ci + 9.), pd = .2 + .28 * h21(ci + 2.);
         vec2 pe = smoothstep(vec2(pw, pd), vec2(pw, pd) - .012, abs(cf - .5)); float pin = pe.x * pe.y * step(.8, ph);
         vec2 pe2 = smoothstep(vec2(pw, pd) - .03, vec2(pw, pd) - .045, abs(cf - .5)); float rim = pin * (1. - pe2.x * pe2.y);
-        diffuseColor.rgb *= 1. - pin * (ph > .93 ? -.1 : .17) - rim * .2;` : ''} }`); };
+        diffuseColor.rgb *= 1. - pin * (ph > .93 ? -.1 : .17) - rim * .2;` : ''} }`); U.patch.call(m, s); }; // the snow, wet, and night part comes last, and brings vSk, the place in the world
     m.customProgramCacheKey = () => 'drift' + amt + '|' + fine + '|' + patches;
     const plain = m.clone; m.clone = function () { const c = plain.call(this); drift(c, [amt, fine, patches]); return c; }; }; // copies keep the effect
 
@@ -167,6 +151,7 @@ export const makeLook = ctx => {
     else if (k.std) m = new THREE.MeshStandardMaterial({ ...base, roughness: k.roughness, metalness: k.metalness, envMap: env, envMapIntensity: k.env, transparent: !!k.transparent, opacity: k.opacity ?? 1 });
     else m = new THREE.MeshLambertMaterial(base);
     if (k.glow) { m.emissive = new THREE.Color('#ffffff'); m.emissiveMap = map; m.emissiveIntensity = k.glow; }
+    if (name === 'window') { m.emissive = new THREE.Color('#ffffff'); m.emissiveMap = baseTex('windowLit', o, wanted); map.wrapS = m.emissiveMap.wrapS = THREE.RepeatWrapping; } // shown only at night (sky-shade.js)
     if (k.alphaTest) { m.alphaTest = k.alphaTest; m.side = THREE.DoubleSide; m.shadowSide = THREE.DoubleSide; }
     if (o.side === 'double' || o.side === THREE.DoubleSide) m.side = THREE.DoubleSide;
     if (GROUND[name]) drift(m, GROUND[name]);
@@ -181,7 +166,7 @@ export const makeLook = ctx => {
 
   // ---- frame loop pieces ----
   const size = { w: 0, h: 0, ratio: 0 }, car = { x: 0, y: 0, z: 0, heading: 0, speed: 0 }, tmp = new THREE.Vector3(), right = new THREE.Vector3(), up = new THREE.Vector3();
-  right.crossVectors(new THREE.Vector3(0, 1, 0), sunDir).normalize(); up.crossVectors(sunDir, right).normalize();
+  const UP = new THREE.Vector3(0, 1, 0), aim = d => { sunDir.copy(d).normalize(); right.crossVectors(UP, sunDir).normalize(); up.crossVectors(sunDir, right).normalize(); }; aim(sunDir);
   let clock = 0, autoShadows = 0, scanT = 0, nearT = 0;
   // Things that cast a shadow only when the car is close. Each entry: [object, meters, meshes that cast].
   const nearList = [], seen = new WeakSet(), wp = new THREE.Vector3();
@@ -231,5 +216,5 @@ export const makeLook = ctx => {
   const START = software ? FLOOR : coarse ? (Math.min(innerWidth, innerHeight) < 600 ? 2 : 1) : (devicePixelRatio || 1) > 1.5 ? 1 : 0;
   quality.set(START);
   update(0, null);
-  return { renderer, sun, fill, sky, env, tex, mat, update, render, hud, quality, shadowNear, get reducedMotion() { return reduced(); }, names: Object.keys(P).concat(Object.keys(KIND).filter(n => !P[n])) };
+  return { renderer, sun, fill, sky, air: { U, dome: skyMat.uniforms, sunDir, aim }, env, tex, mat, update, render, hud, quality, shadowNear, get reducedMotion() { return reduced(); }, names: Object.keys(P).concat(Object.keys(KIND).filter(n => !P[n])) };
 };

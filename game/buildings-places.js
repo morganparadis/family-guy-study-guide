@@ -62,7 +62,7 @@ export const makePlaces = (k, p, atlas, sheet, figure) => {
       box('trim', a, 0, 0, b, .55, .1, tint(ac, .75), NZ); box('trim', a - .06, .55, 0, b + .06, .64, .16, tc, NZ);
       const uv = atlas.inside(th[2]), f = Math.min(1, (b - a) / 4.2), um = (uv[0] + uv[2]) / 2, hu = (uv[2] - uv[0]) / 2 * f; panel('decal', a, .64, b, hy, .03, null, [um - hu, uv[1], um + hu, uv[3]]); panel('glass', a, .64, b, hy, .07);
       for (const x of [a - .1, b]) box('trim', x, .64, 0, x + .1, hy, .11, tc, NZ | SIDES); const n = Math.round((b - a) / 1.6); for (let i = 1; i < n; i++) { const x = a + (b - a) * i / n; box('trim', x - .035, .64, .06, x + .035, hy, .1, tc, NZ | SIDES); } }
-    panel('door' + (o.i % 6), dx - dw / 2, 0, dx + dw / 2, 2.2, .03); for (const x of [dx - dw / 2 - .12, dx + dw / 2]) box('trim', x, 0, 0, x + .12, hy, .12, tc, NZ | SIDES);
+    panel('door' + (o.i % 6), dx - dw / 2, 0, dx + dw / 2, 2.2, .03); p.wreath(dx, 1.85, .13, .24); for (const x of [dx - dw / 2 - .12, dx + dw / 2]) box('trim', x, 0, 0, x + .12, hy, .12, tc, NZ | SIDES);
     panel('glass', dx - dw / 2, 2.28, dx + dw / 2, hy, .05); box('trim', dx - dw / 2, 2.2, 0, dx + dw / 2, 2.28, .1, tc, NZ); panel('decal', dx - .22, 1.35, dx + .22, 1.57, .045, null, atlas.open);
     box('trim', xa + .2, hy, 0, xb - .2, hy + .16, .14, tc, NZ); box('concrete', dx - dw / 2 - .15, -.3, 0, dx + dw / 2 + .15, 0, .35, '#b9b4aa', NZ | NY);
     const sw = Math.min(w - .8, o.signW || 4.4), sh = sw / 4, sy = o.signY ?? hy + .95;
@@ -99,7 +99,7 @@ export const makePlaces = (k, p, atlas, sheet, figure) => {
   const shop = (W, D, o) => { if (o.flats) return flats(W, D, o); const hw = W / 2, Q = S.P, t0 = THEMES[o.words[0]], P = S.P = { ...Q, wall: t0[3], alt: t0[3], shut: t0[0] }, two = W >= 15.5 && o.words.length > 1, r = S.r, units = two ? [[-hw, 0, 0], [0, hw, 1]] : [[-hw, hw, 0]], turn = j => (j ? -.5 : .5);
     if (o.style === 0) { // brick block, two floors, bracketed cornice
       const h = 7.3; body(-hw, hw, -D, 0, h + .7, { mat: 'brick', col: P.brick, fd: S.fd }); flatRoof(-hw + .01, hw - .01, -D + .01, -.01, h, .7, '#c9c5bb');
-      box('trim', -hw - .25, h - .15, -.3, hw + .25, h + .25, .3, P.trim, 0); box('trim', -hw - .12, h - .5, -.1, hw + .12, h - .15, .14, P.trim, PY); for (let x = -hw + .3; x < hw; x += .9) box('trim', x - .1, h - .45, .14, x + .1, h - .15, .28, P.trim, PY | NZ);
+      p.strand([-hw - .25, h + .1, .36], [hw + .25, h + .1, .36]); box('trim', -hw - .25, h - .15, -.3, hw + .25, h + .25, .3, P.trim, 0); box('trim', -hw - .12, h - .5, -.1, hw + .12, h - .15, .14, P.trim, PY); for (let x = -hw + .3; x < hw; x += .9) box('trim', x - .1, h - .45, .14, x + .1, h - .15, .28, P.trim, PY | NZ);
       box('concrete', -hw - .04, 3.25, 0, hw + .04, 3.5, .08, '#d8d2c4', NZ);
       front(0, () => { units.forEach(([a, b, j]) => { shopFront(a + .2, b - .2, { i: o.i + j, word: o.words[j], signY: 3.58, signW: 4.2, trim: P.trim }); const n = Math.max(2, Math.round((b - a) / 2.6)); for (let i = 0; i < n; i++) win(a + (b - a) * (i + .5) / n, 5.0, 1.05, 1.6, { head: true, trim: '#e3ddd0' });
           blade(two ? (j ? hw - .22 : -hw + .22) : -hw + .22, 4.85, o.words[j]); figure(o.words[j], (a + b) / 2, h + .8, -.9, 1.25, turn(j)); });
@@ -119,7 +119,7 @@ export const makePlaces = (k, p, atlas, sheet, figure) => {
     } else { // stucco block with a stepped front wall and a flat canopy
       const h = 4.5; body(-hw, hw, -D, 0, h + .5, { mat: 'stucco', col: P.alt, fd: S.fd }); flatRoof(-hw + .01, hw - .01, -D + .01, -.01, h, .5, '#d8d2c4');
       box('stucco', -hw * .62, h + .5, -.5, hw * .62, h + 1.15, .02, P.alt, NY); box('stucco', -hw * .3, h + 1.15, -.5, hw * .3, h + 1.6, .02, P.alt, NY);
-      const top = x => Math.abs(x) < hw * .3 ? h + 1.7 : Math.abs(x) < hw * .62 ? h + 1.25 : h + .6;
+      p.strand([-hw, h + .5, .13], [hw, h + .5, .13]); const top = x => Math.abs(x) < hw * .3 ? h + 1.7 : Math.abs(x) < hw * .62 ? h + 1.25 : h + .6;
       for (const [a, b, y] of [[-hw, hw, h + .5], [-hw * .62, hw * .62, h + 1.15], [-hw * .3, hw * .3, h + 1.6]]) box('trim', a - .06, y - .02, -.56, b + .06, y + .1, .08, t0[0], NY);
       front(0, () => units.forEach(([a, b, j]) => { const c = THEMES[o.words[j]][0]; box('trim', a - .02, 3.4, 0, b + .02, 3.56, .05, c, NZ); box('trim', a - .02, 0, 0, b + .02, .5, .05, tint(c, .7), NZ); if (j) box('stucco', a, .5, 0, b, 3.4, .03, THEMES[o.words[j]][3], NZ | SIDES);
         shopFront(a + .25, b - .25, { i: o.i + j, word: o.words[j], canopy: j === 0 ? r() < .6 : r() < .3, signY: 3.72, signW: two ? 4.2 : 4.8, trim: '#f4efe3' }); blade(two ? (j ? hw - .25 : -hw + .25) : -hw + .25, 3.75, o.words[j]); figure(o.words[j], (a + b) / 2, top((a + b) / 2), -.3, 1.2, turn(j)); }));

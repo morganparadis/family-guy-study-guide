@@ -16,7 +16,10 @@ export const makeParts = (k, atlas) => {
     const c = [0, 0, 0]; for (const p of pts) { c[0] += p[0] / n; c[1] += p[1] / n - t / 2; c[2] += p[2] / n; }
     for (let i = 0; i < n; i++) if (edges[i]) { const j = (i + 1) % n; polyO('trim', [low[i], low[j], pts[j], pts[i]], P.trim, c); }
   };
-  const gutter = (x0, x1, z, y, dir) => box('trim', x0, y - .17, z, x1, y - .03, z + dir * .16, S.P.gutter, dir > 0 ? NZ : PZ);
+  // December: a string of lights from a to b, hanging just under both, and a wreath (sky-xmas.js). S.xmas is 0 for none, or 1 to 4 for the kind.
+  const strand = (a, b) => { if (!S.xmas) return; const L = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]) * k.scale() / .42)), v = S.xmas - 1; poly('xmas', [[a[0], a[1] - .42, a[2]], [b[0], b[1] - .42, b[2]], b, a], null, [[0, v], [L, v], [L, v + .99], [0, v + .99]]); };
+  const wreath = (x, y, z, r = .3) => { if (S.xmas) panel('xmas', x - r, y - r, x + r, y + r, z, null, [0, 5, 1, 5.99]); };
+  const gutter = (x0, x1, z, y, dir) => { if (dir > 0) strand([x0, y, z + .2], [x1, y, z + .2]); box('trim', x0, y - .17, z, x1, y - .03, z + dir * .16, S.P.gutter, dir > 0 ? NZ : PZ); };
   const down = (x, zw, dir, yTop, ov) => {
     const c = S.P.gutter, zo = zw + dir * (ov + .08), zi = zw + dir * .08, gl = S.ground(x, zw + dir * .3), ye = yTop - Math.max(.25, ov * .7);
     beam('trim', [x, yTop, zo], [x, ye, zi], .1, c); box('trim', x - .05, gl + .14, zi - .05, x + .05, ye + .04, zi + .05, c, SIDES);
@@ -35,6 +38,7 @@ export const makeParts = (k, atlas) => {
     if (y > lo + .01) poly(wm, [[x0, lo, z1], [x1, lo, z1], [x1, y, z1], [x0, y, z1]], wc);
     if (yB > lo + .01) poly(wm, [[x1, lo, z0], [x0, lo, z0], [x0, yB, z0], [x1, yB, z0]], wc);
     if (o.cap !== false) box('shingles', a + .02, yr - .06, zr - .13, b - .02, yr + .06, zr + .13, tint(rc, .8), NY);
+    if (o.end1 !== 0) { strand([b + .04, yf, z1 + ov], [b + .04, yr, zr]); strand([b + .04, yr, zr], [b + .04, yb, z0 - ov]); }
     if (o.gut !== false) { gutter(a + .04, b - .04, z1 + ov, yf, 1); if (!o.noBack) gutter(a + .04, b - .04, z0 - ov, yb, -1); }
     if (o.down !== false && o.gut !== false) { if (!o.noFrontDown) down(o.dx1 ?? x1 - .2, z1, 1, yf - .17, ov); if (!o.noBack) down(o.dx0 ?? x0 + .2, z0, -1, yb - .17, ov); }
     return { yr, yf, yb, sf, sb, zr };
@@ -105,7 +109,7 @@ export const makeParts = (k, atlas) => {
   // Door at floor level: x is its center.
   const door = (x, o = {}) => {
     const P = S.P, w = o.w || 1.05, h = o.h || 2.15, c = .16, zf = .11, tc = o.trim || P.trim, x0 = x - w / 2, x1 = x + w / 2, y0 = o.y || 0, y1 = y0 + h; let ht = y1, ex = 0;
-    panel(o.m || 'door' + P.doorI, x0, y0, x1, y1, .03);
+    panel(o.m || 'door' + P.doorI, x0, y0, x1, y1, .03); if (!S.lite) wreath(x, y0 + h * .68, .13);
     if (o.side) { ex = .34 + c; for (const s of [-1, 1]) { const a = s < 0 ? x0 - c - .34 : x1 + c; panel('window' + S.win, a, y0 + .95, a + .34, y1, .03, null, [.1, .1, .4, .9]); box('trim', a, y0, 0, a + .34, y0 + .95, .07, tc, NZ | NY); } }
     if (o.transom) { panel('window' + S.win, x0, y1 + c * .6, x1, y1 + c * .6 + .36, .03, null, [.08, .56, .92, .9]); box('trim', x0 - c, y1, 0, x1 + c, y1 + c * .6, zf, tc, NZ | NY); ht = y1 + c * .6 + .36; }
     for (const a of ex ? [x0 - c - ex, x0 - c, x1, x1 + ex] : [x0 - c, x1]) box('trim', a, y0, 0, a + c, ht, zf, tc, NZ | SIDES);
@@ -230,5 +234,5 @@ export const makeParts = (k, atlas) => {
   const bulkhead = (x, z, dir = 1) => { const g = S.ground(x, z); polyO('trim', [[x - .7, g + .9, z], [x + .7, g + .9, z], [x + .7, g + .25, z + dir * 1.5], [x - .7, g + .25, z + dir * 1.5]], '#5d6f62', [x, g - 2, z + dir * .7]); for (const s of [-1, 1]) polyO('concrete', [[x + s * .7, g - .2, z], [x + s * .7, g + .9, z], [x + s * .7, g + .25, z + dir * 1.5], [x + s * .7, g - .2, z + dir * 1.5]], '#bdb9b0', [x, g, z + dir * .7]);
     polyO('concrete', [[x - .7, g - .2, z + dir * 1.5], [x + .7, g - .2, z + dir * 1.5], [x + .7, g + .25, z + dir * 1.5], [x - .7, g + .25, z + dir * 1.5]], '#bdb9b0', [x, g, z]); };
 
-  return { S, front, back, right, left, slab, gutter, down, gable, gableZ, hip, gambrel, spire, ring, body, win, wins, lamp, number, door, garageDoor, chimney, steps, walk, rail, post, porch, stoop, dormer, bay, vent, antenna, stack, roofVent, acUnit, bush, bulkhead, H };
+  return { S, strand, wreath, front, back, right, left, slab, gutter, down, gable, gableZ, hip, gambrel, spire, ring, body, win, wins, lamp, number, door, garageDoor, chimney, steps, walk, rail, post, porch, stoop, dormer, bay, vent, antenna, stack, roofVent, acUnit, bush, bulkhead, H };
 };
