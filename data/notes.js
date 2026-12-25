@@ -5753,7 +5753,7 @@ const NOTES_RAW = String.raw`
 13|3|L|Behind the scenes|The plain working title|The script went through production under the much more literal name "Peter and Lois Open a Store."
 13|3|L|Callbacks across seasons|Stewie has been drunk before|Stewie getting drunk here follows an earlier bout with alcohol in "Stewie B. Goode."
 13|3|L|Behind the scenes|It began as a card shop|According to the commentary on "Into Harmony's Way," the first version of this story had Peter opening a shop that sold greeting cards for men.
-13|3|L|Behind the scenes|Mark Hentemann's last script|Longtime writer and executive producer Mark Hentemann left after finishing this episode so that he could run his own animated series, Bordertown.
+13|3|L|Behind the scenes|Mark Hentemann says goodbye for a while|Longtime writer and executive producer Mark Hentemann left after finishing this episode so that he could run his own animated series, Bordertown.
 13|3|L|Behind the scenes|Connie Britton plays herself|Connie Britton recorded her own voice for the gag in which Peter eats her hair. Producer Steve Callaghan credited her look on Friday Night Lights as the inspiration.
 13|3|L|Behind the scenes|Written by Mark Hentemann|Mark Hentemann wrote the script and Jerry Langford directed it. The production code is BACX20. The BACX prefix belongs to the production run that mostly aired in season 12.
 13|3|L|Behind the scenes|4.74 million on premiere night|About 4.74 million people watched the first U.S. broadcast on October 19, 2014.
@@ -7626,7 +7626,7 @@ const NOTES_RAW = String.raw`
 18|17|L|Contradictions and retcons|Two memories that never happened|Peter being eaten at the zoo and crashing into a painted tunnel are new to this episode. The closest match is "Turkey Guys," with its lion and chimpanzee attacks.
 18|17|L|Callbacks across seasons|Cleveland's hero Johnny Bench|Cleveland idolized Bench on The Cleveland Show, where the ballplayer turned up twice. That explains the three books.
 18|17|L|Small facts|No more airport gate reunions|Lois dreams of a movie-style reunion at an airport gate, but Brian reminds her that security after 9/11 rules it out.
-18|17|L|Callbacks across seasons|Peter's second coma|Peter was in a coma once before, in "Are You There God? It's Me, Peter."
+18|17|L|Callbacks across seasons|Another coma for Peter|This is not the first time he has been out cold. "Are You There God? It's Me, Peter" spent a whole episode inside one of his comas.
 18|17|L|Contradictions and retcons|Peter says he never reads|Peter says he has never read a book, but he reads three stories in "Three Kings" and three more in "High School English."
 18|17|L|Behind the scenes|Written by Patrick Meighan|The script is by Patrick Meighan, with Steve Robertson directing. It carries production code JACX07. It is number 7 in its production run but aired 17th in the season.
 18|17|L|Behind the scenes|1.54 million on premiere night|About 1.54 million people watched the first U.S. broadcast on April 26, 2020.
@@ -11147,7 +11147,7 @@ const NOTES_RAW = String.raw`
 18|20|L|Hidden details|Joe's wi-fi|The network the Griffins use is named joeswansonguest. They had previously helped themselves to Joe's connection in "This Little Piggy."
 18|20|L|Hidden details|Stewie's Instagram handle|The episode gives Stewie an Instagram account under the name stewartgriffin1.
 18|20|L|Small facts|Keith and Mary|Peter and Lois struggle with their own children's names, with Peter calling Chris Keith and Lois calling Meg Mary.
-18|20|L|Small facts|School at home|Principal Shepherd gradually turns the Griffin house into a copy of James Woods High, rules and all.
+18|20|L|Small facts|School at home|Principal Shepherd gradually turns the Griffin house into a copy of the high school, rules and all.
 18|20|L|Small facts|Shepherd gets his job back|After bonding with their guest, the family successfully petitions the school board to reinstate him.
 18|20|L|Small facts|Brian writes back|Brian says losing the lawsuit inspired him to write again, and his revenge is an unflattering book about Stewie.
 18|20|L|Callbacks across seasons|Shepherd's luck keeps getting worse|His wife had left him by "Crimes and Meg's Demeanor," where he was caught taking food from the school. This time he loses the school too.
