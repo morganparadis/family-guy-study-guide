@@ -26,7 +26,7 @@ export const RIVALS = [
 //   lead: where the quickest rival likes to be, in meters ahead of the player, apart: how much farther back each of the others settles     bend: the hardest they ever take one (m/s2; the wagon holds 17)     slip: seconds between small mistakes
 export const FIELD = {
   Easy: { up: .5, down: .24, reach: 120, lead: 18, apart: 12, bend: 13, slip: 17 },
-  Medium: { up: .5, down: .22, reach: 105, lead: 56, apart: 12, bend: 14, slip: 24 },
+  Medium: { up: .45, down: .27, reach: 105, lead: 42, apart: 12, bend: 14, slip: 24 },
   Hard: { up: .45, down: .2, reach: 100, lead: 72, apart: 11, bend: 15, slip: 34 },
 };
 

@@ -19,24 +19,24 @@
 <link rel="icon" href="favicon-192.png?v=7e857ce50f" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=09bb73f740">
 <meta name="theme-color" content="#d2161e">
-<link rel="stylesheet" href="style.css?v=e059036baa">
+<link rel="stylesheet" href="style.css?v=867e6742b1">
 <link rel="stylesheet" href="home.css?v=07a56a9554">
-<link rel="late" data-late="story ep" href="story.css?v=d568b9880c">
+<link rel="late" data-late="story ep" href="story.css?v=052ac31856">
 <link rel="late" data-late="map" href="people-map.css?v=9f5283122a">
 <link rel="late" data-late="town ep who story gags catalog" href="town-map.css?v=84889d7c08">
 <link rel="stylesheet" href="eggs.css?v=3c33e11fd1" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="playground.css?v=3c45230ee8">
+<link rel="stylesheet" href="playground.css?v=40fbfaaf8a">
 <link rel="late" data-late="play" href="puzzles.css?v=8426a8f67d">
 <link rel="late" data-late="ep play/plot" href="stories.css?v=3c9733b577">
 <link rel="late" data-late="ontv" href="ontv.css?v=5439246689">
 <link rel="late" data-late="play" href="course.css?v=2b5844ee4c">
 <link rel="late" data-late="play" href="spotit.css?v=1b5dfb8184">
 <link rel="late" data-late="play" href="whogame.css?v=9faf1fd489">
-<link rel="late" data-late="gags" href="gagmap.css?v=cc45658a09">
+<link rel="late" data-late="gags" href="gagmap.css?v=1e10f801c8">
 <link rel="stylesheet" href="corrections.css?v=f005c83ad4" media="print" onload="this.media='all'">
 <link rel="late" data-late="lists" href="lists.css?v=3bd2434406">
 <link rel="late" data-late="ep guests" href="guests.css?v=25f74856f8">
-<link rel="stylesheet" href="phone.css?v=8e05d2c6e4">
+<link rel="stylesheet" href="phone.css?v=5640afe96d">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
@@ -157,13 +157,13 @@ A stylesheet for one page works the same way: rel="late" data-late="story" in th
 app.js opens a page only when its files are here (see route), so a page's script can use its files as if they had always been there.
 But code that runs on other pages must not touch them: name that page here too, or check with fgLate.has('story') first.
 Everything here is also fetched ahead of time once the front page is quiet, so opening a page does not wait for the network. -->
-<script type="text/plain" data-late="quiz" src="data/facts.js?v=148ed5a9c2"></script>
+<script type="text/plain" data-late="quiz" src="data/facts.js?v=b068e6998a"></script>
 <script type="text/plain" data-late="quiz" src="data/hard.js?v=cca69890fa"></script>
-<script type="text/plain" data-late="quiz" src="data/quiz-episodes.js?v=d0dbdb2f92"></script>
+<script type="text/plain" data-late="quiz" src="data/quiz-episodes.js?v=206b9c9adb"></script>
 <script type="text/plain" data-late="quiz" src="data/quiz-cutaways.js?v=e822057f4d"></script>
 <script type="text/plain" data-late="quiz" src="data/quiz-people.js?v=009d7de0a2"></script>
 <script type="text/plain" data-late="quiz" src="data/quiz-lore.js?v=309cad5bb5"></script>
-<script type="text/plain" data-late="ep refs catalog lore search play/course play/sort" src="data/notes.js?v=ca9aff3ecc"></script>
+<script type="text/plain" data-late="ep refs catalog lore search play/course play/sort" src="data/notes.js?v=4f91e2ff84"></script>
 <script type="text/plain" data-late="map search" src="data/ties.js?v=da68834633"></script>
 <script type="text/plain" data-late="quiz town ep who story gags search" src="data/places.js?v=a479260dcd"></script>
 <script type="text/plain" data-late="town ep who story gags search play/sort" src="data/spots.js?v=4a51837669"></script>
@@ -179,10 +179,10 @@ Everything here is also fetched ahead of time once the front page is quiet, so o
 <script type="text/plain" data-late="fake" src="data/fakes.js?v=13329f1d95"></script>
 <script type="text/plain" data-late="fake" src="fake.js?v=c4d52c6b38"></script>
 <script type="text/plain" data-late="catalog" src="data/refkinds.js?v=aab5bae374"></script>
-<script type="text/plain" data-late="catalog" src="catalog.js?v=2ccb9bab4b"></script>
+<script type="text/plain" data-late="catalog" src="catalog.js?v=75f25f0319"></script>
 <script type="text/plain" data-late="play/clam" src="clam.js?v=2c4678aab1"></script>
 <script type="text/plain" data-late="search play/sort" src="data/guides.js?v=722431f397"></script>
-<script type="text/plain" data-late="ep guests search play/casting play/tunes" src="data/guests.js?v=a264a4ca5f"></script>
+<script type="text/plain" data-late="ep guests search play/casting play/tunes" src="data/guests.js?v=45ed5ddccd"></script>
 <script type="text/plain" data-late="ep guests search play/casting play/tunes" src="guests.js?v=d13c166f53"></script>
 <script type="text/plain" data-late="ep songs song search play/casting play/tunes" src="data/songs.js?v=3a80cea093"></script>
 <script type="text/plain" data-late="ep songs song search play/casting play/tunes" src="songs.js?v=dc1827ee26"></script>
@@ -240,8 +240,8 @@ if (document.getElementById('v-explore').hidden) fgLate.fetch(location.hash.slic
 <script defer src="eggs.js?v=f325e0e68b"></script>
 <script defer src="scores.js?v=a037175f5b"></script>
 <script defer src="account.js?v=bdc3930593"></script>
-<script defer src="playground.js?v=1c1669afff"></script>
-<script defer src="app.js?v=f2873de17d"></script>
+<script defer src="playground.js?v=a7d681361f"></script>
+<script defer src="app.js?v=3c3c62b1e8"></script>
 <script defer src="corrections.js?v=59ebacc097"></script>
 <script defer src="analytics.js?v=b9f14199ef"></script>
 </body>
