@@ -158,18 +158,51 @@ To add a feature, put its scripts and data here (what a file needs goes above it
   search       the first time somebody uses the search box
   find         the search itself, which starts on what the front page already has while the rest comes
   quiz         the trivia questions: every quiz, and the question that sits on the reading pages
+  quiz-0       one twelfth of them, which is enough to start a quiz. notes-9 is the same idea: one season of the episode notes, for an episode page. scripts/pieces.mjs makes these
   home         the lower part of the front page, fetched right after the top of it is up
 A stylesheet for one page works the same way: rel="late" data-late="story" in the head, where it keeps its place in the order.
 app.js opens a page only when its files are here (see route), so a page's script can use its files as if they had always been there.
 But code that runs on other pages must not touch them: name that page here too, or check with fgLate.has('story') first.
 Everything here is also fetched ahead of time once the front page is quiet, so opening a page does not wait for the network. -->
-<script type="text/plain" data-late="quiz" src="data/facts.js?v=5800be8019"></script>
-<script type="text/plain" data-late="quiz" src="data/hard.js?v=0dbe130831"></script>
-<script type="text/plain" data-late="quiz" src="data/quiz-episodes.js?v=3d43903ef6"></script>
-<script type="text/plain" data-late="quiz" src="data/quiz-cutaways.js?v=9bf53ed675"></script>
-<script type="text/plain" data-late="quiz" src="data/quiz-people.js?v=4899818dee"></script>
-<script type="text/plain" data-late="quiz" src="data/quiz-lore.js?v=9ac7fe79a4"></script>
-<script type="text/plain" data-late="ep refs catalog lore search play/course play/sort" src="data/notes.js?v=b56729e9eb"></script>
+<script type="text/plain" data-late="quiz quiz-0" src="data/pieces/quiz-0.js"></script>
+<script type="text/plain" data-late="quiz quiz-1" src="data/pieces/quiz-1.js"></script>
+<script type="text/plain" data-late="quiz quiz-2" src="data/pieces/quiz-2.js"></script>
+<script type="text/plain" data-late="quiz quiz-3" src="data/pieces/quiz-3.js"></script>
+<script type="text/plain" data-late="quiz quiz-4" src="data/pieces/quiz-4.js"></script>
+<script type="text/plain" data-late="quiz quiz-5" src="data/pieces/quiz-5.js"></script>
+<script type="text/plain" data-late="quiz quiz-6" src="data/pieces/quiz-6.js"></script>
+<script type="text/plain" data-late="quiz quiz-7" src="data/pieces/quiz-7.js"></script>
+<script type="text/plain" data-late="quiz quiz-8" src="data/pieces/quiz-8.js"></script>
+<script type="text/plain" data-late="quiz quiz-9" src="data/pieces/quiz-9.js"></script>
+<script type="text/plain" data-late="quiz quiz-10" src="data/pieces/quiz-10.js"></script>
+<script type="text/plain" data-late="quiz quiz-11" src="data/pieces/quiz-11.js"></script>
+<script type="text/plain" data-late="quiz-where" src="data/pieces/quiz-where.js"></script>
+<script type="text/plain" data-late="notes-1" src="data/pieces/notes-1.js"></script>
+<script type="text/plain" data-late="notes-2" src="data/pieces/notes-2.js"></script>
+<script type="text/plain" data-late="notes-3" src="data/pieces/notes-3.js"></script>
+<script type="text/plain" data-late="notes-4" src="data/pieces/notes-4.js"></script>
+<script type="text/plain" data-late="notes-5" src="data/pieces/notes-5.js"></script>
+<script type="text/plain" data-late="notes-6" src="data/pieces/notes-6.js"></script>
+<script type="text/plain" data-late="notes-7" src="data/pieces/notes-7.js"></script>
+<script type="text/plain" data-late="notes-8" src="data/pieces/notes-8.js"></script>
+<script type="text/plain" data-late="notes-9" src="data/pieces/notes-9.js"></script>
+<script type="text/plain" data-late="notes-10" src="data/pieces/notes-10.js"></script>
+<script type="text/plain" data-late="notes-11" src="data/pieces/notes-11.js"></script>
+<script type="text/plain" data-late="notes-12" src="data/pieces/notes-12.js"></script>
+<script type="text/plain" data-late="notes-13" src="data/pieces/notes-13.js"></script>
+<script type="text/plain" data-late="notes-14" src="data/pieces/notes-14.js"></script>
+<script type="text/plain" data-late="notes-15" src="data/pieces/notes-15.js"></script>
+<script type="text/plain" data-late="notes-16" src="data/pieces/notes-16.js"></script>
+<script type="text/plain" data-late="notes-17" src="data/pieces/notes-17.js"></script>
+<script type="text/plain" data-late="notes-18" src="data/pieces/notes-18.js"></script>
+<script type="text/plain" data-late="notes-19" src="data/pieces/notes-19.js"></script>
+<script type="text/plain" data-late="notes-20" src="data/pieces/notes-20.js"></script>
+<script type="text/plain" data-late="notes-21" src="data/pieces/notes-21.js"></script>
+<script type="text/plain" data-late="notes-22" src="data/pieces/notes-22.js"></script>
+<script type="text/plain" data-late="notes-23" src="data/pieces/notes-23.js"></script>
+<script type="text/plain" data-late="notes-24" src="data/pieces/notes-24.js"></script>
+<script type="text/plain" data-late="notes-25" src="data/pieces/notes-25.js"></script>
+<script type="text/plain" data-late="refs catalog lore search play/course play/sort" src="data/notes.js?v=b56729e9eb"></script>
 <script type="text/plain" data-late="map search" src="data/ties.js?v=76994781b5"></script>
 <script type="text/plain" data-late="quiz town ep who story gags search" src="data/places.js?v=e9cc1452ea"></script>
 <script type="text/plain" data-late="town ep who story gags search play/sort" src="data/spots.js?v=056fd06cd8"></script>
@@ -177,7 +210,7 @@ Everything here is also fetched ahead of time once the front page is quiet, so o
 <script type="text/plain" data-late="town ep who story gags search" src="town.js?v=4c9ee371b0"></script>
 <script type="text/plain" data-late="town ep who search" src="town-map.js?v=508a1df34c"></script>
 <script type="text/plain" data-late="map" src="people-map.js?v=6ea85ea573"></script>
-<script type="text/plain" data-late="quiz" src="why.js?v=3bdb988325"></script>
+<script type="text/plain" data-late="quiz trivia" src="why.js?v=3bdb988325"></script>
 <script type="text/plain" data-late="trivia" src="dare.js?v=d8543e59e3"></script>
 <script type="text/plain" data-late="home canon ep who search play/sort" src="data/canon.js?v=ae76142e31"></script>
 <script type="text/plain" data-late="home story who ep town search play lists" src="data/arcs.js?v=5feccda365"></script>
@@ -217,16 +250,19 @@ fgLate = (() => {
   const get = t => t.got ||= new Promise((ok, no) => {
     const css = t.rel === 'late', s = css ? t : document.createElement('script');
     s.onload = () => { t.here = true; ok(); }; s.onerror = () => no(new Error((t.src || t.href) + ' did not load'));
-    if (css) t.rel = 'stylesheet'; else { s.src = t.src; s.async = false; document.head.append(s); }
+    if (css) t.rel = 'stylesheet'; else { s.src = t.src; s.async = /\/pieces\//.test(t.src); /* a piece needs nothing before it, so it never waits in line */ document.head.append(s); }
   });
   const load = page => Promise.all(tags(page).map(get));
   load.has = page => tags(page).every(t => t.here);
   // these two only fetch: nothing is run until app.js asks for the page
   load.fetch = page => { for (const t of tags(page)) document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: t.rel === 'late' ? 'style' : 'script', href: t.src || t.href })); };
-  load.ahead = async () => { for (const t of document.querySelectorAll('[data-late]')) if (!t.got) try { await (await fetch(t.src || t.href, { priority: 'low' })).blob(); } catch { return; } }; // one at a time, into the browser's cache
+  load.ahead = async () => { for (const t of document.querySelectorAll('[data-late]:not([data-late^="notes-"])')) if (!t.got) try { await (await fetch(t.src || t.href, { priority: 'low' })).blob(); } catch { return; } }; // one at a time, into the browser's cache
+  // the question files in a new order on every visit, and for a page that starts on a piece, that piece
+  load.deal = [...document.querySelectorAll('[data-late^="quiz quiz-"]')].map(t => [Math.random(), t.dataset.late.split(' ')[1]]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+  load.start = page => { const s = page.match(/^ep\/(\d+)x/); for (const p of s ? ['notes-' + s[1]] : page === 'trivia' ? [page, load.deal[0]] : [page]) load.fetch(p); };
   return load;
 })();
-if (document.getElementById('v-explore').hidden) fgLate.fetch(location.hash.slice(1).split('/').slice(0, 2).join('/')); // a link straight to an inner page
+if (document.getElementById('v-explore').hidden) fgLate.start(location.hash.slice(1).split('/').slice(0, 2).join('/')); // a link straight to an inner page
 // Until app.js is here (it sets fgLate.live), the menus open and a pressed link says that its page is coming.
 document.addEventListener('click', e => {
   if (fgLate.live) return; const b = e.target.closest('.menu > button');
@@ -237,7 +273,7 @@ document.getElementById('q').addEventListener('focus', () => fgLate.fetch('find'
 addEventListener('hashchange', () => {
   const page = location.hash.slice(1), front = !page || page === 'explore'; if (fgLate.live || !(front || document.getElementById('v-' + page.split('/')[0]))) return;
   document.getElementById('v-explore').hidden = !front; document.getElementById('wait').hidden = front; for (const o of document.querySelectorAll('.menu > button')) { o.nextElementSibling.hidden = true; o.setAttribute('aria-expanded', false); }
-  scrollTo(0, 0); if (!front) fgLate.fetch(page.split('/').slice(0, 2).join('/'));
+  scrollTo(0, 0); if (!front) fgLate.start(page.split('/').slice(0, 2).join('/'));
 });
 </script>
 <script defer src="data/episodes.js?v=5e264b7b4a"></script>

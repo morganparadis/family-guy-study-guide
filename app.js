@@ -18,13 +18,15 @@ const refs = REFERENCES_RAW.trim().split('\n').map(l => {
   return { id: `r:${s}:${e}:${target}`, s: +s, ep, type, how, target, clue, who: WHO.filter(w => clue.includes(w)), hay: norm([target, ALSO[target] || '', clue, ep.title, type, ep.code].join(' ')) };
 });
 // the quiz questions and the full episode notes come in late, so the front page can open without them (see absorb below)
-const facts = [], readFacts = () => [FACTS_RAW, HARD_RAW, QUIZ_EPISODES_RAW, QUIZ_CUTAWAYS_RAW, QUIZ_PEOPLE_RAW, QUIZ_LORE_RAW].flatMap(x => x.trim().split('\n')).filter(Boolean).map(l => {
+// The questions come dealt into 12 files (scripts/pieces.mjs), each with its share of every level and season. hand holds the ones that are here so far, and facts fills up once all of them are.
+const facts = [], hand = [], dealt = [], byTitle = new Map(eps.map(e => [norm(e.title), e.s])), readFact = l => {
   const [q, ans, wrong, level, extra, why = '', about] = l.trim().split('|'), reasons = why.split(';;').map(x => x.trim()), [a, ...also] = ans.split('~');
-  return { id: 'f:' + q, q, a, also, who: about, wrong: wrong.split(';').map(x => x.trim()), level: +level, extra, notes: Object.fromEntries(wrong.split(';').map((x, i) => [x.trim(), reasons[i]]).filter(x => x[1])) };
-});
+  const t = q + ' ' + extra, seasons = uniq([...[...t.matchAll(/\bseason (\d{1,2})\b/gi)].map(m => +m[1]), ...[...t.matchAll(/"([^"]+)"/g)].map(m => byTitle.get(norm(m[1].replace(/[,.]$/, '')))).filter(Boolean)]); // the seasons it names, by number or by episode title, so a season range can use it
+  return { id: 'f:' + q, q, a, also, seasons, who: about, wrong: wrong.split(';').map(x => x.trim()), level: +level, extra, notes: Object.fromEntries(wrong.split(';').map((x, i) => [x.trim(), reasons[i]]).filter(x => x[1])) };
+};
+const takeIn = k => { if (dealt[k]) return; dealt[k] = QUIZ_IN[k].trim().split('\n').map(readFact); hand.push(...dealt[k]); };
+const readFacts = () => { QUIZ_IN.forEach((_, k) => takeIn(k)); return Array.from({ length: hand.length }, (_, i) => dealt[i % dealt.length][Math.floor(i / dealt.length)]); }; // back in the order they have in data/
 const seasons = uniq(eps.map(e => e.s));
-// the seasons a question names, by number or by episode title, so a season range can use it
-const markSeasons = () => { const byTitle = new Map(eps.map(e => [norm(e.title), e.s])); for (const x of facts) { const t = x.q + ' ' + x.extra; x.seasons = uniq([...[...t.matchAll(/\bseason (\d{1,2})\b/gi)].map(m => +m[1]), ...[...t.matchAll(/"([^"]+)"/g)].map(m => byTitle.get(norm(m[1].replace(/[,.]$/, '')))).filter(Boolean)]); } };
 const HOW = { title: 'Episode title', plot: 'Whole plot', scene: 'Scene or gag' };
 // episodes with a Wikipedia article link there; later ones link to the fan wiki, which has fuller notes
 const link = ep => ep.wiki || ep.s < 11 ? 'https://en.wikipedia.org/wiki/' + encodeURIComponent((ep.wiki || `Family Guy season ${ep.s}`).replace(/ /g, '_')) : 'https://familyguy.fandom.com/wiki/' + encodeURIComponent(ep.title.replace(/ /g, '_'));
@@ -144,10 +146,12 @@ const FAMILY = [['the terminator', 'terminator salvation'], ['basic instinct', '
 const related = (a, b) => { const x = stem(a), y = stem(b); return x.startsWith(y) || y.startsWith(x) || x.split(' ').slice(0, 2).join(' ') === y.split(' ').slice(0, 2).join(' ') || FAMILY.some(g => g.includes(norm(a)) && g.includes(norm(b))); };
 // Mostly our own questions. No more than one in ten asks which episode something is from, and none do on Regular.
 const WHICH_EP = /\b(which|what) (episode|season)\b/i;
+const allTyped = () => store.level === '5' || store.answers === 'type', pool = () => done.quiz ? facts : hand;
+const suited = () => { const lv = +store.level, [lo, hi] = RANGES[store.range], all = allTyped(), left = store.only === 'left'; return pool().filter(x => (!left || !PLAY.got(x)) && (!store.range || x.seasons.some(s => s >= lo && s <= hi)) && (left || lv === 5 || !all || openEnded(x))); }; // the questions that fit the settings
 const build = () => {
-  const lv = +store.level, n = +store.len, [lo, hi] = RANGES[store.range], ok = s => s >= lo && s <= hi, all = lv === 5 || store.answers === 'type', tenth = Math.round(n / 10);
+  const lv = +store.level, n = +store.len, [lo, hi] = RANGES[store.range], ok = s => s >= lo && s <= hi, all = allTyped(), tenth = Math.round(n / 10);
   const open = q => typed(q, q.also), show = x => all || (store.answers === 'mix' && openEnded(x) && Math.random() < .75) ? { ...open({ ...x, k: keyOf(x) }), swap: !all } : factQ(x);
-  const left = store.only === 'left', mine = facts.filter(x => (!left || !PLAY.got(x)) && (!store.range || x.seasons.some(ok)) && (left || lv === 5 || !all || openEnded(x))), at = l => fresh(mine.filter(x => x.level === l && !WHICH_EP.test(x.q)));
+  const left = store.only === 'left', mine = suited(), at = l => fresh(mine.filter(x => x.level === l && !WHICH_EP.test(x.q)));
   const refQ = fresh(refs.filter(r => ok(r.s) && r.how !== 'title' && !related(r.target, r.ep.title))).map(makers.target);
   const used = new Set(), out = [], add = q => { if (out.length < n && !used.has(q.a) && !used.has(q.q) && (q.typed || q.opts.length === 4)) { used.add(q.a).add(q.q); out.push(q); } }, some = (list, k) => { const to = Math.min(n, out.length + k); for (const q of list) { if (out.length >= to) break; add(q); } };
   if (left) { some(fresh(mine.filter(x => x.level === lv)).map(x => lv === 5 || x.wrong.length !== 3 || (all && openEnded(x)) ? open({ ...x, k: keyOf(x) }) : all ? factQ(x) : show(x)), n); return out; } // only the ones still to get right, at this level
@@ -164,6 +168,21 @@ const build = () => {
   some(refQ.map(q => all ? open({ ...q, also: [] }) : q), n);
   return shuffle(out);
 };
+// What a quiz needs before it can start: enough questions that fit the settings and have not been asked yet. That is almost always one file of the 12.
+// When few are left, it goes on to the next files, and to all of them if it has to, so nothing is repeated early or left out.
+const plenty = () => { if (done.quiz) return true; const lv = +store.level, l = suited().filter(x => x.level === lv && (store.only === 'left' || !WHICH_EP.test(x.q)) && !store.asked[keyOf(x)]); return l.length >= store.len * 1.3 + 2; };
+// the files that hold a few questions somebody missed before, because those get a place in the quiz too
+const missedIn = async () => {
+  const redo = Object.keys(store.play.redo || {}); if (!redo.length || store.range || store.only) return []; await fgLate('quiz-where'); const where = typeof QUIZ_WHERE !== 'undefined' ? QUIZ_WHERE : '';
+  const at = new Map(), ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'; for (let i = 0; i < where.length; i += 3) at.set([...where.slice(i, i + 3)].reduce((n, c) => n * 64 + ABC.indexOf(c), 0), i / 3);
+  return uniq(shuffle(redo).map(q => at.get((+store.level - 2) * 65536 + (parseInt(keyOf({ id: 'f:' + q }), 36) & 65535))).filter(i => i !== undefined).slice(0, 2 * Math.round(store.len / 10)).map(i => 'quiz-' + i % fgLate.deal.length));
+};
+const getHand = async () => {
+  if (done.quiz) return; await fgLate('trivia'); let lost = null; const first = await missedIn().catch(() => []);
+  for (const f of uniq([...first, ...fgLate.deal])) { if (!first.includes(f) && plenty()) return; try { await fgLate(f); addHand(+f.slice(5)); } catch (e) { lost = e; } }
+  if (lost && !plenty()) throw lost; // one file that did not come is no trouble while the others have enough
+};
+const addHand = k => { if (!dealt[k]) { takeIn(k); PLAY.know(dealt[k]); } };
 // ---- leaderboard, kept in this browser ----
 store.board ??= Object.entries(store.best).map(([k, right]) => { const [level, len, range] = k.split('/'); return { name: '', right, of: +len, level, range }; });
 const RANGE = r => r ? 'Seasons ' + r.replace('-', ' to ') : 'All seasons';
@@ -206,11 +225,11 @@ const epQuiz = ep => {
 };
 const canQuiz = ep => ep.cuts.length + ep.refs.length > 4;
 const makeEpQuiz = code => { store.quiz = { ep: code, qs: epQuiz(byCode(code)), i: 0, pick: null, right: 0, miss: [], key: 'ep/' + code }; save(); };
-const startEp = code => { makeEpQuiz(code); if (location.hash === '#trivia') drawTrivia(); else location.hash = 'trivia'; };
+const startEp = async code => { await getNotes('ep/' + code).catch(() => {}); if (!canQuiz(byCode(code))) return; makeEpQuiz(code); if (location.hash === '#trivia') drawTrivia(); else location.hash = 'trivia'; };
 // The shared board takes full rounds only, and leaves out answers the player waved through as right.
 const canPost = z => fgScores.on && !z.posted && [10, 20, 40].includes(z.qs.length) && z.right - (z.waved || 0) > 0;
 const nameIt = nick => { store.nick = nick; const x = store.board.find(x => x.id === store.quiz?.id); if (x) x.name = nick; save(); };
-const leftAt = (lv, range) => { const [lo, hi] = RANGES[range]; return facts.filter(x => x.level === lv && !PLAY.got(x) && (!range || x.seasons.some(s => s >= lo && s <= hi))).length; };
+const leftAt = (lv, range) => { const [lo, hi] = RANGES[range]; return pool().filter(x => x.level === lv && !PLAY.got(x) && (!range || x.seasons.some(s => s >= lo && s <= hi))).length; };
 const doneBox = () => {
   const lv = +store.level, next = [lv, ...[2, 3, 4, 5].filter(l => l !== lv).sort((a, b) => (a < lv) - (b < lv) || a - b)].map(l => [l, l === lv && store.range ? leftAt(l, '') : l === lv ? 0 : leftAt(l, store.range)]).filter(x => x[1]);
   return `<div class="card"><h3 id="all-done" tabindex="-1" style="margin:0">You got them all</h3><p>You have answered every ${LEVELS[lv]} question${store.range ? ` from ${RANGE(store.range).replace('S', 's')}` : ''} right, so nothing is left to ask.</p><div class="row">${next.slice(0, 2).map(([l, n], i) => `<button class="btn${i ? '' : ' go'}" data-go="${l}" data-in="${l === lv ? '' : store.range}">${l === lv ? 'All seasons' : LEVELS[l]}: ${n.toLocaleString('en-US')} left</button>`).join('')}<button class="btn${next.length ? '' : ' go'}" data-go="any">Play them again</button></div></div>`;
@@ -221,7 +240,10 @@ const endLine = z => { const p = z.right / z.qs.length; return p === 1 ? 'Not on
 const nextStep = z => { const [level, , range] = z.key.split('/'), up = +level + 1; return z.right / z.qs.length >= .8 && LEVELS[up] ? `<button class="btn" data-go="${up}" data-in="${range}">Try ${LEVELS[up]}</button>` : PLAY.owed().length ? '<a class="btn" href="#play/redo">Make up what you missed</a>' : '<a class="btn" href="#play/daily">Take the Daily Quiz</a>'; };
 const missedList = z => z.miss.length ? `<div class="card"><h3 style="margin:0">Worth another look</h3><ul class="miss">${z.miss.map(m => { const e = !z.ep && cardEp(z.qs.find(x => x.q === m.q) || m); return `<li>${esc(m.q)}<br><b>${esc(m.a)}</b>${e ? `<br><a href="${epHref(e)}">${e.code}, ${esc(e.title)}</a>` : ''}</li>`; }).join('')}</ul></div>` : '';
 // the settings show before the questions are here, and Start waits for them
-const begin = async () => { const b = $('start'); if (!ready('trivia')) { b.textContent = 'Getting the questions...'; b.disabled = true; try { await need('trivia'); } catch { if (b.isConnected) b.parentElement.innerHTML = SORRY; return; } if (!$('start') || view !== 'trivia') return; } start(); };
+const begin = async () => { const b = $('start'); if (!done.quiz) { b.textContent = 'Getting the questions...'; b.disabled = true; try { await getHand(); } catch { if (b.isConnected) b.parentElement.innerHTML = SORRY; return; } if (!$('start') || view !== 'trivia') return; } start(); };
+const tallyHere = () => done.quiz ? PLAY.tallyBox() : '<div id="tally-in"></div>'; // how many you have right out of all of them, so it waits for all of them
+// a dare is written from the whole list of questions, so its button waits for that
+const dareFrom = async b => { if (!done.quiz) { b.textContent = 'One moment...'; b.disabled = true; try { await need('trivia'); } catch { if (b.isConnected) b.parentElement.innerHTML = SORRY; return; } if (!b.isConnected) return; } dares().press(b.id, facing); };
 const drawTrivia = () => { if (facing || store.quiz) drawQuiz(); else drawSetup(); };
 const drawSetup = () => {
   const el = $('trivia');
@@ -234,7 +256,7 @@ const drawSetup = () => {
   <label>Ask me<select id="t-only"><option value="">Any question</option><option value="left">Only ones I have not gotten right</option></select></label></div>
   <div class="row"><button class="btn go" id="start">Start quiz</button></div>
   ${ABOUT[store.level] ? `<p>${ABOUT[store.level]}</p>` : ''}${store.level === '5' || store.answers === 'pick' ? '' : `<p>${store.answers === 'type' ? store.only === 'left' ? 'You type the answers, and small spelling mistakes are fine. A few with long answers still come with choices, so you can get every question right.' : 'No choices to lean on: you type every answer. Small spelling mistakes are fine.' : 'Some questions come with four choices, and some make you type the answer. Stuck on a typed one? Ask for the choices.'}</p>`}
-  <p>${best == null ? 'No score yet at these settings.' : `Your best at these settings: ${best} out of ${store.len}.`}</p>${done.quiz ? PLAY.tallyBox() : '<div id="tally-in"></div>'}${drawBoard()}`;
+  <p>${best == null ? 'No score yet at these settings.' : `Your best at these settings: ${best} out of ${store.len}.`}</p>${tallyHere()}${drawBoard()}`;
   $('t-level').value = store.level; $('t-len').value = store.len; $('t-range').value = store.range; $('t-only').value = store.only || ''; if ($('t-ans')) $('t-ans').value = store.answers;
 };
 const drawQuiz = () => {
@@ -246,7 +268,7 @@ const drawQuiz = () => {
   }
   if (z.i >= z.qs.length && z.dare) { el.innerHTML = dares().ending(z); return; }
   if (z.i >= z.qs.length) {
-    el.innerHTML = `${endBox({ head: `You got ${z.right} out of ${z.qs.length}`, stamp: endStamp(z), pay: paidFor(z), say: `${endLine(z)} ${z.record ? 'That is your best score at these settings.' : `Your best at these settings is ${store.best[z.key]}.`}`, row: `<button class="btn go" id="start">Play again</button>${nextStep(z)}<button class="lk" id="setup">Change settings</button>` })}${canPost(z) ? '<div id="post"></div>' : z.posted ? '<p role="status"><b>You are on the board.</b></p>' : ''}${missedList(z)}${dares().offer(z)}${shareRow(z)}<form class="type" id="sign"${canPost(z) || z.posted ? ' hidden' : ''}><label for="nick">Name for the leaderboard</label><div class="field"><input id="nick" type="text" maxlength="20" autocomplete="off" value="${esc(store.nick || '')}"><button class="btn go">Save</button></div></form>${drawBoard(store.board.find(x => x.id === z.id))}${PLAY.tallyBox()}`;
+    el.innerHTML = `${endBox({ head: `You got ${z.right} out of ${z.qs.length}`, stamp: endStamp(z), pay: paidFor(z), say: `${endLine(z)} ${z.record ? 'That is your best score at these settings.' : `Your best at these settings is ${store.best[z.key]}.`}`, row: `<button class="btn go" id="start">Play again</button>${nextStep(z)}<button class="lk" id="setup">Change settings</button>` })}${canPost(z) ? '<div id="post"></div>' : z.posted ? '<p role="status"><b>You are on the board.</b></p>' : ''}${missedList(z)}${dares().offer(z)}${shareRow(z)}<form class="type" id="sign"${canPost(z) || z.posted ? ' hidden' : ''}><label for="nick">Name for the leaderboard</label><div class="field"><input id="nick" type="text" maxlength="20" autocomplete="off" value="${esc(store.nick || '')}"><button class="btn go">Save</button></div></form>${drawBoard(store.board.find(x => x.id === z.id))}${tallyHere()}`;
     if (canPost(z)) { const [level, , seasons] = z.key.split('/'); fgScores.sign($('post'), { board: 'trivia-' + level, score: z.right - (z.waved || 0), total: z.qs.length, seasons }, { name: store.nick, onName: nameIt, onDone: () => { z.posted = true; store.boardSpan = 'week'; save(); if (store.quiz === z && view === 'trivia') { drawTrivia(); atQuestion(); } } }); }
     return;
   }
@@ -261,7 +283,7 @@ const countIt = () => { const z = store.quiz; z.pick.ok = true; PLAY.mark(z.qs[z
 const advance = () => { const z = store.quiz; z.i++; z.pick = null; if (z.at) z.at = Date.now(); if (z.i >= z.qs.length) { z.over = Date.now(); const n = z.dare ? dares().pay(z) : z.right - (z.waved || 0); const good = z.dare ? dares().won(z) : paidFor(z) >= z.qs.length * .8; setTimeout(() => { PLAY.win(n, 'for that quiz'); if (good) PLAY.party(); }); } if (z.i >= z.qs.length && !z.ep && !z.dare) { const b = store.best[z.key]; z.record = b == null || z.right > b; z.beat = b != null && z.right > b; if (z.record) store.best[z.key] = z.right; const [level, , range, how] = z.key.split('/'); z.id = Date.now(); store.boardLevel = level; store.board.push({ id: z.id, name: store.nick || '', right: z.right, of: z.qs.length, level, range, how, day: new Date().toLocaleDateString('en-US') }); store.board = ['1', ...Object.keys(LEVELS)].flatMap(l => ranked(l)); } save(); drawTrivia(); $(phone() ? 'trivia' : 'v-trivia').scrollIntoView(); atQuestion(); };
 $('trivia').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.span) { store.boardSpan = b.dataset.span; save(); drawTrivia(); document.querySelector(`[data-span="${b.dataset.span}"]`)?.focus({ preventScroll: true }); } else if (b.dataset.board) { store.boardLevel = b.dataset.board; save(); drawTrivia(); document.querySelector(`[data-board="${b.dataset.board}"]`)?.focus({ preventScroll: true }); } else if (b.id === 'share') navigator.share({ text: brag(store.quiz), url: SITE + '#trivia' }).catch(() => {}); else if (b.id === 'copy') navigator.clipboard.writeText(brag(store.quiz) + ' ' + SITE + '#trivia').then(() => { $('shared').textContent = 'Copied. Paste it anywhere.'; }, () => { $('shared').textContent = brag(store.quiz) + ' ' + SITE + '#trivia'; }); else if (/^dare\b/.test(b.id)) { if (b.type !== 'submit' || !b.form) dares().press(b.id, facing); } else if (b.dataset.i) answer(+b.dataset.i); else if (b.dataset.go) { if (b.dataset.go === 'any') store.only = ''; else { store.level = b.dataset.go; store.range = b.dataset.in; } begin(); } else if (b.id === 'start') begin(); else if (b.id === 'next') advance(); else if (b.id === 'skip') guess(''); else if (b.id === 'choices') { const z = store.quiz, q = z.qs[z.i]; q.typed = false; q.opts = shuffle([q.a, ...q.wrong]); save(); drawTrivia(); document.querySelector('#trivia .ans button')?.focus({ preventScroll: true }); } else if (b.id === 'countit') countIt(); else if (b.id === 'setup') { store.quiz = null; save(); drawTrivia(); }
+  if (b.dataset.span) { store.boardSpan = b.dataset.span; save(); drawTrivia(); document.querySelector(`[data-span="${b.dataset.span}"]`)?.focus({ preventScroll: true }); } else if (b.dataset.board) { store.boardLevel = b.dataset.board; save(); drawTrivia(); document.querySelector(`[data-board="${b.dataset.board}"]`)?.focus({ preventScroll: true }); } else if (b.id === 'share') navigator.share({ text: brag(store.quiz), url: SITE + '#trivia' }).catch(() => {}); else if (b.id === 'copy') navigator.clipboard.writeText(brag(store.quiz) + ' ' + SITE + '#trivia').then(() => { $('shared').textContent = 'Copied. Paste it anywhere.'; }, () => { $('shared').textContent = brag(store.quiz) + ' ' + SITE + '#trivia'; }); else if (/^dare\b/.test(b.id)) { if (b.type !== 'submit' || !b.form) dareFrom(b); } else if (b.dataset.i) answer(+b.dataset.i); else if (b.dataset.go) { if (b.dataset.go === 'any') store.only = ''; else { store.level = b.dataset.go; store.range = b.dataset.in; } begin(); } else if (b.id === 'start') begin(); else if (b.id === 'next') advance(); else if (b.id === 'skip') guess(''); else if (b.id === 'choices') { const z = store.quiz, q = z.qs[z.i]; q.typed = false; q.opts = shuffle([q.a, ...q.wrong]); save(); drawTrivia(); document.querySelector('#trivia .ans button')?.focus({ preventScroll: true }); } else if (b.id === 'countit') countIt(); else if (b.id === 'setup') { store.quiz = null; save(); drawTrivia(); }
 });
 $('trivia').addEventListener('submit', e => { e.preventDefault(); if (e.target.id === 'dare-form') { dares().send(); return; } if (e.target.id === 'sign') { nameIt($('nick').value.trim().slice(0, 20)); drawTrivia(); atQuestion(); return; } const t = $('t-guess').value.trim(); if (t) guess(t); else $('t-guess').focus(); });
 $('trivia').addEventListener('change', e => { const k = { 't-level': 'level', 't-len': 'len', 't-range': 'range', 't-ans': 'answers', 't-only': 'only' }[e.target.id]; if (k) { store[k] = e.target.value; allDone = false; save(); drawTrivia(); $(e.target.id).focus(); } });
@@ -282,15 +304,21 @@ const cuts = CUTAWAYS_RAW.trim().split('\n').map(l => {
 const lore = LORE_RAW.trim().split('\n').map(l => { const [cat, title, text, codes] = l.split('|'), x = { cat, title, text, eps: codes ? codes.split(',').map(byCode) : [] }; x.eps.forEach(e => e.lore.push(x)); return x; });
 // the full episode notes: more references (R) and lore (L). Their text may name the target, so they stay out of the quizzes and flashcards.
 const allRefs = [...refs]; refs.forEach(r => r.ep.refs.push(r));
-const addNotes = () => {
- const nth = new Map(eps.map((e, i) => [e, i]));
- for (const l of NOTES_RAW.trim().split('\n').filter(Boolean)) {
-  const [s, e, kind, type, name, text] = l.split('|'), ep = epAt.get(s + '|' + e);
-  if (kind === 'R') { const r = { s: +s, ep, type, how: 'scene', target: name, clue: text, more: true }; allRefs.push(r); ep.refs.push(r); }
-  else { const x = { cat: type, title: name, text, eps: [ep], more: true }; ep.lore.push(x); lore.push(x); }
-}
- allRefs.sort((a, b) => nth.get(a.ep) - nth.get(b.ep));
+// An episode page gets only its own season's notes (data/pieces), and the pages that list everything get the whole file. A note that came with its season is not added twice.
+const noted = new Map(), ownLore = lore.length, addNote = l => {
+  if (!noted.has(l)) {
+    const [s, e, kind, type, name, text] = l.split('|'), ep = epAt.get(s + '|' + e), x = kind === 'R' ? { s: +s, ep, type, how: 'scene', target: name, clue: text, more: true } : { cat: type, title: name, text, eps: [ep], more: true };
+    noted.set(l, x); (kind === 'R' ? ep.refs : ep.lore).push(x);
+  }
+  const x = noted.get(l); (x.how ? allRefs : lore).push(x);
 };
+const noteLines = raw => raw.trim().split('\n').map(l => l.trim()).filter(Boolean);
+const addNotes = () => {
+  const nth = new Map(eps.map((e, i) => [e, i])); lore.length = ownLore; allRefs.length = refs.length; // start over from our own, so the order never depends on which season came first
+  noteLines(NOTES_RAW).forEach(addNote); allRefs.sort((a, b) => nth.get(a.ep) - nth.get(b.ep));
+};
+const noteSeason = page => { const s = /^ep\/(\d+)x/.exec(page)?.[1]; return s && !done.notes && !done['notes-' + s] ? s : ''; }; // the season whose notes this page still waits for
+const getNotes = async page => { const s = noteSeason(page); if (!s) return; await fgLate('notes-' + s); if (!noteSeason(page)) return; noteLines(window.NOTES_IN?.[s] || '').forEach(addNote); done['notes-' + s] = true; };
 const people = [];
 for (const l of CHARACTERS_RAW.trim().split('\n')) {
   if (l[0] === '#') { const [slug, name, full, role, voice, first] = l.slice(2).split('|'); people.push({ slug, name, full, role, voice, first: first && byCode(first), facts: [] }); }
@@ -543,21 +571,39 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-rest
 // places on the town map, for the episode, character, and storyline pages
 const spotCards = l => `<ul class="tm-spots">${l.map(({ x, say, k }) => `<li><a href="#town/${x.slug}">${drawTown.art(x.slug) || (e => e ? scene(e) : '')([k, x.first, ...(x.facts || []).flatMap(f => f.eps)].map(c => c && byCode(c)).find(e => e && scene(e)))}${esc(x.name)}</a><p>${esc(say)}</p></li>`).join('')}</ul>`;
 const placeChips = codes => { const n = new Map(); for (const k of new Set(codes)) for (const { x } of TOWN.inEp(k)) n.set(x, (n.get(x) || 0) + 1); const l = [...n].sort((a, b) => b[1] - a[1]).slice(0, 10); return l.length ? `<h3 class="toon sub">Places these episodes visit</h3><ul class="tm-chips">${l.map(([x, k]) => `<li><a href="#town/${x.slug}">${esc(x.name)}${k > 1 ? ` <span>${k}</span>` : ''}</a></li>`).join('')}</ul>` : ''; };
+let epParts; const SOON = { story: 'Getting the story...', notes: 'Getting the references and lore...' }, epHas = (k, ep) => k === 'notes' || k === 'quiz' ? !noteSeason('ep/' + epId(ep)) : ready('ep');
+// puts in the parts whose files have come. Somebody already reading further down stays where they are (most browsers see to that themselves).
+const fillEp = lost => {
+  if (view !== 'ep') return; const { ep, parts } = epParts;
+  for (const box of $('v-ep').querySelectorAll('[data-part]')) {
+    const k = box.dataset.part, here = epHas(k, ep), sorry = !here && lost === (k === 'notes' || k === 'quiz' ? 'notes' : 'rest'); if (!here && !sorry) continue;
+    const next = box.nextElementSibling, was = next && !CSS.supports('overflow-anchor', 'auto') && next.getBoundingClientRect().top;
+    box.outerHTML = here ? parts[k]() : SOON[k] ? `<div class="soon lost-part" role="alert"><p><b>${k === 'notes' ? 'The references and lore' : 'The story and a few other parts'} did not load.</b> Check your connection, then <button class="lk" onclick="location.reload()">try again</button>.</p></div>` : '';
+    if (was && was < 0) scrollBy(0, next.getBoundingClientRect().top - was);
+  }
+};
 const drawEp = (c, sub) => {
   const ep = byCode(c || ''), el = $('v-ep'); if (!ep) { location.replace('#episodes'); return; }
   if (sub === 'quiz') { if (!canQuiz(ep)) { location.replace(epHref(ep)); return; } makeEpQuiz(epId(ep)); location.replace('#trivia'); return; } // #ep/4x1/quiz starts it. Going back skips this address, so it cannot start over by itself
   const i = eps.indexOf(ep), prev = eps[i - 1], next = eps[i + 1], g = gagsIn.get(ep) || [], notes = x => x.eps.length && x.eps.includes(ep);
   const files = people.flatMap(p => p.facts.filter(notes).map(f => ({ p, f })));
   const pic = scene(ep, 'original_untouched'), used = new Set();
-  el.innerHTML = `<div class="top${pic ? ' pic' : ''}"><div><span class="code">Season ${ep.s}, ${ep.e ? 'episode ' + ep.e : 'special'}</span><h1>${esc(ep.title)}</h1><p>${esc(ep.about)}</p><p class="meta">First aired ${day(ep.date)}${ep.writer ? `. Written by ${esc(ep.writer)}` : ''}. <a href="${link(ep)}">Read the full plot</a></p><div class="row do">${canQuiz(ep) ? `<button class="btn go" data-epquiz="${ep.s}x${ep.n}">Quiz me on this episode</button>` : ''}${seenBtn(ep)}</div></div>${pic}</div>
-  <div class="body picks">${PLAY.popQuiz('ep', ep.s + 'x' + ep.n)}${storyStrip(ep, kit, used)}${threadStrip(ep.s + 'x' + ep.n, kit)}${videosIn(ep).length ? `<h2>Longer scenes from this episode</h2>${tubes(videosIn(ep), true)}${TUBE_NOTE}` : ''}${(s => s.length ? `<h2>Clips from this episode</h2><ul class="shots wide">${s.map(c => `<li>${play(c)}<p>${esc(c[2])}</p></li>`).join('')}</ul>` : '')(shotsIn(ep).filter(c => !used.has(c[1]) && !ep.cuts.some(x => shotFor(ep, x.title) === c)))}
-  ${guestStars(ep, kit)}
-  ${(l => l.length ? `<h2>Where this episode goes</h2>${spotCards(l)}` : '')(TOWN.inEp(ep.s + 'x' + ep.n).slice(0, 8))}
+  // The page opens on what is already here. These parts need files of their own, so each keeps a place until fillEp puts it in.
+  const parts = {
+    story: () => storyStrip(ep, kit, used) + threadStrip(epId(ep), kit),
+    town: () => (s => s.length ? `<h2>Clips from this episode</h2><ul class="shots wide">${s.map(c => `<li>${play(c)}<p>${esc(c[2])}</p></li>`).join('')}</ul>` : '')(shotsIn(ep).filter(c => !used.has(c[1]) && !ep.cuts.some(x => shotFor(ep, x.title) === c))) + guestStars(ep, kit) + (l => l.length ? `<h2>Where this episode goes</h2>${spotCards(l)}` : '')(TOWN.inEp(epId(ep)).slice(0, 8)),
+    songs: () => SONGS.inEp(ep, used),
+    notes: () => (ep.refs.length ? `<h2>${plural(ep.refs.length, 'reference')}</h2>${cardGrid(ep.refs.map(r => [pics.refer(ep, r.target, r.clue, used), r]).sort((a, b) => !!(b[0]?.exact || b[0]?.credit) - !!(a[0]?.exact || a[0]?.credit)).map(([p, r]) => card(p, esc(r.target), esc(r.clue))))}` : '') + (ep.lore.length || files.length ? `<h2>Lore from this episode</h2>${cardGrid([...ep.lore.map(x => card(pics.lore(x, used), esc(x.title), esc(x.text))), ...files.map(({ p, f }) => card(pics.fact(p, f, used), `<a href="#who/${p.slug}">${esc(p.name)}</a>`, esc(f.text)))])}` : ''),
+    canon: () => (([a, b]) => a.length || b.length ? `<h2>Canon in this episode</h2>${a.map(c => canonBits(kit).clash(c, used)).join('')}${b.length ? cardGrid(b.map(x => canonBits(kit).fact(x, used))) : ''}` : '')(inCanon(ep)),
+    quiz: () => canQuiz(ep) ? `<button class="btn go" data-epquiz="${epId(ep)}">Quiz me on this episode</button>` : ''
+  };
+  epParts = { ep, parts }; const part = k => epHas(k, ep) ? parts[k]() : `<div class="soon" data-part="${k}">${SOON[k] ? `<p>${SOON[k]}</p>` : ''}</div>`;
+  el.innerHTML = `<div class="top${pic ? ' pic' : ''}"><div><span class="code">Season ${ep.s}, ${ep.e ? 'episode ' + ep.e : 'special'}</span><h1>${esc(ep.title)}</h1><p>${esc(ep.about)}</p><p class="meta">First aired ${day(ep.date)}${ep.writer ? `. Written by ${esc(ep.writer)}` : ''}. <a href="${link(ep)}">Read the full plot</a></p><div class="row do">${canQuiz(ep) ? parts.quiz() : part('quiz')}${seenBtn(ep)}</div></div>${pic}</div>
+  <div class="body picks">${PLAY.popQuiz('ep', ep.s + 'x' + ep.n)}${part('story')}${videosIn(ep).length ? `<h2>Longer scenes from this episode</h2>${tubes(videosIn(ep), true)}${TUBE_NOTE}` : ''}${part('town')}
   ${ep.cuts.length ? `<h2>${plural(ep.cuts.length, 'cutaway')}</h2>${cardGrid(ep.cuts.map(c => card(pics.cut(c, used), `<a href="${cutHref(c)}">${esc(c.title)}</a>`, esc(c.text), c.ref ? `<p class="meta">Spoofs ${esc(c.ref)}</p>` : '')))}` : ''}
-  ${SONGS.inEp(ep, used)}
-  ${ep.refs.length ? `<h2>${plural(ep.refs.length, 'reference')}</h2>${cardGrid(ep.refs.map(r => [pics.refer(ep, r.target, r.clue, used), r]).sort((a, b) => !!(b[0]?.exact || b[0]?.credit) - !!(a[0]?.exact || a[0]?.credit)).map(([p, r]) => card(p, esc(r.target), esc(r.clue))))}` : ''}
-  ${ep.lore.length || files.length ? `<h2>Lore from this episode</h2>${cardGrid([...ep.lore.map(x => card(pics.lore(x, used), esc(x.title), esc(x.text))), ...files.map(({ p, f }) => card(pics.fact(p, f, used), `<a href="#who/${p.slug}">${esc(p.name)}</a>`, esc(f.text)))])}` : ''}
-  ${(([a, b]) => a.length || b.length ? `<h2>Canon in this episode</h2>${a.map(c => canonBits(kit).clash(c, used)).join('')}${b.length ? cardGrid(b.map(x => canonBits(kit).fact(x, used))) : ''}` : '')(inCanon(ep))}
+  ${part('songs')}
+  ${part('notes')}
+  ${part('canon')}
   ${g.length ? `<h2>Running gags</h2>${cardGrid(g.map(x => { return card(pics.gag(x.g.name, x.note, ep, used), `<a href="#gags/${x.g.i}">${esc(x.g.name)}</a>`, esc(x.note) + '.'); }))}<button class="lk" data-m="${ep.s}x${ep.n}">See these on the gag map</button>` : ''}
   <div class="turn">${prev ? `<a href="${epHref(prev)}">Previous: ${esc(prev.title)}</a>` : '<span></span>'}${next ? `<a href="${epHref(next)}">Next: ${esc(next.title)}</a>` : ''}</div></div>`;
 };
@@ -620,7 +666,7 @@ $('wall').innerHTML = [...hung.slice(0, 5), ...shuffle([...regulars, ...others])
 const kit = { byCode, epHref, cutHref, code, esc, plural, still, scene, faceOf, people, person, play, shotFor, calm, placeChips, card, cardGrid, showPic, pics }; // and CANON, from absorb
 document.addEventListener('click', e => { const s = e.target.closest('[data-clash]')?.dataset.clash; if (s) setTimeout(() => { const c = document.getElementById('clash-' + s), rest = c?.closest('[hidden]'); if (rest?.matches('.clashes')) { rest.hidden = false; rest.nextElementSibling.remove(); } c?.scrollIntoView(); }, 60); });
 let catNow; const CAT = () => catNow ||= makeCatalog(allRefs, cuts, norm);
-const PLAY = startPlay({ scene, esc, plural, shuffle, faceOf, person, people, facts, store, save, calm, clips: CLIPS, playClip: play, epHref, byCode, pickNote, factQ, eps, course: { cuts, refs: allRefs, lore, pics, norm, card, showPic, cutHref, shareRow, site: SITE }, startQuiz: async lv => { try { await need('trivia'); } catch { location.hash = 'trivia'; return; } store.level = lv; store.len = '10'; store.range = ''; store.only = ''; store.quiz = null; start(); location.hash = 'trivia'; } });
+const PLAY = startPlay({ scene, esc, plural, shuffle, faceOf, person, people, facts, store, save, calm, clips: CLIPS, playClip: play, epHref, byCode, pickNote, factQ, eps, course: { cuts, refs: allRefs, lore, pics, norm, card, showPic, cutHref, shareRow, site: SITE }, startQuiz: async lv => { store.level = lv; store.len = '10'; store.range = ''; store.only = ''; store.quiz = null; try { await getHand(); } catch { location.hash = 'trivia'; return; } start(); location.hash = 'trivia'; } });
 document.addEventListener('click', e => { const b = e.target.closest('button[data-left]'); if (!b) return; Object.assign(store, { level: b.dataset.left, len: '10', range: '', only: 'left', quiz: null }); start(); if (location.hash === '#trivia') scrollTo(0, 0); else location.hash = 'trivia'; });
 const addSongs = () => { SONGS = startSongs({ eps, epAt, clips: CLIPS, videos: VIDEOS, seasons, norm, catalog, esc, code, num, epHref, whoLink, pictured, tube, reel, run, scene, day, card, cardGrid, pics }); }; // once the late files are in
 const addOnTv = () => { ONTV = startOnTv({ eps, epAt, seasons, norm, esc, code, num, epHref, cutHref, whoLink, pictured, people, pics, plural }); };
@@ -646,7 +692,7 @@ let SONGS, ONTV, view, waiting = '';
 const SORRY = '<h2 role="alert">Part of the site did not load</h2><p>Check your connection, then <button class="lk" onclick="location.reload()">try again</button>.</p>';
 // need(page) gets everything a page uses, then puts it to work. Which files those are is written beside them near the end of index.html.
 // A page can start before the trivia questions are here: QUIZ lists the ones that cannot, and the rest fill in their question when it comes.
-const QUIZ = /^((quiz|play|trivia|cards|search|week)\b|ep\/\w+\/quiz)/, breathe = () => new Promise(ok => { const c = new MessageChannel(); c.port1.onmessage = ok; c.port2.postMessage(0); });
+const QUIZ = /^((quiz|play|trivia|cards|search|week)\b)/, breathe = () => new Promise(ok => { const c = new MessageChannel(); c.port1.onmessage = ok; c.port2.postMessage(0); });
 const here = { songs: () => typeof SONGS_RAW !== 'undefined' && typeof startSongs !== 'undefined', ontv: () => typeof ONTV_RAW !== 'undefined' && typeof startOnTv !== 'undefined', stories: () => ![typeof STORIES_1_RAW, typeof STORIES_2_RAW, typeof STORIES_3_RAW, typeof STORIES_4_RAW, typeof readStories].includes('undefined') };
 const did = {}, done = {}, once = (k, here, f) => here ? did[k] ||= f() : null;
 const absorb = page => Promise.all([ // files that have to be worked into what is already here, each one time
@@ -656,29 +702,39 @@ const absorb = page => Promise.all([ // files that have to be worked into what i
   once('ontv', here.ontv(), async () => { addOnTv(); done.ontv = true; }),
   once('stories', here.stories(), async () => { readStories(); done.stories = true; }),
   QUIZ.test(page) && once('quiz', fgLate.has('quiz'), async () => {
-    await breathe(); for (const x of readFacts()) facts.push(x);
-    await breathe(); markSeasons(); await breathe();
+    for (const f of fgLate.deal) { await breathe(); addHand(+f.slice(5)); } for (const x of readFacts()) facts.push(x); await breathe();
     for (let t = performance.now(), l = PLAY.learn(); !l.next().done;) if (performance.now() - t > 30) { await breathe(); t = performance.now(); }
     done.quiz = true;
   })
 ]);
-const ready = page => fgLate.has(page) && (done.canon || typeof readCanon === 'undefined') && (done.notes || typeof NOTES_RAW === 'undefined') && (done.songs || !here.songs()) && (done.ontv || !here.ontv()) && (done.stories || !here.stories()) && (done.quiz || !QUIZ.test(page));
-const need = async page => { if (ready(page)) return; await Promise.all([fgLate(page), QUIZ.test(page) && fgLate('quiz')]); await absorb(page); };
+const ready = page => fgLate.has(page) && (done.canon || typeof readCanon === 'undefined') && (done.notes || typeof NOTES_RAW === 'undefined') && (done.songs || !here.songs()) && (done.ontv || !here.ontv()) && (done.stories || !here.stories()) && (done.quiz || !QUIZ.test(page)) && !noteSeason(page);
+const need = async page => { if (ready(page)) return; await Promise.all([fgLate(page), QUIZ.test(page) && fgLate('quiz'), getNotes(page)]); await absorb(page); };
+// Two pages open before all of their files are here. An episode page fills in its parts as they come, and trivia needs only a few of the questions to start.
+const epQuizAt = page => /^ep\/\w+\/quiz$/.test(page), sketch = page => page === 'trivia' ? !store.quiz || fgLate.has('trivia') : epQuizAt(page) ? !noteSeason(page) : /^ep\b/.test(page);
+const toOpen = page => page === 'trivia' ? fgLate('trivia') : epQuizAt(page) ? getNotes(page) : need(page);
+// what is needed first comes first, and the rest after it, so they do not slow each other down
+const finish = async page => {
+  if (page === 'trivia') { await fgLate('trivia'); const l = [...fgLate.deal]; for (let n = 1; l.length; n = 3) await Promise.all(l.splice(0, n).map(f => fgLate(f))); }
+  else if (/^ep\//.test(page)) await getNotes(page).then(() => fillEp(), () => { if (location.hash.startsWith('#' + page)) fillEp('notes'); });
+  await need(page.split('/')[0]);
+};
+let finishing = Promise.resolve();
 const soon = f => window.requestIdleCallback ? requestIdleCallback(f) : setTimeout(f, 30);
 const route = () => {
-  let rest, sub; [view, rest, sub] = location.hash.slice(1).split('/'); if (!Object.hasOwn(views, view)) view = 'explore'; const at = location.hash, page = rest ? view + '/' + rest + (sub === 'quiz' ? '/quiz' : '') : view, early = page === 'trivia' && !ready(page) && (putAway(), !store.quiz), open = view === 'explore' || early || ready(page);
+  let rest, sub; [view, rest, sub] = location.hash.slice(1).split('/'); if (!Object.hasOwn(views, view)) view = 'explore'; const at = location.hash, page = rest ? view + '/' + rest + (sub === 'quiz' ? '/quiz' : '') : view, early = (page === 'trivia' && putAway(), !ready(page) && sketch(page)), open = view === 'explore' || early || ready(page);
   for (const v in views) $('v-' + v).hidden = v !== view;
   document.querySelectorAll('nav a').forEach(a => { if (a.hash === '#' + (UNDER[view] || view) && location.hash !== '#play/account') { a.setAttribute('aria-current', 'page'); } else a.removeAttribute('aria-current'); });
   $('wait').hidden = open; if (!open && waiting !== at) { $('wait').innerHTML = 'One moment...'; setTimeout(() => { if (waiting === at && !$('wait').hidden) $('wait').innerHTML = 'Still loading. A slow connection can take a minute.'; }, 10000); }
   if (arrived) shut(); document.querySelectorAll('video').forEach(v => v.pause()); document.querySelectorAll('iframe').forEach(f => f.remove());
-  if (!open) { for (const v in views) $('v-' + v).hidden = true; scrollTo(0, 0); if (waiting !== at) { waiting = at; const mine = () => waiting === at && location.hash === at; need(page).then(() => { if (mine()) { waiting = ''; route(); } }, () => { if (mine()) { waiting = ''; $('wait').innerHTML = SORRY; } }); } return; }
-  waiting = ''; if (early) need(page).then(() => { if ($('tally-in')) $('tally-in').outerHTML = PLAY.tallyBox(); }, () => {});
+  if (!open) { for (const v in views) $('v-' + v).hidden = true; scrollTo(0, 0); if (waiting !== at) { waiting = at; const mine = () => waiting === at && location.hash === at; toOpen(page).then(() => { if (mine()) { waiting = ''; route(); } }, () => { if (mine()) { waiting = ''; $('wait').innerHTML = SORRY; } }); } return; }
+  waiting = '';
   $('play-h').hidden = !rest || rest === 'clam' || at === '#play/course'; stopSeason(); views[view](rest, sub); if (location.hash !== at) return; // an address that does not exist was sent on, and gets drawn on its own
   shorten(rest);
   if (view === 'explore') run($('screen').querySelector('.vid'));
   const name = view === 'ep' ? byCode(rest || '')?.title : view === 'cut' ? byCode(rest || '')?.cuts.find(c => cutSlug(c.title) === sub)?.title : view === 'song' ? SONGS.find(rest, sub)?.title : view === 'who' ? person.get(rest)?.name : (view === 'story' && ARCS.find(a => a.id === rest)?.name) || (view === 'town' && (TOWN.by.get(rest) || TOWN.AWAY.find(a => a.slug === rest))?.name) || (view === 'catalog' && CAT().by.get(rest)?.name) || (view === 'ontv' && (ONTV.find(rest)?.name || (Object.hasOwn(ONTV_KINDS, rest || '') && ONTV_KINDS[rest][0] + ' on TV in Quahog'))) || (view === 'guests' && guestData(kit).bySlug.get(rest)?.name) || (view === 'lists' && topLists(kit).find(l => l.id === rest)?.title) || NAMES[view];
   document.title = name ? name + ' - Family Guy Study Guide' : 'Family Guy Clips, Lore, References, and Cutaways | Family Guy Study Guide'; scrollTo(0, 0); PLAY.visit(view, rest, sub);
-  if (document.querySelector('main > section:not([hidden]) [data-wait]')) need('quiz').then(PLAY.fill, PLAY.fill);
+  if (early && !epQuizAt(page)) finishing = finish(page).then(() => { if (view === 'ep') fillEp(); if ($('tally-in')) $('tally-in').outerHTML = PLAY.tallyBox(); }, () => { if (view === 'ep') fillEp('rest'); });
+  if (document.querySelector('main > section:not([hidden]) [data-wait]')) finishing.then(() => need('quiz')).then(PLAY.fill, PLAY.fill);
   // after a link is followed, the keyboard and screen readers start at the new page, not back at the menu
   if (arrived && !$('main').contains(document.activeElement?.offsetParent ? document.activeElement : null)) $('main').focus({ preventScroll: true }); arrived = false;
 };
@@ -719,7 +775,7 @@ addEventListener('keydown', e => {
   } else if (view === 'trivia' && !facing && store.quiz && store.quiz.i < store.quiz.qs.length && /^[1-4]$/.test(e.key)) answer(+e.key - 1);
 });
 // pointing at a link or pressing it starts on that page's files, and once the front page has settled the rest are put in the browser's cache
-for (const on of ['pointerover', 'pointerdown', 'focusin']) document.addEventListener(on, e => { const a = e.target.closest?.('a[href^="#"]'), page = a && a.getAttribute('href').slice(1).split('/').slice(0, 2).join('/'); if (page && Object.hasOwn(views, page.split('/')[0]) && page !== 'explore' && !(on === 'pointerover' && e.pointerType !== 'mouse')) need(page).catch(() => {}); }, { passive: true });
-if (!navigator.connection?.saveData) { const later = () => setTimeout(() => soon(fgLate.ahead), 1500); document.readyState === 'complete' ? later() : addEventListener('load', later); }
+for (const on of ['pointerover', 'pointerdown', 'focusin']) document.addEventListener(on, e => { const a = e.target.closest?.('a[href^="#"]'), page = a && a.getAttribute('href').slice(1).split('/').slice(0, 2).join('/'); if (page && Object.hasOwn(views, page.split('/')[0]) && page !== 'explore' && !(on === 'pointerover' && e.pointerType !== 'mouse')) (page === 'trivia' ? fgLate(page).then(() => fgLate(fgLate.deal[0])) : /^ep\//.test(page) ? getNotes(page) : need(page)).catch(() => {}); }, { passive: true });
+if (!navigator.connection?.saveData) { const later = () => setTimeout(() => finishing.then(() => soon(fgLate.ahead)), 1500); document.readyState === 'complete' ? later() : addEventListener('load', later); }
 tune(); route(); fgLate.live = true; if ($('q').value.trim()) setSearch($('q').value); /* typed while the page was still loading */ if (window.fgAccount) fgAccount.onNick = nameIt; window.fgAccount?.start(d => { if (d.fake && fgLate.has('fake')) Object.assign(fakeRec, d.fake); adopt(d.s || {}); }); startEggs({ $, esc, calm, tube, cutHref, epHref, byCode, gags, people, niche, lore, pickSome, cuts, videos: VIDEOS });
 }

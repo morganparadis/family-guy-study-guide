@@ -3,6 +3,7 @@
 // Run before publishing: node scripts/stamp.mjs   (add --check to only verify)
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import './pieces.mjs'; // first the small files made from data/, so their tags are right (with --check it only verifies them)
 
 const root = new URL('../', import.meta.url);
 const page = readFileSync(new URL('index.html', root), 'utf8');

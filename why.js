@@ -8,7 +8,7 @@ const whatIs = (() => {
   const MAIN = new Set(['peter', 'lois', 'chris', 'meg', 'stewie', 'brian', 'quagmire', 'glenn', 'cleveland', 'joe']);
   let known;
   const read = () => {
-    known = { who: new Map(), ep: new Map(), place: new Map(), ref: new Map() };
+    known = { all: typeof PLACES !== 'undefined', who: new Map(), ep: new Map(), place: new Map(), ref: new Map() };
     const put = (kind, name, text) => { const k = flat(name); if (k && !known[kind].has(k)) known[kind].set(k, text); };
     const people = CHARACTERS_RAW.split('\n').filter(l => l.startsWith('# ')).map(l => l.slice(2).split('|')), times = {};
     for (const p of people) { const w = flat(p[1]).split(' ')[0]; times[w] = (times[w] || 0) + 1; }
@@ -20,7 +20,7 @@ const whatIs = (() => {
     for (const l of REFERENCES_RAW.trim().split('\n')) { const [s, e, , , target, clue] = l.split('|'); if (clue && title.has(s + '|' + e)) put('ref', target, `the show spoofs it in "${title.get(s + '|' + e)}." ${end(clue)}`); }
   };
   return (pick, right) => {
-    if (!pick || !right) return ''; if (!known) read();
+    if (!pick || !right) return ''; if (!known || (!known.all && typeof PLACES !== 'undefined')) read(); // the places can come after the first question
     const a = flat(pick), b = flat(right);
     if (a !== b && known.who.has(a) && MAIN.has(a.split(' ')[0]) && !/ jr$/.test(a)) return ''; // everybody knows who Peter is; only a hand-written reason helps there
     for (const kind of ['who', 'ep', 'place', 'ref']) if (known[kind].has(a) && known[kind].has(b)) return known[kind].get(a);
