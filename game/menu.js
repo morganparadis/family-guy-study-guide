@@ -92,6 +92,7 @@ export const buildMenu = ctx => {
       + big('open', 'Missions', missions().length ? `${medals()} of ${missions().length} with a medal` : 'Not ready yet', '', 'missions')
       + (ctx.extras ? big('go', 'Odd jobs', save.extras?.shift?.jobs ? `Best shift: ${save.extras.shift.jobs} jobs` : 'Riders, crates, and a clock', '', 'shift') + big('go', 'Poultry feud', save.extras?.feud?.won ? `Won ${save.extras.feud.won}, lost ${save.extras.feud.lost}` : 'A truck holds a grudge', '', 'feud') : '')
       + (ctx.races ? big('open', 'Races and stunts', ctx.races.line(), '', 'races') : '')
+      + (ctx.cup ? big('open', 'Quahog Cup', ctx.cup.line(), '', 'cup') : '')
       + (ctx.boats ? big('open', 'Boats', ctx.boats.line(), '', 'boats') : '')
       + (ctx.chases ? big('open', 'Big chases', `${ctx.chases.list.filter(c => c.medal).length} of ${ctx.chases.list.length} finished`, '', 'chases') : '')
       + big('open', 'Tape shelf', `${ctx.collect?.total?.() ?? 0} of ${tapes().length || 30} clips unlocked`, '', 'shelf')
@@ -115,8 +116,9 @@ ${places(true, 'Drive')}
 <p class="dx-turns">${matchMedia('(pointer: coarse)').matches ? 'Tight corner? Hold <b>DRIFT</b> while you turn.' : 'Tight corner? Hold <b>Space</b> to whip around it, or <b>Shift</b> to drift and keep your speed.'}</p>
 <p class="via">A fan-made study game, not connected to the show or its makers. The town, cars, and missions are original. The show appears only as official clips. Google Analytics counts visits.</p>` }),
     pause: () => ({ title: 'Paused', back: false,
-      html: places(false, 'Keep driving', play.busy && play.busy !== 'daily' && ctx.missions?.quit ? big('go', ctx.boats?.riding ? 'Back to the car' : ctx.friends?.racing ? 'Leave the race' : ctx.chases?.active ? 'End the chase' : ctx.extras?.active === 'shift' ? 'End the shift' : ctx.extras?.active ? 'Call off the feud' : ctx.races?.active ? 'Quit the race' : 'Quit the mission', 'You keep your coins', '', 'quit-mission') : '') }),
+      html: places(false, 'Keep driving', play.busy && play.busy !== 'daily' && ctx.missions?.quit ? big('go', ctx.boats?.riding ? 'Back to the car' : ctx.friends?.racing || ctx.cup?.active ? 'Leave the race' : ctx.chases?.active ? 'End the chase' : ctx.extras?.active === 'shift' ? 'End the shift' : ctx.extras?.active ? 'Call off the feud' : ctx.races?.active ? 'Quit the race' : 'Quit the mission', 'You keep your coins', '', 'quit-mission') : '') }),
     races: () => ctx.races.screen(),
+    cup: d => ctx.cup.screen(d),
     missions: () => { const list = missions(), groups = new Map(); for (const m of list) groups.has(m.chapter) ? groups.get(m.chapter).push(m) : groups.set(m.chapter, [m]);
       return { title: 'Missions', html: list.length ? `<p>Every mission is a run of questions answered with the car. Medals need right answers, not only speed.</p>` + [...groups].map(([name, ms]) => `<section class="dx-chapter">${name ? `<h2>${esc(name)}</h2>` : ''}<ul class="dx-rows">${ms.map(m => `<li><div><h3>${esc(m.title)}</h3><p>${esc(m.brief)}</p><p class="meta"><span class="medal m${m.medal}"><i aria-hidden="true"></i>${MEDAL[m.medal]}</span>${m.best ? ` &nbsp; Best time ${clock(m.best)}` : ''}${m.type ? ` &nbsp; ${esc(m.type)}${m.questions ? ', ' + m.questions + ' questions' : ''}` : ''}${m.locked && m.why ? ` &nbsp; ${esc(m.why)}` : ''}</p></div>
 <button class="btn ${m.locked ? '' : 'go'}" data-act="mission" data-v="${esc(m.id)}" data-k="m:${esc(m.id)}"${m.locked ? ' aria-disabled="true"' : ''}>${m.locked ? 'Locked' : m.medal ? 'Play again' : 'Start'}<span class="sr">: ${esc(m.title)}</span></button></li>`).join('')}</ul></section>`).join('')
@@ -238,12 +240,13 @@ ${done ? `<p class="note" role="status"><b>${d.picked === q.answer ? 'Right!' : 
   const ask = ({ question, title }) => new Promise(done => { const t0 = performance.now(); open('ask', { question, title, done: picked => done({ right: picked === question.answer, picked, time: (performance.now() - t0) / 1000 }) }); });
 
   // starting one thing ends whatever else is going on. Only one of them can be running, so the order does not matter
-  const stopAll = () => { ctx.collect?.quitDaily?.(); for (const k of ['friends', 'chases', 'races', 'boats', 'extras', 'missions']) ctx[k]?.quit?.(); };
+  const stopAll = () => { ctx.collect?.quitDaily?.(); for (const k of ['friends', 'cup', 'chases', 'races', 'boats', 'extras', 'missions']) ctx[k]?.quit?.(); };
   const acts = {
     back, open: v => open(v),
-    go: v => { if (v === 'title') return open('title'); close(); if (v === 'daily') { stopAll(); ctx.collect?.startDaily?.(); } else if (v === 'quit-daily') ctx.collect?.quitDaily?.(); else if (v === 'quit-mission') ctx.friends?.quit?.() || ctx.chases?.quit?.() || ctx.races?.quit?.(true) || ctx.boats?.quit?.() || ctx.extras?.quit?.() || ctx.missions?.quit?.(); else if (v === 'shift' || v === 'feud') { if (ctx.extras?.active !== v) stopAll(); ctx.extras?.[v === 'shift' ? 'startShift' : 'startFeud']?.(); } },
+    go: v => { if (v === 'title') return open('title'); close(); if (v === 'daily') { stopAll(); ctx.collect?.startDaily?.(); } else if (v === 'quit-daily') ctx.collect?.quitDaily?.(); else if (v === 'quit-mission') ctx.friends?.quit?.() || ctx.cup?.quit?.() || ctx.chases?.quit?.() || ctx.races?.quit?.(true) || ctx.boats?.quit?.() || ctx.extras?.quit?.() || ctx.missions?.quit?.(); else if (v === 'shift' || v === 'feud') { if (ctx.extras?.active !== v) stopAll(); ctx.extras?.[v === 'shift' ? 'startShift' : 'startFeud']?.(); } },
     race: v => { close(); try { stopAll(); ctx.races.go(v); } catch (e) { console.warn('race did not start', e); } },
     boats: v => { close(); if (v === 'land') ctx.boats?.quit?.(); else if (v === 'stop') ctx.boats?.stop?.(); else map.go('harbor'); },
+    cup: v => { if (v.startsWith('level:')) { ctx.cup.go(v); return draw('cl:' + v.slice(6)); } close(); try { stopAll(); ctx.cup.go(v); } catch (e) { console.warn('cup did not start', e); } },
     chase: v => { close(); try { stopAll(); ctx.chases?.start?.(v); } catch (e) { console.warn('chase did not start', e); } },
     mission: v => { close(); try { stopAll(); ctx.missions?.start?.(v); } catch (e) { console.warn('mission did not start', e); } },
     tape: (v, el) => { if (el.hasAttribute('data-swap')) { stack[stack.length - 1].data = { id: v }; draw(el.dataset.k); } else open('tape', { id: v }); },

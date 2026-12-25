@@ -61,18 +61,18 @@ export const buildSky = ctx => {
     if (snap) { wet = wetTo; white = whiteTo; } else { wet += clamp(wetTo - wet, -dt / 40, dt / 9); white += clamp(whiteTo - white, -dt / 70, dt / 32); } if (phys) phys.weather = 1 - .1 * clamp((wet - .25) / .75, 0, 1) * (1 - white) - .24 * clamp((white - .42) / .58, 0, 1); };
   const fixed = () => { time = choice === 'day' ? .27 : choice === 'sunset' ? .545 : choice === 'night' ? .76 : time; };
   const refresh = () => { fixed(); advance(0, true); flash = 0; paint(true); lights.refresh(); lights.update(1, state, U.skA.value.x, calm()); };
-  const choose = v => { if (!CHOICES.includes(v)) return; choice = play.save.sky = v; play.keep(); if (v === 'auto' && time > .25) time = MORNING; if (v === 'rain' || v === 'snow') time = Math.min(time, .3); bow = bowT = eased = 0; refresh(); };
+  const choose = v => { if (!CHOICES.includes(v)) return; held = null; choice = play.save.sky = v; play.keep(); if (v === 'auto' && time > .25) time = MORNING; if (v === 'rain' || v === 'snow') time = Math.min(time, .3); bow = bowT = eased = 0; refresh(); };
 
   // ---- right answers and the weather ----
   const rainbow = () => { bowT = 45; const h = state.heading + .35; dome.bow.value.set(Math.sin(h) * .995, -.1, Math.cos(h) * .995, 0); play.earn(20, 'rainbow'); tell = 'A rainbow! Right answers pay extra'; tellT = 2.6; };
-  play.on('answer', e => { if (!e?.right || look.hud.paused) return; if (bowT > 0) { play.earn(10, 'rainbow'); return; } const k = want();
+  play.on('answer', e => { if (!e?.right || look.hud.paused || held) return; if (bowT > 0) { play.earn(10, 'rainbow'); return; } const k = want();
     if (k === 'snow' && w[3] > .4) { play.earn(5, 'snow'); return; } if (!BAD[k]) return;
     if (choice === 'rain') { eased = 45; rainbow(); return; } left -= 45; if (left < 25) { begin('clear', 150); rainbow(); } else { tell = 'Right! The weather is starting to clear'; tellT = 2.6; } });
 
   const fx = ctx.car.fx, dust = fx.dust; if (dust) fx.dust = (x, y, z, vx, vz, k = 1) => white > .3 ? fx.smoke(x, y, z, vx, vz, k * .7) : dust(x, y, z, vx, vz, wet > .5 ? k * .5 : k); // powder, not dust, when there is snow
 
   begin(roll(true)); if (kind === 'clear' && december) white = .42; refresh();
-  const update = (dt, car) => { if (!(dt > 0)) return; clock += dt; if (choice === 'auto' || choice === 'rain' || choice === 'snow') time = (time + dt / DAY) % 1; if (choice === 'auto' && (left -= dt) <= 0) begin(roll());
+  const update = (dt, car) => { if (!(dt > 0)) return; clock += dt; if (!held && (choice === 'auto' || choice === 'rain' || choice === 'snow')) time = (time + dt / DAY) % 1; if (!held && choice === 'auto' && (left -= dt) <= 0) begin(roll());
     if (eased > 0) eased -= dt; if (bowT > 0) bowT -= dt; bow += clamp((bowT > 2 ? 1 : 0) - bow, -dt / 3, dt / 2.5); if (tell && (tellT -= dt) <= 0) { say(tell, 3600); tell = null; }
     if (!tipped && BAD[want()] && !play.busy && w[0] > .5 && !tell && car.speed > 4) { tipped = true; say('Bad weather. Right answers clear it sooner', 3400); }
     else if (!tipped && want() === 'snow' && !play.busy && clock > 25 && car.speed > 4) { tipped = true; say('Snow day! Right answers pay 5 extra coins', 3400); }
@@ -83,6 +83,9 @@ export const buildSky = ctx => {
     // spray and powder off the back wheels
     if (phys && car.speed > 7 && !car.airborne && (wet > .4 || white > .5) && (mistT -= dt) <= 0) { mistT = calm() ? .2 : .055; const s = Math.sin(car.heading), c = Math.cos(car.heading), side = Math.random() < .5 ? -.75 : .75; ctx.car.fx.smoke?.(car.x - s * 1.5 + c * side, car.y, car.z - c * 1.5 - s * side, phys.vx, phys.vz, (white > .5 ? .75 : .5) * Math.min(1, car.speed / 18)); } };
   let rise = 0;
-  return { update, choose, get choice() { return choice; }, get now() { return { time, weather: want(), wet, white, dark: U.skA.value.x, grip: phys?.weather ?? 1, bow }; }, lights, fall,
+  // a race may borrow the sky: its own hour and weather, standing still, until it hands it back
+  let held = null; const hold = (t, k) => { held ||= { choice, time, kind, left, white, wet }; choice = 'auto'; time = t; kind = k; bow = bowT = eased = 0; refresh(); };
+  const release = () => { if (!held) return; ({ choice, time, kind, left, white, wet } = held); held = null; const a = white, b = wet; refresh(); white = a; wet = b; paint(true); };
+  return { update, choose, hold, release, get choice() { return choice; }, get now() { return { time, weather: want(), wet, white, dark: U.skA.value.x, grip: phys?.weather ?? 1, bow }; }, lights, fall,
     set(t, k) { if (t != null) time = t; if (k) begin(k, 200); choice = 'auto'; advance(0, true); if (k === 'clear' && !december) white = 0; paint(true); lights.refresh(); }, rainbow }; // for tests: does not touch the saved choice
 };

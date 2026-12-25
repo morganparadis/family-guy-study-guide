@@ -73,13 +73,15 @@ export const buildItems = ctx => {
   const nearO = [], nearK = []; let nearN = 0;
   const pick = (list, k, x, z, r2) => { for (const o of list) if (o.on && !o.hidden && (o.x - x) * (o.x - x) + (o.z - z) * (o.z - z) < r2) { nearK[nearN] = k; nearO[nearN++] = o; } };
   const sweep = (x, z, r, parked) => { nearN = 0; const r2 = r * r; if (traffic) { pick(traffic.cars, 'car', x, z, r2); if (parked) pick(traffic.parked, 'car', x, z, r2); } if (ctx.cops) pick(ctx.cops.cars, 'cop', x, z, r2);
-    if (ctx.extras?.active === 'feud') { const k = ctx.extras.state.k; if ((k.x - x) ** 2 + (k.z - z) ** 2 < r2) { nearK[nearN] = 'truck'; nearO[nearN++] = k; } } };
+    if (ctx.extras?.active === 'feud') { const k = ctx.extras.state.k; if ((k.x - x) ** 2 + (k.z - z) ** 2 < r2) { nearK[nearN] = 'truck'; nearO[nearN++] = k; } }
+    if (ctx.foes) for (const o of ctx.foes.list) if (ctx.foes.open(o) && (o.x - x) ** 2 + (o.z - z) ** 2 < r2) { nearK[nearN] = 'foe'; nearO[nearN++] = o; } }; // the rivals in a race
   // chasers that are spinning, sliding about, or looking into a crate
   const dizzy = Array.from({ length: 10 }, () => ({ o: null, t: 0, spin: 0, how: '' }));
   const isDizzy = o => { for (const d of dizzy) if (d.t > 0 && d.o === o) return true; return false; };
   const daze = (o, t, spin, how) => { let d = dizzy[0]; for (const q of dizzy) if (q.o === o) { d = q; break; } else if (q.t < d.t) d = q; d.o = o; d.t = t; d.spin = spin; d.how = how; };
   const side = () => Math.random() < .5 ? -1 : 1;
   const knock = (k, o, vx, vz, spin) => { // send one of them off with this push
+    if (k === 'foe') return ctx.foes.hit(o, vx, vz, spin);
     if (k === 'car') { if (o.mode === traffic.modes.FREE) return false; const v = (o.speed || 0) * .5; traffic.shove(o, Math.sin(o.heading) * v + vx, Math.cos(o.heading) * v + vz, spin); return true; }
     if (isDizzy(o)) return false; o.kx += vx; o.kz += vz; o.speed *= .25; daze(o, 1.4, spin * 2, 'spin'); return true; };
 
@@ -98,8 +100,8 @@ export const buildItems = ctx => {
     spill: () => { const at = spot(-4.6); lay(spills, at[0], at[1], car.heading, 26, true); return at; },
     crate: () => { const at = spot(-4.4); lay(crates, at[0], at[1], car.heading + .4, 40, true); return at; },
     barrel: () => { const at = spot(3.8); roll(at[0], at[1], car.heading, true); return at; },
-    horn: () => { const s = Math.sin(car.heading), c = Math.cos(car.heading); sweep(car.x, car.z, HORN_R); for (let i = 0; i < nearN; i++) { const o = nearO[i], w = across(car.x, car.z, car.heading, o.x, o.z); if (w) knock(nearK[i], o, c * w * 9 + s * 3, -s * w * 9 + c * 3, w * .5); } lay(waves, car.x, car.z, 0, .55, true); },
-    suds: () => { sweep(car.x, car.z, SUDS_R); for (let i = 0; i < nearN; i++) { const o = nearO[i], v = o.speed || 0; if (nearK[i] !== 'car') daze(o, SLICK, side(), 'slide'); else if (v > 2 && o.mode !== traffic.modes.FREE) traffic.shove(o, Math.sin(o.heading) * v, Math.cos(o.heading) * v, side() * 1.1); } puffs(car.x, car.y, car.z, 26, 2.4, 'smoke'); },
+    horn: () => { const s = Math.sin(car.heading), c = Math.cos(car.heading); sweep(car.x, car.z, HORN_R); for (let i = 0; i < nearN; i++) { const o = nearO[i], w = across(car.x, car.z, car.heading, o.x, o.z); if (w) knock(nearK[i], o, c * w * 9 + s * 3, -s * w * 9 + c * 3, nearK[i] === 'foe' ? 0 : w * .5); } lay(waves, car.x, car.z, 0, .55, true); },
+    suds: () => { sweep(car.x, car.z, SUDS_R); for (let i = 0; i < nearN; i++) { const o = nearO[i], v = o.speed || 0; if (nearK[i] === 'foe') ctx.foes.soap(o); else if (nearK[i] !== 'car') daze(o, SLICK, side(), 'slide'); else if (v > 2 && o.mode !== traffic.modes.FREE) traffic.shove(o, Math.sin(o.heading) * v, Math.cos(o.heading) * v, side() * 1.1); } puffs(car.x, car.y, car.z, 26, 2.4, 'smoke'); },
     coffee: () => { ctx.feel?.addBoost(1); const v = ctx.feel ? 4 : 10; body.vx += Math.sin(body.heading) * v; body.vz += Math.cos(body.heading) * v; }, // a kick at once, and a full meter to burn
     ring: () => {}, magnet: () => { magT = 0; },
   };
@@ -122,6 +124,7 @@ export const buildItems = ctx => {
     if (d.n === 'spill') lay(spills, x, z, h, 26, false); else if (d.n === 'crate') lay(crates, x, z, h + .4, 40, false); else if (d.n === 'barrel') { roll(x, z, h, false); if (gap < 60) SOUND.barrel(); }
     else if (d.n === 'horn') { lay(waves, x, z, 0, .55, false); if (gap < 90) SOUND.horn(); const w = across(x, z, h, car.x, car.z); if (w) hitMe('horn', Math.cos(h) * w * 6, -Math.sin(h) * w * 6); }
     else { puffs(x, ground(x, z), z, 18, 2.4, 'smoke'); if (gap < SUDS_R) hitMe('suds'); } };
+  const foe = (n, x, z, heading) => heard({ n, x, z, heading });                                // a rival in a race uses one
   let joined = null, joinT = 0, people = null;
   const friendAt = (x, z, r) => { if (people) for (const p of people) if ((p.x - x) * (p.x - x) + (p.z - z) * (p.z - z) < r * r) return true; return false; };
 
@@ -170,7 +173,7 @@ export const buildItems = ctx => {
       if (o.t > 0) set(M.spill, n++, o.x, o.y + .02, o.z, 0, o.h, Math.min(1, .3 + o.age * 3, Math.max(.01, o.t * 2))); } count(M.spill, n); n = 0;
     for (const o of crates) { if (o.t <= 0) continue; o.t -= dt; o.age += dt; any = 1;
       sweep(o.x, o.z, 13); for (let i = 0; i < nearN && o.t > 0; i++) { const q = nearO[i], k = nearK[i]; // a chaser stops to look; regular traffic just runs into it
-        if (k === 'car') { if (Math.hypot(q.x - o.x, q.z - o.z) < 2.4 && knock(k, q, 0, 0, side())) burst(o); } else if (!isDizzy(q)) { daze(q, 4, 0, 'look'); o.t = Math.min(o.t, 4); } }
+        if (k === 'car' || k === 'foe') { if (Math.hypot(q.x - o.x, q.z - o.z) < 2.4 && knock(k, q, 0, 0, side())) burst(o); } else if (!isDizzy(q)) { daze(q, 4, 0, 'look'); o.t = Math.min(o.t, 4); } }
       if (o.t > 0 && (o.mine ? friendAt(o.x, o.z, 2.3) : Math.hypot(o.x - car.x, o.z - car.z) < 2.3 && hitMe('crate'))) burst(o);
       if (o.t > 0) set(M.crate, n++, o.x, o.y, o.z, 0, o.h, Math.min(1, .3 + o.age * 4, Math.max(.01, o.t * 2))); } count(M.crate, n); n = 0;
     for (const o of barrels) { if (o.t <= 0) continue; o.t -= dt; any = 1; if (o.t <= 0) burst(o); else rollOn(o, dt); if (o.t > 0) set(M.barrel, n++, o.x, o.y + .76, o.z, o.roll, o.h); } count(M.barrel, n); n = 0;
@@ -208,6 +211,6 @@ export const buildItems = ctx => {
   addEventListener('keydown', e => { const t = e.target; if (e.code !== 'KeyF' || e.repeat || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(t?.tagName) || t?.isContentEditable) return; use(); });
   btn.addEventListener('pointerdown', e => { e.stopPropagation(); if (e.pointerType === 'touch') { e.preventDefault(); use(); } }); btn.addEventListener('click', () => { use(); btn.blur(); });
 
-  return { get held() { return held; }, give, use, hitMe, clear, boxes, meshes: M, button: btn, update,
+  return { get held() { return held; }, give, use, hitMe, foe, clear, boxes, meshes: M, button: btn, update,
     get state() { return { on, going: { ...going }, hitT, safeT, slickT, slick: !!slickP, spills: spills.filter(o => o.t > 0), crates: crates.filter(o => o.t > 0), barrels: barrels.filter(o => o.t > 0), dizzy: dizzy.filter(d => d.t > 0).map(d => d.how), pulled: pulled.filter(p => p.c).length }; } };
 };
