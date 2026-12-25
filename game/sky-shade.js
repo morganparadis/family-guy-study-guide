@@ -2,10 +2,10 @@
 // wet shine, lights painted on the ground from above, glowing windows and signs, and haze that warms toward a low sun.
 // Everything is steered by the shared values in U, so changing the hour or the weather never compiles anything.
 // patchMaterials(THREE) returns U. A material can say how it behaves in userData.sky = [snow, wet, glow, kind]; the rest go by name.
-//   snow 0..1: how much settles on it. wet: 1 shines in the rain, 2 is water. glow: how strongly its own picture lights up at night.
+//   snow 0..1: how much settles on it (over 1 is a roof, under .4 a street or a car). wet: 1 shines in the rain, 2 is water. glow: how strongly its own picture lights up at night.
 //   kind: 1 a window (its emissive map is the lit picture), 3 plain town paint, where a large u in the texture position marks a lamp or a far window.
-const TAKE = { asphalt: [.3, 1, 0, 0], marks: [.3, .8, .12, 0], sidewalk: [.62, .75, 0, 0], concrete: [.62, .7, 0, 0], curb: [.6, .7, 0, 0], 'town-concrete': [.7, .5, 0, 0], grass: [1, .16, 0, 0], dirt: [.9, .5, 0, 0], leaves: [.85, .1, 0, 0], 'town-leaves': [.85, .1, 0, 0],
-  treeline: [.45, 0, 0, 0], water: [0, 2, 0, 0], window: [0, 0, 0, 1], 'town-trim': [1, .12, 0, 3], 'town-shingles': [1, .3, 0, 0], 'town-signs': [0, 0, .85, 0], 'town-boards': [0, 0, .8, 0], 'town-decal': [0, 0, .6, 0], sign: [0, 0, .8, 0], awning: [.9, .2, .1, 0], traffic: [.3, 0, 0, 0] };
+const TAKE = { asphalt: [.3, 1, 0, 0], marks: [.3, .8, .12, 0], sidewalk: [.62, .75, 0, 0], concrete: [.62, .7, 0, 0], curb: [.6, .7, 0, 0], 'town-concrete': [1.2, .5, 0, 0], grass: [1, .16, 0, 0], dirt: [.9, .5, 0, 0], leaves: [.95, .1, 0, 0], 'town-leaves': [.95, .1, 0, 0],
+  treeline: [.45, 0, 0, 0], water: [0, 2, 0, 0], window: [0, 0, 0, 1], 'town-trim': [1, .12, 0, 3], 'town-shingles': [1.3, .3, 0, 0], 'town-signs': [0, 0, .85, 0], 'town-boards': [0, 0, .8, 0], 'town-decal': [0, 0, .6, 0], sign: [0, 0, .8, 0], awning: [.9, .2, .1, 0], traffic: [.3, 0, 0, 0] };
 export const patchMaterials = THREE => {
   const v3 = () => ({ value: new THREE.Vector3() }), v4 = () => ({ value: new THREE.Vector4() });
   const blank = new THREE.DataTexture(new Uint8Array(4), 1, 1); blank.needsUpdate = true;
@@ -36,8 +36,11 @@ export const patchMaterials = THREE => {
         else if (skK.w > .5) { float id = floor(vSk.w), on = smoothstep(.08 + id * .03, .24 + id * .03, night) * step(id, 10.5); // each window has its own hour, and some stay dark
           vec3 e = totalEmissiveRadiance; if (abs(id - 7.) < .5) e = dot(e, vec3(.33)) * vec3(.42, .7, 1.25) * (.86 + .1 * sin(skA.w * 5.1 + vSk.x) + .08 * sin(skA.w * 13.7)); // somebody is watching TV
           diffuseColor.rgb *= 1. - .6 * on; totalEmissiveRadiance = e * on * .95; }
-        if (skA.z > .003 && skK.x > 0.) { float a = skA.z, c = smoothstep(1.06 - a * .8, 1.34 - a * .76, up + bump * .13);
-          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.84, .9, 1.) * (.94 + .06 * bump), c * skK.x * (skK.x < .4 ? .7 + .6 * bump : 1.)); }
+        if (skA.z > .003 && skK.x > 0.) { float a = skA.z, small = sin(vSk.x * 3.1 + sin(vSk.z * 2.3) * 1.7) * sin(vSk.z * 3.7 + sin(vSk.x * 1.9) * 1.5);
+          if (skK.x < .4) diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.84, .9, 1.), smoothstep(0., .6, a) * smoothstep(.4, .9, up) * skK.x * (.62 + .1 * small)); // a thin, even dusting on streets and cars
+          else { // a drift with a clean edge, a little darker where it thins out. Roofs keep theirs longer than the ground, and steep sides stay bare
+            float roof = step(1.05, skK.x), m = 1.2 - .72 * mix(a, min(1., a * 2.), roof), v = up + (bump * .1 + small * .05) * mix(1., .35, roof);
+            diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.84, .9, 1.) * (.88 + .12 * smoothstep(m + .02, m + .16, v)), smoothstep(m - .04, m + .04, v) * min(skK.x, 1.)); } }
         totalEmissiveRadiance += diffuseColor.rgb * skK.z * night;
         if (skBox.w > .01) totalEmissiveRadiance += (diffuseColor.rgb * (1.9 - 1.35 * dot(diffuseColor.rgb, vec3(.33))) + .045) * skLight(vSk.xz) * (.55 + .45 * up);
         float wet = skK.y > 1.5 ? 1. : skA.y * skK.y;
