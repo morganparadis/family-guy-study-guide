@@ -11025,6 +11025,10 @@ const NOTES_RAW = String.raw`
 11|3|L|Small facts|A spy camera in the mansion|Stewie confirms Brian's news about Carter by watching an online camera feed from inside the Pewterschmidt house.
 11|3|L|Hidden details|The shirt changes shade|At Fenway, a man seated a row above Quagmire wears a white jersey in the first shot and a dark gray one in the next.
 11|3|L|Hidden details|The vanishing house|Once Brian enters Stewie's room, the house outside the window disappears and the trees change color.
+11|3|L|Small facts|Stewie steals the cure|Security throws Brian and Stewie out of Carter's company, and only on the way home does Stewie reveal that he took the cure with him.
+11|3|L|Small facts|Carter hangs up on Lois|Lois calls to ask about the broken promise. Carter admits that he lied and ends the call.
+11|3|L|Behind the scenes|Phil LaMarr tells the jokes|Phil LaMarr plays a stand-up comedian in this episode, and Mae Whitman has a small part as a girl.
+11|3|L|Behind the scenes|One point, no change|TV Fanatic gave the episode three stars out of five. It compared the cancer cure story to "420," another episode that takes up an issue and then drops it.
 15|2|R|Movies|The Godfather|While singing about portion sizes, Frank Sinatra Jr. does a Vito Corleone impression and brings up the severed horse's head.
 15|2|R|TV|Cheers|Brian and Stewie switching off the restaurant lights copies the sitcom's finale, and the title card that follows lists the producers of Cheers.
 15|2|R|Music|My Way|Frank says his sister Nancy is paid every time somebody mentions this signature song of their father.
@@ -11185,6 +11189,13 @@ const NOTES_RAW = String.raw`
 11|1|L|Small facts|The moody navigator|Peter's navigation gadget snaps and sobs that everyone keeps yelling at it, and he remarks that it seemed so nice in the store.
 11|1|L|Small facts|The frozen pukesickle|Altitude sickness makes Peter throw up, the mess freezes solid, and Brian happily accepts it as a frozen treat.
 11|1|L|Small facts|The dinner-table flex|Trying to outdo Ross Fishman, Peter rips off his shirt and oils up his chest with salad dressing.
+11|1|L|Behind the scenes|A new boss writes the premiere|Alec Sulkin joined Steve Callaghan in running the show this season, taking over from Mark Hentemann. He also wrote this first episode.
+11|1|L|Behind the scenes|The last News Corporation season|Season 11 begins here. It was the last one to air while the show's studio still belonged to News Corporation, which split up in 2013.
+11|1|L|Deaths and returns|Ross turns up among the dead|The Griffins save Ross Fishman here, but he is one of the dead characters Peter meets in "Coma Guy."
+11|1|L|Callbacks across seasons|The same boyfriend, a bigger contest|Peter was already jealous of Ross in season 3. This time the rivalry goes all the way up a mountain.
+11|1|L|Small facts|Peter on a rope|Ross and Pam fall into a crevasse, and it is Peter who gets lowered down to bring them out.
+11|1|L|Small facts|An awkward meeting on the trail|After eating Ben, the Griffins pass Ross and Pam, who are climbing back up to look for him.
+11|1|L|Behind the scenes|Climbing for the wrong reasons|The A.V. Club's review pointed out that the Griffins go up Everest to beat another family, not to grow closer to one another.
 14|7|R|Brands & games|Hot Pockets|The title joins the name of this microwave snack with "pocket dialing," the accident that exposes Quagmire's feelings.
 14|7|R|Movies|Walt Disney Pictures intro|Peter and Lois's visit to Auschwitz is staged to mimic the castle opening the studio has used since 2006.
 14|7|R|Music|How Much Is That Doggy in the Window|Carter wakes up with this old novelty song on his mind.
@@ -11522,6 +11533,8 @@ const NOTES_RAW = String.raw`
 10|21|L|Places and things|Life without city services|Five days after city government closes, matters have grown so bad that power and water are unavailable and citizens are rioting in the streets.
 10|21|L|Small facts|Peter checks his reviews|After his speech persuades the town to restore government, Peter looks online to see what people are saying about him and is disappointed.
 11|8|L|Small facts|No room because of labor|After the innkeeper first turns the couple away, Mary goes into labor, and he offers them space in a stable.
+11|8|L|Hidden details|Who Brian plays|Brian does not get a part from the Bible. He plays somebody named Robbie, who is nowhere in the Nativity story.
+11|8|L|Behind the scenes|Aunt Helen's voice|Ellen Albertini Dow, who plays Peter's aunt, is best known as the rapping grandmother in The Wedding Singer.
 2|15|R|Movies|The Rocky Horror Picture Show|The episode takes its title from a song in this 1975 rock musical, and it features characters named Brad and Janet.
 2|15|R|TV|Bewitched|When Lois worries about the neighbors, Mr. and Mrs. Kravitz from this sitcom turn up, upset that the Griffin boy has attacked a plastic reindeer.
 2|15|R|Movies|Airport 1975|The moment when the pilots play dead and horrify Lois spoofs this disaster film about trouble aboard an airliner.
@@ -13184,6 +13197,17 @@ const NOTES_RAW = String.raw`
 11|9|L|Small facts|Peter fixes the radio to death|Mission Control says it can bring the shuttle home, and then the signal drops. Peter tries to repair the radio and wrecks it.
 11|9|L|Small facts|Space camp is an apology|Chris overhears his family doubting his brains. His parents let him pick any camp to make up for it.
 11|9|L|Hidden details|Chris does not land the shuttle alone|Chris gets the credit, but the computer helps. He stops the spin, and that lets the autopilot take over.
+11|9|L|Behind the scenes|Seventeen cutaways|The A.V. Club's critic counted 17 cutaways, the most of any episode reviewed there up to then.
+11|9|R|TV|American Horror Story|A gag imagines what this scary series would be like if it were made in Canada.
+11|9|R|Places|University of Florida|The trip to the launch site includes a crack about this school.
+11|9|L|Small facts|The essay that starts it all|Peter and Lois are called to school because of an essay in which Chris says far too much about his teacher.
+11|9|L|Hidden details|Brian enjoys the ride|During the launch, Brian has his head out of the window, as if the shuttle were the family car.
+11|9|L|Hidden details|Peter takes his phone outside|Peter manages to go on a spacewalk and look at his smartphone at the same time.
+11|9|L|Behind the scenes|A Python who likes Family Guy|Terry Gilliam was a fan well before his titles were borrowed. In a 2009 interview with ABC News, he named Family Guy as a show he watched a lot.
+11|9|L|Callbacks across seasons|Meg went to space first|Two episodes before the real launch, Meg had a daydream about adventures in space with her crush in "Friends Without Benefits."
+11|9|L|Behind the scenes|Not enough Brian Williams|Carter Dotson of TV Fanatic gave the episode three stars out of five and wished that the news anchor had been given more to do.
+11|9|L|Behind the scenes|Even a record night was second place|The Simpsons drew about 8.97 million viewers the same evening, so the best crowd of the season was not the best crowd of the night.
+11|9|L|Banned, cut, and changed|Credited but not heard|Nicole Sullivan is named in the credits, but the part that she recorded is found only in the deleted scenes.
 11|13|R|Music|You Needed Me|Stewie's own performance of this Anne Murray ballad is what turns Brian into a fan.
 11|13|L|Callbacks across seasons|Stewie mentions the break-in later|Stewie brings up his visit to Anne Murray's home again in "Chris Has Got a Date, Date, Date, Date, Date."
 11|13|L|Small facts|Peter's wallet is empty|Chris tries his father's wallet first and finds nothing in it. Lois's purse is his second choice, and that is when Meg catches him.
@@ -13343,6 +13367,12 @@ const NOTES_RAW = String.raw`
 11|10|L|Behind the scenes|Written by Gary Janetti|Gary Janetti is the credited writer. The episode first aired on January 13, 2013.
 11|10|L|Small facts|Brian tries discouragement first|Before he buries Stewie's script, Brian tries something quieter. He tells Stewie not to get his hopes up.
 11|10|L|Small facts|Stewie takes Brian along|Stewie is headed for Broadway, and Brian is sinking into gloom. Stewie invites him to New York as his escort.
+11|10|R|People|David Mamet|He is one of the famous playwrights at the New York party that goes so badly for Brian.
+11|10|R|People|Yasmina Reza|The French playwright is among the writers who have seen Brian's play and did not like it.
+11|10|L|Small facts|An American Marriage|This is the title of the script that Stewie shyly hands to Brian, and it is the best thing that either of them has written.
+11|10|L|Behind the scenes|Alan Bennett said yes twice|Bennett's diary says that the show first asked only to draw him. After he agreed to that, he was invited to play himself too.
+11|10|L|Behind the scenes|Family Guy against Family Guy|Seth MacFarlane, Alex Borstein, and Seth Green were all up for the same voice-over Emmy in 2013. Lily Tomlin beat all three.
+11|10|L|Small facts|Stewie's harshest review|Stewie tells Brian that his play must be simple, because even Chris and Peter could follow the plot.
 11|16|L|Small facts|Herbert is the first to budge|Brian agrees to give in if he cannot win over a single juror. Herbert saves the debate by admitting that the mayor could be innocent.
 11|16|L|Small facts|Stuck at six to six|The jury starts out eleven to one against the mayor. At one point the vote is split exactly in half.
 11|16|L|Small facts|Quagmire proves himself wrong|Quagmire acts out the witness's wild party to show that her view of the crime was possible. He ends up showing that she could not have seen out of the window.
@@ -13423,6 +13453,7 @@ const NOTES_RAW = String.raw`
 11|11|R|Places|Boston|Lunch at Harvard grows into a drunken night all over this city, and Quagmire ends it as a married man.
 11|11|L|Small facts|Charmese supplies the excuse|Quagmire does not think up the gay story by himself. Charmese asks whether that is his problem and says it would end the marriage.
 11|11|L|Small facts|Quagmire endures the date|The evening out that Peter demands as payment is pure misery for Quagmire.
+11|11|L|Callbacks across seasons|The Good Wife visits soon after|The title borrows from The Good Wife. Three episodes later, one of that show's stars, Christine Baranski, plays herself in "Call Girl."
 11|22|R|History & news|Moore, Oklahoma tornado|This real disaster struck on May 20, 2013, one day after the premiere, and made Stewie's weather viewing an awkward joke.
 11|22|R|People|Howie Mandel|The talent show judge can be heard only in the uncensored cut.
 11|22|L|Small facts|Peter gets Carter's spot|Carter tries so hard to charm the Barringtons that the club throws him out and hands his place to Peter.
@@ -14033,6 +14064,13 @@ const NOTES_RAW = String.raw`
 11|19|L|Small facts|The farewell party has no bar|The guys leave the funeral ready for a huge night in Horace's honor. They reach the Clam and discover that it has been foreclosed on.
 11|19|L|Small facts|Lois ends the home bar|With the Clam closed, the guys try drinking at home. Lois will not have it, so they break into their old bar.
 11|19|L|Hidden details|Chris explains his missing frown|After his face is taken, Chris has to inform Meg of his displeasure, since he has nothing left to frown with.
+11|19|R|TV|Joanie Loves Chachi|One gag puts a new boyfriend into this Happy Days spinoff. Emily Osment voices Joanie Cunningham.
+11|19|L|Quahog history|Lacrosse saves the Clam|Jerome can afford to buy the bar because of the money he made playing lacrosse.
+11|19|L|Quahog history|Horace had close calls|Horace was nearly lost before. Peter pulled him from a fire in "Blind Ambition," and Death came to look him over in "Meet the Quagmires."
+11|19|L|Small facts|A bullhorn from home|Lois joins the crowd outside the Clam and uses a bullhorn to try to talk Peter into coming out.
+11|19|L|Small facts|They try writing a movie|One of the guys' ideas for an evening without alcohol is to write a screenplay together. It goes nowhere.
+11|19|L|Behind the scenes|A critic saw it would last|Bubbleblabber gave the episode 8 out of 10. Its critic noted that the show rarely treats a death this seriously and guessed that later episodes would feel it.
+11|19|L|Callbacks across seasons|Jerome's bar has more troubles ahead|Buying the Clam is only the start for Jerome. In "The Woof of Wall Street," he leaves the place to Peter and the guys for a month and comes back to a wreck.
 12|16|L|Small facts|Cleveland sees the whip|Peter's tour of the neighborhood with Quagmire's whip includes a stop to see Cleveland.
 12|16|L|Small facts|Stewie's cover-up fails|Stewie wears a disguise to hide his cold sore at school, but his teacher takes it off him.
 12|16|L|Small facts|Life on the bar stools|Kicked out of their booth, the guys try sitting at the bar. It feels all wrong, and they confess to being cowards.
@@ -14158,6 +14196,10 @@ const NOTES_RAW = String.raw`
 11|6|L|Small facts|Heads in boxes|Sheldon's cruelest move is a pair of packages. One holds Rupert's head, and the other holds the head of somebody Stewie does not know.
 11|6|L|Small facts|Peter cannot keep up|Peter likes most of the new Lois until he runs out of energy at a party. She leaves him behind for a younger crowd.
 11|6|L|Small facts|The news gives Lois away|Peter finds out where Lois has gone from a TV story about Justin Bieber, which shows her among his teenage fans.
+11|6|L|Small facts|The party was Brian's idea|Lois is dreading her birthday, and it is Brian who suggests a surprise party to cheer her up.
+11|6|L|Hidden details|Sheldon has a reason|The turtle is not cruel for nothing. He wants revenge because Stewie took him away from the pond where he lived.
+11|6|L|Behind the scenes|A familiar voice at the party|Sara Fletcher, who voiced Brian's girlfriend Kate in "The Blind Side," is back as one of Lois's new young friends.
+11|6|L|Behind the scenes|How far ahead The Simpsons was|The Simpsons drew 7.46 million viewers that night. The Cleveland Show and Bob's Burgers both finished below Lois's birthday.
 12|6|L|Time travel and other universes|Guns at Jamestown|The opening chase is Stewie and Brian's own fault. They left firearms with the Native Americans at Jamestown, and the colonists were wiped out.
 12|6|L|Time travel and other universes|A borrowed way home|Bullets ruin Stewie's return pad, so he and Brian use the equipment of that timeline's own Stewie to repair history.
 12|6|L|Hidden details|The junkyard trip that dooms Brian|Stewie scraps his time machine for safety's sake. On that same errand, he and Brian pick up the street hockey net they are setting up when the car hits.
@@ -14217,6 +14259,9 @@ const NOTES_RAW = String.raw`
 11|7|L|Hidden details|Kent's early clue|Kent makes a point of chatting with Chris when he comes to pick up Meg, a hint about which Griffin he really likes.
 11|7|L|Small facts|Brian's cold comfort|Brian cheers Meg up by saying that sooner or later some guy is bound to make a mistake.
 11|7|L|Small facts|Stewie's itchy ending|Stewie falls asleep near Meg's drugged houseplant and wakes up worried that he has poison ivy.
+11|7|L|Hidden details|Kent Lastname|The boy Meg adores really is called Kent Lastname, as though nobody got around to finishing his name.
+11|7|L|Behind the scenes|Ruth's voice|Natasha Melnick, who was Cindy Sanders on Freaks and Geeks, plays Meg's friend Ruth here.
+11|7|L|Behind the scenes|Second place to Springfield|The Simpsons drew 7.44 million viewers that Sunday. The Cleveland Show and Bob's Burgers trailed Meg's story.
 13|9|L|Small facts|Meg is discovered at preschool|The photographer who offers Meg work spots her at Stewie's preschool graduation.
 13|9|L|Small facts|Joe lends a foot|Lois and Peter can take Meg home from the party only if they leave a replacement. They offer up one of Joe's feet.
 13|9|L|Small facts|Joe's foot is expecting|The episode's last bit of nonsense has Joe fretting because his foot has become pregnant.
@@ -14266,6 +14311,9 @@ const NOTES_RAW = String.raw`
 11|17|L|Small facts|Peter's messages to himself|The family plays videos that Peter recorded before he went wild, hoping to bring him around. They only make him worse.
 11|17|L|Small facts|Meg's goodbye cures Peter|Peter is walking back to the wild when Meg says farewell. The urge to tell her to shut up is so strong that he learns to talk again.
 11|17|L|Small facts|Mrs. Garrett takes the stage|Peter finally gets to a Canadian strip club and finds that one of the dancers is Edna Garrett, the woman his forest doll was based on.
+11|17|L|Callbacks across seasons|Canada twice in one season|Four episodes before the plane crash, Stewie and Brian became obsessed with Canadian singer Anne Murray in "Chris Cross."
+11|17|L|Behind the scenes|First of five cartoons|The episode drew more viewers than The Simpsons, American Dad!, Bob's Burgers, and The Cleveland Show that Sunday.
+11|17|L|Behind the scenes|A missed chance, said TV Fanatic|Carter Dotson gave the episode three stars out of five and thought that a wild Peter could have led to a much better story.
 12|13|L|Small facts|A postgame interview starts the quest|The search for God begins with television. Peter hears the winning players thank Him for the victory and wants to have a word.
 12|13|L|Small facts|Wrong day to visit church|The guys start their search in a church, and Cleveland's big entrance lands him in the middle of a funeral.
 12|13|L|Small facts|God tries to deny it|God first claims that He has nothing to do with football scores. Peter keeps pressing until He admits to following the games a little.
@@ -14334,6 +14382,11 @@ const NOTES_RAW = String.raw`
 11|20|L|Small facts|Lois agrees to just a little crime|Lois's first thought is to report the lab. She gives in because the farm is going broke, but only until they are making money.
 11|20|L|Small facts|Drugs by pigeon|Peter sets up carrier pigeons to make his deliveries and grows more paranoid by the day. Stewie is in charge of buying cough syrup.
 11|20|L|Places and things|The farmhouse explodes|Lois is already talking everyone into going home when the farmhouse blows up and settles the matter.
+11|20|L|Hidden details|A seal joins the crime wave|One news story about crime in Quahog shows Bojangles the seal at Ocean World, demanding fish and a belly rub from his trainer.
+11|20|L|Hidden details|Born armed|The town's crime problem is so bad that a baby arrives at the hospital with a gun.
+11|20|L|Callbacks across seasons|From fan to imitator|In "Space Cadet," Peter could not stop praising Breaking Bad. Eleven episodes later he has a meth lab of his own.
+11|20|L|Callbacks across seasons|Peter's other meth problem|The show comes back to the subject in the season 22 premiere, where Peter takes up the drug and gives it up in one montage.
+11|20|L|Behind the scenes|The critics were split|The A.V. Club's B was not shared by TV Fanatic, which found the episode one of the season's weaker and more disappointing ones.
 13|12|L|Small facts|Brian does the expectant father routine|Brian ends up going along to Stewie's checkup, his shopping trip for new clothes, and his pregnancy photo shoot.
 13|12|L|Callbacks across seasons|A second chance after Dylan|Stewie sells Brian on fatherhood by calling it a chance to do better than he did with his son Dylan.
 13|12|L|Small facts|A worrying day at the park|An outing with the litter makes it clear that several of the babies have health problems. Stewie and Brian start to fret about the bills.
@@ -14435,6 +14488,8 @@ const NOTES_RAW = String.raw`
 11|15|L|Small facts|Peter gives himself away with one word|Peter tells the guys that he is trying to seem "inauspicious." The odd remark makes them wonder what his new friends are up to.
 11|15|L|Small facts|Accidents do not stop Peter|The guys try skydiving together, and Peter is hooked. He keeps at it even though most of his landings go wrong.
 11|15|L|Small facts|Peter's advice after the blast|Peter has just been thanked for his help when the bridge goes up. He makes everyone run for it.
+11|15|L|Callbacks across seasons|One of Horace's last calls|The phone call that blows up the bridge goes to Horace at the Clam. He dies four episodes later, in "Save the Clam."
+11|15|L|Behind the scenes|Low marks, high numbers|TV Fanatic gave the episode 2.5 stars out of 5. It still drew more viewers than any other Fox cartoon that night.
 12|15|L|Small facts|Fired for being ordinary|Mr. Stone drops Peter from the campaign when he realizes that his famous spokesman is not very special.
 12|15|L|Small facts|Peter gets the jitters|When Peter cannot get away for a cigarette, he turns twitchy and snaps at people.
 12|15|L|Small facts|Stewie forgives his kidnapper|Chris apologizes for locking Stewie in his backpack, and Stewie praises him for having the nerve to quit the race.
@@ -14482,6 +14537,10 @@ const NOTES_RAW = String.raw`
 11|18|L|Small facts|Too sick to bowl|Peter is so set on his bowling tournament that he tries to walk out of the hospital. Only then does he ask Lois to take his spot.
 11|18|L|Hidden details|Quagmire's cat makes the credits|In the sitcom-style opening, look for Quagmire with Principessa, his Persian cat, in his arms.
 11|18|L|Small facts|Trying too hard|Peter does get another chance with the guys, but he is so jealous and needy that they shut him out.
+11|18|L|Behind the scenes|Carly Simon plays along|The singer voices herself in the gag that reveals whom her famous song was about.
+11|18|L|Places and things|The company that made Rupert|The recall comes from the New England Toy & Game Company, which is where Stewie and Brian take their tour.
+11|18|L|Callbacks across seasons|Modern Family comes up again|The sitcom copied in these titles gets a jealous mention in "3 Acts of God," where Peter complains about all the praise it receives.
+11|18|L|Behind the scenes|The critics split on the bear|TV Fanatic gave the episode four stars out of five. The A.V. Club liked the Rupert story best but thought that it went just as expected.
 12|18|L|Small facts|Mort gets a call too|Cleveland is not the only target of the sleepless guys' prank calls. They ring Mort about his late wife as well.
 12|18|L|Small facts|Meg finds the note|It is Meg who discovers that Chris and Pam have run away. She hands their note to the two fathers.
 12|18|L|Small facts|Jerome hears himself in Peter|At the motel, Peter scolds Chris with racist remarks. Jerome recognizes his own attitude in them and lets the couple date.
@@ -14636,6 +14695,9 @@ const NOTES_RAW = String.raw`
 11|14|L|Small facts|The falcon eats the audience|Chris's birdhouse draws plenty of small birds until a falcon grabs them all. That is what makes Peter want one.
 11|14|L|Small facts|Quagmire knows the number|Peter reaches Lois's hotline because Quagmire recommends it as the one he likes best.
 11|14|L|Small facts|Peter's made-up past|Peter gives his phone companion a false life story. He admits it at the motel, still not knowing that she is his wife.
+11|14|L|Callbacks across seasons|Not the last job Lois takes|When money is short again, Lois works at a supermarket in "Peter Problems" and delivers mail in season 14.
+11|14|L|Small facts|The clue Peter misses|Peter runs up a huge phone bill talking to his own wife and never recognizes her voice.
+11|14|L|Behind the scenes|One more critic on the line|Mark Trammell of TV Equals thought that it was a pretty good episode overall, which put him between The A.V. Club and TV Fanatic.
 12|11|L|Small facts|A gun safety demonstration|Quagmire asks Peter to stop pointing his gun at him. Peter shoots him while showing that there is nothing to worry about.
 12|11|L|Small facts|Joe's first answer|Forced to choose one friend, Joe picks Quagmire, and Peter loses his place in the booth.
 12|11|L|Small facts|Brian changes his mind about a visit|Brian brushes off Dylan's plan to come to town. He hurries to see him after learning that his son is on television.
@@ -14848,6 +14910,7 @@ const NOTES_RAW = String.raw`
 11|22|L|Small facts|Brian has the winning idea|The plan to outclass the Barringtons grows out of Brian's advice. If Peter and Carter look bigger, they can be the ones looking down.
 11|22|L|Small facts|Carter's royal connections|To make Carter look important, Peter's side dresses up in fancy uniforms and poses as royalty with business to discuss. Mr. Barrington nearly falls for it.
 11|22|L|Small facts|Carter's boot is stopped|Carter is about to give Peter the boot at the country club. Then he learns that the Griffins are guests of the Barringtons.
+11|22|L|Behind the scenes|Teresa Hsiao's first script|This finale was the first Family Guy episode credited to Teresa Hsiao. She went on to help create Awkwafina Is Nora from Queens.
 13|4|R|People|Frank Sinatra|The singer's take on "When You're Smiling" is a fitting choice for a montage about a dog with a dazzling new set of teeth.
 13|4|L|Small facts|Brian is shy about his smile|Brian's oversized new teeth embarrass him at first. It takes encouragement from the family before he starts showing them off.
 13|4|L|Small facts|Tears get results|Brian's crying at the bar is what moves Quagmire, of all people, to share his dentist's phone number.
