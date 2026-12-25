@@ -87,7 +87,7 @@ export const makeFx = ctx => {
   const faces = (w, h, y, gap) => merge([[new THREE.PlaneGeometry(w, h).translate(0, y, gap)], [new THREE.PlaneGeometry(w, h).rotateY(Math.PI).translate(0, y, -gap)]]); // the same words on both sides
   const ringGeo = new THREE.RingGeometry(.8, 1, 40).rotateX(-Math.PI / 2);
   const beamGeo = new THREE.CylinderGeometry(1, 1, 1, 28, 1, true).translate(0, .5, 0);
-  { const p = beamGeo.attributes.position, col = []; for (let i = 0; i < p.count; i++) { const v = 1 - p.getY(i); col.push(v, v, v); } beamGeo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); } // fades out toward the top
+  { const p = beamGeo.attributes.position, col = []; for (let i = 0; i < p.count; i++) { const v = 1 - p.getY(i); col.push(1, 1, 1, v * v); } beamGeo.setAttribute('color', new THREE.Float32BufferAttribute(col, 4)); } // fades out toward the top
   const paintMat = new THREE.MeshLambertMaterial({ vertexColors: true });
   const signGeo = merge([box(.18, 1.3, .18, -1.6, .65, 0, '#8a5a34'), box(.18, 1.3, .18, 1.6, .65, 0, '#8a5a34'), box(4.1, 2.2, .14, 0, 2.3, 0, '#111')]), signFace = faces(3.8, 1.9, 2.3, .08);
   const wheel = (x, z) => [new THREE.CylinderGeometry(.4, .4, .32, 12).rotateZ(Math.PI / 2).translate(x, .4, z), '#1e1e24'];
@@ -132,7 +132,7 @@ export const makeFx = ctx => {
 
   // A glowing ring on the street with a beam of light and, if it has words, a board floating over it.
   const beacon = (x, z, r, color, text, i = -1, bg) => {
-    const obj = new THREE.Group(), m1 = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: .92, depthWrite: false, side: THREE.DoubleSide }), m2 = new THREE.MeshBasicMaterial({ color, vertexColors: true, transparent: true, opacity: .6, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending });
+    const obj = new THREE.Group(), m1 = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: .92, depthWrite: false, side: THREE.DoubleSide }), m2 = new THREE.MeshBasicMaterial({ color, vertexColors: true, transparent: true, opacity: .6, depthWrite: false, side: THREE.DoubleSide }); // laid over the street, not added to it, so it cannot burn out on snow
     const ring = new THREE.Mesh(ringGeo, m1), beam = new THREE.Mesh(beamGeo, m2); ring.scale.setScalar(r); ring.position.y = .17; ring.renderOrder = 2; beam.scale.set(r * .9, 8, r * .9); beam.renderOrder = 3;
     obj.add(ring, beam); obj.position.set(x, ground(x, z), z);
     const t = { kind: 'beacon', i, obj, x, z, r, ring, beam, m1, m2, free: [m1, m2], phase: (x * .37 + z * .11) % 6, see: 1e9 };
@@ -237,7 +237,7 @@ export const makeFx = ctx => {
 
   const glow = (t, car, still) => {
     if (!t.obj.visible) return;
-    const d = Math.hypot(car.x - t.x, car.z - t.z); t.m2.opacity = .1 + .4 * Math.max(0, Math.min(1, (d - t.r * 1.5) / 30)); // thin from close up, so it never blinds the driver
+    const d = Math.hypot(car.x - t.x, car.z - t.z); t.m2.opacity = .1 + .35 * Math.max(0, Math.min(1, (d - t.r * 1.5) / 30)); // thin from close up, so it never blinds the driver
     if (!still) { t.beam.scale.y = 8 + Math.sin(time * 2.4 + t.phase) * 1.2; t.ring.rotation.y = time * .6; }
     if (t.board) { const k = Math.max(1, Math.min(2.6, d / 28)); t.board.visible = d < t.see && d > 9; /* not in the camera's face when the car is in the ring */ t.board.scale.set(6 * k, 3 * k, 1); t.board.position.y = 5.2 + 1.6 * k; }
   };
