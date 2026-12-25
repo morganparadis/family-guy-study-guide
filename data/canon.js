@@ -21,7 +21,7 @@ Stewie shared the womb with a twin|He had a brother in there named Dave Griffin.
 Meg was carrying a conjoined twin|Nobody knew about it until a date found it and took it off. He kept it as a bookmark.|11x12|meg
 Peter is a sperm donor with a crowd of grown children|He sold his sperm before he married Lois, to pay for lessons in sounding like a modem. Years later, the children all came to the house.|15x20|peter,lois
 A dog named Snuffles lived with the Griffins too|Brian finds an old photo and thinks that it is of him. Stewie says that it is Snuffles, who was hit by a car.|19x2|brian,stewie
-Quahog's founder was already married|Griffin Peterson has a wife named Megan before Lady Redbush gets to town. He ends that marriage with a musket.|7x16|griffin-peterson,lady-redbush
+Quahog's founder was already married|Griffin Peterson has a wife named Megan before Lady Redbush gets to town. He ends that marriage with a blunderbuss.|7x16|griffin-peterson,lady-redbush
 # pewterschmidts|Lois and the Pewterschmidts|Money, secrets, and the relatives that Carter hoped nobody would find.
 Lois and her children are Jewish by birth|A medical file reveals that Barbara was born a Hebrewberg. She hid it so that Carter could belong to his country club.|8x2|lois,barbara,carter
 Barbara did not grow up rich|Her family came from the plain beach town of Weekapaug. She leaves Carter for a while because she misses being an ordinary person.|18x3|barbara,carter
@@ -234,7 +234,7 @@ April's black hole was a prank|The news reports that the world is about to end, 
 One spoof did count|The Bermuda trip copies "The White Lotus," so it looks like another story to ignore. Jeffrey stays dead, and Bruce's new boyfriend is seen again.|23x13,24x2|jeffrey,bruce
 # how-it-works|How canon works here|The show knows that it resets, and it likes to point that out.
 Stewie and Brian mocked their own twist|After Lois's murder turns out to be a simulation, they talk about how angry an audience would be with an ending like that.|6x5|stewie,brian
-Peter noticed that Bonnie never gave birth|He complains to her that she has been pregnant for about six years. It took four more seasons for the show to fix it.|4x3,7x7|peter,bonnie
+Peter noticed that Bonnie never gave birth|He complains to her that she has been pregnant for about six years. She finally has the baby in season 7.|4x3,7x7|peter,bonnie
 The family waits while a cutaway plays|Stewie and Brian visit the first episode and see the living room freeze during a joke. The Griffins really do stop.|10x5|stewie,brian
 Brian's age is not up for debate|When Dylan's age makes no sense in dog years, the show tells people with questions to take them to the internet.|6x11|brian,dylan-flannigan
 People understand Stewie when he wants them to|The show joked about the question for years before Stewie gave a short answer. It is as close to a rule as fans will get.|19x1|stewie

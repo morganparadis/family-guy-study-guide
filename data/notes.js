@@ -154,7 +154,7 @@ const NOTES_RAW = String.raw`
 1|5|L|Behind the scenes|The first title that fits its plot|This is the first episode whose title contains neither "death" nor "murder" and the first that plainly describes the story.
 1|5|L|Small facts|Death returns to the titles|Dropping the grim titles did not last. Season 2 had just as many episodes named after death or dying.
 1|5|L|Hidden details|A robber with an artificial arm|One of the bank robbers turns out to have a prosthetic arm. Look for it when they take their weapon back from Peter.
-1|5|L|Contradictions and retcons|Bonnie's hair goes black|Bonnie's brown hair is seen only in this episode. After it she is drawn with jet black hair.
+1|5|L|Contradictions and retcons|Bonnie's hair goes black|Bonnie has brown hair in this episode. Later she is drawn with jet black hair, apart from one brief slip in season 3.
 1|5|L|Hidden details|Early hints about Mr. Weed|Peter mentions seeing his boss in a compromising position with Guillermo, and Mr. Weed later calls Joe very attractive. Both hint that he is gay.
 1|5|L|Small facts|Peter fakes a condition|Peter pretends to have coprolalia, the involuntary swearing that people associate with Tourette's syndrome.
 1|5|L|Small facts|The prank gum with a dark twist|A Pawtucket Prankster slips one of the Quahog players some "joke gum" that leaves him hooked on heroin.
@@ -14968,7 +14968,7 @@ const NOTES_RAW = String.raw`
 7|16|L|Small facts|The king steals his jokes|King Stewart's talent show act is made of material taken from his own jester. Most of it is not funny, but the crowd laughs anyway.
 7|16|L|Small facts|The jester gives it away|Lady Redbush believes that Griffin Peterson is dead until the king's jester, threatened with death, admits that he is alive in the New World.
 7|16|L|Small facts|Slow to miss his wife|King Stewart does not find out that Lady Redbush has gone until six months after she leaves for Quahog.
-7|16|L|Quahog history|Quahog's founder married a Megan first|Griffin Peterson has a wife named Megan before Lady Redbush reaches Quahog. He ends that marriage with a musket.
+7|16|L|Quahog history|Quahog's founder married a Megan first|Griffin Peterson has a wife named Megan before Lady Redbush reaches Quahog. He ends that marriage with a blunderbuss.
 7|16|L|Small facts|Old age at 30|Griffin Peterson and Lady Redbush are said to live happily into old age, which in their day meant about 30.
 18|3|L|Small facts|The first pies are failures|Stewie does not take to baking right away. His early test pies go badly, and he only improves once he starts using what he knows.
 18|3|L|Small facts|Peter's pep talk ends a marriage, briefly|Carter and Babs split up because Babs follows Peter's drunken advice about living on her own terms and then tells Carter about it.

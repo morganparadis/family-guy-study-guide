@@ -2123,7 +2123,7 @@ const CHARACTERS_RAW = String.raw`
 - The court jester finally showed her a newspaper that proved he was alive.|7x16
 - She sailed to the New World, where Griffin ended his current marriage with a gun.|7x16
 - A talent show decided who would get to keep her, and Griffin's rock band won.|7x16
-- Griffin's wife when she arrived was a woman named Megan, and he ended that marriage with a musket.|7x16
+- Griffin's wife when she arrived was a woman named Megan, and he ended that marriage with a blunderbuss.|7x16
 - Two hostages were threatened on her account before both sides settled on a talent show.|7x16
 # king-stewart|King Stewart III|King Stewart III|Tiny tyrant of old England||7x16
 > He could have any bride in England, so he picked one who was already taken.
