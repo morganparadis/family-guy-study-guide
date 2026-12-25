@@ -234,7 +234,7 @@ const ARCS = [
       { ep: '14x2', kind: 'turn', name: 'Meet his father', say: 'Bud cannot stand people with disabilities, so Peter pretends to be Joe.' },
       { ep: '14x8', kind: 'turn', name: 'Now it is everything', say: 'The bulls and a phone that Hartman left in his back take the rest of him.' },
       { ep: '22x4', kind: 'callback', name: 'He wants a donor', say: 'Joe plots to harvest a friend\'s legs and settles for Cleveland\'s.' },
-      { ep: '22x15', kind: 'callback', name: 'Fixed in another world', say: 'History without religion has better doctors, so Joe can walk.' },
+      { ep: '22x15', kind: 'callback', name: 'Fixed in another world', say: 'A world without Christianity has better doctors, so Joe can walk.' },
       { ep: '24x14', kind: 'payoff', name: 'Joey Goodtimes', say: 'A sleeping pill has him up and dancing, and everyone likes that one better.' }
     ] },
   { id: 'swansons', name: 'Bonnie\'s endless pregnancy',
@@ -610,7 +610,7 @@ const ARCS = [
       { ep: '12x21', kind: 'turn', name: 'Lord Stewie', say: 'He stops his own birth and gets born anyway, to a much larger house.' },
       { ep: '16x16', kind: 'callback', name: 'Sixty years of this', say: 'The show pretends that it started in the 1950s.', pic: 'paRISjTXZaefVwAUrk' },
       { ep: '18x13', kind: 'callback', name: 'Rich old Stewie', say: 'He sees himself rich and elderly with the family scamming him, all from a costume shop.', pic: 'JQudNcpwtvyBCyjdXD' },
-      { ep: '22x15', kind: 'turn', name: 'No religion at all', say: 'The medicine is better, and God needs work.' },
+      { ep: '22x15', kind: 'turn', name: 'No religion at all', say: 'First the medicine gets better, and then God needs work.' },
       { ep: '24x6', kind: 'callback', name: 'The Oregon Trail', say: 'The ancestors go the wrong way and run through a lot of Megs.' }
     ] },
   { id: 'road-trips', name: 'Brian and Stewie hit the road',

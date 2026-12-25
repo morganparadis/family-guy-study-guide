@@ -1935,7 +1935,7 @@ const GAGS_RAW = String.raw`
 20x6|Peter cheats on Lois with her cooking
 21x3|Her marriage heats up, thanks to Lois
 21x7|Her pier photo ties a street record
-22x10|Chris has a buyer for her pool water
+22x10|Chris has a buyer for the water from her swimsuit
 23x5|She pays to hear about other moms' mistakes
 23x14|She and Lois start dating
 # Susie Swanson|who|The baby next door has the thoughts of Patrick Stewart and a mean right hook.

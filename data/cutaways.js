@@ -2887,7 +2887,7 @@ const CUTAWAYS_RAW = String.raw`
 22|14|Stewie in Streetcar|Stewie Griffin|Stewie sees himself on stage in a production of A Streetcar Named Desire.|A Streetcar Named Desire|stella brando play acting undershirt
 22|14|Peter sat on a hamster|Peter Griffin|Peter's record includes the time he sat on a hamster at a school event.||pet class squashed accident
 22|15|Joseph on Maury|Jesus Christ|Mary and Joseph go on a daytime talk show to settle the question of Jesus's father.|Maury|paternity test dna bible results
-23|0|Mustache theft|Stewie Griffin|Stewie explains where he got the facial hair for his Sonny costume.|Sonny and Cher|halloween bono stolen disguise
+23|0|Mustache theft|Stewie Griffin|Stewie explains where he got the facial hair for the Sonny costume.|Sonny and Cher|halloween bono stolen disguise
 23|0|Fort Bragg|Peter Griffin|Peter thinks a posting at Fort Bragg is all about boasting.|Fort Bragg|army base soldier pun bragging
 23|0b|Procrastinating wise man|Stewie Griffin|One of the three wise men admits he has put off finding a present for baby Jesus.|The Three Wise Men|nativity gold frankincense myrrh bethlehem christmas
 23|0b|Three wise men, continued|Peter Griffin|Baby Jesus is handed a set of presents that took very little effort.|The Three Wise Men|nativity gifts lazy manger bethlehem

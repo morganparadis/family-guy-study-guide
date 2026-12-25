@@ -575,7 +575,7 @@ const SPOTS_RAW = String.raw`
 > Five nights, too many guests, and three towels.
 - Peter and Lois win a stay at the boss's cabin by cheating at the company egg toss with an egg that was already boiled.|22x10
 - Peter invites all their friends and their families, and Quagmire arrives with a packed schedule.|22x10
-- The schedule makes Peter miss the bear show at Art's Trading Post, which then shuts down forever.|22x10
+- The schedule makes Peter miss the trained bear show, which then shuts down forever.|22x10
 - The general store in town is so tiny that the owner is always right behind you.|22x10
 - Peter burns Quagmire's schedule and takes part of the cabin with it.|22x10
 - Preston does not mind the damage, since he hates Maine and only wanted the address for a shell company.|22x10

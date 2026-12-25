@@ -9546,7 +9546,7 @@ const NOTES_RAW = String.raw`
 22|10|L|Places and things|Lois's canvas bag is alive|Lois has a monogrammed canvas bag that can think for itself.
 22|10|L|Contradictions and retcons|The initials on Lois's bag|The bag reads LPG, which fits the middle name Patrice from "Call Girl" but not Commondenominator, the one given in "Peter & Lois' Wedding."
 22|10|L|Small facts|Meg likes the pool table|The cabin's pool table is the feature that gets Meg excited about the trip.
-22|10|L|Quahog history|Peter's childhood wish for bears|Since boyhood, Peter has dreamed of seeing the trained bears perform at Art's Training Post.
+22|10|L|Quahog history|Peter's childhood wish for bears|Since boyhood, Peter has dreamed of seeing the trained bears perform at a place called Art's.
 22|10|L|Small facts|Why Lois agrees to guests|Lois lets Peter invite everybody once he points out that she will be able to shout at other people's children.
 22|10|L|Small facts|Lois wants to see Bonnie|Lois is also keen to have Bonnie along in a swimsuit because she has heard that Bonnie put on five pounds.
 22|10|L|Small facts|Cleveland Jr. gets yelled at first|Cleveland Brown Jr. is the first visiting child to be scolded by Lois.
