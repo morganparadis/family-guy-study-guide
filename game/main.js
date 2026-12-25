@@ -4,6 +4,7 @@ import { makeLook } from './look.js';
 import { buildWorld } from './world.js';
 import { buildTown } from './buildings.js';
 import { buildProps } from './props.js';
+import { buildScenery } from './scenery.js';
 import { makeCar } from './car.js';
 import { makePlay } from './play.js';
 
@@ -28,6 +29,7 @@ await stage(.64, 'Building the houses...');
 const town = ctx.town = buildTown(ctx);       // houses and shops
 await stage(.74, 'Putting out the mailboxes...');
 const props = ctx.props = buildProps(ctx);    // things to smash
+const scenery = ctx.scenery = buildScenery(ctx); // fences, paving, fields, dock gear, shore plants, skyline
 await stage(.84, 'Warming up the wagon...');
 const car = ctx.car = makeCar(ctx);           // car, controls, chase camera
 const systems = [];
@@ -42,7 +44,7 @@ const step = now => {
   requestAnimationFrame(step);
   const dt = Math.min(.05, (now - last) / 1000) * (ctx.feel?.pace(now) ?? 1); last = now; // feel.js holds time for a blink on a big hit
   if (paused) return;
-  for (const part of look.hud.paused ? [car, look] : [car, world, town, props, ...systems, look]) part.update?.(dt, car.state);
+  for (const part of look.hud.paused ? [car, look] : [car, world, town, props, scenery, ...systems, look]) part.update?.(dt, car.state);
   look.render(car.camera);
   if (frames < 3 && ++frames === 2) window.loading?.done(); // the town is on screen
 };
