@@ -20,6 +20,7 @@ const CSS = `
 .tq-opts b{flex:none;display:grid;place-items:center;width:1.55em;height:1.55em;border-radius:50%;background:#fff;color:#111;border:2px solid #111;font-family:"Lilita One","Arial Black",Impact,sans-serif;font-weight:400;font-size:1.05em;line-height:1}
 .tq-opts em{font-style:normal;flex:none;font-family:"Lilita One","Arial Black",Impact,sans-serif;font-weight:400}
 .tq-banner.done .tq-opts li{opacity:.38;filter:saturate(.4)}
+.tq-banner.done .tq-opts li:not(.yes):not(.no){display:none}.tq-banner.done .tq-opts{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:calc(var(--u)*.35)}.tq-banner.done .tq-q{font-size:max(12px,calc(var(--u)*1.2))}
 .tq-banner.done .tq-opts li.yes{opacity:1;filter:none;outline:calc(var(--u)*.3) solid #111;outline-offset:1px}
 .tq-banner.done .tq-opts li.no{opacity:.9;filter:none;background:#fff;color:#a80f16;border-style:dashed}
 .tq-bar{height:calc(var(--u)*.55);margin-top:calc(var(--u)*.5);background:#111;border-radius:99px;overflow:hidden}

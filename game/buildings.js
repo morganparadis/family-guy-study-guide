@@ -172,6 +172,11 @@ export const buildTown = ctx => {
     if (cur || Math.abs(x - idleX) + Math.abs(z - idleZ) > 6) { if (!work(x, z, x + vx * AHEAD, z + vz * AHEAD, SLICE)) { idleX = x; idleZ = z; } }
   };
 
+  // the buildings around a place the car has been put, made a little at a time. Resolves when they are all there
+  const ready = (x, z) => new Promise(ok => { const piece = () => { const t = performance.now(); let more = true;
+    do { if (!cur) { let low = MUST + 6; for (const b of blocks.values()) { const d = away(b, x, z); if (d < low && b.lots.length && !b.lv[1].done) { low = d; cur = b; curFull = 1; } } } if (cur) step(); else more = false; } while (more && performance.now() - t < 6);
+    if (more) setTimeout(piece, 16); else ok(); }; piece(); });
+
   // ---- named places: a floating name tag, a dot on the map, and a 'place' event the first time the car comes near on each visit ----
   const spots = typeof SPOTS === 'object' && SPOTS ? SPOTS : {}, tags = makeTags(ctx, group), near = new Map(), pins = ctx.play?.pins;
   const tagY = l => { const y = heightAt(l.x, l.z); return Math.max(y + 7, Math.min(y + 17, (l.top ?? y + 9) + .7)); };
@@ -188,5 +193,5 @@ export const buildTown = ctx => {
     tags.update(car); cool -= dt; let best = null, low = 30;
     for (const n of near.values()) { const d = Math.hypot(n.x - car.x, n.z - car.z); if (n.inside) { if (d > 48) n.inside = false; } else if (d < low) { low = d; best = n; } }
     if (best && cool <= 0 && !busy()) { best.inside = true; cool = 2.6; ctx.play?.emit?.('place', { slug: best.slug, name: best.name, x: best.x, z: best.z }); } };
-  return { group, stats, types: names, places: [...near.values()], update, blocks };
+  return { group, stats, types: names, places: [...near.values()], update, ready, blocks };
 };

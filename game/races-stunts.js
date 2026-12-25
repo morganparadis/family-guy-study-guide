@@ -25,7 +25,7 @@ export const makeStunts = (ctx, { save, tone, shout, say }) => {
     reach('air', s.t, won); if (!wet || s.ringed) reach('score', pts, won); if (s.ringed) reach('ring', 1 + (s.flips ? 1 : 0) + (turned >= 180 ? 1 : 0), won);
     let coins = 0; for (const w of won) coins += w[2]; if (coins) play.earn(coins, 'stunt'); if (s.dirty) { s.dirty = false; play.keep(); }
     const list = [s.ringed ? 'Through the ring' : '', s.flips ? s.flips > 1 ? s.flips + ' flips' : 'Flip' : '', turned ? turned + ' spin' : '', `${Math.round(feet)} feet`, wet ? 'Splash' : clean ? 'Clean landing' : rough ? 'Rough landing' : ''].filter(Boolean).join(', ');
-    if (!racing || s.flips || turned) shout(`${pts} points`, list, rough, 2.4); if (won.length) { const w = won.sort((a, b) => b[1] - a[1])[0]; say(`${MEDALS[w[1]]} medal: ${w[0].title}. +${coins} coins`, 3200); tone(660, 660, .1); tone(880, 1320, .3, .11); } play.emit('stunt', { points: pts, far, air: s.t, spin: turned, flips: s.flips, clean, ring: s.ringed }); };
+    if (!racing || s.flips || turned) shout(`${pts} points`, list, rough, 2.4); if (won.length) { const w = won.sort((a, b) => b[1] - a[1])[0]; say(`${MEDALS[w[1]]} medal: ${w[0].title}. +${coins} coins`, 3200); tone(660, 660, .1); tone(880, 1320, .3, .11); } else if (!racing) say(''); /* the points say it all: not a second message about the same jump */ play.emit('stunt', { points: pts, far, air: s.t, spin: turned, flips: s.flips, clean, ring: s.ringed }); };
 
   const tapped = () => (body.braking || body.reversing) && !body.throttle && !body.handbrake; // the brake itself: gas while flying backward also counts as braking to the physics
   const update = (dt, racing) => { const s = st;

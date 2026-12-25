@@ -194,7 +194,8 @@ export const buildScenery = ctx => {
     if (scene.fog) far.material.uniforms.haze.value = scene.fog.color;
     if (job || Math.abs(x - lx) + Math.abs(z - lz) > 8) if (!work(ax, az, MAKE, SLICE)) { lx = x; lz = z; }
     if (++tick >= 12) { tick = 0; see(x, z); for (const t of tiles.values()) if (t.group && away(t, x, z) > LOSE) { lose(t); break; } } };
+  const ready = (x, z) => new Promise(ok => { const piece = () => { if (work(x, z, 120, 5)) setTimeout(piece, 16); else { see(x, z); ok(); } }; piece(); }); // the fences and plants around a place the car has been put, a little at a time
   work(net.start.x, net.start.z, 120, 1e9); see(net.start.x, net.start.z);
   stats.ms = Math.round(performance.now() - t0); stats.fields = fields;
-  return { group, stats, tiles, update, district, debug: { fields, blades, far, runway } };
+  return { group, stats, tiles, update, ready, district, debug: { fields, blades, far, runway } };
 };

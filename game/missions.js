@@ -347,6 +347,9 @@ export const buildMissions = ctx => {
     return true;
   };
 
+  // while the results are up the car rolls to a stop and waits, so it does not drive on behind the page
+  let sheet = 0, parked = false; const letGo = () => { sheet = 0; if (parked) { parked = false; ctx.car.freeze?.(false); } };
+  const park = dt => { if (!H.open) return letGo(); if (parked) return; sheet -= dt; const b = ctx.car.physics?.s, k = Math.exp(-3.4 * dt); if (b) { b.vx *= k; b.vz *= k; } if (sheet <= 0) { parked = true; ctx.car.freeze?.(true); } };
   const limits = m => ({ gold: m.gold || Math.round(m.time * .6), silver: m.silver || Math.round(m.time * .82) });
   const mmss = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
   const finish = (r, won, why) => {
@@ -365,10 +368,10 @@ export const buildMissions = ctx => {
       mine.wins++; mine.medal = Math.max(mine.medal, medal); mine.best = mine.best ? Math.min(mine.best, Math.round(r.used * 10) / 10) : Math.round(r.used * 10) / 10; mine.right = Math.max(mine.right, r.right); mine.total = total;
       CHAPTERS.forEach((c, k) => { if (before[k] && MISSIONS.some(o => o.chapter === c.id && !lockOf(o))) opened = `${c.name} is open!`; });
     }
-    play.keep(); if (coins) play.earn(coins, 'mission'); dress();
+    sheet = 1.1; play.keep(); if (coins) play.earn(coins, 'mission'); dress();
     play.emit('mission-end', { id: m.id, won, time: Math.round(r.used * 10) / 10, medal, reward: coins, unlock, right: r.right, total, why: why || '' });
-    const again = () => { H.endOff(); start(m.id); }, leave = () => { H.endOff(); };
-    const canResume = !won && r.cp && r.cp.i < m.rounds.length && (why === 'timeUp' || why === 'caught' || why === 'dropped' || why in STORY_TEXT), resume = () => { H.endOff(); begin(m, r.cp); };
+    const again = () => { H.endOff(); letGo(); start(m.id); }, leave = () => { H.endOff(); letGo(); };
+    const canResume = !won && r.cp && r.cp.i < m.rounds.length && (why === 'timeUp' || why === 'caught' || why === 'dropped' || why in STORY_TEXT), resume = () => { H.endOff(); letGo(); begin(m, r.cp); };
     const notes = [];
     if (won) { if (opened) notes.push(opened); if (medal < 3) notes.push(`${TEXT.goldHint} Gold: under ${mmss(lim.gold)}. Silver: under ${mmss(lim.silver)} with at most ${Math.max(1, Math.floor(total / 4))} wrong.`); }
     else if (canResume) notes.push(`${TEXT.checkpoint}: question ${r.cp.i + 1} of ${total}.`);
@@ -381,7 +384,7 @@ export const buildMissions = ctx => {
   // where a story mission comes from: the episode, its picture, and what really happened, kept for after a win
   const storyOf = (m, won) => { if (!m.ep || !won) return null; const [s, e] = m.ep.split('x'), ep = typeof EPISODES === 'object' && EPISODES.find(x => x[0] === +s && x[1] === +e); return { src: `https://static.tvmaze.com/uploads/images/medium_landscape/${Math.floor(m.still / 2500)}/${m.still}.jpg`, head: ep ? STORY_TEXT.from(ep[2], s, e) : '', text: m.truth, link: '../#ep/' + m.ep, alt: ep ? `Scene from "${ep[2]}"` : '' }; };
   const quit = () => {
-    const r = run; if (!r) { H.endOff(); return false; }
+    const r = run; letGo(); if (!r) { H.endOff(); return false; }
     stop(r, QUIT); try { T()?.cancel?.(); } catch (e) { /* nothing to cancel */ }
     run = null; play.busy = null; settle(r); clean(r); dress(); lastEnd = null;
     play.emit('mission-end', { id: r.m.id, won: false, time: Math.round(r.used * 10) / 10, medal: 0, reward: 0, quit: true });
@@ -398,7 +401,7 @@ export const buildMissions = ctx => {
   play.on('crash', e => { const r = run; if (!r) return; const p = e?.power ?? 9; if ((r.hauling && p > (r.m.fragile ? 7 : 9)) || (r.tick && !r.hauling && p > 4)) r.knock = true; if (r.drone && p > 3) r.bump = true; });   // a light tap costs nothing
 
   const roam = () => { // free roam: driving into a glowing spot offers its mission
-    let at = null; if (!play.busy && !H.open) for (const s of spots) if (Math.hypot(car.x - s.x, car.z - s.z) < SPOT_R + .6) at = s;
+    let at = null; if (!play.busy && !H.open) for (const s of spots) if (Math.hypot(car.x - s.x, car.z - s.z) < SPOT_R + .6 && (s === shown || car.speed < 12)) at = s;   // not to somebody racing past: the card would cover the road
     if (at === shown) return; shown = at;
     if (!at) { H.brief(null); return; }
     const m = at.m, locked = lockOf(m), mine = save[m.id], ch = CHAPTERS[m.chapter - 1];
@@ -410,7 +413,7 @@ export const buildMissions = ctx => {
     const pads = navigator.getGamepads ? navigator.getGamepads() : null; let down = false;
     if (pads) for (let i = 0; i < pads.length; i++) { const p = pads[i]; if (p && p.connected && p.buttons[0] && p.buttons[0].pressed) down = true; }
     if (down && !padWas && Math.abs(car.speed) < 8) H.press(); padWas = down;
-    lights(); const r = run; if (!r) { roam(); return; }
+    lights(); const r = run; if (!r) { if (sheet > 0 || parked) park(dt); roam(); return; }
     const m = r.m, ticking = r.live && !r.held;
     if (r.hush > 0) { r.hush -= dt; ctx.look.hud.message(''); }   // no free-roam notice over the first arches
     if (ticking) {
