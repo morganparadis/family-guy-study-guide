@@ -791,7 +791,7 @@ const CHARACTERS_RAW = String.raw`
 - Hardly anybody voted in the election that made him mayor.|19x7
 - He has had his mustache since the day he was born.|21x12
 - He spent six summers at a kindness camp based on Ted Lasso.|21x10
-- He runs a dude ranch, where he once tried to scare the guys in a bear costume.|20x19
+- He runs a dude ranch, where the guys had to face a bear. He also has a bear costume.|20x19
 - He used to be in a country duo with Tom Selleck called Cold Hard Stash.|22x3
 - He teaches an online course in training cats to play dead.|24x12
 # doug|Doug|Doug|Stewie's preschool rival|Chris Parnell|17x17
@@ -1791,7 +1791,7 @@ const CHARACTERS_RAW = String.raw`
 - He put Alka-Seltzer where Meg's sleeping pills should have been and saved her life by accident.|11x6
 - Stewie found him in a pond at a park.|11x6
 - Stewie flushed him, and he rode the pipe to the end and came right back.|11x6
-- He gave Stewie two boxes with heads in them. One was Rupert's, and nobody knows whose the other one was.|11x6
+- He gave Stewie two boxes with heads in them. One was Rupert's, and Stewie did not know whose the other one was.|11x6
 - Mario jumped on him in the end, and said that the job had stopped being fun.|11x6
 # lyle-robot|Lyle the Robot|Lyle|Stewie's homemade best friend||14x3
 > Stewie built a friend who was better than Brian. Then the friend decided that he could do better than Stewie.

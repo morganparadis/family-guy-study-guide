@@ -2228,7 +2228,6 @@ const GAGS_RAW = String.raw`
 4x11|Peter's favor to Brian is set to a tune from The Pirates of Penzance
 6x12|A pet parrot turns Peter into a pirate who robs the neighborhood
 10x16|Peter says his performance carried a whole staging of The Pirates of Penzance
-13x18|A fake rebel is tired of being mistaken for a famous Somali pirate
 17x18|The pirate hat turns up in Peter's storage unit
 21x2|The family remembers the stolen parrot that began it all
 24x1|Stewie brings up Peter's Modern Major-General number
@@ -2244,10 +2243,11 @@ const GAGS_RAW = String.raw`
 16x11|The guys dress Cleveland as Count Chocula to trick Peter
 21x6|A vampire and a giraffe wait in a church with nothing to do
 # Zombies|spoof|The dead get up now and then, usually to spoil somebody's evening.
-4x21|A funeral worker says that Mayor West is afraid of them
+4x21|A cement worker at a funeral says that Mayor West is afraid of them
 5x10|Peter tries the pet cemetery on Francis and regrets the result
 12x17|Without a television, The Walking Dead needs a replacement
 14x4|Cleveland's movie idea has zombies in an empty hospital
+16x1|An undead dragon comes for Peter in his bid for a drama award
 16x9|Undead carolers overrun the Clam on a haunted Christmas tour
 16x10|Chris mistakes Peter's Valentine costume for a zombie and attacks
 # Aliens|theme|Visitors from other worlds. Roger's shows and E.T. have their own entries.
@@ -2259,12 +2259,14 @@ const GAGS_RAW = String.raw`
 10x17|Joe and Quagmire decide that Peter must be an alien
 16x20|Aliens steer Peter and Eric Trump like video game characters
 19x4|Meg hurts her back at her own party, and then aliens beam her up
-# Magicians|gag|The tricks are poor, and the audience is worse.
+# Magicians|theme|The tricks are poor, and the audience is worse.
 3x5|Peter claims that he does magic better than Chris
 4x28|Jesus hums a tune while showing off some weak tricks
+5x6|Brian says that the Tooth Fairy is all smoke and mirrors, like Harry Houdini
 6x9|Peter once put on a magic show for blind people
 6x11|Brian does a boy's party to impress the boy's mother
 12x6|Stewie remembers ruining a magician's show
+12x19|Stewie compares Brian to the tiger from Siegfried & Roy's act
 15x15|Joe will not go back to being a magician's assistant
 19x6|A magician's forgotten vest costs Peter both of his arms
 21x6|Cleveland admits that he does not care for David Blaine
@@ -2303,7 +2305,7 @@ const GAGS_RAW = String.raw`
 17x13|Peter wakes up to news that he did not expect
 17x19|Meg collapses at a live appearance after eating for her fans
 18x17|A drag race drops Peter onto a cruise ship of the dead
-# Helicopters|gag|Somebody important is arriving. The Petercopter is under Peter's bad vehicles.
+# Helicopters|theme|Somebody important is arriving. The Petercopter is under Peter's bad vehicles.
 2x10|Peter leaves the school board the way that Nixon left the White House
 3x8|Meg and Neil's ride to the news story is shot down
 5x9|Brian and Stewie crash in the snow on the way to Aspen
@@ -2315,17 +2317,18 @@ const GAGS_RAW = String.raw`
 14x18|A rich stranger carries Lois away in his
 21x18|The guys crash one and forget that Joe is still strapped in
 22x12|Nobody can hear Blofella's big speech over his
-# Bees|gag|Small, angry, and involved in more plots than you would expect.
+# Bees|theme|Small, angry, and involved in more plots than you would expect.
 7x5|Quagmire covers himself in honey and lets them do the rest
 8x1|The barbershop quartet becomes four singing bees in a Disney world
 10x8|Lois, Donna, and Bonnie put Brian in the costume
 12x7|One scares Peter and Quagmire into perfect harmony
 15x11|Stewie's hive gets into some steroids
 19x4|A swarm finds Lois at the beach after her dream is over
+19x7|Mayor Bee, who was thought to be dead, is back for the final scene
 20x13|One bothers a town surveyor while he poses for his statue
 21x9|Chris freezes them and glues on tiny leashes
 22x3|A swarm around the trash costs Bruce a contest
-# Rats and mice|gag|They live in the walls, the basement, and at least one tank of beer.
+# Rats and mice|theme|They live in the walls, the basement, and at least one tank of beer.
 4x24|Peter used to raise rats in the basement
 5x12|Singing mice announce that three weeks have passed
 5x14|Stewie feeds one a bottle of sauce and spoils a steak
@@ -2337,7 +2340,7 @@ const GAGS_RAW = String.raw`
 17x4|One attacks tiny Brian, and Stewie shrinks to save him
 17x13|Peter sees one in the ladies' room and screams
 21x5|Peter drops one in a beer tank to ruin Cleveland
-# Turtles|gag|Slow, patient, and not always on your side.
+# Turtles|theme|Slow, patient, and not always on your side.
 4x23|Mayor West has the Ninja Turtles theme playing in his motel room
 8x12|Brian compares Lois to a snail who is riding on one
 11x6|Stewie's pet Sheldon turns out to be evil
@@ -2347,24 +2350,22 @@ const GAGS_RAW = String.raw`
 18x15|Stewie briefly becomes one
 24x3|The guys meet an old one who is choking on a balloon ribbon
 24x13|Two of them argue about the food in a store tank
-# Dolphins and whales|gag|The ocean's smartest animals keep running into Peter.
+# Dolphins and whales|theme|The ocean's smartest animals keep running into Peter.
 3x3|Peter gives Chris a stern talk about a whale's blowhole
 4x25|Moby Dick is a terrible house guest
 10x14|Billy the dolphin moves in and will not leave
 13x15|Peter compares Brian to a whale with a brother
 18x1|Michael McDonald calls some whales to the rescue with his voice
 22x5|Peter mistakes a dolphin for a shark and leaves Lois behind
-# Sharks|gag|Real ones, singing ones, and one who lends money. The movie Jaws has its own entry.
-7x7|Joe borrows from a loan shark to pay for Susie's birth
+# Sharks|theme|Real ones, singing ones, and one painted on a plane. The movie Jaws has its own entry.
 7x16|In a past life, one took Joe's limbs when he was an octopus
 9x11|Herbert's old fighter plane wears a painted grin
-11x21|Brian and Stewie owe money to the wrong lender in Las Vegas
 16x19|A boat trip goes very badly for Quagmire
 19x20|"Baby Shark" replaces the Rocky music
 20x13|Peter's biggest dream is to meet Jabberjaw
 23x13|Peter's cheesecake in the bay draws the ones that kill Jeffrey
 24x1|Lois agrees with every parent about that song
-# Spiders|gag|Eight legs, and usually a bad day for Lois. Spider-Man has his own entry.
+# Spiders|theme|Eight legs, and usually a bad day for Lois. Spider-Man has his own entry.
 3x6|Peter cheers himself up by remembering that spiders exist
 5x2|Lois compares caring for Thelma to one from Charlotte's Web
 12x19|One lures flies with free Aerosmith tickets
@@ -2374,7 +2375,7 @@ const GAGS_RAW = String.raw`
 18x15|Stewie turns into one for a moment
 18x19|Noah would happily sail without them
 24x5|One keeps Lois on top of the kitchen table for three hours
-# Pizza|gag|Ordered, delivered, judged, and once finished by a family with something to hide.
+# Pizza|theme|Ordered, delivered, judged, and once finished by a family with something to hide.
 4x23|Mayor West is right to fear the Noid
 5x13|Peter and Bill Clinton visit a kids' pizza arcade
 12x14|Chris teaches Carter to order one online
@@ -2388,7 +2389,7 @@ const GAGS_RAW = String.raw`
 21x2|Peter's homemade recipe is a Domino's pizza on top of his own
 21x14|Meg can predict French bread pizza by the lunch lady's mitts
 23x6|Stewie and Chris run a pizza shop on one old toy oven bulb
-# Ice cream|gag|It fixes some things, starts fights over others, and is often a lie to get someone into the car.
+# Ice cream|theme|It fixes some things, starts fights over others, and is often a lie to get someone into the car.
 1x1|Drunk Peter misbehaves at the shop
 5x2|Peter defies Tom Tucker by eating it at dinner
 7x2|Jesus proves who he is by turning vegetables into it
@@ -2401,7 +2402,7 @@ const GAGS_RAW = String.raw`
 18x9|Stewie takes a second free sample
 21x18|Peter wants pints, and Lois keeps buying quarts
 24x7|Peter runs off to Florida and feels better at Dairy Queen
-# Sandwiches|gag|Two slices of bread, and more trouble than that sounds.
+# Sandwiches|theme|Two slices of bread, and more trouble than that sounds.
 4x28|Peter is angry that bologna is round and bread is square
 6x7|Meg nearly drowns because Peter wants one during a flood
 14x5|Peter's one real win was a sandwich from Larry Bird
@@ -2413,15 +2414,13 @@ const GAGS_RAW = String.raw`
 22x8|Meg eats leftovers from behind Quiznos
 22x14|Peter's Chris Christie movie counts to 10,000 of them
 24x11|The family makes eight for charity, and Lois gets an award
-# The piano at home|gag|Lois teaches, Peter plays only when he is drunk, and the thing is mostly covered in clutter.
-2x5|Stewie imagines a career giving lessons
+# The piano at home|theme|Lois teaches, Peter plays only when he is drunk, and the thing is mostly covered in clutter.
 2x20|Peter is brilliant at it, as long as he cannot see straight
 11x14|Lois leaves her years of teaching off her resume
 14x11|Lois plays "Alley Cat"
 16x3|Peter points out that nobody has played it in a long time
 18x10|Lois plays a gentle piece by Grieg
 20x17|A gifted student named Alana learns the songs, then Lois's whole life
-21x9|Peter leaves one hanging from an old revenge plan
 # Monty Python|spoof|The British sketch group gets borrowed, repeated, and once used as a punishment.
 2x11|A penny splits a policeman open to show a small man inside
 6x11|Dylan ties up Meg and makes her watch hours of it
@@ -2437,6 +2436,7 @@ const GAGS_RAW = String.raw`
 15x17|Brian, on a pot cookie, coaches Chris through the video game kind
 18x18|Meg turns out to be very good at it
 19x6|Meg and Bruce have an accidental first date after his shift
+20x15|Meg meets Seymour at the alley while she is trying to hustle pool
 22x1|Stewie faces William to the sound of "The Final Countdown"
 # Fishing|theme|The sea takes boats, bait, and very nearly a teddy bear.
 3x10|Peter buys a boat and goes after a legendary fish
@@ -2444,10 +2444,9 @@ const GAGS_RAW = String.raw`
 6x12|Peter's pirate crew comes from his days on the water
 8x5|Chris hooks Aquaman, and he and the monkey eat him
 10x3|Quagmire misses a trip because he is unconscious at home
-18x9|Seamus has a wooden son named Woody
 20x13|Stewie and Brian go after lobsters and nearly lose Rupert
 22x10|Chris is embarrassed by the job title "bait master"
-# Wigs and toupees|gag|Hair today, on the floor tomorrow.
+# Wigs and toupees|theme|Hair today, on the floor tomorrow.
 5x17|The Griffins lose their hair and put on powdered wigs
 7x16|A cruel king who looks like Stewie wears a long black one
 11x3|Quagmire's flies off at Fenway, and everybody sees it
@@ -2458,7 +2457,7 @@ const GAGS_RAW = String.raw`
 18x11|Cleveland has forgotten what Donna's own hair looks like
 19x16|Hairy Styles is back, this time as Peter's barber
 24x9|Lois takes off her red hair, and Peter does not like what is under it
-# Martial arts|gag|A lot of kicking, very few black belts. The Karate Kid has its own entry.
+# Martial arts|theme|A lot of kicking, very few black belts. The Karate Kid has its own entry.
 3x7|Lois takes Tae Jitsu and starts fighting everybody
 9x5|Bonnie is amazed that Lois can fight, even though they took the same class
 11x4|Brian faced a rabbit at a karate tournament
@@ -2484,7 +2483,7 @@ const GAGS_RAW = String.raw`
 20x11|The kids bet on the date that their parents will split up
 21x12|Old West plays strip poker against his horse
 22x12|A spy chase goes around and around a casino
-# Tacos and nachos|gag|A cheap meal with a high price.
+# Tacos and nachos|theme|A cheap meal with a high price.
 14x1|Quagmire is not impressed by the Korean kind
 14x18|Peter studies a taco billboard so closely that he misses Tom Tucker on it
 16x8|A Taco Bell bag proves to Peter and Lois that Meg has been drinking
@@ -2495,14 +2494,13 @@ const GAGS_RAW = String.raw`
 23x2|Principal Shepherd and Shellie once dreamed of running a Taco Bell
 23x8|The guys go out on Tuesdays for the week-old free ones
 24x7|Meg's last wish is a plate of trash can nachos in Florida
-# Guitars|gag|Somebody always brings one, and nobody asked for it.
+# Guitars|theme|Somebody always brings one, and nobody asked for it.
 3x11|Peter plays Lois a song on an old one from their folk act
 4x5|Peter cheers up Cleveland with "Rock Lobster"
 6x4|Stewie compares his plans for Lois to what bad players do to a guitar
 7x7|Stewie sings while the guys plan a heist
 12x7|Peter drops his pick, and Quagmire smashes his guitar on live TV
 12x14|Chris and his band are not plugged in to anything
-14x17|Brian asks why Angus Young still dresses for school
 15x17|Peter dreams of tuning one in front of a crowd
 16x3|Peter plans a day of bothering a guitar store
 20x2|Muddy Drawers needs his only string to hold up his pants
@@ -2510,7 +2508,7 @@ const GAGS_RAW = String.raw`
 21x18|Keith from accounting explains every song at length
 22x5|Brian forgets that Stewie can play
 22x7|A therapist makes Stewie and Brian write songs for each other
-# Instruments nobody asked for|gag|Tubas, bagpipes, and one long saxophone solo.
+# Instruments nobody asked for|theme|Tubas, bagpipes, and one long saxophone solo.
 3x12|One banjo note makes Stewie love country life
 4x2|Peter plays trombone at Chris's open house
 5x16|Stewie follows people down the street with a tuba
@@ -2538,7 +2536,7 @@ const GAGS_RAW = String.raw`
 21x12|The guys perform as "The Glam Guys"
 23x1|The older Iceman is saving his voice for it
 23x2|Principal Shepherd takes the microphone
-# Hockey|gag|Ice, fists, and one dog who plays.
+# Hockey|theme|Ice, fists, and one dog who plays.
 5x4|Stewie sets up a gag about a coach, and no gag comes
 12x6|Stewie and Brian are setting up a street net when the car comes
 12x7|Peter starts hockey fights with his coworkers
@@ -2551,7 +2549,7 @@ const GAGS_RAW = String.raw`
 23x14|Meg falls asleep to old championship games
 24x1|Peter watches a 1987 brawl to learn about being a father
 24x8|Chris forgets his Hamlet speech and gives a coach's speech instead
-# Wrestling|gag|Folding chairs, big threats, and a sister with a stage name.
+# Wrestling|theme|Folding chairs, big threats, and a sister with a stage name.
 3x21|Bill Goldberg scares Peter into wishing that he had no bones
 4x5|Andre the Giant looks down from the ceiling of Peter's chapel
 5x11|One of Peter's ancestors wrestled a kangaroo
@@ -2561,7 +2559,7 @@ const GAGS_RAW = String.raw`
 23x5|Principal Shepherd usually sleeps on the school mat
 23x12|Chris prefers the professional kind
 23x14|Lois enjoys a video of John Cena chopping wood
-# The gym|gag|Quahog works out, mostly for the wrong reasons.
+# The gym|theme|Quahog works out, mostly for the wrong reasons.
 1x1|Hitler trains at Das Gym in the show's first cutaway
 3x8|Stewie wants muscles, and the staff wants to sell him a membership
 4x15|Brian studies for a final with a Rocky IV workout
@@ -2573,7 +2571,7 @@ const GAGS_RAW = String.raw`
 19x18|Stewie takes over Meg's bedroom and plays one song all day
 20x11|Lois gets so strong on her new bike that Stewie worries
 21x14|Quagmire goes to school basketball games because they are quiet
-# Twins|gag|Seeing double, and not always by birth.
+# Twins|theme|Seeing double, and not always by birth.
 2x1|Two eerie ones in the mansion want Stewie to play forever
 4x3|Peter's joined ancestors took opposite sides in the Civil War
 4x29|Brian and Stewie remember being joined together
@@ -2588,7 +2586,7 @@ const GAGS_RAW = String.raw`
 18x8|Chalmers from Springfield has one on the police force
 20x14|Lois plays a lady and her royal sister
 20x18|Stewie leaves town in the luggage of Jamie's brother
-# Clones|gag|One was already plenty.
+# Clones|theme|One was already plenty.
 8x6|Stewie makes simple-minded copies of himself and Brian
 9x8|Dr. Hartman's try at copying a chicken explains a lot
 9x12|Stewie's evil double takes his place
@@ -2621,10 +2619,11 @@ const GAGS_RAW = String.raw`
 16x4|Joyce Kinney hosts The Flow
 16x19|Brian and Stewie share the host's chair, and nobody can follow it
 17x15|Quagmire takes a family question to daytime TV
+17x18|Tricia Takanawa brings a book about decluttering to The Flow
 20x1|Lois goes on with a host named Helen Disingenuous
 22x8|The guys start one for men
 22x15|Mary and Joseph ask Maury for help
-# Teeth|gag|Coming in, falling out, and once pulled by an angry daughter.
+# Teeth|theme|Coming in, falling out, and once pulled by an angry daughter.
 1x4|Stewie builds a time machine because his first one hurts
 2x5|Quagmire loses all of his for one scene
 5x6|Stewie sets traps for the Tooth Fairy
@@ -2655,7 +2654,8 @@ const GAGS_RAW = String.raw`
 22x7|Brian and Stewie are told to stop being friends
 23x11|Stewie needs help after somebody calls Rupert a toy
 24x5|Peter learns that he never got over Francis
-# Statues|gag|Quahog honors its heroes in gold, in bronze, and by mistake.
+# Statues|theme|Quahog honors its heroes in gold, in bronze, and by mistake.
+2x5|The ones from the winning parade float hold up the golden clam
 2x9|A gold Peter falls over and lands on Chris
 3x21|Peter uses his powers to order one of Blair from The Facts of Life
 4x20|Peter spends $30,000 on a very odd sculpture
@@ -2681,7 +2681,7 @@ const GAGS_RAW = String.raw`
 20x6|Peter forgets Brian's name at the party store
 20x8|Peter goes underground when the brewery bans office parties
 22x11|Peter takes the job of piñata at Chris's
-# Prank calls and answering machines|gag|Leave a message, or better yet, do not.
+# Prank calls and answering machines|theme|Leave a message, or better yet, do not.
 3x12|Herbert introduces himself with 113 messages
 5x7|Stewie and Brian sell an album of 1980s greetings
 6x12|Peter's idea of cool is a machine from the mid-1980s
@@ -2769,14 +2769,13 @@ const GAGS_RAW = String.raw`
 19x6|Bruce announces Meg with a very unlucky pair of middle names
 20x13|Oswald works from home
 # Crime shows|spoof|Two notes, a body, and somebody who knew the victim.
-5x1|Peter's testimony turns grainy, like a flashback on TV
 5x6|Brian proves he is the Tooth Fairy by knowing about a Law & Order photo
 5x7|Stewie's rival once played a body on CSI: Miami
 7x10|Peter was a fine actor on Law & Order until he had an itch
 11x2|One producer saves TV by making Law & Order six more times
 20x13|Joe looks for background actors that he knows
 22x9|The cast chats pleasantly before the case starts
-# Florida|theme|Everybody ends up there sooner or later, often in handcuffs.
+# Florida|theme|Everybody ends up there sooner or later, whether they want to or not.
 3x4|Horace sells the Clam, moves there, and hates it
 9x15|Stewie pictures a wild new life
 10x9|Lois sends Carter to a retirement community
@@ -2840,7 +2839,7 @@ const GAGS_RAW = String.raw`
 18x8|Joe's friends say that the hero never does his paperwork
 18x9|The school choir sings about it as a Christmas movie
 # School dances|theme|A rented hall, a slow song, and a Griffin in trouble.
-2x14|Peter, as the cool teen Lando, dumps Connie in front of everybody
+2x14|Peter, as the cool teen Lando, goes with Connie and then says that he wanted to take Meg
 5x8|Meg has no date for the junior prom, so Brian takes her
 13x13|Meg tries to pay for prom with Beanie Babies
 14x19|Chris is voted homecoming king as a cruel joke
@@ -2865,6 +2864,7 @@ const GAGS_RAW = String.raw`
 23x16|He comes back after many seasons away
 # Doug|who|Stewie's preschool rival, who is always a little cooler.
 18x20|He borrows a shovel, digs to China, and sends pictures
+19x5|His parents turn out to be named Cheryl and Gene
 19x17|He gives Stewie an unfair nickname over some mustard
 19x18|He takes over as Brian's trainer
 20x1|Peter and the boys have to spend time with him
@@ -2872,6 +2872,7 @@ const GAGS_RAW = String.raw`
 20x5|He and Stewie each promise to get rid of the other's friend
 20x6|He tells Stewie that his cooties are fatal
 20x8|Stewie's prank gives him a bloody nose
+20x18|Stewie tries to get in shape to impress him and goes through a wall
 21x10|He runs against Stewie for snack captain
 # Diane Simmons|who|Tom Tucker's co-anchor for years, until one very bad weekend at a mansion.
 1x7|Tom scolds her on the air

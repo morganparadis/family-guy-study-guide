@@ -59,7 +59,7 @@ Joe never lost his baby teeth|The grown-up ones never came in, so he still has t
 Ida grew up in Football, Texas|She talks about her childhood there and says that she transitioned when she was 61.|17x13|ida-davis
 Quagmire was a soap opera star in Korea|He played American Johnny on "Winter Summer" while the Navy had him stationed in Busan. People there still know his face.|14x10|quagmire,sujin
 Cleveland has a brother who is a surgeon|His name is Broderick, and he does cosmetic work.|2x17|cleveland
-Seamus's last name is Levine|It is on the same list that gives away Herbert's first name.|11x12|seamus,herbert
+Seamus's last name is Levine|It comes out in the same opening that gives away Herbert's first name.|11x12|seamus,herbert
 Seamus has a son|His name is Woody, and he has the same wooden arms and legs as his father.|18x9|seamus
 Principal Shepherd's first name is John|It took the show 14 seasons to say it.|16x8|principal-shepherd
 The judge has a name|He sat on that bench for years before anybody used it. He is Dignified Q. Blackman.|16x14|judge-blackman
@@ -102,7 +102,7 @@ Meg killed Ernie the Giant Chicken|He told her to give up her father or leave. P
 Jeffrey was killed by sharks|He jumped into the water after his hat on the family's trip to Bermuda. Bruce is with a new boyfriend, Dennis, in the next season.|23x13,24x2|jeffrey,bruce
 Loretta Brown died in the spinoff|It happened on "The Cleveland Show," not here. Family Guy brings it up in a prank call, when Peter does her voice and tells Cleveland that she faked it to avoid taxes.|12x18|loretta,cleveland
 Paddy Tanniger was run over by a tank|The golf club's caddy manager gets flattened when Peter drives through. The DVD commentary supports the idea that he died.|5x3|paddy-tanniger
-Vern and Johnny were shot by Stewie|He tells the audience that they will not be back. They come back once anyway, with Vern as a ghost and Johnny in Hell.|5x4,6x9|vern-and-johnny,stewie
+Vern and Johnny were shot by Stewie|He tells the audience that they will not be back. They come back anyway, with Vern as a ghost and Johnny in Hell.|5x4,6x9|vern-and-johnny,stewie
 Stewie let Dr. Pritchfield die|The school psychologist learned too much about him. When the man had a heart attack, Stewie did not call for help.|16x12|stewie,cecil-pritchfield
 Evelyn died from a hug|Peter squeezed his mother's old friend too hard at the cemetery, and her back broke.|12x12|evelyn,peter
 Jess is in the bushes|She does not survive the marriage, and Brian finishes the story by pouring out her ashes.|17x2|jess-schlotz,brian
@@ -138,7 +138,7 @@ Lois says that she married Peter out of spite|Her father never stopped complaini
 Lois killed a waitress on her honeymoon|It was a present for Peter, who picked the target after the chef would not make his pizza.|18x12|lois,peter
 Tom Tucker is divorced from Stacy|By the time he dates Peter's mother, he says that it is final.|5x2|tom-tucker,stacy-tucker
 Brian and Jess did get married|She thought that she was dying, and then she was not. They stayed together for one more unhappy episode.|17x1,17x2|brian,jess-schlotz
-Chris was married for one morning in Italy|A car bomb kills his bride while Peter is on the phone trying to warn him.|19x5|chris,peter
+Chris was married very briefly in Italy|A car bomb kills his bride while Peter is on the phone trying to warn him.|19x5|chris,peter
 Ernie the Giant Chicken has a wife|Nicole has dinner with him and Peter between two rounds of their fight.|5x16|giant-chicken,nicole-chicken,peter
 Preston Lloyd's wife was attacked by an owl|A barn owl once pushed her down some stairs. That is most of what we know about her.|22x10|preston-lloyd
 # changes|Moves and big changes|The changes that lasted longer than one episode.
@@ -165,13 +165,13 @@ Peter's house was once a separate nation|Petoria lasted until its president anne
 The town's beer hero was a thief and killer|Brian finds Pawtucket Pat's diary. The famous recipe was taken from the Narragansett people, whom Pat murdered to hide it.|19x8|pawtucket-pat,brian
 Marijuana was legal in Quahog for a while|Brian won over the town with a song. Carter paid him to help get the law reversed.|7x12|brian,carter,mayor-west
 The town once shut down its whole government|Peter's Tea Party did it with help from a disguised Carter. Within days there was no power or water, so Peter sold everybody on the idea of government again.|10x21|peter,carter
-The full address is 31 Spooner Street, Quahog, RI 00093|It is the first time that the whole thing is written out.|22x6|
+The full address is 31 Spooner Street, Quahog, RI 00093|Season 22 finally writes the whole thing out, down to the ZIP code.|22x6|
 Spooner Street has a homeowners association|Quagmire knows the rules, and he knows who runs the sprinklers on the wrong Tuesday.|20x13|quagmire,brick-baker
-A third of the world's richest chickens live in Quahog|Joe says so. Ernie is one of them, thanks to a family investment in telecommunications.|21x12|giant-chicken,joe
+A third of the world's 15 richest chickens live in Quahog|Joe says so. Ernie has a mansion of his own, thanks to a family investment in telecommunications.|21x12|giant-chicken,joe
 New Yorkers fill Quahog every fall|They come to see the leaves, and the locals call them leafers.|3x7|
-Nearly every drunk driver in Rhode Island drinks Pawtucket Ale|The number is 99 percent, and the brewery is not proud of it.|23x3|
+Pawtucket Ale is behind nearly all of Rhode Island's drunk driving arrests|The number is 99 percent.|23x3|
 Somebody was murdered in the Griffins' house|Peter finds out while the guys are comparing what their homes are worth.|17x10|peter
-Quahog has a rival news station|Channel 6 is still out there, and somebody watches it.|10x6|
+Quahog has a rival news station|Channel 6 is still out there, competing with Tom Tucker and Channel 5.|10x6|
 # time-travel|Time travel and the multiverse|The rules the show set for itself, and the trips that left a mark.
 The first time machine was built to skip teething|Stewie's trip undid the whole episode, including the bar in Peter's basement. No one but Stewie knew that it had happened.|1x4|stewie,peter
 The future can be changed|Stewie met his adult self, Stu, who was a lonely clerk. He fixed the one accident that had made Stu so timid.|4x30|stewie
@@ -309,14 +309,14 @@ Can Lois fight?|Lois and Bonnie take the same Tae Jitsu class.|3x7|Lois knocks o
 How much of CNN does Carter own?|Carter wins the whole network from Ted Turner at poker.|3x13|Barbara boasts that her divorce from Ted Turner gets Carter half of it.|4x24||The show forgot the poker game. He should have had all of it already.|mistake|carter,barbara
 Has Brian ever been published?|A big publisher, Penguin, puts out his self-help book, and it sells.|9x6|Quagmire makes fun of him for publishing his own work.|18x2|Stewie makes the same joke @ 23x17|He really had a publisher once. Nobody in Quahog plans to admit it.|mistake|brian,quagmire,stewie
 Did the Petercopter only fly once?|Peter leaves a scene in his homemade helicopter.|4x5|Peter clears out the garage and says that it worked a single time.|20x16|The prop crew says that it was borrowed for the raid on Osama bin Laden @ 15x4|It flew more than once. Peter is not a careful record keeper.|mistake|peter
-Does Brian know that Stewie plays guitar?|Stewie writes a song for Susie and plays it, with Brian right there.|7x7|Brian is surprised to find out that Stewie knows the guitar.|22x5||He knew, and he forgot. Stewie also led a whole band in season 15.|mistake|brian,stewie
+Does Brian know that Stewie plays guitar?|Stewie writes a song for Susie and plays it, with Brian right there.|7x7|Brian is surprised to find out that Stewie knows the guitar.|22x5||He knew, and he forgot. The two of them even had a band together in season 15.|mistake|brian,stewie
 Has Cleveland ever seen a horse?|Peter tries to drive around his stubborn racehorse, 'Til Death, and the car shoots into Cleveland's house.|7x8|Cleveland says that he has never seen a horse.|20x19||He has met at least one, and it cost him a bathroom wall.|mistake|cleveland,peter
 Has Peter been to Atlantic City?|He goes there with Quagmire and Joe to track down the man who shot Joe.|11x5|He tells the guys that he has never been.|20x20||He has been, and two of the people he tells were with him.|mistake|peter,joe,quagmire
 Has Peter ever run a business?|He buys a fishing boat and works for himself.|3x10|Lois says that he has never owned a business.|8x9|He runs his own television station @ 4x14|He had owned at least two. Neither went well enough to remember.|mistake|peter,lois
 Has Brian ever killed anyone?|He hits another dog with his car and tries to hide it.|8x8|He says that he has never killed anyone.|10x20|He kills a baby squirrel @ 19x3;;He kills a shelter kitten @ 24x12|He has, more than once. He only remembers when it helps him look good.|mistake|brian
 Has the family held an intervention?|Peter takes Brian to rehab after the family steps in about cocaine.|3x1|Lois says that the house has never hosted an intervention.|23x17|Peter does not know what one is, although he has been at two @ 10x3|There have been several. Forgetting them may be part of the problem.|mistake|lois,peter,brian
 Has Stewie ever been pregnant?|He makes himself pregnant with Brian's puppies and gives birth to a whole litter.|13x12|He is sure that he is pregnant, and nobody brings up the last time.|20x19||The second one was only in his head. The first one was real, and the show acts as if it never happened.|reset|stewie,brian
-Is Shepherd still married?|He talks about a divorce.|15x18|He and his wife seem to be together.|16x8|Meg says that he is already divorced, and he explains that this is another one @ 21x14|By season 21 he has an answer that covers everything: there were two wives.|changed|principal-shepherd,meg
+Is Shepherd still married?|He talks about a divorce.|15x18|He and his wife seem to be together.|16x8|Meg says that he is already divorced, and he explains that this is another one @ 21x14|By season 21 he has an answer that covers everything: there was more than one wife.|changed|principal-shepherd,meg
 Where does Herbert live?|His house is somewhere farther along Spooner Street.|8x3|His house is right beside Joe's, at number 35.|17x8||The newer address has a number on it, so it is the better bet.|mistake|herbert,joe
 What happened to Angela?|Peter gives a eulogy and says that she went swimming too soon after a meal.|17x9|Peter looks around a meeting and wonders where she is.|23x0b|She turns up among the glowing ghosts @ 17x15|She is dead. Peter lost track.|joke|angela,peter
 Are Ernie and Nicole still together?|Nicole is his ex-wife. She has walked out on him.|19x10|They are a couple again, with a grown son.|23x5||They were back together by season 23. No reason was given.|reset|giant-chicken,nicole-chicken,nugget
@@ -339,7 +339,7 @@ Does Lois like The Godfather?|She names it as a movie that she loves.|4x27|She s
 Does Peter have a crush on Barbara?|He admits that he has wanted to sleep with his mother-in-law.|5x13|He does not find her attractive at all.|9x3||He changed his mind. Lois is probably glad.|changed|peter,barbara,lois
 Has anyone ever mentioned Meg's drums?|A drum solo plays at her very first birthday party.|1x3|The show says that her drumming has never come up before.|20x17||It came up once, in the show's third episode.|joke|meg
 Has Peter been to a gay wedding?|He is a guest when Brian's cousin Jasper gets married.|4x25|He thinks that gay couples are not allowed to marry.|6x10||He was there. He may have been watching the buffet.|mistake|peter,jasper,ricardo
-What does Peter think of President Obama?|He is horrified by the election.|7x12|He lovingly saves the president's portrait.|17x11||Working for the next one changed his mind.|changed|peter
+What does Peter think of President Obama?|He is horrified by the election.|7x12|He lovingly saves the president's portrait.|17x11||Working for the next one may have changed his mind.|changed|peter
 `;
 const CANON_KIND = { retcon: 'Rewritten', reset: 'Undone', changed: 'Changed for good', joke: 'On purpose', mistake: 'Slip-up' };
 const readCanon = byCode => {
