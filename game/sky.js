@@ -86,6 +86,6 @@ export const buildSky = ctx => {
   // a race may borrow the sky: its own hour and weather, standing still, until it hands it back
   let held = null; const hold = (t, k) => { held ||= { choice, time, kind, left, white, wet }; choice = 'auto'; time = t; kind = k; bow = bowT = eased = 0; refresh(); };
   const release = () => { if (!held) return; ({ choice, time, kind, left, white, wet } = held); held = null; const a = white, b = wet; refresh(); white = a; wet = b; paint(true); };
-  return { update, choose, hold, release, get choice() { return choice; }, get now() { return { time, weather: want(), wet, white, dark: U.skA.value.x, grip: phys?.weather ?? 1, bow }; }, lights, fall,
+  return { update, choose, hold, release, get choice() { return held ? held.choice : choice; }, get now() { return { time, weather: want(), wet, white, dark: U.skA.value.x, grip: phys?.weather ?? 1, bow }; }, lights, fall,
     set(t, k) { if (t != null) time = t; if (k) begin(k, 200); choice = 'auto'; advance(0, true); if (k === 'clear' && !december) white = 0; paint(true); lights.refresh(); }, rainbow }; // for tests: does not touch the saved choice
 };
