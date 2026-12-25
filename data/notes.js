@@ -12593,7 +12593,7 @@ const NOTES_RAW = String.raw`
 6|6|L|Contradictions and retcons|Peter and Lois may not be married|Peter flunks the citizenship test, and the couple is told that their 20-year marriage might not be legal.
 6|6|L|Small facts|How Peter becomes a citizen|Peter leads Carter's workers in a revolt. Carter buys him off with citizenship, and the others urge him to accept even though they get nothing.
 8|13|L|Small facts|Brian flirts with Karina|Stewie's girl disguise is so good that Brian makes a pass at him before learning who it is.
-8|13|L|Small facts|Meg pulls Lois's tooth|After catching Lois with Anthony, Meg proves that she is the tougher of the two by yanking a tooth out of her mother's mouth.
+8|13|L|Small facts|Meg wins with a tooth|After catching Lois with Anthony, Meg proves that she is the tougher of the two by yanking out a tooth.
 8|13|L|Small facts|Anthony passes his physical|Meg's parents are so amazed by an ordinary boyfriend that they summon the town, and Dr. Hartman examines Anthony to certify that he is normal.
 8|13|L|Small facts|Why Peter insults Lois|Peter admits that he mocks Lois for getting older because he is the one who feels old and fears that she will leave him.
 8|13|L|Small facts|Bonnie had an affair as well|Lois confesses to Bonnie that she is attracted to Meg's boyfriend, and Bonnie answers with a secret about her own cheating.
