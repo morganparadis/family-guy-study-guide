@@ -94,7 +94,7 @@ const startWhoGame = h => {
   // ---- Casting call ----
   const ROUNDS = [['The regulars', 'These people keep coming back to Quahog.'], ['On loan from another show', 'Most of these characters live somewhere else and dropped in.'], ['One of the neighbors', 'Parts made for this show, big and small.'], ['Blink and you miss it', 'Tiny parts, famous voices.']], FULL = 20;
   const casting = () => {
-    casting0(); const used = []; let round = 0, score = 0; const marks = [];
+    casting0(); const used = []; let round = 0, score = 0, paid = 0; const marks = [];
     const intro = () => {
       el().innerHTML = `<h2 class="wg-h" tabindex="-1">Casting call</h2><div class="card wg-intro"><div class="wg-art">${WG_ART.casting}</div><div><p>Four guest stars, four parts. Put each star with the part they played, then check your casting. There are four rounds, and each is harder than the last.</p><p>Then a bonus round: were they really there, or did somebody imitate them?</p><p><b>${F.best.casting ? `Your best is ${F.best.casting} of ${FULL}.` : `${FULL} points to win.`}</b></p></div></div><div class="row"><button class="btn go" data-go>Start casting</button>${back}</div>`;
       el().onclick = e => { if (e.target.closest('[data-go]')) { play(); top(); } };
@@ -119,7 +119,7 @@ const startWhoGame = h => {
       };
       const check = () => {
         if (put.includes(null)) { say('Fill every part first.'); return; }
-        const ok = want.map((p, i) => names[put[i]] === p.name), n = ok.filter(Boolean).length; score += n; marks.push(n); if (n) win(n + (n === 4 ? 2 : 0));
+        const ok = want.map((p, i) => names[put[i]] === p.name), n = ok.filter(Boolean).length; score += n; marks.push(n); if (n) { paid += n + (n === 4 ? 2 : 0); win(n + (n === 4 ? 2 : 0)); }
         const did = (p, i) => { const g = names[put[i]], q = want.find(q => q.name === g); return `You cast ${esc(g)}, who really played ${esc(q.role)}.`; };
         el().innerHTML = `${head(...ROUNDS[round], round + 1)}<p class="so-say" role="status">${n === 4 ? 'Perfect casting. Two extra points for the set.' : n ? `${n} of 4 right.` : 'None of those. Here is who really played whom.'}</p><ul class="wg-told">${want.map((p, i) => `<li class="${ok[i] ? 'yes' : 'no'}">${partFace(p)}<div><p><b>${starLink(p.name)}</b> played <b>${esc(p.role)}</b>${p.eps.length > 2 ? ` in ${p.eps.length} episodes, starting with ${link(p.eps[0], '.')}` : ` in ${p.eps.map((c, k) => link(c, k === p.eps.length - 1 ? '.' : '')).join(' and ')}`}</p>${ok[i] ? '' : `<p>${did(p, i)}</p>`}${p.note ? `<p class="meta">${p.eps.length > 1 ? `From ${link(p.noteEp)}: ` : ''}${esc(p.note)}</p>` : ''}</div><strong>${ok[i] ? 'Right' : 'Not quite'}</strong></li>`).join('')}</ul><div class="row"><button class="btn go" data-next>${round < 3 ? 'Next round' : 'Bonus round'}</button><a class="lk" href="#play">Leave the game</a></div>`;
         el().onclick = e => { if (!e.target.closest('[data-next]')) return; round++; if (round < 4) play(); else extra(); top(); }; el().scrollIntoView({ block: 'start' }); at('[data-next]').focus({ preventScroll: true });
@@ -133,12 +133,13 @@ const startWhoGame = h => {
       el().onclick = e => {
         const b = e.target.closest('[data-r]'); if (b) { said[+b.dataset.r] = b.dataset.v === '1'; b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); at('[data-check]').setAttribute('aria-disabled', said.includes(null)); at('[data-say]').textContent = ''; return; }
         if (!e.target.closest('[data-check]')) return; if (said.includes(null)) { at('[data-say]').textContent = 'Answer all four first.'; return; }
-        const n = l.filter((x, i) => x.real === said[i]).length; score += n; marks.push(n); if (n) win(n); over(l, said, n);
+        const n = l.filter((x, i) => x.real === said[i]).length; score += n; marks.push(n); paid += n; if (n) win(n); over(l, said, n);
       };
     };
     const over = (l, said, n) => {
       const was = F.best.casting || 0; F.best.casting = Math.max(was, score); save(); if (score >= 16) party();
-      el().innerHTML = `<h2 class="wg-h" tabindex="-1">You got ${score} of ${FULL}</h2><p>${score > was ? was ? `That beats your old best of ${was}.` : 'That is your first score to beat.' : `Your best is ${F.best.casting}.`} ${score === FULL ? 'You should be running the casting department.' : score > 14 ? 'You read the credits, and it shows.' : score > 8 ? 'You know a voice when you hear one.' : 'Listen closely the next time a stranger walks into the Clam.'}</p><p class="marks">${marks.map((m, i) => `<i class="${m === 4 ? 'y' : 'n'}">${i < 4 ? `Round ${i + 1}` : 'Bonus'}: ${m} of 4</i>`).join('')}</p><h3 class="so-why">Really there, or only imitated? ${n} of 4</h3><ul class="wg-told">${l.map((x, i) => `<li class="${x.real === said[i] ? 'yes' : 'no'}"><div><p><b>${x.real ? starLink(x.name) : esc(x.name)}</b> ${x.real ? 'was really there' : `was imitated by ${esc(x.voice)}`} in ${link(x.ep, '.')}</p>${x.note ? `<p class="meta">${esc(x.note)}</p>` : ''}</div><strong>${x.real === said[i] ? 'Right' : 'Not quite'}</strong></li>`).join('')}</ul><div class="row"><button class="btn go" data-again>Play again</button><a class="btn" href="#guests">Every guest star</a>${back}</div>`;
+      el().innerHTML = `${endBox({ head: `You got ${score} of ${FULL}`, pay: paid, stamp: score === FULL ? 'Perfect!' : was && score > was ? 'New best!' : score >= 16 ? 'Nice!' : '', say: `${score === FULL ? 'You should be running the casting department.' : score > 14 ? 'You read the credits, and it shows.' : score > 8 ? 'You know a voice when you hear one.' : 'Listen closely the next time a stranger walks into the Clam.'} ${score > was ? was ? `That beats your old best of ${was}.` : 'That is your first score to beat.' : `Your best is ${F.best.casting}.`}`,
+        row: '<button class="btn go" data-again>Play again</button><a class="btn" href="#play/tunes">Name that song</a><a class="lk" href="#guests">Every guest star</a><a class="lk" href="#play">More games</a>' })}<p class="marks">${marks.map((m, i) => `<i class="${m === 4 ? 'y' : 'n'}">${i < 4 ? `Round ${i + 1}` : 'Bonus'}: ${m} of 4</i>`).join('')}</p><h3 class="so-why">Really there, or only imitated? ${n} of 4</h3><ul class="wg-told">${l.map((x, i) => `<li class="${x.real === said[i] ? 'yes' : 'no'}"><div><p><b>${x.real ? starLink(x.name) : esc(x.name)}</b> ${x.real ? 'was really there' : `was imitated by ${esc(x.voice)}`} in ${link(x.ep, '.')}</p>${x.note ? `<p class="meta">${esc(x.note)}</p>` : ''}</div><strong>${x.real === said[i] ? 'Right' : 'Not quite'}</strong></li>`).join('')}</ul>`;
       el().onclick = e => { if (e.target.closest('[data-again]')) { casting(); at('[data-go]').click(); } }; top();
     };
     intro();
@@ -154,15 +155,15 @@ const startWhoGame = h => {
     const e = byCode(x.ep), n = e && STILLS[e.s + 'x' + e.n]; return n ? `<figure class="wg-shot"><img src="https://static.tvmaze.com/uploads/images/medium_landscape/${Math.floor(n / 2500)}/${n}.jpg" alt="Scene from ${esc(e.title)}"><figcaption>Another scene from this episode</figcaption></figure>` : '';
   };
   const tune = () => {
-    tunes ||= tunesDeck(titleOf); let qs, i = 0, right = 0; const miss = [];
+    tunes ||= tunesDeck(titleOf); let qs, i = 0, right = 0, paid = 0; const miss = [];
     const intro = () => {
       el().innerHTML = `<h2 class="wg-h" tabindex="-1">Whose number is it?</h2><div class="card wg-intro"><div class="wg-art">${WG_ART.tunes}</div><div><p>We tell you what happens in the scene. You name the song, or who sings it. Ten questions, and the last three are mean: every choice is by the same singer, or from the same years of the show.</p><p><b>${F.best.tunes ? `Your best is ${F.best.tunes} of ${TOTAL}.` : 'No score yet.'}</b></p></div></div><div class="row"><button class="btn go" data-go>Start the music</button>${back}</div>`;
       el().onclick = e => { if (e.target.closest('[data-go]')) begin(); };
     };
-    const begin = () => { qs = tunes.deal(shuffle, F.tuned || {}); i = 0; right = 0; miss.length = 0; ask(); top(); };
+    const begin = () => { qs = tunes.deal(shuffle, F.tuned || {}); i = 0; right = 0; paid = 0; miss.length = 0; ask(); top(); };
     const ask = pick => {
       const { x, ask: kind, a, opts, hard } = qs[i], done = pick != null, ok = done && opts[pick] === a, pay = hard ? 3 : 2;
-      if (done) { if (ok) { right++; win(pay); } else miss.push(qs[i]); const had = F.tuned ||= {}; had[tunes.key(x)] = (had[tunes.key(x)] || 0) + 1; save(); }
+      if (done) { if (ok) { right++; paid += pay; win(pay); } else miss.push(qs[i]); const had = F.tuned ||= {}; had[tunes.key(x)] = (had[tunes.key(x)] || 0) + 1; save(); }
       el().innerHTML = `<div class="row spread"><b>Number ${i + 1} of ${TOTAL}</b><b>${right} right</b></div><div class="bar"><i style="width:${(i + done) / TOTAL * 100}%"></i></div><h2 class="wg-h" tabindex="-1">${kind === 'who' ? 'Who performs it?' : 'Which song is it?'}</h2>
       <div class="card wg-board"><p class="meta">"${esc(titleOf(x.ep).replace(/"/g, "'"))}," ${seasonOf(x.ep)}. ${KIND[x.kind]}${kind === 'who' ? `: <b>${quoted(x.title)}</b>` : ''}</p><p class="q" id="wg-q">${blank(x.clue)}</p><div class="ans" role="group" aria-labelledby="wg-q">${opts.map((o, k) => `<button data-pick="${k}"${done ? ' disabled' : ''} class="${done ? o === a ? 'yes' : k === pick ? 'no' : '' : ''}">${k + 1}. ${esc(o)}${done && o === a ? ' (correct)' : done && k === pick ? ' (your answer)' : ''}</button>`).join('')}</div>
       ${done ? `<div class="wg-after" role="status">${shot(x)}<div><p><b>${ok ? 'Right.' : 'Not quite.'}</b> ${esc(x.text)}</p><p class="meta"><b>${quoted(x.title)}</b><br>${x.kind === 'played' ? 'By' : 'Performed by'}: ${esc(x.by)}${x.from ? `<br>${x.kind === 'cover' ? 'Where it comes from' : 'Based on'}: ${esc(x.from)}` : ''}</p><p>${link(x.ep)}</p></div></div>` : ''}</div>
@@ -173,7 +174,8 @@ const startWhoGame = h => {
     };
     const over = () => {
       const was = F.best.tunes || 0; F.best.tunes = Math.max(was, right); save(); if (right >= 8) party();
-      el().innerHTML = `<h2 class="wg-h" tabindex="-1">You got ${right} of ${TOTAL}</h2><p>${right > was ? was ? `That beats your old best of ${was}.` : 'That is your first score to beat.' : `Your best is ${F.best.tunes || 0}.`} ${right === TOTAL ? 'Take a bow. The band is still clapping.' : right > 6 ? 'You could sit in with the orchestra.' : right > 3 ? 'You can carry a tune.' : 'Time to turn up the volume and start again.'}</p>${miss.length ? `<div class="card"><h3 style="margin:0">Worth another listen</h3><ul class="miss">${miss.map(({ x, a, ask }) => `<li>${esc(x.text)}<br><b>${ask === 'who' ? `${esc(a)}</b>, ${quoted(x.title)}` : `${quoted(a)}</b>`} in ${link(x.ep)}</li>`).join('')}</ul></div>` : ''}<div class="row"><button class="btn go" data-again>Play again</button><a class="btn" href="#songs">Every song on the show</a>${back}</div>`;
+      el().innerHTML = `${endBox({ head: `You got ${right} of ${TOTAL}`, pay: paid, stamp: right === TOTAL ? 'Perfect!' : was && right > was ? 'New best!' : right >= 8 ? 'Nice!' : '', say: `${right === TOTAL ? 'Take a bow. The band is still clapping.' : right > 6 ? 'You could sit in with the orchestra.' : right > 3 ? 'You can carry a tune.' : 'Time to turn up the volume and start again.'} ${right > was ? was ? `That beats your old best of ${was}.` : 'That is your first score to beat.' : `Your best is ${F.best.tunes || 0}.`}`,
+        row: '<button class="btn go" data-again>Play again</button><a class="btn" href="#play/casting">Play Casting call</a><a class="lk" href="#songs">Every song on the show</a><a class="lk" href="#play">More games</a>' })}${miss.length ? `<div class="card"><h3 style="margin:0">Worth another listen</h3><ul class="miss">${miss.map(({ x, a, ask }) => `<li>${esc(x.text)}<br><b>${ask === 'who' ? `${esc(a)}</b>, ${quoted(x.title)}` : `${quoted(a)}</b>`} in ${link(x.ep)}</li>`).join('')}</ul></div>` : ''}`;
       el().onclick = e => { if (e.target.closest('[data-again]')) begin(); }; top();
     };
     intro();
