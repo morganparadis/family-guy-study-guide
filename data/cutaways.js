@@ -2736,7 +2736,6 @@ const CUTAWAYS_RAW = String.raw`
 20|19|Rupert at work|Stewie Griffin|Stewie thinks he is expecting and accuses Rupert of hiding from it at the office.||pregnant teddy bear job neglect couple
 20|19|Bear Scares|Peter Griffin|A bear attack makes Peter suspect they are on a Latvian prank show.||reality tv latvia hidden camera woods
 20|20|Michelangelo|Stewie Griffin|Stewie remarks that Michelangelo, too, had to wait for people to value his art.|Michelangelo|sculptor david sistine chapel painter
-20|20|Atlantic City commercial||A spoof ad tries to sell viewers on a trip to Atlantic City.||tourism advertisement new jersey casino boardwalk
 21|2|Springsteen Jeep commercial|Peter Griffin|Peter wants the kids to treat a long drive as if it were Bruce Springsteen's car ad.|Bruce Springsteen's Jeep commercial|road trip blockbuster super bowl truck
 21|3|Ms. Pac-Man|Lois Griffin|Lois compares an embarrassing moment with Joe to the violations suffered by Ms. Pac-Man.|Ms. Pac-Man|arcade video game ghosts maze
 21|3|Sex research|Glenn Quagmire|Quagmire claims to conduct personal studies on the subject of sex.||scientist kinsey experiment lab clipboard
@@ -2941,5 +2940,4 @@ const CUTAWAYS_RAW = String.raw`
 20|11|In memory of unused gym gear||A mournful tribute set to a Bee Gees tune honors home workout machines that now only collect dust.|Bee Gees, "Tragedy"|exercise equipment memorial treadmill lois weight
 20|14|Backstory Beach||As Chris runs along the shore, old clips play of his voice actor, Seth Green, in Dads, Can't Hardly Wait, and Greg the Bunny.|Big Little Lies|flashback jogging ocean memories montage
 22|15|Brian's winning goal|Brian Griffin|One good scratch behind the ears has Brian imagining a game-winning goal at a FIFA match.|FIFA|soccer dog ear spot stadium fantasy
-22|15|Jewish Columbus||A quick history gag gives us Christopher Columbus as a Jewish explorer.|Christopher Columbus|alternate timeline judaism explorer ships 1492 america
 `;

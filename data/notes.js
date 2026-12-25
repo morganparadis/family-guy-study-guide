@@ -11525,7 +11525,6 @@ const NOTES_RAW = String.raw`
 10|3|L|Hidden details|The wandering tooth gap|Quagmire loses a tooth fighting Jeff, and the gap keeps changing position for the rest of the episode.
 10|3|L|Hidden details|A splint appears|Brenda's hands look bare as she announces the engagement, but when she mentions the ring her finger is suddenly in a splint.
 10|3|L|Behind the scenes|A TV host's reaction|A. J. Hammer of "Showbiz Tonight" said he was shocked, and Wendy Walsh of "The Doctors" argued that real abusive relationships are far more complicated.
-10|3|R|People|Eddie Izzard|The comedian is mentioned as somebody who could be trusted to keep things discreet.
 10|17|R|TV|My Name Is Earl|Peter decides he thinks his name is Earl, which cues the theme song of this NBC sitcom.
 10|17|R|TV|Looney Tunes|Joe imagines he voiced a cartoon bird, and the cutaway shows a yellow canary delivering a flat version of Tweety's famous catchphrase.
 10|17|R|TV|Dragnet|Quagmire's story about a drowning in a bathtub while he and Joe smoked pot borrows the plot of a 1967 episode called "The Big High."
@@ -14058,7 +14057,6 @@ const NOTES_RAW = String.raw`
 22|15|L|Small facts|Jesus is a hit|Jesus does well as a comedian once he gets the chance, but the new career does not save him from the cross.
 22|15|L|Small facts|Brian defends a world without faith|Brian speaks up for the religion-free present he helped create. He and Stewie take a beating and agree to put everything back.
 22|15|L|Hidden details|Brian ends up in church|After all his work to erase Christianity, Brian finishes the episode singing hymns with Stewie.
-22|15|R|Brands & games|Del Taco|This Mexican fast-food chain comes up in one of the episode's cutaways.
 22|15|R|People|John Hinckley Jr.|In one changed timeline, he gets the credit for painting the Sistine Chapel.
 22|15|R|People|Moses|Stewie goes back in time and pays him to walk away, so Judaism never begins.
 23|10|R|People|Sunny Balwani|In the spoof of The Dropout, Peter plays this executive, who takes over Elizabeth's blood testing company and steers it where she does not want to go.
