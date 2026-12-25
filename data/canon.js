@@ -49,7 +49,7 @@ The Quagmires used to be the Quagglecheks|The family has Polish roots on one sid
 Quagmire's parent is Ida|Ida was a decorated Navy officer before she transitioned. Quagmire comes around to it, until she dates Brian.|8x18|ida-davis,quagmire,brian
 Quagmire's mother is Crystal|She saw a long line of men while he was growing up and later became very religious. She comes back to speak for him when he lands in court.|13x10|crystal-quagmire,quagmire
 Cleveland was once an auctioneer|He talked at top speed until a totem pole hit him on the head. That is why he speaks so slowly now.|4x3|cleveland
-Herbert's first name is John|Viewers waited many seasons to hear it. It comes out while he helps Chris win over his grand-niece.|11x12|herbert,chris
+Herbert's first name is John|Viewers waited many seasons to hear it. It comes out while he helps Chris win over his grandniece.|11x12|herbert,chris
 Herbert was a prisoner of war|He recognizes Franz as the Nazi who ran the camp where he was held. Their fight on the porch is very slow and ends with Franz dead.|9x11|herbert,franz-gutentag
 Bruce got his name five years after his voice|He appeared behind counters from the first season. An episode in Season 5 is the first to call him Bruce.|1x3,5x16|bruce
 Tom Tucker has a twin brother|Tom made up a brother in an early season. Years later, a real one named Tim turns up, and he reads the news in Washington, D.C.|17x11|tom-tucker

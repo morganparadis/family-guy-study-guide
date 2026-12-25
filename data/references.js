@@ -341,7 +341,7 @@ const REFERENCES_RAW = String.raw`
 11|9|TV|scene|Breaking Bad|One of two acclaimed dramas that Peter's television hypnotizes him into talking about nonstop.
 11|10|Books & stage|scene|Little Shop of Horrors|The musical that "Suddenly Seymour," sung in this episode, comes from.
 11|12|Movies|scene|Gremlins|Gizmo from this film sits among Brian's ex-girlfriends at Stewie's gathering.
-11|12|People|scene|Madonna|Meg's twin's kidney thief boyfriend gives hers back because he has stolen another one for this pop star.
+11|12|People|scene|Madonna|The date who stole Meg's kidney gives it back because he has stolen another one for this pop star.
 11|14|Brands & games|scene|Bowflex|After a bird of prey attacks Chris's songbirds, a joke suggests it is just an ordinary bird that bought this home gym.
 11|15|Movies|title|Urban Cowboy|Drop one letter from this episode's name and you get this John Travolta film.
 11|15|Movies|scene|Star Wars|Peter's life flashes before his eyes, and he decides that the show has done far too much with this saga.

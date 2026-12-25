@@ -192,7 +192,7 @@ const SONGS_RAW = String.raw`
 7|5|Everybody Hurts|cover|Peter Griffin|Peter picks a very sad song for karaoke night.|R.E.M.|karaoke sad
 7|5|Morning Mood|cover|New Brian|New Brian wakes Peter and Lois each day with a flute.|Edvard Grieg's "Peer Gynt"|flute morning
 7|5|The Greatest American Hero theme|cover|Peter Griffin|Peter sings it as he flies off a ramp in the hero's suit.|"The Greatest American Hero"|ramp superhero
-7|6|On the Road to Mandalay|cover|Brian Griffin and Frank Sinatra Jr.|The singing partners close the show at their nightclub.|Billy May's arrangement for Frank Sinatra|nightclub swing cabana club
+7|6|Take Me Out to Place Tonight|parody|Brian Griffin and Frank Sinatra Jr.|The singing partners close the show at their nightclub.|"On the Road to Mandalay," as arranged by Billy May for Frank Sinatra|nightclub swing cabana club
 7|7|The Safety Dance|cover|Peter Griffin and Glenn Quagmire|The two perform to distract Carter's guests while the heist goes on.|Men Without Hats|party heist distraction
 7|7|(Everything I Do) I Do It for You|cover|Stewie Griffin|Stewie makes a dramatic music video for Joe and Bonnie's new baby, Susie.|Bryan Adams, from "Robin Hood: Prince of Thieves"|susie swanson love video
 7|7|Stewie's song for Susie|original|Stewie Griffin|Stewie struggles to write a love song while Brian lists dozens of hits named for women.||guitar susie swanson names songwriting
@@ -320,7 +320,7 @@ const SONGS_RAW = String.raw`
 12|16|Whip It|played|Devo|Peter cracks Quagmire's bullwhip at the crowd during a concert.||bullwhip concert
 12|16|Up Where We Belong|played|Joe Cocker and Jennifer Warnes|Joe is carried off to spend the night on a couch as if he were in a movie.|"An Officer and a Gentleman"|carried couch love
 12|16|The Stars and Stripes Forever|played|John Philip Sousa|The crowd at the Clam lifts three soldiers onto its shoulders.||march soldiers patriotic
-12|17|I've Been Everywhere|played|Johnny Cash|Peter's trip around the world is set to a long list of places.||travel montage interesting
+12|17|I've Been Everywhere|played|Johnny Cash|Peter's travels around the country are set to a long list of places.||travel montage interesting
 12|18|Thank the Whites|parody|The cast|The show mocks people who want credit for progress they did not make.|"Pass Me By," as recorded by Frank Sinatra|race satire jerome chris
 12|18|Never|parody|Peter Griffin|Peter works out his anger with a furious solo dance.|"Footloose," with the song by Moving Pictures|warehouse dance angry
 12|19|Night Moves|played|Bob Seger|It is one of Peter's favorites. Meg finds it on a diner jukebox, and it returns when she drives off without him.||road trip meg jukebox diner

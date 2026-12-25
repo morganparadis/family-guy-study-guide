@@ -68,7 +68,7 @@ const LISTS_RAW = String.raw`
 8|6|Clones|He makes a helper for himself and one for Brian, and both of them melt.
 9|12|Evil machine|It is supposed to bring back his mean streak, and it makes a second Stewie who is nothing but mean.
 9|16|Overloaded return pad|He blows it up to get home from outside of time, and that turns out to be the Big Bang.
-10|17|Friendship simulation|He plugs himself and Brian into it to find out whether they were always meant to be friends.
+10|17|Friendship simulation|He plugs the guys into it to find out whether Peter and Brian were always meant to be friends.
 11|21|Teleporter|It is meant to beat flying to Las Vegas.
 12|21|Rebuilt time machine|He uses it to go back three years and break up his own parents.
 13|12|Pregnancy machine|He loads it with Brian's DNA because he thinks a baby will bring them closer.

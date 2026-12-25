@@ -39,7 +39,7 @@ peter|jillian|friends|They became friends while she was dating Brian, and Peter 
 peter|buzz-killington|knows|Buzz deflated a drinking party that Peter attended, then tried out for his circle of friends.|5x5
 peter|conway-twitty|knows|Peter introduces the singer's old footage when he needs a distraction.|7x9
 peter|kool-aid-man|knows|He crashed into the courtroom during Peter's first trial.|1x1
-peter|carl|knows|Carl gave Peter unlimited free gas to avoid a lawsuit.|7x4
+peter|carl|knows|Carl gave Peter free gas to avoid a lawsuit.|7x4
 peter|jasper|knows|Peter once brought Jasper home as a replacement family dog.|2x18
 peter|new-brian|knows|Peter got him because he thought the first Brian was growing old.|7x5
 peter|vinny|knows|The family found Vinny at a pet shop after Brian's death, and Peter made him a drinking buddy.|12x6
@@ -55,7 +55,7 @@ lois|barbara|family|Mother and daughter. Barbara's hidden Jewish background make
 lois|carol-west|family|Sisters. Lois helped with the birth of Carol's baby after her husband walked out.|3x11
 lois|patrick-pewterschmidt|family|Siblings. He was hidden in an asylum, and she went about 30 years without knowing of him.|4x17
 lois|francis|enemies|Her father-in-law, who disliked her for being a Protestant and insulted her on her wedding day.|2x2
-lois|bonnie|friends|Next-door neighbors and friends. Bonnie went with her to Paris looking for an affair.|9x17
+lois|bonnie|friends|Next-door neighbors and friends. Bonnie took her along to Paris while looking for an affair.|9x17
 lois|loretta|friends|Neighbors who looked into the Clam's destruction together, along with Bonnie.|3x4
 lois|quagmire|knows|He lives nearby and has never hidden his interest in her.|
 lois|jerome|love|They dated more than 20 years before he became friends with Peter.|8x7
@@ -640,7 +640,7 @@ nora-police|bonnie|enemies|Bonnie was ready to divorce Joe when she found out ab
 nora-police|quagmire|knows|Quagmire and Peter pushed Joe to have a fling with her.|10x23
 amanda-barrington|chris|love|Dating her got his whole family into her club.|11x22
 amanda-barrington|reginald-barrington|family|They belong to the family that owns the Barrington Country Club.|11x22
-amanda-barrington|peter|knows|Peter got thrown out of her family's club, and that ended her romance with Chris.|11x22
+amanda-barrington|peter|knows|Peter quit her family's club, and that ended her romance with Chris.|11x22
 reginald-barrington|carter|knows|Carter tried so hard to be his friend that he lost his membership.|11x22
 reginald-barrington|peter|knows|He gave Peter the place in the club that had been Carter's.|11x22
 liza-baby|bruce|family|One of her two fathers.|22x1
@@ -1027,7 +1027,7 @@ preston-lloyd|cleveland|work|Preston hired him to run deliveries and would have 
 francois|quagmire|enemies|Quagmire hid behind Joe and moved his legs to help win Bonnie back.|9x17
 eliza-pinchley|lois|enemies|She wrote from an orphanage and promised to kill Lois if she got out.|3x4
 bj-bruce-jeffrey|dennis-boyfriend|family|Dennis is married to his father.|25x0b
-carol-west|quagmire|knows|He was flying her plane when Peter tricked him into turning it around.|9x15
+carol-west|quagmire|knows|He was flying the mayor's plane when Peter tricked him into turning it around.|9x15
 angela|chip-griffin|love|She had a fling with Peter's tiny twin.|12x2
 angela|quagmire|knows|He pleaded with her to give Peter his job back.|12x9
 cult-leader|peter|knows|Peter walked into his meeting to take Meg home.|1x3

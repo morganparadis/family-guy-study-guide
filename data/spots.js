@@ -469,7 +469,7 @@ const SPOTS_RAW = String.raw`
 - A swim in the lake costs the family its hair, because an oil refinery dumps waste in the water.|5x17
 - The dirty lake pushes Lois to run for mayor against Adam West.|5x17
 - Quagmire heads here with Meg after she turns 18, but Peter and Lois get there in time.|10x10
-- Lois comes away with a deal to use the cabin one weekend a month.|10x10
+- Lois comes away with a deal to use the cabin one night a month.|10x10
 = 5x17|Free oil for Adam West
 = 5x17|Lois gives in on the lake
 = 5x17|Jason at the lake and the store
@@ -1364,7 +1364,7 @@ const SPOTS_RAW = String.raw`
 = 10x7|Staying in a youth hostel
 # six-flags-columbus|Six Flags Columbus|Fun|Columbus, Ohio|10x7
 > You must be this narrow to ride.
-- Peter is too big for the new roller coaster, so he squeezes into a girdle.|10x7
+- Peter was too big for a coaster back home, so he squeezes into a girdle and rides one here.|10x7
 - His weight sends the train rolling backward, and then the ride wrecks.|10x7
 - There has never been a real park with this name.|10x7
 = 10x7|Peter needs a girdle to ride
