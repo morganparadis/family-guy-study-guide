@@ -2,7 +2,7 @@
 // In the air: steer to spin, tap the brake to flip. Both only start once the car has left the ground, so an ordinary bump stays an ordinary bump.
 import { STUNTS, STUNT_PAY, MEDALS } from './races-data.js';
 import { stuntRamps } from './races-spots.js';
-const TAU = Math.PI * 2, wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), FLIP = .78, FEET = 3.281, RING = { ahead: 24, up: 6.5, r: 4.1 };
+const TAU = Math.PI * 2, wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), FLIP = .68, FEET = 3.281, RING = { ahead: 24, up: 6.5, r: 4.1 };
 
 export const makeStunts = (ctx, { save, tone, shout, say }) => {
   const { THREE, scene, play } = ctx, car = ctx.car.state, body = ctx.car.physics.s, ramps = stuntRamps(ctx.world.net), heightAt = (x, z) => ctx.world.heightAt(x, z) || 0;
@@ -19,7 +19,7 @@ export const makeStunts = (ctx, { save, tone, shout, say }) => {
   const land = racing => { const s = st, far = Math.hypot(car.x - s.x, car.z - s.z), feet = far * FEET, wet = body.surface === 'water', part = s.flip % TAU, off = Math.min(part, TAU - part), way = Math.abs(wrap(Math.atan2(body.vx, body.vz) - car.heading)), reset = body.resets !== s.resets || far > 130;
     s.on = false; if (s.turning) s.turning = false; if (reset) { pose(0); s.flip = 0; return; }
     if (off > .02) { s.settle = part > Math.PI ? TAU - part : -part; } else pose(0); if (part > TAU - .7) s.flips++;
-    const rough = off > .7, clean = !wet && !rough && (way < .5 || way > 2.65) && body.speed > 4, spin = Math.abs(s.spin) * 180 / Math.PI, turned = spin >= 80 ? Math.round(spin / 90) * 90 : 0; if (rough && !wet) { body.vx *= .55; body.vz *= .55; tone(140, 50, .25, 0, 'sawtooth', .06); }
+    const rough = off > .7, clean = !wet && !rough && (way < .6 || way > 2.54) && body.speed > 4, spin = Math.abs(s.spin) * 180 / Math.PI, turned = spin >= 80 ? Math.round(spin / 90) * 90 : 0; if (rough && !wet) { body.vx *= .55; body.vz *= .55; tone(140, 50, .25, 0, 'sawtooth', .06); }
     if (s.t < .6 || far < 7 || s.high < .8) return; const pts = Math.round((s.t * 90 + feet * 2 + turned * 1.1 + s.flips * 260 + (s.ringed ? 300 : 0)) * (clean ? 1.5 : 1)); const won = [];
     if (!wet) { reach('far', feet, won); if (s.flips) reach('flip', !clean ? 1 : s.flips > 1 ? 3 : 2, won); if (clean && turned) reach('spin', spin >= 340 ? 360 : spin, won); if (s.ramp && s.ramp.id !== 'harbor' && (car.x - s.ramp.x) * s.ramp.tx + (car.z - s.ramp.z) * s.ramp.tz > 24) reach(s.ramp.id, clean ? s.flips ? 3 : 2 : 1, won); }
     reach('air', s.t, won); if (!wet || s.ringed) reach('score', pts, won); if (s.ringed) reach('ring', 1 + (s.flips ? 1 : 0) + (turned >= 180 ? 1 : 0), won);
@@ -27,13 +27,14 @@ export const makeStunts = (ctx, { save, tone, shout, say }) => {
     const list = [s.ringed ? 'Through the ring' : '', s.flips ? s.flips > 1 ? s.flips + ' flips' : 'Flip' : '', turned ? turned + ' spin' : '', `${Math.round(feet)} feet`, wet ? 'Splash' : clean ? 'Clean landing' : rough ? 'Rough landing' : ''].filter(Boolean).join(', ');
     if (!racing || s.flips || turned) shout(`${pts} points`, list, rough, 2.4); if (won.length) { const w = won.sort((a, b) => b[1] - a[1])[0]; say(`${MEDALS[w[1]]} medal: ${w[0].title}. +${coins} coins`, 3200); tone(660, 660, .1); tone(880, 1320, .3, .11); } play.emit('stunt', { points: pts, far, air: s.t, spin: turned, flips: s.flips, clean, ring: s.ringed }); };
 
+  const tapped = () => (body.braking || body.reversing) && !body.throttle && !body.handbrake; // the brake itself: gas while flying backward also counts as braking to the physics
   const update = (dt, racing) => { const s = st;
     if (hoop && (hoopT -= dt) <= 0) { hoopT = .5; hoop.visible = Math.hypot(car.x - ring.x, car.z - ring.z) < 320; } if (glow > 0) { glow -= dt; hoop.scale.setScalar(1 + .12 * Math.max(0, Math.sin(glow * 9)) * (ctx.look.reducedMotion ? 0 : 1)); }
     if (!car.airborne || ctx.car.state.frozen) { if (s.on) land(racing); if (s.settle) { s.settle *= Math.exp(-14 * dt); if (Math.abs(s.settle) < .02) { s.settle = 0; s.flip = 0; } pose(s.settle); } return; }
-    if (!s.on) { Object.assign(s, { on: true, t: 0, x: car.x, z: car.z, spin: 0, last: car.heading, flip: 0, flips: 0, turning: false, brakeUp: !body.braking, steerUp: Math.abs(body.steer) < .3, ringed: false, resets: body.resets, high: 0, ramp: ramps.find(r => Math.hypot(r.x - car.x, r.z - car.z) < 12) || null, settle: 0, gx: car.x, gz: car.z, gy: car.y }); pose(0); }
+    if (!s.on) { Object.assign(s, { on: true, t: 0, x: car.x, z: car.z, spin: 0, last: car.heading, flip: 0, flips: 0, turning: false, brakeUp: !tapped(), steerUp: Math.abs(body.steer) < .3, ringed: false, resets: body.resets, high: 0, ramp: ramps.find(r => Math.hypot(r.x - car.x, r.z - car.z) < 12) || null, settle: 0, gx: car.x, gz: car.z, gy: car.y }); pose(0); }
     s.t += dt; s.high = Math.max(s.high, car.y - heightAt(car.x, car.z)); const d = wrap(car.heading - s.last); s.last = car.heading; s.spin += d; if (body.resets !== s.resets) { s.on = false; pose(0); return; }
-    const up = s.high > .7 && s.t > .06; if (Math.abs(body.steer) < .3) s.steerUp = true; const hit = body.braking && !body.handbrake; if (!hit) s.brakeUp = true;
-    if (up && s.steerUp && Math.abs(body.steer) > .5) { const want = -Math.sign(body.steer) * 5.2; body.yawRate += (want - body.yawRate) * (1 - Math.exp(-7 * dt)); } else if (up && s.steerUp) body.yawRate *= Math.exp(-5 * dt);
+    const up = s.high > .7 && s.t > .06; if (Math.abs(body.steer) < .3) s.steerUp = true; const hit = tapped(); if (!hit) s.brakeUp = true;
+    if (up && s.steerUp && Math.abs(body.steer) > .5) { const want = -Math.sign(body.steer) * 7.2; body.yawRate += (want - body.yawRate) * (1 - Math.exp(-7 * dt)); } else if (up && Math.abs(s.spin) > .5) { const off = wrap(Math.atan2(body.vx, body.vz) - car.heading), to = Math.abs(off) > Math.PI / 2 ? wrap(off + Math.PI) : off; body.yawRate += (to * 6 - body.yawRate) * (1 - Math.exp(-9 * dt)); } // let go and it straightens up, forward or backward
     if (up && hit && s.brakeUp && !s.turning) { s.turning = true; s.brakeUp = false; tone(300, 700, .3, 0, 'sine', .05); }
     if (s.turning) { const was = Math.floor(s.flip / TAU); s.flip += TAU / FLIP * dt; if (Math.floor(s.flip / TAU) > was) { s.flips++; s.flip = s.flips * TAU; s.turning = false; } pose(-s.flip); }
     // through the ring: the car crosses its plane inside it
