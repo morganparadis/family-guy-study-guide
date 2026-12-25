@@ -577,7 +577,7 @@ for (const l of GAGS_RAW.trim().split('\n')) {
 for (const g of gags) g.star = STAR[g.name] || '';
 const gagsIn = new Map();
 for (const g of gags) for (const x of g.at) gagsIn.set(x.ep, [...(gagsIn.get(x.ep) || []), { g, note: x.note }]);
-const gagMap = makeGagMap({ $, eps, epAt, seasons, byCode, epHref, code, esc, num, plural, norm, day, calm, gags, gagsIn, pics, showPic, card, cardGrid, play, tube, reel, run, placeChips, clips: CLIPS, videos: VIDEOS });
+const gagMap = makeGagMap({ $, eps, epAt, seasons, byCode, epHref, code, esc, num, plural, norm, day, calm, gags, gagsIn, pics, showPic, card, cardGrid, play, tube, reel, run, placeChips, clips: CLIPS });
 
 // ---- cast wall and scenery ----
 const drawCast = () => {

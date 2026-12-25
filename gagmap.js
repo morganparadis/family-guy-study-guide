@@ -3,30 +3,32 @@
 const makeGagMap = app => {
   const { $, eps, epAt, seasons, byCode, epHref, code, esc, num, plural, norm, day, calm, gags, gagsIn, pics, showPic, card, cardGrid, play, tube, reel, run, placeChips } = app;
   const KIND = { gag: ['Gags', 'Running gag'], who: ['Characters', 'Recurring character'], spoof: ['Spoofs', 'Favorite spoof'], theme: ['Themes', 'Recurring theme'] };
-  // what goes on the board first. The second item is a clip or video that shows the gag but is not tied to one episode
-  const FAVES = [['Giant chicken fights', '3o6Ztk40j40PSgCyf6'], ['Surfin\' Bird'], ['Peter hurts his knee'], ['Evil Monkey', 'l0HluVRlGyuCOYQhi'], ['Cleveland\'s bathtub'], ['Consuela'], ['Star Wars'], ['"Giggity"', 'Dz62ImmWRzAkw'], ['Time machine'], ['Cool Whip'], ['Wacky inflatable tube man'], ['Live studio ostrich']];
+  // what goes on the board first
+  const FAVES = ['Giant chicken fights', 'Surfin\' Bird', 'Peter hurts his knee', 'Evil Monkey', 'Cleveland\'s bathtub', 'Consuela', 'Star Wars', '"Giggity"', 'Time machine', 'Cool Whip', 'Wacky inflatable tube man', 'Live studio ostrich'];
+  // a picture chosen by hand because it really shows the gag: a clip from clips.js by its id, or a photo from refpics.js by its name
+  const OWN = { 'Giant chicken fights': '3o6Ztk40j40PSgCyf6', 'Evil Monkey': 'l0HluVRlGyuCOYQhi', '"Giggity"': 'Dz62ImmWRzAkw', 'Road House': 'Patrick Swayze', '"Road to" trips': 'Road to Morocco', 'Jillian': 'SYv4Pr3U6izOHJ6yPh', 'Connie D\'Amico': 'LnEh8hh0vnuhKysn1m', 'Muppets and Sesame Street': 'The Muppets', 'Robots': '2aSqQG4tQnERyjNu0u', 'Presidents': 'xUOxf24LX36thI3eZW', 'The Godfather and The Sopranos': 'L7VC4c8iCfo2eLKecf', 'Rerun favorites': 'I Love Lucy', 'Shakespeare': 'William Shakespeare', 'The Civil War': 'American Civil War', 'Horses': 'l2RnB2jptSfwZOvXW', 'Birds': 'llOKypqzQt1shjCj4S', 'Bible stories': 'kgCf3wLPIhGw2bfdjl', 'Red Sox and Fenway Park': 'Fenway Park', 'Ollie Williams': 'l0HlPwMAzh13pcZ20', 'Clowns': 'l2QEfHzkB01r9wOfC', 'Pigs': 'l0HlNan4mSrmr7ltK', 'Frogs and toads': 'GmmGf6GkfCkcvQwld8', 'Museum trips': 'SqrH2g5nHHV1AXeYjp', 'The Olympics': 'Olympic Games', 'Tennis': 'l46C4xCduX4iqywMg', 'Boxing': 'xUOxflHpUS3AqnN4s0', 'Tattoos': 'cIDS1NaUE4kDb758sO', 'Pirates': 'sjx4x80mDbyxI5nrbe', 'Magicians': 'TATCP3a1diYKm1LPH1', 'The piano at home': '3oEjHHzN3gYNhUwGQw', 'Gambling': 'Las Vegas', 'Guitars': '26ufnyAYNTH72JJde', 'Wigs and toupees': 'NdYrsZ261wR2PCfgHB', 'Video games': 'X3YLvzq7MWiBgVQrs3', 'Talk shows': 'i3DgtOLjuNdBatRBmV', 'Birthdays': 'uBaELdH4Nnbooh2jRk', 'The Kennedys': 'John F. Kennedy', 'Crime shows': 'CSI: Crime Scene Investigation', 'Family sitcoms': 'Full House', 'Streaming services': 'UowJc4Vqy1G9Yx3Dwn' };
   const SHOW = 12, SHAPE = matchMedia('(max-width:760px)'); // on a narrow screen the grid goes under the board, and squares light up without strings
-  const named = new Map(gags.map(g => [g.name, g])), big = [...gags].sort((a, b) => b.at.length - a.at.length), own = new Map(FAVES);
-  const faves = [...new Set([...FAVES.map(f => named.get(f[0])).filter(Boolean), ...big])].slice(0, SHOW);
+  const named = new Map(gags.map(g => [g.name, g])), big = [...gags].sort((a, b) => b.at.length - a.at.length), own = new Map(Object.entries(OWN));
+  const faves = [...new Set([...FAVES.map(f => named.get(f)).filter(Boolean), ...big])].slice(0, SHOW);
   const order = new Map(eps.map((e, i) => [e, i])), inOrder = g => [...g.at].sort((a, b) => order.get(a.ep) - order.get(b.ep));
   const key = ep => ep.s + 'x' + ep.n, count = ep => (gagsIn.get(ep) || []).length;
   let kind = '', q = '', shown = SHOW, pick = null, peek = null, built = false, back = null, moved = false, touch = false, tipFor = null;
   const open = () => !$('v-gags').hidden, isGag = p => !!p?.at;
 
   // ---- pictures: the gag itself, else the person or thing it is named for, else a scene from one of its episodes, and the tag says which ----
-  const picFor = (g, used = new Set()) => {
+  const picFor = (g, used = new Set(), ep) => {
+    const here = ep && pics.exact(ep, g.name); if (here && !used.has(here.src)) { used.add(here.src); return here; }
     for (const x of g.at) { const p = pics.exact(x.ep, g.name); if (p && !used.has(p.src)) { used.add(p.src); return p; } }
-    const id = own.get(g.name), c = id && app.clips.find(c => c[1] === id), v = id && app.videos.find(v => v[0] === id);
+    const id = own.get(g.name), c = id && app.clips.find(c => c[1] === id);
     if (c) return { ...pics.clip(c), exact: true };
-    if (v) return { src: `https://i.ytimg.com/vi/${v[0]}/hqdefault.jpg`, alt: v[1], tag: '', film: v, exact: true };
     const once = p => { if (!p || used.has(p.src)) return null; used.add(p.src); return p; };
-    const slug = g.star || pics.whoIn(g.name), thing = once(pics.ref(g.name)); if (thing) return thing;
+    const slug = g.star || pics.whoIn(g.name), thing = once(pics.ref(id || g.name)); if (thing) return thing;
     const face = slug && once(g.kind === 'who' ? pics.who(slug) : pics.who(slug, g.name, null, used)); if (face) return face;
     for (const x of g.at) { const p = once(pics.scene(x.ep)); if (p) return { ...p, tag: 'From ' + code(x.ep) }; }
     return pics.gag(g.name, g.at[0].note, g.at[0].ep);
   };
   const shot = (p, live) => `<span class="shot">${live && p.film ? tube(p.film) : live && p.clip && p.exact ? play(p.clip) : showPic(p)}${p.tag && !p.exact ? `<span class="tag">${esc(p.tag)}</span>` : ''}</span>`;
-  const pinned = (g, used, under) => `<li><a class="gm-card" href="#gags/${g.i}" data-g="${g.i}"><i class="gm-pin"></i>${shot(picFor(g, used))}<b>${esc(g.name)}</b><small>${under || plural(g.at.length, 'episode')}</small></a></li>`;
+  const pinned = (g, used, under, ep) => `<li><a class="gm-card" href="#gags/${g.i}" data-g="${g.i}"><i class="gm-pin"></i>${shot(picFor(g, used, ep))}<b>${esc(g.name)}</b><small>${under || plural(g.at.length, 'episode')}</small></a></li>`;
 
   // ---- the board ----
   const hay = new Map(), words = g => { if (!hay.has(g)) hay.set(g, [norm(g.name), norm(g.about), norm(g.at.map(x => x.note + ' ' + x.ep.title).join(' '))]); return hay.get(g); };
@@ -49,11 +51,11 @@ const makeGagMap = app => {
   const drawGag = g => {
     const l = inOrder(g), first = l[0].ep, last = l.at(-1).ep, used = new Set(), near = new Map(), off = l.filter(x => !cellEl(x.ep)).length;
     for (const x of l) for (const o of gagsIn.get(x.ep)) if (o.g !== g) near.set(o.g, (near.get(o.g) || 0) + 1);
-    const kin = [...near].filter(x => x[1] > 1).sort((a, b) => b[1] - a[1]).slice(0, 6), kinPics = new Set();
+    const kin = [...near].filter(x => x[1] > 1).sort((a, b) => b[1] - a[1]).slice(0, 6), kinPics = new Set(), p = picFor(g);
     $('gm-left').innerHTML = `<div class="gm-row gm-back"><a class="btn" href="#gags" data-clear>Back to the board</a></div>
-      <article class="gm-big"><i class="gm-pin"></i>${shot(picFor(g), true)}<div><p class="gm-kind">${KIND[g.kind][1]}</p><h2 id="gm-name" tabindex="-1">${esc(g.name)}</h2><p>${esc(g.about)}</p>
+      <article class="gm-big"><i class="gm-pin"></i>${shot(p, true)}<div><p class="gm-kind">${KIND[g.kind][1]}</p><h2 id="gm-name" tabindex="-1">${esc(g.name)}</h2><p>${esc(g.about)}</p>
       <dl><div class="gm-n"><dt>Episodes</dt><dd>${l.length}</dd></div><div><dt>First</dt><dd>${epLink(first)} <span>${code(first)}, ${day(first.date)}</span></dd></div>${last === first ? '' : `<div><dt>Latest</dt><dd>${epLink(last)} <span>${code(last)}, ${day(last.date)}</span></dd></div>`}</dl>
-      ${off ? `<p class="gm-note">${off === 1 ? 'One is a special, which has' : `${off} are specials, which have`} no square on the grid.</p>` : ''}</div></article>`;
+      ${off ? `<p class="gm-note">${off === 1 ? 'One is a special, which has' : `${off} are specials, which have`} no square on the grid.</p>` : ''}${p.credit ? `<p class="gm-note"><a href="${p.credit}">Photo: Wikimedia Commons</a></p>` : ''}</div></article>`;
     $('gm-more').innerHTML = `<h2>What happened each time</h2>${cardGrid(l.map(x => card(pics.gag(g.name, x.note, x.ep, used), epLink(x.ep), esc(x.note) + '.', `<p class="meta">${code(x.ep)}</p>`)))}`
       + (kin.length ? `<h2 class="sec">Often in the same episodes</h2><ul class="gm-board gm-kin">${kin.map(([o, n]) => pinned(o, kinPics, `${n} episodes in common`)).join('')}</ul>` : '') + placeChips(l.map(x => key(x.ep)));
     $('gm-more').hidden = false;
@@ -63,8 +65,8 @@ const makeGagMap = app => {
     const some = l.slice(0, SHOW);
     $('gm-left').innerHTML = `<div class="gm-row gm-back"><a class="btn" href="#gags" data-clear>Back to the board</a></div>
       <article class="gm-big gm-ep">${p ? shot({ ...p, tag: '' }) : ''}<div><p class="gm-kind">${code(ep)}, ${day(ep.date)}</p><h2 id="gm-name" tabindex="-1">${esc(ep.title)}</h2><p>${l.length ? `${plural(l.length, 'thing')} from the board ${l.length === 1 ? 'turns' : 'turn'} up in this one.` : 'Nothing from the board is listed for this one.'}</p><p><a href="${epHref(ep)}">Open the episode guide</a></p></div></article>`
-      + (l.length ? `<ul class="gm-board gm-in">${some.map(x => pinned(x.g, used, esc(x.note) + '.')).join('')}</ul>` : '');
-    $('gm-more').innerHTML = l.length > SHOW ? `<h2>Also in this episode</h2><ul class="gm-board gm-kin">${l.slice(SHOW).map(x => pinned(x.g, used, esc(x.note) + '.')).join('')}</ul>` : '';
+      + (l.length ? `<ul class="gm-board gm-in">${some.map(x => pinned(x.g, used, esc(x.note) + '.', ep)).join('')}</ul>` : '');
+    $('gm-more').innerHTML = l.length > SHOW ? `<h2>Also in this episode</h2><ul class="gm-board gm-kin">${l.slice(SHOW).map(x => pinned(x.g, used, esc(x.note) + '.', ep)).join('')}</ul>` : '';
     $('gm-more').hidden = l.length <= SHOW;
   };
 
@@ -92,7 +94,7 @@ const makeGagMap = app => {
     const svg = $('gm-strings'), now = peek || pick, box = $('gm-web').getBoundingClientRect(); if (!now || SHAPE.matches || !box.width) { svg.innerHTML = ''; return; }
     const mid = el => { const r = el.getBoundingClientRect(); return [r.x + r.width / 2 - box.x, r.y + r.height / 2 - box.y]; }, line = (pin, cell) => { if (!pin || !cell) return ''; const [x1, y1] = mid(pin), [x2, y2] = mid(cell), sag = Math.min(26, Math.hypot(x2 - x1, y2 - y1) * .05); return `<path pathLength="1" d="M${x1} ${y1}Q${(x1 + x2) / 2} ${(y1 + y2) / 2 + sag} ${x2} ${y2}"/>`; };
     const pin = g => $('gm-left').querySelector(`[data-g="${g.i}"] .gm-pin`);
-    const out = isGag(now) ? (p => now.at.map(x => line(p, cellEl(x.ep))))(now === pick ? $('gm-left').querySelector('.gm-big .gm-pin') : pin(now)) : (gagsIn.get(now) || []).map(x => line(pin(x.g), cellEl(now)));
+    const out = isGag(now) ? (p => now.at.map(x => line(p, cellEl(x.ep))))(now === pick ? $('gm-left').querySelector('.gm-big .gm-pin') : pin(now)) : (gagsIn.get(now) || []).map(x => pin(x.g)).filter(p => p && p.getBoundingClientRect().y < innerHeight - 40).map(p => line(p, cellEl(now))); // only to the photos on the screen
     svg.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`); svg.classList.toggle('many', out.length > 24); svg.innerHTML = out.join('');
     svg.classList.remove('go'); if (fresh && !calm.matches) { svg.getBoundingClientRect(); svg.classList.add('go'); }
   };
