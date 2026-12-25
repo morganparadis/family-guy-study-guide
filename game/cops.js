@@ -18,7 +18,7 @@ const CSS = `
 .hud .wanted.lost b.lit{animation:wanted-fade 1.6s ease-in-out infinite}
 .hud .wanted i{display:block;height:calc(var(--u)*.45);margin-top:calc(var(--u)*.2);border-radius:99px;background:#33363d;overflow:hidden}
 .hud .wanted i s{display:block;height:100%;width:100%;background:#d2161e;transform-origin:0 50%;transform:scaleX(0)}
-.hud .wanted.hide i s{background:#58c93f}
+.hud .wanted.hide i s{background:#58c93f}.hud.touch .wanted small{font-size:13px}
 .hud .wanted small{display:block;white-space:normal;font:700 calc(var(--u)*.95)/1.1 system-ui,sans-serif;color:#fff;margin-top:calc(var(--u)*.2);min-height:calc(var(--u)*1.05)}
 @keyframes wanted-fade{50%{opacity:.45}}
 @media (prefers-reduced-motion:reduce){.hud .wanted{transition:none}.hud .wanted.lost b.lit{animation:none;color:#fff3b8}}

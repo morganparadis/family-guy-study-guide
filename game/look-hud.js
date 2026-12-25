@@ -35,6 +35,8 @@ const CSS = `
 .hud .slot-question>*{max-width:min(100%,46rem)}
 @media (orientation:portrait) and (max-width:700px){.hud .slot-question{top:calc(max(env(safe-area-inset-top),var(--u)*.8) + max(var(--u)*10.6,var(--u)*4.3 + 52px));left:max(env(safe-area-inset-left),calc(var(--u)*.8));right:max(env(safe-area-inset-right),calc(var(--u)*.8));max-height:26%}}
 @media (orientation:landscape) and (max-height:520px){.hud .slot-question{left:max(calc(var(--u)*16.5),calc(max(env(safe-area-inset-left),var(--u)*.8) + 162px));right:max(calc(var(--u)*12),calc(max(env(safe-area-inset-right),var(--u)*.8) + var(--u)*11))}}
+@media (orientation:landscape) and (max-height:520px) and (min-width:640px){.hud .slot-question{left:max(calc(var(--u)*16.5),calc(max(env(safe-area-inset-left),var(--u)*.8) + 182px));right:max(calc(var(--u)*11.4),calc(max(env(safe-area-inset-right),var(--u)*.8) + var(--u)*10.4))}}
+.hud.touch .speed .mph+text{font-size:13.8px}
 .hud:has(.slot-question>:not([hidden])) .hint{opacity:0}
 .hud:has(.slot-question>:not([hidden])) .msg{top:36%}
 @keyframes hud-pop{40%{transform:scale(1.35) rotate(-12deg)}}
