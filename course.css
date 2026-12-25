@@ -1,0 +1,33 @@
+/* The course at #play/course: seasons, lessons, final exams, and the report card. */
+.games li.wide{grid-column:1/-1}.games li.wide .pics{height:180px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#play h2[tabindex]:focus{outline:0}
+.crumbs{display:flex;flex-wrap:wrap;gap:4px 22px;font-weight:700}.crumbs a{padding:8px 0}
+.gr{position:relative;display:inline-grid;place-items:center;min-width:46px;height:40px;padding:0 8px;border:3px solid var(--k);background:#fff;color:#111;font:400 24px/1 "Lilita One","Arial Black",sans-serif}
+.gr.gA{background:var(--sun)}.gr.gD,.gr.gF{background:var(--red);color:#fff}.gr.none{border-style:dashed}
+.units,.lessons{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.units{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.units a{display:flex;flex-direction:column;height:100%;border:4px solid var(--k);background:#fff;color:#111;text-decoration:none;transition:transform .16s}.units a:hover{transform:translateY(-4px)}
+.units strong,.lsay strong{font:400 24px/1.1 "Lilita One","Arial Black",sans-serif}.units strong{padding:12px 14px 2px}.units a>span:not(.upic):not(.bar){padding:0 14px 12px}
+.units .bar{border-width:3px 0 0;height:15px;margin-top:auto;max-width:none}
+.upic{position:relative;display:block;aspect-ratio:16/9;background:var(--sun);border-bottom:4px solid var(--k)}.upic img{display:block;width:100%;height:100%;object-fit:cover}.upic .gr{position:absolute;right:8px;top:8px;transform:rotate(6deg)}
+.lessons{gap:14px}.lessons a{display:grid;grid-template-columns:270px minmax(0,1fr) auto;align-items:center;border:4px solid var(--k);background:#fff;color:#111;text-decoration:none}.lessons a:hover{background:#fff7cf}
+.lpics{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);height:104px;overflow:hidden;background:var(--sun);border-right:4px solid var(--k)}.lpics img{width:100%;height:100%;object-fit:cover;min-width:0}.lpics img+img{border-left:3px solid var(--k)}
+.lsay{display:grid;gap:4px;padding:12px 18px;min-width:0;overflow-wrap:anywhere}.lessons em{font-style:normal;font-weight:800;background:var(--red);color:#fff;border:3px solid var(--k);padding:8px 16px;margin-right:16px;white-space:nowrap}.lessons em.got{background:#fff;color:#111}
+.paper-pic{display:grid;place-items:center;height:104px;border-right:4px solid var(--k);background:repeating-linear-gradient(#fff 0 19px,#b9d3e6 19px 21px)}.paper-pic .gr{min-width:70px;height:60px;font-size:36px;transform:rotate(-5deg)}.lessons .fin a{background:var(--sun)}
+.epcard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:4px solid var(--k);background:#fff}.epcard>.shot{border-width:0 4px 0 0;box-shadow:none;aspect-ratio:16/9;height:100%;min-height:100%;width:100%}.epcard .shot>img,.epcard .shot>.face{width:100%;height:100%;object-fit:cover}
+.epcard>div:last-child{padding:22px;display:grid;gap:8px;align-content:center}.epcard h2,.epcard p{margin:0}
+.study{grid-template-columns:repeat(3,minmax(0,1fr));margin:0}
+.exam{background:repeating-linear-gradient(#fff 0 33px,#dbe9f3 33px 35px)}.exam>*{background:#fff}
+.result{display:flex;gap:24px;align-items:center;border:4px solid var(--k);background:#fff;padding:22px}.result .gr{flex:none;min-width:110px;height:100px;font-size:62px;transform:rotate(-5deg)}.result h2,.result p{margin:0 0 6px}
+.rc{border:4px solid var(--k);background:#fff;padding:clamp(14px,3vw,30px)}.rc header{all:unset;display:block;border-bottom:4px solid var(--k);padding-bottom:12px;margin-bottom:16px}.rc header h2{margin:2px 0 6px;font-size:clamp(34px,6vw,52px);color:var(--red)}.rc header p{margin:0}
+.rc-sum{display:flex;flex-wrap:wrap;gap:10px 30px;align-items:center;margin-bottom:16px}.rc-sum>div{display:flex;gap:12px;align-items:center;font-weight:700}.rc-sum p{margin:0}
+.rc table{width:100%;border-collapse:collapse}.rc th,.rc td{border:2px solid var(--k);padding:5px 10px;text-align:left}.rc thead th{background:var(--red);color:#fff}.rc td:last-child{text-align:center;width:84px}.rc td .gr{height:32px;font-size:19px}.rc tbody th a{color:#111;display:block;padding:4px 0}
+.review{min-height:0}.review h2{margin:0}.review ul{margin:0;padding-left:20px;display:grid;gap:10px}
+@media(max-width:700px){.epcard{grid-template-columns:minmax(0,1fr)}.epcard>.shot{border-width:0 0 4px;height:auto;min-height:0}.lessons a{grid-template-columns:minmax(0,1fr) auto}.lpics,.paper-pic{grid-column:1/-1;border-right:0;border-bottom:4px solid var(--k)}.study{grid-template-columns:repeat(2,minmax(0,1fr))}.study li:first-child:nth-last-child(odd){grid-column:1/-1}}
+@media(max-width:560px){.units{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.units strong{font-size:20px}.rc th,.rc td{padding:4px 6px;font-size:15px}.rc td:last-child{width:58px}.result{gap:16px;padding:16px}.result .gr{min-width:76px;height:72px;font-size:42px}.games li.wide .pics{height:120px}}
+@media(prefers-reduced-motion:reduce){.units a{transition:none}.units a:hover{transform:none}}
+@media print{
+  body:has(#v-play:not([hidden]) .rc) :is(header:not(.rc header),footer,.crumbs,.review,.share,.noprint,.stub,.event,#play-top){display:none!important}
+  body:has(#v-play:not([hidden]) .rc) .stage{padding:0;max-width:none}.rc{border-width:3px;padding:14px;print-color-adjust:exact;-webkit-print-color-adjust:exact}.rc header h2{font-size:34px}.rc th,.rc td{padding:1px 8px;font-size:13px}.rc td .gr{height:22px;font-size:14px;border-width:2px}.rc tbody th a{padding:0;text-decoration:none}
+}
