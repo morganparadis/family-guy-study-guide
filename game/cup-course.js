@@ -29,6 +29,9 @@ export const buildCircuit = (net, def, level) => {
   const cells = new Map(), all = [...dirt, { pts: c.cut.pts, w: CUT_W }]; for (const d of all) for (const p of d.pts) for (let i = Math.floor((p[0] - d.w) / 8); i <= Math.floor((p[0] + d.w) / 8); i++) for (let j = Math.floor((p[1] - d.w) / 8); j <= Math.floor((p[1] + d.w) / 8); j++) { const k = i * 4096 + j, l = cells.get(k); l ? l.push([p[0], p[1], d.w * d.w]) : cells.set(k, [[p[0], p[1], d.w * d.w]]); }
   c.paved = (x, z) => { const l = cells.get(Math.floor(x / 8) * 4096 + Math.floor(z / 8)); if (l) for (let i = 0; i < l.length; i++) { const p = l[i], dx = x - p[0], dz = z - p[1]; if (dx * dx + dz * dz < p[2]) return 'walk'; } return ''; };
   c.dirt = dirt;
+  // From how far back a question arch at s can be shown. The way there, shortcut included, must stay on the near side of the arch: crossing its line anywhere, even far off to the side, counts as driving past it
+  c.reach = (s, x, z) => { const { sin, cos } = Math, h = c.point(s).h, sh = sin(h), ch = cos(h), near = (px, pz) => (px - x) * sh + (pz - z) * ch < -16; let far = 24; while (far < 330) { const p = c.point((s - far - 2 + c.lap) % c.lap); if (!near(p.x, p.z)) break; far += 2; }
+    const { pts, L, len, from, to } = c.cut; for (let i = 0; i < pts.length; i++) { const back = (s - from - L[i] / len * (to - from) + 2 * c.lap) % c.lap; if (back < far && !near(pts[i][0], pts[i][1])) far = back; } return far; };
   // clear of the course and its shortcut by this much? (for things that stand beside the track)
   c.clear = (x, z, gap) => { for (let i = 0; i < c.n; i++) { const r = c.W[i] + gap; if ((c.X[i] - x) ** 2 + (c.Z[i] - z) ** 2 < r * r) return false; } return c.onCut(x, z).d > CUT_W + gap; };
   return c;

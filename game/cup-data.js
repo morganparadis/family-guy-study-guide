@@ -12,7 +12,7 @@ export const CIRCUITS = [
   { id: 'lights', title: 'Downtown Lights', theme: 'city', when: 'Night', brief: 'Six square corners around City Hall and the courthouse, under the street lamps.', sky: [.76, 'clear'],
     legs: [{ road: 1, from: [905, -340], to: [1092, -372] }, { road: 72, from: [1092, -372], to: [1080, -428] }, { road: 67, from: [1080, -428], to: [960, -419] }, { road: 71, from: [960, -419], to: [948, -508] },
       { road: 66, from: [948, -508], to: [822, -500] }, { road: 70, from: [822, -500], to: [852, -331] }, { road: 1, from: [852, -331], to: [905, -340] }],
-    cut: [[1046, -363], [1067, -376], [1071, -402], [1061, -427]],
+    cut: [[1046, -342], [1063, -353], [1070, -374], [1070, -402], [1061, -427]],
     strips: [[1010, -357, 5], [885, -505, 0], [835, -430, -2]], rows: [[965, -347], [1020, -424]], ramps: [[826, -474, 2.4]], arches: [[1000, -355], [900, -506], [846, -370]], ask: [847, -364] },
   { id: 'harbor', title: 'Harbor Haul', theme: 'harbor', when: 'Sunset', brief: 'Down to the piers and back, with the water on one side the whole way.', sky: [.535, 'clear'],
     legs: [{ road: 33, from: [1300, -98], to: [1512, -74] }, { road: 5, from: [1512, -74], to: [1482, -8] }, { road: 17, from: [1476, 2], to: [1378, 208] }, { road: 5, from: [1368, 200], to: [1398, 92] }, { road: 34, from: [1392, 66], to: [1200, 58] }, { road: 37, from: [1200, 58], to: [1198, -112] }, { road: 33, from: [1198, -112], to: [1300, -98] }],
