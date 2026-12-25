@@ -11119,7 +11119,7 @@ const NOTES_RAW = String.raw`
 13|13|L|Callbacks across seasons|Counseling, round two|Peter hates getting marriage advice from Cleveland. Two months later, in "Take My Wife," Lois books a Bahamas vacation without telling him that it is really counseling.
 13|13|L|Small facts|Quagmire gets Meg hired|Meg has Quagmire, the airline pilot next door, to thank for getting her the airport job.
 13|13|L|Callbacks across seasons|Meg's popularity never lasts|The airport is not the first place where Meg is suddenly admired. A makeover did the same for her in "Don't Make Me Over," and that ended badly, too.
-13|13|L|Small facts|Peter has only himself to blame|Peter is the one who tells Cleveland to open an office and charge people for his advice. By the end, no patient is angrier about it.
+13|13|L|Small facts|Peter has only himself to blame|Peter is the one who tells Cleveland to open an office and charge people for his advice. Later he blames Cleveland for how it turns out.
 14|16|R|Movies|The Heartbreak Kid|The episode's title puns on this romantic comedy's name, swapping in the family dog for the kid.
 14|16|R|Movies|The Emperor's New Groove|Joe's cut birthday song is the one sung by waiters for Kronk, a character Patrick Warburton also voices, in this Disney cartoon.
 14|16|R|Brands & games|Craigslist|Brian says he and Bonnie can work it out like couples who meet on this site, leading to a gloomy cutaway.
