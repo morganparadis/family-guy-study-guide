@@ -99,4 +99,91 @@ Peter's sandcastle mortgage|Peter takes out a loan on a sandcastle, and the bank
 Genghis Khan's carpool|Genghis Khan and three warriors share one horse because of the carpool lane.
 The nervous tightrope walker|A tightrope walker reaches the middle, takes a phone call from the bank, and is put on hold.
 Chris versus the automatic door|Chris holds an automatic door open for so long that the store puts him on the schedule.
+Stewie's wine list|Stewie sends back three bottles of warm milk at a restaurant before he admits that he only likes the pictures on the labels.
+The town crier's day off|A town crier calls in sick by standing outside his own window and shouting that he is sick.
+Quagmire's safety card|Quagmire hands out his own version of the airplane safety card, and every single passenger asks to get off.
+Peter hires a mime|Peter hires a mime to read a bedtime story, then complains to the agency that the ending was confusing.
+Paul Revere's second ride|Paul Revere rides back through every village at four in the morning to ask whether anybody has found his hat.
+Brian's audiobook|Brian records the audiobook of his own novel and stops after each sentence to say "wow" under his breath.
+Joe's yard sale|Joe holds a yard sale and handcuffs a man for offering him fifty cents on a lamp marked one dollar.
+The wolf's inspector|The Big Bad Wolf arrives at the brick house with a hard hat, a clipboard, and a list of code violations.
+Peter's tiny doctor|Peter refuses a flu shot until the doctor agrees to give one to each of the buttons on his shirt first.
+Chris and the parade balloon|Chris holds one rope of a giant parade balloon and is found four days later in Nova Scotia, still holding it.
+Lois's casserole hostage|Lois brings a casserole to a neighbor and stays on the porch for eleven hours until she gets the dish back.
+Peter the lifeguard|Peter works one shift as a lifeguard and blows his whistle at the ocean for running near the pool.
+Frankenstein's receipt|Frankenstein's monster tries to return his left arm at a department store, but the receipt is in his other pants.
+The world's oldest intern|Peter introduces the office intern, a man of ninety-four who was promised a real position during the Korean War.
+Stewie's hostage puppets|Stewie films a ransom video starring two sock puppets, then fires one of them for looking at the camera.
+Cleveland's bubble bath book|Cleveland reads aloud from the back of a shampoo bottle and cries when he gets to the part that says to repeat.
+The jealous moon|The moon calls the sun at work to ask who all those planets were that he was seen going around with.
+Peter's fish funeral|Peter gives a goldfish a full military funeral at sea, and the fish swims away during the rifle salute.
+The bank robber's coupon|A bank robber slides a note to the teller, who tells him that the offer is only good at the downtown location.
+Peter's lawn flamingo war|Peter buys a plastic flamingo, Quagmire buys two, and by winter neither man can find his front door.
+Cupid's insurance|Cupid sits in a waiting room with a stack of claim forms from people who were hit in the eye.
+Brian at the ballet|Brian tells his date that he knows the ballet by heart, then stands up and claps for the fire exit announcement.
+The gladiator's mom|A gladiator's fight has to stop because his mother has come down to the arena floor with a sweater.
+Peter's bagpipe diet|Peter loses six pounds on a diet that lets him eat anything he wants as long as he is playing the bagpipes.
+Noah's late arrival|Two sloths reach the dock with their luggage as the ark goes over the horizon, and one says that they should have skipped breakfast.
+Stewie's stock tip|Stewie puts his entire savings into teething rings and rings an opening bell that he brought from home.
+Mort's piggy bank|Mort takes a piggy bank to the vet because it has stopped making a noise when he shakes it.
+Peter at the spelling bee|Peter asks the spelling bee judge to use the word in a sentence, then asks him to use it in a sandwich.
+The knight's dry cleaner|A knight picks up his armor from the cleaner and finds that it has shrunk to fit a squire.
+Thomas Edison's bad idea|Thomas Edison sits in the dark for an hour because nobody in the room is willing to say that he had one.
+Peter rents a crowd|Peter pays forty strangers to cheer whenever he takes out the trash, and they boo when he forgets the recycling.
+Quagmire's fortune cookie|Quagmire opens a fortune cookie, reads it, and politely asks the waiter whether the cook is seeing anyone.
+Columbus asks for directions|Christopher Columbus's crew begs him to ask for directions, and he says that he knows a shortcut past the edge.
+The cold-blooded landlord|An iguana runs an apartment building and will not turn on the heat until every tenant agrees to lie on one rock.
+Stewie's customs form|Stewie is stopped at customs and has to declare a rattle, two bananas, and a small country.
+Peter's one-man tug-of-war|Peter ties a rope to a tree for a tug-of-war, loses in under a minute, and demands a rematch with a smaller tree.
+Lois's piano bench|Lois opens her piano bench to look for sheet music and finds the student who was supposed to go home on Tuesday.
+Pavlov's doorbell|Pavlov answers the door and finds nine drooling dogs and a very confused man selling magazines.
+Peter's emergency contact|Peter writes "a horse I met once" as his emergency contact, and the hospital waits while it takes the call.
+The snowman's physical|A doctor tells a snowman that his temperature is normal, and the snowman starts to put his affairs in order.
+Brian's book signing|Brian sits alone at a book signing until a woman walks up, takes his pen, and leaves.
+Cleveland's elevator speech|Cleveland gets on an elevator, greets everybody by name, and is still greeting them when the building closes.
+The oversized chess match|Peter plays chess in the park with giant pieces and is taken by a bishop who will not say where they are going.
+Beethoven's hold music|Beethoven waits on hold with the phone company for forty years and tells his wife that he thinks it is ringing.
+Santa's performance bonus|Santa opens his own stocking and finds a gift card for a store that closed in March.
+Chris's imaginary roommate|Chris has an imaginary roommate who pays his rent on time, so Lois asks whether he would like Chris's bed.
+Peter the wedding DJ|Peter plays forty minutes of a dial-up modem at a wedding and tells the bride that this is the good part.
+The lonely crosswalk button|A man presses a crosswalk button, and somewhere far away an old woman in a control room weeps with joy.
+Robin Hood's accountant|Robin Hood's accountant explains that he has given so much to the poor that he now has to rob himself.
+Stewie's moving day|Stewie boxes up his whole crib, hires movers, and has it all carried four feet to the left for the light.
+Peter's parrot lawyer|Peter brings a parrot to court as his lawyer, and it repeats the charges in a much more convincing voice.
+The spy with a name tag|A secret agent slips into an embassy party without a sound, wearing a sticker that says "Hello, my name is Spy."
+Quagmire's lost luggage|Quagmire waits at the baggage carousel, claims a suitcase that is moving on its own, and tells nobody to worry.
+Peter's soup kitchen mix-up|Peter spends all day at a soup kitchen because he believes that he is the critic from the newspaper.
+King Arthur's square table|King Arthur's knights eat at a square table for one week, and four of them stop speaking to the ones on the corners.
+Joe's lost and found|Joe looks through the police lost and found and has to read a very old sandwich its rights.
+The sensitive bulldozer|A bulldozer asks to speak with the condemned house alone for a minute before the crew gets started.
+Meg's lemonade stand|Meg opens a lemonade stand, and her first customer pays five dollars to have the lemonade poured back in.
+The pilgrim's leftovers|A pilgrim opens the icebox a week after the first Thanksgiving and blames the Mayflower for the smell.
+A mermaid's bus pass|A mermaid argues with a bus driver about whether she has to pay the full fare if she is only half standing.
+Peter versus the bread|Peter stares at a loaf in the oven window for so long that the bread asks Lois if he is all right.
+Brian's stick collection|Brian shows a date through his gallery of rare sticks, then panics when she throws one to get a better look.
+Peter's carousel race|Peter bets the rent on a carousel horse and is furious when it finishes just behind the one in front of it.
+Rasputin's checkup|Rasputin's doctor goes down a list of everything that has failed to kill him and suggests that he cut back on salt.
+Cleveland's snail mail|Cleveland adopts a snail to deliver a birthday card next door, and it arrives in time for the man's retirement.
+The shy hypnotist|A nervous hypnotist gets the watch swinging, puts himself to sleep, and spends the evening as a chicken.
+Peter's lighthouse impression|Peter spins slowly on the roof with a flashlight in his mouth until a cruise ship pulls into the driveway.
+Moby Dick's side|A white whale tells his therapist about a man with one leg who keeps coming to his place of work.
+Goldilocks goes to court|Goldilocks tells a judge that the first cell was too cold and asks whether she could look at one more.
+The werewolf's roommate|A werewolf apologizes to his roommate about the couch and points out that the rent is always on time.
+Peter's toll booth|Peter sets up a toll booth in the hallway and makes Meg turn around because she does not have exact change.
+The butler's alibi|A detective gathers everybody in the library, and the butler asks whether he could confess now and beat the traffic.
+Joe's traffic cone|Joe interviews a traffic cone that saw the whole accident and gets it to change its story twice.
+Meg's school photo|Meg gets her school pictures back and finds nine wallet-size prints of the photographer looking disappointed.
+The kraken's lunch break|A kraken lets go of a ship at noon, eats a sandwich on a rock, and politely picks up where it left off.
+Peter's doorstop|Peter wins an award for bravery and uses it to hold the bathroom door closed on a raccoon.
+The unlucky fortune teller|A fortune teller looks into her crystal ball, packs a suitcase, and leaves by the back door without a word.
+Stewie's tiny gym|Stewie opens a gym for babies and cancels every membership when somebody fails to wipe down the rattle.
+Lincoln's hat rack|Abraham Lincoln tries on forty hats before the big speech and leaves the speech in the thirty-ninth.
+The reluctant statue|A pigeon lands on a statue in the park, and the statue tells it that they really need to talk about boundaries.
+Peter's gravy boat|Peter christens a gravy boat with a bottle of champagne and salutes as it goes down in the mashed potatoes.
+The minotaur's guests|A minotaur finally throws a dinner party, and all eight guests call from inside the maze to say they are running late.
+Quagmire's smoke signals|Quagmire sends a message by smoke signal, and a woman three counties over slams her window shut.
+The patient cactus|A cactus and a balloon have been engaged for eleven years, and their families have stopped asking about the date.
+Peter's cheese appraisal|Peter brings a wheel of cheese to an antiques expert and has eaten most of its value by the time he sits down.
+The weatherman's umbrella|A weatherman promises a sunny weekend while a stagehand quietly passes him an umbrella and a pair of boots.
+Isaac Newton's second apple|Isaac Newton moves his chair to a pear tree to be safe and is hit by another apple.
 `;
