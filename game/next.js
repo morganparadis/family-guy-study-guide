@@ -13,7 +13,7 @@ export const buildNext = ctx => {
   // each kind: how much of it is done, and the next one of it, or null when there is none to suggest
   const KINDS = [
     { id: 'answer', count: () => Math.min(3, save.stats.trivia?.right || 0), pick: () => (save.stats.trivia?.right || 0) < 3 ? { title: 'Answer three questions', sub: `${save.stats.trivia?.right || 0} of 3 right. Arches pop up as you drive` } : null },
-    { id: 'mission', count: () => (ctx.missions?.spots || []).filter(s => save.missions?.[s.m.id]?.medal > 0).length, pick: () => { const m = (ctx.missions?.list || []).find(m => !m.locked && !m.medal); return m && { title: m.title, sub: 'Mission', x: m.x, z: m.z }; } },
+    { id: 'mission', count: () => (ctx.missions?.spots || []).filter(s => save.missions?.[s.m.id]?.medal > 0).length, pick: () => { const s = ctx.missions?.nextUp?.(); return s && { title: s.m.title, sub: `Mission, chapter ${s.m.chapter}`, x: s.x, z: s.z }; } },
     { id: 'sight', count: () => save.sights?.found?.length || 0, pick: () => { const s = nearest((ctx.life?.sights?.list || []).filter(s => !s.found)); return s && { title: 'Stop at the odd sight', sub: 'Hidden joke', x: s.x, z: s.z }; } },
     { id: 'race', count: () => Object.values(save.races?.best || {}).filter(m => m.medal > 0).length, pick: () => { const s = (ctx.races?.spots || []).find(s => !(save.races?.best?.[s.id]?.medal > 0)); return s && { title: s.def.title, sub: 'Race for a medal', x: s.x, z: s.z }; } },
     { id: 'tape', count: () => save.found.length, pick: () => { const t = nearest((ctx.collect?.tapes || []).filter(t => !t.found)); return t && { title: 'Find a hidden tape', sub: 'A real clip', x: t.x, z: t.z, tape: t }; } },
@@ -26,7 +26,7 @@ export const buildNext = ctx => {
   const another = () => { rec.turn = (rec.turn + 1) % KINDS.length; choose(); play.keep(); return now; };
   const check = first => { // did anything get done since the last look?
     let hit = false; for (const k of KINDS) { const n = k.count(), was = counts.get(k.id); counts.set(k.id, n); if (!first && n > was && now?.kind === k.id && !(k.id === 'answer' && n < 3)) hit = true; }
-    if (hit) { rec.done++; bonus = rec.done % OF ? PAY : BIG; wait = 2.5; /* after the thing's own reward has been read */ rec.turn = (rec.turn + 1) % KINDS.length; play.keep(); } choose(); };
+    if (hit) { rec.done++; bonus = rec.done % OF ? PAY : BIG; wait = 2.5; /* after the thing's own reward has been read */ rec.turn = (rec.turn + 1) % KINDS.length; play.keep(); } choose(); if (now?.kind !== 'mission') ctx.missions?.nextUp?.(); /* its star keeps the arrow on the round map */ };
   const update = dt => {
     const free = !play.busy && !ctx.menu?.screen && !ctx.first?.fresh;
     if ((checkT -= dt) <= 0) { checkT = .5; check(!counts.size || !!ctx.first?.active); /* the lessons have rewards of their own */ if (now && now.x !== undefined) now.far = Math.round(away(now) / 10) * 10; }
