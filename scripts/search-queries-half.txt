@@ -1,4 +1,4 @@
-# A third set: how fans half-remember things, written before looking at the data. Same format as search-queries.txt.
+# A third set: how fans half-remember things. All but three searches were written before looking at the data; the expected answers were set afterward, and the search was then tuned on this set. Same format as search-queries.txt.
 # vague cutaways
 peter falls down stairs holding knee | gag Peter hurts his knee / =trips.*(knee|hiss)
 peter trying to pick up a dead frog with a box | ~6x12 [Ff]rog
