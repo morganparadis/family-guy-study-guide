@@ -1242,4 +1242,289 @@ const SPOTS_RAW = String.raw`
 - Peter listens to the drive-time hosts Weenie and the Butt, who now go by Devin and Lawrence.|18x16
 = 5x2|Two stations share call letters
 = 18x16|WQHG 97.1
+# jacks-joke-shop|Jack's Joke Shop|Shop|South Attleboro, Massachusetts|3x7
+> The teeth chatter better than the jokes do.
+- Stewie bought his chattering teeth at this shop in South Attleboro.|5x9
+- He also tells a terrible joke that came from here.|5x9
+- The shop gets one more mention years later, when a beheading of Marie Antoinette goes wrong.|24x15
+- There was a real Jack's Joke Shop, a longtime business in Boston.|5x9
+= 3x7|Jack's Joke Shop
+= 5x9|The joke shop gets another mention
+= 24x15|Jack's Joke Shop is back
+# fenway|Fenway Park|Fun|Boston, Massachusetts|4x16
+> Home of the Red Sox, one lost hairpiece, and Stewie's half-brother.
+- Quagmire's hairpiece comes off here in front of the whole crowd.|11x3
+- In a story set in the 1990s, Peter and Lois get married at the ballpark.|18x6
+- Peter wins a weekend at Red Sox fantasy camp in a church raffle, and Lois turns out to be the better player.|15x17
+- Peter's hit is tiny and his hamstrings are torn, but he scores because the third baseman drops from a heart attack.|15x17
+- Boston Stewie lives under the bleachers.|22x6
+- The ballpark in one early season 4 story looks like a new Fenway that was planned but never built.|4x16
+- Stewie says no to a great seat behind home plate.|15x14
+= 15x17|How Peter scores at last
+= 22x6|Boston Stewie's life story
+= 4x16|The Fenway Park that was never built
+# mikes-donuts|Mike's|Food & drink|Boston, Massachusetts|22x6
+> Two Stewies, one box of donuts.
+- Boston Stewie tells Stewie his life story over donuts here.|22x6
+- His mother left him, nobody adopted him, and he sleeps at the ballpark.|22x6
+= 22x6|Boston Stewie's life story
+# harvard|Harvard University|School|Cambridge, Massachusetts|11x11
+> The guys got in. All it took was somebody else's ID.
+- Joe takes a student ID away from a mouthy kid, and the guys use it to have lunch here.|11x11
+- Peter is thrilled to eat in the same dining hall as Helen Keller.|11x11
+- Lunch turns into a drunken night around Boston, and Quagmire wakes up married.|11x11
+- Peter once told the Pope that a barn was Harvard.|2x2
+= 11x11|How the guys got into Harvard
+= 11x11|Helen Keller at Harvard
+= 22x6|Harvard alumni
+# marthas-vineyard|Martha's Vineyard|Out of town|Massachusetts|6x10
+> An award, a bottle of wine, and a fistfight.
+- Brian is invited to the island to collect a writing award, and he brings Peter and Lois to help their marriage.|6x10
+- Lois says that the hotel room makes her feel like a Kennedy.|6x10
+- Brian tells Lois that he loves her, and he and Peter come to blows over it.|6x10
+# vermont-weekend|The Vermont weekend|Out of town|Vermont|21x7
+> One more step back. One more. That is perfect.
+- Peter and Lois win the trip at a daycare fundraiser auction.|21x7
+- Lois wants a vacation photo that will beat Bonnie's. She tries a glassblowing class first.|21x7
+- Peter keeps asking Lois to move back for a better shot until she drops off a cliff.|21x7
+- The picture of her broken leg is the one that gets more likes than Bonnie.|21x7
+= 21x7|One step too many
+= 21x7|A broken leg beats Bonnie
+= 21x7|Glassblowing for likes
+# highland-park-market|Highland Park Market|Shop|Connecticut|13x5
+> One turkey left, and it is a long way home.
+- Peter and Brian stop at this market on Thanksgiving while they look for a turkey.|13x5
+- The store is real. A twin brother of one of the show's writers owns it.|13x5
+= 13x5|The grocery store owned by a writer's twin
+= 13x5|A 60-mile turkey hunt
+# block-island|Block Island|Out of town|Rhode Island|12x1
+> Bruce and Jeffrey sailed here. Everybody else came to dig up a coffin.
+- The first treasure hunt clue leads to a cemetery on the island, where the next clue is on the lid of Timmy Musket's casket.|12x1
+- Bruce and Jeffrey leave the hunt and cross over on a sailboard.|12x1
+- Lois reminds Peter that he held it in on the ferry here.|14x15
+- Stewie and Brian are on their way to a Block Island masquerade ball when they are run down.|25x0
+= 12x1|Timmy Musket's grave
+# mccoy-stadium|McCoy Stadium|Fun|Pawtucket, Rhode Island|12x1
+> The clue is here. So is everyone else, and they are punching each other.
+- The second treasure hunt clue leads to this ballpark. Peter gets there to find the other hunters in a brawl.|12x1
+- It was also the model for the stadium of Carter's team, where Peter becomes an accidental activist.|18x14
+= 18x14|A ballpark borrowed from Pawtucket
+# weekapaug-inn|The Weekapaug Inn|Stay|Weekapaug, Rhode Island|16x17
+> Lois booked a romantic weekend. Stewie checked in as Peter.
+- Lois brings the man she thinks is Peter here for a romantic stay. It is really Stewie in Peter's body.|16x17
+- Part of the sign outside vanishes from one scene to the next.|16x17
+= 16x17|The sign that shrinks
+# munchruggit|The Munchruggit Inn|Stay|Location unknown|23x14
+> A romantic getaway, with two husbands close behind.
+- Lois and Bonnie pick this inn for a romantic trip together.|23x14
+- Peter and Joe follow their wives here.|23x14
+= 23x14|Munchruggit Inn
+# new-york-trip|New York City|Out of town|New York|2x11
+> Art stars, mustaches, and a penny dropped from very high up.
+- Art dealer Antonio Monatti turns Chris into an artist named Christobel, with green hair and orders to stay away from Peter.|2x11
+- Peter and Meg perform for tips in Washington Square Park while Art Garfunkel sings nearby.|2x11
+- Peter drops a penny off the Empire State Building.|2x11
+- Peter and Wild West come to confront Tom Selleck over a bad loan. They get to him by being hired as extras on his show.|22x3
+- Tom Selleck's mustache is alive, and it guards him like a dog.|22x3
+= 2x11|Chris's brief life as Christobel
+= 2x11|Art Garfunkel in the park
+= 22x3|From jailbirds to extras
+= 22x3|Selleck's mustache is alive
+# fire-island|Fire Island|Out of town|New York|24x3
+> No nicknames, please. That is the only rule anyone cares about.
+- A storm strands Peter and the guys on an island with nobody but men on it. Peter thinks he wished it up.|24x3
+- They love it until they learn that they are expected to pay for the younger, better-looking men.|24x3
+- They leave by riding a drugged deer to the ferry.|24x3
+- Lois is the one who tells them where they were. Peter later takes $5,000 and goes back.|24x3
+- Stewie says that he once held a meeting here about selling swimsuits.|21x19
+= 24x3|Fire Island's rule about names
+= 24x3|A drugged deer reaches the ferry
+= 24x3|Peter's $5,000 getaway
+# capitol|Congress and the Supreme Court|Out of town|Washington, D.C.|3x3
+> Every few years a Griffin comes to town and makes it worse.
+- A tobacco company sends Peter to Washington to fight an anti-smoking bill, and he turns on them.|3x3
+- Congress fines the company infinity billion dollars, then settles for a hundred million.|3x3
+- The Griffins go to Congress to fight the FCC after it starts censoring real life.|4x14
+- Peter swaps lives with Brett Kavanaugh and nearly talks the Supreme Court into banning marriage for everyone.|23x3
+- Lois comes to Washington as a chaperone on a class trip.|23x2
+= 3x3|An infinite fine, discounted
+= 23x3|Brett trades lives with Peter
+= 23x3|Peter's last word on the court
+# white-house|The White House|Work|Washington, D.C.|17x11
+> The red button brings a Diet Coke.
+- Peter is hired as press secretary because he is so good at making up news.|17x11
+- He quits after the family sees how the president treats Meg.|17x11
+- Peter and Donald Trump fight through Congress and a museum, and end up hanging from the Washington Monument.|17x11
+- The button on the president's desk orders a soda.|17x11
+= 17x11|The Diet Coke button
+= 17x11|How Peter lands the job
+= 17x11|The helping hand makes it worse
+= 17x11|Two days a week
+# amish-country|The Amish inn|Stay|Amish country, Ohio|10x7
+> The car died, Meg fell in love, and Peter brought rock music.
+- The family car breaks down on the way home from an amusement park, so the Griffins take rooms at an inn.|10x7
+- Meg meets Eli here, and his father, Ezekiel, will not have it.|10x7
+- Peter nearly wins Ezekiel over, then plays him some rock music.|10x7
+- The Amish hitch horses to the Griffins' dead car to get them out of town.|10x7
+- Peter comes back with Joe and Quagmire for a brawl, and the Amish win.|10x7
+= 10x7|Love at the inn
+= 10x7|Rock music ruins the peace
+= 10x7|The Amish win the brawl
+= 10x7|Staying in a youth hostel
+# six-flags-columbus|Six Flags Columbus|Fun|Columbus, Ohio|10x7
+> You must be this narrow to ride.
+- Peter is too big for the new roller coaster, so he squeezes into a girdle.|10x7
+- His weight sends the train rolling backward, and then the ride wrecks.|10x7
+- There has never been a real park with this name.|10x7
+= 10x7|Peter needs a girdle to ride
+= 10x7|The coaster goes the wrong way
+= 10x7|Six Flags Columbus is almost real
+# springfield|Springfield|Out of town|The home of the Simpsons|13x1
+> Do not drink the water. Peter thinks that is why they are yellow.
+- The Griffins meet the Simpsons here.|13x1
+- Peter and Homer raise money with a car wash that uses stolen cars.|13x1
+- Pawtucket Patriot Ale turns out to be Duff with a new label, and the case goes to court with Fred Flintstone as the judge.|13x1
+- In court, people from Quahog sit beside the Springfield people who are most like them.|13x1
+- Peter and Homer have a fight about eight minutes long, and part of it is at Springfield Gorge.|13x1
+= 13x1|The courtroom is full of matching pairs
+= 13x1|Peter's favorite beer has a secret
+= 13x1|The gorge jump comes from an old Simpsons
+# stoolbend|Stoolbend|Out of town|Virginia|8x13
+> Where Cleveland lived for a while. Let him sleep.
+- Cleveland moves here when he gets his own show, "The Cleveland Show."|8x19
+- Peter, Joe, and Quagmire pick him up here while they trace a dirty joke. They heard it came through a Virginia bartender named Gus.|8x19
+- Cleveland drives 500 miles from here just to see whether Meg's new boyfriend is really normal.|8x13
+- The guys ride scooters through town years later. Cleveland is asleep, and Quagmire decides not to wake him.|21x10
+= 8x19|Cleveland's new family crosses over
+= 21x10|Cleveland sleeps through his own spin-off
+= 8x13|Cleveland drives 500 miles for a look
+# new-orleans|New Orleans|Out of town|Louisiana|15x18
+> The breakfast buffet changed Peter's life.
+- Mort marries Rachel here. He got a deal on the place because a bar mitzvah was canceled.|19x14
+- Peter and Chris love the hotel breakfast so much that they start sneaking into buffets back home.|19x14
+- The wedding also gives Stewie the idea to get married.|19x14
+- Brian remembers delivering pizza here and getting stuck behind a street parade.|15x18
+= 19x14|Mort's wedding vows
+= 19x14|Why the buffet raids start
+= 15x18|Jazz pizza
+# florida-community|The Florida retirement community|Home|Florida|22x4
+> Sunshine, shuffling, and a chart with your organs on it.
+- Joe sends Peter and Lois here for a vacation. The seniors plan to take their organs.|22x4
+- The seniors call Lois "Red Dawn" and Peter "The Waddler" while they plot.|22x4
+- A man named Tony has already put his name on Lois's chest.|22x4
+- The door marked "Organ Room" has a man playing a keyboard in it.|22x4
+- The killers planned to finish by 4 p.m. At 4:04 they give up and go home.|22x4
+- Joe was behind it all, because he wanted a pair of legs.|22x4
+= 22x4|Counting the sun spots
+= 22x4|Code names for Peter and Lois
+= 22x4|The other kind of organ
+= 22x4|The killers run out of time
+= 22x4|Joe planned the whole vacation
+# carters-retirement|Carter's retirement village|Home|Florida|10x9
+> It took one day of bingo to get him in and six months to empty him out.
+- Carter does not want to stay until shopping and bingo win him over in a single day.|10x9
+- After half a year here, he is blank and silent, and Babs calls Lois for help.|10x9
+- Peter wakes him up by running his company badly in front of him.|10x9
+= 10x9|Bingo wins Carter over
+= 10x9|Retirement drains Carter
+# chaz-infernos|Chaz Inferno's|Food & drink|Florida|24x7
+> Home of the trash can nachos.
+- Meg says that her last wish is a plate of trash can nachos from here, and Brian takes her.|24x7
+- The women's restroom has a changing table for adults that holds up to 500 pounds.|24x7
+- The food was never the point. Meg wanted time with one relative who would not make fun of her.|24x7
+= 24x7|Trash can nachos
+= 24x7|Chaz Inferno's restroom
+= 24x7|Meg's real last wish
+# disney-world|Disney World|Fun|Florida|4x16
+> The rides may be from the wrong coast.
+- Stewie gets to go to Disney World in his own kidnapping adventure, and he is wildly happy about it.|4x16
+- The park has a whale ride that is really in California. The staff mixed the parks up on purpose to avoid a lawsuit.|4x16
+= 4x16|A Disney World that is wrong on purpose
+# brians-birthplace|The farm where Brian was born|Home|Near Austin, Texas|2x13
+> Please do not put your drink on the table. That is Brian's mother.
+- Brian was one of five puppies born here to Biscuit and Coco.|2x13
+- He comes home to find that Biscuit has died and been made into a table.|2x13
+- Brian and Stewie steal her and give her a proper burial.|2x13
+= 2x13|Biscuit and Coco
+= 2x13|The table in Texas
+# carols-texas|Aunt Carol's place in Texas|Home|Texas|5x15
+> A good place to hide a baby who might be possessed.
+- The Griffins hide with Lois's sister after Quahog decides that Stewie is possessed.|5x15
+- Stewie dresses as a girl and wins the Little Miss Texas pageant.|5x15
+- Peter gets along with horses here, for once.|5x15
+- Chris is part of a plan to sneak onto the Crawford Ranch.|5x15
+= 5x15|Stewie wins a Texas pageant
+= 5x15|A rude welcome to Texas
+= 5x15|Peter makes peace with horses
+# palm-springs|The Pewterschmidts' desert house|Home|Palm Springs, California|2x13
+> A vacation home with excellent service, until Stewie arrived.
+- Lois's parents have a second home here.|2x13
+- Stewie gets bored at dinner and frames one of the maids.|2x13
+= 2x13|The Pewterschmidts' desert getaway
+= 2x13|Stewie frames the maid
+# las-vegas|Las Vegas|Out of town|Nevada|4x29
+> Two Brians and two Stewies checked in. Half of them checked out.
+- A teleporter mix-up sends two sets of Brian and Stewie to see Celine Dion, and only one pair has any luck.|11x21
+- The bags with the money get switched, and the luck goes with them.|11x21
+- One Brian falls from the hotel, and one Stewie is killed by a loan shark's man.|11x21
+- Peter is badly hurt skydiving here, and makes friends with a man named Mahmoud in the hospital.|11x15
+- Peter and Lois once saw Jew Man Group on a trip here.|4x29
+= 11x21|One jackpot, one broken machine
+= 11x21|The backpacks trade their luck
+= 11x21|Convention at the hotel
+= 11x21|Gamble on anything
+# hollywood|Hollywood|Out of town|Los Angeles, California|3x2
+> Brian went west to write movies. He got an award for a different kind.
+- Brian stays with his cousin Jasper while he tries to be a screenwriter.|3x2
+- He waits tables and washes cars before he finds work as a director of adult films.|3x2
+- Jasper tells the Griffins the secret, and they get to the Woodies just as Brian is given his award.|3x2
+- Stewie goes on a children's talk show to control the minds of the audience.|3x2
+= 3x2|Brian crashes with Jasper
+= 3x2|Just in time for the prize
+= 3x2|Why Stewie wants to be on television
+# san-francisco|San Francisco|Out of town|California|4x29
+> Stewie found his father on a cable car. It was Stewie.
+- Stewie and Brian drive across the country to find a man who has Stewie's face.|4x29
+- Stewie corners him on a cable car. He is Stewie himself, on a visit from 30 years in the future.|4x29
+- A flight to San Francisco with the guys on board is hijacked, and Quagmire is the pilot.|15x10
+= 4x29|The man on the cable car
+# aspen|Aspen|Out of town|Colorado|5x9
+> The skiing is lovely. The prize is a stuffed bear.
+- Brian sells Rupert at a yard sale by accident, and he and Stewie follow the buyer here by truck and helicopter.|5x9
+- Stewie loses a ski race for the bear, so he grabs him and runs.|5x9
+= 5x9|One dollar solves the case
+# last-blockbuster|The last Blockbuster|Shop|Oregon|21x2
+> Be kind, rewind, and bring $32,419.
+- Peter drives the family here to bring back a movie night like the ones he had with his father.|21x2
+- The late fee on his copy of "Ladyhawke" has reached $32,419.|21x2
+- Armed employees chase the Griffins in a van with the plate "PLSRWND."|21x2
+- One employee offers Peter his screenplay to read. Peter asks to be shot.|21x2
+= 21x2|A $32,419 late fee
+= 21x2|License plate on the employees' van
+= 21x2|Shoot us instead
+# niagara-falls|Niagara Falls|Out of town|New York and Canada|13x14
+> Three friends in the water, and one on the shore who remembers why he liked his job.
+- Joe quits the police and leads the guys on a wild road trip that ends here.|13x14
+- He tricks Peter into opening the door of the aerial tram so that he can jump, and the guys fall in the water.|13x14
+- Joe races along the bank in his wheelchair and lets his friends climb up his legs to safety.|13x14
+= 13x14|Joe saves all three
+= 13x14|An enclosed aero car
+# grand-canyon|The Grand Canyon|Out of town|Arizona|7x4
+> A lovely family trip, minus one family member.
+- The Griffins set off for the canyon and leave Stewie at home by mistake.|7x4
+- Peter gives Lois John Candy's hurt speech from "Planes, Trains and Automobiles" when she scolds him.|7x4
+= 7x4|Peter borrows John Candy's speech
+# mount-rushmore|Mount Rushmore|Out of town|South Dakota|4x1
+> Four presidents, two Griffins, and one angry movie star.
+- Peter and Lois steal Mel Gibson's movie, and the chase ends on the monument.|4x1
+- The whole ending is borrowed from "North by Northwest."|4x1
+= 14x18|Mount Rushmore scam
+# west-ranch|Wild West's dude ranch|Fun|Location unknown|20x19
+> Saddle up. Watch out for the bear, and for the mayor's father.
+- Mayor Wild West brings the worn-out guys here to toughen them up, and they face a bear.|20x19
+- Peter tries to catch the bear with a kiosk that gives tax advice.|20x19
+- Peter wonders whether "ranch dressing" means that he needs special clothes.|20x19
+= 20x19|Bear bait
+= 20x19|Peter's ranch dressing question
+= 20x19|Cleveland forgets he has met a horse
 `;
