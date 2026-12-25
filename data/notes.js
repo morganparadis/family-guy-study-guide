@@ -15687,4 +15687,69 @@ const NOTES_RAW = String.raw`
 22|12|R|Movies|Star Wars: The Force Awakens|The spy spoof ends with Peter's agent swinging Kylo Ren's lightsaber on a rooftop.
 22|12|R|Movies|Die Hard|Carter, as the police chief, wakes Cleveland in the middle of the night to talk about this movie.
 22|12|R|Places|Las Vegas|Blofella plans to blow up the city because it is the only way out of a bad timeshare.
+20|6|L|Small facts|Caught by the doorbell|Peter's secret meals are not very secret. He eats a plate of Bonnie's pasta in full view of a Ring doorbell camera.
+20|6|L|Small facts|Joe nearly walks in on dinner|One of Peter's secret visits has to stop when Joe gets home early.
+20|6|R|Movies|Philadelphia|Stewie's time as a doomed, misunderstood patient plays like a spoof of this drama, which the Griffins went to see in the pilot.
+19|9|R|Music|The First Noel|The title respells this carol to say that Christmas has "No L." The missing L is Lois.
+19|9|L|Callbacks across seasons|Cabo is a handy holiday excuse|Lois claims to be with a cousin in Cabo San Lucas for Christmas. In "Gift of the White Guy," it is Bonnie who spends the holidays there, with a shirtless "nephew."
+19|9|L|Behind the scenes|One of the season's bigger nights|About 1.84 million people watched on December 13, 2020. Only two other season 19 episodes did better.
+23|0|R|Movies|Single White Female|Showrunner Alec Sulkin compared Rupert to the jealous roommate in this thriller. If the bear cannot have Stewie to himself, then nobody can.
+23|0|L|Behind the scenes|How they got Derek Jacobi|The show had an in with Derek Jacobi. Gary Janetti, a longtime Family Guy writer, had worked with the actor on the British sitcom "Vicious."
+23|0|L|Behind the scenes|Glen Powell brought a dog|Glen Powell dropped in at the show's office without warning, dog in tow, and took a look at the recording booth.
+18|9|L|Small facts|Why Meg dreads Christmas|Meg is not looking forward to the holiday at first. It only reminds her how lonely she is.
+18|9|L|Small facts|Meg and "beard boy"|Meg is still asleep at 2:00 in the afternoon when Lois wakes her up. She says that she has met somebody, and she calls him "beard boy."
+18|9|L|Behind the scenes|Connors's surprise run|Jimmy Connors was 39 in the old match shown here, and went on to reach the semifinals of that 1991 US Open.
+23|12|L|Behind the scenes|A Mother's Day fight|This story about Lois losing her friends to her son first aired on May 11, 2025, which was Mother's Day.
+23|12|L|Small facts|The bark that ruined the rice|Brian barks to warn the street about coyotes. It startles Quagmire into wrecking his own rice sculpture, and that is what the police complaint is about.
+23|12|L|Small facts|Where the second collar came from|The shock collar that Brian puts on Quagmire is stolen. He takes it from Joe's police car.
+23|14|L|Behind the scenes|The move to Thursdays|Fox moved the show from Sunday nights to Thursdays on May 29, 2025, and this was the first episode in the new spot.
+23|14|R|Movies|Cool Hand Luke|Lois takes Luke's place in the name of this Paul Newman prison film.
+23|14|L|Callbacks across seasons|Peter had this title first|Season 10's "Cool Hand Peter" made the same movie pun. That one fit better, since the guys really did land in a prison.
+3|21|L|Small facts|Your hosts for the evening|Brian and Stewie introduce the three stories, which come from viewers' ideas and do not count as part of the show's history.
+3|21|L|Callbacks across seasons|A tune borrowed from Communists|The music for Peter's happy skip through a shopping spree was first heard in "Dammit Janet," in the cutaway about TV Communists.
+13|17|L|Small facts|What Quagfest is for|Quagmire holds Quagfest to celebrate conquest number 1,000, who turns out to be a largemouth bass.
+13|17|L|Behind the scenes|Neeson really could box|Peter picked a bad target. Liam Neeson started boxing lessons at age nine and won several regional titles before quitting at 17.
+13|17|L|Small facts|Stewie tries the truth|All of Stewie's schemes against Landon fail. He finally breaks down and tells Lois that he is jealous, and she says that he will always be her baby.
+15|3|L|Behind the scenes|The season's second-biggest crowd|About 3.68 million people watched on October 16, 2016. Only "Passenger Fatty-Seven" drew more in season 15.
+15|3|L|Behind the scenes|Two parts, no names|Kelen Coleman has two small parts here, and neither character has a name. One is listed only as "Woman #3."
+16|19|L|Behind the scenes|An odd choice for Mother's Day|This aired on May 13, 2018, which was Mother's Day. The parent who comes to the rescue is Ida, whom Quagmire grew up calling Dad.
+16|19|L|Behind the scenes|The co-pilot nobody credited|Pej Vahdat, who was Arastoo on "Bones," voices a co-pilot here but is not named in the credits.
+16|19|L|Callbacks across seasons|The show has fed a mogwai, too|This is not the first "Gremlins" joke. In "The Tan Aquatic with Steve Zissou," Peter breaks the rule about feeding one after midnight.
+17|15|R|Music|No Diggity|The title turns Blackstreet's number one hit from 1996 into a joke about Quagmire's catchphrase.
+17|15|L|Behind the scenes|Another long-lost daughter|Mandy Moore had played a daughter who finds her real family before. Moore was the voice of Rapunzel in Disney's "Tangled."
+20|7|L|Small facts|The wrong tool for a toilet|Peter is not playing ball when the flood starts. He is trying to unclog a toilet with his pitching machine.
+20|7|L|Small facts|Three states away|The nanny's funeral is three states away, which gives Lois and Carter plenty of time together in the car.
+20|7|L|Small facts|One airport ride, one lake|Carter gets Lois's new pond built by calling in a favor from somebody whom he once picked up at the Los Angeles airport.
+2|15|L|Callbacks across seasons|Was Brad really Fred Savage?|Camryn Manheim voices Brad here. In "Fox-y Lady," Fred Savage confesses that Camryn Manheim was one of his disguises.
+2|15|L|Behind the scenes|An Oscar nominee at daycare|Haley Joel Osment plays a boy named Leonard. Osment had just been up for an Academy Award that spring for "The Sixth Sense."
+2|15|L|Behind the scenes|The first Osment in Quahog|Haley Joel Osment got here before his sister did. Emily Osment has had many parts since then, including Meg's friend Ruth.
+7|10|L|Small facts|The guys play the ducks|Peter does not hire real actors for "Handi-Quacks." Cleveland, Quagmire, and Joe do the voices.
+7|10|L|Small facts|Peter turns down everything he wanted|The Fox boss offers Peter full control of "Handi-Quacks" after the fight over the nose. Peter is still insulted, says no, and regrets it at once.
+7|10|L|Callbacks across seasons|One disguise had been here before|Fred Savage's list of false identities includes Camryn Manheim, who had already been on the show as Brad in "Dammit Janet."
+10|10|L|Behind the scenes|Back after four weeks|The show took four weeks off for the holidays. "Grumpy Old Man" aired on December 11, 2011, and this one followed on January 8, 2012.
+10|10|L|Callbacks across seasons|Quagmire finds a line|Quagmire goes after Peter's daughter here. Ten years later, in "The Lois Quagmire," he will not make a move on Peter's wife because he would never do that to Peter.
+10|10|L|Callbacks across seasons|Meg still takes his help|There are no hard feelings later on. In "Dr. C and the Women," Quagmire is the one who gets Meg a job at the airport.
+15|12|L|Behind the scenes|Another night against the Grammys|The season's smallest audience had a reason. The Grammy Awards were on that same night, just as they were for "Friends of Peter G."
+15|12|L|Behind the scenes|Stella's actress knows the subject|Marlee Matlin, who plays Stella, has been deaf since childhood, which suits an episode in which Peter loses his hearing.
+15|12|L|Callbacks across seasons|Two Chili Peppers|Flea plays himself here. In "Peter, Peter, Pumpkin Cheater," Meg mistakes Rupert for Flea's bandmate Anthony Kiedis.
+15|14|L|Behind the scenes|Helene Yorke is Sandra|Helene Yorke voices Sandra. The actress had already been a waitress in "High School English" and came back in the very next episode.
+15|14|L|Callbacks across seasons|Quagmire gets good at apps|Tinder has to be explained to Quagmire here. By "Tall Stewie," he uses a dating app with his own filter and helps Peter test one.
+16|9|L|Behind the scenes|Bruce Wayne works at the brewery|David Mazouz voices one of Peter's coworkers. Mazouz was playing young Bruce Wayne on "Gotham," also on Fox, at the time.
+16|9|L|Behind the scenes|Angela's voice, a year later|Carrie Fisher died on December 27, 2016. This episode aired on December 10, 2017, almost a year later.
+18|16|L|Behind the scenes|Zach Braff raised more|The real campaign behind this story was for Zach Braff's film "Wish I Was Here." It took in about $3.1 million in 2013, roughly twice what Brian, Stewie, and Chris get.
+18|16|L|Behind the scenes|A king comes down in the world|Khary Payton voices a father here. Two episodes earlier, in "The Movement," Payton was a king.
+18|20|L|Behind the scenes|The principal was a lawyer first|Gary Cole, the voice of Principal Shepherd, also starred as the cartoon lawyer in "Harvey Birdman, Attorney at Law."
+18|20|L|Behind the scenes|Four months until the next one|Season 18 ended here on May 17, 2020. The next new episode, "Stewie's First Word," arrived on September 27.
+20|12|L|Small facts|What killed Georgie|The pizza man has a heart attack while he is sitting on the Griffins' toilet.
+20|12|L|Small facts|Lois wanted to say no|Lois admits that she was waiting for Quagmire to make a move. She was looking forward to turning him down.
+25|0b|L|Callbacks across seasons|Peter has worn the suit before|Peter was already a mall Santa in "How the Griffin Stole Christmas" and "Christmas Is Coming." This time, he does not get the job.
+25|0b|L|Small facts|It starts with a flyer|Peter and the guys see a flyer about Santa auditions for the Quahog Christmas Festival, and they decide to try out.
+25|0b|L|Hidden details|The new Santa works at the library|Elle Hitler, who ends up with the Santa job, is Quahog's librarian. Alex Borstein, who plays Lois, does her voice as well.
+23|15|L|Behind the scenes|A very small crowd|About 460,000 people watched on June 5, 2025. Only "Row v. Wade" had a smaller audience in season 23.
+23|15|L|Small facts|An argument over the ocean|Commander Bensinger flies over the wreck in a helicopter and argues with Lois about her weight while she is being rescued.
+23|15|L|Behind the scenes|The commander used to be a gargoyle|Keith David, the voice of Commander Bensinger, was also Goliath, the leader of the stone heroes in the cartoon "Gargoyles."
+23|8|L|Small facts|Peter bets on the stars|While his friends buy scratch tickets, Peter spends his money on a horoscope scroll.
+23|8|L|Behind the scenes|Six weeks, two scripts|Writer Steve Callaghan was back six weeks later with "The Fat Lotus."
+18|8|L|Small facts|The wrong crime|The plan is to be caught stealing packages from doorsteps. Peter is arrested for getting much too friendly with a neighbor's garden gnome instead.
+18|8|L|Small facts|Definitely not cops|Joe joins a prison gang whose members describe themselves as "definitely not cops."
 `;
