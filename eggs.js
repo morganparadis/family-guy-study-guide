@@ -58,8 +58,9 @@ const startEggs = ({ $, esc, calm, tube, cutHref, epHref, byCode, gags, people, 
     recall(); const first = !found.has(id), e = EGGS[id]; if (id !== 'window') page.classList.remove('egg-night'); const r = e.run() || {}; found.add(id); try { localStorage.setItem(EGG_KEY, JSON.stringify([...found])); } catch { /* the secrets still work */ }
     count(); const n = ids.filter(i => found.has(i)).length;
     say.innerHTML = `<p class="code">${first ? `Secret ${n} of ${ids.length}` : 'Secret'}</p><h2>${esc(e.name)}</h2><p>${esc(r.text)}</p>${r.film ? tube(r.film) : ''}<div class="row">${r.href ? `<a class="btn" href="${r.href}">${esc(r.link)}</a>` : ''}<button class="lk" data-egg="hush">Close</button></div>${first && n === ids.length ? '<p><b>That is all of them. Go outside.</b></p>' : ''}`;
-    say.hidden = false;
+    say.hidden = false; shown = Date.now();
   };
+  let shown = 0; addEventListener('hashchange', () => { if (!say.hidden && Date.now() - shown > 1500 && matchMedia('(max-width:760px)').matches) hush(); }); // on a phone the card covers half the screen, so it does not follow to the next page
   let from = null; say.addEventListener('focusin', e => { if (!say.contains(e.relatedTarget)) from = e.relatedTarget; });
   const hush = () => { if (say.contains(document.activeElement)) (from?.offsetParent ? from : $('main')).focus({ preventScroll: true }); from = null; say.hidden = true; say.innerHTML = ''; page.classList.remove('egg-night'); }; // closing the card also turns the lights back on
   say.addEventListener('click', e => { if (e.target.closest('a,[data-egg="hush"]')) setTimeout(hush); });

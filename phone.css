@@ -45,7 +45,7 @@ main{min-height:100vh;min-height:100svh}
 @media(max-height:560px){#v-town .tm-city{height:max(240px,calc(100vh - 100px));height:max(240px,calc(100svh - 100px));width:calc(100% - 56px)}}
 @media(max-width:760px){#v-town .tm-skip{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*max(4vw,16px));padding:4px max(4vw,16px)}#v-town .tm-skip .btn{flex:none}}
 /* the first screen of a page belongs to its picture, map, search box, or first card */
-.brief>button{display:none}
+.brief>button,.who-mug{display:none}
 @media(max-width:760px){
   /* two lines of an introduction show, and "More" opens the rest (see brief in app.js) */
   .brief{position:relative;line-height:24px;max-height:48px;overflow:hidden}.brief:has(a:focus-visible){max-height:none}.top:has(>.brief)>.tl-note{display:none}
@@ -60,3 +60,22 @@ main{min-height:100vh;min-height:100svh}
   .picker{flex-wrap:nowrap;margin:12px 0}.picker label{flex:1;min-width:0}.picker select{width:100%}.picker .btn{flex:none;padding-inline:12px}#seen{margin-bottom:14px}
   .daily{display:flex;overflow-x:auto;margin-inline:calc(-1*max(4vw,16px));padding:4px max(4vw,16px)}.daily li{flex:0 0 172px;flex-direction:column;align-items:flex-start;gap:4px;padding:10px 12px}
 }
+/* a game or quiz on a phone (see board in app.js): the question and its answers fit one screen, and the main button stays at the bottom of it */
+@media(max-width:760px){
+  .stage.live{display:flex;flex-direction:column;gap:10px;padding-top:10px;padding-bottom:24px;--brief:var(--bg)}.stage.live>*{flex:none}
+  .live>.card{padding:14px;gap:10px;min-height:0;justify-content:flex-start}.live .ans{gap:8px}.live .ans button{min-height:48px;padding:8px 14px}.live>.bar{height:12px;border-width:2px}
+  .live>.row:has(>.btn.go:is([data-check],[data-next],[data-more],[data-on],[data-fake],#next,#flip,#got)){position:sticky;bottom:0;z-index:4;background:var(--brief);padding:8px 0}
+  :is(#v-trivia,#v-cards) .stage.live{--brief:var(--sun)}
+  #v-who .top{display:flow-root}#v-who .who-mug{display:block;float:right;width:116px;height:116px;margin:0 0 6px 14px}.who-mug .face{width:100%;height:100%;border:4px solid var(--k);box-sizing:border-box}
+  .live .lens{width:min(230px,29vh);width:min(230px,29svh)}
+  .live .so-say,.live .so-left{line-height:1.4;min-height:1.4em}.live .or-list{gap:6px}.live .or-list:not(.told) li{padding:4px 6px}.live .or-move{gap:0}.live .pl-ep{gap:10px}.live .pl-ep .face,.live .pl-ep>img{align-self:center}
+  .via p,p.via,.via a,.sg small,.cat-ep small,.pop h2 small,.top figcaption{font-size:16px}
+  .live>.spread{gap:0 12px}.live>.so-do{gap:8px}.live>.so-do .btn{flex:1 1 auto;padding-inline:6px}.live .wg-shot img{aspect-ratio:21/9}
+  .live .five{gap:6px}.live .five li{padding-block:6px}.live .five .shut{padding-block:3px}.live .guess{gap:8px}
+  .live .wg-board:not(.card){gap:10px}.live .wg-parts{gap:6px}.live .wg-role{padding:4px 10px}.live .wg-parts em{padding:3px 10px}.live .wg-parts button{min-height:0}.live .wg-real{gap:8px}.live .wg-real li{padding:7px 10px;gap:6px}
+}
+@media(max-width:560px) and (max-height:720px){.live .so-cards button{min-height:94px}.live .so-cards .face{height:46px}}
+/* the bar game: once a round is on, the booth is shorter, so the question and its answers fit under it */
+@media(max-width:560px){html[data-room=clam] #v-play:has(.mugs-row){--view:calc(var(--w)*.238)}
+  .on-table:has(.mugs-row){gap:8px;padding-top:12px}.on-table:has(.mugs-row) .mugs-row .pint{width:38px;height:40px}.mugs-row~.placemat{padding:20px 18px;gap:10px}
+  .mugs-row~.placemat .ans{gap:8px}.mugs-row~.placemat .ans button{min-height:48px;padding:8px 14px}.mugs-row~.placemat .across{gap:6px}.mugs-row~.placemat .across li{padding:2px 6px}}
