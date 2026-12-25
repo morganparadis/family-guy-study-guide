@@ -14565,4 +14565,116 @@ const NOTES_RAW = String.raw`
 10|6|L|Small facts|Kevin's memory saves him|Joe is ready to arrest his own son for deserting. Kevin gets out of it by reminding Joe of a time when he bent the rules himself.
 10|6|L|Small facts|Ida sides with duty|Kevin's speech against the war does not win over Ida. She tells him that disliking a war is no excuse for walking away from his post.
 10|6|L|Small facts|The truth comes out over football|Joe catches his son in a lie after dinner, while he and Mayor West are choosing sides for a football game.
+24|0b|R|TV|Lifetime|The special's stacked-up title names this network right beside Hallmark, since both are known for cozy holiday movies.
+24|0b|R|Brands & games|Hulu|The long title makes room for the streaming service that the holiday special was made for.
+24|0b|R|Brands & games|Disney|The title begins with this company, which owns Hulu, and then piles one possessive name on top of another.
+24|0b|R|People|Lainey Wilson|The country singer voices a street performer whose song opens the story while Lois hurries through the big city.
+24|0b|R|People|Andie MacDowell|A wise mentor who looks like this holiday movie regular tells Lois to fight for love. Somebody else does the voice.
+24|0b|R|Movies|Taxi|Carter cannot bring himself to end a phone call, and the chat drifts all the way to this 2004 comedy.
+24|0b|R|People|Jimmy Fallon|He comes up as one of the stars of "Taxi" during the phone call that Carter cannot seem to finish.
+24|0b|R|People|Queen Latifah|She is the other star of "Taxi" to come up while Carter keeps failing to hang up the phone.
+24|0b|R|People|Stephen Hawking|After her fall in the snow, Lois talks through a recorded voice much like the one this physicist used.
+24|0b|R|History & news|Americans with Disabilities Act|Peter backs out of life with an injured Lois by saying that Townsville does not meet this law's access rules.
+24|0b|R|History & news|COVID-19 pandemic|Peter's character may well be sick with the virus, and the joke is how firmly he denies it.
+12|14|R|Movies|Meatballs|Peter wheels out an old VCR to share this 1979 summer camp comedy with Chris, who is not impressed.
+23|1|R|Places|San Diego|The Top Gun spoof opens in this California city in 1969, with Maverick and Goose hoping to do well at flight school.
+12|7|R|TV|The Muppet Show|In a cutaway, Kermit the Frog tells Miss Piggy that their little one, Kermie Jr., does not seem well.
+12|7|R|Brands & games|Pop-Tarts|Peter and Quagmire put their best harmonies into a song about spreading butter on this toaster pastry.
+12|7|R|Brands & games|Romano's Macaroni Grill|A joke about the singing duo brings up the person who sings "Happy Birthday" at this restaurant chain.
+14|4|R|People|David Sedaris|Lois has this humorist's new book, and its title describes exactly what Peter and the guys have been hiding.
+14|4|R|Movies|The Blob|Peter mentions that he just saw this monster movie, then frightens himself with the thought of the Blob turning up.
+14|4|R|People|John Goodman|He is the star of "Cereal Killer," the horror movie that the guys make out of their night at the asylum.
+14|4|R|History & news|Ku Klux Klan|The caretaker whom the guys killed and buried turns out to have been a leader of this hate group.
+12|3|R|Brands & games|Apple Store|Quagmire takes his broken laptop here for repair, and that is where he meets Sonja.
+24|7|R|Movies|Scent of a Woman|The title comes from this 1992 drama, but here it points to Brian's knack for smelling illness on people.
+24|7|R|Sports|Toronto Raptors|Meg's birthday sleepover has this basketball team as its theme, which is an odd pick for a Rhode Island teen.
+24|7|R|People|Guy Fieri|Chaz Inferno, the loud restaurant owner Brian takes Meg to see, is a spoof of this TV food star.
+24|7|R|Brands & games|Dairy Queen|Upset about how many men Lois dated before him, Peter runs off to Florida and cheers up at this ice cream chain.
+24|9|R|Movies|Scarface|The title plays on Tony Montana, and Brian attacks Cleveland's house with a cigar, a big gun, and a Cuban accent.
+24|9|R|History & news|COVID-19 pandemic|To get out of going to work, Peter claimed to have caught the virus five times in a single month.
+24|9|R|Places|Cuba|Brian believes that elephants live in this country, and Carmen tells him that he must be thinking of Africa.
+24|9|R|People|Carlos Alazraqui|This actor, once the voice of Mr. Weed, speaks for Brian while he is stuck with a Cuban accent.
+24|11|R|People|Sydney Sweeney|She voices a model named Sydney who only has eyes for Stewie after he makes himself tall.
+24|11|R|People|Alana Haim|The musician and actor voices Odette, the second model who dates Brian and Stewie on their stilts.
+23|4|R|Brands & games|Cheerios|A spoonful of this cereal misses Stewie's mouth and hits him in the cheek, and the pieces come to life.
+18|18|R|Brands & games|Fortnite|While telling the Griffins about a deadly car wreck, Joe slips in that he leveled up in this game.
+18|18|R|Brands & games|Kool-Aid Man|Meg's memories include the giant pitcher crashing through a courtroom wall back in the very first episode.
+18|18|R|Music|Conway Twitty|Peter's habit of cutting away to this country singer is one of the family moments that Meg looks back on.
+18|18|R|Music|Shipoopi|Meg looks back on the time Peter led a whole football stadium in this number from "The Music Man."
+18|18|R|Music|Daughtry|Lois is still a proud fan of this rock band, going by her Instagram name, @DaughtryMom.
+21|15|R|History & news|Emmy Awards|Peter gets only black coffee and toast at Bob's restaurant, because he has none of these trophies to show.
+21|15|R|TV|House Hunters|A cutaway imagines an Australian edition of the real estate show.
+9|13|R|History & news|Columbine High School massacre|One of Peter's failed teenage looks is a trench coat outfit that alludes to this 1999 tragedy.
+7|9|R|Music|Dust in the Wind|This Kansas song plays as Peter wanders around town, worrying about spending a day with O.J. Simpson.
+7|9|R|People|Nick Jonas|Peter is too wrapped up in a magazine about this singer to hear Brian say that Stewie is stuck on the roof.
+7|9|R|People|Robin Williams|Stewie, stuck on the roof in a storm, starts to complain about this comedian, and Brian walks off in the middle.
+12|2|R|People|Patrick Stewart|He narrates the ending, which reveals that Chip floated off and found a job on a sitcom.
+12|2|R|Brands & games|Toyota Prius|Chip gets on Brian's good side by saying nice things about the car he is so smug about driving.
+12|2|R|TV|Quantum Leap|A cutaway called "Quantum Creep" spoofs this time travel drama, with its hero Sam behaving very badly.
+10|23|R|Movies|Wilhelm scream|A cowboy who tumbles off a wagon during the chicken fight lets out this famous stock sound effect.
+23|13|R|Places|Bermuda|The Griffins and Quagmire spend their vacation at a fancy resort on this island, and not every guest goes home.
+23|13|R|Places|Sicily|Brian and Stewie plan to go to the White Lotus here next, which is where that show set its second season.
+14|15|R|Movies|A113|Lois's driver's license in Stewie's dream has this code, which animators have hidden in films for decades.
+14|15|R|Places|Block Island|Lois tells Peter that he can hold it, because he managed to on the ferry to this Rhode Island getaway.
+10|17|R|Books & stage|John Milton|Quagmire is teaching Brian to shake with both paws when Brian tries to quote this poet and gets shut down.
+10|17|R|Movies|Reindeer Games|Joe and Quagmire argue about whether to watch this Ben Affleck heist thriller or a French drama.
+10|17|R|Movies|La Vie en Rose|This film about singer Edith Piaf is the other choice when Joe and Quagmire cannot agree on a movie.
+10|17|R|Brands & games|Laser tag|Peter breaks his promise of a family Sunday to play this with the guys, and he comes home with the top score.
+10|17|R|History & news|Bird flu|Peter says his laser tag win means the Griffins will no longer be known only for bringing this to Quahog.
+11|4|R|History & news|Hindenburg disaster|The burning airship is one of the stops when Brian uses the time machine to impress his dates.
+11|4|R|History & news|Racial segregation in the United States|Brian takes one of his time travel dates to this unjust era of American history.
+11|4|R|Movies|Ferris Bueller's Day Off|Brian tries to roll back the time machine's year counter, much like the friends in this film try with a Ferrari.
+11|4|R|People|Lacey Chabert|As time runs backward, Meg briefly sounds the way she did in season 1, with her first actor back for the line.
+11|21|R|Brands & games|Ferrari|The luckier Brian and Stewie spend some of their casino winnings on one of these sports cars and then crash it.
+11|21|R|Brands & games|Ed Hardy|The lucky pair's new sports car plows into a crowd outside this clothing brand's store.
+11|21|R|Brands & games|Cheerios|The bag that is supposed to be full of cash turns out to hold only this cereal and some coloring books.
+11|21|R|Places|Las Vegas|A teleporter mishap sends two sets of Brian and Stewie here, and only one of them has any luck.
+23|15|R|People|Keith David|The deep-voiced actor plays Commander Bensinger, who runs the program that hopes to send Meg to Mars.
+16|10|R|Music|We Didn't Start the Fire|The closing number, "We Didn't Write an Ending," is set to this rapid-fire hit and sung by Billy Joel himself.
+16|10|R|People|Amanda Seyfried|She voices Ellie, the show dog who has Brian entering a contest just to win her over.
+16|10|R|History & news|September 11 attacks|Brian and Stewie joke about having been booked on one of the flights, a nod to MacFarlane's real missed plane.
+12|9|R|Brands & games|Viagra|Dr. Hartman gives Peter this pill when being out of work hurts his confidence, and it does not help.
+12|9|R|Brands & games|Cialis|This is the other pill that Dr. Hartman tries on Peter, with no better luck than the first one.
+13|10|R|People|Allison Janney|She voices Crystal, Quagmire's mother, who has traded her wild past for religion.
+10|14|R|Books & stage|Aquaman|Quagmire dresses up as this undersea hero as part of the plan to bring Billy and his wife back together.
+10|14|R|Movies|The Little Mermaid|Joe plays King Triton from this movie when the guys help Billy the dolphin patch up his marriage.
+10|14|R|People|Ricky Gervais|He voices Billy Finn, the joking dolphin who moves in with the Griffins and soon wears out his welcome.
+8|18|R|Brands & games|Marriott|Ida stays at this hotel after a hard talk with Quagmire, and Brian happens to stop in for a drink.
+12|20|R|People|Seth MacFarlane|The guys tease Cleveland about the time this creator stopped voicing the talking bear on his spinoff.
+12|20|R|Movies|Ted|A joke about the bear from Cleveland's show notes that the same idea worked out fine as a movie.
+12|20|R|People|Dan Aykroyd|He is one of the past residents blamed for the awful state of Cleveland's old house.
+12|20|R|People|Chevy Chase|He once shared Cleveland's house with Dan Aykroyd, and the mess they left behind is now the Browns' problem.
+12|20|R|People|Ryan Reynolds|This actor also lived in Cleveland's house for a while and gets part of the blame for wrecking it.
+12|20|R|Brands & games|Lids|Brian shows how open-minded he thinks he is by fist-bumping people at this hat store.
+12|6|R|History & news|Jamestown|Stewie once gave guns to the Native Americans here, so he and Brian go back in time to undo it.
+12|6|R|Brands & games|Saturn|The episode pokes fun at people who drive this car brand, which General Motors had already shut down.
+12|6|R|People|Tony Sirico|One of the stars of "The Sopranos" voices Vinny, the dog the Griffins adopt after losing Brian.
+24|10|R|People|John Wilkes Booth|Kitt and Dog Holloway had to let him go from their improv group after what he did at the theater.
+24|10|R|History & news|Assassination of Abraham Lincoln|Killing a president turns out to be the one thing an Old West improv group will not put up with.
+24|10|R|Movies|Django Unchained|Cleveland rides with Quiet Burp's gang under the name Django Unclaimed.
+24|10|R|History & news|American Civil War|Vivienne got rich by selling dull bone saws to the army, and Burp avoided picking a side in the fighting.
+24|10|R|TV|Yellowstone|Brian and Stewie's stage act flops because the frontier crowd would sooner have this modern ranch drama.
+24|10|R|Books & stage|Richard III|Brian and Stewie put on their own version of this Shakespeare play for the locals, who do not care for it.
+24|10|R|People|James Garfield|Stewie wins back a bored crowd by playing this president as somebody who is crazy about lasagna.
+10|21|R|Brands & games|Just For Men|A cutaway called "Just for Eagles" plays like an ad for this hair dye, except that the customers are bald eagles.
+21|20|R|Movies|Beauty and the Beast|The episode opens with Meg in Russia performing her own tribute to this Disney fairy tale.
+21|20|R|Brands & games|Twitter|Meg gets rid of Ivan by making it look as if he used this site to criticize Vladimir Putin.
+21|20|R|Brands & games|Toastmasters|Chris drops in on this public speaking club while he looks for a group to join.
+14|11|R|Brands & games|Denny's|A fried egg in a cutaway is horrified to find out that it has ended up at this diner chain.
+21|7|R|Books & stage|Madeline|Lost in Paris, Stewie wanders into the world of this picture book girl created by Ludwig Bemelmans.
+21|7|R|Brands & games|Instagram|Lois wants a vacation photo good enough to beat Bonnie's record for likes on this app.
+21|7|R|TV|Looney Tunes|Peter's nicest shirt is denim, with cheap copies of these cartoon characters peeking out of the pocket.
+21|7|R|Music|Cleveland Rocks|Cleveland goes by "ClevelandBrownRocks" online, a play on this song about the Ohio city.
+21|7|R|Places|Paris|Stewie hides in Quagmire's suitcase during a game of hide-and-seek and ends up in this city by accident.
+23|7|R|Sports|Olympic Games|Peter is surprised that Meg is athletic, so she has to remind him that she competed in these.
+12|16|R|Music|Whip It|Peter cracks Quagmire's bullwhip at the crowd during a Devo concert, with this song playing.
+12|16|R|Movies|An Officer and a Gentleman|Joe puts on a naval cap, and his nurse Elton carries him away as in this romance's last scene.
+12|16|R|Movies|The Outlaw Josey Wales|A blood brother scene in this Western gives Stewie the idea to try the same thing with Brian.
+12|16|R|Brands & games|Facebook|To get back at Brian, Chris and Stewie break into his page on this site and post on it.
+12|16|R|History & news|Space Shuttle Challenger disaster|Peter lists this among the big events he watched from his favorite booth at the Clam.
+12|16|R|History & news|September 11 attacks|This is another dark day that Peter says he lived through in the booth he does not want to lose.
+12|16|R|People|Barack Obama|Peter saw this president win his election from the booth at the Clam, one more reason he wants it back.
+12|16|R|TV|He-Man and the Masters of the Universe|Peter thinks about opening Quagmire's package in case there are action figures from this cartoon inside.
+12|16|R|Books & stage|Fiddler on the Roof|It comes out in passing that Joe is in a production of this musical, and nobody shows any interest.
+19|15|R|Brands & games|Amazon Alexa|Lois starts her day with news and celebrity birthdays from this voice assistant.
 `;

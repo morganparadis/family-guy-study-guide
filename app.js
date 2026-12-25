@@ -30,10 +30,10 @@ const link = ep => ep.wiki || ep.s < 11 ? 'https://en.wikipedia.org/wiki/' + enc
 const cast = CAST.map(([name, file, roles, note, by, lic, licUrl, page]) => ({ id: 'c:' + name, name, img: `photos/${file}.jpg`, roles, note, by, lic, licUrl, page }));
 const day = d => new Date(d + 'T12:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 
-// ---- saved progress (this browser only) ----
+// ---- saved progress (this browser, and account.js for people who sign in) ----
 const KEY = 'fg-study-v1';
 const store = Object.assign({ box: {}, best: {}, deck: 'all', level: '2', len: '10', range: '', card: null, quiz: null }, (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } })());
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch {} };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch {} window.fgAccount?.touch(); };
 
 // ---- flashcards: five boxes, missed cards go back to box 0 ----
 const deckOf = { all: () => [...cards.values()], refs: () => [...cards.values()].filter(c => c.id[0] === 'r'), facts: () => [...cards.values()].filter(c => c.id[0] === 'f'), cast: () => [...cards.values()].filter(c => c.id[0] === 'c') };
@@ -719,6 +719,9 @@ const route = () => {
   const name = view === 'ep' ? byCode(rest || '')?.title : view === 'cut' ? byCode(rest || '')?.cuts.find(c => cutSlug(c.title) === sub)?.title : view === 'who' ? person.get(rest)?.name : (view === 'story' && ARCS.find(a => a.id === rest)?.name) || (view === 'town' && (TOWN.by.get(rest) || TOWN.AWAY.find(a => a.slug === rest))?.name) || (view === 'catalog' && CAT.by.get(rest)?.name) || NAMES[view];
   document.title = name ? name + ' - Family Guy Study Guide' : 'Family Guy Clips, Lore, References, and Cutaways | Family Guy Study Guide'; scrollTo(0, 0); PLAY.visit(view, rest, sub);
 };
+// progress that arrives from another device, or from another tab on this one
+const adopt = s => { for (const k of ['box', 'best', 'seen', 'caught', 'asked', 'askedN', 'board', 'nick']) if (s[k] !== undefined) store[k] = s[k]; else if (k === 'nick') delete store.nick; else store[k] = k === 'askedN' ? 0 : k === 'board' ? [] : {}; PLAY.adopt(s.play || {}); if ((view === 'play' && !PLAY.busy()) || view === 'explore') route(); };
+addEventListener('storage', e => { if (e.key === KEY && e.newValue) try { adopt(JSON.parse(e.newValue)); } catch { /* keep what this tab has */ } });
 history.scrollRestoration = 'manual'; // every page opens at its top
 addEventListener('hashchange', route);
 addEventListener('keydown', e => {
@@ -728,5 +731,5 @@ addEventListener('keydown', e => {
     else if (flipped && (e.key === '1' || e.key === '2')) grade(e.key === '2');
   } else if (view === 'trivia' && store.quiz && store.quiz.i < store.quiz.qs.length && /^[1-4]$/.test(e.key)) answer(+e.key - 1);
 });
-tune(); route(); startEggs({ $, esc, calm, tube, cutHref, epHref, byCode, gags, people, niche, lore, pickSome, cuts, videos: VIDEOS });
+tune(); route(); window.fgAccount?.start(d => { if (d.fake) Object.assign(fakeRec, d.fake); adopt(d.s || {}); }); startEggs({ $, esc, calm, tube, cutHref, epHref, byCode, gags, people, niche, lore, pickSome, cuts, videos: VIDEOS });
 }

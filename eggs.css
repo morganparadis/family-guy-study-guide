@@ -24,6 +24,13 @@
 .egg-scratch main{animation:eggscratch .15s 10}@keyframes eggscratch{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .egg-breathe main{animation:eggbreathe 2.1s ease-in-out 3}@keyframes eggbreathe{50%{transform:scale(.985)}}
 main{transition:filter .8s}.egg-green main{filter:sepia(.7) hue-rotate(55deg) saturate(1.7)}.egg-multi main{filter:hue-rotate(150deg) saturate(1.3)}.egg-mirror main{transform:scaleX(-1)}
-#v-explore .room{transition:filter .8s}.egg-night #v-explore .room{filter:brightness(.62) saturate(.8) hue-rotate(12deg)}.egg-night #v-explore .tv,.egg-night #v-explore .ask{filter:brightness(1.45)}
+/* night time: the sky, the walls, and the lamp all change, and the TV lights up the room */
+#v-explore .window .sky,#v-explore .window .lawn,#v-explore .lamp .shade{transition:fill .8s}#v-explore .stars{opacity:0;transition:opacity .8s}#v-explore .way img,#v-explore .couch,#v-explore .stairs,#v-explore .rug,#v-explore .wall-row{transition:filter .8s}
+.egg-night #v-explore .room{--wall:#33476f;--wall2:#283a5e;--trim:#8f97b8;--carpet:#54486a;--wood:#6b4334;--wood2:#543226}
+.egg-night #v-explore .window .sky{fill:#101c4d}.egg-night #v-explore .window .lawn{fill:#1f4a3c}.egg-night #v-explore .stars{opacity:1}
+.egg-night #v-explore .couch,.egg-night #v-explore .stairs,.egg-night #v-explore .rug{filter:brightness(.62) saturate(.85) hue-rotate(8deg)}.egg-night #v-explore .wall-row{filter:brightness(.8)}
+.egg-night #v-explore .lamp .shade{fill:#ffe48a}.egg-night #v-explore .lamp{filter:drop-shadow(0 0 26px #ffd66b) drop-shadow(0 0 70px rgba(255,196,80,.75))}
+.egg-night #v-explore .way{background:#8f97b8}.egg-night #v-explore .way img{filter:brightness(.42) saturate(.75) hue-rotate(28deg)}.egg-night #v-explore .way::after{content:"";position:absolute;right:26px;top:30px;width:34px;height:34px;border-radius:50%;box-shadow:-9px 7px 0 0 #ffe98a;transform:rotate(-20deg)}
+.egg-night #v-explore .set{box-shadow:0 0 50px 14px rgba(140,190,255,.5)}
 @media(max-width:640px){#eggsay{right:8px;bottom:8px;width:calc(100vw - 16px);max-height:62vh;padding:12px 14px}}
 @media(prefers-reduced-motion:reduce){main,#v-explore .room{transition:none}}

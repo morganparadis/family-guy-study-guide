@@ -26,3 +26,15 @@ Each player has one line per board per week, their best. Weeks start on Monday, 
 - **Spam limits:** 30 scores an hour from one address, 1,000 an hour in all.
 
 The rules turn away impossible scores, but the quizzes run in the visitor's browser, so a determined person can still send a fake one that looks possible.
+
+## Accounts ("Save my progress")
+
+Signing in with Google or Discord is optional for visitors, and each button stays hidden until that one is switched on in Supabase. The code is `account.js`.
+
+1. In the **SQL Editor**, run all of [accounts.sql](accounts.sql). It needs `setup.sql` first.
+2. In Supabase, under **Authentication**, **URL Configuration**, set the Site URL to `https://familyguystudyguide.com/` and add the same address to the redirect URLs.
+3. In Google Cloud, set up the consent screen (external, published, with the site's `/privacy/` page) and create an OAuth client of the type "Web application." Its authorized redirect URI is the callback address Supabase shows on its Google provider page.
+4. For Discord, make an application at [discord.com/developers](https://discord.com/developers/applications), and under **OAuth2** add the callback address from Supabase's Discord provider page as a redirect.
+5. In Supabase, under **Authentication**, **Providers**, open **Google** and **Discord**, paste each client ID and client secret, and switch them on. **The secrets go only there, never in this repository.**
+
+Each account has one row in `private.accounts`: the saved game and the random player id that its scores use. Deleting a user in Supabase deletes that row. Their scores go only if they use "Delete my account."

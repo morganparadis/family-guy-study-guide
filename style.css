@@ -137,3 +137,4 @@ nav>a.drive{min-height:0;padding:7px 16px;margin-right:8px;background:var(--sun)
 .clash .also{margin:0;padding:12px 16px 12px 36px;border-top:4px solid var(--k)}.clash .also li+li{margin-top:6px}.clash .now{margin:0;padding:12px 16px 14px;border-top:4px solid var(--k);background:#fdf3d3;max-width:none}.clash .now b{display:block;font-size:15px}
 .band>.clash{margin-inline:auto}
 @media(max-width:560px){.sides{grid-template-columns:1fr}.said+.said{border-left:0;border-top:4px solid var(--k)}}
+.page .prose{max-width:860px;font-size:18px}.page .prose p{margin:10px 0}.page .prose h2{margin-top:30px}
