@@ -1,7 +1,7 @@
 // Two games for the Play page: "Sort it out" (a new puzzle each day, the puzzles are in data/puzzles.js) and "What came first?" (made from the character facts and the storylines).
 // playground.js hands over what they need and puts them on the page.
 const startPuzzles = h => {
-  const { el, esc, plural, shuffle, faceOf, people, byCode, epHref, eps, F, save, win, party, day, hash, back } = h;
+  const { el, esc, plural, shuffle, scene, faceOf, people, byCode, epHref, eps, F, save, win, party, day, hash, back } = h;
   const TRIES = 4, FIRST = new Date(2026, 11, 10), all = readPuzzles();
   const squares = ['\u{1F7E8}', '\u{1F7E9}', '\u{1F7E6}', '\u{1F7EA}'];
   F.sort ||= {};
@@ -9,7 +9,7 @@ const startPuzzles = h => {
   // ---- sort it out ----
   const dayNo = () => { const n = new Date(); return Math.max(0, Math.round((new Date(n.getFullYear(), n.getMonth(), n.getDate()) - FIRST) / 864e5)); };
   const todays = () => dayNo() % all.length, open = () => all.map((_, i) => i).filter(i => i < dayNo() && i !== todays());
-  const byName = new Map(people.flatMap(p => [[p.full, p.slug], [p.name, p.slug]])), starts = n => { const l = people.filter(p => p.name.startsWith(n + ' ')); return l.length === 1 ? l[0].slug : ''; };
+  const byName = new Map(people.flatMap(p => [[p.full, p.slug], [p.name, p.slug]]).concat([['Quagmire', 'quagmire']])), starts = n => { const l = people.filter(p => p.name.startsWith(n + ' ')); return l.length === 1 ? l[0].slug : ''; };
   const mug = c => c.pic === '-' || c.full ? '' : faceOf(c.pic || byName.get(c.name) || starts(c.name));
   const isDone = z => !!z && (z.won || z.tries.length - z.tries.filter(t => right(z.n, t)).length >= TRIES);
   const cardsOf = n => all[n].flatMap(g => g.cards), right = (n, t) => new Set(t.map(i => cardsOf(n)[i].g)).size === 1;

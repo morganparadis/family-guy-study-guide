@@ -65,7 +65,7 @@ const startPlay = h => {
 
   // ---- trophies ----
   const eggs = () => { try { return JSON.parse(localStorage.getItem('fg-secrets')).length || 0; } catch { return 0; } }, tapes = () => { try { const t = JSON.parse(localStorage.getItem('fg-drive-v1')).tapes; return (Array.isArray(t) ? t : Object.keys(t || {})).length; } catch { return 0; } }, seen = k => Object.keys(F.seen).filter(x => x.startsWith(k + '/')).length, tops = () => Object.values(F.who).filter(n => n >= 9).length;
-  let more = null; const puzzles = () => more ||= startPuzzles({ el, esc, plural, shuffle, faceOf, people, byCode, epHref, eps, F, save, win, party, day, hash, back, calm });
+  let more = null; const puzzles = () => more ||= startPuzzles({ scene: h.scene, el, esc, plural, shuffle, faceOf, people, byCode, epHref, eps, F, save, win, party, day, hash, back, calm });
   const PUNCH = [
     ['ep10', 'Channel surfer', 'Open 10 episode pages', () => [seen('ep'), 10]], ['ep100', 'Never leaves the couch', 'Open 100 episode pages', () => [seen('ep'), 100]], ['who25', 'Knows everybody', 'Read 25 character files', () => [seen('who'), 25]],
     ['cut25', 'This is like that time', 'Open 25 cutaways', () => [seen('cut'), 25]], ['canon', 'Continuity police', 'Read every canon section', () => [seen('canon'), 13]], ['story5', 'Follows the thread', 'Open 5 storylines', () => [seen('story'), 5]],

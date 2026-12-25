@@ -75,7 +75,7 @@ Lois's brothers and sisters|Lois/Carter's adopted|Patrick; Carol; Tatum; Jacquel
 Household help|nanny/maid|Meredith; Natalia; Consuela; Joan
 
 Killed by something with wheels|truck/bus/car|Pearl Burton~where she was hit by a truck; Naomi and Dale~A car crash killed them; Jeff Fecalman~ran him down with a car; Hammer^4
-Peter had a hand in the death|Peter|Francis; Evelyn; Loretta; Mittens
+Peter had a hand in the death|Peter|Francis~fell on him from a unicycle; Evelyn~where a hug from Peter; Loretta; Mittens
 Killed by Diane Simmons|Diane/Her first victim|Stephanie@-~Stephanie, died by accident; Muriel; Derek; Priscilla
 Works, or worked, at the brewery|brewery|Opie; Stella; Fouad; Preston Lloyd
 
