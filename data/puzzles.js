@@ -511,7 +511,7 @@ Meg went through a phase as one|.|Basketball star~becomes a basketball star; Ter
 
 An animal Peter got attached to|.|A pirate's parrot~pet parrot inspires; A dolphin~Billy, a dolphin; Birds in his beard~rare birds nest; Hitler's old macaw~ancient macaw
 A creature Stewie got involved with|.|An evil turtle~turtle named Sheldon; A hive of bees~Stewie keeps bees; Water bears~tribe of water bears; A toy panda~new toy panda
-An animal Brian had trouble with|.|A skunk~sprayed by a skunk; A shelter kitten?4~kills a shelter kitten; A dog in the road~runs over a dog; A champion greyhound~champion greyhound
+An animal Brian had trouble with|.|A skunk~sprayed by a skunk; A shelter kitten?4~attacks a shelter kitten; A dog in the road~runs over a dog; A champion greyhound~champion greyhound
 An animal Quagmire had to deal with|cat/kittens/feline|Principessa; Buttercup's kittens@-~kittens made Quagmire; A whole cafe of cats^3~opens a cat cafe; A singing army of cats^3~feline army
 
 It went into Peter|.|A rare G.I. Joe~G.I. Joe inside Peter; Unlimited burgers~unlimited burgers; A whole Thanksgiving turkey~eats the turkey; Kerosene~homemade version with kerosene

@@ -599,7 +599,7 @@ const REFERENCES_RAW = String.raw`
 23|17|Books & stage|title|Fahrenheit 451|Lois's group edits children's books in an episode named like this Ray Bradbury novel.
 23|17|Books & stage|scene|Charlie and the Chocolate Factory|The heavily edited book that tips Brian off to Lois's group.
 23|18|Movies|title|Wayne's World|The episode's name turns this Mike Myers comedy into one about a great American author.
-23|18|Books & stage|plot|Huckleberry Finn|Brian publishes this novel under his own name and gets canceled.
+23|18|Books & stage|plot|Huckleberry Finn|Brian hands in this novel as his own work in a writing class and gets expelled.
 23|18|People|scene|Charles Dickens|The time travelers drop in on this English novelist before they meet Mark Twain.
 23|18|People|scene|Ernest Hemingway|This American novelist is another stop on Brian and Stewie's tour of great writers.
 23|18|People|scene|Luke the Evangelist|A Gospel author is the earliest writer that Brian and Stewie visit in the time machine.

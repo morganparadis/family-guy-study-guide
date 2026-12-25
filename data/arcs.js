@@ -978,7 +978,7 @@ const ARCS = [
       { ep: '19x11', kind: 'callback', name: 'He keeps the kid', say: 'Holly ends it, but he stays friends with her son Kyle and their little wooden car.', pic: 'XK3ZUGxDzklyknG22m' },
       { ep: '21x9', kind: 'callback', name: 'Dumped by the carnival', say: 'A carnival worker leaves him first, and he cannot stand it.' },
       { ep: '22x15', kind: 'turn', name: 'He cancels religion', say: 'His girlfriend is too devout, so he takes a trip to the past and gets Jesus into stand-up.' },
-      { ep: '24x9', kind: 'end', name: 'Carmen', say: 'A bump on the head gives him a Cuban accent just in time to impress her.' }
+      { ep: '24x9', kind: 'end', name: 'Carmen', say: 'A fainting spell gives him a Cuban accent just in time to impress her.' }
     ] },
   { id: 'brian-causes', name: 'Brian takes a stand',
     hook: 'He always has a petition, and it nearly always ends with a mob.',
@@ -1180,7 +1180,7 @@ const ARCS = [
       { ep: '15x1', kind: 'callback', name: 'Olivia comes back', say: 'She did not forget the fire, and she is here to ruin his band.' },
       { ep: '19x14', kind: 'turn', name: 'A bride by mail', say: 'He enjoys the boring parts of marriage, and she enjoys Brian.' },
       { ep: '23x15', kind: 'turn', name: 'A unicorn joins them', say: 'He adds somebody new to life with Rupert and is sorry right away.' },
-      { ep: '24x13', kind: 'end', name: 'Rupert, at the altar', say: 'It is mostly a plan to upset the best man, whom he did not pick.' }
+      { ep: '24x13', kind: 'end', name: 'Rupert, at the altar', say: 'It is mostly a plan to upset Brian, who is not the best man.' }
     ] },
   { id: 'meg-fame', name: 'Meg\'s five minutes of fame',
     hook: 'She keeps getting noticed for exactly the wrong thing.',
@@ -1262,7 +1262,7 @@ const ARCS = [
       { ep: '19x3', kind: 'turn', name: 'The baby squirrel', say: 'Chris and Stewie raise it together, and then Brian comes outside.', pic: 'KH8a5ZvncISVKcbq0B' },
       { ep: '19x19', kind: 'payoff', name: 'Pouncy', say: 'Meg\'s cat can talk, and she has a long-term plan for Meg.', pic: 'aZg6DWV1NCHDC41Pjz' },
       { ep: '21x16', kind: 'callback', name: 'A bird with a past', say: 'Peter adopts an old macaw for the time off and learns who had him before.' },
-      { ep: '24x12', kind: 'end', name: 'The shelter kitten', say: 'Brian kills it on instinct, so he and Stewie go looking for one that matches.' }
+      { ep: '24x12', kind: 'end', name: 'The shelter kitten', say: 'Brian thinks that he has killed it, so he and Stewie go looking for one that matches.' }
     ] },
   { id: 'brian-sober', name: 'Brian tries to quit',
     hook: 'He is one meeting away from a better life, and the bar is closer.',
@@ -1457,7 +1457,7 @@ const ARCS = [
       { ep: '18x20', kind: 'turn', name: 'The children\'s book', say: 'It stars a dim dog, Brian sues, and the baby wins.' },
       { ep: '21x4', kind: 'turn', name: 'Fake praise', say: 'Brian and Chris only said that they liked the treehouse, and he found out.' },
       { ep: '23x9', kind: 'payoff', name: 'The leash', say: 'Stewie is on it, Brian is holding it, and years of grudges are too.' },
-      { ep: '24x13', kind: 'end', name: 'Not the best man', say: 'Stewie marries his bear, and the guest list is the whole point.' }
+      { ep: '24x13', kind: 'end', name: 'Not the best man', say: 'Stewie plans to marry his bear, and upsetting Brian is the whole point.' }
     ] },
   { id: 'disasters', name: 'The end of Quahog, again',
     hook: 'The town is destroyed about once a year, and it always reopens for the next episode.',

@@ -2274,7 +2274,7 @@ const CHARACTERS_RAW = String.raw`
 - She had eight children with her late husband and somehow lost twelve.|24x10
 - She and Burp got away from his gang thanks to a rockslide.|24x10
 - Her schoolhouse was later turned into a disco called Studio One.|24x10
-- She and Burp opened a nightclub with their gold after a rockslide flattened the gang that was after them.|24x10
+- She and Burp got ready to marry once a rockslide had flattened the gang that was after them.|24x10
 # vivienne-tycoon|Vivienne|Vivienne|Bone saw tycoon of the Old West||24x10
 > He made a fortune on saws that did not quite cut it.
 - His Civil War business was bone saws, and they were not sharp enough.|24x10

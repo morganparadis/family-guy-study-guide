@@ -10173,7 +10173,7 @@ const NOTES_RAW = String.raw`
 24|0b|L|Hidden details|How the golden title was written|The elegant gold lettering of the title is Peter's work. He made it by relieving himself in the snow.
 24|0b|L|Hidden details|Lois's busy career woman routine|As a holiday movie heroine, Lois has an energy bar for breakfast and carries three coffees into the office.
 24|0b|L|Small facts|Lois sleeps at work|Lois's character is so devoted to her job that she spends most nights at the office.
-24|0b|L|Hidden details|Office gossip that breaks the genre|Lois's coworkers debate whether their greeting card company is run by Nazi sympathizers, and Quagmire reminds them that they are in a Hallmark movie.
+24|0b|L|Hidden details|Office gossip that breaks the genre|Lois's coworkers debate whether a greeting card company is run by Nazi sympathizers, and Quagmire reminds them that they are in a Hallmark movie.
 24|0b|L|Hidden details|Quagmire is there for the tax break|Big Pie cast Quagmire as local talent so that the movie could shoot in Canada and claim a deduction.
 24|0b|L|Hidden details|Peter and Lois have costarred before|Peter says Lois looks familiar because the two of them have already been a couple in three more Hallmark movies.
 24|0b|L|Hidden details|Peter's character is not a widower|Peter tells people that Stewie's mother was lost to a rare illness he never names. She actually divorced him.
@@ -10428,7 +10428,7 @@ const NOTES_RAW = String.raw`
 24|10|L|Behind the scenes|Written by Jordan Ramp|Greg Colton directed from a script by Jordan Ramp, under production code RACX04.
 24|10|L|Small facts|The improv duo's missing member|Kitt and Dog Holloway perform improv as a twosome because they had to fire John Wilkes Booth after the Lincoln assassination.
 24|10|L|Small facts|Lucy is the thief|Schoolteacher Lucy Stools took Vivienne's money to give to the families of soldiers hurt by his faulty saws. She gives herself away on her second date with Burp.
-24|10|L|Small facts|A rockslide saves the day|Kitt and Dog blast a cliff for gold, and the falling rock happens to crush the gang chasing Burp and Lucy. The pair use their gold to open a nightclub.
+24|10|L|Small facts|A rockslide saves the day|Kitt and Dog blast a cliff for gold, and the falling rock happens to crush the gang chasing Burp and Lucy. Kitt and Dog use their gold to open a nightclub.
 24|11|R|Sports|New England Patriots|Lois gets Peter to church by telling him that the family is headed to the football team's game.
 24|11|L|Small facts|Peter falls for the same lie twice|Lois brings Peter to church with a false promise of a Patriots game, then uses the identical story to take him to the mall.
 24|11|L|Small facts|Peter's 20-year-old suit|Peter last bought a suit two decades ago, and its collar now squeezes his neck.
@@ -10485,7 +10485,7 @@ const NOTES_RAW = String.raw`
 24|13|L|Small facts|Elle's own filming accident|Elle once attempted a private video of her own that ended with an injured partner, and it left her with mistaken ideas about anatomy.
 24|13|L|Small facts|Why the tape stayed online|YouTube leaves Peter and Lois's tape alone because its system has classified it as a harmless nature documentary.
 24|13|L|Small facts|Chris cannot stand Rupert|Chris confesses to disliking Rupert, whom he calls terrible both as a person and at business.
-24|13|L|Hidden details|Rupert is Jewish|Stewie and Rupert marry beneath a chuppah, the traditional canopy, because Rupert is Jewish.
+24|13|L|Hidden details|Rupert is Jewish|Stewie and Rupert's ceremony is set beneath a chuppah, the traditional canopy, because Rupert is Jewish.
 24|13|L|Small facts|Rupert's parents had to travel|Rupert's mother and father come to the wedding as big, living teddy bears, annoyed at having to travel on the Sabbath.
 24|13|L|Quahog history|Dr. Hartman's botched delivery|Dr. Hartman delivered one or more of the Griffin children by a C-section that he performed badly.
 24|13|L|Small facts|Meg misses the wedding|Meg is not in this episode at all, not even as a wedding guest.
@@ -12958,7 +12958,7 @@ const NOTES_RAW = String.raw`
 24|9|L|Places and things|Dinner at Proietto's|Peter and Lois get along famously with Crystal and Clay Duffy over a double date at Proietto's.
 24|9|L|Small facts|Brian was the backup date|Carmen already had plans with somebody else. Brian gets his chance only because the man is suddenly deported.
 24|9|L|Hidden details|Brian's accent has a medical name|Brian is not doing an impression. He has foreign accent syndrome, and he avoids Carmen because he fears she will think he is making fun of her.
-24|9|L|Small facts|A food fight cures Brian|Brian starts a food fight at the wedding and gets knocked out. He wakes up with his own voice back and no girlfriend.
+24|9|L|Small facts|A food fight cures Brian|The wedding turns into a food fight, and Brian gets knocked into a fountain. He comes out of it with his own voice back and no girlfriend.
 24|9|L|Small facts|Rejected before they can say no|Peter and Lois plan to turn down the swingers and enjoy the compliment. Crystal and Clay never make an offer, because all they want from the Griffins is friendship.
 6|5|R|Music|Lost in Your Eyes|Stewie sings this ballad for the American Idol judges, and it does not get him through.
 6|5|R|TV|The Sopranos|Stewie boasts that his story did not stop in the middle of a sentence like this mob drama. Then the screen goes black before he can finish.
@@ -13023,7 +13023,7 @@ const NOTES_RAW = String.raw`
 24|12|R|Brands & games|Christie's|Peter's rare toy goes up for sale at "Chris Christie's Auction House," a name that crosses this famous auction company with a politician.
 24|12|L|Small facts|Peter swallows the prize|Peter is about to win a fortune at the auction. He eats the action figure instead and says that his friends matter more.
 24|12|L|Small facts|Chris takes the case|Peter's friends sue him for a cut of the toy's value. Chris helps him beat them after studying a very specific kind of salvage law.
-24|12|L|Small facts|Brian almost likes cats|Brian is annoyed to find cats at the shelter, and then a kitten cuddles him. He is starting to come around when it startles him, with fatal results.
+24|12|L|Small facts|Brian almost likes cats|Brian is annoyed to find cats at the shelter, and then a kitten cuddles him. He is starting to come around when it startles him, and he attacks it.
 24|12|L|Small facts|The look-alike does not last either|Brian and Stewie search Elle Hitler's cats for a double of the mayor's pet. Brian attacks that one too.
 24|12|L|Small facts|Bad boy, several times|Mayor Wild West's cat is perfectly fine, but Brian does not get off free. The mayor scolds him with "bad boy" over and over.
 3|19|R|Music|Hotel California|Mort and Muriel had a hobby of running this Eagles record against old movies in case they lined up.
@@ -13110,7 +13110,7 @@ const NOTES_RAW = String.raw`
 20|1|L|Small facts|Doug has his father's phone|Doug keeps adding favors to the Griffins' list and hiding behind his father. It turns out that he was holding his father's phone all along.
 20|1|L|Small facts|Why the treehouse gets built|The Griffins do not build Doug a treehouse out of kindness. Lois hit him with her car, and they want to avoid a lawsuit.
 20|1|L|Callbacks across seasons|The treehouse becomes an office|Doug's treehouse is still standing in season 21, when he uses it as campaign headquarters in "The Candidate."
-23|7|R|Sports|Little League|Peter's big moment on the mound is the ceremonial pitch at a baseball camp for young players.
+23|7|R|Sports|Little League|Peter's big moment on the mound is the ceremonial first pitch at a game for young players.
 23|7|R|History & news|Oktoberfest|Both of the episode's stories start at the Pawtucket Brewery's version of this German beer festival.
 23|7|L|Small facts|First the elbow, then the arm|Peter's elbow quits on him at the carnival booth. When he finally throws a perfect pitch, he hurts his arm.
 23|7|L|Behind the scenes|The first number of a new batch|The first six episodes of season 23 have production codes that start with NACX. This one, PACX01, opens the next set.
@@ -15631,18 +15631,18 @@ const NOTES_RAW = String.raw`
 24|8|L|Hidden details|Hamlet lives|Lois gives up on the full play and skips to the end. In this version, Hamlet simply beats up his uncle and wins.
 24|9|R|People|Melissa Fumero|The "Brooklyn Nine-Nine" star voices Carmen Perez, the food vendor Brian tries to impress.
 24|9|R|People|Alanna Ubach|She and Alfred Molina voice Carmen's parents, who lead the bread fight after Brian offends the whole wedding.
-24|15|R|People|Howie Mandel|Mayor West still remembers a wisecrack this talent show judge made about his violin act.
-24|15|R|TV|America's Got Talent|Mayor West brings up this competition as the place where his violin playing was made fun of.
+24|15|R|People|Howie Mandel|Mayor Wild West still remembers a wisecrack this talent show judge made about his violin act.
+24|15|R|TV|America's Got Talent|Mayor Wild West brings up this competition as the place where his violin playing was made fun of.
 24|15|R|People|Bob Hope|The Civil War segment gives the 20th century comedian a stage show in the 1860s.
 24|15|R|People|Frederick Douglass|Cleveland plays the famous abolitionist, one of the people Lincoln consults about the war.
 24|15|R|People|William H. Seward|Quagmire plays Lincoln's secretary of state in the Civil War lesson.
 24|15|R|People|Edwin Stanton|Joe has the role of Lincoln's secretary of war, one lesson before he plays a president himself.
 24|15|R|Books & stage|Dilbert|The guys are at the Clam discussing the last strip of this office comic when Brian barges in with another lesson.
-24|15|R|Music|Mumford & Sons|By the World War II lesson, Mayor West has improved on the violin, but he will not take requests for this folk band.
+24|15|R|Music|Mumford & Sons|By the World War II lesson, Mayor Wild West has improved on the violin, but he will not take requests for this folk band.
 24|15|R|People|Joseph Stalin|Churchill sends Brian's general to win over the Soviet leader before the Nazis can.
 24|15|R|History & news|Atomic bombing of Hiroshima|Told to make peace with Japan, Truman gets the message backward and orders this attack.
 24|15|R|TV|Family Matters|After the shooting at the theater, Booth leaps onto the stage and uses Steve Urkel's catchphrase.
-24|15|L|Small facts|Why the narrator plays violin|Mayor West says that he had to learn the violin because the French Revolution lesson had used up the money for music.
+24|15|L|Small facts|Why the narrator plays violin|Mayor Wild West says that he had to learn the violin because the French Revolution lesson had used up the money for music.
 24|15|L|Small facts|A guillotine for an annoying post|One of the revolution's victims is a man named Josh, whose offense is sharing a beach photo and calling it his office.
 19|8|R|People|Lou Diamond Phillips|The actor voices the Narragansett leader who points out that nobody asked his people about the statue.
 20|3|L|Behind the scenes|A guest at the party|Haley Tju voices the engagement party guest who compliments all the dogs that are ruining Quagmire's life.

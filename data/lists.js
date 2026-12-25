@@ -594,7 +594,7 @@ const LISTS_RAW = String.raw`
 21|8|Blown to pieces|Angry fans put a bomb on Stewie's Big Wheel, and Brian stitches the bear back together.
 23|0|Brought to life|He takes Stewie's complaints about Brian as an order.
 23|11|Taken home to China|Stewie finds two factory workers and decides that they are his parents.
-23|15|Tempted by a unicorn|Stewie brings home a doll named Made In, and she gets along with him too well.
+23|15|Tempted by a unicorn|Stewie brings home a doll named Made In, and it gets along with Rupert too well.
 24|13|Engaged|Stewie says that Rupert proposed, and Brian only gets to carry the rings.
 # stewie-loves|Every crush, friend, and bride of Stewie's|He is one year old and has been married more than once. These are innocent playground romances, and the friends who understood him.|stewie's friends crush crushes olivia fuller penelope friend wife stewie griffin love|list:rupert,list:stewie-inventions,arc:stewie-weds
 2|15|Janet|She likes the cookies in his lunch more than she likes him.

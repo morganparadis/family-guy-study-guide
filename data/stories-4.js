@@ -829,7 +829,7 @@ const STORIES_4_RAW = String.raw`
 24|11|B|Peter makes a fake profile with pictures of Chris's bus driver, and Lois agrees to a date. She explains that she only wanted to feel attractive, just as he did, and they promise to compliment each other more.
 24|12|open|Peter, Joe, Cleveland, and Quagmire all have colonoscopies on the same day. They rent a cabin to get through the preparation together, and it has only one bathroom.
 24|12|A|The others get clean results, but Dr. Hartman finds a 1980s G.I. Joe figure inside Peter. Cleveland looks it up and learns that it is worth $100,000.
-24|12|B|Stewie's class visits an animal shelter with Brian as a helper, and a kitten starts to win him over. Then it startles him, and his instincts take over and he kills it.
+24|12|B|Stewie's class visits an animal shelter with Brian as a helper, and a kitten starts to win him over. Then it startles him, and his instincts take over. He is sure that he has killed it.
 24|12|B|Mayor Wild West announces that the kitten was his and swears to punish whoever took it. Stewie and Brian find a double among Elle Hitler's cats, and Brian attacks that one too.
 24|12|A|Peter will not share the money, so his friends take him to court. Chris studies the very specific law that applies and wins the case for his dad.
 24|12|A|At Chris Christie's auction house, Peter is about to be rich. He decides that no amount is worth losing his friends, and he swallows the toy.
@@ -856,7 +856,7 @@ const STORIES_4_RAW = String.raw`
 24|15|B|In the Civil War, Peter's Lincoln puts Brian's General Grant in charge. He also bumps an actor named John Wilkes Booth, played by Stewie, from a show, and Booth gets his revenge after the war is won.
 24|15|C|In World War II, Peter's Churchill begs Joe's Roosevelt for help and gets none until Pearl Harbor is bombed. Stewie plays Hitler, who is too busy fuming about the Von Trapp family to stop losing.
 24|15|C|The dying Roosevelt tells Truman, played by Chris, to make peace with Japan. Truman takes it the wrong way and drops the bomb.
-24|15|end|All along, the family has been guessing why Brian is teaching. He finally admits that it is community service, for a matter involving Jenna Ortega and some bed sheets.
+24|15|end|All along, the family has been guessing why Brian is teaching. He finally admits that it is community service, for a matter involving Jenna Ortega and some bedding.
 25|0|open|Stewie is invited to a Halloween masquerade ball on a yacht, and he brings Brian. On the way in, they see a swimmer drowning and decide that a rescue would ruin their tuxedos.
 25|0|A|A moment later, an SUV runs them both over. They wake up in Hell, where the Devil reads out a long list of the awful things they have done over the years.
 25|0|A|The Devil shows them around, and they are appalled by the conditions. They complain about everything and then organize the other dead people into a union.
