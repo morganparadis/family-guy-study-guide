@@ -16,34 +16,41 @@ const shuffle = (a, rnd) => { a = [...a]; for (let i = a.length - 1; i > 0; i--)
 // words in a question that point at a place whose name is rarely said in full
 const WORDS = { clam: 'drunken clam', brewery: 'pawtucket brewery|brewery', school: 'james woods high|high school', hospital: 'hospital', pharmacy: 'pharmacy', church: 'church', police: 'police station', court: 'courthouse|courtroom', cityhall: 'city hall', airport: 'airport', news: 'channel 5|newsroom|news desk', burger: 'mcburgertown', cemetery: 'cemetery', harbor: 'harbor', bowling: 'bowling alley', mansion: 'pewterschmidt mansion|mansion', zoo: 'zoo', library: 'library', museum: 'museum', mall: 'mall' };
 
-export const makeBank = d => {
+// Thousands of questions times hundreds of names is slow, so names are looked up by their first word, and only those are compared in full.
+// bankSteps hands the work out in small pieces for a quiet moment; makeBank does it all at once.
+const byWord = (list, wordsOf) => { const at = new Map(); list.forEach((x, i) => { for (const w of wordsOf(x)) at.has(w) ? at.get(w).add(i) : at.set(w, new Set([i])); });
+  return words => { const l = new Set(at.get('')); for (const w of words) { const s = at.get(w); if (s) for (const i of s) l.add(i); } return [...l].sort((a, b) => a - b).map(i => list[i]); }; };
+export const makeBank = d => { const steps = bankSteps(d); for (;;) { const r = steps.next(); if (r.done) return r.value; } };
+export const bankSteps = function* (d) {
   const lines = s => String(s || '').trim().split('\n').filter(l => l.trim() && !/^\s*(\/\/|#)/.test(l));
   // ---- what a question can be about ----
   const eps = (d.EPISODES || []).map(([s, e, title]) => ({ s, e, title, key: s + 'x' + e, f: flat(title || '') })).filter(e => e.title);
   const people = []; for (const l of String(d.CHARACTERS_RAW || '').split('\n')) if (l[0] === '#') { const [slug, name] = l.slice(2).split('|'); if (!slug || !name) continue;
     const one = slug.split('-').length === 1 && name.split(/\s+/).find(w => norm(w) === slug), alias = [...new Set([name, one].filter(Boolean))];
-    people.push({ slug, name, re: new RegExp('(^|[^A-Za-z])(' + alias.map(esc).join('|') + ')(?![A-Za-z])') }); }
+    people.push({ slug, name, first: alias.map(n => /^[A-Za-z]+/.exec(n)?.[0] || ''), re: new RegExp('(^|[^A-Za-z])(' + alias.map(esc).join('|') + ')(?![A-Za-z])') }); }
   const places = (d.PLACES || []).map(p => { const names = [p.name, p.label, p.short].filter(Boolean).map(n => flat(n).replace(/^the /, '')); return { slug: p.slug, name: p.name, names, words: [...names, ...(WORDS[p.slug] || '').split('|').filter(Boolean)] }; });
   const placeOf = answer => { const a = flat(answer).replace(/^the /, ''); return places.find(p => p.names.includes(a)) || null; };
 
+  const whoFor = byWord(people, p => p.first), epFor = byWord(eps.filter(e => e.f.length > 5), e => [e.f.split(' ')[0]]), spotFor = byWord(places, p => p.words.map(w => w.split(' ')[0]));
+
   // ---- the questions, word for word from the two lists ----
   const items = [], byId = new Map();
-  const read = (raw, from) => { for (const l of lines(raw)) {
+  const read = function* (raw, from) { let n = 0; for (const l of lines(raw)) { if (++n % 40 === 0) yield;
     const [q, ans, wrong, level, extra, reasons = ''] = l.split('|').map(x => (x || '').trim()); if (!q || !ans) continue;
     const spell = ans.split('~').map(x => x.trim()).filter(Boolean), a = spell[0], taken = new Set(spell.map(flat)), opts = [], told = reasons.split(';;').map(x => x.trim()), notes = {};
     (wrong || '').split(';').forEach((w, i) => { if (told[i]) notes[w.trim()] = told[i]; }); // column 6: why each wrong answer is wrong
     for (const w of (wrong || '').split(';').map(x => x.trim()).filter(Boolean)) { const k = flat(w); if (!taken.has(k)) { taken.add(k); opts.push(w); } } // a wrong answer may not be another spelling of the right one, or come twice
     const id = 'fact:' + q; if (opts.length < 1 || byId.has(id)) continue;
     const lv = Math.max(1, Math.min(5, Math.round(+level) || (from === 'hard' ? 4 : 2))), text = q + ' ' + a + ' ' + extra, f = ' ' + flat(text) + ' ';
-    const who = people.filter(p => p.re.test(text)).map(p => p.slug), mine = eps.filter(e => e.f.length > 5 && text.includes('"') && f.includes(' ' + e.f + ' '));
+    const words = new Set(f.split(' ')), who = whoFor(new Set(text.match(/[A-Za-z]+/g))).filter(p => p.re.test(text)).map(p => p.slug), mine = text.includes('"') ? epFor(words).filter(e => f.includes(' ' + e.f + ' ')) : [];
     const seasons = new Set(mine.map(e => e.s)); for (const m of text.matchAll(/\bseason (\d{1,2})\b/gi)) seasons.add(+m[1]);
-    const at = placeOf(a), near = places.filter(p => p === at || p.words.some(w => f.includes(' ' + w + ' '))).map(p => p.slug);
+    const at = placeOf(a), near = spotFor(words).filter(p => p === at || p.words.some(w => f.includes(' ' + w + ' '))).map(p => p.slug); if (at && !near.includes(at.slug)) { near.push(at.slug); near.sort((x, y) => places.findIndex(p => p.slug === x) - places.findIndex(p => p.slug === y)); }
     const topic = at ? 'Places' : /\b(voic(e|es|ed|ing)|actor|actress|writer|wrote|written|directed|creator|created|composer|network|aired|emmy)\b/i.test(text) ? 'Behind the scenes' : mine.length ? 'Episodes' : who.length ? 'Characters' : 'Show facts';
     const it = { id, key: id, seen: seenKey(id), kind: 'fact', own: true, from, level: lv, topic, q, a, wrong: opts.slice(0, 3), extra, notes, who, seasons: [...seasons], eps: mine.map(e => e.key), named: mine.filter(e => (q + ' ' + extra).split('"').some(x => flat(x) === e.f)).map(e => e.key), places: near, place: at ? at.slug : '',
       short: q.length <= Q_MAX && a.length <= OPT_MAX && opts.slice(0, 3).every(o => o.length <= OPT_MAX), link: mine[0] ? '../#ep/' + mine[0].key : at ? '../#town/' + at.slug : who[0] ? '../#who/' + who[0] : '../#cards' };
     items.push(it); byId.set(id, it);
   } };
-  read(d.FACTS_RAW, 'facts'); read(d.HARD_RAW, 'hard'); read(d.MORE_RAW || '', 'more');
+  yield* read(d.FACTS_RAW, 'facts'); yield* read(d.HARD_RAW, 'hard'); yield* read(d.MORE_RAW || '', 'more');
 
   const make = (it, rnd = Math.random) => {
     if (typeof it === 'string') it = byId.get(it); if (!it) return null;

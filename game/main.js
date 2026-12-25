@@ -32,6 +32,7 @@ const props = ctx.props = buildProps(ctx);    // things to smash
 const scenery = ctx.scenery = buildScenery(ctx); // fences, paving, fields, dock gear, shore plants, skyline
 await stage(.84, 'Warming up the wagon...');
 const car = ctx.car = makeCar(ctx);           // car, controls, chase camera
+if (document.readyState !== 'complete') await new Promise(ok => { addEventListener('load', ok, { once: true }); }); // the systems below read the question files (see index.html)
 const systems = [];
 for (const [name, file, build] of [['music', './music.js', 'buildMusic'], ['trivia', './trivia.js', 'buildTrivia'], ['traffic', './traffic.js', 'buildTraffic'], ['cops', './cops.js', 'buildCops'], ['missions', './missions.js', 'buildMissions'], ['collect', './collect.js', 'buildCollect'], ['extras', './extras.js', 'buildExtras'], ['feel', './feel.js', 'buildFeel'], ['races', './races.js', 'buildRaces'], ['items', './items.js', 'buildItems'], ['life', './life.js', 'buildLife'], ['sky', './sky.js', 'buildSky'], ['boats', './boats.js', 'buildBoats'], ['friends', './friends.js', 'buildFriends'], ['chases', './chases.js', 'buildChases'], ['menu', './menu.js', 'buildMenu']]) {
   await stage(Math.min(.96, .86 + systems.length * .015), systems.length < 2 ? 'Writing the questions...' : systems.length < 4 ? 'Waking up the neighbors...' : 'Hiding the tapes...');

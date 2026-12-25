@@ -26,7 +26,10 @@ const startPlay = h => {
   const learn = function* () {
     about = yield* askedAbout(facts, people); riders.push(...people.filter(p => (about.get(p.slug) || []).length >= WHO_ENOUGH && faceOf(p.slug)).sort((a, b) => about.get(b.slug).length - about.get(a.slug).length)); for (const p of riders) rides.add(p.slug);
     yield; for (const x of facts) { byQ.set(x.q, x); idOf.set(hash(x.q).toString(36), x); if (x.wrong.length !== 3) continue; for (const [, t] of (x.q + ' ' + x.extra).matchAll(/"([^"]+)"/g)) { const k = t.replace(/[,.]$/, ''); if (!inEp.has(k)) inEp.set(k, []); inEp.get(k).push(x); } if ((x.level === 3 || x.level === 4) && !/\bwhich (episode|season)\b/i.test(x.q)) anyQ.push(x); }
+    learned = true;
   };
+  // a page that opens before the questions are here keeps a place for them, and fill() puts them in
+  let learned = false; const fill = () => document.querySelectorAll('[data-wait]').forEach(x => { const [kind, id] = x.dataset.wait.split('/'); x.outerHTML = learned ? kind === 'own' ? ownerBox(id) : popQuiz(kind, id) : ''; });
   const RANKS = [[0, 'Freshman'], [75, 'Sophomore'], [250, 'Junior'], [600, 'Senior'], [1200, 'Honor student'], [2500, 'Class president'], [5000, 'Valedictorian']], rank = n => RANKS.filter(r => r[0] <= n).length - 1;
 
   // ---- points, and the little note that pops up when you win some ----
@@ -98,7 +101,7 @@ const startPlay = h => {
   const clock = s => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, '0')}`;
   const plate = s => { const o = owners?.get(s); return o ? `<b>${o.mine ? 'You own this one' : `Owned by ${esc(o.name)}`}</b> ${o.score} of 10 in ${clock(+o.secs)}` : owners ? '<b>Nobody owns this one</b> Be the first' : F.who[s] ? `<b>Your best</b> ${F.who[s]} of 10` : '<b>Not played yet</b>'; };
   const fillPlates = () => loadOwners().then(() => document.querySelectorAll('[data-plate]').forEach(x => { x.innerHTML = plate(x.dataset.plate); }));
-  const ownerBox = s => rides.has(s) ? (setTimeout(fillPlates), `<div class="deed"><div data-plate="${s}">${plate(s)}</div><a class="btn go" href="#play/who/${s}">Take the ${esc(person.get(s).name)} quiz</a></div>`) : '';
+  const ownerBox = s => !learned ? `<div data-wait="own/${s}"></div>` : rides.has(s) ? (setTimeout(fillPlates), `<div class="deed"><div data-plate="${s}">${plate(s)}</div><a class="btn go" href="#play/who/${s}">Take the ${esc(person.get(s).name)} quiz</a></div>`) : '';
 
   // ---- one quiz for all the games ----
   let game = null, tick = 0; const stop = () => { clearInterval(tick); game = null; };
@@ -300,7 +303,7 @@ const startPlay = h => {
   };
 
   // ---- one question on a page people came to read ----
-  const popQuiz = (kind, id) => { const own = (kind === 'ep' ? inEp.get(byCode(id)?.title)?.filter(x => x.a !== byCode(id).title) : kind === 'who' ? about.get(id) : 0) || [], again = own.length ? own.filter(x => F.redo?.[x.q]) : owed(), l = again.length && Math.random() < .6 ? again : own.length ? own : anyQ, left = l.filter(x => !(F.popped ||= {})[hash(x.q).toString(36)]); return l.length ? `<section class="pop" data-pop="${kind}/${id}">${popAsk(shuffle(left.length ? left : l)[0])}</section>` : ''; };
+  const popQuiz = (kind, id) => { if (!learned) return `<section class="pop wait" data-pop="${kind}/${id}" data-wait="${kind}/${id}"><h2>Answer this first</h2><p class="q">Picking a question...</p></section>`; const own = (kind === 'ep' ? inEp.get(byCode(id)?.title)?.filter(x => x.a !== byCode(id).title) : kind === 'who' ? about.get(id) : 0) || [], again = own.length ? own.filter(x => F.redo?.[x.q]) : owed(), l = again.length && Math.random() < .6 ? again : own.length ? own : anyQ, left = l.filter(x => !(F.popped ||= {})[hash(x.q).toString(36)]); return l.length ? `<section class="pop" data-pop="${kind}/${id}">${popAsk(shuffle(left.length ? left : l)[0])}</section>` : ''; };
   const asks = new Map(), popAsk = x => { const popQ = factQ(x), n = asks.size; asks.set(n, popQ); return `<h2>${F.redo?.[x.q] ? 'You missed this one before' : 'Answer this first'}</h2><p class="q">${esc(popQ.q)}</p><div class="ans" data-n="${n}">${popQ.opts.map((o, i) => `<button data-popped="${i}">${esc(o)}</button>`).join('')}</div>`; };
   document.addEventListener('click', e => {
     const box = e.target.closest('[data-pop]'); if (!box) return; const [kind, id] = box.dataset.pop.split('/'), b = e.target.closest('[data-popped]');
@@ -343,5 +346,5 @@ const startPlay = h => {
   const band = () => { const open = shuffle(riders.length ? riders : Object.keys(MAIN_WHO).map(s => person.get(s))).slice(0, 4), d = F.daily.day === day(); setTimeout(fillPlates); return `<div class="band owned"><h2>Who knows them best?</h2>${lostBox()}<ul class="stalls">${open.map(p => `<li><a href="#play/who/${p.slug}">${faceOf(p.slug)}<strong>${esc(p.name)}</strong><span data-plate="${p.slug}">${plate(p.slug)}</span></a></li>`).join('')}</ul><div class="row"><a class="btn go" href="#play/${d ? 'sprint' : 'daily'}">${d ? 'Play Sixty Seconds' : 'Play today\'s five questions'}</a><a class="btn" href="#play">Everything to play</a></div></div>`; };
   dress(); count(); if (Object.keys(F.mine || {}).length) loadOwners();
   const adopt = p => { for (const k in F) delete F[k]; Object.assign(F, blank(), JSON.parse(JSON.stringify(p))); if (F.now == null) F.now = F.all; store.play = F; ownersAt = 0; count(); dress(); };
-  return { learn, tally, tallyBox, got, adopt, busy: () => !!game || /^#play\/(zoom|match|clam|daily|redo|sprint|sort|order|course\/\d+-|clues|lie)/.test(location.hash), mark, owed, topBar, draw, win, visit, band, ownerBox, popQuiz, riders };
+  return { learn, fill, tally, tallyBox, got, adopt, busy: () => !!game || /^#play\/(zoom|match|clam|daily|redo|sprint|sort|order|course\/\d+-|clues|lie)/.test(location.hash), mark, owed, topBar, draw, win, visit, band, ownerBox, popQuiz, riders };
 };

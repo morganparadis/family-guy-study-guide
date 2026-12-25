@@ -11,7 +11,7 @@ export const random = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; l
 // Solid things. add({ x, z, hx, hz, rot, h, onHit }) is a box with half sizes hx and hz, turned by rot about y.
 // near(x, z, r) lists the boxes whose cells touch that circle. onHit(speed, vx, vz) returns true if the box gives way.
 export const makeSolids = () => {
-  const cells = new Map(), S = 24, key = (i, j) => i + ',' + j;
+  const cells = new Map(), S = 24, key = (i, j) => i * 65536 + j; // a number, not text: this is asked thousands of times
   const span = b => { const r = Math.hypot(b.hx, b.hz); return [Math.floor((b.x - r) / S), Math.floor((b.x + r) / S), Math.floor((b.z - r) / S), Math.floor((b.z + r) / S)]; };
   const each = (b, f) => { const [a, c, d, e] = span(b); for (let i = a; i <= c; i++) for (let j = d; j <= e; j++) f(key(i, j)); };
   return {
