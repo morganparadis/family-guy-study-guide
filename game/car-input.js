@@ -27,7 +27,7 @@ const CSS = `
 .drive.touch .pedals button.on{transform:translateY(3px);box-shadow:0 0 0 #111;filter:brightness(.86)}
 @media (orientation:landscape) and (max-height:520px){
   .drive.touch .steer,.drive.touch .pedals{height:72%}
-  .drive.touch .tools{gap:3px}.drive.touch .tools button{width:36px;height:36px}
+  .drive .tools{gap:3px}.drive .tools button{width:36px;height:36px}
   .drive.touch .gas{right:calc(var(--r) + var(--u)*10.8);bottom:calc(var(--b) + 6px)}
   .drive.touch .brake{right:calc(var(--r) + var(--u)*10.8 + 96px);bottom:calc(var(--b) + 6px)}
   .drive.touch .slide{right:calc(var(--r) + var(--u)*10.8 + 60px);bottom:calc(var(--b) + 96px)}

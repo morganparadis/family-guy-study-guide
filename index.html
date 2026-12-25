@@ -19,18 +19,19 @@
 <meta name="theme-color" content="#d2161e">
 <link rel="stylesheet" href="style.css?v=2b7de04147">
 <link rel="stylesheet" href="home.css?v=07a56a9554">
-<link rel="stylesheet" href="story.css?v=d568b9880c">
-<link rel="stylesheet" href="people-map.css?v=9f5283122a">
-<link rel="stylesheet" href="town-map.css?v=eedf168cb0">
+<link rel="late" data-late="story ep" href="story.css?v=d568b9880c">
+<link rel="late" data-late="map" href="people-map.css?v=9f5283122a">
+<link rel="late" data-late="town ep who story gags catalog" href="town-map.css?v=eedf168cb0">
 <link rel="stylesheet" href="eggs.css?v=3c33e11fd1">
-<link rel="stylesheet" href="playground.css?v=8a283a3a93">
-<link rel="stylesheet" href="puzzles.css?v=6e476beaca">
-<link rel="stylesheet" href="stories.css?v=3c9733b577">
-<link rel="stylesheet" href="course.css?v=a7dd1d697d">
-<link rel="stylesheet" href="spotit.css?v=6da380da78">
-<link rel="stylesheet" href="gagmap.css?v=cc45658a09">
+<link rel="stylesheet" href="playground.css?v=9831383e81">
+<link rel="late" data-late="play" href="puzzles.css?v=6e476beaca">
+<link rel="late" data-late="ep play/plot" href="stories.css?v=3c9733b577">
+<link rel="late" data-late="play" href="course.css?v=a7dd1d697d">
+<link rel="late" data-late="play" href="spotit.css?v=6da380da78">
+<link rel="late" data-late="play" href="whogame.css?v=9faf1fd489">
+<link rel="late" data-late="gags" href="gagmap.css?v=cc45658a09">
 <link rel="stylesheet" href="corrections.css?v=f005c83ad4">
-<link rel="stylesheet" href="guests.css?v=25f74856f8">
+<link rel="late" data-late="ep guests" href="guests.css?v=25f74856f8">
 <link rel="stylesheet" href="phone.css?v=90d3ff9924">
 </head>
 <body>
@@ -141,21 +142,76 @@
   <p>Pictures and clips load from the show's <a href="https://giphy.com/family-guy">verified GIPHY account</a> and Fox's, longer scenes play from official YouTube channels (the show's own, TBS, and Hulu), and episode stills load from <a href="https://www.tvmaze.com/shows/84/family-guy">TVmaze</a>, and photos of what the show references load from <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>, so those sites can see that you visited. Google Analytics counts visits here, with no ads, and skips anyone whose browser asks not to be tracked. Leaderboard nicknames and scores are kept with <a href="https://supabase.com/">Supabase</a>, and only if you add yours. <a href="privacy/">Privacy: what is kept, and how to delete it</a>. The rooms and streets are original drawings. Cast photos are credited on the <a href="#cast">voice cast page</a>.</p>
   <p>Cutaways, lore, and character notes are adapted and reworded from the fan-written <a href="https://familyguy.fandom.com/wiki/Cutaway_gags">Family Guy Wiki</a>, and episode data and notes from Wikipedia and <a href="https://en.wikiquote.org/wiki/Family_Guy">Wikiquote</a>, as of December 2026. All are shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA</a>, and so is that text here. Some details come from episode reviews and recaps. The entries have not been checked against the episodes themselves.</p>
 </footer>
-<!-- big files the front page can open without. fgLate() loads them: right away for a link to an inner page, and a moment later on the front page (see need() in app.js) -->
-<script type="text/plain" data-late src="data/facts.js?v=512d7c6743"></script>
-<script type="text/plain" data-late src="data/hard.js?v=24a8a79b27"></script>
-<script type="text/plain" data-late src="data/quiz-episodes.js?v=35c0192815"></script>
-<script type="text/plain" data-late src="data/quiz-cutaways.js?v=eb90864061"></script>
-<script type="text/plain" data-late src="data/quiz-people.js?v=25b54d0b42"></script>
-<script type="text/plain" data-late src="data/quiz-lore.js?v=531474a9af"></script>
-<script type="text/plain" data-late src="data/notes.js?v=b51c4b33d0"></script>
-<script type="text/plain" data-late src="data/guests.js?v=a264a4ca5f"></script>
-<script type="text/plain" data-late src="data/songs.js?v=f30a94cfc7"></script>
-<script type="text/plain" data-late src="data/stories-1.js?v=b56c6e6f59"></script>
-<script type="text/plain" data-late src="data/stories-2.js?v=93fbc8df6e"></script>
-<script type="text/plain" data-late src="data/stories-3.js?v=088da448c1"></script>
-<script type="text/plain" data-late src="data/stories-4.js?v=ec783913ff"></script>
-<script>fgLate = () => Promise.all([...document.querySelectorAll('[data-late]')].map(t => t.got ||= new Promise((ok, no) => { const s = document.createElement('script'); s.src = t.src; s.async = false; s.onload = ok; s.onerror = () => { t.got = null; no(new Error('not loaded')); }; document.head.append(s); }))); if (document.getElementById('v-explore').hidden) fgLate().catch(() => {});</script>
+<!-- ---- Files a page loads only when somebody opens it ----
+To add a feature, put its scripts and data here (what a file needs goes above it) and name the pages that use it in data-late, with spaces between them:
+  story        everything under #story
+  play/clam    only #play/clam
+  search       the first time somebody uses the search box
+  quiz         the trivia questions: every quiz, and the question that sits on the reading pages
+  home         the lower part of the front page, fetched right after the top of it is up
+A stylesheet for one page works the same way: rel="late" data-late="story" in the head, where it keeps its place in the order.
+app.js opens a page only when its files are here (see route), so a page's script can use its files as if they had always been there.
+But code that runs on other pages must not touch them: name that page here too, or check with fgLate.has('story') first.
+Everything here is also fetched ahead of time once the front page is quiet, so opening a page does not wait for the network. -->
+<script type="text/plain" data-late="quiz" src="data/facts.js?v=148ed5a9c2"></script>
+<script type="text/plain" data-late="quiz" src="data/hard.js?v=797a2f25bd"></script>
+<script type="text/plain" data-late="quiz" src="data/quiz-episodes.js?v=86d59fb2be"></script>
+<script type="text/plain" data-late="quiz" src="data/quiz-cutaways.js?v=b62cea10f0"></script>
+<script type="text/plain" data-late="quiz" src="data/quiz-people.js?v=da375ca9f1"></script>
+<script type="text/plain" data-late="quiz" src="data/quiz-lore.js?v=b94b29c410"></script>
+<script type="text/plain" data-late="ep refs catalog lore search play/course play/sort" src="data/notes.js?v=f9a4734a8d"></script>
+<script type="text/plain" data-late="map search" src="data/ties.js?v=c1ffef4e47"></script>
+<script type="text/plain" data-late="quiz town ep who story gags search" src="data/places.js?v=199b993ebb"></script>
+<script type="text/plain" data-late="town ep who story gags search play/sort" src="data/spots.js?v=4a51837669"></script>
+<script type="text/plain" data-late="town ep who search" src="city.js?v=e93c3dc3f2"></script>
+<script type="text/plain" data-late="town ep who story gags search" src="town.js?v=4c9ee371b0"></script>
+<script type="text/plain" data-late="town ep who search" src="town-map.js?v=f3463fdedf"></script>
+<script type="text/plain" data-late="map" src="people-map.js?v=3c9c644770"></script>
+<script type="text/plain" data-late="quiz" src="why.js?v=3bdb988325"></script>
+<script type="text/plain" data-late="home canon ep who search play/sort" src="data/canon.js?v=e5d2e6a977"></script>
+<script type="text/plain" data-late="home story who ep town search play" src="data/arcs.js?v=237b87e979"></script>
+<script type="text/plain" data-late="story ep" src="story.js?v=15a6bb6fb3"></script>
+<script type="text/plain" data-late="fake" src="data/fakes.js?v=13329f1d95"></script>
+<script type="text/plain" data-late="fake" src="fake.js?v=7f4718e7a9"></script>
+<script type="text/plain" data-late="catalog" src="data/refkinds.js?v=f346a730f5"></script>
+<script type="text/plain" data-late="catalog" src="catalog.js?v=65ea70cc41"></script>
+<script type="text/plain" data-late="play/clam" src="clam.js?v=4851eccef5"></script>
+<script type="text/plain" data-late="search play/sort" src="data/guides.js?v=722431f397"></script>
+<script type="text/plain" data-late="ep guests search play/casting play/tunes" src="data/guests.js?v=a264a4ca5f"></script>
+<script type="text/plain" data-late="ep guests search play/casting play/tunes" src="guests.js?v=d13c166f53"></script>
+<script type="text/plain" data-late="ep songs song search play/casting play/tunes" src="data/songs.js?v=f30a94cfc7"></script>
+<script type="text/plain" data-late="ep songs song search play/casting play/tunes" src="songs.js?v=dc1827ee26"></script>
+<script type="text/plain" data-late="ep play/plot search" src="data/stories-1.js?v=b56c6e6f59"></script>
+<script type="text/plain" data-late="ep play/plot search" src="data/stories-2.js?v=93fbc8df6e"></script>
+<script type="text/plain" data-late="ep play/plot search" src="data/stories-3.js?v=088da448c1"></script>
+<script type="text/plain" data-late="ep play/plot search" src="data/stories-4.js?v=d18df7ca84"></script>
+<script type="text/plain" data-late="ep play/plot search" src="stories.js?v=977078667e"></script>
+<script type="text/plain" data-late="gags" src="gagmap.js?v=aa423f5a47"></script>
+<script type="text/plain" data-late="play" src="data/puzzles.js?v=7b18cf5804"></script>
+<script type="text/plain" data-late="play" src="puzzles.js?v=1c5971320e"></script>
+<script type="text/plain" data-late="play/course" src="course.js?v=ecfde1f7b8"></script>
+<script type="text/plain" data-late="play/clues play/lie" src="data/clues.js?v=155ecfd8b7"></script>
+<script type="text/plain" data-late="play/clues play/lie" src="spotit.js?v=2ae75bdae2"></script>
+<script type="text/plain" data-late="play search" src="whogame.js?v=58a9a45b1f"></script>
+<script type="text/plain" data-late="search" src="search.js?v=42bbbabf2a"></script>
+<script>
+fgLate = (() => {
+  const tags = page => [...document.querySelectorAll('[data-late]')].filter(t => t.dataset.late.split(' ').some(w => w === page || w === page.split('/')[0]));
+  // a file that fails stays failed until the page is loaded again, because the ones after it may have run without it
+  const get = t => t.got ||= new Promise((ok, no) => {
+    const css = t.rel === 'late', s = css ? t : document.createElement('script');
+    s.onload = () => { t.here = true; ok(); }; s.onerror = () => no(new Error((t.src || t.href) + ' did not load'));
+    if (css) t.rel = 'stylesheet'; else { s.src = t.src; s.async = false; document.head.append(s); }
+  });
+  const load = page => Promise.all(tags(page).map(get));
+  load.has = page => tags(page).every(t => t.here);
+  // these two only fetch: nothing is run until app.js asks for the page
+  load.fetch = page => { for (const t of tags(page)) document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: t.rel === 'late' ? 'style' : 'script', href: t.src || t.href })); };
+  load.ahead = async () => { for (const t of document.querySelectorAll('[data-late]')) if (!t.got) try { await (await fetch(t.src || t.href, { priority: 'low' })).blob(); } catch { return; } }; // one at a time, into the browser's cache
+  return load;
+})();
+if (document.getElementById('v-explore').hidden) fgLate.fetch(location.hash.slice(1).split('/').slice(0, 2).join('/')); // a link straight to an inner page
+</script>
 <script src="data/episodes.js?v=5e264b7b4a"></script>
 <script src="data/references.js?v=e5682ac71e"></script>
 <script src="data/cast.js?v=1a51d46dc7"></script>
@@ -169,41 +225,14 @@
 <script src="data/lore.js?v=8b7e4be14d"></script>
 <script src="data/cutaways.js?v=7775828ed4"></script>
 <script src="art.js?v=7c12cb714d"></script>
-<script src="data/ties.js?v=c1ffef4e47"></script>
-<script src="data/places.js?v=199b993ebb"></script>
-<script src="data/spots.js?v=4a51837669"></script>
-<script src="city.js?v=e93c3dc3f2"></script>
-<script src="town.js?v=4c9ee371b0"></script>
-<script src="town-map.js?v=f3463fdedf"></script>
-<script src="people-map.js?v=3c9c644770"></script>
-<script src="why.js?v=3bdb988325"></script>
 <script src="data/refpics.js?v=9c3f75cc67"></script>
-<script src="data/canon.js?v=e5d2e6a977"></script>
 <script src="canon.js?v=58e60ad6c6"></script>
-<script src="data/arcs.js?v=237b87e979"></script>
-<script src="story.js?v=15a6bb6fb3"></script>
-<script src="pics.js?v=f593a78a0d"></script>
-<script src="data/fakes.js?v=13329f1d95"></script>
+<script src="pics.js?v=f679ec2672"></script>
 <script src="eggs.js?v=98f87df37c"></script>
 <script src="scores.js?v=2e534f5745"></script>
-<script src="fake.js?v=7f4718e7a9"></script>
-<script src="data/refkinds.js?v=f346a730f5"></script>
-<script src="catalog.js?v=65ea70cc41"></script>
-<script src="guests.js?v=d13c166f53"></script>
-<script src="songs.js?v=dc1827ee26"></script>
 <script src="account.js?v=d5f0086fd9"></script>
-<script src="clam.js?v=4851eccef5"></script>
-<script src="data/guides.js?v=722431f397"></script>
-<script src="data/puzzles.js?v=7b18cf5804"></script>
-<script src="stories.js?v=977078667e"></script>
-<script src="puzzles.js?v=e597ae17a9"></script>
-<script src="course.js?v=ecfde1f7b8"></script>
-<script src="playground.js?v=27394d6fdc"></script>
-<script src="data/clues.js?v=155ecfd8b7"></script>
-<script src="spotit.js?v=2ae75bdae2"></script>
-<script src="gagmap.js?v=fd5745cabb"></script>
-<script src="search.js?v=207ddb7354"></script>
-<script src="app.js?v=b2709c3045"></script>
+<script src="playground.js?v=d0ad2eb2a8"></script>
+<script src="app.js?v=9d7f360ed0"></script>
 <script src="corrections.js?v=59ebacc097"></script>
 <script src="analytics.js?v=5971e1540c"></script>
 </body>

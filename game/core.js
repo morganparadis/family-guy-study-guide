@@ -11,14 +11,17 @@ export const random = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; l
 // Solid things. add({ x, z, hx, hz, rot, h, onHit }) is a box with half sizes hx and hz, turned by rot about y.
 // near(x, z, r) lists the boxes whose cells touch that circle. onHit(speed, vx, vz) returns true if the box gives way.
 export const makeSolids = () => {
-  const cells = new Map(), S = 24, key = (i, j) => i + ',' + j;
+  const cells = new Map(), S = 24; let asked = 0; const key = (i, j) => i * 65536 + j; // a number, not text: this is asked thousands of times
   const span = b => { const r = Math.hypot(b.hx, b.hz); return [Math.floor((b.x - r) / S), Math.floor((b.x + r) / S), Math.floor((b.z - r) / S), Math.floor((b.z + r) / S)]; };
   const each = (b, f) => { const [a, c, d, e] = span(b); for (let i = a; i <= c; i++) for (let j = d; j <= e; j++) f(key(i, j)); };
   return {
     add: b => { b.rot ||= 0; each(b, k => cells.has(k) ? cells.get(k).add(b) : cells.set(k, new Set([b]))); return b; },
     remove: b => each(b, k => cells.get(k)?.delete(b)),
     move(b, x, z, rot = b.rot) { this.remove(b); b.x = x; b.z = z; b.rot = rot; return this.add(b); },
-    near: (x, z, r) => { const out = new Set(); each({ x, z, hx: r, hz: 0 }, k => cells.get(k)?.forEach(b => out.add(b))); return [...out]; },
+    near: (x, z, r) => { // asked by every car, many times a frame: a box found in two cells is told apart by the number of the question, so nothing is made but the list
+      const out = [], n = ++asked, i1 = Math.floor((x + r) / S), j0 = Math.floor((z - r) / S), j1 = Math.floor((z + r) / S);
+      for (let i = Math.floor((x - r) / S); i <= i1; i++) for (let j = j0; j <= j1; j++) { const c = cells.get(key(i, j)); if (c) for (const b of c) if (b.asked !== n) { b.asked = n; out.push(b); } }
+      return out; },
   };
 };
 // Is a real graphics card doing the drawing? With hardware acceleration switched off, the browser paints every pixel on the

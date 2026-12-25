@@ -70,10 +70,10 @@ export const makeNet = ctx => {
   };
 
   // ---- the field: distance to the nearest road edge, negative on asphalt, with rounded corners where streets meet ----
-  const cells = new Map(), SX = [], SZ = [], SU = [], SV = [], SR = [], SS = [], SL = [];
+  const cells = new Map(), SX = [], SZ = [], SU = [], SV = [], SR = [], SS = [], SL = [], SW = [], SQ = [];
   for (const r of roads) for (let i = 1; i < r.pts.length; i++) {
     const [ax, az] = r.pts[i - 1], [bx, bz] = r.pts[i];
-    const k = SX.length, pad = r.hw + REACH; SX.push(ax); SZ.push(az); SU.push(bx - ax); SV.push(bz - az); SR.push(r.i); SS.push(r.s[i - 1]); SL.push((bx - ax) ** 2 + (bz - az) ** 2 || 1);
+    const k = SX.length, pad = r.hw + REACH; SX.push(ax); SZ.push(az); SU.push(bx - ax); SV.push(bz - az); SR.push(r.i); SS.push(r.s[i - 1]); SL.push((bx - ax) ** 2 + (bz - az) ** 2 || 1); SW.push(r.hw); SQ.push(Math.sqrt(SL[k]));
     for (let i = Math.floor((Math.min(ax, bx) - pad) / CELL); i <= Math.floor((Math.max(ax, bx) + pad) / CELL); i++) for (let j = Math.floor((Math.min(az, bz) - pad) / CELL); j <= Math.floor((Math.max(az, bz) + pad) / CELL); j++) {
       const key = i * 4096 + j; cells.has(key) ? cells.get(key).push(k) : cells.set(key, [k]); }
   }
@@ -84,10 +84,10 @@ export const makeNet = ctx => {
     found = 0; const list = cells.get(Math.floor(x / CELL) * 4096 + Math.floor(z / CELL)); if (!list) return;
     for (let q = 0; q < list.length; q++) {
       const k = list[q], px = x - SX[k], pz = z - SZ[k], u = SU[k], v = SV[k]; let t = (px * u + pz * v) / SL[k]; t = t < 0 ? 0 : t > 1 ? 1 : t;
-      const ex = px - u * t, ez = pz - v * t, r = SR[k], d = Math.sqrt(ex * ex + ez * ez) - roads[r].hw;
+      const ex = px - u * t, ez = pz - v * t, r = SR[k], d = Math.sqrt(ex * ex + ez * ez) - SW[k];
       let m = 0; while (m < found && rid[m] !== r) m++;
       if (m === found) { if (found === 16) continue; found++; rid[m] = r; rd[m] = 1e9; }
-      if (d < rd[m]) { rd[m] = d; rs[m] = SS[k] + t * Math.sqrt(SL[k]); rside[m] = u * pz - v * px; }
+      if (d < rd[m]) { rd[m] = d; rs[m] = SS[k] + t * SQ[k]; rside[m] = u * pz - v * px; }
     }
   };
   const dist = (x, z) => {
