@@ -603,7 +603,6 @@ const REFERENCES_RAW = String.raw`
 23|18|People|scene|Charles Dickens|The time travelers drop in on this English novelist before they meet Mark Twain.
 23|18|People|scene|Ernest Hemingway|This American novelist is another stop on Brian and Stewie's tour of great writers.
 23|18|People|scene|Luke the Evangelist|A Gospel author is the earliest writer that Brian and Stewie visit in the time machine.
-24|0|People|scene|Andie MacDowell|This romantic comedy star tells Lois that her career matters less than she thinks.
 24|3|History & news|scene|Fleet Week|The Clam fills up with sailors because the town is holding its own version of this Navy event.
 24|3|People|scene|Bowen Yang|The big joke in the drag show's song is this comedian's name.
 24|3|History & news|scene|Success Kid|The child from this internet picture is one of the familiar faces that show up once Stewie falls for memes.
@@ -625,5 +624,4 @@ const REFERENCES_RAW = String.raw`
 24|15|Movies|scene|Moulin Rouge!|The royal parties borrow their music from this Baz Luhrmann film.
 24|15|People|scene|J. K. Rowling|This author is among those sent to the guillotine during the French Revolution story.
 25|0|People|scene|Mother Teresa|The Devil still remembers how Stewie once left this humanitarian nun to die.
-25|0|Music|scene|Jingle Bells|Chris opens the group's caroling with the schoolyard Batman version of this holiday song.
 `;
