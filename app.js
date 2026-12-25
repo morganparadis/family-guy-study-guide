@@ -563,7 +563,7 @@ const drawPeople = () => {
 const drawWho = slug => {
   const p = person.get(slug); if (!p) { location.replace('#characters'); return; }
   const told = cuts.filter(c => c.by.includes(p.name)), cs = clipsOf(p);
-  $('v-who').innerHTML = `<div class="top"><span class="code">${esc(p.role)}</span><h1>${esc(p.name)}</h1><p>${esc(p.about)}</p></div>
+  $('v-who').innerHTML = `<div class="top">${(f => f && `<span class="who-mug" aria-hidden="true">${f}</span>`)(faceOf(slug))}<span class="code">${esc(p.role)}</span><h1>${esc(p.name)}</h1><p>${esc(p.about)}</p></div>
   <div class="body">${PLAY.ownerBox(slug)}${PLAY.popQuiz('who', slug)}${(l => l.length ? `<h2>Watch ${esc(p.name)}</h2>${tubes(shuffle(l).slice(0, 6))}${TUBE_NOTE}` : '')(VIDEOS.filter(v => pics.whoIn(v[1]) === slug))}<div class="file"><div><h2${VIDEOS.some(v => pics.whoIn(v[1]) === slug) ? ' class="sec"' : ''}>The file on ${esc(p.name)}</h2>${(used => cardGrid(p.facts.map(f => card(pics.fact(p, f, used), '', esc(f.text) + (f.eps.length ? ` <a href="${epHref(f.eps[0])}">${code(f.eps[0])}</a>` : ''))), 12))(new Set())}</div>
   <div class="side">${cs.length ? cs.slice(0, VIDEOS.some(v => pics.whoIn(v[1]) === slug) ? 3 : 6).map(play).join('') : faceOf(slug) || (s => s ? `<div class="clip">${showPic(s)}</div><p class="meta">${esc(s.tag)}. There is no portrait of ${esc(p.name)} here yet.</p>` : '')(sceneFor(p))}${cs.length ? VIA : ''}<dl>${p.full && p.full !== p.name ? `<dt>Full name</dt><dd>${esc(p.full)}</dd>` : ''}${p.voice ? `<dt>Voice</dt><dd>${esc(p.voice)}</dd>` : ''}${p.first ? `<dt>First episode</dt><dd><a href="${epHref(p.first)}">${esc(p.first.title)}</a></dd>` : ''}${told.length ? `<dt>Cutaways set up</dt><dd>${told.length} in the catalog</dd>` : ''}</dl></div></div>
   ${(l => l.length ? `<h2 class="sec">Around town with ${esc(p.name)}</h2>${spotCards(l)}` : '')(TOWN.where(p).slice(0, 8))}${(l => l.length ? `<h2 class="sec">Storylines with ${esc(p.name)}</h2><ul class="tm-chips">${l.map(a => `<li><a href="#story/${a.id}">${esc(a.name)}</a></li>`).join('')}</ul>` : '')(ARCS.filter(a => a.who.includes(slug)))}
@@ -680,6 +680,14 @@ const brief = p => {
 };
 const shorten = rest => { if (!rest || rest === 'course' || view === 'guests' || view === 'canon' || view === 'ontv') brief($('v-' + view).querySelector('.top h1 + p:not(.pm-say), .st-head h1 + p')); };
 document.addEventListener('focusin', e => { if (phone() && e.target.matches('#next,[data-next],[data-more],[data-on],[data-fake="next"]')) e.target.scrollIntoView({ block: 'nearest' }); });
+// a game on a phone fills the screen: its board starts at the top, long directions show two lines, and the result of an answer comes into view
+const board = st => {
+  const on = phone() && !document.documentElement.dataset.room && !!st.querySelector('.ans,.mem,.guess,[data-check],[data-next],[data-more],[data-on],[data-fake="real"],[data-fake="next"],#type,#flip,#got'); st.classList.toggle('live', on); if (!on) return;
+  if (st.querySelector('.mem,.guess,[data-check]')) brief(st.querySelector('h2 + p, .spread + p')); scrollBy(0, st.getBoundingClientRect().top);
+  const said = st.querySelector('.card [role=status], .card [aria-live]'), row = said && st.querySelector('.row:has(> .btn.go)'); if (!row) return;
+  const r = said.getBoundingClientRect(); scrollBy(0, Math.max(0, Math.min(r.top - 8, r.bottom + 12 - innerHeight + row.offsetHeight)));
+};
+for (const id of ['play', 'trivia', 'fake', 'cards']) new MutationObserver(() => board($(id))).observe($(id), { childList: true });
 document.querySelector('.skip').addEventListener('click', e => { e.preventDefault(); $('main').focus(); });
 // progress that arrives from another device, or from another tab on this one
 const adopt = s => { for (const k of ['box', 'best', 'seen', 'caught', 'asked', 'askedN', 'board', 'nick']) if (s[k] !== undefined) store[k] = s[k]; else if (k === 'nick') delete store.nick; else store[k] = k === 'askedN' ? 0 : k === 'board' ? [] : {}; if (view !== 'trivia' && s.quiz !== undefined) store.quiz = s.quiz; /* a quiz going in another tab stays whole when this one saves */ PLAY.adopt(s.play || {});
