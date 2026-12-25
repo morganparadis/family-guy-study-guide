@@ -23,7 +23,7 @@ export const ITEMS = {
 const IDS = Object.keys(ITEMS), WIRE = ['spill', 'horn', 'barrel', 'suds', 'crate'], SHARED = new Set(WIRE), ROOM = { boxes: 6, barrels: 6, crates: 8, spills: 12, waves: 4 }, HORN_R = 34, SUDS_R = 42;
 const HIT = { spill: ['You slipped on chowder', 1.3], barrel: ['A barrel got you', 1.4], crate: ['It was a decoy', 1.3], horn: ['That was loud', .8] }, SAFE = 3, SLICK = 3;
 const CSS = `
-.drive .item{position:absolute;display:none;left:var(--l);bottom:var(--b);width:calc(var(--u)*8.6);min-width:84px;border-radius:calc(var(--u)*.9);background:#fff;padding:calc(var(--u)*.4);gap:calc(var(--u)*.15);text-align:center;font-size:max(12px,calc(var(--u)*1.1));line-height:1.05}
+.drive .item{position:absolute;display:none;left:var(--l);bottom:var(--b);width:calc(var(--u)*8.6);min-width:84px;border-radius:calc(var(--u)*.9);background:#fff;padding:calc(var(--u)*.4);gap:calc(var(--u)*.15);text-align:center;font-size:max(13px,calc(var(--u)*1.1));line-height:1.05}
 .drive .item.on{display:grid}.drive.off .item{display:none}
 .drive .item svg{width:calc(var(--u)*4.6);height:calc(var(--u)*4.6);min-width:44px;min-height:44px;display:block;margin:auto}
 .drive .item kbd{position:absolute;right:-6px;top:-8px;background:#ffd60a;border:3px solid #111;border-radius:8px;padding:2px 7px;font:inherit}

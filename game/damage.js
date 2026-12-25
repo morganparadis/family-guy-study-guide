@@ -75,7 +75,7 @@ export const buildDamage = ctx => {
   const spot = dt => { if (!at) return; const n = free() ? price(car.id) : 0, d = Math.hypot(state.x - at.x, state.z - at.z), fx = ctx.missions?.fx;
     if (n && !play.pins.has('repair')) play.pins.set('repair', { x: at.x, z: at.z, color: '#9fd4f5', shape: 'ring' });
     if (!n) { if (ring || play.pins.has('repair')) dropRing(); } else if (!ring && d < 120 && fx?.beacon) ring = fx.add(fx.beacon(at.x, at.z, SHOP.r, '#9fd4f5', 'Repairs')); else if (ring && d > 150) { fx.remove(ring); ring = null; }
-    if (doneT > 0) { if ((doneT -= dt) <= 0 || asking()) { doneT = 0; drawCard('', ''); } return; }
+    if (doneT > 0) { if ((doneT -= dt) <= 0 || asking() || play.busy) { doneT = 0; drawCard('', ''); } return; }
     if (!n || d > 24 || asking() || ctx.menu?.screen) return drawCard('', '');
     const can = save.coins >= n; drawCard(n + '|' + can, can ? `Fix everything for ${n} coins. Roll into the blue ring to pay.` : `A repair costs ${n} coins and you have ${save.coins}. Every right answer fixes some for free.`); cardT += dt;
     if (can && cardT > 1.2 && d < SHOP.r + .5 && state.speed < 8 && fix(car.id)) { car.fx.twinkle(state.x, state.y, state.z); drawCard('done', `Good as new for ${n} coins. Drive safe, or do not.`); doneT = 3; } };

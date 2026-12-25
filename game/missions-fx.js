@@ -69,6 +69,8 @@ const CSS = `
 .mis-top.touch button span[aria-hidden]{display:none}
 .mis-top.touch :is(.mis-card small,.mis-card ol,.mis-medal,.mis-missed li,.mis-from figcaption,.mis-won small){font-size:max(13px,calc(var(--u)*1.15))}.mis-top.touch :is(.mis-card p,.mis-end p,.mis-missed li b,.mis-from b){font-size:max(14px,calc(var(--u)*1.25))}
 .hud.touch :is(.mis-title,.mis-panel:not(.docked) .mis-step,.docked:has(.mis-pips:empty) .mis-step,.mis-opts li){font-size:max(13px,calc(var(--u)*1.2))}
+.hud.touch .mis-meter span,.hud.touch .docked .mis-step{font-size:max(13px,calc(var(--u)*1.05))}.mis-top.touch .mis-from small{font-size:13px}
+@media (orientation:landscape) and (min-width:640px){.mis-top.touch .mis-card{width:min(44%,36rem)}}
 `;
 
 export const makeFx = ctx => {

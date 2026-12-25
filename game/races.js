@@ -23,6 +23,7 @@ const CSS = `
 .docked .rc-pos{font-size:calc(var(--u)*1.7)}
 .hud.touch .rc-pos small{font-size:max(13px,.5em)}.hud.touch .docked:has(.rc-pos:not([hidden])) .mis-step{font-size:max(13px,calc(var(--u)*1.05))}
 .rc-count{position:absolute;left:50%;top:23%;transform:translate(-50%,-50%);font:400 calc(var(--u)*11)/1 ${FONT};color:#ffd60a;-webkit-text-stroke:calc(var(--u)*.7) #111;paint-order:stroke fill;pointer-events:none;z-index:7}
+@media (orientation:landscape) and (max-height:520px){.rc-count{top:15%;font-size:calc(var(--u)*8)}}
 .rc-count.go{color:#58c93f}.rc-count[hidden],.rc-rush[hidden],.rc-pop[hidden]{display:none}
 .rc-count:not(.calm){animation:rc-in .3s ease-out}@keyframes rc-in{from{transform:translate(-50%,-50%) scale(1.7)}}
 .rc-rush{position:absolute;inset:0;pointer-events:none;background:repeating-conic-gradient(from 0deg at 50% 46%,rgba(255,255,255,.5) 0 .7deg,transparent .7deg 7deg,rgba(255,214,10,.45) 7deg 7.6deg,transparent 7.6deg 13deg);-webkit-mask-image:radial-gradient(ellipse at 50% 46%,transparent 42%,#000 85%);mask-image:radial-gradient(ellipse at 50% 46%,transparent 42%,#000 85%)}
@@ -125,7 +126,7 @@ export const buildRaces = ctx => {
     const live = r.phase === 'go'; if (live) r.time = r.group ? r.group.time() : r.time + dt;
     if (body.resets !== r.resets && live) back();                                               // a reset puts you back on the course, not just on any road
     // where the car is along the course. It can be found again anywhere up to the next gate, so a shortcut past a gate does not count.
-    const lim = gateAt(r.gate), at = c.locate(car.x, car.z, Math.max(r.prog - 30, -c.lead), Math.min(lim + 14, r.prog + 90), r.prog); if (at.d < c.point(at.s).w + 9) { r.prog = at.s; r.side = at.side; r.offT = 0; } else if (live && (r.prog > 0 || Math.hypot(car.x - r.from.x, car.z - r.from.z) > 25)) { /* waiting on the starting line is not leaving the course */ r.offT += dt; if (r.offT > 3) { r.offT = -4; say('Off the course. Press R to get back', 3000); } }
+    const lim = gateAt(r.gate), at = c.locate(car.x, car.z, Math.max(r.prog - 30, c.closed ? -45 : -c.lead), Math.min(lim + 14, r.prog + 90), r.prog); if (at.d < c.point(at.s).w + 9) { r.prog = at.s; r.side = at.side; r.offT = 0; } else if (live && (r.prog > 0 || Math.hypot(car.x - r.from.x, car.z - r.from.z) > 25)) { /* waiting on the starting line is not leaving the course */ r.offT += dt; if (r.offT > 3) { r.offT = -4; say('Off the course. Press R to get back', 3000); } }
     if (live && r.gate < total() && r.prog >= lim) { r.gate++; if (r.gate < total()) { showGates(); tone(660, 990, .09, 0, 'triangle', .06); if (c.laps > 1 && r.gate % c.gates.length === 0) shout(r.gate / c.gates.length === c.laps - 1 ? 'Last lap' : `Lap ${r.gate / c.gates.length + 1}`, r.trial ? clockOf(r.time) : '', false, 1.5); } }
     if (r.group) { if (live) { r.group.move(r.prog, r.right); r.place = r.group.place() || r.place; } }
     else if (!r.trial) { rivals.update(dt, r, true, onBump, onDone); let ahead = 0, tail = false; for (const o of rivals.list) { if (!o.on) continue; if (o.done || o.s > r.prog) ahead++; const d = o.s - r.prog; if (d > 3.5 && d < 17 && Math.abs(o.side - r.side) < 1.7 && !o.done) tail = true; } if (live) r.place = ahead + 1; r.draft = clamp(r.draft + (tail && car.speed > 9 ? dt : -dt * 2), 0, 2.5); }

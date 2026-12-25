@@ -173,7 +173,7 @@ body.dx-open .hud,body.dx-open .drive{visibility:hidden}
 .dx-how{grid-column:1/-1;margin:0}
 .hud .goals{position:absolute;left:max(env(safe-area-inset-left),calc(var(--u)*.8));top:calc(max(env(safe-area-inset-top),var(--u)*.8) + var(--u)*4.9 + 40px);width:calc(var(--u)*13.5);min-width:150px;display:grid;gap:calc(var(--u)*.6)}
 .hud .goals[hidden]{display:none}
-.hud .goal{min-height:44px;padding:calc(var(--u)*.45) calc(var(--u)*.7) calc(var(--u)*.6);display:grid;gap:3px;text-align:left;background:#fff;border-radius:calc(var(--u)*.9);font-family:"Libre Franklin",system-ui,sans-serif;font-weight:600;font-size:max(12px,calc(var(--u)*.92));line-height:1.2}
+.hud .goal{min-height:44px;padding:calc(var(--u)*.45) calc(var(--u)*.7) calc(var(--u)*.6);display:grid;gap:3px;text-align:left;background:#fff;border-radius:calc(var(--u)*.9);font-family:"Libre Franklin",system-ui,sans-serif;font-weight:600;font-size:max(13px,calc(var(--u)*.92));line-height:1.2}
 .hud .goal[hidden]{display:none}
 .hud .goal b{font-family:"Lilita One","Arial Black",sans-serif;font-weight:400;font-size:max(14px,calc(var(--u)*1.2));line-height:1.1;margin-bottom:2px}
 .hud .goal .gl span+span{white-space:nowrap}.hud .goal .gl{display:flex;justify-content:space-between;gap:8px;align-items:center}
@@ -181,7 +181,9 @@ body.dx-open .hud,body.dx-open .drive{visibility:hidden}
 .hud .goal .gb i{display:block;height:100%;background:#ffd60a}.hud .goal .gb.full i{background:#58c93f}
 .hud .goal.can{background:#ffd60a}.hud .goal .gk{border:2px solid #111;border-radius:.35em;padding:0 .45em;background:#fff}
 .hud.touch .goal .gk{display:none}
-@media (orientation:landscape) and (max-height:520px){.hud.touch .quest .gb,.hud.touch .quest .gl:last-child{display:none}}
+.hud.touch .goals{min-width:164px}
+@media (orientation:landscape) and (max-height:520px){.hud.touch .quest .gb,.hud.touch .quest .gl:last-child{display:none}
+  .hud.touch .goals{top:calc(max(env(safe-area-inset-top),var(--u)*.8) + var(--u)*4.9 + 43px);gap:5px}.hud.touch .goals:not(.slim) .goal{gap:1px;padding-block:3px}.hud.touch .goal b{margin-bottom:0}}
 
 .dx-turns{text-align:center;font-size:17px}.dx-turns b{display:inline-block;padding:1px 8px;border:2px solid var(--k);background:var(--sun);border-radius:4px}
 

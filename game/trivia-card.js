@@ -7,7 +7,7 @@ const CSS = `
 .tq-banner[hidden]{display:none}
 .tq-banner *{box-sizing:border-box}
 .tq-banner.in{animation:tq-in .3s cubic-bezier(.2,1.5,.4,1)}
-.tq-top{display:flex;align-items:center;gap:calc(var(--u)*.6);font-family:"Lilita One","Arial Black",Impact,sans-serif;font-size:max(12px,calc(var(--u)*1.15));letter-spacing:.03em;text-transform:uppercase;color:#a80f16;margin-bottom:calc(var(--u)*.25)}
+.tq-top{display:flex;align-items:center;gap:calc(var(--u)*.6);font-family:"Lilita One","Arial Black",Impact,sans-serif;font-size:max(13px,calc(var(--u)*1.15));letter-spacing:.03em;text-transform:uppercase;color:#a80f16;margin-bottom:calc(var(--u)*.25)}
 .tq-top .tq-title{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tq-top .tq-far,.tq-top .tq-streak{flex:none;background:#111;color:#ffd60a;border-radius:99px;padding:.1em .6em;white-space:nowrap}
 .tq-top .tq-streak{background:#ffd60a;color:#111;border:2px solid #111}
@@ -15,12 +15,12 @@ const CSS = `
 .tq-q{margin:0;font-family:"Lilita One","Arial Black",Impact,sans-serif;font-weight:400;font-size:max(15px,calc(var(--u)*1.65));line-height:1.12;text-wrap:balance}
 .tq-q.long{font-size:max(13px,calc(var(--u)*1.25))}
 .tq-opts{list-style:none;margin:calc(var(--u)*.5) 0 0;padding:0;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:calc(var(--u)*.4)}
-.tq-opts li{display:flex;align-items:center;gap:.4em;min-width:0;border:calc(var(--u)*.22) solid #111;border-radius:calc(var(--u)*.6);padding:.22em .45em .22em .3em;font-weight:800;font-size:max(12px,calc(var(--u)*1.12));line-height:1.1;background:var(--c);color:var(--t);overflow-wrap:break-word}
-.tq-opts li.wide{font-size:max(10px,calc(var(--u)*.9));letter-spacing:-.02em}
+.tq-opts li{display:flex;align-items:center;gap:.4em;min-width:0;border:calc(var(--u)*.22) solid #111;border-radius:calc(var(--u)*.6);padding:.22em .45em .22em .3em;font-weight:800;font-size:max(13px,calc(var(--u)*1.12));line-height:1.1;background:var(--c);color:var(--t);overflow-wrap:break-word}
+.tq-opts li.wide{font-size:max(13px,calc(var(--u)*.9));letter-spacing:-.02em}
 .tq-opts b{flex:none;display:grid;place-items:center;width:1.55em;height:1.55em;border-radius:50%;background:#fff;color:#111;border:2px solid #111;font-family:"Lilita One","Arial Black",Impact,sans-serif;font-weight:400;font-size:1.05em;line-height:1}
 .tq-opts em{font-style:normal;flex:none;font-family:"Lilita One","Arial Black",Impact,sans-serif;font-weight:400}
 .tq-banner.done .tq-opts li{opacity:.38;filter:saturate(.4)}
-.tq-banner.done .tq-opts li:not(.yes):not(.no){display:none}.tq-banner.done .tq-opts{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:calc(var(--u)*.35)}.tq-banner.done .tq-q{font-size:max(12px,calc(var(--u)*1.2))}
+.tq-banner.done .tq-opts li:not(.yes):not(.no){display:none}.tq-banner.done .tq-opts{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:calc(var(--u)*.35)}.tq-banner.done .tq-q{font-size:max(13px,calc(var(--u)*1.2))}
 .tq-banner.done .tq-opts li.yes{opacity:1;filter:none;outline:calc(var(--u)*.3) solid #111;outline-offset:1px}
 .tq-banner.done .tq-opts li.no{opacity:.9;filter:none;background:#fff;color:#a80f16;border-style:dashed}
 .tq-bar{height:calc(var(--u)*.55);margin-top:calc(var(--u)*.5);background:#111;border-radius:99px;overflow:hidden}
@@ -32,9 +32,9 @@ const CSS = `
 .tq-res strong{font-family:"Lilita One","Arial Black",Impact,sans-serif;font-weight:400;font-size:1.25em;margin-right:.3em;padding:0 .35em;border:2px solid #111;border-radius:.3em;background:#ffd60a;color:#111;display:inline-block}
 .tq-banner.right .tq-res strong{background:#15803d;color:#fff}
 .tq-banner.wrong .tq-res strong,.tq-banner.miss .tq-res strong{background:#fff;color:#a80f16}
-.tq-res small{display:block;font-size:.82em;font-weight:600;color:#55504a;margin-top:.2em}
+.tq-res small{display:block;font-size:max(13px,.82em);font-weight:600;color:#55504a;margin-top:.2em}
 @media (orientation:portrait) and (max-width:700px),(max-width:1150px) and (min-height:521px){.tq-opts{grid-template-columns:repeat(min(var(--n,4),2),minmax(0,1fr))}}
-@media (orientation:landscape) and (max-height:520px){.tq-banner{padding:calc(var(--u)*.35) calc(var(--u)*.6) calc(var(--u)*.5)}.tq-q{font-size:max(14px,calc(var(--u)*1.4))}.tq-banner.done .tq-opts li:not(.yes):not(.no){display:none}.tq-banner.done .tq-opts{grid-template-columns:repeat(2,minmax(0,1fr))}.tq-banner.done .tq-q{font-size:12px;font-family:inherit;font-weight:700}}
+@media (orientation:landscape) and (max-height:520px){.tq-banner{padding:calc(var(--u)*.35) calc(var(--u)*.6) calc(var(--u)*.5)}.tq-q{font-size:max(14px,calc(var(--u)*1.4))}.tq-banner.done .tq-opts li:not(.yes):not(.no){display:none}.tq-banner.done .tq-opts{grid-template-columns:repeat(2,minmax(0,1fr))}.tq-banner.done .tq-q{font-size:13px;font-family:inherit;font-weight:700}.tq-opts:has(.wide){grid-template-columns:repeat(2,minmax(0,1fr))}.tq-opts{margin-top:calc(var(--u)*.3);gap:calc(var(--u)*.3)}.tq-opts li{padding-block:.06em;line-height:1.05;letter-spacing:-.02em}.tq-bar{margin-top:calc(var(--u)*.35)}}
 @keyframes tq-in{from{transform:translateY(-30%) scale(.9);opacity:0}}
 @keyframes tq-pop{0%{transform:scale(.6)}60%{transform:scale(1.12)}}
 @keyframes tq-nudge{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
@@ -59,7 +59,7 @@ const CSS = `
 .tq-card ol button{width:100%;height:100%;min-height:54px;display:flex;align-items:center;gap:10px;text-align:left;padding:8px 12px 8px 8px;font:700 16px/1.2 "Libre Franklin",system-ui,sans-serif;color:#111;background:#fff;border:3px solid #111;border-radius:0;box-shadow:0 4px 0 #111;cursor:pointer;touch-action:manipulation;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
 .tq-card ol button b{flex:none;display:grid;place-items:center;width:36px;height:36px;border:3px solid #111;border-radius:50%;background:var(--c);color:var(--t);font:400 20px/1 "Lilita One","Arial Black",Impact,sans-serif}
 .tq-card ol button span{flex:1;min-width:0}
-.tq-card ol button kbd{flex:none;font:700 12px/1 system-ui,sans-serif;border:2px solid #111;border-bottom-width:4px;border-radius:5px;padding:3px 6px;background:#f3efe6;color:#111}
+.tq-card ol button kbd{flex:none;font:700 13px/1 system-ui,sans-serif;border:2px solid #111;border-bottom-width:4px;border-radius:5px;padding:3px 6px;background:#f3efe6;color:#111}
 .tq-root.touch .tq-card ol button kbd{display:none}
 .tq-card ol button:hover:not([aria-disabled=true]){background:#ffd60a}
 .tq-card ol button:active:not([aria-disabled=true]){transform:translateY(3px);box-shadow:0 1px 0 #111}
@@ -68,7 +68,7 @@ const CSS = `
 .tq-card ol button[aria-disabled=true]{cursor:default;box-shadow:none;color:#55504a;border-color:#b9b3aa;background:#fff}
 .tq-card ol button.yes{border:4px solid #17632c!important;color:#17632c!important;background:#eaf6ec!important;font-weight:800}
 .tq-card ol button.no{border:4px dashed #a80f16!important;color:#a80f16!important;background:#fff!important}
-.tq-card ol button em{font-style:normal;display:block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.tq-card ol button em{font-style:normal;display:block;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
 .tq-card .tq-res{margin:0;font-size:16px;font-weight:600;border-left:8px solid #ffd60a;padding:2px 0 2px 12px}
 .tq-card.right .tq-res{border-color:#17632c}.tq-card.wrong .tq-res,.tq-card.miss .tq-res{border-color:#d2161e}
 .tq-card .tq-res strong{font-size:1.3em}
