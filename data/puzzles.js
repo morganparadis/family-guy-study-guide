@@ -302,7 +302,7 @@ Show business episodes|Show business episodes|PTV; Fox-y Lady; Stewie B. Goode; 
 It killed somebody|died/choked/killed|A unicycle~from a unicycle; A hug~a hug from Peter; A dinner roll~dinner roll; A porch step~single porch step
 It hurt Peter|Peter/him|An energy drink~homemade energy drink; Thirty burgers; Skydiving; The basement stairs?1~basement stairs
 It knocked out Cleveland's bathtub|bathtub/tub|A stolen giraffe~giraffe that Peter stole; A giant balloon~giant balloon inside; A missile~sets off a missile; A moving truck~with the moving truck
-It hurt Brian|Brian|A box of chocolates~whole box of Valentine; A hernia~Brian gets a hernia; A passing bus^2~passing bus hits Brian; His own collar~with his own collar
+It hurt Brian|Brian|A box of chocolates~whole box of Valentine; A hernia~Brian\'s hernia bursts; A passing bus^2~passing bus hits Brian; His own collar~with his own collar
 
 Brian has worked there, or owned a share|Brian|Mega Hardware; Sunny Side Cup; Quahog Cabana Club; Frank's Restaurant, Jr.^3
 Peter has worked there, or started it|Peter|Happy-Go-Lucky Toy Factory; Pawtucket Brewery; Big Pete's House of Munch; Peter's Wife's Cookies
@@ -364,7 +364,7 @@ Pets|cat/dog/rabbit|Jesse@-~Jesse, an elderly dog; James@-~His cat James; Steven
 "Adventure" is missing from the title|.|Island ___; Stu and Stewie's Excellent ___; Stewie, Chris, & Brian's Excellent ___; The New ___s of Old Tom
 "Meg" is missing from the title|.|Hard Boiled ___; The Chicken or the ___; White ___ Can't Jump?2; Quagmire and ___
 
-Famous, and lived with or near the Griffins|.|Rob Gronkowski~Gronkowski moves in next door; Chevy Chase?3~New neighbors Chevy Chase and Dan Aykroyd; Dan Aykroyd~New neighbors Chevy Chase and Dan Aykroyd; O.J. Simpson~golf with O.J. Simpson and brings him home
+Famous, and lived with or near the Griffins|.|Rob Gronkowski~Gronkowski moves in behind the Griffins; Chevy Chase?3~New neighbors Chevy Chase and Dan Aykroyd; Dan Aykroyd~New neighbors Chevy Chase and Dan Aykroyd; O.J. Simpson~golf with O.J. Simpson and brings him home
 Famous, and went out with a Griffin|.|Jennifer Love Hewitt~he dates Jennifer Love Hewitt; Taylor Swift~Taylor Swift accepts Chris's invitation; Lauren Conrad~wakes up beside reality star Lauren Conrad; Cheryl Tiegs~great love, Cheryl Tiegs
 Famous, and got hurt by somebody from Quahog|.|Will Ferrell~Los Angeles to punch Will Ferrell; Justin Bieber~knocks out Justin Bieber; Homer Simpson^1~drives Peter and Homer into an epic brawl; William Shatner~run over William Shatner
 Famous, and used to be president|.|Bill Clinton^2; Abraham Lincoln; George W. Bush; Ronald Reagan

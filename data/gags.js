@@ -622,7 +622,7 @@ const GAGS_RAW = String.raw`
 11x8|An angel lets him pick from Mary and Joseph's list of names
 12x13|The guys search the world to ask him to stop fixing football games
 12x15|Stewie claims to be a better coach than him
-16x20|He shares a stuck elevator with a comatose Peter
+16x20|He shares a slow elevator with a comatose Peter
 18x19|He throws Adam and Eve out of paradise and into Jacksonville
 22x15|He ends up as a mailman after Brian erases religion
 24x6|He gets a prayer from Peter, and an angel named Jerry clears the snow
@@ -792,7 +792,7 @@ const GAGS_RAW = String.raw`
 4x29|Peter does Spider-Man to the wrong hero's theme song
 5x1|Robin arrives to help four girls whose car is teetering over a ravine
 7x10|Commissioner Gordon signals Batman with some bathroom news
-13x12|Stewie works the 1989 Batman into his run of impressions
+13x12|Joe works the 1989 Batman into his run of impressions
 15x4|Mayor West finally suits up as Batman
 17x20|The end credits add a bit of Batman music to honor Adam West
 19x7|Peter thinks that the next mayor should be another old Batman
@@ -2903,7 +2903,7 @@ const GAGS_RAW = String.raw`
 2x14|Peter, as the cool teen Lando, goes with Connie and then says that he wanted to take Meg
 5x8|Meg has no date for the junior prom, so Brian takes her
 13x13|Meg tries to pay for prom with Beanie Babies
-14x19|Chris is voted homecoming king as a cruel joke
+14x19|Chris is voted homecoming king out of pity
 15x5|Chris brings Taylor Swift
 17x15|Quagmire is a chaperone and meets a daughter he did not know about
 19x6|Meg has no date, and then there is Bruce
@@ -3279,7 +3279,7 @@ const GAGS_RAW = String.raw`
 14x5|"Danger Zone" plays while young Peter swings nunchucks
 16x14|Peter hands out sunglasses that play his songs
 17x10|The guys watch Caddyshack, theme song included
-18x1|Joe tells him that the gopher sang it better
+18x1|Joe tells him that the gopher sang it
 20x4|He says that the show has bought him several hot tubs
 # Jolly Farm Revue|gag|The British children's show that Stewie loves enough to leave the country for.
 3x20|Stewie runs away to London to join the cast

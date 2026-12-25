@@ -305,7 +305,7 @@ const SPOTS_RAW = String.raw`
 - Brian takes a job here because he can no longer be covered by Peter's health insurance.|15x3
 - He starts acting like a rugged working man, which wears on Stewie and the rest of the staff.|15x3
 - Stewie gets him fired with a shaken soda, left for the manager as a present from Brian.|15x3
-- Brian gets a hernia while hauling Stewie back to confess.|15x3
+- Brian's hernia bursts while he is hauling Stewie back to confess.|15x3
 - Stewie operates with hardware tools, guided by everything Brian picked up on the job.|15x3
 = 15x3|Home Depot
 = 15x3|Brian at the hardware store
@@ -1175,7 +1175,7 @@ const SPOTS_RAW = String.raw`
 - Brian's boss at the real estate office gives him a condo that has been almost impossible to sell.|13x4
 - Brian sells it to Quagmire by saying that a pilot he hates wants it.|13x4
 - The sales video looks lovely. The real place is a run-down dump.|13x4
-- Quagmire gets even by punching out the new teeth that he had helped Brian get.|13x4
+- Quagmire gets even by knocking out the new teeth that he had helped Brian get.|13x4
 = 13x4|The rival pilot trick
 = 13x4|The video lied
 = 13x4|Quagmire takes the teeth back

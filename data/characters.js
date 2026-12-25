@@ -2,7 +2,7 @@
 const CHARACTERS_RAW = String.raw`
 # peter|Peter Griffin|Justin Peter Löwenbräu Griffin|Griffin dad, brewery worker, menace|Seth MacFarlane|1x1
 > Quahog's most dangerous man with a free afternoon. His paperwork alone is a mystery: wrong name, wrong country, wrong father.
-- Birth records dug up during Quagmire's court trouble show that Peter is really his middle name and Justin is his first.|13x10
+- The birth certificate he needs to open a bank account shows that Peter is really his middle name and Justin is his first.|13x10
 - The beer-brand middle name Löwenbräu came out at a high-society gathering and the show has barely touched it since.|2x1
 - He was born in Mexico and his mother never did the paperwork, so he spent decades in America as an undocumented immigrant.|6x6
 - He got his citizenship by calling off a servants' revolt against his father-in-law, who pulled strings for him in return.|6x6
@@ -1043,7 +1043,7 @@ const CHARACTERS_RAW = String.raw`
 - He agreed to help her work through her bucket list.|17x1
 - She accepted his proposal when her outlook took a turn for the worse.|17x1
 - Just as they finished their vows, her doctor arrived with the news that she was cured.|17x1
-- Back in health, she ate with enormous enthusiasm and moved Brian into an apartment with her mother, Helen, and her cats.|17x1
+- Back in health, she ate with enormous enthusiasm and moved into Brian's old apartment with her mother, Helen, and her cats.|17x1
 - She collapsed after choking on nachos, then recovered just as Brian thought he was free.|17x1
 - When caring for an overweight and injured Brian became too much, she dropped him at the pound to be put down.|17x2
 - She dies at the very end of that story, and Brian dumps her ashes in the bushes.|17x2
@@ -2728,7 +2728,7 @@ const CHARACTERS_RAW = String.raw`
 - His costume hangs in the hallway when the show takes viewers behind the scenes.|15x4
 - It also turns up in the storage unit where Peter spends the night.|17x18
 - The outfit was popular enough to be made into an action figure.|4x3
-- The suit shares backstage space with the Petoria flag and Peter's banana costume.|15x4
+- The suit shares backstage space with the Petoria flag and Brian's banana costume.|15x4
 - Peter wore the suit once. Since then, the show has only brought it back as an old prop.|4x3,15x4,17x18
 # phil-and-candy-straight|Phil and Candy Straight|Phil and Candy Straight|Bruce's parents||19x6
 > The Straights had one big hope for their son. It was right there in the family name.

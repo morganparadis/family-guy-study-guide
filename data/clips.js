@@ -271,7 +271,7 @@ const CLIPS = [
   ['principal-shepherd', 'YOvHmUX74zwySM4GSh', 'A scruffy, bearded Principal Shepherd moving in with the Griffins', '18x20', 'How Shepherd ended up on the couch;Principal Shepherd'],
   ['', 'l43Jyhk5IhDeTgdyW9', 'A picture book about a dumb white dog', '18x20', 'Stewie wins the book lawsuit'],
   ['', 'XBWT6HATPdguLMTDKv', 'The Griffins huddled in a dim motel room', '18x19', 'A hurricane and a motel Bible'],
-  ['brian', 'KFhFZYRcUYvAD2Kgzs', 'Brian bobbing in floodwater outside the motel', '18x19'],
+  ['brian', 'KFhFZYRcUYvAD2Kgzs', 'Brian bobbing in floodwater during the hurricane', '18x19'],
   ['', 'llOKypqzQt1shjCj4S', 'A giant bird carrying Meg off in a Bible story', '18x19'],
   ['meg', 'MFJGkjUl9Aws0Uw18E', 'Meg bursting through the doors to announce she is alive', '18x18'],
   ['peter', 'QxqvTP0C57WsLv8L3f', 'Peter on the phone guessing Meg\'s birthday at a carnival booth', '18x18', 'Meg gets a birth date'],

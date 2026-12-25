@@ -6006,7 +6006,7 @@ const NOTES_RAW = String.raw`
 14|14|L|Contradictions and retcons|Quagmire could have bought the beer|Quagmire is 61, the same age given in "FOX-y Lady." That makes him old enough to buy alcohol legally under the town's new limit.
 14|14|L|Behind the scenes|Written by Shawn Ries|The script is by Shawn Ries, with Joseph Lee directing. It carries production code DACX13.
 14|14|L|Small facts|The drinking age goes to 50|Mayor West raises the legal drinking age to 50 after one more of Peter's drunken incidents. Counted in dog years, Brian is the only friend old enough to buy beer.
-14|14|L|Small facts|Community service for two|Peter has Brian buy his beer for him. Both are caught breaking the new law and sentenced to community service.
+14|14|L|Small facts|Community service for two|Peter has Brian buy his beer for him. Brian is caught buying it, Peter is caught littering, and both are sentenced to community service.
 14|14|L|Small facts|Do not whistle without a car|Peter whistles for Brian, who arrives wagging his tail and expecting a car ride. Told it is only a question, Brian says never to do that again.
 14|14|L|Behind the scenes|Mayor Jay Leno|Jay Leno guest stars as a mayor who is also named Jay Leno.
 14|14|L|Behind the scenes|Oliver Platt is an impression|The out-of-breath Oliver Platt on the stairs is really comedian Jon Daly.
@@ -6077,7 +6077,7 @@ const NOTES_RAW = String.raw`
 14|19|L|Hidden details|Peter's social media is real|The Twitter handle on Peter's feed belongs to an actual account, though it had been quiet since 2012. His Instagram page was still active.
 14|19|L|Contradictions and retcons|The disappearing book|Brian's book is on the arm of the couch before a commercial break and is gone when the scene picks up again.
 14|19|L|Behind the scenes|Written by Damien Fahey|Julius Wu directed from a script by Damien Fahey, under production code DACX17.
-14|19|L|Small facts|A homecoming prank|Chris is voted homecoming king, and Meg finds out that the popular kids chose him as a joke.
+14|19|L|Small facts|A homecoming prank|Chris is voted homecoming king, and Meg suspects a prank. The truth is that his classmates felt sorry for him.
 14|19|L|Small facts|Losing Cleveland to Jerome|Cleveland starts spending his time with Jerome. Peter and the others are jealous and scheme to win him back.
 14|19|R|People|George W. Bush|Stewie says Chris was elected out of pity, and Brian compares it to the election of this president. Stewie is too tired to argue.
 14|19|L|Behind the scenes|Half of One Direction shows up|Liam Payne and Louis Tomlinson voice themselves in the camping gag. Simon Cowell, who put the band together, is a guest too.
@@ -6148,7 +6148,7 @@ const NOTES_RAW = String.raw`
 15|4|R|TV|American Dad!|Stan had already walked off his own set in the episode "Bar Mitzvah Hustle."
 15|4|R|TV|Batman|Mayor West turns up in his Batman costume, a nod to the actor's 1960s role.
 15|4|R|Movies|Old Yeller|Lois claims that Brian's death was arranged so he would be free to make a new version of this dog movie.
-15|4|R|People|David Spade|The comedian takes over the part of Peter when Peter is let go.
+15|4|R|People|David Spade|The comedian takes over Peter's place in the family when Peter is let go.
 15|4|L|Hidden details|Lois's famous friends|The photos in Lois's dressing room show her hugging past guests such as Gene Simmons, Ryan Reynolds, and Liam Neeson.
 15|4|L|Hidden details|More props in the halls|Among the relics backstage are Gary the No-Trash Cougar, the Petoria flag, the banana suit, Meg's "Megatron" birth certificate, and Stewie's ray gun and "Die Lois" needlework.
 15|4|L|Time travel and other universes|Sister shows went backstage too|The Cleveland Show also presented itself as a production in "Cleveland Live!" American Dad! did so in "Bar Mitzvah Hustle," when Stan storms off over a badly written scene.
@@ -6156,7 +6156,7 @@ const NOTES_RAW = String.raw`
 15|4|L|Hidden details|The writers drew themselves in|The people around the table in the writers' room are cartoons of the show's real writing staff, with one main woman among them.
 15|4|L|Callbacks across seasons|The real reason Brian died|Lois explains away the events of "Life of Brian" by saying that Brian needed time off to make a movie.
 15|4|L|Callbacks across seasons|The nickels hit familiar scenes|Some shots of Peter being hit with a bag of nickels look like outtakes from "Save the Clam," "Peter Problems," and "Long John Peter."
-15|4|L|Contradictions and retcons|James Woods works with David Spade|In "Back to the Woods," James Woods swore he would never work with David Spade. Here he hosts the episode in which Spade is the new Peter.
+15|4|L|Contradictions and retcons|James Woods works with David Spade|In "Back to the Woods," James Woods swore he would never work with David Spade. Here he hosts the episode in which Spade takes Peter's place.
 15|4|L|Behind the scenes|Written by Andrew Goldberg|Joe Vaux directed from a script by Andrew Goldberg, under production code DACX20. The DACX prefix belongs to the production run that mostly aired in season 14.
 15|4|R|TV|8 Simple Rules|Peter's replacement by David Spade echoes this sitcom, which Spade joined after its father character left the series.
 15|4|L|Small facts|Peter pitches his own show|After he is replaced on the series, Peter goes to Fox with an idea for a show of his own.
@@ -6164,7 +6164,7 @@ const NOTES_RAW = String.raw`
 15|4|L|Behind the scenes|A real Doctor|David Tennant, one of the stars of "Doctor Who," guests as the Doctor.
 15|5|R|People|Anne Murray|Stewie brings up the time he broke into the singer's house.
 15|5|R|Music|Self Esteem|The Offspring song plays as Peter pulls up to collect a passenger.
-15|5|R|Brands & games|Lyft|Peter works as a driver for the ride service.
+15|5|R|Brands & games|Lyft|Peter takes up driving for hire, the business that this ride service shares with Uber.
 15|5|R|Music|True|The Spandau Ballet song is played at the homecoming dance.
 15|5|R|Music|Home|An instrumental version of the Daughtry song follows the scene where the family watches Taylor's music video.
 15|5|L|Callbacks across seasons|The Anne Murray break-in|Stewie's comment about breaking into Anne Murray's home refers to what he and Brian got up to in "Chris Cross."
@@ -6256,8 +6256,8 @@ const NOTES_RAW = String.raw`
 15|12|L|Callbacks across seasons|The closing theme is a remix|The usual end music is swapped for a mix of old lines, including "Butt scratcher," Lois's chowder question in "8 Simple Rules for Buying My Teenage Daughter," and Cleveland's cries as his bathtub falls.
 15|12|L|Behind the scenes|Written by Anthony Blasucci|Anthony Blasucci wrote the script and Joe Vaux directed it. The production code is EACX09.
 15|12|L|Behind the scenes|The smallest audience of season 15|About 1.86 million people watched on February 12, 2017, fewer than for any other episode that season.
-15|12|L|Small facts|From podcast to DJ booth|The guys try to start a podcast, which leads to arguments and to Peter becoming a DJ. The loud music costs him his hearing.
-15|12|L|Small facts|Lois develops an allergy|Lois becomes allergic to Brian, and he has to move into Stewie's room.
+15|12|L|Small facts|From podcast to DJ booth|The guys try to start a podcast, which leads to arguments and to Peter becoming a DJ. Then he loses his hearing.
+15|12|L|Small facts|Lois blames Brian for her sneezing|Lois decides that she is allergic to Brian, and he has to move into Stewie's room.
 15|12|L|Small facts|Meg's buzz cut|Meg strolls in with her head shaved, mentions a wild couple of days, and gets no interest at all from Chris.
 15|12|L|Behind the scenes|Marlee Matlin is Stella|Marlee Matlin plays Stella, one of Peter's coworkers at the brewery.
 15|13|R|Music|The Money Song|The Dean Martin song plays over Brian and Carter's montage together.
@@ -6310,7 +6310,7 @@ const NOTES_RAW = String.raw`
 15|16|L|Hidden details|Peter's math turns into celebrities|Peter tries to work out some math in thought bubbles, but the numbers give way to live-action celebrities, each with their own song.
 15|16|L|Behind the scenes|Written by Damien Fahey|Steve Robertson directed from a script by Damien Fahey, under production code EACX13.
 15|16|L|Small facts|Peter's food truck|Peter opens a food truck to rebel against Lois's healthy meals and to earn some money. Eating his own junk food leaves him morbidly obese.
-15|16|L|Small facts|Meg takes up roller derby|Chris warns Meg that roller derby is too dangerous. She joins a team anyway and gets hurt.
+15|16|L|Small facts|Meg takes up roller derby|Chris warns Meg that roller derby is too dangerous. She joins a team anyway, and he is the one who gets hurt.
 15|16|L|Behind the scenes|The rich athlete's voice|Neil Brown Jr. voices the athlete in the gag about having too much money.
 15|17|R|People|Ted Williams|The show jokes about the baseball great, whose head and body were frozen separately after his death.
 15|17|R|Music|Got Your Money|The Ol' Dirty Bastard song with Kelis plays at the party for the ex-wives.
@@ -6407,7 +6407,7 @@ const NOTES_RAW = String.raw`
 16|3|L|Behind the scenes|Alex Borstein's Emmy|Alex Borstein won an Emmy for this episode, in which she plays Lois, Barbara Pewterschmidt, and Natalia.
 16|3|L|Behind the scenes|Written by Tom Devanney|Tom Devanney wrote the script and Steve Robertson directed it. The production code is FACX02.
 16|3|L|Small facts|Babs hires the nanny|Barbara Pewterschmidt dislikes how the Griffin children are being looked after and pays for a nanny. The free time nearly breaks up Peter and Lois.
-16|3|L|Small facts|The nanny is an assassin|Natalya is secretly a killer from Belarus. She protects Stewie when rival spies shoot up the Griffin house.
+16|3|L|Small facts|The nanny is an assassin|Natalia is secretly a killer from Belarus. She protects Stewie when rival spies shoot up the Griffin house.
 16|3|R|Movies|An American Tail|The nanny tells Stewie she was sent to eliminate Fievel Mousekewitz, the mouse hero of this animated film.
 16|3|L|Small facts|An Amber alert with a goat|Peter's phone reports that Stewie was last seen with a goat in a 1998 Toyota Tercel heading north on I-95. Carter only wants to know how to switch the alerts off.
 16|3|L|Behind the scenes|Beating the boss|When Alex Borstein won the Emmy for this episode, one of the other nominees was Seth MacFarlane, up for "Send in Stewie, Please."
@@ -6526,7 +6526,7 @@ const NOTES_RAW = String.raw`
 16|10|L|Banned, cut, and changed|Censors rejected several angles|The book Inside Family Guy says the network kept turning down shots of Max and Ellie mating. The version shown from Ellie's point of view was finally approved.
 16|10|L|Behind the scenes|Written by Steve Callaghan|Brian Iles directed from a script by Steve Callaghan, under production code FACX09.
 16|10|L|Small facts|The prize at the dog show|Brian falls for a show dog named Ellie. He enters a dog show because the winner will be the one chosen to breed with her.
-16|10|L|Small facts|Killing off Arthur Valentine|Peter and Lois cannot convince Chris that "Arthur Valentine" is made up, so they kill the character off. Chris sinks into depression.
+16|10|L|Small facts|Killing off Arthur Valentine|Peter and Lois cannot convince Chris that "Arthur Valentine" is made up, so they kill the character off. The shock leaves Chris unable to move or speak.
 16|10|L|Behind the scenes|Amanda Seyfried is Ellie|Amanda Seyfried voices Ellie, the show dog Brian falls for.
 16|11|R|Music|It's So Hard to Say Goodbye to Yesterday|The Boyz II Men recording plays the episode out.
 16|11|R|TV|The Simpsons|Peter's side story resembles both "New Kid on the Block" and "The Genesis Tub," the tale of Lisa's tiny civilization.
@@ -6641,7 +6641,7 @@ const NOTES_RAW = String.raw`
 16|17|L|Hidden details|Stewie's inventions always fail|Brian complains that every machine Stewie builds breaks at the very moment they need it.
 16|17|L|Hidden details|Quagmire sees through it|Stewie does his best to act like Peter, but Quagmire realizes right away that everybody has traded bodies.
 16|17|L|Hidden details|Peter notices the car seat|While stuck in Stewie's body, Peter points out that the car seat was never fastened properly.
-16|17|L|Contradictions and retcons|Why was Lois spared?|Lois avoids the body swap because she is off in Weekapaugh when Brian crashes the car. Yet distance does not stop Brian from ending up in Peter's body.
+16|17|L|Contradictions and retcons|Why was Lois spared?|Lois avoids the body swap because she is off in Weekapaug when Brian crashes the car. Yet distance does not stop Brian from ending up in Peter's body.
 16|17|L|Behind the scenes|Written by Kevin Biggins|The script is by Kevin Biggins, with Mike Kim directing. It carries production code FACX14.
 16|17|L|Small facts|It starts as a plan to fix Brian|Stewie first uses his invention to trade places with Brian so that he can straighten out Brian's life. The swapping then spreads around Quahog.
 16|17|L|Small facts|The news team swaps too|Tricia Takanawa and weatherman Ollie Williams trade bodies on the air, and Tricia finds herself giving the forecast as him.
@@ -6891,7 +6891,7 @@ const NOTES_RAW = String.raw`
 17|15|R|Brands & games|Speedboat crash video|The boat ride scene takes its inspiration from a speedboat accident clip that circulated on YouTube.
 17|15|R|Movies|Star Wars|Dead Quahog residents, plus Mayor Adam West, appear as translucent Force ghosts in the style of the saga.
 17|15|R|TV|American Dad!|The show's characters stand in the big crowd scene even though Peter never calls for them.
-17|15|R|Music|Oye Como Va|The music in the cutaway about Pete's headphones is a play on Santana's version of this song.
+17|15|R|Music|Oye Como Va|The music in the cutaway about Petes headphones is a play on Santana's version of this song.
 17|15|R|Music|Apache|Cleveland dances to the Sugarhill Gang's recording of this track.
 17|15|R|Music|One Week|Joe attempts to sing along with the Barenaked Ladies hit but cannot keep pace with its rapid words.
 17|15|R|TV|The Orville|Peter calls for the show to join the crowd, and only the spaceship turns up, with none of its cast.
@@ -7045,7 +7045,7 @@ const NOTES_RAW = String.raw`
 18|1|L|Deaths and returns|Seamus steps into the opening|Seamus takes the late Mayor Adam West's spot in the opening number.
 18|1|L|Small facts|Joe is 40|Quagmire mentions in passing that his friend Joe is 40 years old.
 18|1|L|Small facts|Meg's powdered donut diet|Chad works out that Meg's odd bathroom results come from living on powdered donuts.
-18|1|L|Hidden details|Chad disappears without a word|Meg's potential boyfriend Chad is simply gone once the Griffins get home, and nobody explains it.
+18|1|L|Hidden details|Chad disappears without a word|Meg's potential boyfriend Chad loses his head to the wave, and once the Griffins get home, nobody mentions him.
 18|1|L|Small facts|Nick Viall's birthday episode|Guest star Nick Viall turned 39 on the day this episode first aired.
 18|1|L|Behind the scenes|Written by Travis Bowe|John Holmquist directed from a script by Travis Bowe, under production code HACX18. The HACX prefix belongs to the production run that mostly aired in season 17.
 18|1|R|Movies|The Poseidon Adventure|The second half follows this 1972 disaster film: a rogue wave flips the cruise ship and the survivors climb toward the hull.
@@ -7101,7 +7101,7 @@ const NOTES_RAW = String.raw`
 18|4|L|Contradictions and retcons|The Hollywood sign keeps its D|The BoJack Horseman spoof shows a complete Hollywood sign, although that series is missing the final letter for most of its run.
 18|4|L|Behind the scenes|Written by Kirker Butler|Greg Colton directed from a script by Kirker Butler, under production code JACX02.
 18|4|L|Behind the scenes|The biggest audience of season 18|About 2.64 million people watched on October 20, 2019, more than for any other episode that season.
-18|4|L|Small facts|Three pilots for the focus group|The reboots tested are "Lois!", with Lois after a brewery promotion, "The Q", a teen mystery about Meg's murder, and "Family Guy Again", built on unpopular characters.
+18|4|L|Small facts|Three pilots for the focus group|The reboots tested are "Lois!", with Lois after a big promotion at work, "The Q", a teen mystery about Meg's murder, and "Family Guy Again", built on unpopular characters.
 18|4|L|Small facts|The Q's young detectives|In the teen drama reboot, Chris, Ruth, Patty, and Neil are the leads who have to work out who killed Meg.
 18|4|L|Small facts|A spin-off nobody asked for|"Family Guy Again" is led by Chris, Joe, and Tricia Takanawa, on the idea that they are the show's least popular characters.
 18|4|R|Brands & games|Netflix|After the three pilots, Peter comes in with more ideas, among them a version of the show made for this streaming service.
@@ -7237,7 +7237,7 @@ const NOTES_RAW = String.raw`
 18|11|L|Behind the scenes|Written by Kirker Butler|The script is by Kirker Butler, with Julius Wu directing. It carries production code JACX11.
 18|11|L|Small facts|A rich old friend|Brian thinks about getting neutered after catching up with an old friend who has become wealthy.
 18|11|L|Small facts|The haircut Peter hates|Lois comes home with a new hairstyle, and Peter dislikes it enough to take a stand.
-18|11|L|Behind the scenes|Brian's rich friend has a TV detective's voice|Christopher Meloni of "Law & Order: Special Victims Unit" voices George Townshend.
+18|11|L|Behind the scenes|Brian's rich friend has a TV detective's voice|Christopher Meloni of "Law & Order: Special Victims Unit" voices George Townsend.
 18|12|R|Music|When the Night Comes|The Joe Cocker song swells as Peter, just rescued from the tunnel, runs to Lois.
 18|12|R|Brands & games|Mail Boxes Etc.|Cleveland rents a box at this store and hides it from Donna.
 18|12|R|TV|Seinfeld|Joe says he once appeared on the sitcom. His voice actor, Patrick Warburton, played David Puddy.
@@ -7279,7 +7279,7 @@ const NOTES_RAW = String.raw`
 18|14|R|Music|Camptown Races|The piano tune accompanies the photo booth gag about John Wilkes Griffin.
 18|14|R|Music|The Hampsterdance Song|Peter proposes this Hampton the Hamster novelty tune as a new national anthem.
 18|14|R|Music|The Star-Spangled Banner|Peter wants to replace the national anthem with a novelty song about hamsters.
-18|14|R|Brands & games|Disney|Carter's punch sets cartoon birds circling Peter, and he worries what the company will think when an escalator crushes them.
+18|14|R|Brands & games|Disney|A blow from Carter sets cartoon birds circling Peter, and he worries what the company will think when an escalator crushes them.
 18|14|R|TV|The Cleveland Show|Cleveland says the story introducing Waquahog was meant to open a fifth season of his canceled spinoff.
 18|14|R|People|Salma Hayek|Peter solemnly recalls a love scene between her and Edward Norton.
 18|14|R|People|Edward Norton|Peter treats the actor's love scene with Salma Hayek as a solemn occasion.
@@ -7307,7 +7307,7 @@ const NOTES_RAW = String.raw`
 18|15|L|Small facts|Brian takes the credit|The families go to an escape room because Quagmire is on medication and cannot drink. Brian lets Stewie solve the puzzles and then claims the glory.
 18|15|L|Small facts|The Rubik's Cube video|Brian shows Stewie a clip of baby Chris solving a Rubik's Cube and says puberty wiped out his brains. Run the other way, the tape shows Chris eating the cube.
 18|15|R|Movies|Splice|Brian hopes this film will tell him how to fix Stewie, but Peter has recorded over it.
-18|15|L|Time travel and other universes|Brian drowns his future self|Brian goes back to the moment before the machine is finished and admits the prank. Stewie's price is that Brian must drown his later self to repair the timeline.
+18|15|L|Time travel and other universes|Brian drowns his future self|Brian goes back to the moment before the machine is finished and admits the prank. One of the two Brians has to be drowned to repair the timeline, and by the rule it is the later one.
 18|15|L|Behind the scenes|Judy Greer in two gags|Judy Greer voices the client of Bozo the tax accountant and also the assistant to Sylvester Stallone.
 18|16|R|Brands & games|Cap'n Crunch|The episode jokes about how the cereal cuts up the roof of your mouth.
 18|16|R|Music|Ode to My Family|Peter cannot bear this song by the Cranberries.
@@ -11387,7 +11387,7 @@ const NOTES_RAW = String.raw`
 13|14|R|Places|Niagara Falls Aero Car|Joe tricks Peter into opening the door of the aerial tram so he can jump, and the struggle sends the guys into the water.
 13|14|L|Places and things|The pudding billboard|The whole adventure begins at the Clam, where the guys argue about whether a new billboard advertising pudding contains the real thing.
 13|14|L|Small facts|Joe saves all three|After the others fall into the river, Joe races along the shore in his wheelchair and dangles his legs so they can climb to safety.
-13|14|L|Hidden details|Mourners who should be missing|Quagmire and Cleveland attend Peter's imagined funeral, even though both went into the falls along with him.
+13|14|L|Hidden details|Mourners who should be missing|Quagmire and Cleveland attend Peter's imagined funeral, even though both went into the river along with him.
 13|14|L|Hidden details|An enclosed aero car|The episode draws the Niagara aero car as a closed gondola, but the real attraction is open-air and not wheelchair accessible.
 13|14|L|Contradictions and retcons|Quagmire's first touch|Quagmire says grabbing Joe's legs is the first time he has touched him, although "Halloween on Spooner Street" showed otherwise.
 13|14|L|Callbacks across seasons|Donna's aunt|Cleveland mentions a visit from Donna's aunt. The only aunt seen on "The Cleveland Show" was Auntie Momma, really Donna's uncle in disguise.
@@ -12049,7 +12049,7 @@ const NOTES_RAW = String.raw`
 15|15|R|People|David Lee Roth|When Peter is finished punching his Dave Matthews bag, he swaps it for one of the Van Halen singer.
 15|15|L|Behind the scenes|Two women for Arnold|In the housekeeper gag, Ana Ortiz voices a maid, and Heléne Yorke voices the date whom Schwarzenegger is after.
 15|15|L|Callbacks across seasons|Joe and Peter have fought over credit before|Peter grumbles about Joe's fame, but he once spiked Joe's drinks to help him win a decathlon, in "Ready, Willing, and Disabled."
-15|15|L|Callbacks across seasons|Three weeks of bad sports ideas|Stewie's football injury starts a run of sports stories. Meg is hurt playing roller derby in "Saturated Fat Guy," and Peter sulks through baseball camp in "Peter's Lost Youth."
+15|15|L|Callbacks across seasons|Three weeks of bad sports ideas|Stewie's football injury starts a run of sports stories. Chris is hurt at Meg's roller derby match in "Saturated Fat Guy," and Peter sulks through baseball camp in "Peter's Lost Youth."
 15|15|L|Deaths and returns|Among Adam West's last episodes|Mayor West praises Joe here in one of the last episodes shown while Adam West was alive. The actor died on June 9, 2017, less than three months later.
 16|4|R|Movies|All the President's Men|The title is a phrase that was popularized by this Watergate film, though here the money being followed is a single dollar.
 16|4|R|Movies|Twenty Bucks|This 1993 film also tracks one bill as it moves from owner to owner, much as Chris's dollar does in Quahog.
@@ -12398,12 +12398,12 @@ const NOTES_RAW = String.raw`
 12|5|L|Small facts|Smuggled home as sex dolls|Replacing the passports would be slow and costly, so the Griffins hide on a cargo ship and pretend to be sex dolls.
 12|5|L|Small facts|A scooter ride wakes Peter up|Peter would rather sit in the hotel room than see Italy, until he looks out the window and sees Lois leaving on a local man's scooter.
 12|5|L|Small facts|Cheap flights start it all|A price war among airlines gives Lois the idea for the family's trip to Europe.
-13|4|L|Small facts|How Brian loses his teeth|Peter finds an old rope toy and pulls so hard to get it away from Brian that the dog's teeth come out.
+13|4|L|Small facts|How Brian loses his teeth|Peter finds an old rope toy and will do anything to get it away from Brian. He ties it to his car and drives off, and the dog's teeth come out.
 13|4|L|Small facts|Quagmire pays for Brian's smile|Lois will not cover a dentist for Brian. Quagmire takes pity on him at the bar and lets him use his own dental account.
 13|4|L|Small facts|Brian is hired by mistake|Brian's dazzling new teeth cause a stranger to take him for a real estate agent, and the actual agent then offers him a job.
 13|4|L|Small facts|The rival pilot trick|Brian closes the sale of an awful condo by telling Quagmire that a pilot he hates wants to buy it.
 13|4|L|Small facts|Brian's fake friendship speech|Cornered in a motel, Brian says that Quagmire might be his only friend. He is just stalling until the 72-hour cancellation window shuts.
-13|4|L|Small facts|Quagmire takes the teeth back|The condo swindle ends with Quagmire punching out the bright new teeth that he had helped Brian get.
+13|4|L|Small facts|Quagmire takes the teeth back|The condo swindle ends with Quagmire knocking out the bright new teeth that he had helped Brian get.
 13|4|L|Small facts|Peter's nosebleed escape|When Meg begins describing her day, Peter gives himself a nosebleed on purpose to get out of listening.
 14|11|L|Small facts|Peter's finds belong to others|Peter's treasure hunt with a metal detector goes wrong because he keeps taking things that people already own.
 14|11|L|Small facts|Auditions at the mall|The Griffins are at the mall to return Peter's metal detector when they come across tryouts for a peanut butter ad.
@@ -13057,7 +13057,7 @@ const NOTES_RAW = String.raw`
 6|9|L|Small facts|Scooter takes off his hat|Peter sneaks home posing as Scooter, a friend of Chris's. James Woods tricks him into removing his hat, and the act is over.
 6|9|L|Small facts|A college dog on a leash|James Woods declares Brian an outside dog and ties him up in the yard. Brian protests by bringing up his time at Brown.
 6|9|L|Small facts|A crate without air holes|James Woods has a fair complaint about his time in the government warehouse. Nobody had put any air holes in his crate.
-6|9|L|Callbacks across seasons|Woods swears off David Spade|James Woods vows never to work with David Spade. In season 15 he hosts "Inside Family Guy," the episode where Spade is hired as the new Peter.
+6|9|L|Callbacks across seasons|Woods swears off David Spade|James Woods vows never to work with David Spade. In season 15 he hosts "Inside Family Guy," the episode where Spade is hired to take Peter's place.
 9|13|L|Callbacks across seasons|Meg's cooking is forgotten|The family likes the food Meg makes during the swap. By "The Simpsons Guy," in season 13, cooking is on the list of things she cannot do.
 9|13|L|Callbacks across seasons|Cigarettes to the face|Peter shoves cigarettes into someone's face here. He does it again to Brenda at the intervention in "Screams of Silence: The Story of Brenda Q."
 9|13|L|Callbacks across seasons|Chris's first term as head of the house|This is the first of two times that Chris takes charge of the family. The second is in season 13.
@@ -14563,7 +14563,7 @@ const NOTES_RAW = String.raw`
 13|8|L|Callbacks across seasons|Peter is the right teacher|Peter really does have the background to teach Brian about being dumb. In "Petarded," a test meant to prove him a genius proved the opposite.
 14|11|L|Small facts|Lois's ideas are ignored|Lois suggests sensible ways to raise college money. Peter goes with a metal detector.
 14|11|L|Small facts|Still practicing|When Brian comes to talk Stewie out of show business, the baby is busy with the drills his parents assigned him.
-16|12|L|Small facts|Stewie raises the accent himself|Dr. Pritchfield never remarks on how Stewie talks. Stewie is the one who mentions his accent first.
+16|12|L|Small facts|Stewie raises the accent himself|Dr. Pritchfield does not bring up how Stewie talks. Stewie is the one who mentions his accent first.
 16|12|L|Small facts|One word brings tears|Stewie has just picked apart the doctor's private life when Dr. Pritchfield calls him lonely, and he starts to cry.
 16|12|L|Small facts|Tea and a long story|Dr. Pritchfield tells his life story after offering Stewie tea. Stewie finds it too long and cuts him off.
 18|5|L|Small facts|Why Quagmire wanted a cafe|Quagmire tells Brian that he was tired of being famous only for his sex life and hoped to do something good for the town.

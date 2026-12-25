@@ -1937,7 +1937,7 @@ const CUTAWAYS_RAW = String.raw`
 13|2|Pointer|Stewie Griffin|Stewie remembers a period when Brian behaved like a pointer, the hunting breed.||dog aim stance phase bird
 13|2|CeeLo Green buys pants|Peter Griffin|Singer CeeLo Green goes shopping and has a hard time finding trousers.|CeeLo Green|clothes store tailor short round musician
 13|2|Gene Shalit's wife||A gag shows film critic Gene Shalit at home with a wife the show calls JoAnne.|Gene Shalit|critic mustache movie review spouse joanne
-13|3|Paul Revere|Brian Griffin|Brian praises Lois's hurricane relief blood drive by ranking her with midnight rider Paul Revere.|Paul Revere|horse british colonial hero boston
+13|3|Paul Revere|Brian Griffin|Brian praises Lois's blood drive for Haiti by ranking her with midnight rider Paul Revere.|Paul Revere|horse british colonial hero boston
 13|3|The Sandman|Stewie Griffin|Stewie is so wide awake that not even the mythical bringer of sleep can knock him out.|The Sandman|insomnia dust bed night tired
 13|3|European diaper|Stewie Griffin|Stewie experiments with a diaper style from across the Atlantic.||baby europe skimpy fashion speedo
 13|3|Connie Britton's hair|Peter Griffin|Peter ranks Lois's cookies above actress Connie Britton's locks for sheer deliciousness.|Connie Britton|nashville baking red shampoo eating
@@ -2207,7 +2207,7 @@ const CUTAWAYS_RAW = String.raw`
 14|16|Small Wonder|Chris Griffin|Chris wants to behave honorably, inspired by the father on a sitcom about a robot girl.|Small Wonder|vicki 1980s android inventor daughter
 14|16|Craigslist couple|Brian Griffin|Brian thinks that he and Bonnie can make it work like people who meet through online ads, and the example is a gloomy one.|Craigslist|classified website dating bonnie affair
 14|17|AC/DC|Brian Griffin, Peter Griffin|Brian asks why guitarist Angus Young still dresses like a schoolboy on stage.|AC/DC|rock band shorts uniform australian
-14|17|Judd Hirsch|Stewie Griffin|Stewie fits in at Chadwick as naturally as actor Judd Hirsch does in a shop for enormous sweaters.|Judd Hirsch|taxi clothing store big knit
+14|17|Judd Hirsch|Stewie Griffin|Stewie fits in at his fancy new preschool as naturally as actor Judd Hirsch does in a shop for enormous sweaters.|Judd Hirsch|taxi clothing store big knit
 14|17|Franklin Delano Roosevelt|Stewie Griffin|Stewie wonders if his rich-kid act is a deception like FDR's.|Franklin D. Roosevelt|president wheelchair polio secret 1930s
 14|17|Fireside family talk|Lois Griffin|Peter will only get into awkward family matters with a crackling fire for dramatic effect.||fireplace flames brandy serious confession
 14|17|Eyes Wide Shut party|Stewie Griffin|Carter and Babs can't be reached because they're at a masked party straight out of Kubrick's film.|Eyes Wide Shut|robes mansion secret society tom cruise
@@ -2373,7 +2373,7 @@ const CUTAWAYS_RAW = String.raw`
 15|20|Kid Rock|Peter Griffin|Peter says helping others is rewarding, as when he served as Kid Rock's mentor.|Kid Rock|musician detroit teacher big brother
 16|1|Best Cutaway|Peter Griffin|Peter works Downton Abbey's Maggie Smith into a gag about aging eyes, then hands her an Emmy for it.|Downton Abbey|award trophy british dowager old
 16|1|Orange Is the New Black|Lois Griffin|Lois shows a darker side in a send-up of the Netflix women's prison series.|Orange Is the New Black|jail inmate jumpsuit emmy
-16|1|Ryan O'Neal reaction|Peter Griffin|Peter borrows a shot of Ryan O'Neal from a war movie to show his shock at an anti-Family Guy Emmy plot.|A Bridge Too Far|clip actor conspiracy award soldier
+16|1|Ryan O'Neal reaction|Peter Griffin|Peter borrows a shot of Ryan O'Neal from an old movie to show his shock at an anti-Family Guy Emmy plot.|Ryan O'Neal|clip actor conspiracy award
 16|1|Live-action chicken fight|Peter Griffin|Ty Burrell stars in a chicken fight with real people, then declines an Emmy because his house is full.|Ty Burrell|modern family ernie giant costume award
 16|2|Courtside|Brian Griffin|Brian says the Griffins' last family outing was sitting courtside for an NBA game.|NBA|basketball seats celebrities players front row
 16|2|Relaxed by the pool|Peter Griffin|Peter compares his calm in the ladies' room to a woman posing cross-legged poolside in a Facebook photo.|Facebook|women's bathroom selfie vacation social media legs
