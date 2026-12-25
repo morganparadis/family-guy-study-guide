@@ -69,7 +69,7 @@ const startCourse = h => {
   const sticker = g => `<b class="gr${g ? ` g${g[0]}` : ' none'}">${g ? `<span class="sr">Grade: </span>${g}` : '<span class="sr">No grade yet</span>'}</b>`;
   const go = hash => { if (location.hash === hash) draw(hash.split('/')[2]); else location.hash = hash; };
   const top = (focus = 'h2') => { scrollTo(0, 0); const t = el().querySelector(focus); if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); } };
-  const crumbs = s => `<nav class="crumbs" aria-label="Course"><a href="#play/course">The course</a>${s ? `<a href="#play/course/${s}">Season ${s}</a>` : ''}<a href="#play/course/report">Report card</a></nav>`;
+  const crumbs = s => `<div class="crumbs" role="navigation" aria-label="Course"><a href="#play/course">The course</a>${s ? `<a href="#play/course/${s}">Season ${s}</a>` : ''}<a href="#play/course/report">Report card</a></div>`;
   const nextUp = () => { for (const s of K.seasons) { const u = K.plan(s), l = u.lessons.find(l => C().l[l.id] == null); if (l) return { href: `#play/course/${l.id}`, say: `Season ${s}, lesson ${l.n}` }; if (C().x[s] == null) return { href: `#play/course/${s}-final`, say: `Season ${s} final exam` }; } return null; };
   const oldOnes = () => owed().filter(x => { const l = K.lessonOf(x.q); return l && (C().l[l.id] != null || C().x[l.s] != null) && (C().x[l.s] != null || !K.inFinal(x.q, l.s)); });
   const sceneOf = u => showPic(pics.scene(u.eps.find(e => pics.scene(e)))).replace(/alt="[^"]*"/, 'alt=""');
