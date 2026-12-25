@@ -57,7 +57,7 @@ const page0 = ({ up, path, title, about, image, data, main, thin }) => `<!DOCTYP
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="canonical" href="${SITE}${path}">${thin ? '<meta name="robots" content="noindex,follow">' : ''}
 <meta property="og:type" content="website"><meta property="og:site_name" content="Family Guy Study Guide"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(about)}"><meta property="og:url" content="${SITE}${path}"><meta property="og:image" content="${image || SITE + 'share.jpg'}"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Libre+Franklin:wght@400;600;800&display=swap">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Libre+Franklin:wght@400;600;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <link rel="icon" href="${up}favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="${up}favicon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="${up}apple-touch-icon.png">
 <meta name="theme-color" content="#d2161e">
 <link rel="stylesheet" href="${up}style.css">${main.includes('"gs-') ? `<link rel="stylesheet" href="${up}guests.css">` : ''}${main.includes('class="tg-') ? `<link rel="stylesheet" href="${up}ontv.css">` : ''}${main.includes('class="tl-') ? `<link rel="stylesheet" href="${up}lists.css">` : ''}${main.includes('class="tale') ? `<link rel="stylesheet" href="${up}stories.css">` : ''}
@@ -66,14 +66,14 @@ const page0 = ({ up, path, title, about, image, data, main, thin }) => `<!DOCTYP
 <body class="page">
 <a class="skip" href="#main">Skip to the page</a>
 <header>
-  <a class="brand" href="${up}" aria-label="Family Guy Study Guide, home"><img class="logo" src="${up}header-logo.webp" width="1100" height="270" alt=""></a>
+  <a class="brand" href="${up}" aria-label="Family Guy Study Guide, home"><img class="logo" src="${up}header-logo.webp" srcset="${up}header-logo-small.webp 640w, ${up}header-logo.webp 1100w" sizes="(max-width:760px) min(320px,78vw), 340px" width="1100" height="270" alt=""></a>
   <nav aria-label="Main"><a class="drive" href="${up}game/">Drive</a><a href="${up}clips/">Clips</a><a href="${up}videos/">Videos</a><a href="${up}cutaways/">Cutaways</a><a href="${up}references/">References</a><a href="${up}lore/">Lore</a><a href="${up}canon/">Canon</a><a href="${up}characters/">Characters</a><a href="${up}episodes/">Episodes</a><a href="${up}#trivia">Trivia</a></nav>
 </header>
 <main id="main" tabindex="-1">
 ${main}
 </main>
 <footer>
-  <a class="flogo" href="${up}" aria-label="Back to the home page"><img src="${up}logo.webp" width="620" height="755" alt="" loading="lazy"></a>
+  <a class="flogo" href="${up}" aria-label="Back to the home page"><img src="${up}logo-small.webp" width="380" height="463" alt="" loading="lazy"></a>
   <p class="wrong">More to browse: <a href="${up}storylines/">storylines</a>, <a href="${up}lists/">the Lists</a>, <a href="${up}canon/">canon and conflicts</a>, <a href="${up}gags/">running gags</a>, <a href="${up}places/">places in Quahog</a>, <a href="${up}watch/">what to watch</a>, <a href="${up}songs/">songs</a>, <a href="${up}ontv/">on TV in Quahog</a>, <a href="${up}writers/">writers</a>, <a href="${up}guests/">guest stars</a>, and <a href="${up}videos/">videos</a></p>
   <p>An unofficial fan project, not affiliated with Fox, Disney, or the show's creators. Family Guy and its characters belong to their owners. Real people appear here only as the show jokes about them, so none of it is fact about them.</p>
   <p>Cutaways, references, and lore are adapted and reworded from the fan-written <a href="https://familyguy.fandom.com/wiki/Cutaway_gags">Family Guy Wiki</a>, Wikipedia, and <a href="https://en.wikiquote.org/wiki/Family_Guy">Wikiquote</a>, and shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA</a>. Episode stills load from <a href="https://www.tvmaze.com/shows/84/family-guy">TVmaze</a> and clips from the <a href="https://giphy.com/family-guy">verified GIPHY accounts</a> of the show and FOX TV. Longer scenes play from the show's official YouTube channels. Photos of what it references load from Wikimedia Commons, each linked to its credit. Google Analytics counts visits here, with no ads.</p>

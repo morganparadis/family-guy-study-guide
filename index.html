@@ -64,7 +64,7 @@
       <div class="wall-row" id="wall"><a><span class="face"></span><span>&nbsp;</span></a><a><span class="face"></span><span>&nbsp;</span></a><a><span class="face"></span><span>&nbsp;</span></a><a><span class="face"></span><span>&nbsp;</span></a><a><span class="face"></span><span>&nbsp;</span></a><a><span class="face"></span><span>&nbsp;</span></a><a><span class="face"></span><span>&nbsp;</span></a><a><span class="face"></span><span>&nbsp;</span></a><a><span class="face"></span><span>&nbsp;</span></a></div>
       <a class="door" href="game/">
         <b>Drive around Quahog</b>
-        <span class="way"><img src="game/preview.webp?v=3901f81ff8" width="1000" height="524" alt="A red station wagon out on the lawn, seen through the open front door"><span class="btn go">Play the game</span></span>
+        <span class="way"><img src="game/preview.webp?v=3901f81ff8" loading="lazy" fetchpriority="low" width="1000" height="524" alt="A red station wagon out on the lawn, seen through the open front door"><span class="btn go">Play the game</span></span>
         <svg class="leaf" viewBox="0 0 74 440" preserveAspectRatio="none" aria-hidden="true"><g stroke="#111" stroke-width="4" stroke-linejoin="round"><path d="M72 22v384L4 436V4z" fill="#9a5a34"/><path d="M60 54v130l-44 4V44zM60 214v160l-44 18V214z" fill="#7d4526" stroke-width="3"/><circle cx="17" cy="202" r="7" fill="#ffd60a" stroke-width="3"/></g></svg>
       </a>
       <div class="ask">
@@ -143,7 +143,7 @@
 </main>
 <p id="aloud" class="sr" role="status"></p><!-- what screen readers hear: see aloud in playground.js -->
 <footer>
-  <a class="flogo" href="#explore" aria-label="Back to the home page"><img src="logo.webp?v=8a166db4e3" width="620" height="755" alt="" loading="lazy"></a>
+  <a class="flogo" href="#explore" aria-label="Back to the home page"><img src="logo-small.webp" width="380" height="463" alt="" loading="lazy"></a>
   <p class="wrong">Browse Family Guy <a href="storylines/">storylines</a>, <a href="lists/">the Lists</a>, <a href="canon/">canon and conflicts</a>, <a href="clips/">clips</a>, <a href="videos/">videos</a>, <a href="gags/">running gags</a>, <a href="places/">places</a>, <a href="guests/">guest stars</a>, <a href="watch/">episode lists</a>, <a href="writers/">writers</a>, <a href="lore/">lore</a>, <a href="references/">references</a>, <a href="cutaways/">cutaways</a>, <a href="songs/">songs</a>, <a href="ontv/">shows, ads, and products on TV in Quahog</a>, <a href="characters/">characters</a>, and <a href="episodes/">episodes</a></p>
   <p class="wrong">See something wrong? <button type="button" class="lk" data-correct>Submit a correction</button></p>
   <p class="wrong"><button type="button" class="lk" id="eggs">Secrets found</button></p>
@@ -156,6 +156,7 @@ To add a feature, put its scripts and data here (what a file needs goes above it
   story        everything under #story
   play/clam    only #play/clam
   search       the first time somebody uses the search box
+  find         the search itself, which starts on what the front page already has while the rest comes
   quiz         the trivia questions: every quiz, and the question that sits on the reading pages
   home         the lower part of the front page, fetched right after the top of it is up
 A stylesheet for one page works the same way: rel="late" data-late="story" in the head, where it keeps its place in the order.
@@ -208,7 +209,7 @@ Everything here is also fetched ahead of time once the front page is quiet, so o
 <script type="text/plain" data-late="lists search" src="data/lists.js?v=e80e256cbf"></script>
 <script type="text/plain" data-late="lists search" src="lists.js?v=817922db49"></script>
 <script type="text/plain" data-late="week" src="thisweek.js?v=2a6ac178b0"></script>
-<script type="text/plain" data-late="search" src="search.js?v=198cdd2128"></script>
+<script type="text/plain" data-late="find search" src="search.js?v=198cdd2128"></script>
 <script>
 fgLate = (() => {
   const tags = page => [...document.querySelectorAll('[data-late]')].filter(t => t.dataset.late.split(' ').some(w => w === page || w === page.split('/')[0]));
@@ -226,6 +227,18 @@ fgLate = (() => {
   return load;
 })();
 if (document.getElementById('v-explore').hidden) fgLate.fetch(location.hash.slice(1).split('/').slice(0, 2).join('/')); // a link straight to an inner page
+// Until app.js is here (it sets fgLate.live), the menus open and a pressed link says that its page is coming.
+document.addEventListener('click', e => {
+  if (fgLate.live) return; const b = e.target.closest('.menu > button');
+  if (b || !e.target.closest('.menu')) for (const o of document.querySelectorAll('.menu > button')) { const on = o === b && o.nextElementSibling.hidden; o.nextElementSibling.hidden = !on; o.setAttribute('aria-expanded', on); }
+  if (e.target.closest('[data-look]')) document.getElementById('q').focus();
+});
+document.getElementById('q').addEventListener('focus', () => fgLate.fetch('find'), { once: true });
+addEventListener('hashchange', () => {
+  const page = location.hash.slice(1), front = !page || page === 'explore'; if (fgLate.live || !(front || document.getElementById('v-' + page.split('/')[0]))) return;
+  document.getElementById('v-explore').hidden = !front; document.getElementById('wait').hidden = front; for (const o of document.querySelectorAll('.menu > button')) { o.nextElementSibling.hidden = true; o.setAttribute('aria-expanded', false); }
+  scrollTo(0, 0); if (!front) fgLate.fetch(page.split('/').slice(0, 2).join('/'));
+});
 </script>
 <script defer src="data/episodes.js?v=5e264b7b4a"></script>
 <script defer src="data/references.js?v=fdc409868b"></script>
