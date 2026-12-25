@@ -24,7 +24,7 @@ const STORIES_2_RAW = String.raw`
 7|3|A|In England, Stewie finds that the return pad is out of uranium. The only supply is in a Berlin laboratory, so they join the Royal Air Force and fight their way there by bomber.
 7|3|A|Stewie dresses as Hitler, with Brian and Mort as officers, and they get the uranium. Then the real Hitler walks in, and they barely escape to the present.
 7|3|end|They arrive just before Mort first ran upstairs. Stewie destroys the extra Mort and the machine, so the earlier Mort bursts in, finds no toilet, and has an accident.
-7|4|open|After an awkward scene at the store where Chris works, Peter threatens to sue. The manager, Carl, buys him off with free gas for a year.
+7|4|open|After an awkward scene at the store where Chris works, Peter threatens to sue. The manager, Carl, buys him off with free gas.
 7|4|A|Peter burns through fuel on silly trips, so Lois suggests one to the Grand Canyon. The family leaves early in the morning and forgets Stewie at home.
 7|4|B|Stewie wakes to an empty house and enjoys being his own boss. When Cleveland and Quagmire come to check on him, he takes them for burglars and uses tear gas.
 7|4|A|The family notices that Stewie is missing at Ground Zero and heads back. Peter manages to wreck the car, then spends their last money on curtain rings.
@@ -653,7 +653,7 @@ const STORIES_2_RAW = String.raw`
 11|7|A|The evening seems perfect until she leans in for a kiss. Kent had no idea that it was a date, and he tells her that he is gay and has a crush on her brother.
 11|7|B|Stewie overhears part of this and thinks that he is the brother Kent likes. He is flattered and begins to prepare for a romance.
 11|7|A|Meg offers to be Kent's pretend girlfriend, and he turns her down. She decides that if she cannot have him, Chris should, but Chris is not interested.
-11|7|A|Meg comes up with a cruel plan to drug her brother and tells Kent that Chris likes him. Then Chris shows her an old photo of the two of them that he has kept for years.
+11|7|A|Meg comes up with a cruel plan to drug her brother and tells Kent that Chris likes him. Then Chris leaves her an old photo of the two of them that he has kept for years.
 11|7|A|Ashamed, she pours the drugged drink into a houseplant but forgets to call off Kent. He comes over, Chris is confused, and the whole scheme comes out.
 11|7|end|Both boys are furious with Meg, and Kent never wants to see her again. Brian cheers her up with some bleak advice, and Stewie complains of poison ivy.
 11|8|open|The Griffins are decorating their tree when Meg finds a manger ornament. Peter takes it as his cue to tell the story of the first Christmas, more or less.
@@ -668,7 +668,7 @@ const STORIES_2_RAW = String.raw`
 11|9|A|Chris is lost among all of the brilliant campers. He gives up and calls his parents to come and take him home.
 11|9|A|Before they leave, he shows the family around a real space shuttle. Stewie pushes the wrong button and launches them all into orbit.
 11|9|A|Chris blames himself as the news spreads that they may never get back. Mission Control has a plan, but Peter breaks the radio while trying to fix it.
-11|9|A|With nobody to guide them, they have to land the shuttle alone. Chris uses what he learned at camp to slow it down, and when it starts to spin, he lets the autopilot take over.
+11|9|A|With nobody to guide them, they have to land the shuttle alone. Chris uses what he learned at camp to slow it down, and when it starts to spin, he steadies it so that the autopilot can take over.
 11|9|end|They land safely, and Chris is cheered as a hero. The family comes home to find that Consuela has tried to make off with their house.
 11|10|open|Brian's play, A Passing Fancy, opens at the Quahog Playhouse, and the whole town loves it. He is soon impossible to live with.
 11|10|A|Stewie shyly asks Brian to read a play that he has written, too. Brian expects something childish and finds a masterpiece, far better than his own.

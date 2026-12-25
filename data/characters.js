@@ -187,7 +187,7 @@ const CHARACTERS_RAW = String.raw`
 - Her pregnancy with Susie began before the audience met her and lasted 116 episodes.|1x5,7x7
 - Her black hair was auburn in her first appearance, and the old color slipped back in once by mistake.|1x5,3x16
 - She was a stripper when Joe met her, and the memory of it later helped patch up their marriage.|10x23
-- She followed Lois to Paris intending to have an affair, and a call to Joe brought her home.|9x17
+- She brought Lois to Paris, intending to have an affair, and a call to Joe brought her home.|9x17
 - When Joe lost the use of his whole body, she left him behind and went to Europe.|14x8
 - She turned 46 at a party where she shared a passionate kiss with Brian, and the two tried to run away together.|14x16
 - At that party she told Joe he could call her Bonald in private, so even her first name is in question.|14x16
@@ -458,7 +458,7 @@ const CHARACTERS_RAW = String.raw`
 - Only once before birth did she visibly move, and she used the occasion to kick Peter.|3x7
 - Stewie fell hard for her at birth, sang to her, and moved on by the end of the episode.|7x7
 - She beat up Stewie with a Barbie doll while she was still a newborn.|7x13
-- She was more than two seasons old before she met her brother Kevin, who had been listed as missing.|10x6
+- She was more than two seasons old before she met her brother Kevin, who had been reported killed in Iraq.|10x6
 - She officially turned one at a party overshadowed by a feud between Lois and Donna.|12x20
 - Her hair is usually blonde, but in one episode it is black like her mother's.|21x4
 - Seeing her with Joe and Bonnie is what made Stewie decide that he and Brian needed a baby.|13x12
@@ -543,7 +543,7 @@ const CHARACTERS_RAW = String.raw`
 - His film knowledge came from years of drinking on the couch and watching movies.|9x10
 - He cannot read, which he tried to hide while serving on the jury in Mayor West's trial.|11x16
 - He hired both Meg and Chris, but fired Meg because they never got along.|6x2
-- He gave Peter unlimited free gas in order to avoid a lawsuit.|7x4
+- He gave Peter free gas in order to avoid a lawsuit.|7x4
 - He once did impressions of Bob Belcher and Sterling Archer, who share his voice actor.|14x3
 - He helped Brian use a fake lottery ticket to frighten Stewie with a Queen album cover.|10x16
 - He has a second job behind the counter of an adult bookstore.|18x7
@@ -1153,7 +1153,7 @@ const CHARACTERS_RAW = String.raw`
 - He can fix a broken elbow and catch three falling wine glasses without spilling a drop.|7x14
 - Brian followed him into the bathroom hoping to find a weakness and came out more discouraged.|7x14
 - A photo on his phone appearing to show him holding the Hollywood sign convinced Peter that he was a god.|9x1
-- He got a phone signal on the roof but was killed by Diane Simmons before he could call the police.|9x1
+- He got a phone signal on a balcony but was killed by Diane Simmons before he could call the police.|9x1
 - Diane planted the award she used on him in Tom Tucker's bedroom to frame the anchorman.|9x1
 # phineas-and-barnaby|Phineas and Barnaby|Phineas and Barnaby|Old-timey strongmen||2x17
 > Fitness pioneers who never got the memo that the nineteenth century ended.
@@ -2036,7 +2036,7 @@ const CHARACTERS_RAW = String.raw`
 - Her family is so grand that even Carter is desperate to impress them.|11x22
 - She liked Chris enough to get all of the Griffins through the club's front door.|11x22
 - Carter overdid the flattery and was thrown out, and Peter was handed his place.|11x22
-- Peter got himself banned as well, which cost Chris his girlfriend.|11x22
+- Peter quit the club for Carter's sake, which cost Chris his girlfriend.|11x22
 - Peter and Carter tried to fool her family with a fake viscount and a fake duke.|11x22
 - According to Carter, her ancestors were the first people to stick a buckle on a hat.|11x22
 - Peter and Carter tried to impress her family with a helicopter that held a yacht that held a limo that held another helicopter.|11x22
@@ -2876,7 +2876,7 @@ const CHARACTERS_RAW = String.raw`
 - He was back for the viewer mail stories, his third visit in a single season.|3x21
 - He gave Brian a goodbye present that was really the bill for a TV mansion, and then he ran away.|4x7
 - He is the villain waiting for Peter and Stewie at the end of a chase through the rides.|4x16
-# karina|Karina|Karina Smirnov|The Jolly Farm star who was really Stewie|Seth MacFarlane|8x13
+# karina|Karina|Karina Smirnoff|The Jolly Farm star who was really Stewie|Seth MacFarlane|8x13
 > Jolly Farm needed a girl. Stewie needed the job more than he needed his dignity.
 - Stewie made her up because the only part left on the American Jolly Farm was for a girl.|8x13
 - She got the job with a sob story that was completely invented.|8x13

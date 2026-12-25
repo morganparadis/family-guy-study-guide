@@ -992,7 +992,7 @@ const PLACES = [
   ], rooms: [
     { clips: 'iIMdm4azVJ9DgsPyXA Y4NP8uqcngvdmEe2ta', stills: '14x14', notes: [
       '4x5|Drunk at the library',
-      '7x1|An all-seeing eye in the library',
+      '7x1|An all-seeing eye in the bookstore',
       '11x15|The library is still the same',
       '12x7|YouTube',
       '14x14|White Fang',

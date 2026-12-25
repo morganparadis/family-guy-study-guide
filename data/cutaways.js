@@ -1065,8 +1065,8 @@ const CUTAWAYS_RAW = String.raw`
 7|14|Sting's last three words|Peter Griffin|Peter promises Jillian a better wedding singer than Sting, whose song endings are his only clear parts.|Sting|the police mumbling musician reception
 7|14|Mr. Magoo and Lindsay Lohan|Stewie Griffin|Stewie suggests that Lauren Conrad took the blame for another driver, pointing to Mr. Magoo.|Mr. Magoo / Lindsay Lohan|nearsighted car dui crash
 7|14|Brian gives Lauren worms|Brian Griffin|Brian says Lauren Conrad stopped speaking to him once she caught worms from him.||dog parasite breakup dating
-7|15|Bitter enough veterans|Richard Dreyfuss|Old man Preston sends his dog Chopper to talk with wounded veterans who aren't sufficiently bitter.|Stand by Me|wwii junkyard richard dreyfuss narrator soldiers
-7|15|Old man Preston|Glenn Quagmire|Quag Chambers recalls how mad the junkyard owner was when the boys snuck back in.|Stand by Me|dog chopper fence stephen king
+7|15|Bitter enough veterans|Richard Dreyfuss|Old Man Pressman sends his dog Chopper to talk with wounded veterans who aren't sufficiently bitter.|Stand by Me|wwii junkyard richard dreyfuss narrator soldiers
+7|15|Old Man Pressman|Glenn Quagmire|Quag Chambers recalls how mad the junkyard owner was when the boys snuck back in.|Stand by Me|dog chopper fence stephen king
 7|16|Alan Rickman's answering machine|Peter Griffin|A beer sits waiting for the absent Cleveland, reminding Peter of Alan Rickman's lonely answering machine.|Alan Rickman|actor british voice messages snape
 7|16|Peter Strawberry|Peter Griffin|Peter believes that in an earlier life he was a piece of fruit.||reincarnation berry farm past lives
 7|16|Octopus Joe|Madame Claude|Madame Claude has a vision of Joe's former life as an octopus.||reincarnation psychic tentacles sea
@@ -1136,7 +1136,7 @@ const CUTAWAYS_RAW = String.raw`
 8|10|Baby on a plane|Stewie Griffin|Stewie says babies belong in the inner city no more than they belong on flights.||crying passenger airline annoying
 8|10|Mexican wedding|Glenn Quagmire|Quagmire considers his date with Lois as certain as events at a Mexican wedding.||ceremony guarantee pregnant bride stereotype
 8|10|Peter gets his memory back|Peter Griffin|Peter explains how his amnesia ended and everything came back to him.||remember recovery head injury
-8|10|Fat guy ordering dessert|Peter Griffin|Brian calls a fling with Quagmire unavoidable, like a heavy man asking for dessert.||restaurant waiter menu inevitable
+8|10|Fat guy ordering dessert||A fling with Quagmire is said to be unavoidable, like a heavy man asking for dessert.||restaurant waiter menu inevitable
 8|11|The Ballad of Billy the Kid|Peter Griffin|Peter believes he's more of a cowboy than the outlaw Billy the Kid.|Billy the Kid / Billy Joel|western song gunslinger piano
 8|11|Goofy Goes to Hell|Stewie Griffin|Stewie cautions Brian that some dogs end up in the bad place, with Goofy as proof.|Goofy / All Dogs Go to Heaven|disney devil afterlife cartoon short
 8|11|Crazy meets crazier|Stewie Griffin|Stewie says Meg and Luke resemble an unhinged woman who finds an even more unhinged man.||couple relationship prison boyfriend dating
@@ -1152,7 +1152,7 @@ const CUTAWAYS_RAW = String.raw`
 8|12|Doggie dominatrix|Chris Griffin|Chris tells Ellen that she's harsher than a dominatrix for dogs.||strict leash whip bossy date
 8|12|Mr. Spock the fraud|Peter Griffin|Peter brands Star Trek's Mr. Spock a genuine phony.|Star Trek|vulcan mind meld psychic nimoy
 8|13|Meg's last boyfriend|Lois Griffin|Lois wants Meg's latest boyfriend to be a step up from his predecessor.||dating ex weird relationship
-8|13|James Earl Jones as Darth Vader|Stewie Griffin, Karina Smirnov|Karina says certain actors are made for a role, as James Earl Jones was for Darth Vader.|Star Wars / James Earl Jones|voice casting suit actress
+8|13|James Earl Jones as Darth Vader|Stewie Griffin, Karina Smirnoff|Karina says certain actors are made for a role, as James Earl Jones was for Darth Vader.|Star Wars / James Earl Jones|voice casting suit actress
 8|13|Jesus vs. the meek|Lois Griffin|Lois dreads deceiving Peter, thinking of Jesus misleading the meek about their reward.|Sermon on the Mount|inherit earth bible lie promise
 8|13|Nervous passenger|Meg Griffin|Meg says riding with her grandfather at the wheel puts her on edge.||driving car carter old man
 8|13|Adam West laugh break, part one|Stewie Griffin|Mayor West finds one of Stewie's jokes funny and takes time out to laugh.|Adam West|laughing pause giggle batman
@@ -1178,7 +1178,7 @@ const CUTAWAYS_RAW = String.raw`
 8|19|It's a trap|Peter Griffin|Peter fears an ambush at the principal's office and plans wisecracks for when he and Lois are bound together.|Indiana Jones and the Last Crusade|school ropes captured adventure quips
 8|19|Monkey scratch|Peter Griffin|Peter rewards viewers who lasted through the episode with footage of an ape scratching.||animal video fourth wall bonus chimp
 8|20|Han Solo's Juicy Fruit ad|Peter Griffin, Han Solo|Peter, as Han Solo, drifts into a commercial for Juicy Fruit gum.|Juicy Fruit / Star Wars|chewing jingle skiing tauntaun
-8|20|R2-D2's niece|Cleveland Brown, R2-D2]|Cleveland's R2-D2 won't budge on attending his niece's recital.|Star Wars|droid family performance yoda dagobah
+8|20|R2-D2's niece|Cleveland Brown, R2-D2|Cleveland's R2-D2 won't budge on attending his niece's recital.|Star Wars|droid family performance yoda dagobah
 8|20|Han Solo's Big Brother confessional|Lois Griffin, Princess Leia|After Leia criticizes him, Peter's Han Solo comments in the style of a reality contestant.|Big Brother / Star Wars|diary room interview house
 8|20|Legion of Doom in the swamp|Cleveland Brown, R2-D2|Cleveland's R2-D2 wonders what the swamp might be hiding, and the villains' headquarters fits.|Super Friends / Star Wars|dagobah luthor lair droid
 8|20|Join the Empire|Stewie Griffin, Darth Vader|Stewie's Darth Vader brings up a video made to recruit for the Empire.|Star Wars|military enlistment stormtrooper commercial
@@ -1897,11 +1897,11 @@ const CUTAWAYS_RAW = String.raw`
 12|19|Scrappy Brian|Brian Griffin|Brian breaks the news that his nephew, a takeoff on Scooby-Doo's pint-size relative, died overnight.|Scrappy-Doo|puppy cartoon dead annoying
 12|19|O'Connor the gumball machine|Brian Griffin|Brian feels he has shamed all dogs, much as a gumball machine working traffic patrol might.||police officer candy ticket street cop
 12|19|Brian's excitement|Brian Griffin|Brian compares his thrill to that of a guy having his first intimate experience with a woman.||virgin nervous happy romance novice
-12|19|Podiatrist|Stewie Griffin|Peter owns up to an old dream of making a career as a foot doctor.||feet toes medicine ambition shoes
+12|19|Podiatrist|Peter Griffin|Peter owns up to an old dream of making a career as a foot doctor.||feet toes medicine ambition shoes
 12|19|Bob Seger|Peter Griffin|Peter has a theory that every tune in rocker Bob Seger's catalog is secretly about using the toilet.|Bob Seger|music singer bathroom poop detroit lyrics
 12|19|Fiona Apple picking|Peter Griffin|Peter asks Meg along on an orchard trip where the crop is singer Fiona Apple.|Fiona Apple|fruit tree basket fall musician pun
 12|19|Siegfried & Roy|Stewie Griffin|Stewie says Brian has turned wild like Mantecore, the tiger from the Las Vegas magic act.|Siegfried & Roy|white magicians attack illusion mauled
-12|19|Schwarzenegger without the accent|Brian Griffin|Stewie finds the Brian-free house as wrong as Arnold Schwarzenegger speaking with no Austrian accent.|Arnold Schwarzenegger|terminator voice actor movie missing
+12|19|Schwarzenegger without the accent|Stewie Griffin|Stewie finds the Brian-free house as wrong as Arnold Schwarzenegger speaking with no Austrian accent.|Arnold Schwarzenegger|terminator voice actor movie missing
 12|19|Providence tour|Lois Griffin|Lois answers Meg's confidence by recalling how sure Peter was before he led a Providence tour.|Providence, Rhode Island|guide city bus sightseeing group
 12|19|Peter goes to the bank|Meg Griffin|Meg tells the story of tagging along with her father on a bank errand.||teller money deposit line daughter
 12|19|Ugly Boy Scout|Stewie Griffin|Lois's reminder that life can be hard leads to a homely scout having a rough time.|Boy Scouts|uniform kid badge cookies unattractive

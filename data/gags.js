@@ -549,7 +549,7 @@ const GAGS_RAW = String.raw`
 8x20|He returns as Obi-Wan in a vision on an ice planet
 9x1|He drives an ice cream truck to the mansion
 9x11|He recognizes Chris's new friend Franz as a Nazi camp commander
-11x12|He coaches Chris on asking out his grand-niece
+11x12|He coaches Chris on asking out his grandniece
 11x13|He takes in runaway Chris, then throws him out for being a slob
 11x16|He is among the jurors who come around to a possible innocent verdict
 14x3|He finds a pile of dumped robots and suspects a trap
@@ -2839,7 +2839,7 @@ const GAGS_RAW = String.raw`
 # Florida|theme|Everybody ends up there sooner or later, whether they want to or not.
 3x4|Horace sells the Clam, moves there, and hates it
 9x15|Stewie pictures a wild new life
-10x9|Lois sends Carter to a retirement community
+10x9|Carter moves to a retirement community
 16x14|The guys serve with the Coast Guard during spring break
 16x19|Mort hides in a motel
 18x19|God sends Adam and Eve to Jacksonville
@@ -2864,7 +2864,7 @@ const GAGS_RAW = String.raw`
 2x12|The Olsen twins are cast as Stewie and Brian
 4x18|Kirk Cameron comes to Quahog to win back the church
 7x11|Kirk Cameron preaches from Meg's sickroom TV
-11x20|Jodie Sweetin turns up at the Griffins' farm
+11x20|Jodie Sweetin turns up at the Griffins' door
 15x11|Peter answers a burp with Stephanie Tanner's line
 16x6|Brian flirts with Steve Urkel's catchphrase
 21x11|Peter says that Meg Ryan looks like the baby from Full House
@@ -3609,7 +3609,7 @@ const GAGS_RAW = String.raw`
 10x12|Lois takes a sick boy to the doctor against his parents' wishes
 10x18|Peter answers an ad that was really a trap
 10x20|Meg is taken in Paris
-12x3|Quagmire is held by the woman he married
+12x3|Quagmire is held by the woman he is dating
 12x15|Chris locks Stewie in a backpack
 13x1|Stewie locks up the bully who bothers Bart
 19x15|Lois takes the witnesses

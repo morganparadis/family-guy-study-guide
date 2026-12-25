@@ -251,7 +251,7 @@ Works at the brewery and laughs loudly while explaining every joke.|5x7
 # who|carl|Carl
 Cannot read, and hid it while serving on a jury.|11x16
 Sounds just like Bob Belcher.|14x3
-Gave Peter free gas for life to stay out of court.|7x4
+Gave Peter free gas to stay out of court.|7x4
 Fired Meg and kept Chris.|6x2
 Manages the Mini-Mart and will talk your ear off about movies.|9x10
 # who|jake-tucker|Jake Tucker
@@ -498,7 +498,7 @@ Is the English teacher who asked Chris to kill her husband.|4x2
 Speaks French and Mandarin.|7x14
 Can catch three falling wine glasses at once.|7x14
 Has a photo that convinced Peter he was a god.|9x1
-Got a phone signal on a roof, for all the good it did.|9x1
+Got a phone signal on a balcony, for all the good it did.|9x1
 Married Brian's old girlfriend Jillian.|7x14
 # who|chip-griffin|Chip Griffin|Chip
 Ended up as the kid on The Middle.|12x2
@@ -670,7 +670,7 @@ The clerk was trying to live a quiet life.|7x2
 Peter found Jesus here, working the counter.|7x2
 # town|retire|The retirement home|Retirement home;Nursing home
 Meg did community service at one of these.|14x16
-Carter lasted about a day.|10x9
+Carter came for one day and stayed for half a year.|10x9
 Peter swears he will never end up here.|10x9
 Peter's mother moved in.|10x9
 It is where older people in Quahog go to live.|10x9
