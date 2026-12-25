@@ -107,6 +107,13 @@ body.dx-open .hud,body.dx-open .drive{visibility:hidden}
 .dx-stats li{display:grid;grid-template-columns:92px 1fr;gap:10px;align-items:center;font-weight:600;font-size:15px}
 .dx-stats .pips{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;height:16px}.dx-stats .pips i{border:2px solid var(--k);background:#fff}.dx-stats .pips i.on{background:var(--red)}
 
+.dx-mods{grid-column:1/-1;display:grid;gap:10px}.dx-mods h2 small{font:600 15px "Libre Franklin",system-ui,sans-serif}
+.dx-swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px}
+.dx-swatches .btn{justify-content:flex-start;text-align:left;padding:6px 12px;line-height:1.2}
+.dx-swatches i{flex:none;width:30px;height:30px;border:3px solid var(--k)}.dx-swatches .btn[aria-pressed=true] i{border-color:#fff}
+.dx-plate{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-weight:800}
+.dx-plate input{width:9em;min-height:50px;padding:4px 12px;border:4px solid var(--k);background:var(--sun);color:var(--k);font:900 24px "Arial Black",Arial,sans-serif;text-transform:uppercase;text-align:center}
+
 /* options */
 .dx-slide{display:grid;grid-template-columns:1fr minmax(120px,2fr) 3ch;gap:6px 12px;align-items:center;font-weight:600}
 .dx-slide input{width:100%;height:44px;margin:0;accent-color:#d2161e;cursor:pointer}

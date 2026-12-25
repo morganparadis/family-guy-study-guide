@@ -32,6 +32,7 @@ const CSS = `
 `;
 const ICON = {
   cam: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h10a2 2 0 0 1 2 2v1l5-3v10l-5-3v1a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z" fill="#111"/></svg>',
+  horn: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 10l10-6v16L9 14z" fill="#111"/><circle cx="6" cy="12" r="4.5" fill="#111"/><path d="M21.5 9.5v5" stroke="#111" stroke-width="2.4" stroke-linecap="round"/></svg>',
   reset: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-6.6 4.7" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/><path d="M2 4l4 7 5-6z" fill="#111"/></svg>',
   on: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
   off: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M16 9l6 6M22 9l-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>',
@@ -44,24 +45,25 @@ export const makeInput = (ctx, on = {}) => {
   const el = doc.createElement('div'); el.className = 'drive';
   el.innerHTML = `<div class="steer" aria-hidden="true"><div class="pad"><div class="knob"></div></div></div>
 <div class="pedals"><button class="slide" type="button" tabindex="-1" aria-label="Drift">DRIFT</button><button class="brake" type="button" tabindex="-1" aria-label="Brake and reverse">BRAKE</button><button class="gas" type="button" tabindex="-1" aria-label="Gas">GAS</button></div>
-<div class="tools"><button class="cam" type="button" aria-label="Change camera" title="Camera (C)">${ICON.cam}</button><button class="reset" type="button" aria-label="Put the car back on the road" title="Reset (R)">${ICON.reset}</button><button class="snd" type="button" aria-label="Sound" aria-pressed="false" title="Sound (M)">${ICON.off}</button></div>`;
+<div class="tools"><button class="cam" type="button" aria-label="Change camera" title="Camera (C)">${ICON.cam}</button><button class="reset" type="button" aria-label="Put the car back on the road" title="Reset (R)">${ICON.reset}</button><button class="horn" type="button" aria-label="Honk" title="Horn (H)">${ICON.horn}</button><button class="snd" type="button" aria-label="Sound" aria-pressed="false" title="Sound (M)">${ICON.off}</button></div>`;
   host.append(el);
   const $ = q => el.querySelector(q), knob = $('.knob'), sndBtn = $('.snd');
   const fire = (name, arg) => { try { on[name] && on[name](arg); } catch (e) { console.warn('car input', name, e); } };
   const blurAfter = e => e.currentTarget.blur();         // so Space does not press the button again
   $('.cam').addEventListener('click', e => { fire('camera'); blurAfter(e); });
+  $('.horn').addEventListener('click', e => { fire('horn'); blurAfter(e); });
   $('.reset').addEventListener('click', e => { fire('reset'); blurAfter(e); });
   sndBtn.addEventListener('click', e => { fire('sound'); blurAfter(e); });
   const setSound = v => { sndBtn.setAttribute('aria-pressed', v ? 'true' : 'false'); sndBtn.innerHTML = v ? ICON.on : ICON.off; sndBtn.setAttribute('aria-label', v ? 'Sound on' : 'Sound off'); };
 
   // ---- keyboard ----
-  const DRIVE = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'ShiftLeft', 'ShiftRight', 'KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyC', 'KeyR', 'KeyB', 'KeyQ', 'KeyM']);
+  const DRIVE = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'ShiftLeft', 'ShiftRight', 'KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyC', 'KeyR', 'KeyB', 'KeyQ', 'KeyM', 'KeyH']);
   const typing = e => { const t = e.target; return t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable); };
   addEventListener('keydown', e => {
     if (typing(e)) { keys.clear(); return; }                                          // typing in a form field is never driving
     if (e.ctrlKey || e.metaKey || e.altKey || !DRIVE.has(e.code) || cardOpen()) return;   // a question card gets every key, 1 to 4 included
     if (e.code.startsWith('Arrow') || e.code === 'Space') e.preventDefault();            // no page scroll
-    if (!e.repeat) { if (e.code === 'KeyC') fire('camera'); if (e.code === 'KeyR') fire('reset'); if (e.code === 'KeyM') fire('sound'); }
+    if (!e.repeat) { if (e.code === 'KeyC') fire('camera'); if (e.code === 'KeyR') fire('reset'); if (e.code === 'KeyM') fire('sound'); if (e.code === 'KeyH') fire('horn'); }
     keys.add(e.code);
   });
   addEventListener('keyup', e => keys.delete(e.code));
@@ -107,9 +109,9 @@ export const makeInput = (ctx, on = {}) => {
       const b = i => p.buttons[i] ? p.buttons[i].value || (p.buttons[i].pressed ? 1 : 0) : 0, edge = (i, name) => { const v = b(i) > 0.5; if (v && !padPrev[i]) fire(name); padPrev[i] = v; };
       let x = p.axes[0] || 0; x = Math.abs(x) < 0.12 ? 0 : Math.sign(x) * Math.pow((Math.abs(x) - 0.12) / 0.88, 1.4);
       if (b(14) > 0.5) x = -1; if (b(15) > 0.5) x = 1;
-      if (cardOpen() || blocked) { for (const i of [3, 8, 9]) padPrev[i] = b(i) > 0.5; return null; }     // face buttons belong to the question card
-      edge(3, 'camera'); edge(8, 'reset'); edge(9, 'sound');
-      return { steer: x, throttle: Math.max(b(7), b(12) > 0.5 ? 1 : 0), brake: Math.max(b(6), b(13) > 0.5 ? 1 : 0), handbrake: b(0) > 0.5, drift: b(1) > 0.5 || b(2) > 0.5, lookBack: b(5) > 0.5 || b(4) > 0.5 };
+      if (cardOpen() || blocked) { for (const i of [3, 4, 8, 9]) padPrev[i] = b(i) > 0.5; return null; }     // face buttons belong to the question card
+      edge(3, 'camera'); edge(8, 'reset'); edge(9, 'sound'); edge(4, 'horn');
+      return { steer: x, throttle: Math.max(b(7), b(12) > 0.5 ? 1 : 0), brake: Math.max(b(6), b(13) > 0.5 ? 1 : 0), handbrake: b(0) > 0.5, drift: b(1) > 0.5 || b(2) > 0.5, lookBack: b(5) > 0.5 };
     }
     return null;
   };

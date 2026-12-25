@@ -9,6 +9,7 @@ import { buildCarModel } from './car-model.js';
 import { makeInput } from './car-input.js';
 import { makeFx } from './car-fx.js';
 import { makeAudio } from './car-audio.js';
+import { dress, fitted, honk as horn } from './mods.js';
 
 const VIEWS = [{ dist: 6.6, height: 2.55, look: 1.15 }, { dist: 4.5, height: 1.8, look: 1.0 }];
 const wrap = a => { a %= Math.PI * 2; return a > Math.PI ? a - Math.PI * 2 : a < -Math.PI ? a + Math.PI * 2 : a; };
@@ -26,7 +27,8 @@ export const makeCar = (ctx) => {
   } });
   // group stays the same object for the whole game; the model inside it is swapped by setCar
   const p = phys.s, group = new THREE.Group(), fx = makeFx(ctx);
-  let model = buildCarModel(ctx, spec, kind.design), frozen = false;
+  const look2 = (c, trying) => dress(ctx.play?.save, c.id, c.design, trying);           // the shape recipe with the player's paint and plate
+  let model = buildCarModel(ctx, spec, look2(kind)), frozen = false;
   group.add(model.group); scene.add(group);
   const audio = makeAudio(ctx); audio.setVoice(kind.id, spec.topSpeed * 0.84);
   const motion = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
@@ -43,6 +45,7 @@ export const makeCar = (ctx) => {
   const input = makeInput(ctx, {
     camera: () => { cam.view = (cam.view + 1) % VIEWS.length; },
     reset: () => { if (!frozen) phys.reset(); },
+    horn: () => { if (!frozen) horn(audio.shared, ctx.play?.save ? fitted(ctx.play.save, 'horn') : 'stock'); },
     sound: () => { const on = audio.setOn(!audio.on); input.setSound(on); if (opts) { opts.sound = on; ctx.play.keep?.(); } },
   });
   // Sound is on unless the player turned it off. Browsers only allow it after the first key press or tap.
@@ -189,23 +192,26 @@ export const makeCar = (ctx) => {
     const next = carById(id);
     if (next === kind) return next.id;
     kind = next; spec = { ...SPEC, ...kind.spec };
-    model.dispose(); model = buildCarModel(ctx, spec, kind.design); group.add(model.group);
+    model.dispose(); model = buildCarModel(ctx, spec, look2(kind)); group.add(model.group);
     phys.setSpec(spec); audio.setVoice(kind.id, spec.topSpeed * 0.84); keep(); fx.clearTrails(); cam.snap = true; state.car = kind.id;
     try { if (ctx.play && ctx.play.save && ctx.play.save.car !== kind.id) { ctx.play.save.car = kind.id; ctx.play.keep(); } } catch (e) { console.warn('could not save the car choice', e); }
     return kind.id;
   };
+  // New paint or a new plate on the car being driven: same car, rebuilt where it stands.
+  const refit = () => { model.dispose(); model = buildCarModel(ctx, spec, look2(kind)); group.add(model.group); };
   // A model of any car for the garage screen. One is kept per car and handed out again, so nothing piles up.
   const shown = new Map();
-  const preview = (id) => {
+  const preview = (id, trying = null) => {
     const c = carById(id);
-    if (!shown.has(c.id)) { const m = buildCarModel(ctx, { ...SPEC, ...c.spec }, c.design); m.group.userData.car = c.id; m.group.userData.dispose = () => { m.dispose(); shown.delete(c.id); }; shown.set(c.id, m); }
+    const want = JSON.stringify(look2(c, trying)); if (shown.has(c.id) && shown.get(c.id).want !== want) shown.get(c.id).group.userData.dispose();
+    if (!shown.has(c.id)) { const m = buildCarModel(ctx, { ...SPEC, ...c.spec }, look2(c, trying)); m.want = want; m.group.userData.car = c.id; m.group.userData.dispose = () => { m.dispose(); shown.delete(c.id); }; shown.set(c.id, m); }
     return shown.get(c.id).group;
   };
   const freeze = (on) => { frozen = !!on; if (frozen) { p.vx = p.vz = 0; p.yawRate = 0; } state.frozen = frozen; };
   const placeAt = (x, z, heading) => { phys.place(x, z, heading === undefined ? p.heading : heading); keep(); fx.clearTrails(); cam.snap = true; state.x = p.x; state.y = p.y; state.z = p.z; state.heading = p.heading; state.speed = 0; };
 
   return {
-    group, camera, state, update, cars: CARS, setCar, preview, freeze, placeAt,
+    group, camera, state, update, cars: CARS, setCar, refit, preview, freeze, placeAt,
     get id() { return kind.id; }, get model() { return model; }, get spec() { return spec; },
     reset: (toSpawn) => phys.reset(toSpawn), physics: phys, input, fx,
     setSound: (v) => input.setSound(audio.setOn(v)), audio: audio.shared,

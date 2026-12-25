@@ -16,7 +16,8 @@ const CONTROLS = [
   ['Tight turn', 'Hold Space while turning', 'Hold A while turning', 'Hold DRIFT while turning'],
   ['Drift and keep your speed', 'Hold Shift while turning', 'Hold B or X while turning', 'Hold DRIFT while turning'],
   ['Answer a question', 'Drive through an arch, or press 1 to 4 on a card', 'Drive through an arch, or pick on a card', 'Drive through an arch, or tap an answer'],
-  ['Look back', 'B or Q', 'Bumpers', ''],
+  ['Look back', 'B or Q', 'Right bumper', ''],
+  ['Honk', 'H', 'Left bumper', 'Horn button'],
   ['Camera', 'C', 'Y', 'Camera button'],
   ['Back on the road', 'R', 'Select', 'Reset button'],
   ['All sound', 'M', 'Start', 'Sound button'],
@@ -29,6 +30,7 @@ const CONTROLS = [
 
 import { makeMap } from './map.js';
 import { MUSIC_VOLUME } from './music.js';
+import { KINDS, cleanPlate, fitted, honk, modsOf, ownsMod } from './mods.js';
 import { ENGINE_VOLUME } from './car-audio.js';
 export const buildMenu = ctx => {
   const { THREE, play } = ctx, save = play.save, hud = ctx.look.hud, doc = document;
@@ -79,7 +81,7 @@ export const buildMenu = ctx => {
       + big('open', 'Missions', missions().length ? `${medals()} of ${missions().length} with a medal` : 'Not ready yet', '', 'missions')
       + (ctx.extras ? big('go', 'Odd jobs', save.extras?.shift?.jobs ? `Best shift: ${save.extras.shift.jobs} jobs` : 'Riders, crates, and a clock', '', 'shift') + big('go', 'Poultry feud', save.extras?.feud?.won ? `Won ${save.extras.feud.won}, lost ${save.extras.feud.lost}` : 'A truck holds a grudge', '', 'feud') : '')
       + big('open', 'Tape shelf', `${ctx.collect?.total?.() ?? 0} of ${tapes().length || 30} clips unlocked`, '', 'shelf')
-      + big('open', 'Garage', `Spend your coins. ${save.cars.length} of ${ctx.car?.cars?.length || 1} cars`, '', 'garage')
+      + big('open', 'Garage', `Cars, paint, plates, and horns. ${save.cars.length} of ${ctx.car?.cars?.length || 1} cars`, '', 'garage')
       + big('open', 'Map of Quahog', 'Every place, and directions to it', '', 'map')
       + big('open', 'Study record', 'Your answers by topic', '', 'record');
     return `<button class="btn go dx-drive" data-act="go" data-v="drive" data-k="go:drive" data-first>${lead}</button><ul class="dx-list${extra ? ' seven' : ''}">${main}</ul>
@@ -110,15 +112,20 @@ ${places(true, 'Drive')}
 <p class="cap">${esc(t.text)}. <a href="${esc(t.link)}" target="_blank" rel="noopener">${esc(t.ep.code)}: ${esc(t.ep.title)}<span class="sr"> (opens the episode in a new tab)</span></a></p>
 <div class="row">${open.length > 1 ? `<button class="btn" data-act="tape" data-v="${open[(i + open.length - 1) % open.length].id}" data-k="prev" data-swap>Previous tape</button><button class="btn" data-act="tape" data-v="${open[(i + 1) % open.length].id}" data-k="next" data-swap>Next tape</button>` : ''}</div>${VIA}</div>`,
         bind: body => { const v = body.querySelector('video'), b = body.querySelector('[data-act=video]'), show = () => { b.textContent = v.paused ? 'Play' : 'Pause'; }; v.onplay = v.onpause = show; if (!calm()) v.play().catch(show); } }; },
-    garage: ({ id } = {}) => { const cars = [...(ctx.car?.cars || [])].sort((a, b) => (GARAGE[a.id]?.price || 0) - (GARAGE[b.id]?.price || 0)), c = cars.find(c => c.id === (id || save.car)) || cars[0]; if (!c) return { title: 'Garage', html: '<p class="note">No cars to show yet.</p>' };
+    garage: ({ id, trying = null } = {}) => { const cars = [...(ctx.car?.cars || [])].sort((a, b) => (GARAGE[a.id]?.price || 0) - (GARAGE[b.id]?.price || 0)), c = cars.find(c => c.id === (id || save.car)) || cars[0]; if (!c) return { title: 'Garage', html: '<p class="note">No cars to show yet.</p>' };
       const rule = c.id in GARAGE ? GARAGE[c.id] : { level: 3, right: 20, price: 700 }, owned = save.cars.includes(c.id), have = rule ? rightAt(rule.level) : 0, ready = !rule || have >= rule.right, now = save.car === c.id;
       const state = owned ? (now ? '<p class="note">You are driving this one.</p>' : `<button class="btn go" data-act="car-use" data-v="${c.id}" data-k="car-do">Drive the ${esc(c.name)}</button>`)
         : !ready ? `<p class="note">Locked. It takes ${rule.right} right answers${rule.level < 2 ? '' : ` at level ${rule.level}${rule.level < 5 ? ' or harder' : ''}`}. You have ${have}.</p><p class="meta">Then it costs ${num(rule.price)} coins.</p>`
         : save.coins >= rule.price ? `<p>You have the right answers for it.</p><button class="btn go" data-act="car-buy" data-v="${c.id}" data-k="car-do">Buy for ${num(rule.price)} coins</button>`
         : `<p class="note">You have the right answers for it. It costs ${num(rule.price)} coins and you have ${num(save.coins)}.</p>`;
-      return { title: 'Garage', stage: c.id, html: `<p class="dx-how">Coins buy cars, and right answers unlock them. Get coins from right answers, missions, tapes, coin trails, and smashing things.</p><div class="dx-cars" role="group" aria-label="Cars">${cars.map(x => `<button class="btn" data-act="car" data-v="${x.id}" data-k="car:${x.id}" aria-pressed="${x === c}">${esc(x.name)}<small>${save.cars.includes(x.id) ? (save.car === x.id ? 'Driving' : 'Owned') : num((GARAGE[x.id] || { price: 700 }).price) + ' coins'}</small></button>`).join('')}</div>
+      const lines = Object.entries(KINDS).map(([kind, K]) => { const on = fitted(save, kind, c.id), tried = trying?.kind === kind ? K.list.find(x => x.id === trying.id) : null, m = modsOf(save);
+        let foot = ''; if (tried && !ownsMod(save, kind, tried.id)) { const got = rightAt(tried.level); foot = got < tried.right ? `<p class="note">${esc(tried.name)} is locked. It takes ${tried.right} right answers at level ${tried.level}${tried.level < 5 ? ' or harder' : ''}, and you have ${got}. Then it costs ${num(tried.price)} coins.</p>`
+          : save.coins < tried.price ? `<p class="note">${esc(tried.name)} costs ${num(tried.price)} coins and you have ${num(save.coins)}.</p>` : `<button class="btn go" data-act="mod-buy" data-v="${kind}:${tried.id}" data-k="mod-buy:${kind}">Buy ${esc(tried.name)} for ${num(tried.price)} coins</button>`; }
+        else if (kind === 'plate' && on === 'custom') foot = `<label class="dx-plate">Your plate<input type="text" id="dx-plate" data-k="plate-text" maxlength="7" autocomplete="off" spellcheck="false" autocapitalize="characters" value="${esc(m.text)}" placeholder="YOUR AD"></label><p class="meta">Up to 7 letters and numbers. It stays on this device.</p>`;
+        return `<section class="dx-mods"><h2>${K.title}${kind === 'horn' ? ' <small>works in every car</small>' : ''}</h2><div class="dx-swatches" role="group" aria-label="${K.title}">${K.list.map(x => `<button class="btn" data-act="mod" data-v="${kind}:${x.id}" data-k="mod:${kind}:${x.id}" aria-pressed="${tried ? tried === x : on === x.id}">${kind === 'paint' ? `<i style="background:${x.color || c.design?.[c.design?.couch ? 'seat' : 'paint'] || '#fff'}"></i>` : ''}<span>${esc(x.name)}<small>${on === x.id ? 'On now' : ownsMod(save, kind, x.id) ? 'Owned' : num(x.price) + ' coins'}</small></span></button>`).join('')}</div>${foot}</section>`; }).join('');
+      return { title: 'Garage', stage: { id: c.id, trying }, bind: body => { const input = body.querySelector('#dx-plate'); if (!input) return; let t = 0; input.addEventListener('input', () => { input.value = modsOf(save).text = cleanPlate(input.value); play.keep(); clearTimeout(t); t = setTimeout(() => { if (save.car === c.id) ctx.car.refit?.(); if (stage.id === c.id) setStage({ id: c.id }); }, 250); }); }, html: `<p class="dx-how">Coins buy cars, paint, plates, and horns, and right answers unlock them. Get coins from right answers, missions, tapes, coin trails, and smashing things.</p><div class="dx-cars" role="group" aria-label="Cars">${cars.map(x => `<button class="btn" data-act="car" data-v="${x.id}" data-k="car:${x.id}" aria-pressed="${x === c}">${esc(x.name)}<small>${save.cars.includes(x.id) ? (save.car === x.id ? 'Driving' : 'Owned') : num((GARAGE[x.id] || { price: 700 }).price) + ' coins'}</small></button>`).join('')}</div>
 <div class="dx-stage" role="img" aria-label="The ${esc(c.name)}, turning slowly"></div>
-<div class="dx-car"><h2>${esc(c.name)}</h2><p>${esc(c.about || '')}</p><ul class="dx-stats">${Object.entries(c.stats || {}).map(([k, v]) => `<li><span>${esc(k[0].toUpperCase() + k.slice(1))}<span class="sr">: ${v} of 10</span></span><span class="pips" aria-hidden="true">${Array.from({ length: 10 }, (_, i) => `<i${i < v ? ' class="on"' : ''}></i>`).join('')}</span></li>`).join('')}</ul>${state}</div>` }; },
+<div class="dx-car"><h2>${esc(c.name)}</h2><p>${esc(c.about || '')}</p><ul class="dx-stats">${Object.entries(c.stats || {}).map(([k, v]) => `<li><span>${esc(k[0].toUpperCase() + k.slice(1))}<span class="sr">: ${v} of 10</span></span><span class="pips" aria-hidden="true">${Array.from({ length: 10 }, (_, i) => `<i${i < v ? ' class="on"' : ''}></i>`).join('')}</span></li>`).join('')}</ul>${state}</div>${owned ? lines : ''}` }; },
     record: () => { const t = topics(), right = t.reduce((n, x) => n + x.right, 0), total = t.reduce((n, x) => n + x.total, 0), T = ctx.trivia, miss = missedList();
       return { title: 'Study record', html: `<ul class="dx-big"><li><b>${num(right || rightAt(1))}</b>right answers</li><li><b>${total ? Math.round(right / total * 100) + '%' : 'None yet'}</b>${total ? `right of ${num(total)} asked` : 'questions asked'}</li><li><b>${num(T?.streak)}</b>in a row now</li><li><b>${T?.level ? Math.round(T.level) : 1} of 5</b>question level</li></ul>
 <section class="dx-chapter"><h2>By topic</h2>${t.length ? `<ul class="dx-bars">${t.map(x => `<li><span>${esc(x.name)}</span><span class="bar" role="img" aria-label="${x.right} of ${x.total} right"><i style="width:${Math.round(x.right / x.total * 100)}%"></i></span><small>${x.right} of ${x.total} right, ${Math.round(x.right / x.total * 100)}%</small></li>`).join('')}</ul>` : '<p class="note">Nothing yet. Answer a few questions and your record shows up here, topic by topic.</p>'}</section>
@@ -155,8 +162,8 @@ ${done ? `<p class="note" role="status"><b>${d.picked === q.answer ? 'Right!' : 
     const rim = new THREE.Mesh(new THREE.CylinderGeometry(3.5, 3.5, .1, 40), new THREE.MeshBasicMaterial({ color: '#111' })); rim.position.y = -.1;
     const sun = new THREE.DirectionalLight('#ffffff', 2.4); sun.position.set(3, 7, 5);
     stage.turn.add(disc, rim); stage.turn.rotation.y = -.6; stage.scene.add(stage.turn, new THREE.HemisphereLight('#ffffff', '#b9b3a8', 1.5), sun); stage.cam.position.set(0, 2.7, 7.6); stage.cam.lookAt(0, .75, 0); }
-  const setStage = id => { if (stage.id === id) return; if (stage.model) stage.turn.remove(stage.model); stage.id = id; stage.model = null;
-    if (id) { try { stage.model = ctx.car.preview(id); stage.model.position.set(0, 0, 0); stage.model.rotation.set(0, 0, 0); stage.turn.add(stage.model); } catch (e) { console.warn('no preview for ' + id, e); } } };
+  const setStage = want => { const id = want?.id || null; if (stage.model) stage.turn.remove(stage.model); stage.id = id; stage.model = null;
+    if (id) { try { stage.model = ctx.car.preview(id, want.trying); stage.model.position.set(0, 0, 0); stage.model.rotation.set(0, 0, 0); stage.turn.add(stage.model); } catch (e) { console.warn('no preview for ' + id, e); } } };
   const drawStage = dt => {
     const el = stage.model && panel.querySelector('.dx-stage'), r = ctx.look.renderer; if (!el || !r) return;
     if (!calm()) stage.turn.rotation.y += dt * .7;
@@ -214,6 +221,11 @@ ${done ? `<p class="note" role="status"><b>${d.picked === q.answer ? 'Right!' : 
     retry: async v => { const r = await aside(() => ctx.collect.retry(v)); if (r?.right && stack.length) open('tape', { id: v }); },
     video: (v, el) => { const vid = panel.querySelector('video'); vid.paused ? vid.play().catch(() => {}) : vid.pause(); },
     car: v => { stack[stack.length - 1].data = { id: v }; draw('car:' + v); },
+    // a tap puts on what you own, and only tries out what you do not
+    mod: v => { const [kind, item] = v.split(':'), car = stage.id || save.car, x = KINDS[kind]?.list.find(x => x.id === item); if (!x || !save.cars.includes(car)) return; const own = ownsMod(save, kind, item);
+      if (own) { const m = modsOf(save); if (kind === 'horn') m.horn = item; else m[kind][car] = item; play.keep(); if (kind !== 'horn' && car === save.car) ctx.car.refit?.(); }
+      stack[stack.length - 1].data = { id: car, trying: own ? null : { kind, id: item } }; draw('mod:' + v); const heard = kind === 'horn' && honk(ctx.car.audio, item); tell(x.name + (own ? ' is on' : ' is only being tried out') + (kind === 'horn' && !heard && !ctx.car.audio?.on ? '. Turn sound on to hear it' : '')); },
+    'mod-buy': v => { const [kind, item] = v.split(':'), x = KINDS[kind]?.list.find(x => x.id === item); if (!x?.price || ownsMod(save, kind, item) || rightAt(x.level) < x.right || !play.spend(x.price)) return; modsOf(save).own.push(v); play.keep(); acts.mod(v); },
     'car-use': v => { ctx.car.setCar(v); save.car = v; play.keep(); play.emit('car', { id: v }); draw('car:' + v); tell('Now driving the ' + (ctx.car.cars.find(c => c.id === v)?.name || 'car')); },
     'car-buy': v => { const rule = GARAGE[v] || { level: 3, right: 20, price: 700 }; if (save.cars.includes(v) || rightAt(rule.level) < rule.right || !play.spend(rule.price)) return; save.cars.push(v); play.keep(); acts['car-use'](v); },
     opt: (v, el) => { const k = el.dataset.o; if (k === 'music' && v === 'on') save.options.sound = true; setOption(k, k === 'sound' ? v === 'on' : k === 'view' ? +v : k === 'calm' ? (v === 'auto' ? null : v === 'on') : k === 'music' || k === 'feud' ? v === 'on' : v); draw(el.dataset.k); },
@@ -274,7 +286,7 @@ ${done ? `<p class="note" role="status"><b>${d.picked === q.answer ? 'Right!' : 
   let goalKey = '', readyFor = null, goalT = 0;
   const drawGoal = () => {
     const x = nextCar(); goal.classList.toggle('done', !x);
-    if (!x) { if (goalKey !== 'all') { goalKey = 'all'; goal.innerHTML = '<b>You own every car</b>'; } return; }
+    if (!x) { if (goalKey !== 'all') { goalKey = 'all'; goal.innerHTML = '<b>You own every car</b><span class="gl"><span>Paint, plates, and horns</span><span class="gk">G</span></span>'; } return; }
     const paid = Math.min(x.rule.price, save.coins), can = x.ready && paid >= x.rule.price, key = [x.c.id, x.have, paid].join(); if (key === goalKey) return; goalKey = key;
     const row = (label, have, of) => `<span class="gl"><span>${label}</span><span>${num(have)} / ${num(of)}</span></span><i class="gb${have >= of ? ' full' : ''}"><i style="width:${Math.round(have / of * 100)}%"></i></i>`;
     goal.classList.toggle('can', can);
