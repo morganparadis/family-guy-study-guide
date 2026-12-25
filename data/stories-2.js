@@ -801,7 +801,7 @@ const STORIES_2_RAW = String.raw`
 12|4|B|Peter's pranks get more and more extreme, and Brian asks Stewie for advice. Stewie tells him to fight nudity with nudity and shave off all his fur.
 12|4|A|On the day of the fight, Mike pounds Meg until she remembers her natural weapons. She pops a pimple in his face and grosses him out so completely that he melts.
 12|4|B|Peter comes at Brian for one more prank and sees him hairless and wrinkled. He is so horrified that he promises to stay dressed, and Brian borrows Stewie's clothes until his fur grows back.
-12|4|end|Meg has won, and Quagmire says that she will live to tell the story for a long time. Then her own narration adds that she dies a year later because of a hot dog.
+12|4|end|Meg has won her fight, and Mike will not be bothering her again. The victory does her little good, because viewers learn that a hot dog will kill her within a year.
 12|5|open|A price war makes flights to Europe cheap, but Peter does not want to go. Lois tricks him onto a plane to Italy by saying that they are headed for a water park.
 12|5|A|Angry about the lie, Peter sulks in the hotel room while Lois sees the sights. Brian makes him look out the window just as she rides off with a local man on a scooter.
 12|5|A|Peter gets a lesson in charm from Dean Martin and sets out to win back his wife with an Italian accent. She resists at first, and then she is swept away.

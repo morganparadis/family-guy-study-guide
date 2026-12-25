@@ -261,7 +261,7 @@ const STORIES_4_RAW = String.raw`
 20|15|B|A scratch from his cat finally cures Quagmire, but Peter already has him locked in the trunk. The car he is driving and the one Meg is driving smash into each other, and Quagmire gets away.
 20|15|A|Meg looks for Seymour in the wreck and finds nobody. Chris tells her that he never existed, and that bad mustard made her see things, and then he takes the blame for her crimes.
 20|15|end|One more twist: Seymour is real after all, and Meg's story was a Family Guy game he was playing at the virtual reality center. He liked it, and he picks Bob's Burgers next.
-20|16|open|Brian races to bark at a delivery man, falls, and breaks his arm. He is sent home with a bottle of strong painkillers.
+20|16|open|Brian hears somebody at the door, races to bark at what he takes for a delivery, falls down the stairs, and breaks his arm. He is sent home with a bottle of strong painkillers.
 20|16|A|Lois has a day to herself while Stewie is at preschool, and out of boredom she takes half of one pill. Before long she is hooked, and Brian's bottle is empty.
 20|16|B|Cleaning out the garage, Peter is about to throw away an old ping-pong table when Cleveland asks for it. Cleveland fixes it up, and his house becomes the neighborhood's favorite place to be.
 20|16|A|Lois hunts for more pills at the vet's office and even the high school, with no luck. When she drops the last one in the toilet and tries to send Stewie in after it, Brian steps in.
