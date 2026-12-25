@@ -12,6 +12,7 @@ const makeAccount = ({ db, box, temp, net, crypt, now = () => Date.now(), wait =
     if (eq(mine, theirs) || eq(theirs, base)) return mine; if (eq(mine, base)) return theirs;
     if (mine == null) return theirs; if (theirs == null) return mine;
     if (key === 'daily' || key === 'dailyAt') return (theirs.day || '') > (mine.day || '') ? theirs : mine;             // one day's quiz, never half of each
+    if (mine.tries && theirs.tries) { const at = z => [z.day || '', z.won ? 1 : 0, String(z.tries.length).padStart(3, '0')].join(), best = at(theirs) > at(mine) ? theirs : mine; return mine.paid || theirs.paid ? { ...best, paid: 1 } : best; } // one go at a puzzle, never half of each
     if (plain(mine) && plain(theirs)) { const out = {}; for (const k of new Set([...Object.keys(theirs), ...Object.keys(mine)])) { const v = merge(plain(base) ? base[k] : undefined, mine[k], theirs[k], k); if (v !== undefined) out[k] = v; } return out; }
     if (Array.isArray(mine) && Array.isArray(theirs)) { const had = new Set(); return [...theirs, ...mine].filter(x => { const k = flat(x); return !had.has(k) && had.add(k); }); }
     if (typeof mine === 'number' && typeof theirs === 'number') return key === 'all' || key === 'now' ? Math.max(0, theirs + mine - (base || 0)) : key === 'match' ? Math.min(mine, theirs) : Math.max(mine, theirs);

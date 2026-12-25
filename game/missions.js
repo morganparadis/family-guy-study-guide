@@ -2,9 +2,12 @@
 // buildMissions(ctx) returns { list, active, start(id), quit(), update }. The words are in missions-data.js, the shapes and HUD in missions-fx.js.
 // A mission runs as one async script. It only ever waits through until() and guard(), so quitting or failing stops it at once.
 import { NAMES } from './buildings-names.js';
-import { MISSIONS, CHAPTERS, TYPES, TEXT } from './missions-data.js';
+import { MISSIONS as EXAM, CHAPTERS as EXAM_CHAPTERS, TYPES as EXAM_TYPES, TEXT } from './missions-data.js';
+import { STORY, STORY_CHAPTERS, STORY_TYPES, STORY_TEXT } from './missions-story-data.js';
+import { storyModes } from './missions-story.js';
 import { makeFx, COLORS, LETTERS } from './missions-fx.js';
 
+const MISSIONS = [...EXAM, ...STORY], CHAPTERS = [...EXAM_CHAPTERS, ...STORY_CHAPTERS], TYPES = { ...EXAM_TYPES, ...STORY_TYPES }; // the study missions, then the jobs around town
 const QUIT = { quit: true };
 const SPOT_R = 4.2, RING_R = 4.6, TAIL = 5, REACH = 7;
 const STATE = { locked: '#9aa0a6', open: '#ffd60a', 1: '#d98a4b', 2: '#d9dde2', 3: '#58c93f' };
@@ -66,29 +69,32 @@ export const buildMissions = ctx => {
 
   // ---- where each mission starts: spread over the streets, the first ones closest to where the car starts ----
   const home = ctx.world.spawn, spots = [];
+  const light = s => { s.beacon = fx.keep(fx.beacon(s.x, s.z, SPOT_R, s.color, `${s.n + 1}. ${s.m.title}`, -1, '#fff')); s.beacon.see = 130; };
+  // the story missions are all over town, so their beacons are only built while the car is near: one spot is looked at per frame
+  let look = 0; const lights = () => { const s = spots[look = (look + 1) % spots.length]; if (!s.m.ep) return; const d = Math.hypot(car.x - s.x, car.z - s.z);
+    if (!s.beacon && d < 240 && !run) light(s); else if (s.beacon && (d > 300 || run)) { fx.kept.delete(s.beacon); fx.free(s.beacon); s.beacon = null; } };
   MISSIONS.forEach((m, n) => {
-    const reach = [0, 190, 300, 1e4][m.chapter]; let best = null, top = -1e9;
+    const reach = [0, 190, 300, 1e4][m.chapter], by = m.start && net.named[m.start] ? front(net.named[m.start]) : null; let best = null, top = -1e9; // a story mission starts beside a place
     for (const c of cands) {
       const d = far(c, home); let near = 1e9; for (const s of spots) near = Math.min(near, far(c, s));
-      const score = n === 0 ? -Math.abs(d - 45) - Math.abs(c.z - home.z) * 4 : Math.min(near, 140) - (d > reach ? (d - reach) * 2 : 0) - (near < 60 ? 500 : 0);
+      const score = by ? -far(c, by) - (near < 40 ? 500 : 0) - (far(c, by) < 14 ? 30 : 0) : n === 0 ? -Math.abs(d - 45) - Math.abs(c.z - home.z) * 4 : Math.min(near, 140) - (d > reach ? (d - reach) * 2 : 0) - (near < 60 ? 500 : 0);
       if (score > top) { top = score; best = c; }
     }
     const side = best.hw * .45, heading = Math.atan2(best.tx, best.tz), x = best.x - best.tz * side, z = best.z + best.tx * side; // in the right-hand lane
-    const t = fx.keep(fx.beacon(x, z, SPOT_R, STATE.open, `${n + 1}. ${m.title}`, -1, '#fff')); t.see = 130;
-    spots.push({ m, n, x, z, heading, beacon: t });
+    spots.push({ m, n, x, z, heading, beacon: null, color: STATE.open }); if (!m.ep) light(spots[spots.length - 1]);
   });
   const spotOf = id => spots.find(s => s.m.id === id);
   const medalOf = m => save[m.id]?.medal || 0;
   const medalsIn = ch => MISSIONS.filter(m => m.chapter === ch && medalOf(m)).length;
   const lockOf = m => {
-    if (m.boss) { const n = MISSIONS.filter(o => o !== m && !medalOf(o)).length; return n ? TEXT.bossLocked(n) : ''; }
-    const n = CHAPTERS[m.chapter - 1].needs - (m.chapter > 1 ? medalsIn(m.chapter - 1) : 0); return n > 0 ? TEXT.locked(n) : '';
+    if (m.boss) { const n = EXAM.filter(o => o !== m && !medalOf(o)).length; return n ? TEXT.bossLocked(n) : ''; }
+    if (m.ep) return ''; const n = CHAPTERS[m.chapter - 1].needs - (m.chapter > 1 ? medalsIn(m.chapter - 1) : 0); return n > 0 ? TEXT.locked(n) : '';
   };
   const dress = () => { // colors and minimap pins for the start spots
     let next = true;
     for (const s of spots) {
       const locked = !!lockOf(s.m), medal = medalOf(s.m), color = locked ? STATE.locked : medal ? STATE[medal] : STATE.open;
-      fx.setColor(s.beacon, color); s.beacon.obj.visible = !run;
+      s.color = color; if (s.beacon) { fx.setColor(s.beacon, color); s.beacon.obj.visible = !run; }
       if (run || locked) play.pins.delete('mission:' + s.m.id); else { play.pins.set('mission:' + s.m.id, { x: s.x, z: s.z, color, shape: 'star', edge: next && !medal }); if (!medal) next = false; }
     }
   };
@@ -134,6 +140,9 @@ export const buildMissions = ctx => {
   const pips = r => H.pips(r.marks, r.i);
   const ask = o => { // one question from trivia.js; a place or topic that has run dry falls back to any question of that level
     const t = T(); if (!t?.question) return null; let q = null;
+    if (run?.m.ep && !o.about) { // a story mission asks about its own episode, then its season, and never the same thing twice
+      const of = about => t.question({ level: o.level, short: o.short, about, stay: true, avoid: run.asked }); try { q = of(run.m.ep) || of(run.m.ep.split('x')[0]); } catch (e) { console.warn('no question', e); } if (q) { run.asked.add(q.id); return q; }
+    }
     try { q = t.question(o) || (o.about || o.kind ? t.question({ level: o.level, short: o.short }) : null); } catch (e) { console.warn('no question', e); }
     return q && Array.isArray(q.options) && q.options.length > 1 ? q : null;
   };
@@ -168,11 +177,21 @@ export const buildMissions = ctx => {
     return { right: !!res?.right, picked: res?.picked ?? -1, question: q };
   };
 
+  const crateName = r => r.m.cargo || 'Crates', loaded = r => { r.crates++; fx.crates(r.crates); say(TEXT.crateWon, 1200); H.meter(`${crateName(r)}: ${r.crates}`, 1); };
+  // a stretch of street by a place with room for a row of signs, facing the way the car will come from
+  const nearest = slug => { const f = front(net.named[slug]); let c = cands[0], low = 1e9; for (const o of cands) { if (o.road.len < 100 || o.s < 46 || o.s > o.road.len - 46) continue; const d = far(o, f) + (far(o, car) < 60 ? 90 : 0); if (d < low) { low = d; c = o; } }
+    const way = (c.x - car.x) * c.tx + (c.z - car.z) * c.tz >= 0 ? 1 : -1; return { x: c.x, z: c.z, heading: Math.atan2(c.tx * way, c.tz * way), c }; };
+  // the card itself, with the clock held right
+  const card = async (r, q) => { r.live = true; r.asking = q.id; const res = await guard(r, T().card({ question: q, title: titleOf(r), seconds: 30 })); r.live = false; r.held = false; r.asking = null; return { right: !!res?.right, picked: res?.picked ?? -1, question: q }; };
+  const story = storyModes({ ctx, fx, H, car, net, play, say, until, guide, unguide, route, need, arch, card, far, mouth, placeName, fail });
+
   const MODES = {
+    careful: story.careful, race: story.race, shadow: story.shadow,
+
     async gates(r, round) {
-      const q = need(r, { level: round.level, short: true }), at = ahead(reading(110, 11), r.m.drone ? 110 : 60);
-      H.step(TEXT.pickGate);
-      return arch(r, q, at, Math.round(22 + far(at, car) / 7));
+      const q = need(r, { level: round.level, short: true }), at = round.at ? story.near(round.at) : ahead(reading(110, 11), r.m.drone ? 110 : 60);
+      H.step(round.at ? STORY_TEXT.drive(story.name(round.at)) : TEXT.pickGate);
+      const res = await arch(r, q, at, Math.round(22 + far(at, car) / 7)); if (round.crate && res.right) loaded(r); return res;
     },
 
     async rings(r, round) {
@@ -200,7 +219,7 @@ export const buildMissions = ctx => {
     },
 
     async smash(r, round) {
-      const q = need(r, { level: round.level, short: true }), at = ahead(reading(75, 8), 48), c = at.c, way = Math.cos(at.heading) * c.tz + Math.sin(at.heading) * c.tx >= 0 ? 1 : -1, n = q.options.length;
+      const q = need(r, { level: round.level, short: true }), at = round.at ? nearest(round.at) : ahead(reading(75, 8), 48), c = at.c, way = Math.cos(at.heading) * c.tz + Math.sin(at.heading) * c.tx >= 0 ? 1 : -1, n = q.options.length;
       const wide = Math.min(c.hw + 1.5, 9), lanes = (n > 3 ? [-.75, -.25, .25, .75] : n > 2 ? [-.56, 0, .56] : [-.4, .4]).sort(() => rnd() - .5), signs = [];
       for (let i = 0; i < n; i++) { // each sign has its own strip of the street, one every 13 meters, so none hides another
         const p = net.at(c.road, Math.max(6, Math.min(c.road.len - 6, c.s + way * i * 13))), off = lanes[i] * wide;
@@ -236,22 +255,21 @@ export const buildMissions = ctx => {
     },
 
     async card(r, round) {
-      const s = round.crate ? r.spot : ahead(60), ring = fx.add(fx.beacon(s.x, s.z, SPOT_R, '#fff', round.crate ? 'Pick up' : 'Final question', -1));
-      guide(r, s.x, s.z, '#fff'); H.step(TEXT.toPickup); r.live = !round.crate;
+      const s = round.at ? story.stopAt(round.at) : round.crate ? r.spot : ahead(60); if (round.clue) await story.clueHunt(r, round, s);
+      const ring = fx.add(fx.beacon(s.x, s.z, SPOT_R, '#fff', round.at ? story.sign(round.at) : round.crate ? 'Pick up' : 'Final question', -1));
+      guide(r, s.x, s.z, '#fff'); H.step(round.at ? round.clue ? STORY_TEXT.park : STORY_TEXT.drive(story.name(round.at)) : TEXT.toPickup); r.live = !round.crate;
       await until(r, () => Math.hypot(car.x - s.x, car.z - s.z) < SPOT_R + 1 && Math.abs(car.speed) < 1.6);
-      fx.remove(ring); unguide(r);
-      const q = need(r, { level: round.level }); r.live = true; r.asking = q.id;
-      const res = await guard(r, T().card({ question: q, title: titleOf(r), seconds: 30 }));
-      r.live = false; r.held = false; r.asking = null;
-      if (round.crate && res?.right) { r.crates++; fx.crates(r.crates); say(TEXT.crateWon, 1200); }
-      return { right: !!res?.right, picked: res?.picked ?? -1, question: q };
+      fx.remove(ring); unguide(r); if (round.say) say(round.say, 3600);
+      const res = await card(r, need(r, { level: round.level }));
+      if (round.crate && res.right) loaded(r);
+      return res;
     },
 
     async haul(r, round) {
       if (r.crates + 1 < r.m.need) throw { fail: 'short' };
-      const to = about(round.far ? 430 : 270), drop = fx.add(fx.beacon(to.x, to.z, SPOT_R + 1, '#fff', 'Drop off', -1)), whole = far(to, car);
-      const go = () => { guide(r, to.x, to.z, '#fff'); H.step(TEXT.toDrop); };
-      go(); r.live = true; r.hauling = true; r.was = car.speed; H.meter(`Crates: ${r.crates}`, 1);
+      const to = round.to ? story.stopAt(round.to) : about(round.far ? 430 : 270), drop = fx.add(fx.beacon(to.x, to.z, SPOT_R + 1, '#fff', 'Drop off', -1)), whole = far(to, car);
+      const go = () => { guide(r, to.x, to.z, '#fff'); H.step(round.to ? STORY_TEXT.careful(story.name(round.to)) : TEXT.toDrop); };
+      go(); r.live = true; r.hauling = true; r.was = car.speed; H.meter(`${crateName(r)}: ${r.crates}`, 1);
       await until(r, () => far(to, car) < Math.max(110, whole * .55));
       // one arch on the way: a right answer wins a crate back
       const q = need(r, { level: round.level, short: true }), path = play.route || route(car.x, car.z, to.x, to.z, car.heading); let d = 0, k = 1;
@@ -260,7 +278,7 @@ export const buildMissions = ctx => {
       H.step(TEXT.pickGate);
       const res = await arch(r, q, at, 30);
       if (res.right && r.crates < r.top) { r.crates++; fx.crates(r.crates); say(TEXT.crateBack, 1400); } else if (!res.right && r.m.fragile && r.crates) { r.crates--; fx.spill(); say(TEXT.crateLost, 1400); }
-      H.meter(`Crates: ${r.crates}`, 1); go(); r.live = true;
+      H.meter(`${crateName(r)}: ${r.crates}`, 1); go(); r.live = true;
       await until(r, () => far(to, car) < SPOT_R + 1.5);
       r.live = false; r.hauling = false; fx.remove(drop); unguide(r); H.meter(null); r.delivered = r.crates; fx.crates(0);
       if (r.delivered < r.m.need) throw { fail: 'dropped' };
@@ -283,7 +301,7 @@ export const buildMissions = ctx => {
       if (m.drone && r.right >= m.need) break;
       if (m.type !== 'carry' && r.right + left < m.need) throw { fail: 'short' };
       // checkpoint: a later failure picks up from here
-      r.cp = { i: r.i + 1, marks: r.marks.slice(), missed: r.missed.slice(), right: r.right, wrong: r.wrong, crates: r.crates, cells: r.cells, boost: r.boost, clock: Math.max(r.clock, 22 + left * 14), x: car.x, z: car.z, heading: car.heading };
+      r.cp = { i: r.i + 1, marks: r.marks.slice(), missed: r.missed.slice(), right: r.right, wrong: r.wrong, crates: r.crates, cells: r.cells, boost: r.boost, clock: Math.max(r.clock, m.ep ? m.time * left / m.rounds.length : 22 + left * 14), x: car.x, z: car.z, heading: car.heading };
       if (left && !round.crate) await pause(r, m.drone ? 1.2 : .6);
     }
   };
@@ -301,7 +319,7 @@ export const buildMissions = ctx => {
     clean(null); H.endOff(); H.brief(null); shown = null;
     const n = m.rounds.length, spot = spotOf(m.id), old = lastEnd?.m === m ? lastEnd : null;
     const r = run = { m, spot, i: 0, marks: new Array(n).fill(0), missed: [], right: 0, wrong: 0, clock: m.time, used: cp && old ? old.used : 0, live: false, held: false, asking: null, waits: [], dead: null, q: null,
-      banner: false, crates: 0, top: m.rounds.filter(o => o.crate).length, delivered: 0, hauling: false, was: 0, spillT: 9, knock: false, cells: m.drone?.cells || 0, boost: 0, danger: 0, bump: false, wasV: 0, grace: 6, readT: 0, mercy: 0, hush: 0, density: null, cops: null, label: '', cellsShown: -1, wrongShown: -1, drone: null, target: null, routeT: 0, slow: 0, cp: null, seed: Math.floor(rnd() * 97), again: !!cp };
+      banner: false, crates: 0, top: m.rounds.filter(o => o.crate).length, delivered: 0, hauling: false, was: 0, spillT: 9, knock: false, cells: m.drone?.cells || 0, boost: 0, danger: 0, bump: false, wasV: 0, grace: 6, readT: 0, mercy: 0, hush: 0, density: null, cops: null, label: '', cellsShown: -1, wrongShown: -1, drone: null, target: null, routeT: 0, slow: 0, cp: null, seed: Math.floor(rnd() * 97), again: !!cp, asked: new Set(m.skip || []), tick: null };
     if (cp) { Object.assign(r, { i: cp.i, right: cp.right, wrong: cp.wrong, crates: cp.crates, cells: cp.cells, boost: cp.boost, clock: cp.clock, cp }); r.marks = cp.marks.slice(); r.missed = cp.missed.slice(); put(cp.x, cp.z, cp.heading); fx.crates(r.crates); }
     const tries = save[m.id] ||= { medal: 0, best: 0, right: 0, total: n, tries: 0, wins: 0, paid: 0 }; tries.tries++; play.keep();
     play.busy = m.id; calm(r); ctx.cops?.clear?.(); try { T().cancel?.(); } catch (e) { /* nothing was up */ } dress();   // a free-roam pop quiz makes way for the mission
@@ -334,16 +352,18 @@ export const buildMissions = ctx => {
     play.keep(); if (coins) play.earn(coins, 'mission'); dress();
     play.emit('mission-end', { id: m.id, won, time: Math.round(r.used * 10) / 10, medal, reward: coins, unlock, right: r.right, total, why: why || '' });
     const again = () => { H.endOff(); start(m.id); }, leave = () => { H.endOff(); };
-    const canResume = !won && r.cp && r.cp.i < m.rounds.length && (why === 'timeUp' || why === 'caught' || why === 'dropped'), resume = () => { H.endOff(); begin(m, r.cp); };
+    const canResume = !won && r.cp && r.cp.i < m.rounds.length && (why === 'timeUp' || why === 'caught' || why === 'dropped' || why in STORY_TEXT), resume = () => { H.endOff(); begin(m, r.cp); };
     const notes = [];
     if (won) { if (opened) notes.push(opened); if (medal < 3) notes.push(`${TEXT.goldHint} Gold: under ${mmss(lim.gold)}. Silver: under ${mmss(lim.silver)} with at most ${Math.max(1, Math.floor(total / 4))} wrong.`); }
     else if (canResume) notes.push(`${TEXT.checkpoint}: question ${r.cp.i + 1} of ${total}.`);
-    H.end({ head: won ? any(TEXT.win) : TEXT[why] || TEXT.short, sub: won ? m.title : `${m.title}: ${TYPES[m.type]}`, medal, medalName: TEXT.medal[medal],
-      stats: [['Right', `${r.right} / ${won ? total : asked}`], ['Time', mmss(r.used)], ...(m.type === 'carry' && won ? [['Crates', String(r.delivered)]] : []), ['Coins', '+' + coins]], notes,
+    H.end({ from: storyOf(m, won), head: won ? any(TEXT.win) : TEXT[why] || STORY_TEXT[why] || TEXT.short, sub: won ? m.title : `${m.title}: ${TYPES[m.type]}`, medal, medalName: TEXT.medal[medal],
+      stats: [['Right', `${r.right} / ${won ? total : asked}`], ['Time', mmss(r.used)], ...(m.type === 'carry' && won ? [[crateName(r), String(r.delivered)]] : []), ['Coins', '+' + coins]], notes,
       title: unlock, titles: MISSIONS.filter(o => save[o.id]?.unlock && save[o.id].unlock !== unlock).map(o => save[o.id].unlock),
       missed: r.missed, missedHead: TEXT.missed, perfect: won && !r.missed.length ? TEXT.perfect : '', study: TEXT.study,
       buttons: won ? [[TEXT.leave, leave], ['Play again', again]] : canResume ? [[TEXT.retry, resume], [TEXT.over, again], [TEXT.leave, leave]] : [[TEXT.retry, again], [TEXT.leave, leave]] });
   };
+  // where a story mission comes from: the episode, its picture, and what really happened, kept for after a win
+  const storyOf = (m, won) => { if (!m.ep || !won) return null; const [s, e] = m.ep.split('x'), ep = typeof EPISODES === 'object' && EPISODES.find(x => x[0] === +s && x[1] === +e); return { src: `https://static.tvmaze.com/uploads/images/medium_landscape/${Math.floor(m.still / 2500)}/${m.still}.jpg`, head: ep ? STORY_TEXT.from(ep[2], s, e) : '', text: m.truth, link: '../#ep/' + m.ep, alt: ep ? `Scene from "${ep[2]}"` : '' }; };
   const quit = () => {
     const r = run; if (!r) { H.endOff(); return false; }
     stop(r, QUIT); try { T()?.cancel?.(); } catch (e) { /* nothing to cancel */ }
@@ -359,7 +379,7 @@ export const buildMissions = ctx => {
 
   // the clock holds while trivia.js shows its explanation
   play.on('answer', e => { if (run && run.asking && (!e || e.id === undefined || e.id === run.asking)) run.held = true; });   // and stays held until the promise resolves
-  play.on('crash', e => { const r = run; if (!r) return; const p = e?.power ?? 9; if (r.hauling && p > (r.m.fragile ? 7 : 9)) r.knock = true; if (r.drone && p > 3) r.bump = true; });   // a light tap costs nothing
+  play.on('crash', e => { const r = run; if (!r) return; const p = e?.power ?? 9; if ((r.hauling && p > (r.m.fragile ? 7 : 9)) || (r.tick && p > 4)) r.knock = true; if (r.drone && p > 3) r.bump = true; });   // a light tap costs nothing
 
   const roam = () => { // free roam: driving into a glowing spot offers its mission
     let at = null; if (!play.busy && !H.open) for (const s of spots) if (Math.hypot(car.x - s.x, car.z - s.z) < SPOT_R + .6) at = s;
@@ -374,7 +394,7 @@ export const buildMissions = ctx => {
     const pads = navigator.getGamepads ? navigator.getGamepads() : null; let down = false;
     if (pads) for (let i = 0; i < pads.length; i++) { const p = pads[i]; if (p && p.connected && p.buttons[0] && p.buttons[0].pressed) down = true; }
     if (down && !padWas && Math.abs(car.speed) < 8) H.press(); padWas = down;
-    const r = run; if (!r) { roam(); return; }
+    lights(); const r = run; if (!r) { roam(); return; }
     const m = r.m, ticking = r.live && !r.held;
     if (r.hush > 0) { r.hush -= dt; ctx.look.hud.message(''); }   // no free-roam notice over the first arches
     if (ticking) {
@@ -398,10 +418,11 @@ export const buildMissions = ctx => {
     if (r.hauling) { // a hard knock loses the top crate
       const drop = r.was - Math.abs(car.speed); r.was = Math.abs(car.speed); r.spillT += dt;
       const hard = (drop > (m.fragile ? 4 : 5.5) && drop / Math.max(dt, .016) > 60) || r.knock; r.knock = false;
-      if (hard && r.spillT > 3) { r.spillT = 0; if (r.crates) { r.crates--; fx.spill(); say(TEXT.crateLost, 1400); H.meter(`Crates: ${r.crates}`, 1); } }
+      if (hard && r.spillT > 3) { r.spillT = 0; if (r.crates) { r.crates--; fx.spill(); say(TEXT.crateLost, 1400); H.meter(`${crateName(r)}: ${r.crates}`, 1); } }
     }
     if (m.lives && !r.drone && r.wrong !== r.wrongShown) { r.wrongShown = r.wrong; H.meter(`Strikes left: ${m.lives - r.wrong}`, 1 - r.wrong / m.lives, '#ffd60a'); }
     if (r.target && (r.routeT -= dt) <= 0) { r.routeT = 1.5; play.route = route(car.x, car.z, r.target.x, r.target.z, car.heading); }
+    if (r.tick) { r.tick(dt); if (r.dead) return; }
     for (let k = r.waits.length - 1; k >= 0; k--) { const w = r.waits[k]; if (!w) break; if (w.fn && w.fn(dt)) { r.waits.splice(k, 1); w.res(); } }
   };
 

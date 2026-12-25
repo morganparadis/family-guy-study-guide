@@ -2,6 +2,15 @@
 // Run: node scripts/check-puzzles.mjs            (add --show to print the line behind each card, and --close to list cards that may fit another group too)
 import fs from 'node:fs';
 import vm from 'node:vm';
+import { spawn } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+// four copies share the work: --part=0 to 3 each prove every fourth puzzle
+const part = process.argv.find(x => x.startsWith('--part='))?.slice(7);
+if (part == null) {
+  const ends = await Promise.all([0, 1, 2, 3].map(n => new Promise(ok => { const p = spawn(process.execPath, [fileURLToPath(import.meta.url), ...process.argv.slice(2), '--part=' + n]); let t = ''; p.stdout.on('data', d => t += d); p.stderr.on('data', d => t += d); p.on('close', c => ok([c, t])); })));
+  const out = [...new Set(ends.map(e => e[1]).join('').split('\n').filter(l => l.trim() && !/one solution each$/.test(l)))]; if (out.length) console.log(out.join('\n')); if (ends.every(e => e[0] === 0)) console.log(ends[0][1].trim().split('\n').pop());
+  process.exit(ends.some(e => e[0] !== 0) ? 1 : 0);
+}
 const load = (f, v) => vm.runInNewContext(fs.readFileSync(new URL('../data/' + f + '.js', import.meta.url), 'utf8') + ';' + v);
 const { readPuzzles, puzzleFacts, puzzleProof } = load('puzzles', '({ readPuzzles, puzzleFacts, puzzleProof })');
 const show = process.argv.includes('--show'), close = process.argv.includes('--close');
@@ -19,6 +28,7 @@ puzzles.forEach((p, i) => {
   const key = [...names].sort().join(); if (sets.has(key)) fail(id, 'same cards as', sets.get(key)); sets.set(key, id);
   if (!cards.some(c => c.also.length || c.trap >= 0)) fail(id, 'has no trap'); for (const c of cards) { if (c.also.includes(c.g) || c.trap === c.g || c.also.some(g => !p[g])) fail(id, 'odd trap mark', c.name); if (c.pic && c.pic !== '-' && !slugs.has(c.pic)) fail(id, 'no such picture', c.name, c.pic); if (c.name.length > 40) fail(id, 'too long for a card', c.name); }
   const n = solutions(cards); if (n !== 1) fail(id, n ? 'more than one solution' : 'no solution');
+  if (i % 4 !== +part) return; // another copy proves this one
   for (const c of cards) {
     const f = puzzleProof(facts, c); if (!f) fail(id, `nothing in the data says that "${c.name}" fits "${p[c.g].label}"`); else if (show) console.log(`${i + 1} | ${p[c.g].label} | ${c.name} | ${f.hay.slice(0, 170)}`);
     p.forEach((g, k) => { if (k === c.g || c.also.includes(k)) return; const o = g.cards[0], gap = o.full && c.name.includes('___') && facts.find(x => x.name === c.name.replace('___', g.label.match(/^"([^"]+)"/)[1])), hit = o.full ? gap : o.key.source !== '.' && puzzleProof(facts, { ...c, why: null, full: null, is: c.full ? c.is : c.is }, o.key); if (!hit) return; if (o.full || (STRICT.test(o.key.source) && c.is.test(hit.name))) fail(id, `"${c.name}" also fits "${g.label}": ${hit.hay.slice(0, 120)}`); else if (close) console.log(`close ${i + 1} | ${c.name} | also ${g.label}? | ${hit.hay.slice(0, 150)}`); });

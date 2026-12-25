@@ -203,6 +203,7 @@ export const buildCollect = ctx => {
     if (run.on) return false; if (play.busy) { say('Finish the mission first'); return false; }
     const plan = dailyPlan(); if (!plan.questions.length || plan.course.length < plan.questions.length) { say('The daily run needs the trivia questions. Try again in a moment.', 3200); return false; }
     Object.assign(run, { on: true, i: 0, right: 0, time: 0, ticking: false, plan, missed: [] }); const token = ++run.token;
+    ctx.races?.quit?.(); ctx.missions?.quit?.();                                                               // puts away a results card, which holds the car still
     play.busy = 'daily'; ctx.car?.reset?.(true); ctx.cops?.clear?.(); say('Daily run: 10 questions. Go!', 2600); show();
     for (let i = 0; i < plan.questions.length; i++) {
       const at = plan.course[i], question = plan.questions[i]; run.i = i;

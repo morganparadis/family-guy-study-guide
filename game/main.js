@@ -4,6 +4,7 @@ import { makeLook } from './look.js';
 import { buildWorld } from './world.js';
 import { buildTown } from './buildings.js';
 import { buildProps } from './props.js';
+import { buildScenery } from './scenery.js';
 import { makeCar } from './car.js';
 import { makePlay } from './play.js';
 
@@ -28,10 +29,11 @@ await stage(.64, 'Building the houses...');
 const town = ctx.town = buildTown(ctx);       // houses and shops
 await stage(.74, 'Putting out the mailboxes...');
 const props = ctx.props = buildProps(ctx);    // things to smash
+const scenery = ctx.scenery = buildScenery(ctx); // fences, paving, fields, dock gear, shore plants, skyline
 await stage(.84, 'Warming up the wagon...');
 const car = ctx.car = makeCar(ctx);           // car, controls, chase camera
 const systems = [];
-for (const [name, file, build] of [['music', './music.js', 'buildMusic'], ['trivia', './trivia.js', 'buildTrivia'], ['traffic', './traffic.js', 'buildTraffic'], ['cops', './cops.js', 'buildCops'], ['missions', './missions.js', 'buildMissions'], ['collect', './collect.js', 'buildCollect'], ['extras', './extras.js', 'buildExtras'], ['feel', './feel.js', 'buildFeel'], ['races', './races.js', 'buildRaces'], ['items', './items.js', 'buildItems'], ['life', './life.js', 'buildLife'], ['sky', './sky.js', 'buildSky'], ['menu', './menu.js', 'buildMenu']]) {
+for (const [name, file, build] of [['music', './music.js', 'buildMusic'], ['trivia', './trivia.js', 'buildTrivia'], ['traffic', './traffic.js', 'buildTraffic'], ['cops', './cops.js', 'buildCops'], ['missions', './missions.js', 'buildMissions'], ['collect', './collect.js', 'buildCollect'], ['extras', './extras.js', 'buildExtras'], ['feel', './feel.js', 'buildFeel'], ['races', './races.js', 'buildRaces'], ['items', './items.js', 'buildItems'], ['life', './life.js', 'buildLife'], ['sky', './sky.js', 'buildSky'], ['boats', './boats.js', 'buildBoats'], ['friends', './friends.js', 'buildFriends'], ['chases', './chases.js', 'buildChases'], ['menu', './menu.js', 'buildMenu']]) {
   await stage(Math.min(.96, .86 + systems.length * .015), systems.length < 2 ? 'Writing the questions...' : systems.length < 4 ? 'Waking up the neighbors...' : 'Hiding the tapes...');
   try { systems.push(ctx[name] = (await import(file))[build](ctx)); } catch (e) { console.warn(name + ' is not running:', e.message); }
 }
@@ -42,7 +44,7 @@ const step = now => {
   requestAnimationFrame(step);
   const dt = Math.min(.05, (now - last) / 1000) * (ctx.feel?.pace(now) ?? 1); last = now; // feel.js holds time for a blink on a big hit
   if (paused) return;
-  for (const part of look.hud.paused ? [car, look] : [car, world, town, props, ...systems, look]) part.update?.(dt, car.state);
+  for (const part of look.hud.paused ? [car, look] : [car, world, town, props, scenery, ...systems, look]) part.update?.(dt, car.state);
   look.render(car.camera);
   if (frames < 3 && ++frames === 2) window.loading?.done(); // the town is on screen
 };

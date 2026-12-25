@@ -5,7 +5,7 @@
 //
 // buildTrivia(ctx) returns:
 //   question({ level, about, kind, avoid, short })  -> { id, q, options, answer, why, link, level, kind, topic, short, ep, place }
-//       about: a character slug, a season number, or a place slug. short: true asks for one that fits on the arches.
+//       about: a character slug, a season number, an episode (3x12), or a place slug. stay: true returns null rather than leave the subject. short: true asks for one that fits on the arches.
 //   gates({ question, at, seconds, title, optional, coins })  -> Promise of { right, picked, time, coins, streak }
 //       Resolves once the answer has been read. `at` is { x, z }; without it the arches rise on the street ahead.
 //       picked is -1 for no answer (missed every arch, drove off, or ran out of time). The 'answer' event fires at the moment of the answer.
@@ -40,7 +40,7 @@ export const buildTrivia = ctx => {
   const open = () => { if (!bank) { bank = makeBank(data()); session = makeSession(bank, Math.random, rec.seen ||= {}, () => safely('saving', () => play.keep()), Object.keys(rec.missed)); } return bank; }; // what has been seen is saved, so the whole set goes round before anything repeats
   setTimeout(() => (window.requestIdleCallback || setTimeout)(() => { try { open(); } catch (e) { console.warn('trivia bank failed to build', e); } }), 900); // built in a quiet moment, or at the first question
   let level = Math.max(2, Math.min(5, Math.round(rec.level))), streak = 0, ups = 0, downs = 0;
-  const question = (o = {}) => { open(); if (!bank.size) return null; return session.next({ level: o.level ?? level, about: o.about, kind: o.kind, avoid: o.avoid, short: !!(o.short || o.fit === 'gate') }); };
+  const question = (o = {}) => { open(); if (!bank.size) return null; return session.next({ level: o.level ?? level, about: o.about, kind: o.kind, avoid: o.avoid, stay: o.stay, short: !!(o.short || o.fit === 'gate') }); };
 
   // ---- the study record ----
   const missed = [], stats = { get right() { return rec.right; }, get wrong() { return rec.wrong; }, get best() { return rec.best; }, topics: rec.topics };
@@ -149,7 +149,7 @@ export const buildTrivia = ctx => {
     }
     // free roam: an arch question now and then, so trivia is always there
     const every = EVERY[save.options.gates] ?? EVERY.normal;
-    if (every && !job && !queued && play.busy == null) {
+    if (every && !job && !queued && play.busy == null && !s.frozen) {
       if (Math.abs(s.speed || 0) > 5 && !s.airborne) roam += dt;
       if (roam >= nextOffer && (probe -= dt) <= 0) { probe = 1.2;
         if (arches.find(s, { n: 4, strict: true })) { const q = question({ short: true }); if (q) { roam = 0; nextOffer = every; gates({ question: q, optional: true, strict: true, title: `Pop quiz \u00b7 ${LEVELS[q.level] || 'Level ' + q.level}` }); } } }

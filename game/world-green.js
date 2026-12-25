@@ -2,6 +2,7 @@
 // barriers that keep the car in, the woods behind them, and the far hills.
 // Where every tree and hedge stands (and what the car can hit) is settled at the start; the meshes are made a block of land at a time.
 import { CURB, WALK, EDGE } from './world-net.js';
+import { streetTrees } from './scenery.js';
 
 // makeGreen(ctx, net, CH, OUT) returns { group, build(ci, cj), tris, trees, bushes }. build is a generator that ends by returning { meshes, tris }.
 export const makeGreen = (ctx, net, CH = 192, OUT = 176) => {
@@ -73,12 +74,15 @@ export const makeGreen = (ctx, net, CH = 192, OUT = 176) => {
     else if (pick > (thick ? .93 : .97) && !inLot(px, pz, .5)) bush(px, pz, .6 + r3 * .6, shore);
     if (r3 < (thick ? .08 : .03)) { const bx = px + 2.5 + r2 * 2, bz = pz - 2 + r3 * 9; if (dist(bx, bz) > WALK + 1 && !inLot(bx, bz, 1) && outside(bx, bz) < EDGE - 3) bush(bx, bz, .55 + r2 * .55, shore); }
   }
+  // the trees along the streets (scenery.js says where and which). They become solid when standRow is called, after the ramps have found their places.
+  const row = []; for (const q of streetTrees(ctx, net)) { plant(q.x, q.z, q.kind, q.size, false, false); const o = block(q.x, q.z).trees.at(-1); o.tint = q.tint; o.sol = { x: o.x, z: o.z, hx: .3 * o.s, hz: .3 * o.s, rot: 0, h: 3, onHit: (speed, vx, vz) => fell(o, speed, vx, vz) }; row.push(o); }
+  const standRow = () => { for (const o of row) solids.add(o.sol); row.length = 0; };
   // Trees are baked into one leaf mesh and one trunk mesh per block of land, so blocks out of view cost nothing.
   const leaves = own('leaves'), bark = own('bark'), tint = new THREE.Color(), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), UP = new THREE.Vector3(0, 1, 0), P = new THREE.Vector3(), S = new THREE.Vector3();
   const bake = (k, g, x, y, z, rot, sx, sy, sz, r, gr, b) => { const p = g.attributes.position.array, n = g.attributes.normal.array, u = g.attributes.uv.array, c = g.attributes.color.array, co = Math.cos(rot), si = Math.sin(rot);
     for (let i = 0, j = 0; i < p.length; i += 3, j += 2) { const px = p[i] * sx, pz = p[i + 2] * sz, nx = n[i] / sx, ny = n[i + 1] / sy, nz = n[i + 2] / sz, l = 1 / Math.hypot(nx, ny, nz);
       k.pos.push(x + px * co + pz * si, y + p[i + 1] * sy, z - px * si + pz * co); k.nor.push((nx * co + nz * si) * l, ny * l, (-nx * si + nz * co) * l); k.uv.push(u[j], u[j + 1]); k.col.push(c[i] * r, c[i + 1] * gr, c[i + 2] * b); } };
-  const tone = o => [o.tone * (.92 + .22 * o.warm), o.tone * (1.02 - .06 * o.warm), o.tone * (.86 - .3 * o.warm)];
+  const tone = o => { const t = o.tint; return [o.tone * (.92 + .22 * o.warm) * (t ? t[0] : 1), o.tone * (1.02 - .06 * o.warm) * (t ? t[1] : 1), o.tone * (.86 - .3 * o.warm) * (t ? t[2] : 1)]; };
 
   // ---- flower beds in the front yards: laid out with their block; the earth goes in with the trunks, the blooms get a plain mesh of their own ----
   const COLORS = [[1, .25, .25], [1, .82, .15], [1, 1, 1], [1, .5, .75], [.62, .4, .95], [1, .55, .15]], bloom = new THREE.MeshLambertMaterial({ vertexColors: true }), OCT = new THREE.OctahedronGeometry(1, 0).attributes.position.array;
@@ -151,10 +155,10 @@ export const makeGreen = (ctx, net, CH = 192, OUT = 176) => {
     const hk = kit(), N = Math.max(120, Math.round((B.x1 - B.x0 + B.z1 - B.z0) / 22)), R = [[OUT - 14, 0, 0], [OUT + 80, 26, .5], [OUT + 230, 62, 1], [OUT + 420, 20, 1]], cx = (B.x0 + B.x1) / 2, cz = (B.z0 + B.z1) / 2, hx = (B.x1 - B.x0) / 2, hz = (B.z1 - B.z0) / 2;
     const at = (i, j) => { const t = i / N * 6.2832, c = Math.cos(t), s = Math.sin(t), [grow, h, vary] = R[j], e = 4, rad = Math.pow(Math.pow(Math.abs(c) / (hx + grow), e) + Math.pow(Math.abs(s) / (hz + grow), e), -1 / e); // a rounded box
       const x = cx + c * rad, z = cz + s * rad, n = .55 + .45 * Math.sin(t * 5 + 1) * Math.sin(t * 3 + j) + .25 * Math.sin(t * 11 + j * 2); return [x, j ? h * (1 - vary + vary * Math.max(.25, n)) + (j === 1 ? base(x, z) * .3 : 0) : land(x, z) - .6, z, j]; };
-    for (let i = 0; i < N; i++) for (let j = 0; j < 3; j++) { const a = at(i, j), b = at(i + 1, j), c = at(i + 1, j + 1), d = at(i, j + 1);
+    for (let i = 0; i < N; i++) for (let j = 0; j < 3; j++) { const a = at(i, j), b = at(i + 1, j), c = at(i + 1, j + 1), d = at(i, j + 1); if (wet((a[0] + c[0]) / 2, (a[2] + c[2]) / 2) > .5) continue; // no hills in the open sea
       const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = d[0] - a[0], vy = d[1] - a[1], vz = d[2] - a[2]; let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx; const l = Math.hypot(nx, ny, nz) * (ny < 0 ? -1 : 1) || 1; nx /= l; ny /= l; nz /= l;
       for (const w of ny * l > 0 ? [a, b, c, a, c, d] : [a, c, b, a, d, c]) { hk.pos.push(w[0], w[1], w[2]); hk.nor.push(nx * .5, ny * .5 + .5, nz * .5); hk.uv.push(w[0] / 16, w[2] / 16); const s = [.95, .8, .68, .6][w[3]]; hk.col.push(s * .9, s, s * 1.02); } }
     const hills = new THREE.Mesh(geo(hk), own('grass')); hills.name = 'hills'; group.add(hills); tris += hk.pos.length / 9; }
 
-  return { group, build, update, grow, tris, trees, bushes };
+  return { group, build, update, grow, standRow, tris, trees, bushes };
 };

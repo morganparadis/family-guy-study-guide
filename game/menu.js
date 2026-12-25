@@ -83,16 +83,20 @@ export const buildMenu = ctx => {
       + big('open', 'Missions', missions().length ? `${medals()} of ${missions().length} with a medal` : 'Not ready yet', '', 'missions')
       + (ctx.extras ? big('go', 'Odd jobs', save.extras?.shift?.jobs ? `Best shift: ${save.extras.shift.jobs} jobs` : 'Riders, crates, and a clock', '', 'shift') + big('go', 'Poultry feud', save.extras?.feud?.won ? `Won ${save.extras.feud.won}, lost ${save.extras.feud.lost}` : 'A truck holds a grudge', '', 'feud') : '')
       + (ctx.races ? big('open', 'Races and stunts', ctx.races.line(), '', 'races') : '')
+      + (ctx.boats ? big('open', 'Boats', ctx.boats.line(), '', 'boats') : '')
+      + (ctx.chases ? big('open', 'Big chases', `${ctx.chases.list.filter(c => c.medal).length} of ${ctx.chases.list.length} finished`, '', 'chases') : '')
       + big('open', 'Tape shelf', `${ctx.collect?.total?.() ?? 0} of ${tapes().length || 30} clips unlocked`, '', 'shelf')
       + (ctx.life?.sights?.list ? big('open', 'Sights', ctx.life.sights.line(), '', 'sights') : '')
       + big('open', 'Garage', `Cars, paint, plates, and horns. ${save.cars.length} of ${ctx.car?.cars?.length || 1} cars`, '', 'garage')
       + big('open', 'Map of Quahog', 'Every place, and directions to it', '', 'map')
-      + big('open', 'Study record', 'Your answers by topic', '', 'record');
+      + big('open', 'Study record', 'Your answers by topic', '', 'record')
+      + (ctx.friends?.enabled ? big('open', 'Drive with friends', ctx.friends.sub(), '', 'friends') : '');
     return `<button class="btn go dx-drive" data-act="go" data-v="drive" data-k="go:drive" data-first>${lead}</button><ul class="dx-list${extra ? ' seven' : ''}">${main}</ul>
 <div class="row dx-last"><button class="btn" data-act="open" data-v="options" data-k="open:options">Options</button>${first ? '' : '<button class="btn" data-act="go" data-v="title" data-k="go:title">Title screen</button>'}${!first && ctx.music ? `<button class="btn" data-act="music" data-k="music" aria-pressed="${musicOn()}">Music: ${musicOn() ? 'on' : 'off'}</button>` : ''}<a class="btn" data-k="site" href="../">Back to the Study Guide</a></div>`;
   };
   const map = makeMap(ctx, esc);
   const screens = {
+    ...(ctx.friends?.enabled ? { friends: ctx.friends.screen } : {}),
     map: map.screen(() => close()),
     sights: () => ctx.life.sights.screen(esc),
     title: () => ({ back: false, head: `<div class="dx-brand"><img src="../header-logo.webp" width="1100" height="270" alt="Family Guy Study Guide"></div>`,
@@ -102,12 +106,15 @@ ${places(true, 'Drive')}
 <p class="dx-turns">${matchMedia('(pointer: coarse)').matches ? 'Tight corner? Hold <b>DRIFT</b> while you turn.' : 'Tight corner? Hold <b>Space</b> to whip around it, or <b>Shift</b> to drift and keep your speed.'}</p>
 <p class="via">A fan-made study game, not connected to the show or its makers. The town, cars, and missions are original. The show appears only as official clips. Google Analytics counts visits.</p>` }),
     pause: () => ({ title: 'Paused', back: false,
-      html: places(false, 'Keep driving', play.busy && play.busy !== 'daily' && ctx.missions?.quit ? big('go', ctx.extras?.active === 'shift' ? 'End the shift' : ctx.extras?.active ? 'Call off the feud' : ctx.races?.active ? 'Quit the race' : 'Quit the mission', 'You keep your coins', '', 'quit-mission') : '') }),
+      html: places(false, 'Keep driving', play.busy && play.busy !== 'daily' && ctx.missions?.quit ? big('go', ctx.boats?.riding ? 'Back to the car' : ctx.friends?.racing ? 'Leave the race' : ctx.chases?.active ? 'End the chase' : ctx.extras?.active === 'shift' ? 'End the shift' : ctx.extras?.active ? 'Call off the feud' : ctx.races?.active ? 'Quit the race' : 'Quit the mission', 'You keep your coins', '', 'quit-mission') : '') }),
     races: () => ctx.races.screen(),
     missions: () => { const list = missions(), groups = new Map(); for (const m of list) groups.has(m.chapter) ? groups.get(m.chapter).push(m) : groups.set(m.chapter, [m]);
       return { title: 'Missions', html: list.length ? `<p>Every mission is a run of questions answered with the car. Medals need right answers, not only speed.</p>` + [...groups].map(([name, ms]) => `<section class="dx-chapter">${name ? `<h2>${esc(name)}</h2>` : ''}<ul class="dx-rows">${ms.map(m => `<li><div><h3>${esc(m.title)}</h3><p>${esc(m.brief)}</p><p class="meta"><span class="medal m${m.medal}"><i aria-hidden="true"></i>${MEDAL[m.medal]}</span>${m.best ? ` &nbsp; Best time ${clock(m.best)}` : ''}${m.type ? ` &nbsp; ${esc(m.type)}${m.questions ? ', ' + m.questions + ' questions' : ''}` : ''}${m.locked && m.why ? ` &nbsp; ${esc(m.why)}` : ''}</p></div>
 <button class="btn ${m.locked ? '' : 'go'}" data-act="mission" data-v="${esc(m.id)}" data-k="m:${esc(m.id)}"${m.locked ? ' aria-disabled="true"' : ''}>${m.locked ? 'Locked' : m.medal ? 'Play again' : 'Start'}<span class="sr">: ${esc(m.title)}</span></button></li>`).join('')}</ul></section>`).join('')
         : '<p class="note">The missions are still being set up. Free roam, the tapes, and the daily run all work now.</p>' }; },
+    chases: () => { const list = ctx.chases?.list || []; return { title: 'Big chases', html: `<p>Five big ones, each after a famous episode. Two to four minutes, three parts, and a checkpoint at every part. Right answers help, and wrong ones make trouble. Finish one to open the next, or look for the purple rings in town.</p><ul class="dx-rows">${list.map(c => `<li><div><h3>${c.n}. ${esc(c.title)}</h3><p>${esc(c.brief)}</p><p class="meta"><a href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.ep)}<span class="sr"> (opens the episode in a new tab)</span></a></p><p class="meta"><span class="medal m${c.medal}"><i aria-hidden="true"></i>${MEDAL[c.medal]}</span>${c.best ? ` &nbsp; Best time ${c.best}` : ''}${c.locked ? ` &nbsp; ${esc(c.why)}` : ''}</p></div>
+<button class="btn ${c.locked ? '' : 'go'}" data-act="chase" data-v="${c.id}" data-k="c:${c.id}"${c.locked ? ' aria-disabled="true"' : ''}>${c.locked ? 'Locked' : c.medal ? 'Play again' : 'Start'}<span class="sr">: ${esc(c.title)}</span></button></li>`).join('')}</ul>` }; },
+    boats: () => ({ title: 'Boats', html: ctx.boats?.menu(esc) || '' }),
     shelf: () => { const all = tapes(), open = all.filter(t => t.unlocked).length, wait = all.filter(t => t.found && !t.unlocked).length;
       return { title: 'Tape shelf', html: `<p><b>${open} of ${all.length}</b> clips unlocked${wait ? `, ${wait} waiting for the right answer` : ''}. Tapes are hidden around town: behind houses and out past the last streets. Find one, answer a question about its scene, and the clip is yours to watch. Miss it and the tape waits here with a different question.</p>
 <ul class="dx-shelf">${all.map(t => t.unlocked ? `<li><button class="tape" data-act="tape" data-v="${t.id}" data-k="t:${t.id}"><span class="pic"><img src="https://media.giphy.com/media/${t.id}/200_s.gif" alt="" loading="lazy"></span><b>Tape ${t.n}</b><span>${esc(t.ep.code)}: ${esc(t.ep.title)}</span><span class="sr">. Watch the clip</span></button></li>`
@@ -223,10 +230,12 @@ ${done ? `<p class="note" role="status"><b>${d.picked === q.answer ? 'Right!' : 
 
   const acts = {
     back, open: v => open(v),
-    go: v => { if (v === 'title') return open('title'); close();
-      if (v === 'daily') ctx.collect?.startDaily?.(); else if (v === 'quit-daily') ctx.collect?.quitDaily?.(); else if (v === 'quit-mission') ctx.races?.quit?.() || ctx.extras?.quit?.() || ctx.missions?.quit?.(); else if (v === 'shift' || v === 'feud') { ctx.collect?.quitDaily?.(); ctx.races?.quit?.(); if (ctx.extras?.active !== v) ctx.extras?.quit?.(); ctx.extras?.[v === 'shift' ? 'startShift' : 'startFeud']?.(); } },
-    race: v => { close(); try { ctx.collect?.quitDaily?.(); ctx.extras?.quit?.(); ctx.missions?.quit?.(); ctx.races.go(v); } catch (e) { console.warn('race did not start', e); } },
-    mission: v => { close(); try { ctx.races?.quit?.(); ctx.collect?.quitDaily?.(); ctx.extras?.quit?.(); ctx.missions?.start?.(v); } catch (e) { console.warn('mission did not start', e); } },
+    go: v => { if (v === 'title') return open('title'); close(); if (v === 'daily' || v === 'shift' || v === 'feud') ctx.boats?.quit?.();
+      if (v === 'daily' || v === 'shift' || v === 'feud') ctx.chases?.quit?.(); if (v === 'daily') ctx.collect?.startDaily?.(); else if (v === 'quit-daily') ctx.collect?.quitDaily?.(); else if (v === 'quit-mission') ctx.races?.quit?.() || ctx.boats?.quit?.() || ctx.extras?.quit?.() || ctx.missions?.quit?.(); else if (v === 'shift' || v === 'feud') { ctx.collect?.quitDaily?.(); ctx.races?.quit?.(); if (ctx.extras?.active !== v) ctx.extras?.quit?.(); ctx.extras?.[v === 'shift' ? 'startShift' : 'startFeud']?.(); } },
+    race: v => { close(); try { ctx.collect?.quitDaily?.(); ctx.friends?.quit?.() || ctx.chases?.quit?.() || ctx.extras?.quit?.(); ctx.missions?.quit?.(); ctx.races.go(v); } catch (e) { console.warn('race did not start', e); } },
+    boats: v => { close(); if (v === 'land') ctx.boats?.quit?.(); else if (v === 'stop') ctx.boats?.stop?.(); else map.go('harbor'); },
+    chase: v => { close(); try { ctx.collect?.quitDaily?.(); ctx.extras?.quit?.(); if (play.busy === 'mission') ctx.missions?.quit?.(); ctx.chases?.start?.(v); } catch (e) { console.warn('chase did not start', e); } },
+    mission: v => { close(); try { ctx.races?.quit?.(); ctx.boats?.quit?.(); ctx.collect?.quitDaily?.(); ctx.chases?.quit?.(); ctx.extras?.quit?.(); ctx.missions?.start?.(v); } catch (e) { console.warn('mission did not start', e); } },
     tape: (v, el) => { if (el.hasAttribute('data-swap')) { stack[stack.length - 1].data = { id: v }; draw(el.dataset.k); } else open('tape', { id: v }); },
     retry: async v => { const r = await aside(() => ctx.collect.retry(v)); if (r?.right && stack.length) open('tape', { id: v }); },
     video: (v, el) => { const vid = panel.querySelector('video'); vid.paused ? vid.play().catch(() => {}) : vid.pause(); },
@@ -336,6 +345,6 @@ ${done ? `<p class="note" role="status"><b>${d.picked === q.answer ? 'Right!' : 
   if (!save.cars.includes(save.car) || !(ctx.car?.cars || []).some(c => c.id === save.car)) save.car = starter();
   if (save.car && save.car !== ctx.car?.id) { try { ctx.car?.setCar?.(save.car); } catch { /* the starter will do */ } }
   applyOptions(false);
-  open('title');
+  open('title'); if (ctx.friends?.invited) open('friends');
   return { open, close, ask, update, map, rules: GARAGE, get screen() { return stack.length ? stack[stack.length - 1].name : null; }, el: root };
 };

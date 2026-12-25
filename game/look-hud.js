@@ -99,6 +99,7 @@ export const makeHud = (ctx, { reduced }) => {
     g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#8fd05e'; g.fillRect(0, 0, w, w);
     g.setTransform(k, 0, 0, k, (HALF - mx) * k, (HALF - mz) * k); g.lineJoin = g.lineCap = 'round';
     g.fillStyle = '#a5dc72'; if (MW) g.fillRect(0, 0, MW, MH); else g.fillRect(A.x0, A.z0, A.x1 - A.x0, A.z1 - A.z0); // the town is a shade lighter than the land outside it
+    { const w = ctx.water?.map; if (w) g.drawImage(w.canvas, w.x + O.x, w.z + O.z, w.w, w.h); }
     const near = order.filter(i => roads[i].n && boxes[i][0] < mx + HALF && boxes[i][2] > mx - HALF && boxes[i][1] < mz + HALF && boxes[i][3] > mz - HALF).map(i => roads[i]);
     const path = road => { g.beginPath(); road.n.forEach((q, i) => i ? g.lineTo(q.x, q.y) : g.moveTo(q.x, q.y)); };
     for (const road of near) { path(road); g.strokeStyle = '#111'; g.lineWidth = road.w + 7; g.stroke(); }

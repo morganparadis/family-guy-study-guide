@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Stand-in drivers for testing</title>
+<!-- A light page that plays the other drivers while "Drive with friends" is tested on this computer. It draws nothing and only works on localhost.
+     Put it in an iframe on the game page: /scripts/friends-bots.html?code=ABCD&n=5  -->
+<p id="out">Not running.</p>
+<script type="module">
+import { LOCAL } from '../game/friends-flag.js';
+import { makeRoom, makeSignal } from '../game/friends-link.js';
+import { newId, pack } from '../game/friends-net.js';
+const ask = new URLSearchParams(location.search), code = ask.get('code'), many = Math.min(6, +ask.get('n') || 1), cars = ['van', 'muscle', 'city', 'pickup', 'couch', 'hatch'], paints = ['stock', 'gold', 'clam', 'harbor', 'giggity', 'stock'], names = ['Test One', 'Test Two', 'Test Three', 'Test Four', 'Test Five', 'Test Six'];
+const game = () => { try { return window.parent !== window && window.parent.game; } catch { return null; } };
+const bots = window.bots = [];
+if (LOCAL && code) for (let i = 0; i < many; i++) {
+  const b = { id: newId(), x: 0, z: 0, y: 0, heading: 0, v: 13 + i, path: null, at: 0, seq: 0, heard: [], places: 0, still: false, quiet: false, refused: '', flags: 0 };
+  b.say = o => b.room.sendAll(typeof o === 'string' ? o : JSON.stringify(o));
+  b.room = makeRoom({ code, id: b.id, fresh: false, signal: makeSignal(code, { local: true }), ice: [], hooks: {
+    open: id => b.room.sendTo(id, JSON.stringify({ e: 'me', name: names[i], car: cars[i], paint: paints[i] })), pos: () => { b.places++; }, close: (id, why) => b.heard.push('closed ' + why), refused: why => { b.refused = why; },
+    event: (id, text) => { b.heard.push(text); if (b.heard.length > 60) b.heard.shift(); const d = JSON.parse(text);
+      if (d.e === 'ask') setTimeout(() => b.say({ e: 'ans', n: d.n, ok: i === 0 }), 9000 + i * 1000);
+      if (d.e === 'race') { const m = game()?.menu.map.places.find(p => p.slug === d.to); b.x = d.x; b.z = d.z; b.race = d; b.start = performance.now(); if (m) route(b, m.gx, m.gz); }
+      if (d.e === 'bye') b.room.drop(id, 'left'); } } });
+  bots.push(b);
+}
+const route = (b, x, z) => { const g = game()?.traffic?.graph; b.path = g?.route(b.x, b.z, x, z, { heading: b.heading }) || null; b.at = 0; };
+const view = new DataView(new ArrayBuffer(26)); let was = performance.now();
+setInterval(() => { const now = performance.now(), dt = Math.min(1.2, (now - was) / 1000), g = game(); was = now; if (!g) return;
+  bots.forEach((b, i) => {
+    if (!b.x) { const o = {}, s = g.car.state; g.traffic.graph.near(s.x + Math.sin(s.heading) * (18 + i * 12), s.z + Math.cos(s.heading) * (18 + i * 12), o); b.x = o.x; b.z = o.z; b.heading = o.heading; }
+    const racing = b.race && now - b.start < 3600; let v = b.still || racing ? 0 : b.v, turn = 0;
+    if (v && !b.path) { const p = g.menu.map.places[Math.floor(Math.random() * g.menu.map.places.length)]; route(b, p.gx, p.gz); }
+    if (v && b.path) { let go = v * dt; const h0 = b.heading; while (go > 0 && b.at < b.path.length) { const [x, z] = b.path[b.at], d = Math.hypot(x - b.x, z - b.z); if (d > .01) b.heading = Math.atan2(x - b.x, z - b.z); if (d <= go) { b.x = x; b.z = z; b.at++; go -= d; } else { b.x += (x - b.x) / d * go; b.z += (z - b.z) / d * go; go = 0; } }
+      turn = Math.atan2(Math.sin(b.heading - h0), Math.cos(b.heading - h0)) / dt; if (b.at >= b.path.length) { b.path = null; if (b.race) { b.say({ e: 'home', n: b.race.n, ms: Math.round(now - b.start - 3600) }); b.race = null; b.still = true; } } }
+    b.y = g.world.heightAt(b.x, b.z) || 0; if (!b.quiet) b.room.sendPos(pack({ x: b.x, y: b.y, z: b.z, vx: Math.sin(b.heading) * v, vz: Math.cos(b.heading) * v, heading: b.heading, steer: Math.max(-1, Math.min(1, -turn)), turn, flags: b.flags | (v ? 0 : 1) }, b.seq = b.seq + 1 & 65535, now, view)); });
+  document.getElementById('out').textContent = bots.map((b, i) => `${names[i]}: ${b.room.size} connected`).join(', ');
+}, 1000 / 12);
+</script></html>

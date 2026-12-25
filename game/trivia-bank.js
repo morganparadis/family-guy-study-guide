@@ -39,7 +39,7 @@ export const makeBank = d => {
     const seasons = new Set(mine.map(e => e.s)); for (const m of text.matchAll(/\bseason (\d{1,2})\b/gi)) seasons.add(+m[1]);
     const at = placeOf(a), near = places.filter(p => p === at || p.words.some(w => f.includes(' ' + w + ' '))).map(p => p.slug);
     const topic = at ? 'Places' : /\b(voic(e|es|ed|ing)|actor|actress|writer|wrote|written|directed|creator|created|composer|network|aired|emmy)\b/i.test(text) ? 'Behind the scenes' : mine.length ? 'Episodes' : who.length ? 'Characters' : 'Show facts';
-    const it = { id, key: id, seen: seenKey(id), kind: 'fact', own: true, from, level: lv, topic, q, a, wrong: opts.slice(0, 3), extra, notes, who, seasons: [...seasons], eps: mine.map(e => e.key), places: near, place: at ? at.slug : '',
+    const it = { id, key: id, seen: seenKey(id), kind: 'fact', own: true, from, level: lv, topic, q, a, wrong: opts.slice(0, 3), extra, notes, who, seasons: [...seasons], eps: mine.map(e => e.key), named: mine.filter(e => (q + ' ' + extra).split('"').some(x => flat(x) === e.f)).map(e => e.key), places: near, place: at ? at.slug : '',
       short: q.length <= Q_MAX && a.length <= OPT_MAX && opts.slice(0, 3).every(o => o.length <= OPT_MAX), link: mine[0] ? '../#ep/' + mine[0].key : at ? '../#town/' + at.slug : who[0] ? '../#who/' + who[0] : '../#cards' };
     items.push(it); byId.set(id, it);
   } };
@@ -50,10 +50,10 @@ export const makeBank = d => {
     const options = shuffle([it.a, ...it.wrong], rnd);
     return { id: it.id, q: it.q, options, answer: options.indexOf(it.a), why: it.extra ? `${dot(it.a)} ${dot(it.extra)}` : `The answer is ${dot(it.a)}`, reason: it.extra ? dot(it.extra) : '', notes: options.map(o => it.notes[o] || ''), link: it.link, level: it.level, kind: 'fact', topic: it.topic, short: it.short, own: true, ep: it.eps[0] || '', season: it.seasons[0] || 0, place: it.place };
   };
-  // what `about` means: a season number, a character slug, or a place slug (a few slugs are both)
+  // what `about` means: a season number, an episode (3x12), a character slug, or a place slug (a few slugs are both)
   const person = new Set(people.map(p => p.slug)), spot = new Set(places.map(p => p.slug));
-  const aboutKind = a => a == null || a === '' ? '' : /^\d+$/.test(String(a)) ? 'season' : person.has(a) && spot.has(a) ? 'both' : person.has(a) ? 'who' : spot.has(a) ? 'place' : 'none';
-  const isAbout = (it, a) => { const k = aboutKind(a); return k === 'season' ? it.seasons.includes(+a) : (k === 'who' || k === 'both') && it.who.includes(a) || (k === 'place' || k === 'both') && it.places.includes(a); };
+  const aboutKind = a => a == null || a === '' ? '' : /^\d+x\d+$/.test(String(a)) ? 'episode' : /^\d+$/.test(String(a)) ? 'season' : person.has(a) && spot.has(a) ? 'both' : person.has(a) ? 'who' : spot.has(a) ? 'place' : 'none';
+  const isAbout = (it, a) => { const k = aboutKind(a); return k === 'episode' ? it.named.includes(a) : k === 'season' ? it.seasons.includes(+a) : (k === 'who' || k === 'both') && it.who.includes(a) || (k === 'place' || k === 'both') && it.places.includes(a); };
   const about = a => items.filter(it => isAbout(it, String(a)));
   return { items, byId, make, about, aboutKind, isAbout, people, places, eps, kinds: ['fact'], topics: [...new Set(items.map(it => it.topic))], size: items.length };
 };
@@ -83,6 +83,10 @@ export const makeSession = (bank, rnd = Math.random, seen = {}, saved = () => {}
       const use = pool.length ? pool : base.length ? base : bank.items; // never empty-handed: a long question goes on a card instead
       const fresh = it => !(it.seen in seen); count++;
       const give = (it, how) => { const q = bank.make(it, rnd); mark(it); if (how) q[how] = true; if (narrow && !onTopic(it)) q.loose = true; return q; };
+      if (opts.stay && byAbout) { // stay on the subject: new questions first (a card takes the long ones, which do not fit on the arches), then the nearest level, then whatever was asked longest ago. Null when the subject has run out.
+        const on = rest.filter(it => onTopic(it) && (!opts.short || it.short)), cost = it => (now.has(it.id) ? 1e7 : 0) + (seen[it.seen] ? 1e5 + seen[it.seen] * 10 : 0) + Math.abs(it.level - level) + (!opts.short && it.short ? 3 : 0) + rnd() * .9; let got = null, low = 1e12;
+        for (const it of on) { const c = cost(it); if (c < low) { low = c; got = it; } } return got && give(got);
+      }
       // a missed question comes back after a few others, when it fits the request
       const due = missed.findIndex(m => m.due <= count && bank.byId.has(m.id) && use.includes(bank.byId.get(m.id)) && onTopic(bank.byId.get(m.id)));
       if (due >= 0 && rnd() < .25) return give(bank.byId.get(missed.splice(due, 1)[0].id), 'again');
