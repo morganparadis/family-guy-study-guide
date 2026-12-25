@@ -2,7 +2,7 @@
 // how high the ground is, where the water is, where the lots go, and where the car starts.
 // Everything here is plain math in world meters (x east, z south), so it also runs without three.js.
 import { landmarkSize, harborDecks } from './buildings-landmarks.js';
-import { ONE_OF_EACH, WORK_SIGNS } from './buildings-signs.js';
+import { ONE_OF_EACH } from './buildings-signs.js';
 
 export const CURB = .14;        // how far the sidewalk and lawns sit above the asphalt
 export const FACE = .1;         // width of the sloped curb face
@@ -211,8 +211,8 @@ export const makeNet = ctx => {
     for (const l of lots) if (l.fill && city2(l)) l.kind = 'shop'; // no lawns and garages downtown
     const off = (l, slugs) => Math.min(...slugs.map(s => named[s] ? Math.hypot(named[s].x - l.x, named[s].z - l.z) : 1e9)), CALM = ['church', 'school', 'preschool', 'hospital', 'cemetery', 'retire'];
     // people work by the harbor, the brewery, and the toy factory: boat sheds, mills, and warehouses instead of homes
-    const work = lots.filter(l => l.fill && !city2(l) && Math.min(off(l, ['harbor', 'brewery']), off(l, ['toy']) + 70) < 235 && off(l, ['mansion']) > 380 && off(l, CALM) > 130).sort((a, b) => off(a, ['harbor', 'brewery', 'toy']) - off(b, ['harbor', 'brewery', 'toy']));
-    work.forEach((l, i) => { l.kind = 'shop'; l.flats = 5; if (i < WORK_SIGNS.length) l.word = WORK_SIGNS[i]; });
+    const work = lots.filter(l => l.fill && !city2(l) && Math.min(off(l, ['harbor', 'brewery']), off(l, ['toy']) + 70) < 235 && off(l, ['mansion']) > 380 && off(l, CALM) > 130);
+    for (const l of work) { l.kind = 'shop'; l.flats = 5; }
     const all = lots.filter(l => l.kind === 'shop' && !l.slug && !l.flats), near = all.filter(l => !l.fill);
     const down = all.filter(l => l.fill && city2(l)), rest = all.filter(l => l.fill && !city2(l)), got = [], seeds = [...lots.filter(l => l.slug)];
     const choose = (from, n) => { for (let i = 0; i < n; i++) { let best = null, far = -1; for (const l of from) if (!l.shop && off(l, CALM) > 85) { let d = 1e9; for (const o of got) d = Math.min(d, Math.hypot(o.x - l.x, o.z - l.z)); for (const o of seeds) d = Math.min(d, 2 * Math.hypot(o.x - l.x, o.z - l.z)); if (d > far) { far = d; best = l; } } if (best) { best.shop = true; got.push(best); } } };

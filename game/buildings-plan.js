@@ -17,6 +17,8 @@ const SHAPES = []; for (const [roof, floors] of [['gable', [1, 1.5, 2, 2.5]], ['
 const OLD = ['cape', 'colonial', 'garrison', 'saltbox', 'ranch', 'split', 'gambrel', 'bungalow', 'victorian', 'foursquare']; // the ten hand-made designs in buildings-houses.js
 const GRAND = new Set(['colonial', 'victorian', 'foursquare', 'hip2', 'mansard2', 'cross2', 'gable2.5']); // what stands near the mansion
 export const WORKS = ['mill', 'warehouse', 'boatshed', 'loft', 'hut', 'garage', 'tanks', 'boiler', 'icehouse'];
+// the signs on working buildings (numbers in WORDS, buildings-signs.js), each on the sort of building it belongs to and near the place it serves
+const WORK_SIGNS = { boatshed: [[24, 'harbor'], [49, 'harbor'], [53, 'harbor']], loft: [[28, 'harbor'], [29, 'harbor'], [42, 'harbor']], icehouse: [[26, 'harbor'], [30, 'brewery'], [27, 'harbor']], mill: [[33, 'harbor'], [25, 'toy'], [41, 'toy']], warehouse: [[36, 'brewery'], [31, 'harbor'], [40, 'brewery'], [34, 'toy']], garage: [[32, 'harbor'], [38, 'brewery'], [56, 'toy']], hut: [[39, 'harbor'], [43, 'toy'], [57, 'toy']], tanks: [[37, 'brewery']], boiler: [[47, 'brewery']] };
 const PORCH = ['stoop', 'hood', 'portico', 'full', 'half', 'closed'], YARDS = ['shed', 'boat', 'garden', 'line', 'pool', 'glass', 'table', 'dog', 'wood', 'none'], FRONT = ['lamp', 'pole', 'bath', 'arbor', 'none', 'none'];
 
 export const planTown = (lots, net) => {
@@ -42,4 +44,5 @@ export const planTown = (lots, net) => {
     k.seed = r(); const shore = net?.nearWater?.(l.x, l.z); // by the water more houses wear plain weathered shingles
     k.paint = best(PAINT.map((_, i) => i), (o, q) => q.paint === undefined ? 0 : q.paint === o ? 9 : CLOSE[o][q.paint] * 5, o => shore && PAINT[o][4] === 'shingles' ? -.6 : 0); k.roofing = best(TILES.map((_, i) => i), (o, q) => q.roofing === o ? .9 : 0);
     l.look = k; const c = key(l.x, l.z); cells.has(c) ? cells.get(c).push(l) : cells.set(c, [l]); }
+  for (const type in WORK_SIGNS) for (const [word, slug] of WORK_SIGNS[type]) { const at = net?.named?.[slug]; let low = 1e9, pick = null; if (at) for (const l of lots) if (l.flats === 5 && l.look.type === type && l.word === undefined) { const d = Math.hypot(l.x - at.x, l.z - at.z); if (d < low) { low = d; pick = l; } } if (pick) pick.word = word; }
 };
