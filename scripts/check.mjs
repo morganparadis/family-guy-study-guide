@@ -75,6 +75,13 @@ for (const x of places) {
     for (const n of m.notes) if (!entries.has(n)) fail('place entry', x.slug, n);
   }
 }
+{ // every smaller place is on the town map or on one of its road signs, once, and its episodes link back to it
+  const T = vm.runInNewContext(['data/clips.js', 'data/places.js', 'data/spots.js', 'town.js'].map(f => fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8')).join('\n') + ';TOWN'), away = T.AWAY.flatMap(a => a.list);
+  for (const s of T.spots) if (!!T.MORE[s.slug] + away.filter(x => x === s.slug).length !== 1) fail('place needs one spot on the town map or a road sign', s.slug);
+  for (const s of [...Object.keys(T.MORE), ...away]) if (!T.by.has(s)) fail('town map names a place with no entry', s);
+  for (const x of T.all) if (!T.codes(x).length) fail('place has no episodes tied to it', x.slug);
+  for (const s of T.spots) if (!s.facts.some(f => f.eps.some(k => T.inEp(k).some(o => o.x === s)))) fail('place is not linked from an episode', s.slug);
+}
 const KINDS = ['Shop', 'Food & drink', 'School', 'Work', 'Fun', 'Stay', 'Health', 'Worship', 'Home', 'Out of town'], spotSlugs = new Set(places.map(p => p.slug)); let spotN = 0;
 for (const l of load('spots.js', 'SPOTS_RAW').trim().split(/\r?\n/).filter(Boolean)) { const p = l.slice(2).split('|');
   if (l[0] === '#') { spotN++; if (p.length !== 5 || !KINDS.includes(p[2]) || !keys.has(p[4]) || spotSlugs.has(p[0])) fail('more places', l); spotSlugs.add(p[0]); }

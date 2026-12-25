@@ -611,6 +611,131 @@ oscar-bear|lois|knows|Lois dug him out of storage and brought him back into Stew
 jeffrey|lois|knows|Lois tossed a cheesecake into the sea in Bermuda, and it drew the sharks that killed him.|23x13
 jeffrey|quagmire|knows|Quagmire helped to dump the cheesecake that brought the sharks to Jeffrey.|23x13
 courtney|anna-lee-quagmire|family|Half sisters. Quagmire is the father of both.|17x15
+pam-jerome|chris|love|She kissed him by a lobster tank, and they ran off to a motel together.|12x18
+pam-jerome|jerome|family|Her father, who banned her from seeing Chris and later gave in.|12x18
+pam-jerome|meg|knows|Classmates. Meg found the note about her escape with Chris.|12x18
+pam-jerome|lois|knows|Lois was so nervous on meeting her that she brought up voting for Barack Obama.|12x18
+mike-pulaski|meg|enemies|She spilled lunch on him, and he scheduled a fight.|12x4
+mike-pulaski|neil-goldman|enemies|Meg watched him rough up Neil before he turned on her.|12x4
+mike-pulaski|quagmire|enemies|Quagmire trained Meg to beat him because he had once been bullied too.|12x4
+julie-jolly-farm|stewie|love|Stewie adored her, but she only knew him as a girl named Karina.|8x13
+julie-jolly-farm|brian|knows|Brian took Stewie to the audition that led to meeting her, and heard all about the crush.|8x13
+anthony-boyfriend|meg|love|Her boyfriend, until her mother took an interest in him.|8x13
+anthony-boyfriend|lois|enemies|Lois sent Meg away on an errand so that she could kiss him.|8x13
+anthony-boyfriend|hartman|knows|Dr. Hartman examined him and found him perfectly normal.|8x13
+kyle-paperboy|chris|enemies|He took over a paper route customer from Chris and pushed him down.|5x11
+kyle-paperboy|peter|enemies|Peter beat him up for being rude, then had to apologize.|5x11
+kyle-paperboy|herbert|knows|Herbert picked him as the new paperboy.|5x11
+michael-milano|meg|love|She met him when she came out of a coma, and they nearly got married.|6x7
+michael-milano|peter|enemies|Peter spied on his dates and later came after him with a shotgun.|6x7
+michael-milano|lois|knows|Lois urged Peter to get to know him instead of scaring him away.|6x7
+scott-boyfriend|peter|love|Peter left Lois to be with him until a medical experiment wore off.|7x8
+scott-boyfriend|lois|knows|Lois gave Peter up and sent him back to Scott.|7x8
+scott-boyfriend|brian|knows|Brian had to tell him where Peter had been taken.|7x8
+sam-southern|chris|love|Best friends, then a kiss, and then Chris found out that Sam was a girl.|3x12
+sam-southern|peter|knows|Peter insulted a Civil War show, so her father ended her friendship with Chris.|3x12
+sam-southern|brian|knows|Brian overheard Chris writing about her in his journal and gave him advice.|3x12
+nora-police|joe|love|His police partner, whose kiss nearly cost him his marriage.|10x23
+nora-police|bonnie|enemies|Bonnie was ready to divorce Joe when she found out about her.|10x23
+nora-police|quagmire|knows|Quagmire and Peter pushed Joe to have a fling with her.|10x23
+amanda-barrington|chris|love|Dating her got his whole family into her club.|11x22
+amanda-barrington|reginald-barrington|family|They belong to the family that owns the Barrington Country Club.|11x22
+amanda-barrington|peter|knows|Peter got thrown out of her family's club, and that ended her romance with Chris.|11x22
+reginald-barrington|carter|knows|Carter tried so hard to be his friend that he lost his membership.|11x22
+reginald-barrington|peter|knows|He gave Peter the place in the club that had been Carter's.|11x22
+liza-baby|bruce|family|One of her two fathers.|22x1
+liza-baby|jeffrey|family|Her other father, who flicks the lights to help her sleep.|22x1
+liza-baby|meg|knows|Meg gave birth to her as a surrogate and had trouble letting her go.|22x1
+liza-baby|hartman|knows|He delivered her with a bag from Panda Express.|22x1
+seymour-crook|meg|love|Her getaway partner, who turned out to be all in her head.|20x15
+seymour-crook|chris|knows|Chris had to explain to his sister that Seymour was never there.|20x15
+gonzo-parrot|peter|friends|Peter adopted him as an old bird and loved him right up to the matzo.|21x16
+gonzo-parrot|joe|knows|Joe found out that he used to belong to Hitler.|21x16
+gonzo-parrot|lois|knows|Lois called Animal Control to have him taken away.|21x16
+dottie-airbnb|lois|enemies|Lois stole her shampoo and then blackmailed her into changing a bad review.|21x17
+dottie-airbnb|bonnie|knows|Bonnie teased Lois about the bad review from Dottie.|21x17
+becky-widow|peter|love|They met at the park, and he let her think that Lois was dead.|21x13
+becky-widow|stewie|knows|He was brought along on playdates with her son, T.J.|21x13
+becky-widow|lois|knows|She mistook Lois for Peter's mother. Lois told her that she could do better than Peter.|21x13
+becky-widow|brian|knows|One round of petting was enough to win Brian over.|21x13
+holly-and-kyle|brian|love|He dated Holly, helped Kyle build a race car, and stayed on as the babysitter.|19x11
+holly-and-kyle|chris|knows|Brian first met Holly while Chris was shopping for shoes.|19x11
+holly-and-kyle|stewie|knows|Stewie talked Brian into going to Kyle's derby after the breakup.|19x11
+brad-swimmer|stewie|enemies|Stewie could not outswim him, so he tried to blow him up.|4x28
+lady-redbush|griffin-peterson|love|A king kept them apart until she crossed the ocean to find him.|7x16
+lady-redbush|king-stewart|enemies|He lied to her about Griffin's death so that he could marry her.|7x16
+king-stewart|griffin-peterson|enemies|He exiled Griffin, stole his bride, and lost her again in a talent show.|7x16
+shellie-barnes|principal-shepherd|love|They split up over adding a Pizza Hut to their Taco Bell.|23x2
+shellie-barnes|lois|knows|Lois found her on Facebook and talked Shepherd into visiting.|23x2
+heddy-toothbrace|mac-bookpro|love|She hired him to find her daughter, and they ended up engaged.|20x9
+heddy-toothbrace|lois|knows|Lois plays her in the detective story.|20x9
+blofella|stewie|knows|Stewie plays him in the spy spoof.|22x12
+blofella|lois|enemies|Lois plays Agent Alice, whom he holds captive on a hotel roof.|22x12
+amber-carny|peter|enemies|She stole his family's mail to get back at Brian.|21x9
+frances-waitress|peter|knows|He had a crush on her and claimed that he had no wife.|24x5
+frances-waitress|lois|enemies|Lois helped kidnap her and dump her in Denver.|24x5
+frances-waitress|bonnie|enemies|Bonnie was in on the plan to drive her out of Quahog.|24x5
+frances-waitress|donna-tubbs-brown|enemies|Donna joined Lois and Bonnie in carting her off to Denver.|24x5
+frances-waitress|jerome|work|She waited tables for him, and he told the guys that she was gone.|24x5
+carmen-perez|brian|love|His new Cuban accent wrecked the romance at her cousin's wedding.|24x9
+carmen-perez|stewie|knows|Stewie gave Brian a voice gadget to wear around her.|24x9
+amber-carny|brian|love|They got together at a carnival, and she left him because they had nothing in common.|21x9
+ladawn-babysitter|stewie|knows|He fell for his babysitter, got her fired, and regretted it.|4x8
+ladawn-babysitter|lois|work|Lois hired her and fired her over a party that never happened.|4x8
+ladawn-babysitter|meg|knows|She was hired because Meg was tired of babysitting Stewie.|4x8
+naomi-and-dale|lois|friends|Naomi was her college roommate, and the couple asked her to be their surrogate.|8x0
+naomi-and-dale|peter|knows|Peter hoped that their visit would be a very different kind of evening.|8x0
+naomi-and-dale|meg|knows|Meg offered to carry their baby in place of her mother.|8x0
+tori-and-vic|brian|love|He had an affair with Tori and posed as a pet to fool Vic.|14x8
+tori-and-vic|stewie|knows|Stewie ran into Vic walking Brian on a leash and later led the rescue.|14x8
+tori-and-vic|chris|knows|Chris was on the team that freed Brian from their yard.|14x8
+hendersons|brian|family|They owned him before the Griffins, and a microchip proved it.|19x16
+hendersons|peter|enemies|Peter broke into their home and kicked them to get Brian back.|19x16
+hendersons|joe|knows|Joe arrested Peter for the attack on them.|19x16
+emma-vet-nurse|brian|love|She put in his tracking chip, and he faked being religious to date her.|22x15
+emma-vet-nurse|stewie|knows|The chip she gave Brian let Stewie track him through time.|22x15
+padma-tech-support|brian|love|He flew to India for her, and she decided against marrying him.|14x20
+padma-tech-support|stewie|knows|Stewie went along to India to help Brian find her.|14x20
+miles-musket|griffin-peterson|knows|Two rival stories name each of them as the founder of Quahog.|7x16
+miles-musket|peter|knows|Peter played the clam in his legend and later went hunting for his treasure.|12x1
+miles-musket|stewie|knows|A waiter gave Stewie a placemat said to be his treasure map.|12x1
+quiet-burp|lucy-stools|love|He fell for the very thief he was chasing.|24x10
+quiet-burp|vivienne-tycoon|work|Burp's gang was paid to protect his money and lost it.|24x10
+quiet-burp|kitt-and-dog-holloway|knows|Their gold blast crushed the gang that was chasing him.|24x10
+lucy-stools|vivienne-tycoon|enemies|She robbed him to help the people his bone saws had hurt.|24x10
+lucy-stools|kitt-and-dog-holloway|knows|They turned her old schoolhouse into a nightclub.|24x10
+vivienne-tycoon|kitt-and-dog-holloway|knows|He was flattened by the rocks they blew loose.|24x10
+guillermo-softball|jonathan-weed|work|Mr. Weed hired him to win a softball game.|1x5
+guillermo-softball|peter|work|Peter injured him in practice and had to replace him.|1x5
+guillermo-softball|joe|knows|Joe took his spot on the softball team.|1x5
+dr-kaplan|brian|knows|The psychiatrist who told Brian that he was in love with Lois.|2x4
+dr-kaplan|lois|knows|She turned out to be the answer to his toughest case.|2x4
+meredith-nanny|lois|knows|She raised Lois until Carter sent her away.|20x7
+meredith-nanny|carter|love|He had an affair with her and then fired her.|20x7
+meredith-nanny|barbara|enemies|She lost her job because Barbara found out about the affair.|20x7
+bertram|brian|enemies|Brian followed him to the Renaissance to keep him from erasing Stewie.|9x16
+sheldon-turtle|rupert|enemies|The turtle left Rupert's head in a box for Stewie to find.|11x6
+fouad|angela|work|She was his boss at the brewery.|
+fouad|opie|work|Coworkers at the brewery.|
+fouad|vern-and-johnny|knows|They sat together on a bench of retired characters in one of Stewie's dreams.|14x15
+vern-and-johnny|jim-kaplan|knows|Stewie dreamed about them all on a bench for characters the show had dropped.|14x15
+ricardo|mayor-west|enemies|The mayor tried to ban same-sex marriage just before his wedding.|4x25
+quagmires-kids|anna-lee-quagmire|family|She is one of the many, left on his doorstep as a baby.|8x6
+quagmires-kids|courtney|family|She is another of his children, found years later.|17x15
+doug|lois|knows|She hit him with her car outside the preschool.|20x1
+doug|peter|knows|Peter helped build him a treehouse to avoid a lawsuit.|20x1
+doug|brian|knows|Brian got roped into the chores that Doug invented to have company.|20x1
+paddy-tanniger|big-fat-paulie|knows|Fellow passengers on the ship of dead characters in Peter's coma.|18x17
+cecil-pritchfield|ross-fishman|knows|Both of them sail on the cruise for the dead that Peter imagines.|18x17
+holden-caulfield|meg|knows|He appeared the moment she pulled the beard off a mall Santa.|18x9
+miss-emily|jillian|knows|Stewie invited them both to a gathering of Brian's old flames.|11x12
+seabreeze|stewie|knows|He had her over with the rest of Brian's exes.|11x12
+seabreeze|peter|knows|Brian's fling with her cost Peter his new friendship with Carter.|3x13
+kimi|lois|knows|Lois got jealous when a counselor paired Kimi with Peter.|13x18
+charmese|joan-quagmire|knows|Both of them were married to Quagmire.|11x11
+evelyn|quagmire|knows|She made him and the others so uneasy at the Clam that they walked out.|12x12
+ivan-hacker|stewie|enemies|Stewie went to Russia with Brian to track him down.|21x19
+buzz-killington|quagmire|knows|He tried out for the group of friends after Joe could walk again.|6x3
 `;
 // Episodes each character appears in, mostly from the wiki's cast lists. * means nearly every episode.
 // Plain mentions and scenes only on the DVD are left out, and the lists have gaps.
@@ -799,4 +924,43 @@ janet-daycare|2x15
 kent-lastname|11x7
 oscar-bear|12x3
 stephanie-bully|21x19
+pam-jerome|12x18,13x16
+mike-pulaski|12x4,18x17
+julie-jolly-farm|8x13
+anthony-boyfriend|8x13
+kyle-paperboy|5x11
+michael-milano|6x7
+scott-boyfriend|7x8
+sam-southern|3x12
+nora-police|10x23
+amanda-barrington|11x22
+reginald-barrington|11x22
+liza-baby|22x1
+seymour-crook|20x15
+gonzo-parrot|21x16
+dottie-airbnb|21x17
+becky-widow|21x13
+holly-and-kyle|19x11
+brad-swimmer|4x28
+lady-redbush|7x16
+king-stewart|7x16
+shellie-barnes|23x2
+heddy-toothbrace|20x9
+frances-waitress|24x5
+blofella|22x12
+carmen-perez|24x9
+amber-carny|21x9
+ladawn-babysitter|4x8
+naomi-and-dale|8x0,9x9,10x21
+tori-and-vic|14x8
+hendersons|19x16
+emma-vet-nurse|22x15
+padma-tech-support|14x20
+miles-musket|2x12,12x1
+quiet-burp|24x10
+lucy-stools|24x10
+vivienne-tycoon|24x10
+guillermo-softball|1x5,2x7,2x12
+dr-kaplan|2x4,2x13,3x1
+meredith-nanny|20x7
 `;

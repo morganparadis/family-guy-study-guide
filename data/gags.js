@@ -1947,4 +1947,281 @@ const GAGS_RAW = String.raw`
 13x1|She has a daytime show called The Flow
 16x4|She turns up at book club as if nothing happened
 17x18|Her show gives Lois the urge to declutter
+# Monkeys and apes|gag|Chimps, gorillas, and the occasional orangutan wander in. The Evil Monkey in the closet has his own entry.
+2x7|Typing monkeys take a crack at Romeo and Juliet
+2x8|A Planet of the Apes scene shows how Peter's jokes land
+7x14|Spencer Pratt is an orangutan, Planet of the Apes style
+8x19|Loyal viewers get a clip of an ape scratching itself
+10x17|Peter introduces a kitten to a gorilla and still misses the paper
+10x18|Peter spends a year on a desert island with only a monkey
+13x12|Monkeys watch a frog dance in a would-be viral video
+14x6|One of Peter's two life goals is Chico's Monkey Farm
+14x12|A chimpanzee spreads Peter's memoir
+17x9|A monkey stuck at Coachella still beats being Brian's sidekick
+17x18|Peter soaks in a hot spring with Japanese macaques
+21x15|Zoo gorillas have read Brian's novel, and they maul him
+# Clowns|gag|Sad ones, scary ones, and one who does taxes.
+2x10|Mr. Fargus has his biology class dissect a clown
+2x11|A clown doll reminds Stewie of Stephen King
+4x26|A frightening Ronald McDonald haunts Chris's bedroom
+10x12|Peter suggests praying to unemployed clowns
+11x10|Moise the bar mitzvah clown barely has any energy
+13x9|Stewie vows to bounce back like a punching clown
+14x2|Peter works as a rodeo clown for couples who are splitting up
+14x12|Brian recalls learning that Joe was once a clown
+16x5|Peter takes his Tarantino-style revenge in a fast-food clown suit
+18x15|Bozo the clown has a namesake who does taxes
+20x12|Meg makes a deal with Pennywise
+22x1|Dr. Hartman owns a cannon that has held a dead clown
+# Squirrels|gag|Small, smug, and usually up to something. Brian takes it personally.
+4x22|A prehistoric squirrel from Ice Age goes after Peter
+10x13|Squirrels make fun of Brian
+11x7|Meg once taught Chris to poison squirrels, and they fooled him instead
+11x10|Brian kills one on purpose
+13x2|The Hopeful Squirrel 2 gets a laser-show introduction
+15x5|Lois goes to war over her stolen tomatoes
+18x4|A squirrel turns out to be behind the reboot orders
+18x10|Brian brags about standing his ground
+18x17|One distracts Peter in the race that puts him in a coma
+19x3|Chris and Stewie raise an orphan, and Brian ends it
+19x18|Brian is too slow to catch any, so Stewie coaches him
+23x4|Squirrels lounge in hammocks made from Lois's bras
+24x9|Squirrels chew the wires of Brian's voice necklace
+# Cows|gag|They wear leather, fly badly, and sometimes talk.
+3x10|Tom Green gets too close to a cow with six udders
+4x7|Peter tries to fly a cow like a kite
+4x13|One dairy cow likes milking time far too much
+5x15|The cow in leather makes a quick return
+6x8|Mr. Cow, a talking one, escapes the burger plant with Peter
+12x10|Brian plays the cow in the first fairy tale
+20x19|Peter eats a cow pie at the dude ranch
+22x4|Peter is eating grass, so a senior takes him for a cow
+# Pigs|gag|Storybook pigs, special pigs, and a pig who goes to school.
+1x3|Peter gets pigs by knocking over a straw house and a stick house
+3x7|Chris draws Meg's head on a pig's body
+3x12|A pig attends class down South
+5x10|Peter answers Meg's "I love you" with the farmer's line from Babe
+6x6|Peter's pig cousin needs another house
+7x8|Peter is happier than a pig among guinea pigs
+8x1|A special pig sends Brian and Stewie looking for its home universe
+11x15|Peter skydives onto the Angry Birds pigs
+15x7|Brian plays the pig in Peter's Huckleberry Finn
+15x15|Somebody really does put lipstick on a pig
+18x10|Joe brings Peppa Pig's parents terrible news
+20x10|A storybook pig joins Brian's muddled nativity scene
+23x13|Stewie's cake credit card has Peppa Pig on it
+# Giraffes|gag|Tall, quiet, and strangely popular with Quagmire.
+5x8|Peter takes one from the zoo and names it Allison Janney
+10x7|Peter gets stuck behind one at a baseball game
+10x21|Quagmire marries one and denies the baby is his
+11x18|Buying a toy giraffe rescues a real one
+12x16|A giraffe on cocaine gets loose at a disco
+19x2|A toy giraffe fails to replace Rupert
+21x6|One waits in a church with a vampire and nothing to do
+# Goats and sheep|gag|Farm animals keep turning up where they are least helpful.
+9x17|Goat flu gets the Griffin kids pulled out of school
+10x1|A Star Trek movie gets a special cut for goats
+11x14|Peter's bird fetches a sheep instead of Lois's purse
+14x4|The awful scream in the asylum is a sheep video on Peter's phone
+14x18|Peter remembers his fright when a lamb went quiet
+16x3|Peter tries to milk the male goats
+20x18|Lois books a sheep shearer to deal with Meg's back
+20x19|One of the sheep Joe counts sues the farmer and takes over
+21x12|A talking sheep turns out to be an ad
+# Frogs and toads|gag|Lick them, dance with them, or build them a statue. Kermit is under the Muppets.
+2x14|Toad licking sweeps the high school
+4x25|Mayor West builds a statue of a cereal frog
+11x22|Dig 'Em the cereal frog is Peter's proof that some kids fail
+13x12|A female frog dances at the bar for the camera
+17x2|Brian does a song and dance like the Looney Tunes frog
+17x9|Pepe the Frog floats by as a balloon
+# Museum trips|theme|The Griffins get some culture, and the culture usually regrets it.
+2x11|A curator compares Chris to a young Robert Mapplethorpe
+2x20|Peter learns how the dinosaurs died and feels guilty
+3x13|Peter rearranges a Picasso into a normal face
+3x14|Quahog has a Museum of Irish Heritage
+5x11|A Chicago art museum is on Stewie's bucket list
+13x18|Peter makes his own home follow museum manners
+14x11|Peter takes the September 11 museum hard
+16x16|Peter hosts from a television museum, and Don Knotts chases him
+17x11|Peter and Trump take Smithsonian planes into battle
+18x2|Quagmire and Ida laugh at Night at the Museum
+19x8|The founder's statue is hidden in the local museum
+19x12|A ticket taker calls Stewie three, so he gets surgery
+22x7|Brian's museum shirts come from places he has never been
+# Canada|theme|Peter has strong feelings about it, and they change every few years.
+1x6|Peter signs off by insulting Canada
+5x15|Peter expected to die at a Canadian film festival
+6x11|Quagmire pictures the Canadian Alcatraz
+9x7|Brian and Stewie pass under the Aurora Boreanaz
+9x13|Chris claims that Canadian high schools are tougher
+11x9|Two Canadian beers get a mention
+11x13|Anne Murray becomes Stewie and Brian's obsession
+11x17|Quagmire sings about Montreal, and the plane goes down
+17x11|Justin Trudeau catches Peter and Trump with a maple leaf cushion
+19x20|Cleveland becomes a Toronto Blue Jay and hates the weather
+20x18|Peter drives Chris north to see if the girlfriend is real
+# The Olympics|theme|Gold medals, sore losers, and one biathlete named Meg.
+3x15|Joe competes in the Special People's Games
+4x24|Stewie trains for gymnastics with Chris as his mat
+7x1|Joe dresses as Mark Spitz, and nobody can tell
+9x17|Peter tries out as a gymnast
+12x10|A gold medal is credited to the wrong year
+16x16|A Wheaties box shows up before it existed
+17x7|Meg surprises everyone as a U.S. biathlete
+23x7|Meg reminds Peter that she was in the Olympics
+# Tennis|gag|A dog, a ball, and several people who take the score personally.
+1x7|Peter gets misty over Brian's worn tennis ball
+12x2|Peter suffers through tennis with Chip
+14x13|Stewie threatens an official and gets thrown out of the club
+18x9|Jimmy Connors arrives by window with a gift for Meg
+19x20|Quagmire tells a tale of his days as a tennis star
+20x3|Brian poses as a pet for six tennis balls
+20x10|Peter plays fetch with Chris
+21x4|A fine tennis ball is Stewie's bait for a tree house trap
+21x10|Brian cannot leave two tennis balls alone on a stakeout
+22x15|Brian's date hits every ball out of the court
+23x14|Old Jimmy Connors footage has quite an effect on Lois
+# Boxing|theme|When talking fails, somebody in Quahog laces up the gloves. Rocky has his own entry.
+3x3|The Griffins watch Mike Tyson lose a spelling bee
+4x5|Cleveland and Quagmire settle things in the ring
+4x20|Mike Tyson fights Carol Channing
+5x10|Stewie draws a heavyweight on the wall in crayon
+5x17|Stewie spends big on a Las Vegas prizefight
+9x5|Lois wins her first fight and gets pushed to turn pro
+9x17|Peter does poorly as a boxing manager
+14x6|Meg wonders what would have happened if Ali had quit
+14x18|Peter plays a Punch-Out!! game starring Michael Douglas
+15x15|Peter works out on a Dave Matthews punching bag
+16x7|Peter and Putin end up in the ring, then sing a ballad
+19x20|Peter spins a tale of being a champion from Philadelphia
+# Golf|theme|A quiet sport, until Peter gets there. Caddyshack has its own entry.
+2x2|Jesus fixes his bad shot
+2x4|Peter's ancestor Angus Griffin invents the game
+2x21|Cleveland Jr. turns out to be a prodigy
+3x6|Lightning hits Peter while he is dodging his anniversary
+4x5|Stewie asks Annika Sorenstam a blunt question
+4x26|Peter drives golf balls into a ghostly portal
+7x9|A 1989 raffle ticket wins Peter a day with O.J. Simpson
+13x13|Peter invites Lois along and soon regrets it
+16x19|A golf announcer does not understand golf
+21x4|Peter earns a whole Saturday on the course
+21x13|Quagmire says golf was made for cheating husbands
+24x14|Peter plays mini golf without walking the course
+# Basketball|theme|Peter knows two players and one video game glitch. Meg can really play.
+3x5|Peter calls himself a white Larry Bird
+3x7|Stewie hurts his back shooting hoops
+4x12|Brian compares Peter's escapes to Kobe Bryant's
+11x2|Lois pictures lonely NBA players on the road
+13x15|Chris cites the Warsaw Globetrotters
+14x5|Peter wins a sandwich from Larry Bird
+14x9|Peter joins a game at the YMCA to prove a point
+14x19|Peter keeps using one unbeatable shot in Double Dribble
+16x2|The Griffins sit courtside
+17x7|Dennis Rodman loses on purpose to free Peter
+21x14|Meg becomes a star, as long as Peter insults her
+23x12|A Griffin ancestor invents the game
+# Mustaches|gag|In Quahog, a mustache is a lifestyle, and sometimes a pet.
+2x5|Peter erases Cleveland's from a portrait
+6x8|Peter grows one and gets mistaken for a fireman
+7x1|Joe's makes him look like Magnum
+11x2|Tom Tucker's hides an unfortunate birthmark
+19x7|Wild West gives Peter a basket of baby mustaches
+20x20|Cleveland gets excited about a mustache museum
+21x12|Wild West was born with his
+22x1|Lois is stuck at home with half of hers bleached
+22x3|Tom Selleck's works as a guard dog
+22x8|Joe babysits Tom Tucker's
+# Tattoos|gag|Bad ideas, in ink.
+4x5|A tattooed phone number gives Quagmire away
+5x6|Lois has one she cannot remember getting
+5x17|Brian loses his fur, and there is Ziggy
+7x6|Frank Sinatra Jr. gets a Chinese character
+11x6|Lois has "Serenity" on her back
+14x18|Tom Tucker loses his job tattooing himself on live TV
+18x4|Neck-Tattoo Guy cites a Bible verse
+20x8|An elderly Stewie explains his to the grandkids
+21x8|Stewie gets a pop star's initials
+22x6|Boston Stewie has a Patriots player on him
+23x9|Elle Hitler has three with a sad meaning
+24x4|Chris gets a rude word across his chest
+# Las Vegas|theme|What happens there ends up in a cutaway.
+2x2|Francis reports that Thelma has gone there
+3x22|Peter drives Chris there while trying to convert him
+4x29|Peter and Lois see Jew Man Group
+5x17|Stewie goes there for a prizefight
+10x15|Joe goes to see a Cher impersonator
+10x21|With no government, Chris drives there on mescaline
+11x1|Freezing Stewie daydreams about a getaway
+11x15|Peter is hurt skydiving there and meets Mahmoud
+11x21|Two Brians and two Stewies have very different trips
+12x13|Peter remembers a trip there with a married guy
+12x19|Stewie compares Brian to the Siegfried and Roy tiger
+16x13|Sherlock takes Watson there in 1896
+# Cheers|spoof|The bar sitcom keeps its regulars busy. Norm gets around.
+5x9|Norm and Woody drop in
+7x15|Norm is in Ace Merrill's gang
+15x1|Stewie blames the decline on Kirstie Alley's arrival
+15x2|Brian and Stewie close the restaurant like the finale
+16x1|The guys try the sitcom while chasing an Emmy
+# Dr. Seuss|spoof|Rhymes, odd machines, and one green Christmas thief.
+1x5|Joe blames the Grinch for his wheelchair
+7x1|Stewie finds a very dark Horton book
+9x7|The Christmas opening credits nod to the Grinch special
+10x19|Stewie recalls an awful book reading
+12x4|Stewie imagines a Seussian cycle, and Meg rides it away
+15x9|Peter takes the Grinch's place in the title
+19x8|Horton hears The Who, the band
+19x9|Lois steals Christmas, and Stewie is Cindy Lou
+21x3|A bedroom fantasy gets the storybook look
+24x2|Quagmire's catalog of feet borrows a title
+# Planes, Trains and Automobiles|spoof|The John Candy comedy gets quoted almost every time the Griffins travel.
+5x9|As a helicopter falls, Stewie looks like a devil to Brian
+7x4|Lois scolds Peter and gets John Candy's hurt speech back
+9x18|A walker driver dances to "Mess Around" at the controls
+10x20|Peter offers kidnappers two dollars and a Casio
+19x10|John Candy appears in a clip from the film
+# Ferris Bueller and John Hughes|spoof|Skipped school, awkward birthdays, and the 1980s teen movies Peter still believes in.
+4x11|Shauna meets Brian to the police station music
+4x30|Stewie races home through the yards
+5x2|A Sixteen Candles line plays on Brian and Stewie's radio show
+5x11|Stewie visits the museum from Ferris's day off
+9x1|Seamus asks the Breakfast Club's big question
+9x17|Peter springs Meg and Chris from school
+14x17|Stewie hums the song from the end of the movie
+17x16|Peter gets the title backward
+20x4|The ghost of John Hughes tells Peter to let go
+# Nursery rhymes and fairy tales|spoof|Once upon a time, Peter showed up and it got worse.
+1x3|Peter wrecks two little pigs' houses
+1x6|Peter hunts for food by scaring Little Red Riding Hood
+2x1|A pumpkin eater becomes a caviar eater in the title
+3x9|Stewie plays Mad Libs with Cinderella
+4x1|Stewie thinks Geppetto is worse with kids than he is
+12x10|Peter reads Stewie three stories at bedtime
+13x12|Stewie compares himself and Brian to Jack and Jill
+13x14|Peter cites Humpty Dumpty to say Joe will be fine
+13x17|Stewie gives the old woman in the shoe some advice
+22x3|Peter tries to pay with magic beans
+# Brian's Prius|gag|The hybrid says he cares about the planet. The dents say who borrowed it.
+4x1|Brian drives the 2004 model
+6x5|Stewie makes Brian drive him to the CIA
+8x11|It backs out of the driveway with its gas engine running
+9x7|It stalls and makes the wrong noise about it
+13x5|Peter puts it in a pond
+14x16|Joe has it towed as revenge
+15x5|Peter borrows it and becomes a driver by accident
+17x19|Brian crashes it and falls for a loaner Hummer
+21x16|Peter cuts the brakes to get time off work
+24x1|It holds a disabled parking permit
+# Puppets|gag|Hands go in, and trouble comes out. The Muppets have their own entry.
+2x12|Peter tries a puppet act for the reality cameras
+2x15|Peter turns the house into one giant puppet
+3x9|A hand puppet speaks for Mr. Weed at his funeral
+5x11|Joe is the puppet when Peter becomes a bully
+5x16|Stewie rules as King Friday XIII, with real puppets
+9x11|Franz makes a puppet that looks like Chris
+10x18|Peter turns Lois into Saggy Naggy
+15x17|The kids have to stage a show to cover Meg's lie
+21x5|Peter's puppet Leapy attacks him
+23x9|Puppet shows are one reason Peter visits the library
 `;

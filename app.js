@@ -317,6 +317,7 @@ const cardGrid = (l, first = 8) => `<ul class="cards">${l.slice(0, first).join('
 // ---- one row for each kind of thing ----
 const arcPic = a => { const b = a.beats.find(b => b.pic); return b ? pics.clip(CLIPS.find(c => c[1] === b.pic)) : pics.who(a.who[0]) || pics.scene(byCode(a.beats[0].ep)); };
 const rows = {
+  spot: x => `<li>${tile('Place', '#town/' + x.slug, null, drawTown.art(x.slug) || (e => e ? scene(e) : '')((x.facts || []).flatMap(f => f.eps).map(byCode).find(e => e && scene(e))))}<div><h3><a href="#town/${x.slug}">${esc(x.name)}</a></h3><p>${esc(x.say)}</p><p class="meta">On the town map</p></div></li>`,
   arc: a => `<li>${pictured('Story', '#story/' + a.id, arcPic(a))}<div><h3><a href="#story/${a.id}">${esc(a.name)}</a></h3><p>${esc(a.hook)}</p><p class="meta">A storyline across ${plural(new Set(a.beats.map(b => b.ep)).size, 'episode')}</p></div></li>`,
   cut: (c, used) => { const p = pics.cut(c, used); return `<li>${pictured(code(c.ep), cutHref(c), p)}<div><h3><a href="${cutHref(c)}">${esc(c.title)}</a></h3><p>${esc(c.text)}</p>${c.ref || p?.credit ? `<p class="meta">${c.ref ? `Spoofs ${esc(c.ref)}` : ''}${credit(p)}</p>` : ''}</div></li>`; },
   ref: (r, used) => { const p = pics.refer(r.ep, r.target, r.clue, used); return `<li>${pictured(code(r.ep), epHref(r.ep), p)}<div><h3>${esc(r.target)}</h3><p>${esc(r.clue)}</p>${p?.credit ? `<p class="meta">${credit(p)}</p>` : ''}</div></li>`; },
@@ -342,6 +343,7 @@ const buildIndex = () => {
   for (const p of people) put('who', p, [[p.name + ' ' + p.full, 3], [p.role, 1.2], [p.about, 1], [p.voice, 1.2], [p.facts.map(f => f.text).join(' '), .45]]);
   for (const g of gags) put('gag', g, [[g.name, 2.6], [g.about, 1.5], [g.at.map(x => x.note).join(' '), .5]]);
   for (const a of ARCS) put('arc', a, [[a.name, 2.6], [a.hook, 1.3], [a.beats.map(b => b.name).join(' '), 1.1], [a.beats.map(b => b.say).join(' '), .6]]);
+  for (const x of TOWN.all) put('spot', x, [[x.name, 2.6], [x.say, 1.1], [(x.where || '') + ' ' + (x.kind || ''), .6], [(x.facts || []).map(f => f.text).join(' '), .7]]);
   for (const e of eps) put('ep', e, [[e.title, 2.6], [e.about, 1.2], [e.words, 1], [e.writer, 1], [e.code, 2.5]]);
 };
 const lookup = q => {
@@ -365,7 +367,7 @@ const lookup = q => {
   out.sort((a, b) => b.s - a.s);
   const top = Math.max(...out.map(o => o.raw)); return out.filter(o => o.raw > top * .28);
 };
-const TABS = { '': 'Everything', cut: 'Cutaways', ref: 'References', ep: 'Episodes', who: 'Characters', arc: 'Storylines', lore: 'Deep lore', gag: 'Running gags' };
+const TABS = { '': 'Everything', cut: 'Cutaways', ref: 'References', ep: 'Episodes', who: 'Characters', arc: 'Storylines', spot: 'Places', lore: 'Deep lore', gag: 'Running gags' };
 let query = '', tab = '', shown = 25;
 const pickSome = (a, n) => shuffle(a).slice(0, n);
 // each season's square shows a scene from it, and plays a clip (or flips through scenes) when pointed at
@@ -509,6 +511,9 @@ $('eseen').addEventListener('change', () => { epShown = 40; drawEps(); });
 // long lists start short, with a button that opens the rest
 const FIRST = 8, longList = items => `<ul class="facts">${items.slice(0, FIRST).join('')}</ul>${items.length > FIRST + 2 ? `<ul class="facts rest" hidden>${items.slice(FIRST).join('')}</ul><button class="btn all" data-rest>Show all ${items.length}</button>` : items.length > FIRST ? `<ul class="facts rest">${items.slice(FIRST).join('')}</ul>` : ''}`;
 document.addEventListener('click', e => { const b = e.target.closest('[data-rest]'); if (!b) return; const u = b.previousElementSibling; u.hidden = false; b.remove(); const h = u.querySelector('h3 a, h3, p'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } });
+// places on the town map, for the episode, character, and storyline pages
+const spotCards = l => `<ul class="tm-spots">${l.map(({ x, say, k }) => `<li><a href="#town/${x.slug}">${drawTown.art(x.slug) || (e => e ? scene(e) : '')([k, x.first, ...(x.facts || []).flatMap(f => f.eps)].map(c => c && byCode(c)).find(e => e && scene(e)))}${esc(x.name)}</a><p>${esc(say)}</p></li>`).join('')}</ul>`;
+const placeChips = codes => { const n = new Map(); for (const k of new Set(codes)) for (const { x } of TOWN.inEp(k)) n.set(x, (n.get(x) || 0) + 1); const l = [...n].sort((a, b) => b[1] - a[1]).slice(0, 10); return l.length ? `<h3 class="toon sub">Places these episodes visit</h3><ul class="tm-chips">${l.map(([x, k]) => `<li><a href="#town/${x.slug}">${esc(x.name)}${k > 1 ? ` <span>${k}</span>` : ''}</a></li>`).join('')}</ul>` : ''; };
 const drawEp = c => {
   const ep = byCode(c || ''), el = $('v-ep'); if (!ep) { location.hash = 'episodes'; return; }
   const i = eps.indexOf(ep), prev = eps[i - 1], next = eps[i + 1], g = gagsIn.get(ep) || [], notes = x => x.eps.length && x.eps.includes(ep);
@@ -516,6 +521,7 @@ const drawEp = c => {
   const pic = scene(ep, 'original_untouched'), used = new Set();
   el.innerHTML = `<div class="top${pic ? ' pic' : ''}"><div><span class="code">Season ${ep.s}, ${ep.e ? 'episode ' + ep.e : 'special'}</span><h1>${esc(ep.title)}</h1><p>${esc(ep.about)}</p><p class="meta">First aired ${day(ep.date)}${ep.writer ? `. Written by ${esc(ep.writer)}` : ''}. <a href="${link(ep)}">Read the full plot</a></p><div class="row do">${canQuiz(ep) ? `<button class="btn go" data-epquiz="${ep.s}x${ep.n}">Quiz me on this episode</button>` : ''}${seenBtn(ep)}</div></div>${pic}</div>
   <div class="body picks">${threadStrip(ep.s + 'x' + ep.n, kit)}${videosIn(ep).length ? `<h2>Longer scenes from this episode</h2>${tubes(videosIn(ep), true)}${TUBE_NOTE}` : ''}${(s => s.length ? `<h2>Clips from this episode</h2><ul class="shots wide">${s.map(c => `<li>${play(c)}<p>${esc(c[2])}</p></li>`).join('')}</ul>` : '')(shotsIn(ep).filter(c => !ep.cuts.some(x => shotFor(ep, x.title) === c)))}
+  ${(l => l.length ? `<h2>Where this episode goes</h2>${spotCards(l)}` : '')(TOWN.inEp(ep.s + 'x' + ep.n).slice(0, 8))}
   ${ep.cuts.length ? `<h2>${plural(ep.cuts.length, 'cutaway')}</h2>${cardGrid(ep.cuts.map(c => card(pics.cut(c, used), `<a href="${cutHref(c)}">${esc(c.title)}</a>`, esc(c.text), c.ref ? `<p class="meta">Spoofs ${esc(c.ref)}</p>` : '')))}` : ''}
   ${ep.refs.length ? `<h2>${plural(ep.refs.length, 'reference')}</h2>${cardGrid(ep.refs.map(r => [pics.refer(ep, r.target, r.clue, used), r]).sort((a, b) => !!(b[0]?.exact || b[0]?.credit) - !!(a[0]?.exact || a[0]?.credit)).map(([p, r]) => card(p, esc(r.target), esc(r.clue))))}` : ''}
   ${ep.lore.length || files.length ? `<h2>Lore from this episode</h2>${cardGrid([...ep.lore.map(x => card(pics.lore(x, used), esc(x.title), esc(x.text))), ...files.map(({ p, f }) => card(pics.fact(p, f, used), `<a href="#who/${p.slug}">${esc(p.name)}</a>`, esc(f.text)))])}` : ''}
@@ -541,6 +547,7 @@ const drawWho = slug => {
   $('v-who').innerHTML = `<div class="top"><span class="code">${esc(p.role)}</span><h1>${esc(p.name)}</h1><p>${esc(p.about)}</p></div>
   <div class="body">${(l => l.length ? `<h2>Watch ${esc(p.name)}</h2>${tubes(shuffle(l).slice(0, 6))}${TUBE_NOTE}` : '')(VIDEOS.filter(v => pics.whoIn(v[1]) === slug))}<div class="file"><div><h2${VIDEOS.some(v => pics.whoIn(v[1]) === slug) ? ' class="sec"' : ''}>The file on ${esc(p.name)}</h2>${(used => cardGrid(p.facts.map(f => card(pics.fact(p, f, used), '', esc(f.text) + (f.eps.length ? ` <a href="${epHref(f.eps[0])}">${code(f.eps[0])}</a>` : ''))), 12))(new Set())}</div>
   <div class="side">${cs.length ? cs.slice(0, VIDEOS.some(v => pics.whoIn(v[1]) === slug) ? 3 : 6).map(play).join('') : faceOf(slug) || (s => s ? `<div class="clip">${showPic(s)}</div><p class="meta">${esc(s.tag)}. There is no portrait of ${esc(p.name)} here yet.</p>` : '')(sceneFor(p))}${cs.length ? VIA : ''}<dl>${p.full && p.full !== p.name ? `<dt>Full name</dt><dd>${esc(p.full)}</dd>` : ''}${p.voice ? `<dt>Voice</dt><dd>${esc(p.voice)}</dd>` : ''}${p.first ? `<dt>First episode</dt><dd><a href="${epHref(p.first)}">${esc(p.first.title)}</a></dd>` : ''}${told.length ? `<dt>Cutaways set up</dt><dd>${told.length} in the catalog</dd>` : ''}</dl></div></div>
+  ${(l => l.length ? `<h2 class="sec">Around town with ${esc(p.name)}</h2>${spotCards(l)}` : '')(TOWN.where(p).slice(0, 8))}${(l => l.length ? `<h2 class="sec">Storylines with ${esc(p.name)}</h2><ul class="tm-chips">${l.map(a => `<li><a href="#story/${a.id}">${esc(a.name)}</a></li>`).join('')}</ul>` : '')(ARCS.filter(a => a.who.includes(slug)))}
   ${told.length ? `<h2 class="sec">Some cutaways ${esc(p.name)} set up</h2><ul class="list">${(used => pickSome(told, 6).map(x => rows.cut(x, used)).join(''))(new Set())}</ul>` : ''}<div class="turn"><a href="#characters">All characters</a><a href="#map/${slug}">See who ${esc(p.name)} knows</a></div></div>`;
 };
 
@@ -609,7 +616,7 @@ const drawGags = to => {
     const ties = [...near].sort((a, b) => b[1] - a[1]).slice(0, 6);
     $('gsum').innerHTML = `<p><b class="toon">${esc(pick.name)}</b> ${esc(pick.about)} ${clear}</p>`;
     $('glist').innerHTML = (ties.length ? `<h3 class="toon sub">Shares the most episodes with</h3><div class="ties">${ties.map(([g, n]) => `<button class="pin ${g.kind}" data-g2="${g.i}">${esc(g.name)} (${n})</button>`).join('')}</div>` : '')
-      + `<h3 class="toon sub">${plural(pick.at.length, 'episode')}</h3><ul class="facts">${pick.at.map(x => { const n = gagCount(x.ep) - 1; return `<li><h3><button class="ttl" data-e="${x.ep.s}|${x.ep.e}">${esc(x.ep.title)}</button></h3><p>${esc(x.note)}.</p><p class="meta">${x.ep.code}${n ? `, ${n} more on the map` : ''}</p></li>`; }).join('')}</ul>`;
+      + `<h3 class="toon sub">${plural(pick.at.length, 'episode')}</h3><ul class="facts">${pick.at.map(x => { const n = gagCount(x.ep) - 1; return `<li><h3><button class="ttl" data-e="${x.ep.s}|${x.ep.e}">${esc(x.ep.title)}</button></h3><p>${esc(x.note)}.</p><p class="meta">${x.ep.code}${n ? `, ${n} more on the map` : ''}</p></li>`; }).join('')}</ul>` + placeChips(pick.at.map(x => x.ep.s + 'x' + x.ep.n));
   } else {
     const l = gagsIn.get(pick) || [];
     $('gsum').innerHTML = `<p><b class="toon">${esc(pick.title)}</b> ${pick.code}, with ${plural(l.length, 'connection')} on the map. ${clear}</p>`;
@@ -670,8 +677,8 @@ const regulars = hung.slice(5).filter(s => STARS.includes(s)).slice(0, 2), other
 $('wall').innerHTML = [...hung.slice(0, 5), ...shuffle([...regulars, ...others])].map(s => `<a href="#who/${s}" title="${esc(person.get(s).name)}">${faceOf(s)}<span>${esc(FACE[s]?.[0] || (s === 'giant-chicken' ? 'Giant Chicken' : /^(Wild|Mayor|Old|Anna|Griffin|Barbershop|The|Dr\.|Mr\.|Mrs\.|\S+'s) | Jr\.?$/.test(person.get(s).name) ? person.get(s).name : person.get(s).name.split(' ')[0]))}</span></a>`).join('');
 
 // ---- routing and keys ----
-const kit = { byCode, epHref, cutHref, code, esc, plural, still, scene, faceOf, people, person, play, shotFor, calm };
-const views = { explore: drawResults, fake: () => drawFake({ ...kit, cuts, shuffle, cutHref, tube, videosIn }), story: id => drawStory(id, kit), cutaways: drawCuts, cut: drawCut, refs: drawRefs, episodes: drawEps, ep: drawEp, characters: drawPeople, who: drawWho, map: slug => drawPeopleMap(slug, { people, person, eps, byCode, epHref, code, esc, plural, faceOf, calm }), town: (slug, room) => drawTown(slug, room, { byCode, epHref, cutHref, code, esc, plural, still, reel, run, scene, longList, calm }), lore: drawLore, gags: drawGags, cast: drawCast, trivia: drawTrivia, cards: drawCards, ...(fgScores.on ? { scores: () => fgScores.page($('scores')) } : {}) };
+const kit = { byCode, epHref, cutHref, code, esc, plural, still, scene, faceOf, people, person, play, shotFor, calm, placeChips };
+const views = { explore: drawResults, fake: () => drawFake({ ...kit, cuts, shuffle, cutHref, tube, videosIn }), story: id => drawStory(id, kit), cutaways: drawCuts, cut: drawCut, refs: drawRefs, episodes: drawEps, ep: drawEp, characters: drawPeople, who: drawWho, map: slug => drawPeopleMap(slug, { people, person, eps, byCode, epHref, code, esc, plural, faceOf, calm }), town: (slug, room) => drawTown(slug, room, { byCode, epHref, cutHref, code, esc, plural, still, reel, run, scene, longList, calm, people, faceOf, gagsIn }), lore: drawLore, gags: drawGags, cast: drawCast, trivia: drawTrivia, cards: drawCards, ...(fgScores.on ? { scores: () => fgScores.page($('scores')) } : {}) };
 const UNDER = { cut: 'cutaways', ep: 'episodes', who: 'characters', cast: 'characters' }; // which menu item each inner page lights up
 const NAMES = { story: 'Storylines', cutaways: 'Cutaways', refs: 'References', episodes: 'Episodes', characters: 'Characters', map: 'Character map', town: 'Map of Quahog', lore: 'Deep lore', gags: 'Gag map', cast: 'Voice cast', trivia: 'Trivia', fake: 'Real or Fake Cutaway', scores: 'Leaderboard', cards: 'Flashcards' };
 if (!fgScores.on) document.querySelectorAll('[href="#scores"]').forEach(a => a.remove());
@@ -697,7 +704,7 @@ const route = () => {
   shut(); document.querySelectorAll('video').forEach(v => v.pause()); document.querySelectorAll('iframe').forEach(f => f.remove());
   views[view](rest, sub);
   if (view === 'explore') run($('screen').querySelector('.vid'));
-  const name = view === 'ep' ? byCode(rest || '')?.title : view === 'cut' ? byCode(rest || '')?.cuts.find(c => cutSlug(c.title) === sub)?.title : view === 'who' ? person.get(rest)?.name : (view === 'story' && ARCS.find(a => a.id === rest)?.name) || (view === 'town' && PLACES.find(x => x.slug === rest)?.name) || NAMES[view];
+  const name = view === 'ep' ? byCode(rest || '')?.title : view === 'cut' ? byCode(rest || '')?.cuts.find(c => cutSlug(c.title) === sub)?.title : view === 'who' ? person.get(rest)?.name : (view === 'story' && ARCS.find(a => a.id === rest)?.name) || (view === 'town' && (TOWN.by.get(rest) || TOWN.AWAY.find(a => a.slug === rest))?.name) || NAMES[view];
   document.title = name ? name + ' - Family Guy Study Guide' : 'Family Guy Clips, Lore, References, and Cutaways | Family Guy Study Guide'; scrollTo(0, 0);
 };
 history.scrollRestoration = 'manual'; // every page opens at its top

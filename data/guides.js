@@ -86,4 +86,20 @@ const GUIDES_RAW = String.raw`
 3x1,6x2,7x5,8x10,10x4,11x13,11x20,15x17,16x6,18x3,19x17,20x7
 # bad-habits|Bad habits|Cocaine, cough syrup, energy drinks, and a latte worth stealing for.
 3x1,9x8,9x10,12x15,13x3,14x1,17x2,20x16,23x13,23x17,24x1,24x2
+# stewie-in-love|Stewie in love|A daycare crush, a playhouse wedding, a mail-order bride, and one very patient bear.
+2x15,4x8,5x7,8x13,12x3,14x17,19x14,23x15,24x13
+# open-for-business|The Griffins open a business|Bars, bakeries, a hotel, and a TV station, and most of them are closed by the end.
+1x4,4x14,5x14,13x3,13x11,15x2,15x16,15x18,20x7,21x18,22x8,23x6
+# hostages|Kidnapped and held hostage|Somebody gets tied up, locked up, or carried off, and it is often a Griffin doing the carrying.
+1x5,2x2,4x10,4x25,5x8,6x5,9x11,10x20,12x3,19x15,21x6,22x7
+# contests|Contests and competitions|Trophies, tiaras, a prize pumpkin, and a race up the tallest mountain in the world.
+2x5,2x20,3x15,5x9,5x15,7x16,10x16,11x1,14x13,16x10,23x0
+# phases|Peter goes through a phase|He becomes a feminist, a pirate, a redneck, and a millennial, and he commits to every one.
+2x8,5x11,5x12,6x12,8x12,11x17,12x17,13x10,16x18
+# on-the-run|Griffins on the run|They hide in the South, in Texas, in Springfield, and once in a library.
+3x12,4x9,5x15,10x4,12x18,13x1,15x7,24x2
+# marriage-trouble|Peter and Lois in trouble|Separations, jealousy, bad counseling, and one memory loss that came with benefits.
+3x6,3x19,6x10,7x8,8x10,13x18,16x3,17x16,22x5,23x13,24x5
+# peter-and-chris|Peter and Chris|Hunting trips, fat camp, phony memorabilia, and other ways for a father and son to bond.
+2x11,2x21,3x5,10x16,14x5,19x12,20x18,21x9
 `;

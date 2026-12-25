@@ -1738,4 +1738,329 @@ const CHARACTERS_RAW = String.raw`
 - She let slip that Lois was never prom queen. The title was "prawn queen."|21x19
 - She finished medical school and gave three years to Doctors Without Borders.|21x19
 - During a game of catch at Joe's pool party, she knocked Lois into the water all over again.|21x19
+# pam-jerome|Pam|Pam|Jerome's daughter, Chris's girlfriend|Keke Palmer|12x18
+> She made the first move beside a lobster tank. Before long, two fathers were out hunting for her.
+- She goes to school with Chris and Meg, and her dad runs the Drunken Clam.|12x18
+- Chris went to choose a lobster at Sporty's and came away with a kiss from her.|12x18
+- Lois got so flustered on meeting her that she blurted out how she had voted for Barack Obama.|12x18
+- She and Chris ran away together and got as far as the Quahog Motel, where Randy Quaid was already in their room.|12x18
+- Both of them owned up to being beginners at romance.|12x18
+- Meg found the note about the escape and handed it to the dads.|12x18
+- Jerome said sorry for blowing up and let the couple keep dating.|12x18
+# mike-pulaski|Mike Pulaski|Michael Pulaski|New kid and school psychopath|Scott Grimes|12x4
+> One spilled lunch put Meg on his calendar. She had until Friday to learn how to fight.
+- Neil Goldman was already suffering at his hands before Meg ever crossed him.|12x4
+- He set a date for beating Meg up after her food landed all over him.|12x4
+- Meg hired a group of jocks to deal with him, and he flattened every one.|12x4
+- His fight with Meg copies the big showdown in the 1987 teen movie Three O'Clock High.|12x4
+- Meg threw him off with a kiss, then burst a pimple on him.|12x4
+- He melted on the spot when Meg pulled up her shirt.|12x4
+- He is one of the old faces that show up while Peter lies in a coma.|18x17
+# julie-jolly-farm|Julie|Julie|Stewie's Jolly Farm co-star|Mae Whitman|8x13
+> She was looking for a boy just like her best friend Karina. The trouble was that Karina was Stewie in a dress.
+- She acted in the Jolly Farm Revue, where Stewie had won a girl's role under a false name.|8x13
+- Another young actor, Randall, was her boyfriend, and he was awful to her.|8x13
+- She dropped by the Griffin house and nearly caught Stewie being two people at once.|8x13
+- She invited Karina to a sleepover and said that she wished girlfriends could replace boyfriends.|8x13
+- Stewie told her the truth in the middle of a live taping.|8x13
+- Her mother would not let him near her after that, and she ended up back with Randall.|8x13
+# anthony-boyfriend|Anthony|Anthony|Meg's suspiciously normal boyfriend|Lucas Grabeel|8x13
+> A pleasant, ordinary boy liked Meg. The Griffins found this so unlikely that they sent for a doctor.
+- Peter and Lois gathered the townspeople just to show him off.|8x13
+- Dr. Hartman gave him an exam and declared that nothing was wrong with him.|8x13
+- He paid Lois a compliment while Peter was busy calling her old.|8x13
+- Lois got rid of Meg with an errand and then kissed him herself.|8x13
+- Meg walked in on them and settled the matter by pulling out one of her mother's teeth.|8x13
+# kyle-paperboy|Kyle|Kyle|Paperboy who bullied Chris|Keir Gilchrist|5x11
+> He took Chris's best customer and then mocked Peter to his face. Peter's answer was not very grown up.
+- Herbert, the best customer Chris had, made him the new paperboy.|5x11
+- He shoved Chris over, and his pals stood around laughing.|5x11
+- He teased Peter by name, even though Peter had never told him what it was.|5x11
+- Peter thought that his impression sounded like Michael Stipe of R.E.M.|5x11
+- Peter lost his temper and gave him a terrible beating.|5x11
+- His mother, Claire, wanted an apology instead of a court case.|5x11
+- He took it well and explained how much fun bullying is, which set Peter off on a spree.|5x11
+- The producers recast his part because a younger, weaker victim made the fight funnier.|5x11
+# michael-milano|Michael Milano|Michael Milano|Medical student Meg nearly married||6x7
+> Meg woke from a coma and there he was. Then he met her father.
+- He was training at the hospital where Meg ended up after a flood struck Quahog.|6x7
+- Peter chased him away, had a change of heart, and then spied on the date he had just approved.|6x7
+- Being watched made him so nervous that he broke things off.|6x7
+- Peter showed up with a shotgun to arrange a wedding, but he had already agreed to one.|6x7
+- He bolted as soon as Meg admitted that there was no baby.|6x7
+- Peter worried that he would make as bad a husband as Fred Flintstone.|6x7
+# scott-boyfriend|Scott|Scott|Peter's boyfriend, briefly|John G. Brennan|7x8
+> He had the love of Peter Griffin for only as long as a medical experiment lasted.
+- Peter left Lois for him after a medical trial gave him the "gay gene."|7x8
+- He came to the Griffins' door in search of Peter, who had vanished.|7x8
+- That visit got Brian to confess what he had done with Peter.|7x8
+- Lois chose Peter's happiness over her own and sent him back to this man.|7x8
+- The injection stopped working at the worst possible time, in the middle of a very crowded party.|7x8
+- His voice is borrowed from Jack Tors, one of the prank callers in the Jerky Boys.|7x8
+# sam-southern|Sam|Sam|Chris's Southern best friend|Kathleen Wilhoite|3x12
+> Chris finally found somebody easy to talk to. It took a kiss and a swimming hole to work out why he was so confused.
+- The two met when the Griffins hid in the South from a criminal.|3x12
+- Chris was told that he looked like Garth Brooks with less weight on him.|3x12
+- Sam lost a grandfather who dove in to rescue his own reflection.|3x12
+- Peter picked a fight over a Civil War show, so Sam's father broke up the friendship.|3x12
+- Chris panicked after Sam kissed him, because he believed that Sam was a boy.|3x12
+- Only when they went for a swim did he learn that she was a girl.|3x12
+- Her advice was to keep picturing her as a boy he was allowed to kiss.|3x12
+- Her dad shot the crook who had followed the Griffins there.|3x12
+# nora-police|Nora|Nora|Joe's admiring police partner|Anna Kendrick|10x23
+> Joe made a huge arrest and his wife yawned. His new partner did not.
+- She was so taken with Joe that she kissed him at a party.|10x23
+- Peter and Quagmire told Joe to go for it, since Bonnie had once strayed too.|10x23
+- She tried to say sorry, but a misdialed call from Bonnie changed Joe's mind.|10x23
+- He brought her to his secret love nest, which was an accessible restroom stall.|10x23
+- Nothing much could happen there, but Bonnie still started talking about divorce.|10x23
+# amanda-barrington|Amanda Barrington|Amanda Barrington|Country club heiress who dated Chris|Emma Roberts|11x22
+> Her last name was on the club. For a short time, that made Chris the most useful Griffin of all.
+- Her family is so grand that even Carter is desperate to impress them.|11x22
+- She liked Chris enough to get all of the Griffins through the club's front door.|11x22
+- Carter overdid the flattery and was thrown out, and Peter was handed his place.|11x22
+- Peter got himself banned as well, which cost Chris his girlfriend.|11x22
+- Peter and Carter tried to fool her family by arriving as a viscount and a duke.|11x22
+- According to Carter, her ancestors were the first people to stick a buckle on a hat.|11x22
+# reginald-barrington|Reginald Barrington|Reginald Barrington|Snob whom Carter begged to impress|Hank Azaria|11x22
+> Carter Pewterschmidt looks down on nearly everyone. This is the man he looks up to.
+- He heads the family that gave the Barrington Country Club its name.|11x22
+- Carter trailed after him like the eager little dog in an old Looney Tunes short.|11x22
+- A bad Carmen Miranda act was the final straw, and Carter was out for wasting fruit.|11x22
+- Peter and Carter won him over with a helicopter carrying a yacht with a limo inside.|11x22
+- He let the fake nobles into the Barrington Room before Peter gave the game away.|11x22
+# liza-baby|Baby Liza|Liza Judy Barbra|Bruce and Jeffrey's daughter||22x1
+> She is named for three divas and has the taste to match. Even ABBA has to be played properly.
+- Meg carried her as a surrogate, although the egg was not Meg's.|22x1
+- Dr. Hartman had run out of gloves, so he caught her with a Panda Express bag.|22x1
+- Meg offered to keep her for a while and kept finding reasons not to give her back.|22x1
+- Lady Gaga was one of the first names out of her mouth.|22x1
+- Meg heard that and knew that the baby belonged with her two dads.|22x1
+- At bedtime, Jeffrey works the light switch while Bruce hums a club beat.|22x1
+# seymour-crook|Seymour|Seymour|Meg's imaginary partner in crime|Zachary Levi|20x15
+> He was handsome, dangerous, and crazy about Meg. That should have been the first clue.
+- Meg met him while trying to hustle pool at the bowling alley, and he needed a ride.|20x15
+- Their robberies began with a 7-Eleven and moved on to a Circle K.|20x15
+- Meg drew up a detailed scheme for Ross Dress for Less, and he just wanted to wave a gun.|20x15
+- He was shot by the police right after telling Meg that he loved her.|20x15
+- Chris broke the news that nobody had been in the car with her.|20x15
+- The last scene turns him into a customer at a virtual reality parlor who was playing a Family Guy game.|20x15
+- He enjoyed it enough to ask for Bob's Burgers next.|20x15
+# gonzo-parrot|Gonzo the Parrot|Gonzo|Peter's parrot with a wartime secret||21x16
+> Peter wanted an old pet and got one with far too much history.
+- He was a scarlet macaw, about 80 years old, who spoke German.|21x16
+- Peter named him for the Muppet.|21x16
+- Joe worked out that his first owner had been Adolf Hitler.|21x16
+- He recited from the Torah, and a rabbi realized that he had been Jewish the whole time.|21x16
+- He had only played along with the Nazis to stay alive.|21x16
+- He choked on a piece of matzo while everyone was celebrating the good news.|21x16
+- Peter tried to flush him at the funeral and flooded the bathroom.|21x16
+# dottie-airbnb|Dottie|Dottie|Airbnb host who gave Lois a bad review|Casey Wilson|21x17
+> She rented out her house and lost a bottle of shampoo. Lois lost something worse: her good name as a guest.
+- Lois questioned everybody else before she realized that she had taken the fancy shampoo herself.|21x17
+- She took the bottle back but would not budge on the review.|21x17
+- Lois became a delivery driver on the island just to get to her front door.|21x17
+- She gave in when Lois threatened to post a nasty review of her in return.|21x17
+- Lois admitted to wearing her wedding gown during the stay, with yogurt.|21x17
+- Lois even staked out her house, with some gas trouble caused by the local chowder.|21x17
+# becky-widow|Becky|Becky|Single mom who fell for Peter||21x13
+> She thought that she had found a sweet widower at the park. Lois was not nearly as dead as advertised.
+- She has a son named T.J., and their playdates with Stewie became a regular event.|21x13
+- Peter was dazzled by her sandwiches, which she cuts into flawless triangles.|21x13
+- He saw the skylight in her home and decided that she kept a cloud as a pet.|21x13
+- Talking about her late husband, Scott, only made Peter yawn.|21x13
+- One mother at the park pointed out that she had been acquitted, without saying of what.|21x13
+- She invited herself to dinner and guessed that Lois was Peter's mother.|21x13
+- Lois told her that she could find somebody better, and she did not argue.|21x13
+# holly-and-kyle|Holly and Kyle|Holly and Kyle|Shoe clerk Brian dated, and her son||19x11
+> Brian asked out the mother and fell for the family. The romance ended, but the babysitting did not.
+- Holly was working at a mall shoe store when Brian came in with Chris.|19x11
+- Brian learned about her son only when he came to pick her up for their second date.|19x11
+- Kyle was frosty until Brian helped him make a wooden derby car.|19x11
+- Brian and Holly sang "Somethin' Stupid" together.|19x11
+- Brian missed the race, and Kyle's car beat only one other.|19x11
+- Brian tried so hard because he felt guilty about his own son, Dylan.|19x11
+- Holly asked if Brian had plans for Saturday, but she only needed a sitter.|19x11
+# brad-swimmer|Brad|Brad|Star of Stewie's swim class|Rory Thost|4x28
+> He could swim. As far as Stewie was concerned, that was a capital offense.
+- He was the teacher's favorite, and Stewie hated him on sight.|4x28
+- Stewie raced him and had hardly left the wall by the end.|4x28
+- The murder plot used marzipan as bait and a lifeguard tower full of dynamite.|4x28
+- The bomb was slow, so he ate his candy and strolled off.|4x28
+- Stewie went to check on the fuse, the tower came down on him, and he had a vision of Hell.|4x28
+- Stewie did not think he was brave and offered Gandhi as a better example.|4x28
+# lady-redbush|Lady Redbush|Lady Redbush|Bride stolen from Quahog's founder||7x16
+> She was dressed for one wedding and got another. It took an ocean crossing to put that right.
+- She was engaged to Griffin Peterson in 17th-century England, with her father Carter's blessing.|7x16
+- The king told her at the altar that Griffin was dead and took his place.|7x16
+- Married life in the palace was cold, and she went on grieving for Griffin.|7x16
+- The court jester finally showed her a newspaper that proved he was alive.|7x16
+- She sailed to the New World, where Griffin ended his current marriage with a gun.|7x16
+- A talent show decided who would get to keep her, and Griffin's rock band won.|7x16
+# king-stewart|King Stewart III|King Stewart III|Tiny tyrant of old England||7x16
+> He could have any bride in England, so he picked one who was already taken.
+- He spotted Lady Redbush while servants were carrying him through town.|7x16
+- He had her fiance, Griffin Peterson, put on a ship to the New World.|7x16
+- He canceled How I Met Your Mother by having archers shoot the cast.|7x16
+- His rude-looking crown is modeled on one that a real king wore.|7x16
+- He needed six months to notice that his wife had left.|7x16
+- He stole his jester's jokes for the talent show and still lost to a rock band.|7x16
+# shellie-barnes|Shellie Barnes|Shellie Barnes|Principal Shepherd's lost love|Casey Wilson|23x2
+> They were going to run a Taco Bell together. A second restaurant came between them.
+- Principal Shepherd fell in love with her in 1993.|23x2
+- She thought their Taco Bell should also be a Pizza Hut, and that argument broke them up.|23x2
+- Lois tracked her down on Facebook during a school trip to Washington, D.C.|23x2
+- Her home turned out to be about 30 miles from the class's hotel.|23x2
+- She never got her restaurant, and drugs had a lot to do with it.|23x2
+- Shepherd left feeling that he had done rather well for himself.|23x2
+# heddy-toothbrace|Heddy Toothbrace|Heddy Toothbrace|Mysterious client in a detective spoof||20x9
+> She walked into a private eye's office with a missing daughter and a lot left unsaid.
+- She hired Mac Bookpro to look for her daughter, a nun named Sister Megan.|20x9
+- She got the lead in The Nutcracker because a dancer slipped on something Mac had left behind.|20x9
+- Photographs of her with a shady cardinal made her a suspect.|20x9
+- The cardinal was really her father, thanks to an old secret affair.|20x9
+- Her idea of safety was Belgium, Poland, or the Sudetenland, and Germany soon took all three.|20x9
+- She and Mac set their wedding for December 7, 1941.|20x9
+# frances-waitress|Frances|Frances|The Clam's flirty new waitress||24x5
+> Peter said her name at the wrong moment. Luckily for him, his late father had almost the same one.
+- Lois heard "Francis" and thought that Peter was missing his dad.|24x5
+- Peter had sworn to her over and over that he was single.|24x5
+- She sent him a racy video, and his phone died before he could watch it.|24x5
+- He burst into tears over that at his father's grave, and Lois was very moved.|24x5
+- Lois learned the truth during a family outing to the Clam.|24x5
+- She stopped showing up for work because Lois, Bonnie, and Donna had kidnapped her.|24x5
+- They dropped her in Denver, at a school for nurses.|24x5
+# blofella|Blofella|Blofella|Spy movie villain with a timeshare||22x12
+> Some villains want the world. He just wanted out of a vacation contract.
+- He stole a nuclear weapon and aimed to destroy Las Vegas, all to escape his timeshare.|22x12
+- His helicopter was so loud that nobody heard his grand opening speech.|22x12
+- His henchmen are freelancers who pick up shifts through an app.|22x12
+- He and secret agent Lap Band chased each other in circles around a casino.|22x12
+- He used a Santana concert as a distraction and slipped away.|22x12
+- Lap Band found him on a hotel roof that was a stop on a Hangover tour.|22x12
+- A lightsaber belonging to Kylo Ren knocked him over the edge.|22x12
+# carmen-perez|Carmen Perez|Carmen Perez|Food vendor Brian tried to impress|Melissa Fumero|24x9
+> Brian wanted to charm a Cuban American woman. Then he woke up with a Cuban accent of his own.
+- Brian met her at a rally for migrants who had been bused to Quahog.|24x9
+- Brian asked her about the elephants of Cuba, and she suggested that he try Africa.|24x9
+- He was second choice, because the man she planned to go out with got deported.|24x9
+- Their night at the Quahog Havana Club ended with Brian passed out on the floor.|24x9
+- He came to with a Cuban accent and hid from her so she would not feel mocked.|24x9
+- He went to her cousin's wedding with a gadget around his neck to fix his voice.|24x9
+- The gadget failed, her parents started a bread fight, and that was the end of it.|24x9
+# amber-carny|Amber|Amber|Carnival worker who dumped Brian|Nicole Sullivan|21x9
+> She lives in a van, bathes at a Taco Bell, and decided that Brian was not good enough for her.
+- Brian could not work out her age and settled on either 27 or 61.|21x9
+- Her van has an Insane Clown Posse logo outside and crushed Froot Loops inside.|21x9
+- She watches Fuller House on a cracked iPad that belongs to her stepson.|21x9
+- Brian called a monster truck "Grave Maker," and she took it very badly.|21x9
+- He won her back for a while with cigarettes and Nicorette gum.|21x9
+- She plans to enjoy both at once, a treat known to carnies as a "surf and turf."|21x9
+- After the breakup she got even by swiping the Griffins' mail.|21x9
+# ladawn-babysitter|LaDawn|LaDawn|Babysitter who broke Stewie's heart||4x8
+> She was young, pretty, and spoken for. Stewie handled the news with a tire iron.
+- She got the job over a blob from the old cartoon The Herculoids.|4x8
+- Stewie knocked out her boyfriend and shut him in the back of Brian's car.|4x8
+- When she turned Stewie down, he drugged her and made it look like she had thrown a party.|4x8
+- Lois fired her, and she cried but still left Stewie a mixtape.|4x8
+- He went looking for her, but she was gone.|4x8
+- Weeks went by before he remembered the boyfriend.|4x8
+- Her name is a tribute to Liddane Sanders, who worked in production on the show.|4x8
+# naomi-and-dale|Naomi and Dale Robinson|Naomi and Dale Robinson|Couple who asked Lois for a baby|Julia Sweeney and Jackson Douglas|8x0
+> They had one enormous favor to ask, and one very lucky ticket. Neither worked out.
+- Naomi shared a room with Lois in college, and for a while the two were more than friends.|8x0
+- They met again at a reunion, and Peter got the wrong idea about why she wanted to visit.|8x0
+- She and her husband, Dale, wanted Lois to carry a child for them.|8x0
+- Meg volunteered to do it instead.|8x0
+- A car crash killed them both on the very day that Dale won the lottery.|8x0
+- Their story was never shown on Fox because of its abortion plot.|8x0
+- Dale's voice belongs to Jackson Douglas, who was married to Alex Borstein at the time.|8x0
+# tori-and-vic|Tori and Vic|Tori and Vic|Couple who kept Brian as a pet|Alexandra Breckenridge (Tori)|14x8
+> Brian went home with a married woman. When her husband walked in, he took the only role available: family dog.
+- Tori met Brian at a car wash and did not mention a husband.|14x8
+- Vic is a Navy SEAL who is sore that he gets no credit for killing Osama bin Laden.|14x8
+- Brian played the part of their new dog and kept it up because it had its benefits.|14x8
+- Vic suspected that his wife was cheating, so he chained Brian outside to catch the man.|14x8
+- Brian grumbled about it, and Tori skipped town and left him on the chain.|14x8
+- Stewie, Chris, and Joe Biden came to get him out.|14x8
+# hendersons|The Hendersons|Mr. and Mrs. Henderson|Brian's rich first owners|Cary Elwes and Judy Greer|19x16
+> They were educated, wealthy, and happy to have Brian back. They just thought that he was a dog.
+- An animal shelter found them by scanning a microchip that Brian never knew he had.|19x16
+- Brian moved in with them because he was sick of the Griffins.|19x16
+- They talked down to him and expected him to behave like a dog.|19x16
+- Mr. Henderson served him Alpo, which he thought looked disgusting.|19x16
+- They dropped a line from a TED Talk, and Brian thought they meant the movie Ted.|19x16
+- Peter broke in and kicked them both in the head, Road House style.|19x16
+- He went on trial for it and walked free, because every juror was Patrick Swayze.|19x16
+# emma-vet-nurse|Emma|Emma|Vet's nurse with firm beliefs||22x15
+> She smells like dogs and loses tennis balls. To Brian she was perfect, right up until she mentioned church.
+- She was the one who put a new tracking chip in Brian.|22x15
+- Her car is so grimy that a passenger has to hang out of the window and call directions.|22x15
+- She is an evangelical Christian, so Brian pretended to be one too.|22x15
+- Their big date was a Christian rock show.|22x15
+- She told him that she was waiting for marriage, and he lost his temper with the whole religion.|22x15
+- His tantrum ended with a trip through time to talk Jesus into doing stand-up comedy.|22x15
+# padma-tech-support|Padma|Padma|Tech support agent Brian flew to meet|Sheetal Sheth|14x20
+> Brian called about a frozen computer and ended up on a plane to India.
+- They flirted over the phone, and Brian told her plenty of lies about himself.|14x20
+- Brian and Stewie traced her to a call center in Bangalore, where she stood up to be seen.|14x20
+- She turned out to be engaged and called it off at a family party.|14x20
+- Brian promised her father that he would cover the bill, although he had no money.|14x20
+- He tried to win it on a quiz show and flopped, since he knew nothing about India.|14x20
+- The flop convinced her not to marry him, and her sister took over the old fiance.|14x20
+- She still thanked him, because he had saved her from a match she did not want.|14x20
+# miles-musket|Miles "Chatterbox" Musket|Miles Musket|Legendary founder who never shut up||2x12
+> The colony threw him out because nobody could take another word. He started a town instead.
+- After his exile he made friends with a magic clam that could talk.|2x12
+- His story is a twist on Roger Williams, who was cast out and then founded Providence.|2x12
+- Peter played the clam in a pageant about him and lost the costume to a wave.|2x12
+- A waiter told Stewie that a placemat was a map to his treasure, and Peter fell for it.|12x1
+- The hunt led to Block Island and the coffin of a man named Timmy Musket.|12x1
+- A psychic's version of history gives the credit for Quahog to Griffin Peterson instead.|7x16
+# quiet-burp|Quiet Burp|Quiet Burp|Outlaw in a Western spoof||24x10
+> He is an outlaw with highlights, a gluten-free diet, and terrible timing on dates.
+- He leads the gang hired to guard a rich man named Vivienne on a train.|24x10
+- He came into the saloon with curled hair because he had walked into the salon first.|24x10
+- He took the middle side in the Civil War and kept the two-toned uniform.|24x10
+- His backup plan for dodging the war was to live in Atlanta as Madeline.|24x10
+- He opened a letter from Skidmore College nine years late.|24x10
+- He passed gas on a date and unmasked a thief that way.|24x10
+- His own gang tied him up so that they could collect the reward.|24x10
+# lucy-stools|Lucy Stools|Lucy Stools|Schoolteacher and train robber||24x10
+> By day she taught the children of Golden Stream. On the side, she robbed a rich man.
+- She snatched a bag of money through a train window ahead of a rival gang.|24x10
+- The cash was meant for the families of soldiers who had suffered under bad bone saws.|24x10
+- She gave herself away by covering her face with a scarf when Burp broke wind.|24x10
+- She had eight children with her late husband and somehow lost twelve.|24x10
+- She and Burp got away from his gang thanks to a rockslide.|24x10
+- Her schoolhouse was later turned into a disco called Studio One.|24x10
+# vivienne-tycoon|Vivienne|Vivienne|Bone saw tycoon of the Old West||24x10
+> He made a fortune on saws that did not quite cut it.
+- His Civil War business was bone saws, and they were not sharp enough.|24x10
+- He hired Quiet Burp's gang to keep his money safe on a train.|24x10
+- His cash was gone before the real train robbers had even climbed aboard.|24x10
+- He put up a $5,000 reward to get it back.|24x10
+- He came after the money himself and was crushed by falling rock.|24x10
+# guillermo-softball|Guillermo|Guillermo|The toy factory's softball ringer||1x5
+> Mr. Weed had one plan for winning the company game. Peter threw a ball at it.
+- Mr. Weed put him on the payroll purely to win the annual softball game.|1x5
+- Peter hurt him with a bad pitch in practice and had to find a replacement or be fired.|1x5
+- That search is what brought Peter and his new neighbor Joe together.|1x5
+- Peter once saw him using Mr. Weed as a weight to lift.|1x5
+- He is in the crowd at the theater when Peter breaks wind on stage.|2x7
+# dr-kaplan|Dr. Kaplan|Dr. Bruce Kaplan|Brian's psychiatrist||2x4
+> Brian had a bladder problem. This man worked out that it was really a Lois problem.
+- The Griffins sent Brian to him over a series of puddles in the house and one at the supermarket.|2x4
+- His first guess was a midlife crisis, so Brian went off to see the world.|2x4
+- Brian told him about a dream borrowed from Logan's Run, where nobody lives past 30.|2x4
+- The clue that cracked it was a water fight that Lois and Peter had while washing the car.|2x4
+- He got Brian to say out loud that he was in love with Lois.|2x4
+# meredith-nanny|Meredith|Meredith|Lois's beloved childhood nanny||20x7
+> Lois grew up believing that her nanny had just walked away. The funeral told her otherwise.
+- She was the one grown-up in the mansion who had time for young Lois.|20x7
+- The two of them used to pass the time beside a pond.|20x7
+- Carter had an affair with her and then fired her once Babs found out.|20x7
+- Lois got the truth from her sister, Jacqueline, whose eyesight comes and goes.|20x7
+- Carter blamed the affair on Babs and a five-year headache brought on by a Phil Collins song.|20x7
+- He had a copy of the pond built near the mansion to make it up to Lois.|20x7
 `;

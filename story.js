@@ -151,6 +151,7 @@ const drawStory = (() => {
         const c = kit.clip(b), also = at.get(b.ep).filter(x => x.arc !== a);
         return `<li><div class="st-shot">${c ? h.play(c) : kit.shot(a, b)}<span class="st-mark is-${b.kind}">${KIND[b.kind]}</span></div><div class="st-txt"><h2>${esc(b.name)}</h2><p>${esc(b.say)}</p><a class="st-ep" href="${h.epHref(h.byCode(b.ep))}">${esc(kit.label(b))}</a>${also.length ? `<ul class="st-also" aria-label="Storylines tied in here">${also.map(x => `<li style="--c:${hue(x.arc)}"><a href="${kit.href(x.arc)}">${esc(x.arc.name)}</a></li>`).join('')}</ul>` : ''}</div></li>`; }).join('')}</ol></div></div>
       <div class="st-wall st-cross"><h2>Crosses paths with</h2><ul>${a.threads.map(t => `<li>${framed(byId.get(t.id), t.why)}</li>`).join('')}</ul></div>
+      <div class="st-places">${h.placeChips(a.beats.map(b => b.ep))}</div>
       <nav class="st-turn" aria-label="More storylines">${framed(prev, '', '<small>Previous storyline</small>')}${framed(next, '', '<small>Next storyline</small>')}</nav>`;
 
     // A board-game trail: along the row, down, and back the other way, with the yarn running through every picture.
