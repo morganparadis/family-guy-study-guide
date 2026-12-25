@@ -31,6 +31,8 @@ const KEEP = 860;    // squares farther than this are thrown away altogether
 const MUST = 130;    // a square this near the car is built at once, so what the car can reach is always solid
 const SLICE = 2;     // milliseconds a frame spent building
 
+const NUM = { griffin: 31, swanson: 33, herbert: 35, quagmire: 29 }; // house numbers from the show's own street map
+
 export const buildTown = ctx => {
   const t0 = performance.now(), { THREE, world, look, solids } = ctx, group = new THREE.Group(); group.name = 'town';
   const k = makeKit(THREE, new Set(['trim'])), atlas = makeAtlas(THREE), p = makeParts(k, atlas), { S } = p, houses = makeHouses(k, p), homes = makeHomes(k, p, houses.bushes), sheet = makeSheet(THREE), figure = makeFigures(k), places = makePlaces(k, p, atlas, sheet, figure);
@@ -81,7 +83,7 @@ export const buildTown = ctx => {
     let s, OU, OV;
     if (plan.att) { s = Math.min(1, (l.w - 4.4) / (plan.gx - b[0]), (l.d - drive.len - 1) / (plan.gz - b[2])); OU = du - plan.gx * s; OV = l.d / 2 - drive.len - .1 - plan.gz * s; }
     else { s = Math.min(1, (hi - lo) / (b[1] - b[0]), (l.d - 3.4) / (b[3] - b[2])); OU = (lo + hi) / 2 - (b[0] + b[1]) / 2 * s; OV = l.d / 2 - Math.min(2 + r() * 1.6, l.d - 1.2 - (b[3] - b[2]) * s) - b[3] * s; }
-    S.P = P; S.r = r; S.win = i % 4; S.num = l.num || 1 + 2 * Math.floor((l.s ?? i * 9) / 9 % 90) + (l.side > 0 ? 1 : 0);
+    S.P = P; S.r = r; S.win = i % 4; S.num = l.num || NUM[l.slug] || 1 + 2 * Math.floor((l.s ?? i * 9) / 9 % 90) + (l.side > 0 ? 1 : 0);
     k.at(0, 0, 0, 0, () => {
       const st = seat(OU + b[0] * s, OU + b[1] * s, OV + b[2] * s, OV + (b[3] - 2) * s, .38);
       k.at(OU, st.y, OV, 0, () => { S.fd = st.fd / s; const end = plan.build();
