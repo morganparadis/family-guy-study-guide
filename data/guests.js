@@ -143,7 +143,7 @@ const GUESTS_RAW = String.raw`
 4|12|Adam Carolla|Death|role|
 4|12|Jenna von Oy|Rory|role|She stands in for Rory in a "Gilmore Girls" spoof.
 4|13|Carrie Fisher|Angela|role|Her first time as Peter's boss at the brewery.
-4|13|Mía Maestro|Loca|role|
+4|13|Mía Maestro|Loka|role|
 4|17|Robert Downey Jr.|Patrick Pewterschmidt|role|He called the show to offer his help because his son was a fan.
 4|17|Bob Barker|Themselves|self|
 4|17|Will Sasso|Todd|role|

@@ -1136,14 +1136,14 @@ const NOTES_RAW = String.raw`
 4|4|R|People|Jimmy Fallon|Peter beats up the comedian for laughing and staring into the camera during his "Saturday Night Live" sketches.
 4|4|R|TV|The Carol Burnett Show|Peter says that the star of this variety show laughed on camera too, but that she had earned it.
 4|4|R|Music|Counting Crows|The band seems to be the musical guest, standing with Peter and the cast as he waves good night.
-4|4|R|People|Chevy Chase|Peter ends his hosting turn by sending good thoughts to "Chevy," presumably meaning this comedian.
+4|4|R|People|Chevy Chase|Peter ends the "Saturday Night Live" visit by sending good thoughts to "Chevy," presumably meaning this comedian.
 4|4|R|TV|Showtime at the Apollo|The variety show starts once the "Saturday Night Live" ending is over, matching the order in which NBC stations used to run them.
 4|4|L|Hidden details|Craig Hoffman is a real name|The character Craig Hoffman shares his name with the man who was supervising producer for the first three seasons.
 4|4|L|Callbacks across seasons|Gene Simmons returns|Gene Simmons had already appeared in "Road to Europe," which revealed his past with Lois.
 4|4|L|Behind the scenes|Meg's singing voice is Tara Strong|Mila Kunis calls herself a terrible singer and asked not to sing in this period, so Tara Strong performed Meg's songs.
 4|4|L|Small facts|Brian first says how he votes|Brian mentions voting Democratic for the first time in this episode.
 4|4|L|Hidden details|Horatio Sanz is the odd one out|Peter wants to meet Horatio Sanz along with John Belushi, Gilda Radner, Chris Farley, and Phil Hartman. Only Sanz was still alive.
-4|4|L|Contradictions and retcons|Jimmy Fallon had not hosted yet|Jimmy Fallon is shown as the "Saturday Night Live" host. When the episode aired, he had not yet come back to the show in that role.
+4|4|L|Contradictions and retcons|Jimmy Fallon had not hosted yet|Jimmy Fallon is back on "Saturday Night Live" here. In real life, he had left the cast in 2004 and had not yet returned as a host.
 4|4|L|Small facts|The real cast that season|"Saturday Night Live" had wrapped its 30th season only weeks earlier. That cast included Tina Fey, Amy Poehler, Seth Meyers, Maya Rudolph, Will Forte, and Horatio Sanz.
 4|4|L|Small facts|Two of its cast joined "The Cleveland Show"|Will Forte and Jason Sudeikis, on "Saturday Night Live" at the time, later had parts in the spinoff. "Once Upon a Tyne in New York" features them as themselves.
 4|4|L|Quahog history|Meet Patty, Esther, and Ruth|The rest of Meg's circle of friends, Patty, Esther, and Ruth, make their debut here.
@@ -1420,7 +1420,7 @@ const NOTES_RAW = String.raw`
 4|14|L|Behind the scenes|The writers bargained with Fox|Writers and network censors traded jokes, such as giving up a body part reference to keep a swear word. The staff missed what they lost but liked the finished episode.
 4|14|L|Behind the scenes|The opening filled a three-minute gap|The episode was three minutes too short, so the opening sequence was added late. Seth MacFarlane is especially proud of it.
 4|14|L|Behind the scenes|The montage was edited from DVDs|Dan Povenmire copied the montage clips from DVDs so nobody had to redraw them. Fox objected to two, even though both had already aired.
-4|14|L|Behind the scenes|DVD release and a festival showing|The episode was shown at the William S. Paley Television Festival. The three-disc DVD set came out in the United States on November 16, 2006, after its release in Europe and Australia.
+4|14|L|Behind the scenes|DVD release and a festival showing|The episode was shown at the William S. Paley Television Festival. The three-disc DVD set came out in the United States on November 14, 2006, after its release in Europe and Australia.
 4|14|L|Behind the scenes|The full cast and extra guests|All of the main cast members take part, with guests Keith Ferguson, Maurice LaMarche, Hunter Gomez, Stacey Scowley, and Wally Wingert. Walter Murphy composed the FCC song, titled "The Freakin' FCC."
 4|14|L|Small facts|What critics of the FCC said|Jim Dyke of the group Television Watch described the episode as a satire of the government reaching further and further into people's homes.
 4|15|R|Music|Heart's on Fire|John Cafferty's song from "Rocky IV" plays while Brian trains.
@@ -1530,7 +1530,7 @@ const NOTES_RAW = String.raw`
 4|18|L|Banned, cut, and changed|Stewie's crucifix line was removed|As Francis hangs a crucifix in the kitchen, Stewie makes a sarcastic remark about how it helps the appetite. Fox and syndicated versions cut it for religious reasons.
 4|18|L|Behind the scenes|Paula Abdul sang her song again|The crew could not separate Paula Abdul's voice from the old recording to remove MC Skat Kat. She came in and sang the song again so that Peter could take his place.
 4|18|L|Behind the scenes|The commentary gave away a death|A cast member on the DVD commentary spoke of the vaudeville duo as though they had died. "Saving Private Brian" had aired only nine days before the discs came out.
-4|18|L|Behind the scenes|Danny Smith is the Francis writer|Danny Smith wrote this episode, and he had written every Francis episode up to then, beginning with "Holy Crap."
+4|18|L|Behind the scenes|Danny Smith is the Francis writer|Danny Smith wrote this episode, and he had also written "Holy Crap," the first story about Francis.
 4|18|L|Banned, cut, and changed|Stewie's New Orleans joke was replaced|Stewie complains about his diaper from inside a quarantine box. The line first mentioned New Orleans, but it was written before Hurricane Katrina, so it was changed to a joke about Brian Dennehy.
 4|18|L|Banned, cut, and changed|Who kept the crucifix line|Cartoon Network, TBS, and the DVDs left in Stewie's crucifix joke, although Fox did not. A joke from Peter about the word "taint" was cut everywhere.
 4|18|L|Banned, cut, and changed|The Fonz could not hang on a cross|The statue in Peter's church was going to show the Fonz on a cross, but broadcast standards refused.
@@ -11932,7 +11932,7 @@ const NOTES_RAW = String.raw`
 4|12|L|Hidden details|The disappearing chin graffiti|Peter, Joe, and Cleveland write a misspelled word on Quagmire's chin after he passes out. It is gone by the time everyone reaches the deck.
 4|12|L|Hidden details|Too many shells in the shotgun|Peter loads four shells into a double-barreled gun and then fires five times at the Portuguese fishermen.
 4|12|L|Small facts|Stewie can say Cool Whip|Stewie pronounces the dessert topping's name normally here. In "Barely Legal," he famously leans on the letter H.
-4|12|L|Small facts|Seamus gives a fishing tip|Peter's catch is so poor that he lets Santos and Pasqual go. Seamus then points him toward Pelican's Reef, which leads straight into the hurricane.
+4|12|L|Small facts|Seamus gives a fishing tip|Peter's catch is so poor that he lets Santos and Pasquel go. Seamus then points him toward Pelican's Reef, which leads straight into the hurricane.
 4|12|L|Behind the scenes|Written by John Viener|John Viener wrote this episode and James Purdum directed it.
 4|12|L|Behind the scenes|Viener's first script|This was the first episode written by John Viener. He followed it with "The Griffin Family History."
 10|13|R|Movies|Tucker: The Man and His Dream|The episode borrows this film's full title, needing only to put "Tom" in front of the matching last name.
@@ -15352,7 +15352,7 @@ const NOTES_RAW = String.raw`
 4|4|L|Behind the scenes|Music people as themselves|Record producer Jimmy Iovine and Gene Simmons of KISS both voice themselves. Simmons also plays a prisoner.
 4|4|L|Behind the scenes|Made third, shown fourth|The production codes put this one before "Blind Ambition," but Fox held it until June 5, 2005. Gene Laufenberg wrote it and Sarah Frost directed.
 4|5|L|Behind the scenes|Three episodes with a longer wait|The three parts of the "Stewie Griffin" movie have codes 05, 06, and 07, just ahead of this episode's 08. This one aired in June 2005, and those did not air until May 2006.
-4|5|L|Behind the scenes|New actors for an old witch show|Mariam Flynn plays Samantha and Jane Carr plays Endora in the "Bewitched" scene. Fred Tatasciore is wrestler Randy Savage.
+4|5|L|Behind the scenes|New actors for an old witch show|Miriam Flynn plays Samantha and Jane Carr plays Endora in the "Bewitched" scene. Fred Tatasciore is wrestler Randy Savage.
 4|5|R|Sports|Annika Sorenstam|Stewie has a rude question for the golf champion when they share a course.
 4|5|R|People|John Edward|The TV psychic's show gets a cutaway.
 4|5|L|Callbacks across seasons|Mike Henry wrote both ends|Mike Henry wrote the end of Cleveland's marriage here. He also wrote "Love, Blactually," in which Cleveland finds new love and Loretta returns.
@@ -15372,7 +15372,7 @@ const NOTES_RAW = String.raw`
 4|9|L|Behind the scenes|Devanney comes back|After this first script, Tom Devanney's next scripts were "Mother Tucker" and "Airport '07."
 4|10|L|Behind the scenes|Callaghan and Frost|Steve Callaghan wrote this one and Sarah Frost directed it. It was the last new episode of summer 2005, and the show returned that September.
 4|10|L|Behind the scenes|Frost and the makeovers|Sarah Frost also directed "Don't Make Me Over," in which Meg is the one who gets a new look.
-4|13|L|Behind the scenes|Loca's voice|Argentine actress Mia Maestro plays Loca, Chris's wife from the village.
+4|13|L|Behind the scenes|Loka's voice|Argentine actress Mía Maestro plays Loka, Chris's wife from the village.
 4|13|R|Movies|Dazed and Confused|The older students' hunt for freshmen to paddle comes from this 1993 film about the last day of school.
 4|13|L|Behind the scenes|Jay Mohr as Joe Pesci|Comedian Jay Mohr has a guest role as actor Joe Pesci.
 4|13|L|Behind the scenes|Nicole Sullivan as Sandy Duncan|Nicole Sullivan voices Sandy Duncan in the cutaway about the actress's eye.

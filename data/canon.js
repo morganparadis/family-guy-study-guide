@@ -25,7 +25,7 @@ Quahog's founder was already married|Griffin Peterson has a wife named Megan bef
 # pewterschmidts|Lois and the Pewterschmidts|Money, secrets, and the relatives that Carter hoped nobody would find.
 Lois and her children are Jewish by birth|A medical file reveals that Barbara was born a Hebrewberg. She hid it so that Carter could belong to his country club.|8x2|lois,barbara,carter
 Barbara did not grow up rich|Her family came from the plain beach town of Weekapaug. She leaves Carter for a while because she misses being an ordinary person.|18x3|barbara,carter
-Lois has a brother her parents erased|Patrick was sent to a mental hospital as a boy, and Lois was never told. She finds out while looking through old family material.|4x17|patrick-pewterschmidt,lois
+Lois has a brother her parents erased|Patrick was sent to a mental hospital as a boy, and Lois was never told. She finds out when an old family photo breaks open.|4x17|patrick-pewterschmidt,lois
 Patrick is the Fat Guy Strangler|Seeing his mother with Jackie Gleason left him with a hatred of large men. He is caught, but he comes back in a later episode.|4x17,10x16|patrick-pewterschmidt,barbara
 Lois's sister Carol marries constantly|Her ninth husband has just walked out when she meets Mayor West, which makes the mayor number ten.|9x15|carol-west,mayor-west,lois
 Peter met Lois as a towel boy|He was working for her rich Aunt Marguerite when he caught her eye. Carter offered him $1 million to go away, and Peter turned it down.|2x14,3x6|peter,lois,carter
