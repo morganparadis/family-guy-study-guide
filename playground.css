@@ -90,3 +90,6 @@ html[data-account=in] header .login{display:inline-flex;align-items:center;gap:8
 /* how many of all the questions you have gotten right */
 .tally{border:4px solid var(--k);background:#fff;padding:20px 24px;margin:28px auto;max-width:1100px}.tally h2{margin:0}.tally-n{margin:6px 0;font-size:22px}.tally-n b{font:400 44px/1 "Lilita One",sans-serif;color:var(--red)}.tally>.bar{height:22px}.tally ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}.tally li{display:grid;grid-template-columns:minmax(130px,190px) 1fr 120px 120px;gap:14px;align-items:center}.tally li .bar{height:14px;margin:0;max-width:none}.tally li .btn{min-height:44px;padding:6px 12px}.tally small{font-size:15px;text-align:right}
 @media(max-width:560px){.tally{padding:16px}.tally li{grid-template-columns:1fr auto;gap:6px 12px}.tally li .bar{grid-column:1/-1;grid-row:2}.tally li small{grid-row:1;grid-column:2}.tally li .btn,.tally li>b{grid-column:1/-1;justify-self:start}}
+/* a character without a picture still gets a card, the way a yearbook does it */
+.no-photo{display:grid!important;place-items:center;container-type:inline-size;background:#e4e4e4!important;color:#333}.no-photo span{font:800 clamp(14px,13cqw,26px)/1.1 "Libre Franklin",Arial,sans-serif;text-align:center}
+@container (max-width:80px){.no-photo span{font-size:0}.no-photo span::after{content:"?";font-size:24px}}

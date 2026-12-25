@@ -13,6 +13,8 @@ const run = D.askedAbout(facts, people); let step; do step = run.next(); while (
 const at = s => Date.parse(s), w = D.weekNow(at('2026-12-28T00:00:00Z'));
 if (D.weekNow(at('2026-12-27T23:59:59Z')) !== w - 1 || D.weekNow(at('2027-01-03T23:59:59Z')) !== w) fail('the week does not turn over on Monday, UTC');
 if (D.weekEnds(at('2026-12-28T00:00:01Z')) !== 7 || D.weekEnds(at('2027-01-03T12:00:00Z')) !== 1) fail('the countdown to Monday is wrong');
+// the score database only takes a character on its own list, so a quiz for anybody else could never be won
+const owned = new Set(read('leaderboard/setup.sql').match(/insert into private\.characters[^']*'([^']+)'/)[1].split(' ')), missing = [...step.value].filter(([s, pool]) => pool.length >= D.WHO_ENOUGH && !owned.has(s)).map(([s]) => s); if (missing.length) fail('not on the list in leaderboard/setup.sql:', missing.join(', '));
 let n = 0; const small = [];
 for (const [slug, pool] of step.value) {
   if (pool.length < D.WHO_ENOUGH) continue; n++; let again = 0; const seen = new Set();
