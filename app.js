@@ -222,22 +222,24 @@ const nextStep = z => { const [level, , range] = z.key.split('/'), up = +level +
 const missedList = z => z.miss.length ? `<div class="card"><h3 style="margin:0">Worth another look</h3><ul class="miss">${z.miss.map(m => { const e = !z.ep && cardEp(z.qs.find(x => x.q === m.q) || m); return `<li>${esc(m.q)}<br><b>${esc(m.a)}</b>${e ? `<br><a href="${epHref(e)}">${e.code}, ${esc(e.title)}</a>` : ''}</li>`; }).join('')}</ul></div>` : '';
 // the settings show before the questions are here, and Start waits for them
 const begin = async () => { const b = $('start'); if (!ready('trivia')) { b.textContent = 'Getting the questions...'; b.disabled = true; try { await need('trivia'); } catch { if (b.isConnected) b.parentElement.innerHTML = SORRY; return; } if (!$('start') || view !== 'trivia') return; } start(); };
-const drawTrivia = () => {
+const drawTrivia = () => { if (facing || store.quiz) drawQuiz(); else drawSetup(); };
+const drawSetup = () => {
+  const el = $('trivia');
+  const best = store.best[setKey()], all = allDone && store.only === 'left' ? doneBox() : '';
+  el.innerHTML = `<h2>Trivia</h2>${all}<div class="opts">
+  <label>Difficulty<select id="t-level">${Object.entries(LEVELS).map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></label>
+  <label>Questions<select id="t-len"><option>10</option><option>20</option><option>40</option></select></label>
+  ${store.level === '5' ? '' : `<label>Answers<select id="t-ans">${Object.entries(ANSWERS).map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></label>`}
+  <label>Seasons<select id="t-range"><option value="">All seasons and show facts</option><option value="1-5">Seasons 1 to 5</option><option value="6-10">Seasons 6 to 10</option><option value="11-24">Season 11 and later</option></select></label>
+  <label>Ask me<select id="t-only"><option value="">Any question</option><option value="left">Only ones I have not gotten right</option></select></label></div>
+  <div class="row"><button class="btn go" id="start">Start quiz</button></div>
+  ${ABOUT[store.level] ? `<p>${ABOUT[store.level]}</p>` : ''}${store.level === '5' || store.answers === 'pick' ? '' : `<p>${store.answers === 'type' ? store.only === 'left' ? 'You type the answers, and small spelling mistakes are fine. A few with long answers still come with choices, so you can get every question right.' : 'No choices to lean on: you type every answer. Small spelling mistakes are fine.' : 'Some questions come with four choices, and some make you type the answer. Stuck on a typed one? Ask for the choices.'}</p>`}
+  <p>${best == null ? 'No score yet at these settings.' : `Your best at these settings: ${best} out of ${store.len}.`}</p>${done.quiz ? PLAY.tallyBox() : '<div id="tally-in"></div>'}${drawBoard()}`;
+  $('t-level').value = store.level; $('t-len').value = store.len; $('t-range').value = store.range; $('t-only').value = store.only || ''; if ($('t-ans')) $('t-ans').value = store.answers;
+};
+const drawQuiz = () => {
   const z = store.quiz, el = $('trivia');
   if (facing) { el.innerHTML = dares().intro(facing); return; }
-  if (!z) {
-    const best = store.best[setKey()], done = allDone && store.only === 'left' ? doneBox() : '';
-    el.innerHTML = `<h2>Trivia</h2>${done}<div class="opts">
-    <label>Difficulty<select id="t-level">${Object.entries(LEVELS).map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></label>
-    <label>Questions<select id="t-len"><option>10</option><option>20</option><option>40</option></select></label>
-    ${store.level === '5' ? '' : `<label>Answers<select id="t-ans">${Object.entries(ANSWERS).map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></label>`}
-    <label>Seasons<select id="t-range"><option value="">All seasons and show facts</option><option value="1-5">Seasons 1 to 5</option><option value="6-10">Seasons 6 to 10</option><option value="11-24">Season 11 and later</option></select></label>
-    <label>Ask me<select id="t-only"><option value="">Any question</option><option value="left">Only ones I have not gotten right</option></select></label></div>
-    <div class="row"><button class="btn go" id="start">Start quiz</button></div>
-    ${ABOUT[store.level] ? `<p>${ABOUT[store.level]}</p>` : ''}${store.level === '5' || store.answers === 'pick' ? '' : `<p>${store.answers === 'type' ? store.only === 'left' ? 'You type the answers, and small spelling mistakes are fine. A few with long answers still come with choices, so you can get every question right.' : 'No choices to lean on: you type every answer. Small spelling mistakes are fine.' : 'Some questions come with four choices, and some make you type the answer. Stuck on a typed one? Ask for the choices.'}</p>`}
-    <p>${best == null ? 'No score yet at these settings.' : `Your best at these settings: ${best} out of ${store.len}.`}</p>${done.quiz ? PLAY.tallyBox() : '<div id="tally-in"></div>'}${drawBoard()}`;
-    $('t-level').value = store.level; $('t-len').value = store.len; $('t-range').value = store.range; $('t-only').value = store.only || ''; if ($('t-ans')) $('t-ans').value = store.answers; return;
-  }
   if (z.i >= z.qs.length && z.ep) {
     const ep = byCode(z.ep);
     el.innerHTML = endBox({ head: `You got ${z.right} out of ${z.qs.length} on "${esc(ep.title)}"`, stamp: endStamp(z), pay: paidFor(z), say: z.miss.length ? endLine(z) : 'You know this one cold.', row: `<button class="btn go" data-epquiz="${z.ep}">Play again</button><a class="btn" href="${epHref(ep)}">Back to the episode</a><button class="lk" id="setup">Main trivia</button>` }) + missedList(z); return;
@@ -377,7 +379,7 @@ const rows = {
 let finder; const search = () => { if (!finder) { finder = makeSearch(() => ({ eps, cuts, allRefs, lore, people, gags, facts, cast, CANON, arcs: ARCS, spots: TOWN.all, names, byCode, stories: STORIES, lists: GUIDES_RAW, tops: topLists(kit), videos: VIDEOS, clips: CLIPS, songs: SONGS.songs, ontv: ONTV.all, guests: guestData(kit).all, games: WG_GAMES.map(g => ({ ...g, art: WG_ART[g.id] })), ties: TIES_RAW.trim().split('\n').map(l => { const [a, b, kind, how] = l.trim().split('|'); return { a, b, kind, how }; }) }), { norm, esc, day, extra: ALSO }); Object.assign(rows, finder.row({ pictured, showPic, pics, epHref, play, tube, songPic: x => songPic(x, x.ep.s + 'x' + x.ep.n, CLIPS, VIDEOS), songKinds: SONG_KINDS, onTvPic: (x, used) => onTvShot(x, pics, used), onTvKinds: ONTV_KINDS })); } return finder; };
 // the full search needs over a megabyte of late files. Until they are here, this one looks through what the front page already has, and needs only search.js
 let quick; const quickSearch = () => { if (!quick) { quick = makeSearch(() => ({ eps, cuts, allRefs, lore, people, gags, facts: [], cast, CANON: { clashes: [], sections: [] }, arcs: [], spots: [], names, byCode, stories: new Map(), lists: '', videos: VIDEOS, clips: CLIPS, songs: [], ontv: [], guests: [], ties: [] }), { norm, esc, day, extra: ALSO }); Object.assign(rows, quick.row({ pictured, showPic, pics, epHref, play, tube })); } return quick; };
-const lookup = q => (ready('search') ? search() : quickSearch()).lookup(q), findAnswer = (q, all) => search().answer(q, all), answerCard = a => search().card(a, { showPic, pics, credit, epHref });
+const lookup = q => search().lookup(q), findAnswer = (q, all) => search().answer(q, all), answerCard = a => search().card(a, { showPic, pics, credit, epHref });
 const wake = () => fgLate('find').then(() => { ready('search') || quickSearch().warm(); return need('search'); }).then(() => search().warm()).catch(() => {}); // the search itself comes before the rest of what it looks through
 $('q').addEventListener('focus', wake); if (document.activeElement === $('q')) setTimeout(wake); // somebody was quicker than this file
 const TABS = { '': 'Everything', cut: 'Cutaways', clip: 'Clips and videos', ref: 'References', ep: 'Episodes', who: 'Characters', song: 'Songs', tv: 'On TV in Quahog', guest: 'Guest stars', game: 'Games', top: 'The Lists', arc: 'Storylines', spot: 'Places', lore: 'Lore', canon: 'Canon', gag: 'Running gags', cast: 'Voice cast', writer: 'Writers', list: 'Watch lists', tie: 'Connections' };
@@ -426,7 +428,7 @@ const drawResults = () => {
     if (!finding) { finding = true; fgLate('find').then(() => { if (!ready('search')) again(); return need('search'); }).then(() => { finding = false; if (el.contains(document.activeElement) || el.querySelector('iframe')) { const b = $('rest'); if (b) b.innerHTML = '<button class="lk" id="all-in">Songs, places, and more are ready. Show them</button>'; } else again(); }, () => { finding = false; if (view === 'explore' && query.trim()) { if ($('rest')) $('rest').textContent = 'Songs, places, and a few more did not load. Check your connection and search again.'; else el.innerHTML = SORRY; } }); }
     if (!fgLate.has('find')) { el.innerHTML = '<h2 role="status">Looking...</h2>'; return; }
   }
-  const all = lookup(query), n = k => all.filter(o => !k || o.kind === k).length; if (tab && !n(tab)) tab = '';
+  const all = full ? lookup(query) : quickSearch().lookup(query), n = k => all.filter(o => !k || o.kind === k).length; if (tab && !n(tab)) tab = '';
   const hit = all.filter(o => !tab || o.kind === tab), said = full && !tab && findAnswer(query, all);
   el.innerHTML = (full ? '' : '<p id="rest" role="status">Still checking songs, places, and more...</p>') + (said ? answerCard(said) : '') + (all.length ? `<h2 data-told="wait">${all.near ? 'Nothing fits that exactly. These come closest' : all.length === 1 ? 'One match' : `${num(all.length)} matches`}${all.near ? '' : ', best first'}</h2>${all.near ? '<p>Or try the most unusual word you remember, like an object, a job, or a celebrity.</p>' : ''}<div class="tabs">${Object.entries(TABS).filter(([k]) => n(k)).map(([k, t]) => `<button data-tab="${k}" aria-pressed="${k === tab}">${t} (${num(n(k))})</button>`).join('')}</div>
   <ul class="list" style="margin-top:20px">${(used => hit.slice(0, shown).map(o => rows[o.kind](o.x, used)).join(''))(new Set())}</ul>${hit.length > shown ? '<button class="btn" id="more">Show more</button>' : ''}`
