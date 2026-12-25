@@ -746,7 +746,7 @@ const GAGS_RAW = String.raw`
 4x26|Peter builds a balcony so Statler and Waldorf can heckle TV shows
 5x1|A flashback to The Muppet Movie shows Kermit being a racist
 5x2|Kermit joins a round table of guests with equally thick voices
-7x11|Patrick Stewart and Rob Lowe say good night like Bert and Ernie
+7x11|Adam West and Rob Lowe share a bedroom like Bert and Ernie
 11x4|Statler and Waldorf have seats at Ford's Theater the night Lincoln is shot
 11x10|Stewie recalls handling human resources for the Muppets, Beaker included
 11x12|In the 1960s, Stewie tells Lois that Sesame Street is a few years off
