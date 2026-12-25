@@ -10476,7 +10476,7 @@ const NOTES_RAW = String.raw`
 3|10|L|Hidden details|Daggermouth is a fake|At the fish's lair, the guys learn it is a machine built by Salty, a fisherman it supposedly killed. Salty pays Peter $50,000 for silence.
 3|10|L|Small facts|A forklift takes Peter for a walk|Unemployment leaves Peter enormously overweight until a trip to the docks, with help from Brian and a forklift, inspires him to slim down and fish.
 3|10|L|Callbacks across seasons|A band named for the fish|A punk band from Vancouver called Daggermouth took its name from the robot fish in this episode.
-3|10|L|Hidden details|Too many udders|In the Tom Green cutaway the cow is drawn with six udders, although real cows have four.
+3|10|L|Hidden details|Too many teats|In the Tom Green cutaway, the cow is drawn with six teats. Real cows usually have four, all on one udder.
 3|10|L|Hidden details|Doors that should not open|Lois and Meg escape from the back seat of a police car, which real squad cars prevent by leaving out the inside rear door handles.
 3|14|R|TV|Dennis Miller Live|Peter is watching this talk show as the episode begins. The parody piles on big words and obscure history, yet the word that stumps Peter is rant.
 3|14|R|Movies|American Beauty|Peter's daydream about the cheerleader Cindi copies this film's fantasy, except that fried chicken bursts out of her top instead of rose petals.
