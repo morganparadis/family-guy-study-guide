@@ -17,6 +17,11 @@ Brian was born on a farm near Austin, Texas|His mother was Biscuit and his fathe
 Brian has a grown son|Dylan is the result of Brian's old relationship with Tracy Flannigan. He arrives as a troubled teenager and leaves as a much calmer one.|6x11|dylan-flannigan,brian
 Peter found Brian washing windshields|Brian was a stray working at a traffic stop when Peter took him home. The flashback comes when Brian is close to being put down.|1x7|brian,peter
 Rupert was Chris's bear first|The bear had a different name, Skippy, when he belonged to Chris. Stewie takes the news as a betrayal.|19x2|rupert,chris,stewie
+Stewie shared the womb with a twin|He had a brother in there named Dave Griffin. Dave did not make it to the family photo.|11x13|stewie
+Meg was carrying a conjoined twin|Nobody knew about it until a date found it and took it off. He kept it as a bookmark.|11x12|meg
+Peter is a sperm donor with a crowd of grown children|He sold his sperm before he married Lois, to pay for lessons in sounding like a modem. Years later, the children all came to the house.|15x20|peter,lois
+A dog named Snuffles lived with the Griffins too|Brian finds an old photo and thinks that it is of him. Stewie says that it is Snuffles, who was hit by a car.|19x2|brian,stewie
+Quahog's founder was already married|Griffin Peterson has a wife named Megan before Lady Redbush gets to town. He ends that marriage with a musket.|7x16|griffin-peterson,lady-redbush
 # pewterschmidts|Lois and the Pewterschmidts|Money, secrets, and the relatives that Carter hoped nobody would find.
 Lois and her children are Jewish by birth|A medical file reveals that Barbara was born a Hebrewberg. She hid it so that Carter could belong to his country club.|8x2|lois,barbara,carter
 Barbara did not grow up rich|Her family came from the plain beach town of Weekapaug. She leaves Carter for a while because she misses being an ordinary person.|18x3|barbara,carter
@@ -30,6 +35,11 @@ Lois has been to prison for stealing|Joe has to arrest his own neighbor after he
 Carter lost his fortune once|Peter's romance novels lead to a lawsuit that ruins Carter, who had paid for them. Barbara leaves and marries Ted Turner, then returns with part of his money.|4x24|carter,barbara,peter
 Barbara divorced Carter over an affair|Peter blurts out the secret he was using for blackmail. She lets Carter move back in, but at the end of that story she refuses to marry him again.|9x3|barbara,carter,peter
 Carter adopted a daughter|He takes in Tatum for good publicity and turns out to love her, to the disgust of Lois, who never got that version of him.|21x15|carter,tatum-orphan,lois
+Barbara almost married somebody else|Carter disappeared during the war, and she came very close to a wedding with another man before he turned up.|9x3|barbara,carter
+Carter had an affair with Lois's nanny|He fired the woman afterward. Lois only finds out on the way to the nanny's funeral, and the nanny was the one who had noticed her as a child.|20x7|lois,carter
+Lois went to a very fancy high school|It was Fancingtons Academy for Insufferable Girls, and the mascot was a woman shouting at a parking attendant.|20x12|lois
+Lois sold ten of her eggs in 1997|A fertility clinic paid her for them. Nobody wanted nine, and the tenth became Boston Stewie.|22x6|lois,boston-stewie
+Carter did not learn Lois's name until she was eight|She complains about it to his face, along with every trip to the zoo that he skipped.|21x15|carter,lois
 # neighbors|Neighbors and friends|Jobs, families, first meetings, and the truth about Joe's legs.
 A drug dealer paralyzed Joe|Joe was working undercover when Bobby Briggs shot him in the legs. The story about fighting the Grinch on a roof was a cover for his shame.|11x5,1x5|joe,bobby-briggs
 Joe met Peter through softball|Peter's team was short a player, and the new neighbor looked perfect until Peter saw the wheelchair. Joe still won the game.|1x5|joe,peter
@@ -44,6 +54,18 @@ Herbert was a prisoner of war|He recognizes Franz as the Nazi who ran the camp w
 Bruce got his name five years after his voice|He appeared behind counters from the first season. An episode in Season 5 is the first to call him Bruce.|1x3,5x16|bruce
 Tom Tucker has a twin brother|Tom made up a brother in an early season. Years later, a real one named Tim turns up, and he reads the news in Washington, D.C.|17x11|tom-tucker
 Joyce Kinney went to school with Lois|She used another name then and was the victim of a prank. She took Diane's chair at Quahog 5 and waited for her moment.|9x9,9x2|joyce-kinney,lois
+Joe got his father back for a while|Bud Swanson hated people with disabilities because he was afraid of becoming disabled himself. He admits it, and the two of them make peace.|14x2|joe,bud-swanson
+Joe never lost his baby teeth|The grown-up ones never came in, so he still has the first set.|18x2|joe
+Ida grew up in Football, Texas|She talks about her childhood there and says that she transitioned when she was 61.|17x13|ida-davis
+Quagmire was a soap opera star in Korea|He played American Johnny on "Winter Summer" while the Navy had him stationed in Busan. People there still know his face.|14x10|quagmire,sujin
+Cleveland has a brother who is a surgeon|His name is Broderick, and he does cosmetic work.|2x17|cleveland
+Seamus's last name is Levine|It is on the same list that gives away Herbert's first name.|11x12|seamus,herbert
+Seamus has a son|His name is Woody, and he has the same wooden arms and legs as his father.|18x9|seamus
+Principal Shepherd's first name is John|It took the show 14 seasons to say it.|16x8|principal-shepherd
+The judge has a name|He sat on that bench for years before anybody used it. He is Dignified Q. Blackman.|16x14|judge-blackman
+Patty has two moms|Meg's friend is being raised by a lesbian couple.|12x4|patty
+Bruce's parents are Candy and Phil Straight|The family finally meets them when Bruce is about to be married.|19x6|bruce
+Joe speaks German|He learned it on a high school exchange. He was stuck there because his parents never bought him a ticket home.|21x16|joe
 # jobs|Jobs|Peter's work history in order, and the career changes that stuck for everybody else.
 Peter started at a toy factory|He was a safety inspector at Happy-Go-Lucky Toys. He is fired in the very first episode for sleeping through his shift.|1x1|peter,jonathan-weed
 Peter was briefly the toy company's president|A tobacco company bought the factory and promoted him so that he would help it in Washington. He gave it up when Stewie got hooked.|3x3|peter,stewie
@@ -57,6 +79,12 @@ Cleveland has had three jobs since he came home|He tried being a therapist, deli
 Brian's great novel sold no copies|"Faster Than the Speed of Love" took years to write. Its total failure is confirmed on the news shortly after it came out.|7x12|brian
 Brian did write one bestseller|"Wish It, Want It, Do It" took a few hours and was meant as a joke. Bill Maher's show took it apart, and so did he.|9x6|brian,stewie
 Joyce Kinney replaced Diane Simmons|Tom needed a new partner after Diane was exposed as a killer. Joyce has been at the desk ever since.|9x2,9x1|joyce-kinney,diane-simmons,tom-tucker
+Preston Lloyd runs the brewery now|Peter's boss is 46, he is married, and he has obsessive-compulsive disorder.|20x8,22x10|preston-lloyd,peter
+Mort used to run a record label|He was a big name in the music business in the 1970s until allergies and olives finished his career.|12x7|mort
+Brian was in the Peace Corps|He mentions it to Chris, and that is where Chris gets the idea to leave the country.|4x13|brian,chris
+Quagmire once tried stand-up comedy|He had longer hair back then.|6x4|quagmire
+Diane used to be Diane Seidelman|She had another last name before she was a news anchor in Quahog.|2x7|diane-simmons
+Quagmire is the only one of the guys with his dream job|He points it out himself. Peter says that the brewery was never his dream.|22x12|quagmire,peter
 # deaths-stuck|Deaths that stuck|They may come back as ghosts, but nobody has undone these.
 Mr. Weed choked on a dinner roll|Brian coughed it up after Peter and Lois squeezed him, and it flew into Mr. Weed's throat. Stewie still remembers him in a later episode.|3x9,6x5|jonathan-weed,brian,peter
 Francis Griffin was crushed by Peter|Peter fell down the stairs on a unicycle at Meg's birthday party and landed on him. Francis has appeared since then only as a ghost or a memory.|5x10,8x2|francis,peter
@@ -73,6 +101,13 @@ Mayor Adam West is dead inside the story too|The town mourns him and renames the
 Meg killed Ernie the Giant Chicken|He told her to give up her father or leave. Producers have said that this one is meant to last, although he has come back from worse.|23x5|giant-chicken,meg,nugget
 Jeffrey was killed by sharks|He jumped into the water after his hat on the family's trip to Bermuda. Bruce is with a new boyfriend, Dennis, in the next season.|23x13,24x2|jeffrey,bruce
 Loretta Brown died in the spinoff|It happened on "The Cleveland Show," not here. Family Guy brings it up in a prank call, when Peter does her voice and tells Cleveland that she faked it to avoid taxes.|12x18|loretta,cleveland
+Paddy Tanniger was run over by a tank|The golf club's caddy manager gets flattened when Peter drives through. The DVD commentary supports the idea that he died.|5x3|paddy-tanniger
+Vern and Johnny were shot by Stewie|He tells the audience that they will not be back. They come back once anyway, with Vern as a ghost and Johnny in Hell.|5x4,6x9|vern-and-johnny,stewie
+Stewie let Dr. Pritchfield die|The school psychologist learned too much about him. When the man had a heart attack, Stewie did not call for help.|16x12|stewie,cecil-pritchfield
+Evelyn died from a hug|Peter squeezed his mother's old friend too hard at the cemetery, and her back broke.|12x12|evelyn,peter
+Jess is in the bushes|She does not survive the marriage, and Brian finishes the story by pouring out her ashes.|17x2|jess-schlotz,brian
+Ivan was finished by his own phone|Meg uses it to post complaints about Russia in his name. Deadly darts come next.|21x20|ivan-hacker,meg
+Mr. Trampledon was trampled|The old teacher leaves his job a week early and walks straight into the football team.|22x11|
 # deaths-undone|Deaths that did not stick|How each one was reversed, using only the show's own explanation.
 Brian was brought back by time travel|He was killed by a car, and the family adopted Vinny. Stewie took a return pad from his own past self and pushed Brian out of the way.|12x6,12x8|brian,stewie,vinny
 James Woods was saved by being famous|He was stabbed at his own mansion. When he turns up in Hollywood, he says that celebrities get medical care good enough to undo death.|9x1,10x13|james-woods,tom-tucker
@@ -98,6 +133,14 @@ Meg carried Bruce's baby|She was the surrogate for Liza, and the egg was not her
 Mort married again|His wedding to Rachel took everybody to New Orleans, ten years after Muriel was killed.|19x14,9x1|mort,muriel-goldman
 Meg married Ivan in Russia|She had come with Brian and Stewie and stayed behind. He only wanted a green card, so she posted complaints about Russia under his name, and that got him killed.|21x19,21x20|meg,ivan-hacker
 Susie Swanson was born after years of pregnancy|Bonnie had been expecting since the first season. The birth finally came in Season 7, and Susie turned one in Season 12.|7x7,12x20|susie-swanson,bonnie,joe
+Peter had a wife before Lois|The actress Sarah Paulson gets part of his paycheck in alimony. Lois finds out while they record a commentary, so this one may be as real as the DVD.|17x16|peter,lois
+Lois says that she married Peter out of spite|Her father never stopped complaining about him, so she went through with it.|23x5|lois,peter,carter
+Lois killed a waitress on her honeymoon|It was a present for Peter, who picked the target after the chef would not make his pizza.|18x12|lois,peter
+Tom Tucker is divorced from Stacy|By the time he dates Peter's mother, he says that it is final.|5x2|tom-tucker,stacy-tucker
+Brian and Jess did get married|She thought that she was dying, and then she was not. They stayed together for one more unhappy episode.|17x1,17x2|brian,jess-schlotz
+Chris was married for one morning in Italy|A car bomb kills his bride while Peter is on the phone trying to warn him.|19x5|chris,peter
+Ernie the Giant Chicken has a wife|Nicole has dinner with him and Peter between two rounds of their fight.|5x16|giant-chicken,nicole-chicken,peter
+Preston Lloyd's wife was attacked by an owl|A barn owl once pushed her down some stairs. That is most of what we know about her.|22x10|preston-lloyd
 # changes|Moves and big changes|The changes that lasted longer than one episode.
 Cleveland left Quahog for Virginia|He moved away for his own series, "The Cleveland Show." The multiverse episode was his last as a regular for almost five years.|8x1|cleveland,cleveland-jr
 Death canceled Cleveland's spinoff|He delivers the news in person. It was a neat way for one show to report on the end of the other.|12x13|death,cleveland
@@ -109,6 +152,10 @@ The high school has a new name|James Woods High became Adam West High after Bria
 Shepherd is still the principal|He was fired for insulting Chris over the loudspeaker and lived with the Griffins. He got the job back, and nobody has permanently replaced him.|18x20,21x18|principal-shepherd,chris
 The Evil Monkey moved out|Chris caught him and learned that the pointing and shaking had been a misunderstanding. He went to live in Jake Tucker's closet.|8x5|evil-monkey,chris,jake-tucker
 Stewie stopped trying to kill Lois|The murder plots faded as the show went on. He buried his weapons in the yard for his friend Hudson, although he dug them up again.|17x3,6x5|stewie,lois
+The high school got its new name from Brian|He started the petition to honor Mayor West.|17x20|brian,mayor-west
+Quahog has a legal dispensary|Mayor Wild West fought against it and lost the vote.|24x1|wild-west
+The town ball club is now called the Jacks|The stadium sold its name, and the team's name went with it.|23x7|
+The high school teams have no name|Until the paperwork clears, they play as the Name Pending Open Administrative Hearing October 4ths.|21x14|principal-shepherd
 # quahog|Quahog itself|How the town began, where it is, and the laws that came and went.
 Quahog has two founding stories|The town tale says that Miles "Chatterbox" Musket was thrown out of his colony for talking and was saved by a magic clam. The other names Griffin Peterson.|2x12,7x16|miles-musket,griffin-peterson
 The psychic's version has a king in it|King Stewart sent him away to steal his bride, Lady Redbush, and he started Quahog in exile. Peter hears this from a psychic as the story of his own past life.|7x16|griffin-peterson,king-stewart,lady-redbush,peter
@@ -118,6 +165,13 @@ Peter's house was once a separate nation|Petoria lasted until its president anne
 The town's beer hero was a thief and killer|Brian finds Pawtucket Pat's diary. The famous recipe was taken from the Narragansett people, whom Pat murdered to hide it.|19x8|pawtucket-pat,brian
 Marijuana was legal in Quahog for a while|Brian won over the town with a song. Carter paid him to help get the law reversed.|7x12|brian,carter,mayor-west
 The town once shut down its whole government|Peter's Tea Party did it with help from a disguised Carter. Within days there was no power or water, so Peter sold everybody on the idea of government again.|10x21|peter,carter
+The full address is 31 Spooner Street, Quahog, RI 00093|It is the first time that the whole thing is written out.|22x6|
+Spooner Street has a homeowners association|Quagmire knows the rules, and he knows who runs the sprinklers on the wrong Tuesday.|20x13|quagmire,brick-baker
+A third of the world's richest chickens live in Quahog|Joe says so. Ernie is one of them, thanks to a family investment in telecommunications.|21x12|giant-chicken,joe
+New Yorkers fill Quahog every fall|They come to see the leaves, and the locals call them leafers.|3x7|
+Nearly every drunk driver in Rhode Island drinks Pawtucket Ale|The number is 99 percent, and the brewery is not proud of it.|23x3|
+Somebody was murdered in the Griffins' house|Peter finds out while the guys are comparing what their homes are worth.|17x10|peter
+Quahog has a rival news station|Channel 6 is still out there, and somebody watches it.|10x6|
 # time-travel|Time travel and the multiverse|The rules the show set for itself, and the trips that left a mark.
 The first time machine was built to skip teething|Stewie's trip undid the whole episode, including the bar in Peter's basement. No one but Stewie knew that it had happened.|1x4|stewie,peter
 The future can be changed|Stewie met his adult self, Stu, who was a lonely clerk. He fixed the one accident that had made Stu so timid.|4x30|stewie
@@ -160,6 +214,23 @@ The dead share a cruise ship|Peter's coma takes him to a boat filled with charac
 A story can be shelved and still happen|Lois's surrogacy episode never aired on Fox. She still mentions it at dinner in the following season.|8x0,9x9|lois
 The library fire came with a loose end|Fans voted for the next mayor after Brian and Quagmire's race, but the show never said who won. It gave the job to a new cowboy instead.|17x20,19x7|brian,quagmire,wild-west
 Injuries and lessons usually reset|Joe got working legs, was rude to everybody, and was back in the chair by the end of the episode. If a change is meant to last, a later episode will mention it.|6x3|joe,bonnie
+# bodies|Bodies and birthdays|Birth dates, missing parts, and other things that Dr. Hartman should have written down.
+Chris was born on February 8|It decides who gets shot when a puppet maker and his own father both claim to be Peter.|9x11|chris,franz-gutentag,peter
+Meg's birthday is March 23|The date comes up in the same story where her family holds her funeral by mistake.|18x18|meg
+Bonnie has turned 46|Brian kisses her on the big day, and she walks out on Joe for a while.|14x16|bonnie
+Lois has turned 43|Peter reads her a birthday poem, and she takes it badly.|11x6|lois,peter
+Diane Simmons was born in 1970|It is on her gravestone. Muriel Goldman's says that she was born two years earlier.|16x17|diane-simmons,muriel-goldman
+One of Peter's kidneys came from Dr. Hartman|Brian offered both of his, and the doctor stepped in with a match.|9x8|peter,hartman,brian
+Meg keeps her own kidney in a jar|A date stole it on Valentine's Day. He gave it back, and it lives in her bedroom.|11x12|meg
+Brian is one percent cat|He takes a genetic test, tries to land on his feet to prove it, and does not.|19x10|brian,quagmire
+Joe was an octopus in a past life|A shark ate his arms, so at least there is a pattern.|7x16|joe
+# before|Before the show began|Old jobs, old flames, and youthful mistakes that came out later.
+Wild West's father is an outlaw|Old West left him, and they meet for a showdown every Father's Day.|21x12|wild-west,old-west
+Peter and Lois were a folk act|They called themselves Handful of Peter, and they get back together for one talent show.|3x11,4x23|peter,lois
+Wild West used to sing with Tom Selleck|They were a country duo called Cold Hard Stash until Selleck got hooked on vitamins.|22x3|wild-west
+Brian had owners before the Griffins|A microchip leads him to the Hendersons, who are richer, smarter, and no fun at all.|19x16|brian,hendersons
+Shepherd had a romance in 1993|It was with Shellie Barnes, and it did not last.|23x2|principal-shepherd,shellie-barnes
+Carter won a television network at cards|He took CNN from Ted Turner in a poker game.|3x13|carter
 `;
 // Where the show contradicts itself: title|what it said first|episode|what it said later|episode|other versions as "text @ episode" split by ;;|where it stands|kind|characters
 const CONFLICTS_RAW = String.raw`
@@ -233,6 +304,42 @@ Is Rupert still the same bear?|Brian tears Rupert to pieces, and Stewie takes th
 Did Connie D'Amico's father die?|Both of Connie's parents are home when Peter picks her up for a dance.|2x14|Connie tells the Griffins that her father died when she was small.|7x13||It never settled. The show has not gone back to her family.|mistake|connie-damico,peter
 Was Connie D'Amico expelled?|Lois gets Connie expelled, and Connie fakes her own death to get even.|18x10|Connie is on a class trip as if she had never left.|23x2||She is back in school. The show skips the explanation.|reset|connie-damico,lois
 Is Pawtucket Pat a jolly brewer?|Pawtucket Pat is a cheerful owner who gives tours of his magical brewery.|2x20|Pawtucket Pat is a town hero with a statue, and it comes out that he killed Native people for his beer recipe.|19x8|He has already sold the brewery by the time Peter works there @ 4x13|There seem to be two men with the same name. The show never says how they are connected.|retcon|pawtucket-pat,peter,brian
+Can Stewie undo his own diaper?|He takes it off without any help.|7x4|Locked in a bank vault, he says that he cannot get it open.|8x17||Whether he can seems to depend on how much Brian will suffer.|mistake|stewie,brian
+Can Lois fight?|Lois and Bonnie take the same Tae Jitsu class.|3x7|Lois knocks out a boxer, and Bonnie is amazed that she knows how to fight.|9x5||Lois can absolutely fight. Bonnie just forgot where she learned it.|mistake|lois,bonnie
+How much of CNN does Carter own?|Carter wins the whole network from Ted Turner at poker.|3x13|Barbara boasts that her divorce from Ted Turner gets Carter half of it.|4x24||The show forgot the poker game. He should have had all of it already.|mistake|carter,barbara
+Has Brian ever been published?|A big publisher, Penguin, puts out his self-help book, and it sells.|9x6|Quagmire makes fun of him for publishing his own work.|18x2|Stewie makes the same joke @ 23x17|He really had a publisher once. Nobody in Quahog plans to admit it.|mistake|brian,quagmire,stewie
+Did the Petercopter only fly once?|Peter leaves a scene in his homemade helicopter.|4x5|Peter clears out the garage and says that it worked a single time.|20x16|The prop crew says that it was borrowed for the raid on Osama bin Laden @ 15x4|It flew more than once. Peter is not a careful record keeper.|mistake|peter
+Does Brian know that Stewie plays guitar?|Stewie writes a song for Susie and plays it, with Brian right there.|7x7|Brian is surprised to find out that Stewie knows the guitar.|22x5||He knew, and he forgot. Stewie also led a whole band in season 15.|mistake|brian,stewie
+Has Cleveland ever seen a horse?|Peter tries to drive around his stubborn racehorse, 'Til Death, and the car shoots into Cleveland's house.|7x8|Cleveland says that he has never seen a horse.|20x19||He has met at least one, and it cost him a bathroom wall.|mistake|cleveland,peter
+Has Peter been to Atlantic City?|He goes there with Quagmire and Joe to track down the man who shot Joe.|11x5|He tells the guys that he has never been.|20x20||He has been, and two of the people he tells were with him.|mistake|peter,joe,quagmire
+Has Peter ever run a business?|He buys a fishing boat and works for himself.|3x10|Lois says that he has never owned a business.|8x9|He runs his own television station @ 4x14|He had owned at least two. Neither went well enough to remember.|mistake|peter,lois
+Has Brian ever killed anyone?|He hits another dog with his car and tries to hide it.|8x8|He says that he has never killed anyone.|10x20|He kills a baby squirrel @ 19x3;;He kills a shelter kitten @ 24x12|He has, more than once. He only remembers when it helps him look good.|mistake|brian
+Has the family held an intervention?|Peter takes Brian to rehab after the family steps in about cocaine.|3x1|Lois says that the house has never hosted an intervention.|23x17|Peter does not know what one is, although he has been at two @ 10x3|There have been several. Forgetting them may be part of the problem.|mistake|lois,peter,brian
+Has Stewie ever been pregnant?|He makes himself pregnant with Brian's puppies and gives birth to a whole litter.|13x12|He is sure that he is pregnant, and nobody brings up the last time.|20x19||The second one was only in his head. The first one was real, and the show acts as if it never happened.|reset|stewie,brian
+Is Shepherd still married?|He talks about a divorce.|15x18|He and his wife seem to be together.|16x8|Meg says that he is already divorced, and he explains that this is another one @ 21x14|By season 21 he has an answer that covers everything: there were two wives.|changed|principal-shepherd,meg
+Where does Herbert live?|His house is somewhere farther along Spooner Street.|8x3|His house is right beside Joe's, at number 35.|17x8||The newer address has a number on it, so it is the better bet.|mistake|herbert,joe
+What happened to Angela?|Peter gives a eulogy and says that she went swimming too soon after a meal.|17x9|Peter looks around a meeting and wonders where she is.|23x0b|She turns up among the glowing ghosts @ 17x15|She is dead. Peter lost track.|joke|angela,peter
+Are Ernie and Nicole still together?|Nicole is his ex-wife. She has walked out on him.|19x10|They are a couple again, with a grown son.|23x5||They were back together by season 23. No reason was given.|reset|giant-chicken,nicole-chicken,nugget
+Has Peter met Tom Brady?|Peter joins the Patriots and shares a locker room with him.|4x20|Tom Brady hires Meg, and nobody mentions that he and Peter have a history.|24x4||They were teammates for a few minutes. Brady might be happier leaving it there.|mistake|peter,meg
+Does Lois approve of vaping?|She tells Chris that it makes him look ridiculous.|17x2|She cannot wait to try it herself with her new neighbors.|19x17||Cool neighbors change a lot of minds.|changed|lois,chris
+How did Ida's surgery go?|She explains that the doctors reshaped what was there.|8x18|She says that what they removed was saved in a freezer.|16x19||The second story sets up a joke, and the first one is closer to how it works.|joke|ida-davis
+Has Peter ever played bingo?|He plays with the residents at a retirement home.|10x9|He says that bingo is brand new to him.|14x20||He has played. It did not leave a mark.|mistake|peter
+Has Brian played tennis?|He is on the court in season 1.|1x7|He says that he has never tried the game.|14x13||He had tried it. After the way the tournament goes, he may wish that he had not.|mistake|brian,stewie
+Does Chris like feet?|They put him off.|2x21|He is a fan of them.|13x9||People change, and so did this.|changed|chris
+Was Mayor West only pretending?|He loads a cat into a crossbow, and he seems to mean it.|5x6|In therapy, he agrees that the odd behavior is a cover for something much worse. Then he leaves with ducks on his feet.|13x13||Even his confession is hard to trust.|joke|mayor-west,cleveland
+Has Stewie ever had a drink?|He gets some in the same story as Peter's basement bar.|1x4|Locked in a vault, he says that he has never tried it.|8x17||He has. He was one, so he may not remember.|mistake|stewie
+Has Stewie had a nightmare before?|He has a bad dream about being taken by Santa.|3x16|He says that he is having his first nightmare ever.|14x15||The Santa dream came first. He would rather not talk about it.|mistake|stewie
+Does Peter like Canada?|He cannot stand the place.|1x6|He says that he has always hoped to visit.|11x17||He came around in time to get lost there for two months.|changed|peter
+Does Connie D'Amico wear makeup?|She says that she never uses it.|7x13|She is powdering her face.|9x13||She does. She was fibbing the first time.|mistake|connie-damico
+Does Brian sweat?|He says that he has no sweat glands.|1x5|He drips with sweat in a blackout.|5x3|He sweats at boot camp in the very next episode @ 5x4|He sweats when it helps the joke.|mistake|brian
+Would James Woods work with David Spade?|He swears that he never will.|6x9|He hosts an episode that has Spade playing Peter.|15x4||A job is a job.|joke|james-woods,peter
+Can Meg cook?|She takes over the house, and the family loves her food.|9x13|A list of skills is tested, and cooking is crossed off with all the others.|13x1||She could cook in season 9. The test in Springfield was not fair to her.|mistake|meg
+Is Meg too young to get married?|Peter rushes her to the altar as fast as he can.|6x7|She is 18, and he thinks that it is far too young.|19x6||He changed his mind, and he did not mention the first time.|changed|peter,meg
+Does Lois like The Godfather?|She names it as a movie that she loves.|4x27|She says that she stays away from mob movies.|19x5||Living with Peter's version of it could put anybody off.|mistake|lois
+Does Peter have a crush on Barbara?|He admits that he has wanted to sleep with his mother-in-law.|5x13|He does not find her attractive at all.|9x3||He changed his mind. Lois is probably glad.|changed|peter,barbara,lois
+Has anyone ever mentioned Meg's drums?|A drum solo plays at her very first birthday party.|1x3|The show says that her drumming has never come up before.|20x17||It came up once, in the show's third episode.|joke|meg
+Has Peter been to a gay wedding?|He is a guest when Brian's cousin Jasper gets married.|4x25|He thinks that gay couples are not allowed to marry.|6x10||He was there. He may have been watching the buffet.|mistake|peter,jasper,ricardo
+What does Peter think of President Obama?|He is horrified by the election.|7x12|He lovingly saves the president's portrait.|17x11||Working for the next one changed his mind.|changed|peter
 `;
 const CANON_KIND = { retcon: 'Rewritten', reset: 'Undone', changed: 'Changed for good', joke: 'On purpose', mistake: 'Slip-up' };
 const readCanon = byCode => {
