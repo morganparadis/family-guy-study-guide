@@ -43,6 +43,7 @@ export const makeMap = (ctx, esc) => {
     for (const p of order) { if (!hits.includes(p)) continue; const on = p.slug === sel, size = on ? 18 : small ? 13 : 15; g.font = `${size}px ${FONT}`; const w = g.measureText(p.name).width, x = p.sx, y = p.sy;
       const spot = [[x - w / 2, y + 11], [x - w / 2, y - 12 - size], [x + 12, y - size / 2], [x - 12 - w, y - size / 2]].map(q => [q[0] - 2, q[1], q[0] + w + 2, q[1] + size]).find(b => b[0] > 2 && b[2] < cw - 2 && b[1] > 2 && b[3] < ch - 2 && free(b)) || (on ? [x - w / 2, y + 11, x + w / 2, y + 11 + size] : null); if (!spot) continue; taken.push(spot);
       g.textAlign = 'left'; g.textBaseline = 'top'; g.lineJoin = 'round'; g.lineWidth = 5; g.strokeStyle = on ? '#111' : '#fff'; g.strokeText(p.name, spot[0] + 2, spot[1] + 1); g.fillStyle = on ? '#ffd60a' : '#111'; g.fillText(p.name, spot[0] + 2, spot[1] + 1); }
+    for (const f of ctx.friends?.dots?.() || []) { const [x, y] = at(f.x + O.x, f.z + O.z); g.beginPath(); g.arc(x, y, 8, 0, 6.2832); g.lineWidth = 5; g.strokeStyle = '#111'; g.stroke(); g.fillStyle = f.color; g.fill(); g.font = `15px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'top'; g.lineJoin = 'round'; g.strokeText(f.name, x, y + 12); g.fillText(f.name, x, y + 12); }
     // you: the same red arrow as on the round map
     g.save(); g.translate(mx, my); g.rotate(Math.PI - (ctx.car.state.heading || 0)); g.beginPath(); g.moveTo(0, -16); g.lineTo(11, 11); g.lineTo(0, 5); g.lineTo(-11, 11); g.closePath(); g.lineJoin = 'round'; g.lineWidth = 7; g.strokeStyle = '#111'; g.stroke(); g.lineWidth = 3; g.strokeStyle = '#fff'; g.stroke(); g.fillStyle = '#d2161e'; g.fill(); g.restore();
   };
@@ -79,5 +80,5 @@ export const makeMap = (ctx, esc) => {
   const update = dt => { const goal = play.goal; if (!goal) return; if (play.busy) { play.goal = null; play.pins.delete('map-goal'); return; } // a mission takes over the yellow line
     const s = ctx.car.state; if (Math.hypot(s.x - goal.x, s.z - goal.z) < 24) { ctx.look.hud.message('You made it: ' + goal.name, 3000); stop(); return; }
     if ((clock -= dt) <= 0) { clock = 1.5; play.route = routeTo(goal.x, goal.z); } };
-  return { screen, update, go, stop, places };
+  return { screen, update, go, stop, places, repaint: soon };
 };
