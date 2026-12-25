@@ -154,22 +154,22 @@ app.js opens a page only when its files are here (see route), so a page's script
 But code that runs on other pages must not touch them: name that page here too, or check with fgLate.has('story') first.
 Everything here is also fetched ahead of time once the front page is quiet, so opening a page does not wait for the network. -->
 <script type="text/plain" data-late="quiz" src="data/facts.js?v=148ed5a9c2"></script>
-<script type="text/plain" data-late="quiz" src="data/hard.js?v=797a2f25bd"></script>
-<script type="text/plain" data-late="quiz" src="data/quiz-episodes.js?v=86d59fb2be"></script>
-<script type="text/plain" data-late="quiz" src="data/quiz-cutaways.js?v=b62cea10f0"></script>
-<script type="text/plain" data-late="quiz" src="data/quiz-people.js?v=da375ca9f1"></script>
-<script type="text/plain" data-late="quiz" src="data/quiz-lore.js?v=b94b29c410"></script>
-<script type="text/plain" data-late="ep refs catalog lore search play/course play/sort" src="data/notes.js?v=f9a4734a8d"></script>
-<script type="text/plain" data-late="map search" src="data/ties.js?v=c1ffef4e47"></script>
+<script type="text/plain" data-late="quiz" src="data/hard.js?v=cca69890fa"></script>
+<script type="text/plain" data-late="quiz" src="data/quiz-episodes.js?v=86e81757dc"></script>
+<script type="text/plain" data-late="quiz" src="data/quiz-cutaways.js?v=f3be78a89d"></script>
+<script type="text/plain" data-late="quiz" src="data/quiz-people.js?v=85a5156bbe"></script>
+<script type="text/plain" data-late="quiz" src="data/quiz-lore.js?v=569f3cdf8d"></script>
+<script type="text/plain" data-late="ep refs catalog lore search play/course play/sort" src="data/notes.js?v=9079e0a66c"></script>
+<script type="text/plain" data-late="map search" src="data/ties.js?v=da68834633"></script>
 <script type="text/plain" data-late="quiz town ep who story gags search" src="data/places.js?v=199b993ebb"></script>
 <script type="text/plain" data-late="town ep who story gags search play/sort" src="data/spots.js?v=4a51837669"></script>
 <script type="text/plain" data-late="town ep who search" src="city.js?v=e93c3dc3f2"></script>
 <script type="text/plain" data-late="town ep who story gags search" src="town.js?v=4c9ee371b0"></script>
-<script type="text/plain" data-late="town ep who search" src="town-map.js?v=f3463fdedf"></script>
+<script type="text/plain" data-late="town ep who search" src="town-map.js?v=22df01d5c1"></script>
 <script type="text/plain" data-late="map" src="people-map.js?v=3c9c644770"></script>
 <script type="text/plain" data-late="quiz" src="why.js?v=3bdb988325"></script>
-<script type="text/plain" data-late="home canon ep who search play/sort" src="data/canon.js?v=e5d2e6a977"></script>
-<script type="text/plain" data-late="home story who ep town search play" src="data/arcs.js?v=237b87e979"></script>
+<script type="text/plain" data-late="home canon ep who search play/sort" src="data/canon.js?v=24f7a5eb52"></script>
+<script type="text/plain" data-late="home story who ep town search play" src="data/arcs.js?v=a70a4796bf"></script>
 <script type="text/plain" data-late="story ep" src="story.js?v=15a6bb6fb3"></script>
 <script type="text/plain" data-late="fake" src="data/fakes.js?v=13329f1d95"></script>
 <script type="text/plain" data-late="fake" src="fake.js?v=7f4718e7a9"></script>
@@ -179,7 +179,7 @@ Everything here is also fetched ahead of time once the front page is quiet, so o
 <script type="text/plain" data-late="search play/sort" src="data/guides.js?v=722431f397"></script>
 <script type="text/plain" data-late="ep guests search play/casting play/tunes" src="data/guests.js?v=a264a4ca5f"></script>
 <script type="text/plain" data-late="ep guests search play/casting play/tunes" src="guests.js?v=d13c166f53"></script>
-<script type="text/plain" data-late="ep songs song search play/casting play/tunes" src="data/songs.js?v=f30a94cfc7"></script>
+<script type="text/plain" data-late="ep songs song search play/casting play/tunes" src="data/songs.js?v=a97e2637b9"></script>
 <script type="text/plain" data-late="ep songs song search play/casting play/tunes" src="songs.js?v=dc1827ee26"></script>
 <script type="text/plain" data-late="ep play/plot search" src="data/stories-1.js?v=b56c6e6f59"></script>
 <script type="text/plain" data-late="ep play/plot search" src="data/stories-2.js?v=93fbc8df6e"></script>
@@ -193,7 +193,7 @@ Everything here is also fetched ahead of time once the front page is quiet, so o
 <script type="text/plain" data-late="play/clues play/lie" src="data/clues.js?v=155ecfd8b7"></script>
 <script type="text/plain" data-late="play/clues play/lie" src="spotit.js?v=2ae75bdae2"></script>
 <script type="text/plain" data-late="play search" src="whogame.js?v=58a9a45b1f"></script>
-<script type="text/plain" data-late="search" src="search.js?v=42bbbabf2a"></script>
+<script type="text/plain" data-late="search" src="search.js?v=e97f503e43"></script>
 <script>
 fgLate = (() => {
   const tags = page => [...document.querySelectorAll('[data-late]')].filter(t => t.dataset.late.split(' ').some(w => w === page || w === page.split('/')[0]));
@@ -215,15 +215,15 @@ if (document.getElementById('v-explore').hidden) fgLate.fetch(location.hash.slic
 <script src="data/episodes.js?v=5e264b7b4a"></script>
 <script src="data/references.js?v=e5682ac71e"></script>
 <script src="data/cast.js?v=1a51d46dc7"></script>
-<script src="data/gags.js?v=31fa954d8e"></script>
+<script src="data/gags.js?v=c567ea6fb8"></script>
 <script src="data/stills.js?v=9f60c15a40"></script>
 <script src="data/videos.js?v=fbc74cd34b"></script>
 <script src="data/frames.js?v=b59d4ce3b4"></script>
 <script src="data/clips.js?v=7532428a9f"></script>
 <script src="data/summaries.js?v=cc285bde29"></script>
-<script src="data/characters.js?v=5b5546d297"></script>
-<script src="data/lore.js?v=8b7e4be14d"></script>
-<script src="data/cutaways.js?v=7775828ed4"></script>
+<script src="data/characters.js?v=6707dae610"></script>
+<script src="data/lore.js?v=0f021457c6"></script>
+<script src="data/cutaways.js?v=f23483a173"></script>
 <script src="art.js?v=7c12cb714d"></script>
 <script src="data/refpics.js?v=9c3f75cc67"></script>
 <script src="canon.js?v=58e60ad6c6"></script>

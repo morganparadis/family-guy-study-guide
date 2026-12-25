@@ -259,7 +259,7 @@ const drawTown = (() => {
       out.querySelectorAll('[data-n]').forEach(b => b.toggleAttribute('aria-current', +b.dataset.n === n)); app.run(pane.querySelector('.vid'));
     };
     root.querySelector('.body').onclick = e => {
-      const b = e.target.closest('[data-n]'), t = e.target.closest('[data-room]'), v = e.target.closest('[data-video]');
+      const b = e.target.closest('.tm-thumbs [data-n]'), t = e.target.closest('[data-room]'), v = e.target.closest('[data-video]');
       if (v) { const [id, say, , at = 0] = x.videos[v.dataset.video]; out.querySelector('.tm-play video')?.pause(); v.outerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&start=${at}" title="${app.esc(say)}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`; }
       if (b) { watch(+b.dataset.n); const v = out.querySelector('.tm-play'); if (v.getBoundingClientRect().top < 0) v.scrollIntoView({ block: 'start' }); }
       if (t) { show(x.rooms.find(m => id(m) === t.dataset.room)); history.replaceState(null, '', `#town/${slug}/${t.dataset.room}`); }

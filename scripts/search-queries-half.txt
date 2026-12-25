@@ -1,0 +1,258 @@
+# A third set: how fans half-remember things. All but three searches were written before looking at the data; the expected answers were set afterward, and the search was then tuned on this set. Same format as search-queries.txt.
+# vague cutaways
+peter falls down stairs holding knee | gag Peter hurts his knee / =trips.*(knee|hiss)
+peter trying to pick up a dead frog with a box | ~6x12 [Ff]rog
+peter fights a chicken over a coupon | gag Giant chicken fights / ep 2x3 / =[Cc]hicken.*coupon
+conway twitty randomly plays for minutes | who conway-twitty / gag Conway Twitty / =Conway Twitty
+stewie beats up brian for money | ep 4x20 / clip Where's my money, man?
+stewie keeps saying mom mommy mama | ep 5x1 / =calling.*Lois|"Mom"|Mommy
+kool aid man bursts into a courtroom | who kool-aid-man / gag Kool-Aid Man / =Kool-Aid.*(court|trial|wall)
+peter drives into a tree in a helicopter | gag Peter's bad vehicles / gag Helicopters / =Petercopter
+peter throws up with chris and stewie drinking ipecac | ep 4x8 / =ipecac
+the evil monkey pointing from the closet | who evil-monkey / gag Evil Monkey / =Evil Monkey.*closet
+greased up guy runs away from everybody | who greased-up-deaf-guy / gag Greased-Up Deaf Guy / =Greased
+peter rides a mechanical bull | =mechanical bull
+brian and stewie the vaudeville guys playing piano when someone dies | who vern-and-johnny / gag Vern and Johnny
+opie the coworker mumbles | who opie / gag Opie
+peter as a bird with a surfin bird record smashed | ep 7x2 / song Surfin' Bird / gag Surfin' Bird
+ostrich laughing | =[Oo]strich
+a horse at the racetrack falls into the crowd | ep 7x8 / gag Horses
+peter in the taken phone call | =[Pp]hone call.*Taken|Taken.*(phone|call)
+the dog gets hit by a car and nobody helps him brian injured dog on road | ep 8x8
+cookie monster in rehab | cut Cookie Monster in rehab
+prom night dumpster baby | song Prom Night Dumpster Baby / cut Prom Night Dumpster Baby
+the count from sesame street killed somebody bert and ernie | cut Homicide: Life on Sesame Street
+peter plays the piano drunk and sober | ep 2x20
+peter has his own theme music following him | ~3x21 [Tt]heme music
+darth vader works as a meter maid | cut Darth Vader, meter maid
+jesus does card magic tricks | =Jesus.*magic trick / ep 4x28
+god lights a womans cigarette in a bar | who god / =God.*cigarette|cigarette.*God / ep 4x3
+osama bin laden bloopers | ~4x14 [Bb]in Laden
+hitler has a talk show | ep 2x6 / =Hitler.{0,40}talk show / cut If Hitler were still alive
+helen keller plays | =Helen Keller
+scooby doo murder | cut Scooby-Doo Murder Files / gag Scooby-Doo
+road runner and coyote windshield | cut Road Runner gets run over / ref Road Runner
+the time peter was an exorcist demon | ~3x14 [Ee]xorcis / ep 3x14
+winnie the pooh honey | =Winnie.the.Pooh
+peter in the a-ha take on me video | =Take On Me
+stewie dances with gene kelly mouse | song The dance with Gene Kelly / ref Gene Kelly
+hulk | ref Hulk / gag The Hulk
+snow white seven dwarfs | ref Snow White and the Seven Dwarfs
+charlie brown snoopy | gag Peanuts / =(Charlie Brown|Snoopy)
+# bad spelling
+quaghog | =^ ?.{0,40}Quahog / ep 4x1
+griffen family tree | who griffin-ancestors / ep 4x27 / ep 3x14
+steweys timemachine | =[Tt]ime machine
+joe swansen police | who joe
+bonny and joe swanson baby suzie | =Susie
+mort goldmen | who mort
+jasper brians cousin | who jasper
+rupurt | =Rupert
+dr hartmin | =Hartman
+carter putershmit | who carter / gag Carter Pewterschmidt
+babs pewtersmith | who barbara / gag Babs Pewterschmidt
+jillian russel | =Jillian
+tricia takanowa | =(Tricia|Trisha) Takanawa
+adam wezt | =Adam West
+conswayla | =Consuela
+james wods | =James Woods
+patoria | =Petoria
+pawtuket patriot ale | spot brewery / =Pawtucket (Patriot|Brewery)
+tomik and belgarion | =(Tomik|Bellgarde)
+giggitty goo | =[Gg]iggity,? goo|catchphrase / who quagmire / gag Giggity / gag "Giggity"
+ollie willams its gon rain | who ollie-williams / gag Ollie Williams
+bruce the preformance artist | who bruce / gag Bruce
+vanilopy cleveland jr | =Cleveland (Brown )?Jr
+simpons crossover | ep 13x1
+# a few words of a quote
+victory is mine | cut Victory shall be mine! / song Victory shall be mine
+damn you vile woman | who stewie / =Stewie.*(vile|catchphrase)
+shut up meg | =[Ss]hut up,? Meg
+this is worse than the time | cut Worse things than this
+what the deuce | lore Where "What the deuce?" came from
+its gon rain | who ollie-williams / gag Ollie Williams
+its a trap | ep 9x18 / ref It's a Trap!
+it insists upon itself | =(Godfather|insists)
+nobody messes with adam we | who mayor-west / gag Mayor West / =Adam We\b
+no no we need more lemon pledge | who consuela / gag Consuela
+wheres my money man | clip Where's my money, man? / ep 4x20
+everybody gets one spiderman | ref Spider-Man / gag Spider-Man
+who else but quagmire | song He's Quagmire
+popsicles in the basement freezer | who herbert / gag Herbert
+oh no thats not good diabetes wilford brimley | ref Wilford Brimley / =Brimley
+black guy cleveland falls out of bath thats nasty | gag Cleveland's bathtub
+you know what really grinds my gears | clip Here's what really grinds my gears... / ep 4x28 / =grinds (my|Peter's) gears
+back to you tom thanks diane | who diane-simmons / gag Diane Simmons / who tom-tucker
+bird is the word everybody knows | song Surfin' Bird / gag Surfin' Bird / ref Surfin' Bird / ep 7x2
+butt scratcher | =[Bb]utt.?[Ss]cratcher
+# a celebrity and what they do
+meryl streep wins everything | =Streep
+adam west throws cats or fights the ocean | who mayor-west / gag Mayor West / cast Adam West / =West.*(ocean|cats?\b)
+david bowie voice in space | =Bowie
+liam neeson fights peter over an accent | =Neeson
+gene simmons dated lois | =(Gene Simmons|KISS|\bKiss\b)
+lois knew kiss in high school | ~3x20 (KISS|Gene Simmons)
+bill clinton sleeps with lois | ep 5x13
+fonzie church | =Fonz
+kathy griffin | =Kathy Griffin
+ryan reynolds moves in across the street | =Ryan Reynolds
+bryan cranston | =Cranston
+tom cruise couch | =Tom Cruise
+mel gibson passion of christ sequel | =Mel Gibson
+anne hathaway | =Hathaway
+christopher walken | =Walken
+kevin bacon | =Kevin Bacon
+seth rogen gene | =Rogen
+will smith clean rap | =Will Smith
+alec baldwin | =Baldwin
+matthew mcconaughey annoying surfer | ref Matthew McConaughey
+george bush in a treehouse | =Bush
+stephen hawking wheelchair | =Hawking
+al gore | ref Al Gore
+walt disney frozen | cut Unfreezing Walt Disney
+dick van dyke chimney | =Mary Poppins|Dick Van Dyke
+elton john piano | ref Elton John / song The Elton John story
+madonna | =Madonna
+bon jovi | =Bon Jovi
+hugh laurie house | guest Hugh Laurie / ref House / ref Hugh Laurie / ep 8x9
+jackie chan or bruce lee | ref Jackie Chan / ref Bruce Lee
+britney spears | =Britney
+sean penn | =Sean Penn
+cate blanchett peter and lois | guest Cate Blanchett / cast Cate Blanchett / =Cate Blanchett
+carrie fisher boss brewery | =Carrie Fisher
+# minor characters by looks
+the old man with a walker who likes chris | who herbert / gag Herbert
+guy with mustache weatherman black yells | who ollie-williams / gag Ollie Williams
+pharmacist with glasses jewish neighbor | who mort
+the weird kid with glasses who loves meg | who neil-goldman
+hispanic cleaning lady with gloves | who consuela / gag Consuela
+peters fat mother red hair smokes | who thelma
+the irish guy with wooden arms and legs | who seamus / gag Seamus / canon What happened to Seamus's arms and legs?
+the sailor made of wood | who seamus / gag Seamus / cut Making Seamus
+the asian reporter lady | who tricia-takanawa / gag Tricia Takanawa
+guy with cleft chin and deep voice cop in wheelchair | who joe
+one armed one legged pirate at dock | who seamus / gag Seamus
+blonde news anchor who got killed by stewie | who diane-simmons / gag Diane Simmons / ep 9x1
+tom tuckers son with upside down face | =Jake Tucker
+bald boy with a big forehead twin in the lab stewie half brother | who bertram / arc Stewie's tiny enemies
+the lady with a deep voice who married bruce jeffrey | who jeffrey / who bruce / ep 19x6
+death grim reaper with his mother | who death
+the popular mean blonde girl at school | who connie-damico / gag Connie D'Amico
+quagmires old bald cat | gag Quagmire's cats / =Quagmire's cats? / who james-the-cat
+brians dumb blonde girlfriend | =Jillian Russell / who jillian
+the skinny redhead brother of cleveland or lois patrick | who patrick-pewterschmidt / ep 4x17
+chicken with bandages big yellow | who giant-chicken / gag Giant chicken fights
+the shy bartender at the clam who dies | who horace / gag Horace / ep 11x19
+the mean boss lady at the brewery | who angela / gag Angela
+stewies ugly blonde girl friend at daycare olivia | who olivia-fuller
+the really old lady who lived to a hundred on tv pearl | who pearl-burton / ep 3x17
+peters boss who chokes on a baby toy | who jonathan-weed / ep 3x9
+the deaf lady who works with peter | who stella
+the millionaire father in law who hates peter | who carter
+# places
+the bar where the guys drink | spot clam
+quahog mall | spot mall
+the brewery where peter works | spot brewery
+lois parents big mansion | spot mansion
+chris and megs school | spot school
+mort's drug store | spot pharmacy
+rhode island town based on | =(based on|modeled|inspired).*(Cranston|Rhode Island|Providence)|(Cranston|Providence).*(based on|modeled|inspired|skyline)
+channel five news station | spot news
+the church with the priest | spot church
+cleveland's deli | =(deli|Deli)
+the town of stoolbend | =Stoolbend
+world war 2 poland | ep 7x3 / ref Invasion of Poland
+the zoo | spot zoo / spot newport-zoo
+quahog city hall statue | spot cityhall
+the retirement home | =([Rr]etirement|[Nn]ursing)
+# things
+stewies ray gun | gag Stewie's ray guns
+mind control device | =mind control device|[Mm]ind.control
+stewies overalls | =overalls
+brians red collar | =Brian.*collar
+the pin number of the pirate parrot | ep 6x12
+the return pad for traveling between universes remote | ep 8x1 / =(remote|multiverse device)
+quagmires car or plane | =Quagmire.*(pilot|plane|\bcar\b)
+joe's wheelchair with gadgets | =Joe.*wheelchair|wheelchair.*Joe
+brian's martini | =[Mm]artini
+the vcr or tivo that rewinds real life | =(TiVo|VCR|DVR|remote)
+giant gas balloon baby stewie clone | =[Cc]lone
+the golden ticket silver scroll in beer | ep 2x20
+pound puppies or nuclear twinkie factory y2k | ep 2x3 / =New Quahog
+the fox network satellite dish | =(satellite dish|satellite|cable)
+peter's tank | ep 5x3 / =Peter.*\btank\b
+the mr belvedere figurine | =Belvedere
+# songs by description
+song about swearing on tv | song Theme song with swear words / =FCC / ep 4x14
+the song from the opening | song Theme from "Family Guy"
+song stewie and brian sing about marijuana | =^.{0,60}(Bag of Weed|A Bag of Weed) / ~7x12 (song|sing|musical)
+song where the barbershop guys tell a man he has a disease | song You Have AIDS / ep 4x5 / =[Bb]arbershop
+the musical number about rock lobster guitar in hospital | =Rock Lobster
+dancing in the street mick jagger and bowie | =Dancing in the Street
+stewie sings about vacation while waiting for lois everything i do bryan adams | =I Do It for You
+the song about being on a road trip together | ~2x13 (song|sing|music) / song The Baptist choir on a road trip
+the football half time show dance number | =Shipoopi / ep 4x20
+peter sings about his favorite prostitute dumpster | =Dumpster Baby
+santa workshop christmas song | song Christmastime Is Killing Us
+herbert sings somewhere thats green | =Somewhere That.s Green
+# episode where
+episode where everyone turns 80s and peter goes back to marry molly ringwald | ep 5x18
+episode where they become jewish | ep 8x2
+episode where lois finds out shes jewish | ep 8x2
+episode where peter becomes an octopus or president of tobacco company | ep 3x3
+episode where the kids get a new teacher and brian teaches | ep 4x2
+episode where brian writes a bad self help book | ep 9x6
+episode where stewie wants brian to eat poop from diaper in vault | ep 8x17
+episode where joe gets new legs | ep 6x3
+episode where meg turns eighteen and dates quagmire | ep 10x10
+episode where peter thinks he won the lottery and quits | ep 10x1
+episode where peter goes blind | ep 4x3
+episode where peter eats too much nickels | ep 4x3
+episode where lois gets addicted to stealing | ep 4x9
+episode where cleveland gets divorced | ep 4x5
+episode where peter is gay | ep 7x8
+episode where meg becomes a christian | ep 7x11
+episode where jesus works at a record store | ep 7x2
+episode where they find a skull and the house is haunted | ep 4x26
+episode where the family gets cursed world ends on y2k | ep 2x3
+episode where brian runs over a dog and hides it | ep 8x8
+episode where death sprains his ankle | ep 2x6
+episode where peter raises money for a jewish accountant for chris | ep 3x22
+episode where stewie hosts a play with brian as writer broadway | ep 11x10
+episode where a talk show family fights on diane daytime | ep 2x12
+episode where peter becomes a woman wears nursing after sensitivity retreat | ep 2x8
+episode where peter paints a chris picture new york artist | ep 2x11
+episode where the family goes to a casino on an indian reservation | ep 1x6
+episode where the family is put in witness protection in the south | ep 3x12
+episode where chris joins the scouts | ep 1x6
+episode where lois teaches piano or runs a school play king and i | ep 2x7
+episode where brian is on trial for biting | =(put down|trial|court).*(bit|bite) / ep 1x7 / ep 16x11
+episode where stewie goes to london to find his tv show | ep 3x20
+episode where peter becomes a stay at home and lois a flight attendant or model | ep 2x15 / ep 4x10
+episode where quagmire and peter end up in korea | ep 14x10
+episode where peter has only an hour or his sister comes | ep 14x6
+episode told by stewies head to a therapist one single shot | ep 16x12
+episode where peter tries to sell meg to neil | ep 4x8
+episode where a comet hits and everything loops or big bang | ep 9x16
+episode where there are three stephen king stories | ep 7x15
+episode where peter eats thirty hamburgers | ep 6x8
+# spin-offs and behind the scenes
+clevelands own show | =The Cleveland Show
+why was family guy canceled | =(Fox|show|series).{0,60}cancel.{0,80}(200[0-5]|season)|How reruns and DVDs saved
+when did family guy come back | =How reruns and DVDs saved|revived|came back.*2005|2005 / ep 4x1
+the original cartoon seth made in college | =(Life of Larry|student film)
+larry and steve short | lore Larry and Steve on Cartoon Network / lore Larry and Steve become Peter and Brian
+who writes the music walter murphy | =Walter Murphy
+who voices consuela | =Mike Henry
+who played meg before mila kunis | =Lacey Chabert
+american dad crossover hurricane night | gag American Dad! and The Cleveland Show / ep 10x2
+the emmy for best comedy nomination | =(Emmy|nominat).*([Cc]omedy)|Outstanding Comedy
+family guy video game | =Family Guy [Vv]ideo [Gg]ame|Quest for Stuff|Back to the Multiverse
+stewie griffin the untold story dvd movie | =Untold Story / ep 4x28 / ep 4x29 / ep 4x30
+laugh it up fuzzball | =(Fuzzball|Blue Harvest|Star Wars)
+the pilot pitch seth macfarlane fifty thousand dollars | =\$50,000.*pilot|pilot.*\$50,000
+episode fox refused to air | ep 8x0
+who replaced mike henry as cleveland | =Arif Zahir
+seth macfarlane missed a flight on 9/11 | =MacFarlane.*(9/11|flight)
+the disney plus halloween special | =Hulu.*[Hh]alloween|[Hh]alloween.*Hulu / ep 23x0 / ep 24x0 / ep 25x0
+stewie spinoff | =Stewie.{0,80}(spinoff|spin-off|own (show|series))|(spinoff|spin-off).{0,60}Stewie

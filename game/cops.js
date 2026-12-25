@@ -1,5 +1,7 @@
 // The wanted meter and the patrol cars. Trouble (smashing, crashing, blocking traffic) raises heat: 0 to 5 stars.
 // Patrol cars come along the streets, chase, block, and nudge. Get out of their sight and the heat cools.
+// The meter always says what is going on: "They see you," then "Keep going" while the call is fresh, then "Hiding" with a green bar that fills until the next star goes out.
+// It is meant to be escapable: a warning comes before the first star, the patrol cars tire in a long chase, and a fine never takes more than a quarter of the coins.
 // Trivia is the way out: a right answer during a chase drops a star, the chase itself raises answer arches to shake them off,
 // and being pulled over (boxed in and nearly stopped for 3 seconds) is a pop quiz: right answers clear the stars, wrong ones cost coins.
 // buildCops(ctx) returns { stars, heat, clear(), setHeat(n), enabled, cars, update }.
@@ -16,6 +18,7 @@ const CSS = `
 .hud .wanted.lost b.lit{animation:wanted-fade 1.6s ease-in-out infinite}
 .hud .wanted i{display:block;height:calc(var(--u)*.45);margin-top:calc(var(--u)*.2);border-radius:99px;background:#33363d;overflow:hidden}
 .hud .wanted i s{display:block;height:100%;width:100%;background:#d2161e;transform-origin:0 50%;transform:scaleX(0)}
+.hud .wanted.hide i s{background:#58c93f}
 .hud .wanted small{display:block;white-space:normal;font:700 calc(var(--u)*.95)/1.1 system-ui,sans-serif;color:#fff;margin-top:calc(var(--u)*.2);min-height:calc(var(--u)*1.05)}
 @keyframes wanted-fade{50%{opacity:.45}}
 @media (prefers-reduced-motion:reduce){.hud .wanted{transition:none}.hud .wanted.lost b.lit{animation:none;color:#fff3b8}}
@@ -27,7 +30,7 @@ export const buildCops = ctx => {
   const group = new THREE.Group(); group.name = 'cops'; scene.add(group);
   const M = traffic.models.mesh('patrol', MAX), K = M.kind, paint = traffic.models.patrolPaint; group.add(M.mesh);
   const rnd = ctx.random(4417), calm = () => !!ctx.look?.reducedMotion, hud = ctx.look?.hud, say = (t, ms) => { try { hud?.message?.(t, ms); } catch { /* no HUD */ } };
-  let heat = 0, stars = 0, enabled = true, time = 0, unseen = 0, seen = false, caught = 0, grace = 0, alert = 0, quiz = false, spawnT = 0, gateT = 8, gateBusy = false, told = false, shownStars = -1, shownLost = null, shownBar = -1, shownNote = '';
+  let heat = 0, stars = 0, enabled = true, time = 0, unseen = 0, seen = false, caught = 0, grace = 0, alert = 0, quiz = false, spawnT = 0, gateT = 8, gateBusy = false, told = false, shownStars = -1, shownLost = null, shownBar = -1, shownNote = '', shownHide = false, chaseT = 0, riseT = 0, warned = false;
   const last = { x: 0, z: 0 };
 
   // ---- the wanted meter: one element on the HUD, under the minimap ----
@@ -35,7 +38,8 @@ export const buildCops = ctx => {
   if (hud?.el) { if (!document.getElementById('wanted-css')) { const s = document.createElement('style'); s.id = 'wanted-css'; s.textContent = CSS; document.head.append(s); }
     meter = document.createElement('div'); meter.className = 'wanted'; meter.setAttribute('role', 'status'); meter.setAttribute('aria-label', 'Not wanted');
     meter.innerHTML = '<b aria-hidden="true">\u2605</b>'.repeat(5) + '<i aria-hidden="true"><s></s></i><small></small>'; hud.el.append(meter); starEls = [...meter.querySelectorAll('b')]; barEl = meter.querySelector('s'); noteEl = meter.querySelector('small'); }
-  const showMeter = () => { if (!meter) return; const lost = stars > 0 && !seen && unseen > 2.5, bar = Math.round(clamp(caught / CATCH, 0, 1) * 20), note = quiz ? 'Pop quiz!' : caught > .4 ? 'Pulled over...' : lost ? 'Out of sight' : stars ? 'Wanted' : '';
+  const showMeter = () => { if (!meter) return; const lost = stars > 0 && !seen && unseen > 2.5, hide = lost && caught <= .4, bar = Math.round((hide ? 1 - clamp(heat - stars, 0, 1) : clamp(caught / CATCH, 0, 1)) * 20), note = quiz ? 'Pop quiz!' : caught > .4 ? 'Boxed in! Drive off' : lost ? 'Hiding. Stay away' : seen ? 'They see you' : stars ? 'Keep going' : '';
+    if (hide !== shownHide) { shownHide = hide; meter.classList.toggle('hide', hide); }
     if (stars !== shownStars) { shownStars = stars; meter.classList.toggle('on', stars > 0); meter.setAttribute('aria-label', stars ? 'Wanted level ' + stars + ' of 5' : 'Not wanted'); starEls.forEach((b, i) => b.classList.toggle('lit', i < stars)); }
     if (lost !== shownLost) { shownLost = lost; meter.classList.toggle('lost', lost); }
     if (bar !== shownBar) { shownBar = bar; barEl.style.transform = 'scaleX(' + bar / 20 + ')'; }
@@ -59,10 +63,10 @@ export const buildCops = ctx => {
 
   // ---- heat ----
   const setStars = () => { const n = Math.min(5, Math.floor(heat + 1e-6)); if (n === stars) return; const up = n > stars; stars = n; play?.emit('stars', { n });
-    if (up && n === 1 && !told) { told = true; say('Wanted! Lose them, or answer right', 3200); } else if (up) say(n + (n > 1 ? ' stars' : ' star'), 1500); else if (!n && !quiz) say('You lost them', 2000); };
+    if (up && !told) { told = true; say('Wanted! Get out of sight of the blue dots', 4200); } else if (up) say(n > 1 ? n + ' stars. More patrol cars' : 'Wanted! Get out of sight', 1800); else if (!n && !quiz) say('You lost them', 2000); };
   // trouble is called in: for a while the patrol cars know where the player is, seen or not
-  const report = () => { const ps = ctx.car?.state; alert = 12; if (ps && !seen) { last.x = ps.x; last.z = ps.z; } };
-  const warm = n => { if (!enabled || quiz || grace > 0) return; heat = clamp(heat + n, 0, 5); setStars(); if (stars) report(); };
+  const report = () => { const ps = ctx.car?.state; alert = Math.max(alert, chaseT > 40 ? 3 : 6); if (ps && !seen) { last.x = ps.x; last.z = ps.z; } };
+  const warm = n => { if (!enabled || quiz || grace > 0) return; if (stars) n *= .5; heat = clamp(heat + n, 0, riseT > 0 ? Math.max(heat, stars + .9) : 5); /* bumps on the run count half, and stars come one at a time */ const was = stars; if (!stars && heat >= 1 && !warned) heat = .95; /* never a star without a warning first */ setStars(); if (stars > was) riseT = 18; if (stars) report(); else if (heat > .6 && !warned) { warned = true; if (!play?.busy) say('Easy! More smashing and the patrol cars come', 2800); } };
   const watched = () => seen ? 1.6 : 1; let budget = .4;
   const offs = [
     play?.on('smash', () => { const n = Math.min(budget, (stars ? .1 : .07) * watched()); budget -= n; warm(n); }), // a whole fence going down at once counts as one bit of trouble
@@ -79,10 +83,10 @@ export const buildCops = ctx => {
       const q = trivia.question({ level: clamp(had, 1, 5) }); if (!q) break; const res = await Promise.race([trivia.card({ question: q, title: k ? 'Pop quiz: one more' : 'Pulled over! Pop quiz' }), new Promise(done => setTimeout(done, 120000, null))]); if (res == null) break; asked++;
       if (res?.right) right++; else lost += 15 + 5 * had; } } catch (e) { console.warn('pop quiz failed', e); }
     if (!asked && !(trivia?.question && trivia?.card)) lost = 15 + 5 * had; // no questions to ask: a plain fine
-    lost = Math.min(lost, play?.save?.coins ?? 0); if (lost > 0) play?.earn?.(-lost, 'busted');
+    lost = Math.min(lost, Math.ceil((play?.save?.coins ?? 0) / 4)); if (lost > 0) play?.earn?.(-lost, 'busted');
     heat = 0; setStars(); grace = 8; unseen = 0; for (const c of cars) if (c.on) c.leaving = true;
     play?.emit('busted', { lost, right, asked });
-    say(!asked ? 'Busted! Fine: ' + lost + ' coins' : lost ? 'Fine: ' + lost + ' coins. Back on the road' : 'All correct! Free to go', 2600);
+    say(!asked ? 'Busted! Fine: ' + lost + ' coins' : lost ? 'Fine: ' + lost + ' coins. Back on the road' : right === asked ? 'All correct! Free to go' : 'Let off with a warning', 2600);
     try { ctx.car?.reset?.(); } catch { /* stay put */ }
     quiz = false; };
   // arches to shake them off, when nothing else is asking questions
@@ -127,7 +131,7 @@ export const buildCops = ctx => {
       if (c.leaving) { if (!c.route || c.ri >= c.route.length - 1) { const a = rnd() * TAU; c.route = graph.route(c.x, c.z, c.x + Math.sin(a) * 160, c.z + Math.cos(a) * 160, { heading: c.heading }); c.ri = 0; } }
       else if (seen || unseen < 2.5) { c.route = graph.route(c.x, c.z, ps.x, ps.z, { heading: c.heading }); c.ri = 0; }                // after the player
       else if (!c.route || c.ri >= c.route.length - 1 || (c.wander -= 1) < 0) { c.wander = 6; const a = rnd() * TAU, r = rnd() * 70; c.route = graph.route(c.x, c.z, last.x + Math.sin(a) * r, last.z + Math.cos(a) * r, { heading: c.heading }); c.ri = 0; } } // looking around where the player was last seen
-    let vmax = c.leaving ? 10 : seen || unseen < 2.5 ? 15.5 + 2.3 * stars : 11, tx = c.x + Math.sin(c.heading) * 10, tz = c.z + Math.cos(c.heading) * 10;
+    let vmax = c.leaving ? 10 : seen || unseen < 2.5 ? (15.5 + 2.3 * stars) * (1 - clamp((chaseT - 40) / 200, 0, .25)) : 11, tx = c.x + Math.sin(c.heading) * 10, tz = c.z + Math.cos(c.heading) * 10;
     if (c.sees && d < 30 && !c.leaving) { // close and in view: straight at the player, or a little ahead to cut them off
       const lead = (i % 2 && stars >= 3 ? 1.5 : .25) * Math.min(1.5, d / 14); tx = ps.x + Math.sin(ps.heading) * pv * lead; tz = ps.z + Math.cos(ps.heading) * pv * lead;
       const hs = Math.sin(ps.heading), hc = Math.cos(ps.heading), back = dx * hs + dz * hc, side = dx * hc - dz * hs;                  // where the player is from here: ahead, and across
@@ -155,13 +159,13 @@ export const buildCops = ctx => {
     const pa = M.paint.array, la = M.lamp.array; pa[n * 3] = paint[0]; pa[n * 3 + 1] = paint[1]; pa[n * 3 + 2] = paint[2]; la[n * 3] = c.brake; la[n * 3 + 1] = left; la[n * 3 + 2] = right; };
 
   const update = (dt, ps) => {
-    if (!(dt > 0) || !ps) return; dt = Math.min(dt, .05); time += dt; if (grace > 0) grace -= dt; if (alert > 0) alert -= dt; budget = Math.min(.4, budget + .25 * dt);
+    if (!(dt > 0) || !ps) return; dt = Math.min(dt, .05); time += dt; if (grace > 0) grace -= dt; if (riseT > 0) riseT -= dt; if (stars) chaseT += dt; else if (chaseT) chaseT = 0; if (heat < .2) warned = false; if (alert > 0) alert -= dt; budget = Math.min(.4, budget + .25 * dt);
     // who can see the player
     seen = false; let near = 1e9, close = 1e9;
     for (const c of cars) if (c.on && !c.leaving) { const d = Math.hypot(c.x - ps.x, c.z - ps.z); if (c.sees) { seen = true; if (d < near) near = d; } if (d < close) close = d; }
     if (seen || alert > 0) { unseen = 0; last.x = ps.x; last.z = ps.z; } else unseen += dt;
     if (!quiz) { // heat cools unless a patrol car is watching
-      if (stars < 1) heat = Math.max(0, heat - .035 * dt); else if (!seen && unseen > 2.5) heat = Math.max(0, heat - .16 * dt); setStars();
+      if (stars < 1) heat = Math.max(0, heat - .035 * dt); else if (!seen && unseen > 2.5) heat = Math.max(0, heat - .22 * dt); setStars();
       const pv = Math.abs(ps.forward ?? ps.speed ?? 0); if (stars > 0 && close < 7.5 && pv < 2.3) { caught += dt; if (caught >= CATCH) pulledOver(); } else caught = Math.max(0, caught - dt * 1.5);
       if (stars > 0 && !gateBusy && (gateT -= dt) <= 0) { gateT = 5; shake(ps); } if (!stars) gateT = Math.min(gateT, 8); }
     // arrivals and departures

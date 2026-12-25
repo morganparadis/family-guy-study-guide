@@ -1,10 +1,10 @@
-// Runs the site's own search against what fans really type (search-queries.txt and search-queries-fresh.txt), and reports how often
+// Runs the site's own search against what fans really type (search-queries.txt, search-queries-fresh.txt, and search-queries-half.txt), and reports how often
 // the right thing is first and in the top three. Fails if fewer than 95 in 100 are in the top three, or a result has no picture.
 // node scripts/check-search.mjs [--misses] [--file=name.txt] [--site=folder of another copy of the site]
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { loadSite } from './search-lib.mjs';
-const arg = n => process.argv.find(a => a.startsWith('--' + n)), files = arg('file') ? [arg('file').split('=')[1]] : ['search-queries.txt', 'search-queries-fresh.txt'], other = arg('site')?.split('=')[1];
+const arg = n => process.argv.find(a => a.startsWith('--' + n)), files = arg('file') ? [arg('file').split('=')[1]] : ['search-queries.txt', 'search-queries-fresh.txt', 'search-queries-half.txt'], other = arg('site')?.split('=')[1];
 const S = loadSite(other ? pathToFileURL(other.replace(/\/?$/, '/')) : undefined), code = e => e && e.s + 'x' + e.n, flat = h => String(h).replace(/<[^>]+>/g, ' ').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ');
 S.lookup('warm up');
 const text = o => flat(S.rows[o.kind](o.x, new Set())), name = o => o.x.title || o.x.target || o.x.name;

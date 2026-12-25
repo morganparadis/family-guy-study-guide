@@ -2,6 +2,8 @@
 // season|episode|R|type|target|text  or  season|episode|L|category|title|text
 const NOTES_RAW = String.raw`
 1|1|R|TV|The Brady Bunch|The first thing the Griffins ever watch is a Brady Bunch scene where Jan tells on Greg for smoking.
+1|1|L|Behind the scenes|The $50,000 test film|Fox gave Seth MacFarlane about $50,000 for a pitch pilot, a tiny sum for a cartoon. He drew most of it himself over about six months, and the network ordered the series.
+1|1|L|Behind the scenes|It started as a college cartoon|MacFarlane made The Life of Larry in 1995 as his thesis film at the Rhode Island School of Design. Its hero, Larry, and his talking dog, Steve, were the original versions of Peter and Brian.
 1|1|R|Movies|Philadelphia|The family goes to see this Tom Hanks drama, and Peter badly misreads what kind of movie it is.
 1|1|R|Movies|Big|Peter works out that he is looking at Tom Hanks because he remembers the actor from this earlier comedy.
 1|1|R|People|Tom Hanks|Peter spots the actor on screen in Philadelphia and knows him only as the guy from Big.
@@ -971,6 +973,7 @@ const NOTES_RAW = String.raw`
 3|21|L|Behind the scenes|The accidental series finale|This was the last episode Fox aired before the show was canceled in 2002. "When You Wish Upon a Weinstein" was still unaired and reached Adult Swim in 2003.
 3|21|L|Callbacks across seasons|A sequel ten years later|The three-story viewer mail format sat unused for a decade before the show brought it back in season 10 with "Family Guy Viewer Mail #2."
 3|21|L|Small facts|Who got which power|Toxic waste gives Stewie telekinesis, Chris fire, Peter shape-shifting, Lois strength, and Brian speed. Meg only gets to change the length of her fingernails.
+3|21|L|Small facts|Peter wishes for his own theme music|Peter spends his second genie wish on theme music that follows him everywhere. A bus passenger who is sick of hearing it threatens to break his bones, which leads straight to the third wish.
 3|21|L|Small facts|Mayor West's hero plan backfires|To fight the super-powered Griffins, Mayor West covers himself in toxic waste. He gets lymphoma instead of powers, which shames the family into behaving.
 3|21|L|Small facts|Peter is rebuilt from spare Griffins|Boneless Peter works in Hollywood as a stunt airbag before a surgeon gives him a skeleton, using parts from his relatives and a drifter.
 3|21|L|Behind the scenes|An Avatar co-creator directed a segment|Each story had its own director. Pete Michels handled the first, Scott Wood the second, and Michael Dante DiMartino, later known for "Avatar: The Last Airbender," the third.
@@ -2931,6 +2934,7 @@ const NOTES_RAW = String.raw`
 6|12|L|Behind the scenes|The pirate idea came between jobs|Wellesley Wild came up with the pirate story during four weeks without work. Dominic Polcino directed the episode.
 6|12|L|Behind the scenes|A plot from The Life of Larry|David A. Goodman said the story of Chris and Peter follows the same outline as The Life of Larry, Seth MacFarlane's early pilot.
 6|12|L|Behind the scenes|Guest voices in Long John Peter|Amanda Bynes plays Anna and won praise from producer David A. Goodman. Bryan Cranston and Mae Whitman also guest star.
+6|12|L|Small facts|The dead frog and the shoebox|Peter buys Chris a frog to cheer him up, but pokes the air holes in the frog instead of the box. He then tries and tries to scoop the dead frog back into the box so he can throw it out the window.
 7|1|R|Books & stage|The God Delusion|This is the book by Richard Dawkins that Brian hopes to borrow from the library.
 7|1|R|People|Laura Bush|Peter and Lois keep blurting out at the party that she killed a man, a reference to a fatal 1963 car crash.
 7|1|R|Movies|A Nightmare on Elm Street|Brian mistakes a yoga teacher's tasteless costume for one of Freddy Krueger's victims.
