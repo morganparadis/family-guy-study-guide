@@ -4,7 +4,7 @@
 //       played (the real recording, or a well-known tune, plays in the scene). Episode 0 or 0b is a special.
 // Never write lyrics here, not even one line. scripts/check-songs.mjs checks this file.
 const SONGS_RAW = String.raw`
-1|1|Theme from "Family Guy"|original|The Griffins|Lois and Peter start at the piano, then the whole family steps onto a stage with a chorus line. Walter Murphy, Seth MacFarlane, and David Zuckerman shared an Annie nomination for it in 1999.|The big finish of an old stage musical|theme song opening credits intro piano dancers
+1|1|Theme from "Family Guy"|original|The Griffins|Lois and Peter start at the piano, then the whole family steps onto a stage with a chorus line. Walter Murphy, Seth MacFarlane, and David Zuckerman shared an Annie nomination for it in 1999.|The big finish of an old stage musical|theme song opening credits intro piano dancers open beginning start every episode
 1|4|You'll Never Know|cover|Lois Griffin|Lois sings this wartime standard for the men in the basement bar, just before the place catches fire. It comes from the first episode with musical numbers by the cast.|The 1943 standard made famous by Alice Faye|nightclub basement bar singer fire
 1|6|Cat's in the Cradle|cover|Singing trees|A stand of talking trees performs this father and son song while Peter is on a journey to understand Chris.|Harry Chapin|trees spirit quest father folk
 1|7|Anything Goes|cover|Lois Griffin|Lois is halfway through this show tune when Brian climbs out of the car.|Cole Porter's musical "Anything Goes"|car ride show tune
@@ -66,7 +66,7 @@ const SONGS_RAW = String.raw`
 4|4|The Devil Went Down to Georgia|played|Charlie Daniels Band|The guys dance along the bar to it when the Clam copies "Coyote Ugly."||coyote ugly bar dance
 4|4|Meg's pop songs|original|The Griffins|A family band forms around Meg's makeover, and a producer sells her new image. Tara Strong did Meg's singing because Mila Kunis asked not to.|Teen pop of the 2000s|dr diddy makeover saturday night live tara strong
 4|5|Rock Lobster|cover|Peter Griffin|Peter grabs a guitar to cheer up Cleveland after his marriage falls apart. The number came back years later as "Iraq Lobster."|The B-52's|guitar cleveland divorce sad
-4|5|You Have AIDS|original|Peter and a barbershop quartet|Peter gives a patient terrible news in cheerful harmony. AIDS groups objected, and Peter himself says he regrets the number in season 19.|Barbershop harmony|hospital diagnosis quartet controversy
+4|5|You Have AIDS|original|Peter and a barbershop quartet|Peter gives a patient terrible news in cheerful harmony. AIDS groups objected, and Peter himself says he regrets the number in season 19.|Barbershop harmony|hospital diagnosis disease sick man quartet controversy
 4|5|Eye of the Tiger|played|Survivor|The anthem starts as Cleveland and Quagmire's boxing match leads into the credits.||boxing ring fight
 4|6|Rock Me Amadeus|parody|Lois's tumor|Lois bottles up so much stress that she grows a tumor, and it sings to her.|Falco|tumor falco stress
 4|6|The Warrior|played|Scandal|Stewie dances in silhouette in a spoof of a music player ad.||ipod commercial silhouette
@@ -180,7 +180,7 @@ const SONGS_RAW = String.raw`
 6|10|Spirit of Massachusetts|cover|Peter Griffin|Peter sings an old state tourism ad in a cutaway, and he sings it again at the end.|The 1980s tourism commercial|cape cod tourism vacation
 6|10|Herbert's lost number|original|Herbert|Mike Henry recorded a song as the babysitting Herbert. TV cut it for time, but the DVD has it.||deleted babysitter dvd
 6|12|Crazy for You|cover|Chris Griffin|Chris breaks into this ballad the first time he sees Anna.|Madonna, from "Vision Quest"|vet intern crush
-7|2|Surfin' Bird|cover|Peter Griffin|Peter hears an old single at a diner and will not stop playing it, singing it, and dancing to it until Brian and Stewie smash the record. The original entered the UK charts afterward. The writers had first wanted "The Streak."|The Trashmen|bird is the word record jukebox diner annoying
+7|2|Surfin' Bird|cover|Peter Griffin|Peter hears an old single at a diner and will not stop playing it, singing it, and dancing to it until Brian and Stewie smash the record. The original entered the UK charts afterward. The writers had first wanted "The Streak."|The Trashmen|bird is the word everybody everyone knows record jukebox diner annoying
 7|2|Still|played|Geto Boys|Brian and Stewie destroy Peter's record in a field to this track.|The printer scene in "Office Space"|smash field bat record
 7|2|O Little Town of Bethlehem|played|The "Tonight Show" band|The band plays a carol to welcome its guest, Jesus.||jesus talk show
 7|3|Road to Germany, interrupted|original|Brian and Stewie Griffin|The two are just starting their usual travel number when Mort stops them.|The "Road to" songs|mort time machine nazi
