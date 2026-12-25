@@ -1,9 +1,9 @@
 // What every place is called in the show, and what its sign says. Tags, the map, and the signs all read from here.
 export const NAMES = {
   clam: 'The Drunken Clam', burger: 'McBurgertown', pharmacy: "Goldman's Pharmacy", brewery: 'Pawtucket Brewery', toy: 'Happy-Go-Lucky Toy Factory', news: 'Quahog 5 News', school: 'Adam West High School',
-  preschool: 'Little Clam Pre-School', hospital: 'Quahog Hospital', market: "Stop 'N Shop", mall: 'Quahog Mall', church: 'Saint Susan Saint James Church', bowling: 'The Bowling Alley', theater: 'Quahog Cinema', ballpark: 'The Ballpark',
+  preschool: 'Little Clam Pre-School', hospital: 'Quahog Hospital', market: "Stop 'N Shop", mall: 'Quahog Mall', church: 'Saint Susan Saint James Church', bowling: 'The Bowling Alley', theater: 'Quahog Cinema', ballpark: 'Quahog Stadium',
   police: 'Quahog Police Station', court: 'Quahog Courthouse', cityhall: 'Quahog City Hall', library: 'Quahog Public Library', museum: 'Quahog Museum of Science', mansion: 'Pewterschmidt Mansion', zoo: 'Quahog Zoo', park: 'The Park',
-  airport: 'Quahog Airport', cemetery: 'Quahog Cemetery', harbor: 'Quahog Harbor', superstore: 'Superstore USA', pets: 'Quahog Pets', therapy: 'Quahog Child Psychology Center', records: 'Dead Format Records', coffee: 'Quahog Coffee',
+  airport: 'Quahog Airport', cemetery: 'Quahog Cemetery', harbor: 'Quahog Harbor', superstore: 'Superstore USA', pets: 'Quahog Pets', therapy: 'Quahog Child Psychology Center', records: 'Dead Format Records', coffee: 'Hot & Muggy',
   rink: 'The Skating Rink', golf: 'Barrington Country Club', cheesie: "Cheesie Charlie's", funland: "Bob's Funland", minimart: 'Quahog Mini-Mart', fuzzy: 'The Fuzzy Clam', fire: 'Quahog Fire Station No. 5', retire: 'Quahog Retirement Home',
 };
 const luma = h => { const n = parseInt(h.slice(1), 16); return ((n >> 16) * .3 + ((n >> 8) & 255) * .55 + (n & 255) * .15) / 255; };
