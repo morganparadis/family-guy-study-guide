@@ -516,6 +516,7 @@
 9|18|L|Behind the scenes|A princess plays Mon Mothma|Angela fills the role of rebel leader Mon Mothma. Her voice is Carrie Fisher, who was Princess Leia in the original films.
 9|18|L|Small facts|Leia's message is still in there|R2-D2 has never erased the recording that Leia gave him in "Blue Harvest." It plays again while he is jumping rope.
 9|18|L|Small facts|The Emperor picks on Luke's voice|To make Luke lose his temper, the Emperor and Vader insult the career of Seth Green, the actor who plays both Luke and Chris.
+9|18|L|Small facts|Consuela runs the door|Jabba's palace has Consuela in charge of security, so getting inside means getting past her.
 9|5|L|Hidden details|What else is on Cleveland's card|Cleveland forgets to stop recording Peter's birthday card, so it also captures a racist officer stopping him, gunshots, and dogs. Peter shuts it and supposes that he is fine.
 9|5|L|Small facts|The plaster hand trick|Lois ends up in her first boxing match because Peter lifts a plaster copy of her hand when the champion calls for challengers.
 9|5|L|Small facts|Dinner turns out to be a fight|Peter blindfolds Lois and promises her an elegant restaurant, then takes the blindfold off at her second bout.

@@ -714,6 +714,8 @@
 3|9|L|Behind the scenes|Death's dog is Jimmy Kimmel|Jimmy Kimmel has three small parts, including Death's dog. His old "The Man Show" partner, Adam Carolla, is the voice of Death.
 3|10|L|Behind the scenes|A seven-week break|This aired on Wednesday, September 19, 2001. The show then vanished until November 8, when it came back on Thursdays with "Emission Impossible."
 3|11|L|Behind the scenes|Bertram's first voice|Wallace Shawn plays Bertram here and again in "Sibling Rivalry." Carol Kane voices Lois's sister, Carol.
+3|11|R|Movies|Star Wars|Stewie's battle inside Peter plays like the Millennium Falcon taking on the Empire's ships.
+3|11|L|Small facts|Peter delivers the baby|Dr. Hartman jabs himself with needles by mistake and passes out, so Peter has to deliver Carol's baby on his own.
 3|13|L|Behind the scenes|Bob Barker's first visit|Bob Barker voices himself here, four years before the game show scene in "The Fat Guy Strangler."
 3|13|L|Behind the scenes|A trailer legend reads the promo|Don LaFontaine, famous for his movie trailer voice, plays the Fox announcer.
 3|14|L|Behind the scenes|The smallest crowd of season three|Only about 4.25 million people saw this first run. That is the lowest figure for any episode in the first six seasons.

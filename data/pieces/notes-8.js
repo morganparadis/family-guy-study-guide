@@ -793,6 +793,7 @@
 8|2|L|Quahog history|A checkup reveals Lois's roots|Lois learns about her Jewish background by accident. Her cancer test is clear, but the doctor spots the news in her family records.
 8|2|L|Small facts|A ghost changes Peter's mind|Peter is thrilled about the family's new religion until his dead father, Francis, pays him a visit and turns him against it.
 8|2|L|Small facts|Quagmire discovers the internet|Quagmire finds out that there is adult material online and stops leaving his house.
+8|2|L|Callbacks across seasons|Quagmire is tired of Conway Twitty|Quagmire takes a swipe at the show's Conway Twitty clips, then remembers that he is not the neighbor who is leaving for a spinoff.
 8|6|L|Small facts|Chris explains the static|Chris is the one who tells Peter that radio static can be a line to the dead, which sets up the Reagan mix-up.
 8|6|L|Small facts|An argument ends at a basket|Peter and Quagmire are still fighting over a refund for the radio when they notice that somebody has left a baby.
 8|6|L|Small facts|Anna Lee ruins the mood|The baby's crying keeps spoiling Quagmire's dates, and that is what pushes him to look into adoption.

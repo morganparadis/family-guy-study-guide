@@ -45,6 +45,8 @@
 13|1|L|Behind the scenes|One of the year's worst, said one site|The A.V. Club put the crossover on its list of the worst television of 2014, in a category for crossovers.
 13|1|L|Behind the scenes|Neck and neck with The Simpsons|The season premiere of The Simpsons drew 8.53 million viewers the same night, just ahead of the crossover's 8.45 million.
 13|1|L|Behind the scenes|The making of the crossover|The season 13 DVD set has a short film about how this episode came together, called "On the Road to Springfield."
+13|1|L|Callbacks across seasons|Cleveland flies solo|Cleveland's crash in the Air Force cutaway plays out like his bathtub falls. It is also a joke about his own show being canceled.
+13|1|L|Callbacks across seasons|Homer takes Peter's line|During their big fight, Peter shouts Homer's "Woo-hoo!" Homer answers with a kick and Peter's own "Road House."
 13|2|R|People|Gene Shalit|The film critic turns up in a gag alongside an invented wife named JoAnne.
 13|2|R|Music|Runnin' Down a Dream|The Tom Petty and the Heartbreakers song kicks in when Brian feels his first runner's high.
 13|2|R|Music|Sirius|The Alan Parsons Project instrumental scores the laser-show introduction of the children's book The Hopeful Squirrel 2.

@@ -603,6 +603,7 @@
 24|8|L|Hidden details|Hamlet lives|Lois gives up on the full play and skips to the end. In this version, Hamlet simply beats up his uncle and wins.
 24|9|R|People|Melissa Fumero|The "Brooklyn Nine-Nine" star voices Carmen Perez, the food vendor Brian tries to impress.
 24|9|R|People|Alanna Ubach|She and Alfred Molina voice Carmen's parents, who lead the bread fight after Brian offends the whole wedding.
+24|9|L|Callbacks across seasons|Cleveland's tub falls again|Brian's attack on the house brings back an old gag, and Cleveland and his bathtub take another tumble.
 24|15|R|People|Howie Mandel|Mayor Wild West still remembers a wisecrack this talent show judge made about his violin act.
 24|15|R|TV|America's Got Talent|Mayor Wild West brings up this competition as the place where his violin playing was made fun of.
 24|15|R|People|Bob Hope|The Civil War segment gives the 20th century comedian a stage show in the 1860s.

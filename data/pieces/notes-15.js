@@ -435,6 +435,7 @@
 15|15|L|Callbacks across seasons|Joe and Peter have fought over credit before|Peter grumbles about Joe's fame, but he once spiked Joe's drinks to help him win a decathlon, in "Ready, Willing, and Disabled."
 15|15|L|Callbacks across seasons|Three weeks of bad sports ideas|Stewie's football injury starts a run of sports stories. Chris is hurt at Meg's roller derby match in "Saturated Fat Guy," and Peter sulks through baseball camp in "Peter's Lost Youth."
 15|15|L|Deaths and returns|Among Adam West's last episodes|Mayor West praises Joe here in one of the last episodes shown while Adam West was alive. The actor died on June 9, 2017, less than three months later.
+15|15|R|TV|The Simpsons|The crime-fighting montage cuts to the Simpson family, who are sitting on their couch and looking out at the screen.
 15|5|R|Music|Shake It Off|The repeated word in the episode title copies the stuttering chorus of this Taylor Swift hit, which Stewie also gives Chris as advice.
 15|5|R|Music|You Belong with Me|Stewie shoots a video to win Taylor Swift over for Chris, and it spoofs the one she made for this song.
 15|5|R|People|Johnny Carson|Peter closes the episode dressed as a talk show host, a tribute to this longtime star of The Tonight Show.

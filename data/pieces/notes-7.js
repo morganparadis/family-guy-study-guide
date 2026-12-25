@@ -512,6 +512,7 @@
 7|10|L|Small facts|A pilot built on one gag|Peter and Chris base their whole first "Handi-Quacks" cartoon on a joke about a wood stove and a house of cards.
 7|12|L|Banned, cut, and changed|Venezuela took the show off the air|Officials in Venezuela objected to this episode's support for legal marijuana. In September 2009, they told channels to drop Family Guy or face fines.
 7|12|L|Behind the scenes|Stoner of the Year|High Times magazine named Brian its Stoner of the Year for 2009, a title that is said to have never gone to a cartoon character before.
+7|12|L|Small facts|The Evil Monkey joins the song|The Evil Monkey comes out of a portable toilet during the big musical number about marijuana.
 7|13|L|Behind the scenes|Elyse Keaton and Fred Flintstone|Meredith Baxter-Birney plays Elyse Keaton, her Family Ties role, and Jeff Bergman does the voice of Fred Flintstone.
 7|13|L|Behind the scenes|A watchdog's weekly pick|The Parents Television Council named this the worst show of its week, but in August 2009, when it was a rerun.
 7|15|L|Behind the scenes|Two Jaws stars, one parody|Richard Dreyfuss and Roy Scheider, who hunted the shark together in Jaws, play grown-up versions of the boys in the Stand by Me story.

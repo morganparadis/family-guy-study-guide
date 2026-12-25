@@ -510,6 +510,7 @@
 14|3|L|Callbacks across seasons|Buffalo Bill helped create Chris|The show owes this movie villain a favor. Seth Green based Chris's voice on an impression of Buffalo Bill, a joke made plain in "Stew-Roids."
 14|3|L|Behind the scenes|Who plays the robots|Impressionist Josh Robert Thompson is credited as Stewie's robots, and Fred Tatasciore plays Buffalo Bill.
 14|3|L|Callbacks across seasons|Stewie's next homemade friend|Stewie tries again in "Bri, Robot," and this time he builds a robot version of Brian. Even the title is a second pun on "I, Robot."
+14|3|L|Callbacks across seasons|Peter comes clean about The Simpsons|A drunk Peter admits that his show took a lot from "The Simpsons."
 14|9|L|Small facts|Officially an accident|Joe tells Cleveland that the police consider the shooting an accident. That does not satisfy him, and he takes his case to television.
 14|9|L|Small facts|Orders from above|Joe does not want to arrest Peter at the fire. His superiors tell him to, hoping to calm the crowd.
 14|9|L|Small facts|The Griffins are shunned|After Cleveland's television appeal, the whole Griffin family becomes unwelcome around town.
