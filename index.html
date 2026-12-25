@@ -25,6 +25,7 @@
 <link rel="stylesheet" href="eggs.css?v=3c33e11fd1">
 <link rel="stylesheet" href="playground.css?v=8a283a3a93">
 <link rel="stylesheet" href="puzzles.css?v=6e476beaca">
+<link rel="stylesheet" href="stories.css">
 <link rel="stylesheet" href="course.css?v=a7dd1d697d">
 <link rel="stylesheet" href="corrections.css?v=f005c83ad4">
 <link rel="stylesheet" href="phone.css?v=90d3ff9924">
@@ -144,6 +145,10 @@
 <script type="text/plain" data-late src="data/quiz-people.js?v=36f9977a5c"></script>
 <script type="text/plain" data-late src="data/quiz-lore.js?v=3b7b87942d"></script>
 <script type="text/plain" data-late src="data/notes.js?v=c873a0d403"></script>
+<script type="text/plain" data-late src="data/stories-1.js"></script>
+<script type="text/plain" data-late src="data/stories-2.js"></script>
+<script type="text/plain" data-late src="data/stories-3.js"></script>
+<script type="text/plain" data-late src="data/stories-4.js"></script>
 <script>fgLate = () => Promise.all([...document.querySelectorAll('[data-late]')].map(t => t.got ||= new Promise((ok, no) => { const s = document.createElement('script'); s.src = t.src; s.async = false; s.onload = ok; s.onerror = () => { t.got = null; no(new Error('not loaded')); }; document.head.append(s); }))); if (document.getElementById('v-explore').hidden) fgLate().catch(() => {});</script>
 <script src="data/episodes.js?v=5e264b7b4a"></script>
 <script src="data/references.js?v=e5682ac71e"></script>
@@ -182,6 +187,7 @@
 <script src="clam.js?v=4851eccef5"></script>
 <script src="data/guides.js?v=722431f397"></script>
 <script src="data/puzzles.js?v=7b18cf5804"></script>
+<script src="stories.js"></script>
 <script src="puzzles.js?v=2981df59f3"></script>
 <script src="course.js?v=ecfde1f7b8"></script>
 <script src="playground.js?v=450dd5dd71"></script>

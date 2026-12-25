@@ -89,11 +89,12 @@ const startPuzzles = h => {
     for (let k = 0; k < 60; k++) { const out = []; for (const x of shuffle(events().filter(x => k > 30 || !seen.includes(x.text)))) { if (out.every(y => Math.abs(place.get(x.ep) - place.get(y.ep)) >= gap && y.who !== x.who)) out.push(x); if (out.length === 4) { seen = [...seen, ...out.map(x => x.text)].slice(-120); return out; } } }
     return shuffle(events()).slice(0, 4);
   };
-  const order = () => {
+  // the board for a game about order. o: { top, want: the right order, pic(x), note(x), key: where the best run is kept, more: [after a right one, after a wrong one] }
+  const rack = o => {
     let run = 0;
     const next = () => {
-      let l = deal(run); const want = [...l].sort((a, b) => place.get(a.ep) - place.get(b.ep)); if (l.every((x, i) => x === want[i])) l = [l[1], l[0], l[3], l[2]];
-      el().innerHTML = `<div class="row spread"><b>What came first?</b><b>${run ? `${run} in a row` : F.best.order ? `Best run: ${F.best.order}` : 'Oldest at the top'}</b></div><p>Put these in the order the episodes aired, with the oldest at the top. Drag them, or use the arrows.</p>
+      const { want, top, pic, note } = o.deal(run), N = want.length; let l = shuffle(want); if (l.every((x, i) => x === want[i])) l = [l[1], l[0], ...l.slice(2)];
+      el().innerHTML = `${top(run)}
       <ol class="or-list">${l.map((x, i) => `<li data-i="${i}"><span class="or-grip" aria-hidden="true"></span><p>${esc(x.text)}</p><span class="or-move"><button data-up aria-label="Move up: ${esc(x.text)}">\u25B2</button><button data-down aria-label="Move down: ${esc(x.text)}">\u25BC</button></span></li>`).join('')}</ol>
       <p class="so-say" role="status" data-say></p><div class="row" data-foot><button class="btn go" data-check>Check the order</button><a class="lk" href="#play">Leave the game</a></div>`;
       const list = el().querySelector('.or-list'), say = t => { el().querySelector('[data-say]').textContent = t; }, rows = () => [...list.children];
@@ -106,20 +107,25 @@ const startPuzzles = h => {
           const up = li.previousElementSibling, down = li.nextElementSibling, y = v.clientY, top = li.offsetTop;
           if (up && y < up.getBoundingClientRect().top + up.offsetHeight / 2) up.before(li); else if (down && y > down.getBoundingClientRect().top + down.offsetHeight / 2) down.after(li);
           from += li.offsetTop - top; li.style.transform = `translateY(${y - from}px)`;
-        }, end = () => { list.removeEventListener('pointermove', move); list.removeEventListener('pointerup', end); list.removeEventListener('pointercancel', end); li.classList.remove('held'); li.style.transform = ''; ends(); say(`Now number ${rows().indexOf(li) + 1} of 4.`); };
+        }, end = () => { list.removeEventListener('pointermove', move); list.removeEventListener('pointerup', end); list.removeEventListener('pointercancel', end); li.classList.remove('held'); li.style.transform = ''; ends(); say(`Now number ${rows().indexOf(li) + 1} of ${N}.`); };
         list.addEventListener('pointermove', move); list.addEventListener('pointerup', end); list.addEventListener('pointercancel', end);
       };
       el().onclick = e => {
         const u = e.target.closest('[data-up],[data-down]'), li = u?.closest('li');
-        if (u && !done) { const o = u.matches('[data-up]') ? li.previousElementSibling : li.nextElementSibling; if (!o) return; if (u.matches('[data-up]')) o.before(li); else o.after(li); ends(); u.focus({ preventScroll: true }); say(`Now number ${rows().indexOf(li) + 1} of 4.`); return; }
+        if (u && !done) { const by = u.matches('[data-up]') ? li.previousElementSibling : li.nextElementSibling; if (!by) return; if (u.matches('[data-up]')) by.before(li); else by.after(li); ends(); u.focus({ preventScroll: true }); say(`Now number ${rows().indexOf(li) + 1} of ${N}.`); return; }
         if (e.target.closest('[data-more]')) { next(); el().scrollIntoView({ block: 'start' }); el().querySelector('.or-move button').focus({ preventScroll: true }); return; }
         if (!e.target.closest('[data-check]') || done) return; done = true;
-        const mine = rows().map(x => l[+x.dataset.i]), good = mine.filter((x, i) => x === want[i]).length, ok = good === 4; run = ok ? run + 1 : 0; F.best.order = Math.max(F.best.order || 0, run); F.orderDay = day(); save(); if (ok) { win(4 + Math.min(4, run - 1)); if (run % 5 === 0) party(); }
-        list.classList.add('told'); list.innerHTML = want.map((x, i) => { const p = mine.indexOf(x); return `<li class="${p === i ? 'yes' : 'no'}"><a class="or-pic" href="${epHref(x.ep)}" tabindex="-1" aria-hidden="true">${scene(x.ep) || faceOf(x.who)}</a><div><p>${esc(x.text)}</p><p class="meta"><b>${p === i ? 'Right spot' : `You had this at number ${p + 1}`}</b> <a href="${epHref(x.ep)}">${esc(x.ep.title)}</a>, ${x.ep.code}, ${new Date(x.ep.date + 'T12:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</p></div></li>`; }).join('');
-        say(ok ? `Right. That is ${run} in a row.` : `Not quite. ${good ? `${good} of 4 were in the right spot.` : 'None were in the right spot.'} Here is the real order.`);
-        el().querySelector('[data-foot]').innerHTML = `<button class="btn go" data-more>${ok ? 'Next four' : 'Try four more'}</button>${back}`; el().querySelector('[data-more]').focus({ preventScroll: true });
+        const mine = rows().map(x => l[+x.dataset.i]), good = mine.filter((x, i) => x === want[i]).length, ok = good === N; run = ok ? run + 1 : 0; F.best[o.key] = Math.max(F.best[o.key] || 0, run); F[o.key + 'Day'] = day(); save(); if (ok) { win(4 + Math.min(4, run - 1)); if (run % 5 === 0) party(); }
+        list.classList.add('told'); list.innerHTML = want.map((x, i) => { const p = mine.indexOf(x); return `<li class="${p === i ? 'yes' : 'no'}">${pic(x)}<div><p>${esc(x.text)}</p><p class="meta"><b>${p === i ? 'Right spot' : `You had this at number ${p + 1}`}</b> ${note(x)}</p></div></li>`; }).join('');
+        say(ok ? `Right. That is ${run} in a row.` : `Not quite. ${good ? `${good} of ${N} ${good === 1 ? 'was' : 'were'} in the right spot.` : 'None were in the right spot.'} Here is the real order.`);
+        el().querySelector('[data-foot]').innerHTML = `<button class="btn go" data-more>${o.more[ok ? 0 : 1]}</button>${back}`; el().querySelector('[data-more]').focus({ preventScroll: true });
       };
     }; next();
   };
-  return { sort, order, done: () => F.sortNow?.day === day() && F.sortNow.n === todays() && isDone(F.sortNow) };
+  const order = () => rack({ key: 'order', more: ['Next four', 'Try four more'], deal: run => ({
+    want: deal(run).sort((a, b) => place.get(a.ep) - place.get(b.ep)),
+    top: run => `<div class="row spread"><b>What came first?</b><b>${run ? `${run} in a row` : F.best.order ? `Best run: ${F.best.order}` : 'Oldest at the top'}</b></div><p>Put these in the order the episodes aired, with the oldest at the top. Drag them, or use the arrows.</p>`,
+    pic: x => `<a class="or-pic" href="${epHref(x.ep)}" tabindex="-1" aria-hidden="true">${scene(x.ep) || faceOf(x.who)}</a>`,
+    note: x => `<a href="${epHref(x.ep)}">${esc(x.ep.title)}</a>, ${x.ep.code}, ${new Date(x.ep.date + 'T12:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}` }) });
+  return { sort, order, plot: () => plotGame({ ...h, rack }), done: () => F.sortNow?.day === day() && F.sortNow.n === todays() && isDone(F.sortNow) };
 };

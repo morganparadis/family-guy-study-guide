@@ -6,8 +6,8 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 
 import vm from 'node:vm';
 
 const root = new URL('../', import.meta.url), SITE = 'https://familyguystudyguide.com/', read = f => readFileSync(new URL(f, root), 'utf8');
-const NAMES = ['EPISODES', 'SUMMARIES_RAW', 'REFERENCES_RAW', 'CUTAWAYS_RAW', 'LORE_RAW', 'NOTES_RAW', 'STILLS', 'CLIPS', 'CHARACTERS_RAW', 'TIES_RAW', 'REFPICS', 'ARCS', 'VIDEOS', 'FRAMES', 'GAGS_RAW', 'PLACES', 'PLACE_CLIPS', 'SPOTS_RAW', 'GUIDES_RAW', 'CANON_KIND', 'readCanon'];
-const D = vm.runInNewContext(['episodes', 'summaries', 'references', 'cutaways', 'lore', 'notes', 'stills', 'clips', 'characters', 'ties', 'refpics', 'arcs', 'videos', 'frames', 'gags', 'places', 'guides', 'spots', 'canon'].map(f => read(`data/${f}.js`)).join('\n;\n') + '\n;' + read('pics.js') + `\n;({ ${NAMES.join(', ')}, makePics })`);
+const NAMES = ['EPISODES', 'SUMMARIES_RAW', 'REFERENCES_RAW', 'CUTAWAYS_RAW', 'LORE_RAW', 'NOTES_RAW', 'STILLS', 'CLIPS', 'CHARACTERS_RAW', 'TIES_RAW', 'REFPICS', 'ARCS', 'VIDEOS', 'FRAMES', 'GAGS_RAW', 'PLACES', 'PLACE_CLIPS', 'SPOTS_RAW', 'GUIDES_RAW', 'CANON_KIND', 'readCanon', 'readStories', 'storyPanels'];
+const D = vm.runInNewContext(['episodes', 'summaries', 'references', 'cutaways', 'lore', 'notes', 'stills', 'clips', 'characters', 'ties', 'refpics', 'arcs', 'videos', 'frames', 'gags', 'places', 'guides', 'spots', 'canon', 'stories-1', 'stories-2', 'stories-3', 'stories-4'].map(f => read(`data/${f}.js`)).join('\n;\n') + '\n;' + read('pics.js') + '\n;' + read('stories.js') + `\n;({ ${NAMES.join(', ')}, makePics })`);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const lines = s => s.trim().split(/\r?\n/).filter(Boolean), plural = (n, w, many = w + 's') => `${n} ${n === 1 ? w : many}`;
 const slug = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -53,7 +53,7 @@ const page0 = ({ up, path, title, about, image, data, main, thin }) => `<!DOCTYP
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Libre+Franklin:wght@400;600;800&display=swap">
 <link rel="icon" href="${up}favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="${up}favicon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="${up}apple-touch-icon.png">
 <meta name="theme-color" content="#d2161e">
-<link rel="stylesheet" href="${up}style.css">
+<link rel="stylesheet" href="${up}style.css">${main.includes('class="tale') ? `<link rel="stylesheet" href="${up}stories.css">` : ''}
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': data }).replace(/</g, '\\u003c')}</script>
 </head>
 <body class="page">
@@ -123,6 +123,7 @@ const mainQuiz = (pic, up) => dare(pic, 'Think you know Family Guy?', 'Pick a le
 const whoCards = (l, up) => cards(l, p => { const q = pics.who(p.slug); return q ? { ...q, tag: '' } : sceneFor(p); }, p => `<h3><a href="${up}characters/${p.slug}/">${esc(p.name)}</a></h3><p>${esc(p.role)}</p>`, new Set(), ' mini');
 const gags = lines(D.GAGS_RAW).reduce((a, l) => { const p = l.split('|'); if (l[0] === '#') a.push({ name: p[0].slice(2), slug: slug(p[0]), kind: p[1], about: p[2], at: [] }); else a.at(-1).at.push({ ep: at.get(p[0].replace('x', '|')), note: p[1].replace(/\.$/, '') }); return a; }, []);
 
+const stories = D.readStories();
 const epPages = () => eps.forEach((x, i) => {
   const path = `episodes/${x.slug}/`, img = still(x, 'original_untouched'), prev = eps[i - 1], next = eps[i + 1], up = '../../', shown = new Set(); // one list for the page, so its sections do not repeat a picture
   const arcsIn = D.ARCS.filter(a => a.beats.some(b => b.ep === x.key)), gagsIn = gags.map(g => [g, g.at.find(q => q.ep === x)]).filter(q => q[1]), files1 = people.flatMap(p => p.facts.filter(f => f.eps.includes(x)).map(f => ({ p, f }))).slice(0, 12);
@@ -132,7 +133,9 @@ const epPages = () => eps.forEach((x, i) => {
   const have = [x.cuts.length && plural(x.cuts.length, 'cutaway'), x.refs.length && plural(x.refs.length, 'reference'), x.lore.length && plural(x.lore.length, 'lore entry', 'lore entries')].filter(Boolean), holds = have.length > 1 ? have.slice(0, -1).join(', ') + ' and ' + have.at(-1) : have[0];
   const on1 = (name, href, say, y) => ({ name, href, say, y });
   const onward = [on1(`Season ${x.s}`, `../season-${x.s}/`, 'Every episode of the season, with what kept coming back.', other(eps.filter(q => q.s === x.s))), ...pen.map(([n, l]) => on1(`More by ${n}`, `../../writers/${slug(n)}/`, `All ${l.length} episodes credited to them.`, other(l))), ...lists.map(g => on1(g.name, `../../watch/${g.id}/`, g.say, other(g.eps)))].slice(0, 8);
-  const body = parts([['videos', 'Longer scenes from this episode', videosIn(x).length && tubes(videosIn(x), up, true) + TUBE_NOTE, 'Videos'],
+  const tale = stories.get(x.key);
+  const body = parts([['plot', 'The whole story', tale && D.storyPanels(tale, pics.beats(x, tale.map(b => b.text), shown), esc, picture)],
+    ['videos', 'Longer scenes from this episode', videosIn(x).length && tubes(videosIn(x), up, true) + TUBE_NOTE, 'Videos'],
     ['cutaways', plural(x.cuts.length, 'cutaway'), x.cuts.length && cards(x.cuts, cutPic, c => `<h3><a href="../../cutaways/${c.slug}/">${esc(c.title)}</a></h3><p>${esc(c.text)}</p>${c.ref ? `<p class="meta">Spoofs ${topicLink(c.ref, up)}</p>` : ''}`, shown)],
     ['references', plural(x.refs.length, 'reference'), x.refs.length && cards(x.refs, (q, u) => refPic(x, q, u), q => `<h3>${topicLink(q.title, up)}</h3><p>${esc(q.text)}</p>`, shown)],
     ['gags', 'Running gags in this episode', gagsIn.length && cards(gagsIn, ([g, q], u) => gagPic(g, q, u), ([g, q]) => `<h3><a href="../../gags/${g.slug}/">${esc(g.name)}</a></h3><p>${esc(q.note)}.</p>`, shown), 'Running gags'],
