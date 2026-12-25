@@ -32,6 +32,6 @@ export const LEVELS = [
 ];
 // The other drivers: a body style from traffic-models.js and a paint of their own.
 export const ROSTER = [
-  { name: 'Red coupe', kind: 'coupe', paint: '#e02a22', skill: 1 }, { name: 'Blue pickup', kind: 'pickup', paint: '#1f6fe0', skill: .985 }, { name: 'Orange compact', kind: 'compact', paint: '#ff8a1f', skill: .97 },
-  { name: 'Purple van', kind: 'van', paint: '#7a3fd0', skill: .955 }, { name: 'Green sedan', kind: 'sedan', paint: '#1f9a4a', skill: .945 }, { name: 'White wagon', kind: 'wagon', paint: '#f2efe6', skill: .93 }, { name: 'Pink compact', kind: 'compact', paint: '#ff7ab8', skill: .915 },
+  { name: 'Red coupe', kind: 'coupe', paint: '#e02a22', skill: 1, cut: 1.15, temper: .9 }, { name: 'Blue pickup', kind: 'pickup', paint: '#1f6fe0', skill: .985, cut: .7, temper: .3 }, { name: 'Orange compact', kind: 'compact', paint: '#ff8a1f', skill: .97, cut: 1.3, temper: 1 },
+  { name: 'Purple van', kind: 'van', paint: '#7a3fd0', skill: .955, cut: .5, temper: .1 }, { name: 'Green sedan', kind: 'sedan', paint: '#1f9a4a', skill: .945, cut: 1, temper: .6 }, { name: 'White wagon', kind: 'wagon', paint: '#f2efe6', skill: .93, cut: .8, temper: .2 }, { name: 'Pink compact', kind: 'compact', paint: '#ff7ab8', skill: .915, cut: 1.2, temper: .7 },
 ];
