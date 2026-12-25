@@ -1,7 +1,7 @@
 // ---- "Real or Fake Cutaway": ten at a time. The real ones come from the catalog, the fakes from data/fakes.js ----
 const FAKES = FAKES_RAW.trim().split(/\r?\n/).map(l => { const [title, text] = l.split('|'); return { title, text }; });
 const FAKE_KEY = 'fg-real-or-fake', ROUND = 10;
-const fakeRec = Object.assign({ seen: [], best: 0, streak: 0, top: 0 }, (() => { try { return JSON.parse(localStorage.getItem(FAKE_KEY)) || {}; } catch { return {}; } })());
+const fakeRec = mend({ seen: [], best: 0, streak: 0, top: 0 }, (() => { try { return JSON.parse(localStorage.getItem(FAKE_KEY)) || {}; } catch { return {}; } })());
 const fakeSave = () => { try { localStorage.setItem(FAKE_KEY, JSON.stringify(fakeRec)); } catch { /* the game still works without it */ } };
 let fakeGame = null;
 // a real one has to describe the joke, not only say that somebody mentions it

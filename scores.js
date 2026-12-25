@@ -9,13 +9,15 @@ const fgScores = (() => {
   const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
   const clock = s => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, '0')}`;
   const call = async (fn, args) => {
-    const stop = new AbortController(), t = setTimeout(() => stop.abort(), 9000);
+    const stop = new AbortController(), t = setTimeout(() => stop.abort(), fn.startsWith('clam') ? 9000 : 20000); // a table is asked about every couple of seconds; scores can wait for a slow connection
     try {
       const r = await fetch(`${SCORE_DB.url}/rest/v1/rpc/${fn}`, { method: 'POST', signal: stop.signal, body: JSON.stringify(args),
         headers: { 'Content-Type': 'application/json', apikey: SCORE_DB.key, ...(SCORE_DB.key.startsWith('eyJ') ? { Authorization: 'Bearer ' + SCORE_DB.key } : {}) } });
       if (!r.ok) throw new Error('scores ' + r.status); return await r.json();
     } finally { clearTimeout(t); }
   };
+  // a list that fails gets one more quiet try, unless the first one already took long
+  const look = async (fn, args) => { const t = Date.now(); try { return await call(fn, args); } catch (e) { if (Date.now() - t > 5000) throw e; await new Promise(r => setTimeout(r, 1200)); return call(fn, args); } };
   const BOARDS = { 'trivia-2': 'Regular', 'trivia-3': 'Superfan', 'trivia-4': 'Obsessed', 'trivia-5': 'Freakin\' impossible', drive: 'Daily drive', fake: 'Real or Fake', sprint: 'Sixty Seconds' };
   const WHY = { name: 'Pick another name. Use up to 20 letters, numbers, and spaces, and keep it clean.', busy: 'That is a lot of scores at once. Try again in an hour.', score: 'That score could not be saved.' };
   const clean = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u2018\u2019]/g, "'").replace(/\s+/g, ' ').trim().slice(0, 20);
@@ -25,7 +27,7 @@ const fgScores = (() => {
   // fills el with one board
   const list = async (el, board, week = true) => {
     const want = el.dataset.want = board + week; el.innerHTML = '<p role="status">Loading scores.</p>'; let rows;
-    try { rows = await call('top_scores', { p_board: board, p_week: week, p_player: read(ID) || null }); } catch { rows = null; }
+    try { rows = await look('top_scores', { p_board: board, p_week: week, p_player: read(ID) || null }); } catch { rows = null; }
     if (el.dataset.want !== want) return;       // another board was picked while this one loaded
     if (!Array.isArray(rows)) { el.innerHTML = '<p role="status">The scores did not load.</p><div class="row"><button type="button" class="btn">Try again</button></div>'; el.querySelector('button').onclick = e => { e.stopPropagation(); list(el, board, week); }; return; }
     el.innerHTML = rows.length ? `<ol>${rows.map(x => `<li value="${x.place}" style="--n:'${+x.place}'"${x.mine ? ' class="now"' : ''}><b>${esc(x.name)}${x.mine ? ' (you)' : ''}</b><span>${line(board, x)}</span><small>${[seasons(x.seasons), day(x.day)].filter(Boolean).join(', ')}</small></li>`).join('')}</ol>` : `<p><b>Nobody yet${week ? ' this week' : ''}.</b> The top spot is open.</p>`;
@@ -40,7 +42,7 @@ const fgScores = (() => {
       but.disabled = true; say('Saving.'); let r;
       try { r = await call('post_score', { p_board: entry.board, p_player: player(), p_name: nick, p_score: entry.score, p_total: entry.total, p_secs: entry.secs ?? null, p_seasons: entry.seasons || '' }); } catch { r = null; }
       but.disabled = false;
-      if (!r?.ok) { say(r ? WHY[r.why] || WHY.score : 'That did not go through. Try again in a moment.'); if (r?.why === 'name') box.focus(); return; }
+      if (!r?.ok) { say(r ? WHY[r.why] || WHY.score : 'We could not tell if that was saved. Press Add again in a moment. It will not count twice.'); if (r?.why === 'name') box.focus(); return; }
       write(NAME, nick); onName?.(nick); el.innerHTML = '<p role="status"><b>You are on the board.</b></p>'; onDone?.();
     });
   };
@@ -48,9 +50,9 @@ const fgScores = (() => {
   let at = 'trivia-2', week = true, more = false, asked = false;
   const top = (board, wk) => call('top_scores', { p_board: board, p_week: wk, p_player: read(ID) || null });
   // who owns each character: [{ who, name, score, secs, mine }]. Until setup.sql has been run again this fails, and the site keeps to scores on this device.
-  const owners = async () => { const l = await call('character_owners', { p_player: read(ID) || null }); more = Array.isArray(l); return l; };
+  const owners = async () => { const l = await look('character_owners', { p_player: read(ID) || null }); more = Array.isArray(l); return l; };
   const page = el => {
-    if (!more && !asked) { asked = true; owners().then(() => { if (el.offsetParent) page(el); }, () => {}); }
+    if (!more && !asked) { asked = true; owners().then(() => { if (el.offsetParent) page(el); }, () => { asked = false; }); }
     const tab = (k, v, on, t) => `<button data-${k}="${v}" aria-pressed="${on}">${t}</button>`;
     el.innerHTML = `<h2>Leaderboard</h2><section class="card board"><div class="tabs">${Object.entries(BOARDS).filter(([b]) => more || b !== 'sprint').map(([b, t]) => tab('b', b, b === at, t)).join('')}</div><div class="tabs">${tab('w', 1, week, 'This week')}${tab('w', '', !week, 'All time')}</div><p>${at === 'fake' ? 'The longest streak of right calls in Real or Fake Cutaway.' : at === 'sprint' ? 'Right answers minus wrong ones, in about a minute.' : at === 'drive' ? 'Ten questions answered by car. Right answers count first, then time.' : 'Best trivia rounds at this level. Longer rounds win ties.'}${week ? ' A new week starts Monday.' : ''}</p><div data-list></div></section>
     <div class="row"><a class="btn go" href="${at === 'fake' ? '#fake' : at === 'drive' ? 'game/' : at === 'sprint' ? '#play/sprint' : '#trivia'}">Play this one</a>${read(ID) ? '<button class="lk" data-drop>Remove my scores</button>' : ''}</div><p role="status" data-said></p><p><small>Kept in our score database: the nickname you type, your score, the date, and a random number for this browser. A scrambled internet address is held for about a day to stop spam.</small></p>`;
@@ -61,7 +63,7 @@ const fgScores = (() => {
       else if (w != null) { week = !!w; page(el); el.querySelector(`[data-w="${w}"]`).focus({ preventScroll: true }); }
       else if ('drop' in b.dataset) {
         if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Really remove them all?'; return; }
-        const said = el.querySelector('[data-said]'); try { const n = await call('remove_my_scores', { p_player: player() }); page(el); el.querySelector('[data-said]').textContent = n ? 'Your scores are gone from every board.' : 'You had no scores on the boards.'; } catch { said.textContent = 'That did not go through. Try again in a moment.'; }
+        const said = el.querySelector('[data-said]'); try { const n = await call('remove_my_scores', { p_player: player() }); page(el); el.querySelector('[data-said]').textContent = n ? 'Your scores are gone from every board.' : 'You had no scores on the boards.'; } catch { said.textContent = 'We could not tell if that worked. Try again in a moment.'; }
       }
     };
   };
