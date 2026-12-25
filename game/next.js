@@ -20,7 +20,7 @@ export const buildNext = ctx => {
     { id: 'chase', count: () => (ctx.chases?.list || []).filter(c => c.medal > 0).length, pick: () => { const i = (ctx.chases?.list || []).findIndex(c => !c.locked && !c.medal), s = i >= 0 && ctx.chases.spots?.find(s => s.i === i); return s ? { title: ctx.chases.list[i].title, sub: 'Big chase', x: s.x, z: s.z } : null; } },
     { id: 'boat', count: () => Math.min(1, save.boats?.rides || 0), pick: () => { const h = !(save.boats?.rides > 0) && ctx.world.net.named?.harbor; return ctx.boats && h ? { title: 'Take out the speedboat', sub: 'At the harbor', x: h.drive?.x ?? h.x, z: h.drive?.z ?? h.z } : null; } },
   ];
-  const counts = new Map(); let now = null, line = null, checkT = 0, routeT = 0, wait = 0, bonus = null; const pin = { x: 0, z: 0, color: GREEN, shape: 'ring', edge: true };
+  const counts = new Map(); let now = null, line = null, checkT = 0, routeT = 0, wait = 0, bonus = null, tipT = 0; const pin = { x: 0, z: 0, color: GREEN, shape: 'ring', edge: true };
   const choose = () => { const was = now, held = now; let got = null; now = null; for (let k = 0; k < KINDS.length && !got; k++) { const n = (rec.turn + k) % KINDS.length; now = held; got = KINDS[n].pick(); now = null; if (got) { rec.turn = n; now = { kind: KINDS[n].id, far: was?.far || 0, ...got }; } } if (now?.x !== was?.x || now?.z !== was?.z) routeT = 0; };
   const drop = () => { if (line && play.route === line) play.route = null; line = null; play.pins.delete('next'); };
   const another = () => { rec.turn = (rec.turn + 1) % KINDS.length; choose(); play.keep(); return now; };
@@ -32,6 +32,7 @@ export const buildNext = ctx => {
     if ((checkT -= dt) <= 0) { checkT = .5; check(!counts.size || !!ctx.first?.active); /* the lessons have rewards of their own */ if (now && now.x !== undefined) now.far = Math.round(away(now) / 10) * 10; }
     if (wait > 0 && free) wait -= dt; if (bonus && free && wait <= 0 && !ctx.trivia?.busy && !ctx.missions?.fx?.hud.open) { const n = bonus; bonus = null; play.earn(n, 'next'); say(n === BIG ? `${OF} goals done! +${BIG} coins` : `Goal done! +${PAY} coins`, 2600); }
     if (!free || !now || now.x === undefined || (ctx.cops?.stars || 0) > 0) { drop(); return; }
+    if (tipT > 0) tipT -= dt; else if ((now.kind === 'mission' || now.kind === 'race' || now.kind === 'chase') && car.speed >= 12 && away(now) < 7 && !ctx.trivia?.busy) { tipT = 25; say('Stop in the ring to start', 2200); } // its card only comes up for a slow car
     pin.x = now.x; pin.z = now.z; play.pins.set('next', pin);
     if (play.goal || (play.route && play.route !== line)) { line = null; return; }                       // the player asked the map for directions: those come first
     if ((routeT -= dt) <= 0) { routeT = 2; play.route = line = now.tape ? wayToTape(ctx, now.tape) : wayTo(ctx, now.x, now.z); } };

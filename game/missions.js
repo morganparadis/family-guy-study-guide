@@ -398,7 +398,7 @@ export const buildMissions = ctx => {
   play.on('crash', e => { const r = run; if (!r) return; const p = e?.power ?? 9; if ((r.hauling && p > (r.m.fragile ? 7 : 9)) || (r.tick && !r.hauling && p > 4)) r.knock = true; if (r.drone && p > 3) r.bump = true; });   // a light tap costs nothing
 
   const roam = () => { // free roam: driving into a glowing spot offers its mission
-    let at = null; if (!play.busy && !H.open) for (const s of spots) if (Math.hypot(car.x - s.x, car.z - s.z) < SPOT_R + .6) at = s;
+    let at = null; if (!play.busy && !H.open) for (const s of spots) if (Math.hypot(car.x - s.x, car.z - s.z) < SPOT_R + .6 && (s === shown || car.speed < 12)) at = s;   // not to somebody racing past: the card would cover the road
     if (at === shown) return; shown = at;
     if (!at) { H.brief(null); return; }
     const m = at.m, locked = lockOf(m), mine = save[m.id], ch = CHAPTERS[m.chapter - 1];
