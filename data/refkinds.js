@@ -684,4 +684,85 @@ Sir Mix-A-Lot|People
 PetSmart|Brands & games
 Bee Gees, "Tragedy"|Music
 M.C. Escher, Relativity|Books & stage
+David|Books & stage
+Paul Reiser|People
+Art Garfunkel|People
+Volkswagen Beetle|Brands & games
+U Can't Touch This|Music
+Superman|TV
+Stonehenge|Places
+Lex Luthor|TV
+Patricia Heaton|People
+Interludes After Midnight|TV
+Little League World Series|Sports
+Marcia Cross|People
+Panic Room|Movies
+Tango & Cash|Movies
+Happy Gilmore|Movies
+John 3:16|History & news
+Ted Turner|People
+Amazing Grace|Music
+Who's the Boss?|TV
+Three's Company|TV
+Bosom Buddies|TV
+Amelia Earhart|People
+Marie Curie|People
+Cleopatra|People
+Babe Zaharias|People
+Gilbert Gottfried|People
+George Clooney|People
+Lost in Your Eyes|Music
+Green Acres|TV
+Rob Lowe|People
+Xbox 360|Brands & games
+Wilhelm scream|Movies
+Jimmy Carter|People
+Peanut Butter Jelly Time|Music
+The Passion of the Christ|Movies
+The Alphabet Song|Music
+Marriott|Brands & games
+Honoré de Balzac|People
+Jodi Arias|People
+(How Much Is) That Doggie in the Window?|Music
+Kate Winslet|People
+Jennifer Lawrence|People
+Liam Neeson|People
+Surfin' Bird|Music
+Centerfield|Music
+Discman|Brands & games
+Toyota Tercel|Brands & games
+zombie movies|Movies
+British Empire|History & news
+South Park|TV
+Doodles Weaver|People
+Ebony and Ivory|Music
+Nancy Pelosi|People
+Bernie Sanders|People
+Kathy Ireland|People
+World Trade Center|Places
+Better Call Saul|TV
+Rubik's Cube|Brands & games
+The Godfather|Movies
+Facebook|Brands & games
+Toronto Blue Jays|Sports
+Ray Manzarek|People
+Bob's Burgers|TV
+Captain America|Movies
+Captain Marvel|Movies
+Jeff Bezos|People
+Big Wheel|Brands & games
+Taco Bell|Brands & games
+Chick-fil-A|Brands & games
+iPad|Brands & games
+Moon landing|History & news
+Venmo|Brands & games
+Mark Wahlberg|People
+Snapple|Brands & games
+Miss Moneypenny|Movies
+Caitlyn Jenner|People
+Charles Dickens|People
+Ernest Hemingway|People
+Luke the Evangelist|People
+Fleet Week|History & news
+Matt Lauer|People
 `;
