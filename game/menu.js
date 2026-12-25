@@ -81,6 +81,7 @@ export const buildMenu = ctx => {
       + big('open', 'Missions', missions().length ? `${medals()} of ${missions().length} with a medal` : 'Not ready yet', '', 'missions')
       + (ctx.extras ? big('go', 'Odd jobs', save.extras?.shift?.jobs ? `Best shift: ${save.extras.shift.jobs} jobs` : 'Riders, crates, and a clock', '', 'shift') + big('go', 'Poultry feud', save.extras?.feud?.won ? `Won ${save.extras.feud.won}, lost ${save.extras.feud.lost}` : 'A truck holds a grudge', '', 'feud') : '')
       + big('open', 'Tape shelf', `${ctx.collect?.total?.() ?? 0} of ${tapes().length || 30} clips unlocked`, '', 'shelf')
+      + (ctx.life?.sights?.list ? big('open', 'Sights', ctx.life.sights.line(), '', 'sights') : '')
       + big('open', 'Garage', `Cars, paint, plates, and horns. ${save.cars.length} of ${ctx.car?.cars?.length || 1} cars`, '', 'garage')
       + big('open', 'Map of Quahog', 'Every place, and directions to it', '', 'map')
       + big('open', 'Study record', 'Your answers by topic', '', 'record');
@@ -90,6 +91,7 @@ export const buildMenu = ctx => {
   const map = makeMap(ctx, esc);
   const screens = {
     map: map.screen(() => close()),
+    sights: () => ctx.life.sights.screen(esc),
     title: () => ({ back: false, head: `<div class="dx-brand"><img src="../header-logo.webp" width="1100" height="270" alt="Family Guy Study Guide"></div>`,
       html: `<div class="dx-name"><h1 id="dx-h">The Driving Exam</h1><p class="tag">Study the show by driving. Every answer is a turn of the wheel.</p></div>
 <ul class="dx-facts"><li><b>${num(save.coins)}</b> coins</li><li><b>${num(rightAt(1))}</b> right answers</li><li><b>${ctx.collect?.total?.() ?? 0}</b> of ${tapes().length || 30} tapes</li></ul>

@@ -1,0 +1,54 @@
+// Three trucks on their rounds: mail stops at mailboxes, trash stops at the cans, ice cream stops where it likes and plays its tune.
+// Each one drives the traffic lanes at an easy pace, turns up out of sight, and is put away when the car has left it behind.
+import { TUNE } from './life-data.js';
+
+export const makeRounds = (ctx, kit, paint) => {
+  const { THREE, scene, solids, play } = ctx, world = ctx.world, traffic = ctx.traffic, graph = traffic?.graph; if (!graph) return { update() {}, trucks: [] };
+  const calm = () => !!ctx.look?.reducedMotion, ground = (x, z) => { const h = world.heightAt(x, z); return h === h ? h : 0; }, STEEL = '#c3cad1', GLASS = '#22303e';
+  const lampsOf = (hx, y, z0, z1) => { const k = kit(); for (const s of [-1, 1]) { k.box(.22, .16, .08, '#ffb020', s * (hx - .2), y, z0); k.box(.22, .16, .08, '#ffb020', s * (hx - .2), y, z1); } return k.done(); };
+  const mail = () => { const k = kit(); k.box(2, 1.75, 3.5, '#f7f7f2', 0, 1.5, -.7); k.box(1.9, .85, 1.5, '#f7f7f2', 0, 1.02, 1.75); k.box(1.8, .75, .9, GLASS, 0, 1.8, 1.05, -.25); k.box(2.03, .28, 3.5, '#2358b8', 0, 1.25, -.7); k.box(2.03, .1, 3.5, '#d2161e', 0, 1.02, -.7); k.box(1.6, 1.3, .05, '#dfe4ea', 0, 1.5, -2.47); k.box(.06, 1.2, .06, '#8d949c', 0, 1.5, -2.5);
+    k.box(1.94, .3, 5, '#24262b', 0, .5, -.05); k.box(.62, .4, .1, '#24262b', 0, .95, 2.51); for (const s of [-1, 1]) { k.cyl(.15, .15, .08, '#fff6c8', s * .68, .98, 2.51, Math.PI / 2); k.box(.05, .6, .8, GLASS, s * 1, 1.85, .55); }
+    k.box(1.1, .72, .05, '#fffdf2', 0, 2.72, -.3); k.box(.05, .72, .05, '#111', -.55, 2.72, -.3); k.box(.05, .72, .05, '#111', .55, 2.72, -.3); k.box(1.1, .05, .06, '#111', 0, 3.06, -.3); k.box(1.1, .05, .06, '#111', 0, 2.38, -.3); for (const s of [-1, 1]) k.box(.62, .05, .07, '#111', s * .25, 2.84, -.3, 0, 0, s * .62); // a big envelope on the roof
+    k.wheels(.92, .4, [1.6, -1.6]); return k.done(); };
+  const trash = () => { const k = kit(), G = '#3f8f5a'; k.box(2.15, 2, 3.7, G, 0, 1.75, -1); for (const z of [-2.4, -1.4, -.4, .5]) k.box(2.22, 2.02, .1, '#2f6f45', 0, 1.75, z); k.box(2.1, 1.75, 1.5, '#f4f0e0', 0, 1.5, 1.95); k.box(1.9, .75, .08, GLASS, 0, 1.92, 2.7); k.box(2.13, .6, .8, GLASS, 0, 1.92, 2.05); k.box(2.1, .35, 6, '#24262b', 0, .55, -.2);
+    k.box(1.9, 1, .9, '#2f6f45', 0, 1.25, -3.1, .35); k.box(1.6, .7, .1, '#17181b', 0, 1.5, -3.52, .35); for (const s of [-1, 1]) { k.cyl(.15, .15, .08, '#fff6c8', s * .72, .95, 2.72, Math.PI / 2); k.cyl(.06, .06, 1.6, STEEL, s * .9, 1.6, -3.1, .4); } k.cyl(.1, .1, 1.1, STEEL, .85, 2.7, 1.05); k.box(1.2, .3, .1, '#d9b23a', 0, .92, 2.72); k.wheels(.98, .48, [1.95, -1.3, -2.3]); return k.done(); };
+  const treat = () => { const k = kit(), PINK = '#f7a8c4', MINT = '#a8e0c8'; k.box(2, 1.9, 3.6, '#fffaf0', 0, 1.6, -.6); k.box(1.9, .95, 1.3, PINK, 0, 1.08, 1.75); k.box(1.8, .75, .9, GLASS, 0, 1.9, 1.05, -.25); k.box(2.04, .5, 3.6, PINK, 0, .95, -.6); k.box(2.04, .12, 3.6, MINT, 0, 1.28, -.6); k.box(1.94, .3, 4.9, '#24262b', 0, .5, -.05);
+    k.box(.06, .85, 1.7, GLASS, -1.01, 1.9, -.8); k.box(.5, .08, 1.9, '#fffaf0', -1.2, 1.42, -.8); for (let i = 0; i < 6; i++) k.box(.75, .06, .32, i % 2 ? '#fffaf0' : '#d2161e', -1.3, 2.45, -1.6 + i * .32, 0, 0, .35);
+    k.cyl(.08, .62, 1.3, '#d9a45a', 0, 3.25, -.9, 0, 0, 0, 9); k.orb(.7, .6, .7, PINK, 0, 4.1, -.9, 9); k.orb(.55, .5, .55, MINT, 0, 4.75, -.9, 9); k.orb(.16, .16, .16, '#d2161e', 0, 5.3, -.9, 6); k.cyl(.12, .3, .5, '#ffd60a', 0, 2.75, .7, Math.PI / 2); // a cone and a loudspeaker on the roof
+    for (const s of [-1, 1]) k.cyl(.15, .15, .08, '#fff6c8', s * .68, 1, 2.42, Math.PI / 2); k.wheels(.92, .4, [1.6, -1.6]); return k.done(); };
+  // what the mail and trash trucks stop for, by 32 m square
+  const near = want => { const m = new Map(); for (const p of ctx.props?.debug?.props || []) if (want.includes(p.type)) { const q = Math.floor(p.x / 32) * 4096 + Math.floor(p.z / 32); m.has(q) ? m.get(q).push(p) : m.set(q, [p]); } return m; };
+  const mk = (name, geo, hz, stops, hold, first, lamps) => { const mesh = new THREE.Mesh(geo, paint), blink = new THREE.Mesh(lamps, new THREE.MeshBasicMaterial({ vertexColors: true })); mesh.add(blink); mesh.visible = false; mesh.rotation.order = 'YXZ'; mesh.castShadow = true; scene.add(mesh);
+    const t = { name, mesh, blink, hz, stops, hold, on: false, wait: first, e: null, t: 0, v: 0, x: 0, z: 0, h: 0, side: 0, stop: 0, since: 0, stuck: 0, hurt: 0, ring: { x: 1e6, z: 1e6, r: 1.7, vx: 0, vz: 0 }, note: 0, noteT: 0, at: {} };
+    t.box = { x: 0, z: 0, hx: 1.1, hz, rot: 0, h: 2.6, car: true, onHit: () => { t.hurt = 2.5; return false; } }; traffic.obstacles?.push(t.ring); return t; };
+  const trucks = [mk('mail', mail(), 2.55, near(['mailbox', 'mailboxBrick', 'mailDrop']), 3.2, 12, lampsOf(1, 2.2, 1.06, -2.5)), mk('trash', trash(), 3.3, near(['trashCan', 'wheelBin', 'litterBin']), 5, 35, lampsOf(1.05, 2.65, 2.74, -2.88)), mk('treats', treat(), 2.5, null, 9, 60, lampsOf(1, 2.4, 1.06, -2.44))];
+  // the can the trash truck empties
+  const ck = kit(); ck.cyl(.3, .36, .9, '#7d868f', 0, .45, 0); ck.cyl(.39, .39, .08, '#aab2b8', 0, .92, 0); const can = new THREE.Mesh(ck.done(), paint); can.visible = false; trucks[1].mesh.add(can);
+
+  const spot = {}, P = {};
+  const spawn = (t, s) => { for (let i = 0; i < 6; i++) { const a = (s.heading || 0) + (Math.random() - .5) * 2.6, r = 130 + Math.random() * 110; if (!graph.near(s.x + Math.sin(a) * r, s.z + Math.cos(a) * r, spot) || spot.d > 40 || !spot.edge || spot.edge.kind !== 'lane' || spot.edge.closed || spot.edge.len < 25) continue;
+      if (Math.hypot(spot.x - s.x, spot.z - s.z) < 90 || !traffic.unseen(spot.x, spot.z) || traffic.cars.some(o => o.on !== false && Math.hypot(o.x - spot.x, o.z - spot.z) < 14) || trucks.some(o => o.on && Math.hypot(o.x - spot.x, o.z - spot.z) < 40)) continue;
+      Object.assign(t, { on: true, e: spot.edge, t: Math.min(spot.t, spot.edge.len - 6), v: 0, side: 0, stop: 0, since: 0, stuck: 0, hurt: 0, x: spot.x, z: spot.z, h: spot.heading, note: 0, noteT: 1 }); t.box.x = t.x; t.box.z = t.z; t.box.rot = t.h; solids.add(t.box); t.mesh.visible = true; return true; } return false; };
+  const putAway = (t, wait) => { t.on = false; t.wait = wait; t.mesh.visible = false; solids.remove(t.box); t.ring.x = t.ring.z = 1e6; can.visible = t === trucks[1] ? false : can.visible; };
+  const atStop = t => { if (!t.stops) return t.since > 75; if (t.since < 22) return false; const rx = -Math.cos(t.h), rz = Math.sin(t.h), i = Math.floor(t.x / 32), j = Math.floor(t.z / 32); // to the truck's right
+    for (let a = i - 1; a <= i + 1; a++) for (let b = j - 1; b <= j + 1; b++) for (const p of t.stops.get(a * 4096 + b) || []) { const dx = p.x - t.x, dz = p.z - t.z, side = dx * rx + dz * rz, along = dx * Math.sin(t.h) + dz * Math.cos(t.h); if (p.state === 0 && side > .5 && side < 7 && along > -.5 && along < 2) return true; } return false; };
+  // anything in the way within `reach` meters ahead
+  const ahead = (t, s, reach) => { const sn = Math.sin(t.h), cs = Math.cos(t.h), hit = (x, z, r) => { const dx = x - t.x, dz = z - t.z, f = dx * sn + dz * cs; return f > 0 && f < reach + r && Math.abs(dx * cs - dz * sn) < 1.1 + r; }; if (hit(s.x, s.z, 1.6)) return 2; for (const o of traffic.cars) if (o.on !== false && hit(o.x, o.z, 1.5)) return 1; for (const o of trucks) if (o !== t && o.on && hit(o.x, o.z, 2.4)) return 1; return 0; };
+  const sing = (t, dt, s) => { const d = Math.hypot(t.x - s.x, t.z - s.z); if (d > 85) return; if ((t.noteT -= dt) > 0) return; const [n, beats] = TUNE[t.note], len = beats * .3; t.noteT += len; if (t.noteT < 0) t.noteT = 0; t.note++; if (t.note >= TUNE.length) { t.note = 0; t.noteT = 7; }
+    if (n === null || !ctx.car?.fx?.soundOn || ctx.trivia?.cardOpen) return; const A = traffic.audio?.(); if (!A) return; const vol = .045 * (1 - d / 85) ** 2, at = A.currentTime + .01; for (const [oct, k] of [[1, 1], [2, .3]]) { const o = A.createOscillator(), g = A.createGain(); o.type = 'triangle'; o.frequency.value = 523.25 * 2 ** (n / 12) * oct; g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(vol * k, at + .008); g.gain.exponentialRampToValueAtTime(.0004, at + len + .22); o.connect(g); g.connect(A.destination); o.start(at); o.stop(at + len + .25); } };
+  let scan = 0;
+  const drive = (t, dt, s, look) => {
+    const d = Math.hypot(t.x - s.x, t.z - s.z); if (d > 310 || (play.busy && d > 90 && traffic.unseen(t.x, t.z)) || (t.stuck > 14 && traffic.unseen(t.x, t.z))) return putAway(t, 25 + Math.random() * 40);
+    let want = 7.5; t.hurt -= dt;
+    if (t.stop > 0) { t.stop -= dt; want = 0; } else if (look) { t.block = ahead(t, s, t.hz + 3 + t.v * .8); if (!t.block && t.e.kind === 'lane' && t.t > 6 && t.e.len - t.t > 9 && atStop(t)) { t.stop = t.hold; t.since = 0; want = 0; } }
+    if (t.hurt > 0) want = 0; if (t.block && !(t.stop > 0)) { t.stuck += dt; if (t.block === 2 || t.stuck < 7) want = 0; else want = 2; } else if (!t.block) t.stuck = 0; // two that wait for each other: the truck creeps on
+    if (t.e.kind === 'turn' || t.e.len - t.t < 9) want = Math.min(want, 5); t.v += Math.max(-9 * dt, Math.min(3.2 * dt, want - t.v)); const go = t.v * dt; t.t += go; t.since += go;
+    while (t.t >= t.e.len) { t.t -= t.e.len; let next = t.e.into; if (!next) { const l = t.e.next.filter(q => q.into && !q.into.closed && !q.uturn); next = l[Math.floor(Math.random() * l.length)]; } if (!next) return putAway(t, 20); t.e = next; P.e = null; }
+    const p = graph.at(t.e, t.t, t.at); t.side += ((t.stop > 0 ? .8 : 0) - t.side) * Math.min(1, dt * 1.6); const x = p.x - p.dz * t.side, z = p.z + p.dx * t.side, a = Math.atan2(p.dx, p.dz); let da = a - t.h; da = Math.atan2(Math.sin(da), Math.cos(da)); t.h += da * Math.min(1, dt * 5);
+    if (go > .0005 || Math.abs(x - t.x) + Math.abs(z - t.z) > .002) { t.x = x; t.z = z; solids.move(t.box, x, z, t.h); const sn = Math.sin(t.h) * 1.6, cs = Math.cos(t.h) * 1.6, f = ground(x + sn, z + cs), b = ground(x - sn, z - cs); t.mesh.position.set(x, (f + b) / 2, z); t.mesh.rotation.set(-Math.atan2(f - b, 3.2), t.h, 0); t.ring.x = x; t.ring.z = z; }
+    t.ring.vx = Math.sin(t.h) * t.v; t.ring.vz = Math.cos(t.h) * t.v; t.blink.visible = t.stop > 0 && (calm() || t.stop % .8 < .45);
+    if (t === trucks[1]) { const u = 1 - t.stop / t.hold, up = t.stop > 0 ? Math.max(0, Math.min(1, u * 3, (1 - u) * 3)) : 0; can.visible = t.stop > 0 && !calm(); if (can.visible) { can.position.set(0, .3 + up * 1.7, -3.95); can.rotation.x = up * 2.1; } }
+    if (t === trucks[2]) sing(t, dt, s); };
+  const update = (dt, s) => { let look = false; if ((scan -= dt) <= 0) { scan = .12; look = true; } for (const t of trucks) { if (t.on) drive(t, dt, s, look); else if (!play.busy && (t.wait -= dt) <= 0) { if (!spawn(t, s)) t.wait = 2.5; } } };
+  return { update, trucks, spawn };
+};
