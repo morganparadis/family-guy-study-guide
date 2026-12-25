@@ -1,0 +1,27 @@
+// Checks the "Sort it out" puzzles: 4 groups of 4, no repeats, one solution, a trap in each, and a line in our own data behind every card.
+// Run: node scripts/check-puzzles.mjs            (add --show to print the line behind each card, and --close to list cards that may fit another group too)
+import fs from 'node:fs';
+import vm from 'node:vm';
+const load = (f, v) => vm.runInNewContext(fs.readFileSync(new URL('../data/' + f + '.js', import.meta.url), 'utf8') + ';' + v);
+const { readPuzzles, puzzleFacts, puzzleProof } = load('puzzles', '({ readPuzzles, puzzleFacts, puzzleProof })');
+const show = process.argv.includes('--show'), close = process.argv.includes('--close');
+let bad = 0; const fail = (...a) => { bad++; console.log('FAIL', ...a); };
+const facts = puzzleFacts({ characters: load('characters', 'CHARACTERS_RAW'), spots: load('spots', 'SPOTS_RAW'), gags: load('gags', 'GAGS_RAW'), cutaways: load('cutaways', 'CUTAWAYS_RAW'), notes: load('notes', 'NOTES_RAW'), lore: load('lore', 'LORE_RAW'), episodes: load('episodes', 'EPISODES'), summaries: load('summaries', 'SUMMARIES_RAW'), references: load('references', 'REFERENCES_RAW'), guides: load('guides', 'GUIDES_RAW'), canon: load('canon', 'CANON_RAW') });
+const slugs = new Set(load('characters', 'CHARACTERS_RAW').split(/\r?\n/).filter(l => l.startsWith('# ')).map(l => l.slice(2).split('|')[0]));
+const puzzles = readPuzzles(), sets = new Map(), STRICT = /Voiced by|title plays on|episodes$|gets a job$|not Brian$|set up by/;
+// every way to put 16 cards in 4 groups of 4, counting only groups a card truly fits
+const solutions = cards => { const room = [4, 4, 4, 4], order = [...cards].sort((a, b) => a.also.length - b.also.length); let n = 0; const go = i => { if (n > 1) return; if (i === order.length) { n++; return; } for (const g of new Set([order[i].g, ...order[i].also])) if (room[g]) { room[g]--; go(i + 1); room[g]++; } }; go(0); return n; };
+if (puzzles.length < 60) fail('fewer than 60 puzzles', puzzles.length);
+puzzles.forEach((p, i) => {
+  const id = `puzzle ${i + 1}`, cards = p.flatMap(g => g.cards), names = cards.map(c => c.name.toLowerCase());
+  if (p.length !== 4 || p.some(g => g.cards.length !== 4 || !g.label)) return fail(id, 'needs four groups of four');
+  if (new Set(names).size !== 16) fail(id, 'the same card twice', names.filter((n, k) => names.indexOf(n) !== k)); if (new Set(p.map(g => g.label)).size !== 4) fail(id, 'the same group twice');
+  const key = [...names].sort().join(); if (sets.has(key)) fail(id, 'same cards as', sets.get(key)); sets.set(key, id);
+  if (!cards.some(c => c.also.length || c.trap >= 0)) fail(id, 'has no trap'); for (const c of cards) { if (c.also.includes(c.g) || c.trap === c.g || c.also.some(g => !p[g])) fail(id, 'odd trap mark', c.name); if (c.pic && c.pic !== '-' && !slugs.has(c.pic)) fail(id, 'no such picture', c.name, c.pic); if (c.name.length > 40) fail(id, 'too long for a card', c.name); }
+  const n = solutions(cards); if (n !== 1) fail(id, n ? 'more than one solution' : 'no solution');
+  for (const c of cards) {
+    const f = puzzleProof(facts, c); if (!f) fail(id, `nothing in the data says that "${c.name}" fits "${p[c.g].label}"`); else if (show) console.log(`${i + 1} | ${p[c.g].label} | ${c.name} | ${f.hay.slice(0, 170)}`);
+    p.forEach((g, k) => { if (k === c.g || c.also.includes(k)) return; const o = g.cards[0], gap = o.full && c.name.includes('___') && facts.find(x => x.name === c.name.replace('___', g.label.match(/^"([^"]+)"/)[1])), hit = o.full ? gap : o.key.source !== '.' && puzzleProof(facts, { ...c, why: null, full: null, is: c.full ? c.is : c.is }, o.key); if (!hit) return; if (o.full || (STRICT.test(o.key.source) && c.is.test(hit.name))) fail(id, `"${c.name}" also fits "${g.label}": ${hit.hay.slice(0, 120)}`); else if (close) console.log(`close ${i + 1} | ${c.name} | also ${g.label}? | ${hit.hay.slice(0, 150)}`); });
+  }
+});
+console.log(bad ? `${bad} problems` : `${puzzles.length} puzzles, ${puzzles.length * 16} cards, one solution each`); process.exit(bad ? 1 : 0);

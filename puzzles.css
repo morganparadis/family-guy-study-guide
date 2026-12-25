@@ -1,0 +1,26 @@
+/* The two games in puzzles.js: "Sort it out" (so-) and "What came first?" (or-). */
+#play .so-cards,#play .so-got,#play .so-grid,#play .so-why,#play .so-group,#play .so-old,#play .or-list{max-width:860px;width:100%;margin-inline:auto}
+.g0{--in:#ffd60a}.g1{--in:#8fd19a}.g2{--in:#8fc6f0}.g3{--in:#d3b3ec}
+.so-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.so-cards button{container-type:inline-size;min-height:132px;padding:0;border:4px solid var(--k);background:#fff;color:#111;cursor:pointer;display:flex;flex-direction:column;align-items:stretch;overflow:hidden;transition:transform .12s}
+.so-cards button:hover{background:#fff3c4}.so-cards button[aria-pressed=true]{background:var(--red);color:#fff;transform:translateY(-4px) rotate(-1deg)}
+.so-cards .face{height:74px;width:100%;border-bottom:3px solid var(--k);flex:none}
+.so-cards button>span:not(.face){flex:1;display:grid;place-content:center;text-align:center;padding:5px 4px;font-weight:800;line-height:1.15;font-size:clamp(11px,calc(150cqw / var(--n)),18px);overflow-wrap:anywhere}
+.so-cards u{text-decoration:none;border-bottom:3px solid;display:inline-block;line-height:.9}
+.so-cards.no{animation:so-no .35s}@keyframes so-no{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.so-got{list-style:none;padding:0;display:grid;gap:10px}.so-got[hidden]{display:none}.so-got li{background:var(--in);color:#111;border:4px solid var(--k);padding:10px 14px;text-align:center}.so-got strong{display:block;font:400 22px/1.15 "Lilita One","Arial Black",sans-serif}.so-got span{font-weight:600}
+.so-say{min-height:1.6em;font-weight:800}.so-left i{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--red);border:2px solid var(--k);margin-left:4px;vertical-align:-1px}
+#play .btn[aria-disabled=true]{opacity:.55}
+.so-grid{font-size:30px;line-height:1.2;letter-spacing:3px}
+.so-why{font:400 28px/1.15 "Lilita One","Arial Black",sans-serif}
+.so-group{border:4px solid var(--k);background:#fff}.so-group+.so-group{margin-top:16px}.so-group h4{margin:0;background:var(--in);color:#111;padding:10px 14px;border-bottom:4px solid var(--k);font:400 21px/1.15 "Lilita One","Arial Black",sans-serif}
+.so-group ul{list-style:none;margin:0;padding:4px 14px}.so-group li{display:flex;gap:12px;align-items:center;padding:10px 0}.so-group li+li{border-top:2px solid #ddd6c8}.so-group .face{width:52px;height:52px;flex:none;border:3px solid var(--k)}.so-group li>div{min-width:0;overflow-wrap:anywhere}
+.so-old{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}.so-old a{display:grid;gap:2px;border:4px solid var(--k);background:#fff;color:#111;padding:12px 14px;text-decoration:none}.so-old a:hover{background:#fff3c4}.so-old b{font:400 20px/1.15 "Lilita One","Arial Black",sans-serif}.so-old .done a{background:var(--sun)}
+.or-list{list-style:none;padding:0;display:grid;gap:12px;position:relative;counter-reset:n}
+.or-list li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;border:4px solid var(--k);background:#fff;color:#111;padding:10px 12px;user-select:none}.or-list p{margin:0;font-weight:600;line-height:1.35}
+.or-list.told li{grid-template-columns:150px minmax(0,1fr);user-select:auto}.or-list.told .yes{border-color:var(--good)}.or-list.told .no{border-color:var(--red)}.or-list .meta{margin-top:6px}
+.or-grip{align-self:stretch;min-height:48px;touch-action:none;cursor:grab;background:radial-gradient(circle,var(--k) 2.5px,transparent 3px) center/12px 12px}.or-list .held{position:relative;z-index:2;background:var(--sun);cursor:grabbing}
+.or-move{display:flex;gap:6px}.or-move button{width:46px;height:46px;border:3px solid var(--k);background:var(--sun);color:#111;font-size:18px;cursor:pointer;padding:0}.or-move [aria-disabled=true]{background:#e8e4dc;color:#77716a;cursor:default}
+.or-pic{display:block;aspect-ratio:16/10;border:3px solid var(--k);overflow:hidden}.or-pic img,.or-pic .face{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:560px){.so-cards{gap:6px}.so-cards button{min-height:104px;border-width:3px}.so-cards .face{height:52px}.so-cards button>span:not(.face){padding:4px 2px}.so-do .btn{flex:1 1 auto;padding-inline:10px}.or-list li{grid-template-columns:24px minmax(0,1fr) auto;gap:8px;padding:8px}.or-move{flex-direction:column}.or-move button{height:44px}.or-list.told li{grid-template-columns:96px minmax(0,1fr)}.or-list p{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.so-cards.no{animation:none}.so-cards button{transition:none}}
