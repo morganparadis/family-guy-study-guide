@@ -23,7 +23,7 @@ const makeCourse = ({ eps, facts, cuts, refs, lore, pics, norm }) => {
     const set = []; for (let more = true; more && set.length < n;) { more = false; for (const e of list) { if (set.length >= n) break; const l = left.get(e), x = [...l].sort((a, b) => levels.indexOf(a.level) - levels.indexOf(b.level) || hash(a.q) - hash(b.q)).find(x => fits(set, x)); if (x) { l.splice(l.indexOf(x), 1); set.push(x); more = true; } } }
     return set;
   };
-  const plans = new Map(), seasons = [...new Set(eps.map(e => e.s))];
+  const plans = new Map(), seasons = [...new Set(eps.filter(e => e.e).map(e => e.s))]; // a season with only specials so far has no unit yet
   const plan = s => {
     if (plans.has(s)) return plans.get(s);
     const all = eps.filter(e => e.s === s), k = Math.max(1, Math.round(all.length / 4)), left = new Map(all.map(e => [e, [...pool.get(e)]])), mixed = [...all].sort((a, b) => hash(a.title) - hash(b.title)); let at = 0;
