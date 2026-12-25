@@ -10858,6 +10858,7 @@ const NOTES_RAW = String.raw`
 11|1|L|Callbacks across seasons|The same boyfriend, a bigger contest|Peter was already jealous of Ross in season 3. This time the rivalry goes all the way up a mountain.
 11|1|L|Small facts|Peter on a rope|Ross and Pam fall into a crevasse, and it is Peter who gets lowered down to bring them out.
 11|1|L|Small facts|An awkward meeting on the trail|After eating Ben, the Griffins pass Ross and Pam, who are climbing back up to look for him.
+11|1|L|Small facts|A donkey in sunglasses|One of the things the Griffins pick up in Nepal is a donkey that wears sunglasses.
 14|7|R|Brands & games|Hot Pockets|The title joins the name of this microwave snack with "pocket dialing," the accident that exposes Quagmire's feelings.
 14|7|R|Movies|Walt Disney Pictures intro|Peter and Lois's visit to Auschwitz is staged to mimic the castle opening the studio has used since 2006.
 14|7|R|Music|How Much Is That Doggy in the Window|Carter wakes up with this old novelty song on his mind.
@@ -11562,6 +11563,8 @@ const NOTES_RAW = String.raw`
 12|1|L|Places and things|The ballpark is gone now|McCoy Stadium opened in 1942 and lost its team after the 2020 season was canceled. Workers tore it down in 2025.
 12|1|L|Callbacks across seasons|Back to McCoy Stadium|The same Pawtucket park was the model for the home of Carter's baseball team in season 18, when Peter starts a protest there by accident.
 12|1|L|Callbacks across seasons|Lorraine returns as old footage|Lorraine McFly is seen again in "#JOLO," but that time Lea Thompson's part comes from the film itself.
+12|1|L|Places and things|Dinner in powdered wigs|The servers at the Founding Father restaurant wear powdered wigs, and the illness it gives them is supposed to fit the period, too.
+12|1|L|Small facts|The last chest is a letdown|The final treasure chest has only an expired coupon for the Founding Father inside.
 14|9|L|Small facts|Cleveland goes on the news|Cleveland takes his complaint to the local anchor's broadcast, urging Quahog to treat the shooting as a hate crime, while Peter watches from the Clam.
 14|9|L|Small facts|The stolen couch|The neighborhood watch forms after the couch Peter set outside for drinking disappears, though Brian points out it was probably mistaken for trash.
 14|9|L|Small facts|No guns allowed|Joe explains that a neighborhood watch cannot carry guns, but Peter gets hold of several anyway.
@@ -11754,6 +11757,7 @@ const NOTES_RAW = String.raw`
 10|15|L|Contradictions and retcons|Joe's injury has a longer story|Joe's flashback is about the insurance company that failed him. The man who hurt him, Bobby Briggs, is hunted down the next season in "Joe's Revenge."
 10|15|L|Hidden details|Peter gets away with it, again|The Griffins end the episode by remarking that Peter has once more done something terrible without paying for it.
 10|15|L|Small facts|Quagmire the gardener|Between the pharmacy and the fire, we learn that Quagmire enjoys working in his garden.
+10|15|L|Small facts|Mort falls for a sale|Mort misunderstands a "get one free" offer in his own store, then gets excited once Peter explains it another way.
 10|20|R|Movies|Planes, Trains and Automobiles|Peter tries to bargain with the kidnappers using two dollars and a Casio watch, the same offer Del Griffith makes for a motel room in this comedy.
 10|20|R|Brands & games|Google Earth|Brian and Stewie search for Meg with this satellite map program and spot her on it beside the stranger who shared her ride.
 10|20|R|Places|Seine|The kidnappers carry Meg off on a yacht down this Paris river, and Brian and Stewie jump aboard from a bridge.
@@ -13336,6 +13340,7 @@ const NOTES_RAW = String.raw`
 12|12|L|Small facts|How do you mistake cookie dough?|Peter eats it raw because he thinks that it is sausage with raisins. A taco from the parking lot does not help.
 12|12|L|Small facts|Evelyn says sorry|At Thelma's grave, Evelyn admits that she took advantage of Peter. He admits that he was looking for a new mother.
 12|12|L|Small facts|Stewie's reason to go on|Brian tells Stewie to find something to live for. Stewie picks being a singer-songwriter, and Brian loses all sympathy.
+12|12|L|Contradictions and retcons|Joe walks exactly once|Joe manages to walk one time only, and he uses it to get away from Peter and Evelyn.
 12|19|R|Places|Green Mountain College|This is Meg's top choice, and the school whose interview she misses while partying with Peter.
 12|19|R|Places|Brown University|Meg had already been on a tour of this Rhode Island school back in season 2.
 12|19|R|People|Aerosmith|Free seats to see this band are the bait in a spider's trap for flies.
@@ -13866,6 +13871,8 @@ const NOTES_RAW = String.raw`
 10|1|L|Small facts|No happy ending for the ex-rich|Lois tries to be cheerful about ordinary life, but nobody joins in. The family is still gloomy over the lost fortune when the story ends.
 10|1|L|Behind the scenes|The contest had a name|Fox gave its tie-in sweepstakes the title "Great News, We're Rich!"
 10|1|L|Behind the scenes|The dancer with the news|The dancer who stops the opening number to say that she is pregnant is voiced by Judy Greer.
+10|1|L|Small facts|A butler with vintage glue|One of the ways Chris spends the lottery money is on a butler, who brings him vintage glue to sniff.
+10|1|L|Small facts|Peter's practice tickets|The family sorts through thousands of lottery tickets before Peter admits that he printed fake ones for practice.
 11|4|L|Small facts|The counter that gave Brian away|Stewie's time machine keeps count of its trips. Brian breaks it while trying to roll the number back and hide his dates.
 11|4|L|Hidden details|Bonnie's belly is a warning|Stewie realizes how much danger he is in after he sees Bonnie pregnant again. If time keeps rewinding, his own birth is on the way.
 11|4|L|Time travel and other universes|The rewind picks up speed|Time does not run backward at a steady pace. The longer Stewie works on repairs, the faster the years slip away.
@@ -14015,6 +14022,7 @@ const NOTES_RAW = String.raw`
 10|9|L|Callbacks across seasons|Peter should have gone to visit|Thelma asks for a visit here and does not get one. In "Mom's the Word," the news about her is that she has died.
 10|9|L|Callbacks across seasons|Peter and Lois try Florida too|The retirement life that nearly finishes Carter suits Peter and Lois in "Old World Harm," where they love being the youngest people around.
 10|9|L|Behind the scenes|Death and Superman are both here|Adam Carolla is back as the voice of Death, and D. C. Douglas plays Superman.
+10|9|L|Small facts|A pileup of familiar faces|When Carter falls asleep at the wheel, the crash also catches Mayor West, Consuela, and two versions of Death.
 11|6|L|Small facts|Where Stewie found Sheldon|Sheldon comes from a pond in a park. Stewie brings the turtle home as a pet and gives him his name.
 11|6|L|Small facts|Down the toilet and back|Stewie tries to get rid of Sheldon by flushing him, but the turtle rides the pipe to its end and heads straight back.
 11|6|L|Small facts|Heads in boxes|Sheldon's cruelest move is a pair of packages. One holds Rupert's head, and the other holds the head of somebody Stewie does not know.
@@ -14092,6 +14100,7 @@ const NOTES_RAW = String.raw`
 11|7|L|Small facts|Stewie's itchy ending|Stewie falls asleep near Meg's drugged houseplant and wakes up worried that he has poison ivy.
 11|7|L|Hidden details|Kent Lastname|The boy Meg adores really is called Kent Lastname, as though nobody got around to finishing his name.
 11|7|L|Behind the scenes|Ruth's voice|Natasha Melnick, who was Cindy Sanders on Freaks and Geeks, plays Meg's friend Ruth here.
+11|7|L|Small facts|Everyone hides from Meg|After Meg is turned down, each member of the family finds a place to hide so nobody has to comfort her. Lois clings to a ceiling light.
 13|9|L|Small facts|Meg is discovered at preschool|The photographer who offers Meg work spots her at Stewie's preschool graduation.
 13|9|L|Small facts|Joe lends a foot|Lois and Peter can take Meg home from the party only if they leave a replacement. They offer up one of Joe's feet.
 13|9|L|Small facts|Joe's foot is expecting|The episode's last bit of nonsense has Joe fretting because his foot has become pregnant.
@@ -14289,6 +14298,7 @@ const NOTES_RAW = String.raw`
 11|13|L|Small facts|Both critics are told they are right|Brian and Stewie travel to Canada to settle an argument over "Snowbird," and Anne Murray politely accepts both of their theories.
 11|13|L|Small facts|Brian sticks up for the singer|Stewie calls Anne Murray a fraud for not writing her own hit. Brian tries to explain that this is normal in the music business.
 11|13|L|Small facts|Meg has to cover for Chris|Meg's blackmail backfires. Chris runs away, and she is left trying to keep anyone from noticing that he is gone.
+11|13|L|Small facts|Peter's ready-made apologies|Chris comes across cards that his father had printed in advance, all of them apologies for passing gas on other people's cars.
 12|17|L|Small facts|Peter was at the bar|Peter mixes up the children because he slipped away from the park to the Drunken Clam and had to race back when Lois phoned.
 12|17|L|Small facts|Stewie comes back with a stranger|Peter's cover story falls apart when a woman he does not know shows up at the house with the real Stewie.
 12|17|L|Small facts|The new Peter was Quagmire's idea|Peter's cultural awakening begins at the bar, where Quagmire tells him to go out and see more of the world.
@@ -14577,6 +14587,7 @@ const NOTES_RAW = String.raw`
 12|11|L|Small facts|Lois saves Peter from despair|Losing both friends leaves Peter in a very dark mood. Lois talks him around and sends him to make up with Quagmire.
 12|11|L|Small facts|Brian meets the guards|Brian's first try at an apology ends when he sneaks past studio security and gets beaten up for it.
 12|11|L|Behind the scenes|Jerome's voice sings for Marvin Gaye|Kevin Michael Richardson, who plays Jerome, voices Marvin Gaye in the cutaway about the singer's father.
+12|11|L|Small facts|Friends split like a divorce|After Peter shoots Quagmire by accident on a hunting trip, the two of them divide up their shared friends as if they were divorcing.
 13|11|L|Small facts|The lemonade stand thief|The person who took Stewie's tricycle is a neighborhood kid who claims to have been selling lemonade all along.
 13|11|L|Small facts|Lois plays innocent|The morning after she gets rid of Heather, Lois says she has not seen the doll and tells Chris to get over it.
 13|11|L|Small facts|Advice at a doll's grave|Lois tells Chris that he will be happy if he is as good to a real girlfriend as he was to Heather.
@@ -14673,6 +14684,8 @@ const NOTES_RAW = String.raw`
 11|16|L|Small facts|Guilty of being a politician|Much of the jury's case against Mayor West has nothing to do with evidence. They do not trust him because of what he does for a living.
 11|16|L|Small facts|Tom wants a fast verdict|Tom Tucker pushes for a quick guilty verdict from the start. He is still holding out after the 6-6 tie, until Dr. Hartman puts him in his place.
 11|16|L|Small facts|Quagmire uses the break to scold|When Bruce calls for a recess, Quagmire spends it chewing out Brian for not giving in when he had the chance.
+11|16|L|Small facts|A phone in the wrong place|One of the episode's long, drawn-out jokes has Peter reaching around in a public toilet to get his phone back.
+11|16|L|Small facts|Tom Tucker against bare lips|Tom Tucker complains about people who have no mustache, then sees that his prejudice has turned him into his father.
 12|4|L|Small facts|Neil gets it first|Meg finds out how dangerous Mike is by watching him rough up Neil Goldman. Soon afterward, she makes herself his next target.
 12|4|L|Small facts|Meg's escape plans|Before agreeing to face Mike, Meg looks into changing schools. When that does not help, she tries to get herself expelled.
 12|4|L|Hidden details|Peter is the motivation|Quagmire trains Meg to fight by telling her to aim all of her anger at one person. That person is Peter.
@@ -14778,12 +14791,14 @@ const NOTES_RAW = String.raw`
 9|15|R|TV|Augie Doggie|Carol's ex-husband Doggie Daddy is a cartoon dog from this segment, which aired inside The Quick Draw McGraw Show.
 9|15|L|Small facts|First kiss on the beach|Carol and Mayor West's romance moves at high speed. They have their first kiss at the beach, and he proposes when they get back to the Griffins' house.
 9|15|L|Small facts|Lois wins, then regrets it|Lois does persuade Carol to call off the engagement. With both of them miserable and Peter angry at her, she joins the dash to the airport.
+9|15|L|Small facts|Recess with the mayor|Peter and Mayor West dash outside like schoolboys and then argue over the rules of games that they invented.
 10|13|R|People|Phylicia Rashad|She created the role of Clair Huxtable on The Cosby Show, but her former co-star Sanaa Lathan speaks for the character here.
 10|13|R|Books & stage|A Raisin in the Sun|Clair Huxtable's original actress and her voice in this episode, Phylicia Rashad and Sanaa Lathan, had both appeared in this drama.
 10|13|L|Deaths and returns|Fame saves James Woods|James Woods says that being a celebrity got him medical care good enough to undo his death. A young girl was sacrificed in the process.
 10|13|L|Small facts|Only the dog and the baby notice|Lindsey is nearly a copy of Lois, yet just Brian and Stewie seem to catch on. Lois simply tells her how nice she looks.
 10|13|L|Small facts|One silly story too many|Tom turns down Peter's Hollywood plan at first. Having to read a pointless news item on the air changes his mind.
 10|13|L|Small facts|Spotted over coffee|Lois is having coffee with Bonnie when she sees Lindsey kissing somebody who is definitely not Chris.
+10|13|L|Small facts|Dreams are for Chris|Peter gives a speech about following dreams, rejects Meg's wish to dance, and promises to attend Chris's recital. Chris hates his lessons.
 11|5|L|Small facts|The police are in on it|The officers who arrest Joe, Peter, and Quagmire for meddling are crooked. They have been helping Bobby Briggs stay hidden.
 11|5|L|Small facts|Getaway in a squad car|After slipping out of their handcuffs, Joe and the guys continue the hunt for Briggs in a stolen police cruiser.
 11|5|L|Small facts|The chief says no|Joe asks to be put on the Briggs case, and the police chief refuses. The road trip is Peter's idea.
@@ -14794,6 +14809,7 @@ const NOTES_RAW = String.raw`
 11|22|L|Small facts|Carter's royal connections|To make Carter look important, Peter's side dresses up in fancy uniforms and poses as royalty with business to discuss. Mr. Barrington nearly falls for it.
 11|22|L|Small facts|Carter's boot is stopped|Carter is about to give Peter the boot at the country club. Then he learns that the Griffins are guests of the Barringtons.
 11|22|L|Behind the scenes|Teresa Hsiao's first script|This finale was the first Family Guy episode credited to Teresa Hsiao. She went on to help create Awkwafina Is Nora from Queens.
+11|22|L|Small facts|Two very fake nobles|To outrank the Barringtons, Peter and Carter pose as Viscount James Earl Tennis Racket and the Duke of Lacrosse Team.
 13|4|R|People|Frank Sinatra|The singer's take on "When You're Smiling" is a fitting choice for a montage about a dog with a dazzling new set of teeth.
 13|4|L|Small facts|Brian is shy about his smile|Brian's oversized new teeth embarrass him at first. It takes encouragement from the family before he starts showing them off.
 13|4|L|Small facts|Tears get results|Brian's crying at the bar is what moves Quagmire, of all people, to share his dentist's phone number.
@@ -14961,6 +14977,7 @@ const NOTES_RAW = String.raw`
 12|21|L|Small facts|Unga Bunga|The game that breaks the TV has a name. In Unga Bunga, Peter and Chris run at each other with mattresses.
 12|21|L|Small facts|The picture in the refrigerator|To mend the marriage, the two Stewies leave Peter's "I Love You" picture in the refrigerator, where Lois is sure to find it.
 12|21|L|Small facts|Peter had his own show|When Stewie arrives in the past, Peter is the host of a public access program, and Lois sings its theme song.
+12|21|L|Small facts|A hug in 18 years|Stewie's new British father prefers to plan ahead. He pencils in physical contact with his son for 18 years later.
 14|17|L|Small facts|Day care is not good enough|Lois's whole post office adventure begins with a parenting worry. She is unhappy with Stewie's day care and wants a more exclusive school.
 14|17|L|Small facts|The return visit|Stewie's lie starts with good manners. After he sees Chadley's impressive house, he is expected to have Chadley over to his own.
 14|17|L|Small facts|Lois ignores the noises|Lois hears something odd at the post office and thinks nothing of it. Soon afterward, Gretchen is pointing a gun at her.
@@ -15062,6 +15079,7 @@ const NOTES_RAW = String.raw`
 21|15|R|History & news|Emmy Awards|Peter gets only black coffee and toast at Bob's restaurant, because he has none of these trophies to show.
 21|15|R|TV|House Hunters|A cutaway imagines an Australian edition of the real estate show.
 9|13|R|History & news|Columbine High School massacre|One of Peter's failed teenage looks is a trench coat outfit that alludes to this 1999 tragedy.
+9|13|L|Small facts|Carter attacks a bench|Carter hires a backhoe to wreck the things that Peter loves, and a sidewalk bench is slowly crushed along the way.
 7|9|R|Music|Dust in the Wind|This Kansas song plays as Peter wanders around town, worrying about spending a day with O.J. Simpson.
 7|9|R|People|Nick Jonas|Peter is too wrapped up in a magazine about this singer to hear Brian say that Stewie is stuck on the roof.
 7|9|R|People|Robin Williams|Stewie, stuck on the roof in a storm, starts to complain about this comedian, and Brian walks off in the middle.
@@ -15086,6 +15104,7 @@ const NOTES_RAW = String.raw`
 10|17|R|Brands & games|Laser tag|Peter breaks his promise of a family Sunday to play this with the guys, and he comes home with the top score.
 10|17|R|History & news|Bird flu|Peter says his laser tag win means the Griffins will no longer be known only for bringing this to Quahog.
 10|17|L|Callbacks across seasons|Peter turns off his favorite song|With his memory gone, Peter hears "Surfin' Bird" on the jukebox and finds it so annoying that he pulls the plug.
+10|17|L|Hidden details|Whose dog is Brian?|With everybody's memory gone, Brian's scent on Quagmire's lawn convinces the group that he must be Quagmire's dog.
 11|4|R|History & news|Hindenburg disaster|The burning airship is one of the stops when Brian uses the time machine to impress his dates.
 11|4|R|History & news|Racial segregation in the United States|Brian takes one of his time travel dates to this unjust era of American history.
 11|4|R|Movies|Ferris Bueller's Day Off|Brian tries to roll back the time machine's year counter, much like the friends in this film try with a Ferrari.
@@ -15111,6 +15130,7 @@ const NOTES_RAW = String.raw`
 12|9|L|Callbacks across seasons|Angela has replaced him before|Peter also lost this job in "Trading Places," when Angela liked Chris's work better.
 12|9|L|Callbacks across seasons|Lois goes back to work later|The supermarket is not her last job. In season 14, she delivers mail to pay for Stewie's school.
 12|9|L|Callbacks across seasons|The other forklift in Peter's life|In "A Fish Out of Water," Peter is so large that a forklift has to carry him. Here he finally gets to drive one.
+12|9|L|Small facts|Joe walks by forklift|Peter and Quagmire use Peter's forklift to help Joe "walk," and Joe loses his pants in the process.
 13|10|R|People|Allison Janney|She voices Crystal, Quagmire's mother, who has traded her wild past for religion.
 13|10|L|Behind the scenes|One writer for both parents|Tom Devanney wrote this episode and "Quagmire's Dad," so the big stories about Quagmire's father and mother came from the same person.
 13|10|L|Callbacks across seasons|Crystal comes back for a funeral|She is seen again in "Hot Pocket-Dial," when the family buries Quagmire's grandmother. Quagmire cannot behave himself there, either.
@@ -15133,6 +15153,8 @@ const NOTES_RAW = String.raw`
 12|6|R|Brands & games|Saturn|The episode pokes fun at people who drive this car brand, which General Motors had already shut down.
 12|6|R|People|Tony Sirico|One of the stars of "The Sopranos" voices Vinny, the dog the Griffins adopt after losing Brian.
 12|6|L|Small facts|Stewie cannot get the parts|Stewie tries to rebuild his time machine after the accident, but the dealer who sold him the parts has been killed.
+12|6|L|Small facts|Chris and the doggie door|While the family grieves for Brian, Chris tries to squeeze through his little door.
+12|6|L|Small facts|Breakfast for a missing dog|Lois goes on making breakfast for Brian after he is gone.
 24|10|R|People|John Wilkes Booth|Kitt and Dog Holloway had to let him go from their improv group after what he did at the theater.
 24|10|R|History & news|Assassination of Abraham Lincoln|Killing a president turns out to be the one thing an Old West improv group will not put up with.
 24|10|R|Movies|Django Unchained|Cleveland rides with Quiet Burp's gang under the name Django Unclaimed.
@@ -15457,6 +15479,7 @@ const NOTES_RAW = String.raw`
 25|0b|L|Behind the scenes|Disney+ gets it abroad|Hulu is the special's home in the United States. Most other countries got it on Disney+.
 25|0b|L|Behind the scenes|Colton knows the North Pole|Director Greg Colton also made "Road to the North Pole," the Christmas episode that reviewers still bring up when a new one arrives.
 25|0b|L|Hidden details|A fight poster for Santas|The trailer sells the contest like a championship match, with a tagline that wishes the best Santa luck.
+25|0b|L|Behind the scenes|A goodbye to Patrick Stewart|The special opens with a remembrance of the actor, who died in October 2026 after years of guest roles on the show.
 23|0|R|People|Glen Powell|The actor is the guest voice of Patrick McCloskey, the man who keeps beating Joe in the giant pumpkin contest.
 23|0|R|People|Derek Jacobi|Rupert gets a voice when Stewie brings him to life, and it belongs to this celebrated British stage actor.
 23|0|L|Callbacks across seasons|Peter has been this Peter before|The title plays on the nursery rhyme about a pumpkin eater. The season 2 opener, "Peter, Peter, Caviar Eater," did the same thing.

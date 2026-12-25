@@ -306,6 +306,7 @@ const SONGS_RAW = String.raw`
 11|22|Carter's fruit hat song|parody|Carter Pewterschmidt|Carter piles fruit on his head and sings about a movie star of the 1940s.|Carmen Miranda|fruit hat country club
 12|1|Peter's digging song|parody|Peter Griffin|Peter sings while he digs for buried treasure.|"Little Bunny Foo Foo"|treasure map shovel
 12|1|Sailing|played|Christopher Cross|Bruce and Jeffrey sailboard their way to Block Island.||boat bruce jeffrey treasure
+12|1|Minnie the Moocher|cover|Peter Griffin|Peter sings along with the bandleader's famous recording.|Cab Calloway|treasure sing along jazz blues brothers
 12|2|I Hate Myself for Loving You|played|Joan Jett and the Blackhearts|Dr. Hartman rocks out on his break.||doctor break guitar
 12|5|I Will Always Love You|cover|Chris Griffin|Chris thinks that this love ballad is the national anthem.|Dolly Parton and Whitney Houston|national anthem mistake
 12|6|Girls Just Want to Have Fun|played|Cyndi Lauper|The song arrives about 60 years early in a gag about the election of 1920.||women vote history

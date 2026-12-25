@@ -312,12 +312,18 @@ const REFERENCES_RAW = String.raw`
 10|5|Music|scene|Peanut Butter Jelly Time|In the crowd of time-traveling Brians and Stewies, one pair wears the banana costumes from this internet song.
 10|6|Movies|scene|The Hurt Locker|Joe mentions this war film to Kevin, who dislikes it despite supposedly having been in a coma.
 10|7|Movies|scene|Wilhelm scream|Hollywood's favorite stock yell can be heard when Peter's weight brings down a roller coaster.
+10|7|Movies|scene|Footloose|Peter carries a boom box into the Amish village to win people over to rock, a stunt with roots in this 1984 dance film.
 10|8|Movies|title|Cool Hand Luke|The guys land in a Southern prison in an episode named for this Paul Newman film.
 10|8|TV|scene|The Simpsons|The jury in Peter's trial is made up of characters from this show.
 10|9|Movies|title|Grumpy Old Men|Carter is sent to a retirement home in an episode whose name makes this comedy singular.
 10|9|Music|scene|Baker Street|The tune Peter plays when he and Lois have "phone sax."
 10|12|People|scene|Catherine, Princess of Wales|Peter tests the power of thought by picturing himself as this bride at the 2011 royal wedding.
 10|12|People|scene|Elizabeth II|Imagining himself at a royal wedding, Peter asks the groom when this grandmother is going to die.
+10|13|People|scene|Nora Ephron|James Woods throws a teenager at this romantic comedy writer and blames her for making Jack Nicholson go soft.
+10|13|People|scene|Jack Nicholson|James Woods is upset that romantic comedies have turned this actor soft.
+10|13|Movies|scene|The Flintstones in Viva Rock Vegas|Peter names this prehistoric prequel as his favorite period piece.
+10|15|Brands & games|scene|Flintstones Vitamins|Stewie tells how he took one of these chewable tablets and went off to a rave for babies.
+10|15|History & news|scene|Miranda warning|Joe reads Mort an altered version of this speech that police give to people they arrest.
 10|19|Movies|title|Mr. & Mrs. Smith|The episode's name puts Stewie into this 2005 spy film.
 10|20|Movies|plot|Taken|Meg is kidnapped in Europe, and Brian and Stewie go after her.
 10|20|Brands & games|title|Eggo|The episode's name plays on this waffle brand's slogan.
@@ -336,6 +342,7 @@ const REFERENCES_RAW = String.raw`
 11|10|Books & stage|scene|Little Shop of Horrors|The musical that "Suddenly Seymour," sung in this episode, comes from.
 11|12|Movies|scene|Gremlins|Gizmo from this film sits among Brian's ex-girlfriends at Stewie's gathering.
 11|12|People|scene|Madonna|Meg's twin's kidney thief boyfriend gives hers back because he has stolen another one for this pop star.
+11|14|Brands & games|scene|Bowflex|After a bird of prey attacks Chris's songbirds, a joke suggests it is just an ordinary bird that bought this home gym.
 11|15|Movies|title|Urban Cowboy|Drop one letter from this episode's name and you get this John Travolta film.
 11|15|Movies|scene|Star Wars|Peter's life flashes before his eyes, and he decides that the show has done far too much with this saga.
 11|16|Movies|plot|12 Angry Men|Brian holds out against the rest of the jury at Mayor West's murder trial.
@@ -353,6 +360,12 @@ const REFERENCES_RAW = String.raw`
 11|22|Movies|title|No Country for Old Men|One extra word turns this Coen brothers film into an episode about Carter's social set.
 11|22|TV|scene|America's Got Talent|Peter performs the Sanford and Son theme on this contest.
 11|22|TV|scene|Looney Tunes|Carter tries to buddy up to Mr. Barrington the way little Chester bounces around Spike the bulldog in these cartoons.
+11|22|Music|scene|Losing My Religion|Carter quotes this R.E.M. song for a joke, which is out of character for him.
+11|22|People|scene|Michael Stipe|The head of the Barrington family tries to shoot this R.E.M. singer.
+12|1|Movies|plot|National Treasure|The town's rush to find a founder's hidden riches spoofs this Nicolas Cage adventure.
+12|1|TV|scene|Planet Earth|Peter tries his hand at a nature film in the style of this BBC wildlife series.
+12|1|Music|scene|Minnie the Moocher|Peter sings along with this Cab Calloway number.
+12|1|People|scene|Cab Calloway|Peter sings along with this bandleader's recording of "Minnie the Moocher."
 12|2|TV|scene|The Middle|Peter's twin, Chip, floats away on a balloon and becomes the kid on this ABC sitcom.
 12|4|Movies|title|A Fistful of Dollars|Meg faces a school bully in an episode named like this Clint Eastwood western.
 12|5|Music|scene|Volare|Dean Martin leaves Peter's side on a flying piece of rigatoni while singing this Italian standard.
@@ -366,9 +379,14 @@ const REFERENCES_RAW = String.raw`
 12|10|Books & stage|scene|There Was an Old Woman Who Lived in a Shoe|Consuela plays this nursery rhyme tenant, whose landlord wants the place tidied up.
 12|10|Books & stage|scene|Goldilocks and the Three Bears|The old woman is warned to tidy up her shoe or lose it to this fairy tale girl and her trio of housemates.
 12|10|Brands & games|scene|Coors|Red Riding Hood wonders why Grandma needs a party ball from this beer company in the basket.
+12|11|TV|scene|The Love Boat|A pretend episode of this cruise ship series has pirates come aboard to save a fading marriage.
+12|11|Brands & games|scene|Diet Coke|After he is fired, Brian leaves the TV set with a whole case of this soda.
+12|11|Brands & games|scene|Toyota Prius|Brian packs a studio's whole snack table into this hybrid car when he loses his writing job.
+12|12|Movies|scene|Academy Awards|A cutaway makes fun of how the audience claps during this ceremony's tribute to people who died that year.
 12|13|Places|scene|Mount Olympus|The guys look for God among the Greek ones here, and Chronos hands them a gift basket and the current time.
 12|13|People|scene|Aziz Ansari|In India, a theater where this comedian is performing helps convince the guys that God would not live there.
 12|13|People|scene|Conway Twitty|God tells Peter that this country singer wants him to do a joke instead of a cutaway.
+12|15|Movies|scene|Emperor Palpatine|Peter notices that a haze of cigarette smoke makes everybody look like this Star Wars villain.
 12|17|People|scene|Honoré de Balzac|Newly cultured, Peter tests whether the kids can hear this French novelist's last name without laughing.
 12|18|Music|title|Baby Got Back|This Sir Mix-a-Lot hit loses its last word in the name of an episode about Chris and Jerome's daughter.
 12|18|Brands & games|scene|Halo|The guys hear about a kid who stayed awake for 51 hours playing this video game.
