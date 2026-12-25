@@ -40,7 +40,7 @@ const startPuzzles = h => {
     };
     const buttons = () => { at('[data-check]').setAttribute('aria-disabled', picked.length !== 4); at('[data-clear]').setAttribute('aria-disabled', !picked.length); };
     if (isDone(z)) { over(z, today); return; }
-    el().innerHTML = `<h2>${today ? 'Sort it out' : `Sort it out, puzzle ${z.n + 1}`}</h2><p>Find four groups of four. Some cards look like they fit in two places, but there is only one way to sort them all.${today ? ' It pays 20 points, minus 3 for each mistake.' : ''}</p>
+    el().innerHTML = `<h2>${today ? 'Sort it out' : `Sort it out, puzzle ${z.n + 1}`}</h2><p>Find four groups of four. Some cards look like they fit in two places, but there is only one way to sort them all.${today ? ' It pays 20 points, minus 3 for each mistake.' : z.paid ? ' You already took your shot at the points here, so this one is just for fun.' : ' It pays 8 points, minus 1 for each mistake.'}</p>
     <ul class="so-got" data-got hidden></ul><div class="so-cards" data-cards role="group" aria-label="Cards"></div><p class="so-say" data-say role="status"></p><p class="so-left" data-left></p>
     <div class="row so-do"><button class="btn go" data-check>Check these four</button><button class="btn" data-mix>Shuffle</button><button class="btn" data-clear>Clear</button></div><div class="row"><a class="lk" href="#play/sort/more">Older puzzles</a><a class="lk" href="#play">Leave the game</a></div>`; paint();
     el().onclick = e => {
@@ -64,8 +64,8 @@ const startPuzzles = h => {
   };
   const finish = (z, today) => {
     const found = z.tries.filter(t => right(z.n, t)).length, m = misses(z), before = F.sort[z.n]?.paid;
-    if (today) { const y = new Date(z.day + 'T12:00'); y.setDate(y.getDate() - 1); if ((F.sortLast || '') < z.day) { F.sortStreak = F.sortLast === day(y) ? (F.sortStreak || 0) + 1 : 1; F.sortLast = z.day; } F.best.sortStreak = Math.max(F.best.sortStreak || 0, F.sortStreak); F.sort[z.n] = { n: z.n, tries: z.tries, won: z.won }; }
-    const kept = F.sort[z.n]; if (z.won && !before) F.sorted = (F.sorted || 0) + 1; if (z.won || before) kept.paid = 1; save();
+    if (today) { const y = new Date(z.day + 'T12:00'); y.setDate(y.getDate() - 1); if ((F.sortLast || '') < z.day) { F.sortStreak = F.sortLast === day(y) ? (F.sortStreak || 0) + 1 : 1; F.sortLast = z.day; } F.best.sortStreak = Math.max(F.best.sortStreak || 0, F.sortStreak); F.sort[z.n] = { n: z.n, tries: z.tries, won: z.won, ...(F.sort[z.n]?.did ? { did: 1 } : {}) }; }
+    const kept = F.sort[z.n]; if (z.won && !before) F.sorted = (F.sorted || 0) + 1; if (z.won || before) kept.paid = 1; if (z.won) kept.did = 1; save();
     if (today) win(z.won ? 20 - m * 3 + Math.min(10, F.sortStreak) : found * 2); else if (!before) win(z.won ? 8 - m : found); if (z.won) party(); over(z, today, true);
   };
   const over = (z, today, fresh) => {
@@ -79,13 +79,13 @@ const startPuzzles = h => {
     el().onclick = e => {
       const said = el().querySelector('[data-said]');
       if (e.target.closest('[data-copy]')) navigator.clipboard.writeText(text + 'https://familyguystudyguide.com/#play/sort').then(() => { said.textContent = 'Copied. Paste it anywhere.'; }, () => { said.textContent = text; });
-      else if (e.target.closest('[data-over]')) { const paid = F.sort[z.n]?.paid; F.sort[z.n] = { n: z.n, tries: [], won: false, ...(paid || z.tries.length ? { paid: 1 } : {}) }; save(); board(F.sort[z.n], false); }
+      else if (e.target.closest('[data-over]')) { const { paid, did } = F.sort[z.n] || {}; F.sort[z.n] = { n: z.n, tries: [], won: false, ...(did || z.won ? { did: 1 } : {}), ...(paid || z.tries.length ? { paid: 1 } : {}) }; save(); board(F.sort[z.n], false); }
     };
   };
   const archive = () => {
-    const l = open().reverse(); el().onclick = null;
-    el().innerHTML = `<h2>Older puzzles</h2><p>Every puzzle lands here the day after it comes out. They pay fewer points than today's.</p><div class="row"><a class="btn go" href="#play/sort">Today's puzzle</a>${back}</div>
-    <ul class="so-old">${l.map(n => { const z = F.sort[n], s = !z || !z.tries.length ? z?.paid ? 'Play again' : 'Not played' : z.won ? 'Solved' : isDone(z) ? 'Missed' : 'Started'; return `<li class="${s === 'Solved' ? 'done' : ''}"><a href="#play/sort/${n + 1}"><b>Puzzle ${n + 1}</b><span>${s}</span></a></li>`; }).join('')}</ul>`;
+    const l = open().reverse(), did = n => F.sort[n]?.won || F.sort[n]?.did; el().onclick = null;
+    el().innerHTML = `<h2>Older puzzles</h2><p>Every puzzle lands here the day after it comes out. Each one pays 8 points the first time, minus 1 for each mistake. <b>${l.filter(did).length} of ${l.length} solved.</b></p><div class="row"><a class="btn go" href="#play/sort">Today's puzzle</a>${back}</div>
+    <ul class="so-old">${l.map(n => { const z = F.sort[n], s = did(n) ? 'Solved' : !z || !z.tries.length ? z?.paid ? 'Play again' : 'Not played' : z.won ? 'Solved' : isDone(z) ? 'Missed' : 'Started'; return `<li class="${s === 'Solved' ? 'done' : ''}"><a href="#play/sort/${n + 1}"><b>Puzzle ${n + 1}</b><span>${s}</span></a></li>`; }).join('')}</ul>`;
   };
 
   // ---- what came first? ----
@@ -127,7 +127,7 @@ const startPuzzles = h => {
         const mine = rows().map(x => l[+x.dataset.i]), good = mine.filter((x, i) => x === want[i]).length, ok = good === N; run = ok ? run + 1 : 0; F.best[o.key] = Math.max(F.best[o.key] || 0, run); F[o.key + 'Day'] = day(); save(); if (ok) { win(4 + Math.min(4, run - 1)); if (run % 5 === 0) party(); }
         list.classList.add('told'); list.innerHTML = want.map((x, i) => { const p = mine.indexOf(x); return `<li class="${p === i ? 'yes' : 'no'}">${pic(x)}<div><p>${esc(x.text)}</p><p class="meta"><b>${p === i ? 'Right spot' : `You had this at number ${p + 1}`}</b> ${note(x)}</p></div></li>`; }).join('');
         list.before(el().querySelector('[data-say]'), el().querySelector('[data-foot]')); if (el().getBoundingClientRect().top < 0) el().scrollIntoView({ block: 'start' }); // the answer reads from the top
-        say(ok ? `Right. That is ${run} in a row.` : `Not quite. ${good ? `${good} of ${N} ${good === 1 ? 'was' : 'were'} in the right spot.` : 'None were in the right spot.'} Here is the real order.`);
+        say(ok ? `${run > 1 ? `Right. That is ${run} in a row.` : 'Right. Get the next one and you have a streak.'}` : `Not quite. ${good ? `${good} of ${N} ${good === 1 ? 'was' : 'were'} in the right spot.` : 'None were in the right spot.'} Here is the real order.`);
         el().querySelector('[data-foot]').innerHTML = `<button class="btn go" data-more>${o.more[ok ? 0 : 1]}</button>${after}${back}`; el().querySelector('[data-more]').focus({ preventScroll: true });
       };
     }; next();
