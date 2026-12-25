@@ -80,7 +80,7 @@ export const buildTrivia = ctx => {
 
   // a short chime, only when the player has turned the car's sound on
   let ac = null;
-  const chime = good => { try { if (!ctx.car?.fx?.soundOn) return; ac ||= new (window.AudioContext || window.webkitAudioContext)(); const t = ac.currentTime;
+  const chime = good => { try { if (!ctx.car?.fx?.soundOn) return; ac ||= ctx.car.audio?.context || new (window.AudioContext || window.webkitAudioContext)(); const t = ac.currentTime;
     (good ? [[660, 0], [880, .09], [1320, .18]] : [[330, 0], [262, .14]]).forEach(([f, d]) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = good ? 'triangle' : 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0, t + d); g.gain.linearRampToValueAtTime(.07, t + d + .02); g.gain.exponentialRampToValueAtTime(.001, t + d + .3); o.connect(g); g.connect(ac.destination); o.start(t + d); o.stop(t + d + .32); }); } catch (e) { /* no sound is fine */ } };
 
   // ---- what is up now: one question at a time ----

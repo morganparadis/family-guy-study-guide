@@ -17,7 +17,7 @@ export const buildCollect = ctx => {
   const ground = (x, z) => { const h = world.heightAt(x, z); return h === h ? h : 0; };   // looked up each time: jumps are added on top of the world's ground
   const say = (t, ms) => hud.message(t, ms);
   const pop = (hz, len = .09) => { // a short blip when you pick something up, only if the car's sound is on
-    try { if (!ctx.car?.fx?.soundOn) return; const A = pop.a ||= new (window.AudioContext || window.webkitAudioContext)(), o = A.createOscillator(), g = A.createGain(); o.type = 'square'; o.frequency.value = hz; g.gain.value = .022; g.gain.setTargetAtTime(0, A.currentTime + len, .03); o.connect(g).connect(A.destination); o.start(); o.stop(A.currentTime + len + .2); } catch { /* no sound */ }
+    try { if (!ctx.car?.fx?.soundOn) return; const A = pop.a ||= ctx.car.audio?.context || new (window.AudioContext || window.webkitAudioContext)() /* the car's own */, o = A.createOscillator(), g = A.createGain(); o.type = 'square'; o.frequency.value = hz; g.gain.value = .022; g.gain.setTargetAtTime(0, A.currentTime + len, .03); o.connect(g).connect(A.destination); o.start(); o.stop(A.currentTime + len + .2); } catch { /* no sound */ }
   };
 
   // ---- where the car can get to ----
@@ -110,7 +110,7 @@ export const buildCollect = ctx => {
     await askNow(t);
   };
   // a tape can be grabbed any time but during a mission. In a chase, a pop quiz, or the daily run, its question waits its turn.
-  const waiting = [], mustWait = () => !!(asking || play.busy || ctx.trivia?.active || ctx.trivia?.cardOpen || (ctx.cops?.stars || 0) > 0);
+  const waiting = [], mustWait = () => !!(asking || (play.busy && play.busy !== 'first') || ctx.trivia?.active || ctx.trivia?.cardOpen || (ctx.cops?.stars || 0) > 0);
   const askNow = async t => {
     const r = await quiz(t, `Tape ${t.n} of ${tapes.length} found`);
     if (r?.right) { say(`Tape unlocked! ${total()} of ${tapes.length}`, 2600); setTimeout(() => ctx.menu?.open?.('shelf', { play: t.id }), 900); }
@@ -238,7 +238,7 @@ export const buildCollect = ctx => {
     // tapes turn and bob; touching one asks its question
     for (let i = 0; i < tapes.length; i++) { const t = tapes[i]; if (t.found) continue; const d2 = (t.x - car.x) ** 2 + (t.z - car.z) ** 2; if (d2 > 40000) continue;
       Q.setFromAxisAngle(UP, spin * .6 + i).multiply(TILT); P.set(t.x, t.y + 1.3 + Math.sin(spin * 2 + i) * .12, t.z); tapeMesh.setMatrixAt(i, M.compose(P, Q, S)); touched = true;
-      if (d2 < 7.3 && Math.abs(t.y - car.y) < 3) { if (play.busy && play.busy !== 'daily') { if (nagT < 0) { nagT = 5; say('A tape! Come back for it when you are free.', 2200); } } else pickUp(t); }
+      if (d2 < 7.3 && Math.abs(t.y - car.y) < 3) { if (play.busy && play.busy !== 'daily' && play.busy !== 'first') { if (nagT < 0) { nagT = 5; say('A tape! Come back for it when you are free.', 2200); } } else pickUp(t); }
     }
     if (waiting.length && !mustWait()) { if ((waitT += dt) > 1) { waitT = 0; askNow(waiting.shift()); } } else waitT = 0;
     tapeMesh.instanceMatrix.needsUpdate = true;
