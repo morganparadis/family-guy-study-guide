@@ -14,7 +14,11 @@ const CSS = `
 .first-card p{margin:0}.first-card p b{display:inline-block;background:#ffd60a;border:2px solid #111;border-radius:.35em;padding:0 .4em;line-height:1.25}
 .first-card .bar{height:max(9px,calc(var(--u)*.7));flex:1;border:2px solid #111;border-radius:99px;background:#e6e6e6;overflow:hidden}.first-card .bar i{display:block;height:100%;background:#58c93f;transform-origin:0 50%;transform:scaleX(0)}
 .hud .first-card button{pointer-events:auto;flex:none;min-height:36px;padding:0 .9em;background:#fff;font:700 max(var(--min,13px),calc(var(--u)*1))/1 "Libre Franklin",system-ui,sans-serif;border-width:2px;box-shadow:none}
-.hud .first-card button:hover{background:#ffd60a}.hud.touch .first-card button{min-height:44px}
+.hud .first-card button:hover{background:#ffd60a}.hud.touch .first-card button{min-height:44px}.hud.touch .first-card .fr[hidden]{display:none}
+/* phones: the title, the way there, and Skip share one row, and the words step aside once the car is rolling */
+@media (orientation:portrait) and (max-width:700px),(orientation:landscape) and (max-height:520px){.hud.touch .first-card{grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:0 8px;padding:2px 6px 5px 9px;border-width:2.5px;line-height:1.25;flex:none}.hud.touch .slot-question:has(.first-card:not([hidden])){max-height:none}
+.hud.touch .first-card .fr:not([hidden]){display:contents}.hud.touch .first-card .fr>div,.hud.touch .first-card .far{grid-row:1}.hud.touch .first-card button{grid-area:1/3;margin-block:2px}.hud.touch .first-card button span{display:none}
+.hud.touch .first-card p{grid-area:2/1/auto/-1}.hud.touch .first-card .bar{grid-area:3/1/auto/-1;height:7px;border-width:1.5px;margin-top:4px}.hud.touch .first-card.rolling p{display:none}}
 `;
 const ARROWS = ['\u2191', '\u2197', '\u2192', '\u2198', '\u2193', '\u2199', '\u2190', '\u2196'];
 
@@ -31,7 +35,7 @@ export const buildFirst = ctx => {
   const rec = save.first; rec.step = Math.max(0, rec.step | 0);
   { const s = doc.createElement('style'); s.textContent = CSS; doc.head.append(s); }
   const card = doc.createElement('div'); card.className = 'first-card'; card.hidden = true;
-  card.innerHTML = '<div class="fr"><div><small></small><h3></h3></div><span class="far" aria-hidden="true"></span></div><p role="status"></p><div class="fr"><span class="bar" aria-hidden="true"><i></i></span><button type="button">Skip the lessons</button></div>';
+  card.innerHTML = '<div class="fr"><div><small></small><h3></h3></div><span class="far" aria-hidden="true"></span></div><p role="status"></p><div class="fr"><span class="bar" aria-hidden="true"><i></i></span><button type="button" aria-label="Skip the lessons">Skip<span> the lessons</span></button></div>';
   hud.slot('question').prepend(card);
   const $ = q => card.querySelector(q), kick = $('small'), head = $('h3'), far = $('.far'), text = $('p'), bar = $('.bar i');
   card.querySelector('button').addEventListener('click', e => { e.currentTarget.blur(); quit(); });
@@ -93,7 +97,7 @@ export const buildFirst = ctx => {
     if ((signT -= dt) <= 0) { signT = .3; for (const o of ctx.missions?.spots || []) if (o.beacon?.obj.visible) { o.beacon.obj.visible = false; signs.push(o.beacon.obj); } } // more of them are lit while the car moves
     const s = STEPS[i]; r.t += dt; if (s.tick(r, dt)) { next(); return; } if (!on || racing) return;
     if (r.t > 100 && i !== 2 && i !== 5 && i !== 6) { say('Good enough. On to the next one', 2200); i + 1 < STEPS.length ? enter(i + 1) : end(1); return; }
-    show(!T()?.busy);
+    show(!T()?.busy); if (touch()) card.classList.toggle('rolling', r.t > 8 && car.speed > (card.classList.contains('rolling') ? 1.5 : 4));
     const to = r.to; if (to) { pin.x = to.x; pin.z = to.z; play.pins.set('first', pin); if (r.bare) unmark(); else mark(to.x, to.z, r.tall);
       const d = dist(to), a = Math.atan2(to.x - car.x, to.z - car.z) - car.heading, w = `${ARROWS[((Math.round(-a / (Math.PI / 4)) % 8) + 8) % 8]} ${Math.round(d / 5) * 5} m`; if (w !== shownFar) { shownFar = w; far.textContent = w; }
       if ((routeT -= dt) <= 0) { routeT = 1.2; play.route = line = r.tape ? wayToTape(ctx, r.tape) : wayTo(ctx, to.x, to.z); } }

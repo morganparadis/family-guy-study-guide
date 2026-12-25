@@ -8,6 +8,7 @@ const CSS = `.chase-tint{position:absolute;inset:0;pointer-events:none;z-index:1
 .chase-fade{position:absolute;inset:0;pointer-events:none;z-index:4;background:#111;opacity:0;transition:opacity .25s}
 .hud .chase-title{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);text-align:center;opacity:0;transition:opacity .25s;color:#fff;font-size:calc(var(--u)*2);line-height:1.1;width:min(90%,40rem)}
 .hud .chase-title b{display:block;font-weight:400;font-size:calc(var(--u)*4.4);color:#ffd60a}.hud .chase-title.on{opacity:1}
+@media (orientation:portrait) and (max-width:700px),(orientation:landscape) and (max-height:520px){.hud.touch .chase-title{font-size:16px}.hud.touch .chase-title b{font-size:28px}}
 .mis-top .chase-brief .ep{font-weight:700}
 @media (prefers-reduced-motion:reduce){.chase-tint,.chase-fade,.hud .chase-title{transition:none}}`;
 

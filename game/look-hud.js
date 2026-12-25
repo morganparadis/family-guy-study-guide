@@ -57,6 +57,12 @@ const CSS = `
 /* phones: big words stay off the answer arches while a question is up, and the cards at the left stay above the steering area when the car is slow */
 .hud.touch:has(.slot-question>.tq-banner:not([hidden])) .msg{top:54%;font-size:max(20px,calc(var(--u)*2.2))}
 @media (orientation:landscape) and (max-height:520px){.hud.touch:has(.slot-question>.tq-banner:not([hidden])) .msg{top:58%;max-width:min(40%,calc(100% - 420px))}}
+/* phones: with no question up, big words go in the sky, under whatever is at the top, and not across the road */
+@media (orientation:portrait) and (max-width:700px),(orientation:landscape) and (max-height:520px){.hud.touch:not(:has(.slot-question>.tq-banner:not([hidden]))) .msg{font-size:22px}}
+@media (orientation:portrait) and (max-width:700px){.hud.touch .speed{width:calc(var(--u)*7.4);height:calc(var(--u)*7.4)}.hud.touch .speed .mph{font-size:22px}.hud.touch .speed .mph+text{display:none}
+.hud.touch:not(:has(.slot-question>.tq-banner:not([hidden]))) .msg{top:calc(max(env(safe-area-inset-top),var(--u)*.8) + var(--u)*11.5 + 26px)}.hud.touch:not(:has(.slot-question>.tq-banner:not([hidden]))):has(.docked .mis-meter:not([hidden])) .msg{top:calc(max(env(safe-area-inset-top),var(--u)*.8) + var(--u)*11.5 + 72px)}.hud.touch:is(:has(.first-card:not([hidden]),.fixer:not([hidden]),.sight.on,.hs-offer:not([hidden]),.hint:not(.off)),body:has(.boat-card:not([hidden])) *):not(:has(.slot-question>.tq-banner:not([hidden]))) .msg{top:calc(max(env(safe-area-inset-top),var(--u)*.8) + var(--u)*11.5 + 112px)}}
+@media (orientation:landscape) and (max-height:520px){.hud.touch:not(:has(.slot-question>.tq-banner:not([hidden]))):not(:has(.rc-count:not([hidden]))) .msg{top:max(env(safe-area-inset-top),calc(var(--u)*.8))}.hud.touch:is(:has(.first-card:not([hidden]),.fixer:not([hidden]),.sight.on,.hs-offer:not([hidden]),.hint:not(.off)),body:has(.boat-card:not([hidden])) *):not(:has(.slot-question>.tq-banner:not([hidden]))) .msg{top:30%}
+.hud.touch:has(.msg.on) .goals:not(.slim),.hud.touch:is(:has(.slot-question>:not([hidden])),:has(.hint:not(.off))) .wear{visibility:hidden}}
 body:has(.drive.touch:not(.off)) .hud:has(.goals:not([hidden]):not(.slim)):not(:has(.tq-banner:not([hidden]))){z-index:7}
 .hud.touch:has(.rc-count:not([hidden])) .hint{visibility:hidden}
 @media (prefers-reduced-motion:reduce){.hud .msg,.hud .hint{transition:none}.hud .coins.pop .coin,.hud .msg.on.bounce{animation:none}}

@@ -182,6 +182,10 @@ body.dx-open .hud,body.dx-open .drive{visibility:hidden}
 .hud .goal.can{background:#ffd60a}.hud .goal .gk{border:2px solid #111;border-radius:.35em;padding:0 .45em;background:#fff}
 .hud.touch .goal .gk{display:none}
 .hud.touch .goals{min-width:164px}
+/* phones: each card is a title and a line or two, wide and short */
+@media (orientation:portrait) and (max-width:700px),(orientation:landscape) and (max-height:520px){
+  .hud.touch .goals:not(.slim){width:224px;gap:5px}.hud.touch .goals:not(.slim) .goal{gap:0;padding-block:3px 4px;border-width:2.5px}
+  .hud.touch .goal b{margin-bottom:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.hud.touch .goal .gb,.hud.touch .quest .gl:last-child{display:none}}
 @media (orientation:landscape) and (max-height:520px){.hud.touch .quest .gb,.hud.touch .quest .gl:last-child{display:none}
   .hud.touch .goals{top:calc(max(env(safe-area-inset-top),var(--u)*.8) + var(--u)*4.9 + 43px);gap:5px}.hud.touch .goals:not(.slim) .goal{gap:1px;padding-block:3px}.hud.touch .goal b{margin-bottom:0}}
 

@@ -16,12 +16,12 @@ const CSS = `
 .hud.touch .boost-tag{display:none}
 .hud .feel-say{position:absolute;left:50%;bottom:calc(24% + var(--u)*5.6);transform:translateX(-50%);max-width:52%;text-align:center;white-space:nowrap;font-size:calc(var(--u)*2.1);line-height:1;color:#ffd60a;opacity:0;transition:opacity .18s}
 .hud .feel-say.on{opacity:1}.hud .feel-say.bounce{animation:feel-in .26s cubic-bezier(.2,1.7,.4,1)}
-@media (orientation:portrait) and (max-width:700px){.hud.touch .chain{bottom:36%}.hud.touch .feel-say{bottom:calc(36% + var(--u)*5.6);max-width:92%}}
+@media (orientation:portrait) and (max-width:700px){.hud.touch .feel-say{bottom:calc(36% + var(--u)*5.6);max-width:92%}}
 .hud .goals{transition:opacity .2s}
 .hud .goals.slim{width:auto;max-width:calc(var(--u)*17);justify-items:start;gap:calc(var(--u)*.35);opacity:.88}
 .hud .goals.slim .goal{min-height:0;max-width:100%;padding:calc(var(--u)*.12) calc(var(--u)*.55);border-width:calc(var(--u)*.2);border-radius:99px;box-shadow:none}
 .hud .goals.slim .goal b{font-size:max(var(--min,13px),calc(var(--u)*.95));margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hud .goals.slim .gl,.hud .goals.slim .gb{display:none}
+.hud .goals.slim .gl,.hud .goals.slim .gb{display:none}.hud.touch .goals.slim .goal{pointer-events:none}
 @keyframes bm-full{to{stroke:#fff3a0}}
 @keyframes feel-in{from{transform:translateX(-50%) scale(.5)}}
 @media (prefers-reduced-motion:reduce){.hud .speed.full .bm-on,.hud .feel-say.bounce{animation:none}}
@@ -102,7 +102,7 @@ export const buildFeel = ctx => {
 
   // ---- the left cards shrink to a line each while the car is moving fast ----
   let goals = null, slim = false, slimT = 0;
-  const tidy = dt => { goals ||= hud.el.querySelector('.goals'); if (!goals) return; const v = Math.abs(state.speed), want = slim ? v > 8 : v > 15; if (want === slim) { slimT = 0; return; } if ((slimT += dt) < (slim ? .7 : .5)) return; slim = want; slimT = 0; goals.classList.toggle('slim', slim); };
+  const tidy = dt => { goals ||= hud.el.querySelector('.goals'); if (!goals) return; const v = Math.abs(state.speed), on = hud.el.classList.contains('touch') ? 3 : 15, want = slim ? v > on * .53 : v > on; if (want === slim) { slimT = 0; return; } if ((slimT += dt) < (slim ? .7 : .5)) return; slim = want; slimT = 0; goals.classList.toggle('slim', slim); };
 
   // ---- a long slide throws sparks off the back wheels: white at first, then gold, then orange, so holding it feels like something ----
   let slideT = 0, spitT = 0; const HEAT = [[1, .97, .85], [1, .8, .2], [1, .45, .12]];

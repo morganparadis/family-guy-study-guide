@@ -22,11 +22,14 @@ const CSS = `
 .drive.touch .pedals button{position:absolute;pointer-events:none;font-size:15px;letter-spacing:.03em}
 .drive.touch .gas{right:var(--r);bottom:calc(var(--b) + var(--u)*10.6);width:88px;height:88px;background:#d2161e;color:#fff!important;font-size:19px!important}
 .drive.touch .brake{right:calc(var(--r) + 96px);bottom:calc(var(--b) + var(--u)*10.6 - 22px);width:70px;height:70px;background:#ffd60a}
-.drive.touch .brake.back{font-size:13.5px;letter-spacing:-.02em;background:#fff}
+.drive.touch .brake.back{font-size:14px;letter-spacing:-.03em;background:#fff}
 .drive.touch .slide{right:calc(var(--r) + 74px);bottom:calc(var(--b) + var(--u)*10.6 + 60px);width:62px;height:62px;background:#fff}
 .drive.touch .boost{right:calc(var(--r) + 4px);bottom:calc(var(--b) + var(--u)*10.6 + 98px);width:64px;height:64px;font-size:14px!important;letter-spacing:0!important;background:linear-gradient(#ffd60a,#ffd60a) bottom/100% calc(var(--fill,0)*100%) no-repeat #fff}
 .drive.touch .boost.low{color:#777}
 .drive.touch .pedals button.on{transform:translateY(3px);box-shadow:0 0 0 #111;filter:brightness(.86)}
+@media (orientation:portrait) and (max-width:700px){ /* upright, the pedals sit lower, over a smaller speed dial, so they cover less of the road */
+  .drive.touch .gas{bottom:calc(var(--b) + var(--u)*8)}.drive.touch .brake{bottom:calc(var(--b) + var(--u)*8 - 22px)}.drive.touch .slide{bottom:calc(var(--b) + var(--u)*8 + 60px)}.drive.touch .boost{bottom:calc(var(--b) + var(--u)*8 + 98px)}
+}
 @media (orientation:landscape) and (max-height:520px){
   .drive.touch .steer,.drive.touch .pedals{height:72%}
   .drive.touch .pedals{height:calc(var(--b) + 184px)}
