@@ -3,7 +3,7 @@
 // Original design: striped posts, a colored beam, a sign board on top, a tinted curtain, and a colored strip on the road.
 import { COLORS } from './trivia-card.js';
 
-const CLEAR = 4.3, POST = .34, BEAM = .5, SIGN = 3, STRIP = 14, SEG = 7, BITS = 110; // meters, and how many confetti pieces
+const CLEAR = 4.3, POST = .34, BEAM = .5, SIGN = 3, STRIP = 14, SEG = 7, BITS = 110, AROUND = 16; // meters, and how many confetti pieces. AROUND: how far to the side of the arches still counts as driving around them
 const FONT = '"Lilita One","Arial Black",Impact,sans-serif';
 
 export const makeGates = (ctx, { calm = () => false } = {}) => {
@@ -176,7 +176,7 @@ export const makeGates = (ctx, { calm = () => false } = {}) => {
       if (jump < 9 && prevAlong !== 0 && (prevAlong < 0) !== (along < 0) && Math.abs(prevAlong) < 12 && Math.abs(along) < 12) { // the car crossed the line of arches this frame
         const t = prevAlong / (prevAlong - along), at = prevLat + (lat - prevLat) * t;
         if (Math.abs(at) <= spot.half + .2) { const k = Math.max(0, Math.min(n - 1, Math.floor((spot.half - at) / spot.lane))); out.picked = flipped ? n - 1 - k : k; } else out.picked = -1; // k counts lanes from the first driver's left
-        hit = out;
+        if (Math.abs(at) <= spot.half + AROUND) hit = out; // the same line crossed on another street, on the way here, is not a miss
       } else if (Math.abs(along) > 14 && (along > 0) !== flipped && jump < 9) { flipped = along > 0; place(); } // the driver came round to the other side: keep A on the left
     }
     prevAlong = along; prevLat = lat; prevX = car.x; prevZ = car.z;
