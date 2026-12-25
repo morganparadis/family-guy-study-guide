@@ -1,11 +1,11 @@
 /* On TV in Quahog: a page of listings, like the TV guide by the couch. Used by #ontv and by the plain pages in ontv/. */
 .tg-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:center}
-.tg-bug{background:var(--red);color:#fff;border:4px solid var(--k);padding:12px 22px;text-align:center;font-weight:800;line-height:1.1}.top .tg-bug{margin:0;font-size:16px}.tg-bug b{display:block;font:400 48px/1 "Lilita One","Arial Black",sans-serif;color:var(--sun);margin:4px 0}
+.tg-bug{background:var(--red);color:#fff;border:4px solid var(--k);padding:12px 22px;text-align:center;font-weight:800;line-height:1.1}.top .tg-bug{margin:0;font-size:16px}.top .tg-say p{margin-top:0}.top .tg-row{max-width:900px}.tg-bug b{display:block;font:400 48px/1 "Lilita One","Arial Black",sans-serif;color:var(--sun);margin:4px 0}
 .tg-kinds{display:flex;flex-wrap:wrap;gap:3px;border:3px solid var(--k);background:var(--k);margin-bottom:22px}
 .tg-kinds button{flex:1 0 auto;min-height:48px;padding:8px 14px;border:0;border-radius:0;background:#fff;color:var(--ink);font-weight:800;font-size:16px}.tg-kinds button:hover{background:var(--sun)}.tg-kinds button[aria-pressed=true]{background:var(--red);color:#fff}.tg-kinds span{font-weight:600}
 .tg-kinds button:focus-visible{outline:4px solid var(--k);outline-offset:-7px}.tg-kinds button[aria-pressed=true]:focus-visible{outline-color:#fff}
 #v-ontv .filters{grid-template-columns:repeat(3,minmax(0,1fr))}
-.tg-list,.tg-top{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:20px}.tg-top{grid-template-columns:minmax(0,1fr)}.tg-top:empty{display:none}.tg-top .tg-row{background:#fff6c9}
+.tg-list,.tg-top{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:20px}.tg-top{grid-template-columns:minmax(0,1fr);grid-column:1/-1;margin:0}.tg-top:empty{display:none}
 .tg-row{display:grid;grid-template-columns:200px minmax(0,1fr);border:4px solid var(--k);background:#fff;overflow-wrap:anywhere}
 .tg-pic{border-right:4px solid var(--k);background:var(--sun);display:flex;flex-direction:column}.tg-pic .tile{border:0;border-bottom:4px solid var(--k)}.tg-pic .code{position:absolute;left:0;bottom:0;background:var(--red);color:#fff;padding:4px 9px;font-size:17px;border:solid var(--k);border-width:3px 3px 0 0}
 .tg-tag{padding:8px 10px;font-size:14px;font-weight:600;line-height:1.3}
