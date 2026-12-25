@@ -33,8 +33,9 @@ const day = d => new Date(d + 'T12:00').toLocaleDateString('en-US', { month: 'sh
 
 // ---- saved progress (this browser, and account.js for people who sign in) ----
 const KEY = 'fg-study-v1';
-const store = Object.assign({ box: {}, best: {}, deck: 'all', level: '2', len: '10', range: '', card: null, quiz: null }, (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } })());
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch {} window.fgAccount?.touch(); };
+const store = mend({ box: {}, best: {}, deck: 'all', level: '2', len: '10', range: '', card: null, quiz: null }, (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } })());
+if (!Array.isArray(store.quiz?.qs) || !Array.isArray(store.quiz.miss)) store.quiz = null; if (store.board && !Array.isArray(store.board)) delete store.board; for (const k of ['asked', 'caught', 'seen']) if (typeof store[k] !== 'object') delete store[k]; // damaged parts start over
+let unsaved = 0; const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch { unsaved ||= setTimeout(() => PLAY.warn('This browser is not letting the site save. What you win now lasts only until you close this page.'), 3000); } window.fgAccount?.touch(); };
 
 // ---- flashcards: five boxes, missed cards go back to box 0 ----
 const deckOf = { all: () => [...cards.values()], refs: () => [...cards.values()].filter(c => c.id[0] === 'r'), facts: () => [...cards.values()].filter(c => c.id[0] === 'f'), cast: () => [...cards.values()].filter(c => c.id[0] === 'c') };
@@ -634,7 +635,7 @@ const route = () => {
   let rest, sub; [view, rest, sub] = location.hash.slice(1).split('/'); if (!Object.hasOwn(views, view)) view = 'explore'; const at = location.hash, page = rest ? view + '/' + rest + (sub === 'quiz' ? '/quiz' : '') : view, open = view === 'explore' || ready(page);
   for (const v in views) $('v-' + v).hidden = v !== view;
   document.querySelectorAll('nav a').forEach(a => { if (a.hash === '#' + (UNDER[view] || view) && location.hash !== '#play/account') { a.setAttribute('aria-current', 'page'); } else a.removeAttribute('aria-current'); });
-  $('wait').hidden = open; if (!open) $('wait').innerHTML = 'One moment...';
+  $('wait').hidden = open; if (!open && waiting !== at) { $('wait').innerHTML = 'One moment...'; setTimeout(() => { if (waiting === at && !$('wait').hidden) $('wait').innerHTML = 'Still loading. A slow connection can take a minute.'; }, 10000); }
   shut(); document.querySelectorAll('video').forEach(v => v.pause()); document.querySelectorAll('iframe').forEach(f => f.remove());
   if (!open) { for (const v in views) $('v-' + v).hidden = true; scrollTo(0, 0); if (waiting !== at) { waiting = at; const mine = () => waiting === at && location.hash === at; need(page).then(() => { if (mine()) { waiting = ''; route(); } }, () => { if (mine()) { waiting = ''; $('wait').innerHTML = SORRY; } }); } return; }
   waiting = '';
@@ -649,7 +650,7 @@ const route = () => {
 let arrived = false;
 document.querySelector('.skip').addEventListener('click', e => { e.preventDefault(); $('main').focus(); });
 // progress that arrives from another device, or from another tab on this one
-const adopt = s => { for (const k of ['box', 'best', 'seen', 'caught', 'asked', 'askedN', 'board', 'nick']) if (s[k] !== undefined) store[k] = s[k]; else if (k === 'nick') delete store.nick; else store[k] = k === 'askedN' ? 0 : k === 'board' ? [] : {}; PLAY.adopt(s.play || {});
+const adopt = s => { for (const k of ['box', 'best', 'seen', 'caught', 'asked', 'askedN', 'board', 'nick']) if (s[k] !== undefined) store[k] = s[k]; else if (k === 'nick') delete store.nick; else store[k] = k === 'askedN' ? 0 : k === 'board' ? [] : {}; if (view !== 'trivia' && s.quiz !== undefined) store.quiz = s.quiz; /* a quiz going in another tab stays whole when this one saves */ PLAY.adopt(s.play || {});
   // redraw what is showing, without counting it as a visit, jumping to the top, or taking away a name being typed or a scene being watched
   if (((view === 'play' && $('wait').hidden && !PLAY.busy()) || view === 'explore') && !document.activeElement?.closest('#play form') && !document.querySelector('#results iframe')) views[view](...location.hash.slice(1).split('/').slice(1)); };
 addEventListener('storage', e => { if (e.key === KEY && !e.newValue) location.reload(); /* signed out in another tab: this one must not write the old progress back */ else if (e.newValue) try { if (e.key === KEY) adopt(JSON.parse(e.newValue)); else if (e.key === 'fg-real-or-fake' && fgLate.has('fake')) Object.assign(fakeRec, JSON.parse(e.newValue)); } catch { /* keep what this tab has */ } });

@@ -30,7 +30,7 @@ const startTables = h => {
       if (!r?.ok) { tell(r ? WHY[r.why] || WHY.busy : 'That did not go through. Try again in a moment.'); return; } scores.named(n); clearInterval(timer); table(r); };
     el().onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.matches('[data-home]')) { clearInterval(timer); history.replaceState(null, '', '#play/clam'); home(); } else if (b.matches('[data-new]')) go('clam_open', { p_open: el().querySelector('#ct-open').checked }); else if (b.dataset.sit) go('clam_join', { p_code: b.dataset.sit }); };
     el().querySelector('form').onsubmit = e => { e.preventDefault(); const c = el().querySelector('#ct-code').value.trim().toUpperCase(); if (c.length !== 4) { tell('A table code is four letters.'); el().querySelector('#ct-code').focus(); return; } go('clam_join', { p_code: c }); };
-    const look = async () => { if (!seated.is(me)) { clearInterval(timer); return; } if (document.hidden) return; let r; try { r = await scores.rpc('clam_tables', {}); } catch { r = null; } const box = el().querySelector('[data-list]'); if (!seated.is(me) || !box || !Array.isArray(r)) return;
+    const look = async () => { if (!seated.is(me)) { clearInterval(timer); return; } if (document.hidden) return; let r; try { r = await scores.rpc('clam_tables', {}); } catch { r = null; } const box = el().querySelector('[data-list]'); if (!seated.is(me) || !box) return; if (!Array.isArray(r)) { if (list === null) box.innerHTML = '<p>The open tables did not load. Trying again.</p>'; return; }
       const html = r.length ? `<ul class="ct-list">${r.map(t => `<li><strong>${esc(t.host || 'Somebody')}'s table</strong><span>${t.people} of 8 seats${t.playing ? ', playing now' : ''}</span><button class="btn go" data-sit="${esc(t.code)}">Sit down</button></li>`).join('')}</ul>` : '<p>Nobody is waiting right now. Start a table, let anyone join, and be the first one in.</p>'; if (html !== list) box.innerHTML = list = html; };
     if (!code) { look(); timer = setInterval(look, 6000); }
   };
@@ -91,6 +91,6 @@ const startTables = h => {
     el().innerHTML = ''; take(first);
   };
   // back to the same table after a reload
-  const arrive = async code => { code = code.toUpperCase(); if (kept(SEAT) === code && scores.nick()) { const me = seated({}); sit('', '<p role="status">One second.</p>'); let r; try { r = await scores.rpc('clam_join', { p_code: code, p_player: scores.player(), p_name: scores.nick() }); } catch { r = null; } if (!seated.is(me)) { drop(r); return; } if (r?.ok) { table(r); return; } } lobby(code); };
+  const arrive = async code => { code = code.toUpperCase(); if (kept(SEAT) === code && scores.nick()) { const me = seated({}); sit('', '<p role="status">One second.</p>'); let r; try { r = await scores.rpc('clam_join', { p_code: code, p_player: scores.player(), p_name: scores.nick() }); } catch { r = null; } if (!seated.is(me)) { drop(r); return; } if (r?.ok) { table(r); return; } lobby(code, r ? WHY[r.why] || WHY.busy : 'We could not reach your table. Press Sit down to try again.'); return; } lobby(code); };
   return { open, lobby, arrive };
 };

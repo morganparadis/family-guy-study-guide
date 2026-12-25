@@ -4,7 +4,7 @@ const startSpotIt = h => {
   const { el, esc, plural, shuffle, faceOf, person, people, byCode, epHref, F, save, day, hash, win, party, back } = h;
   const blocks = s => s.trim().split(/\r?\n(?=# )/).map(b => b.split(/\r?\n/)), SITE = 'https://familyguystudyguide.com/#play/', TOTAL = 5;
   const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'\u2019"]/g, ''), plain = s => norm(s).replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim().replace(/^(the|a|an) /, '');
-  const dayNo = () => { const d = new Date(); return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); }, today = () => new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
+  const dayNo = () => { const d = new Date(); return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); }, today = d => new Date(d + 'T12:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
   const where = (ep, dot = '') => { const e = ep && byCode(ep); return e ? `<a href="${epHref(e)}">"${esc(e.title)}${dot}"</a>` : ''; };
   const still = ep => { const e = byCode(ep), n = e && STILLS[e.s + 'x' + e.n]; return n ? `<img src="https://static.tvmaze.com/uploads/images/medium_landscape/${Math.floor(n / 2500)}/${n}.jpg" alt="Scene from ${esc(e.title)}">` : ''; };
   const here = (game, sub) => { const at = '#play/' + game; return sub ? location.hash === at + '/' + sub : location.hash === at; };
@@ -77,7 +77,7 @@ const startSpotIt = h => {
     el().onclick = e => { if (e.target.closest('[data-next]')) step(''); };
   };
   const clueEnd = (g, s, more) => {
-    const [href, go] = linkOf(s), text = `Family Guy Five clues${more ? '' : ', ' + today()}: ${squares(g)} ${g.won ? `Got it on clue ${g.at}.` : 'It beat me.'}`;
+    const [href, go] = linkOf(s), text = `Family Guy Five clues${more ? '' : ', ' + today(g.day)}: ${squares(g)} ${g.won ? `Got it on clue ${g.at}.` : 'It beat me.'}`;
     el().innerHTML = `<div class="its">${picture(s)}<div><h2 tabindex="-1">${g.won ? `Right, it is ${esc(s.a)}` : `It was ${esc(s.a)}`}</h2><p>${g.won ? `You got it on clue ${g.at} of ${TOTAL}${g.paid ? `, for ${plural(g.paid, 'point')}` : ''}.` : 'That one got away.'}${more ? '' : ' Everybody gets the same one today, and a new one comes at midnight.'}</p><div class="row"><a class="btn" href="${href}">${go}</a></div></div></div>
     <h3>All five clues</h3><ol class="five">${s.clues.map((c, i) => `<li><b>${i + 1}</b><span>${esc(c.say)}${s.kind !== 'ep' && c.ep && byCode(c.ep) ? ` <small>${where(c.ep)}</small>` : ''}</span></li>`).join('')}</ol>
     <div class="row"><button class="btn go" data-more>${more ? 'Another one' : 'Keep playing'}</button>${back}</div>${more ? '' : shareRow()}`;
@@ -110,7 +110,7 @@ const startSpotIt = h => {
     };
   };
   const lieEnd = (g, more) => {
-    const right = [...g.marks].filter(m => m === '1').length, text = `Family Guy Two truths and a lie${more ? '' : ', ' + today()}: ${[...g.marks].map(m => m === '1' ? '\u{1F7E9}' : '\u{1F7E5}').join('')} ${right} of ${g.qs.length} lies caught.`;
+    const right = [...g.marks].filter(m => m === '1').length, text = `Family Guy Two truths and a lie${more ? '' : ', ' + today(g.day)}: ${[...g.marks].map(m => m === '1' ? '\u{1F7E9}' : '\u{1F7E5}').join('')} ${right} of ${g.qs.length} lies caught.`;
     el().innerHTML = `<h2 tabindex="-1">You caught ${right} of ${plural(g.qs.length, 'lie')}</h2><p class="marks">${[...g.marks].map(m => `<i class="${m === '1' ? 'y' : 'n'}">${m === '1' ? 'Caught' : 'Fooled'}</i>`).join('')}</p><p>${more ? 'Each set pays points once, the first time you see it.' : 'Everybody gets the same five today, and new ones come at midnight.'}</p><div class="row"><button class="btn go" data-more>${more ? 'Five more' : 'Keep playing'}</button>${back}</div>${more ? '' : shareRow()}`;
     el().onclick = e => { if (e.target.closest('[data-more]')) { if (here('lie', 'more')) { lie('more'); el().querySelector('h2').focus({ preventScroll: true }); } else location.hash = 'play/lie/more'; } else share(e, text, 'lie'); };
   };
