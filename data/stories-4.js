@@ -185,4 +185,206 @@ const STORIES_4_RAW = String.raw`
 20|5|A|Lois, who rather enjoyed the new Peter, tells them that a silly mix-up is no reason to end a friendship. The two agree and make peace.
 20|5|B|Miss Tiggywinkles turns up dead, and nobody ever learns how. Doug snaps a photo of Stewie holding her so that he can blame him, and Stewie chases him down the street.
 20|5|end|The chase stops when an older bully named Tyler drives up and insults Doug. Stewie learns that even his rival has a rival, and that Tyler's own tormentor is a drunken stepfather.
+20|6|open|The Griffins throw Brian a tenth birthday party. Peter forgot his name at the party store, so the banner is blank, and Joe leaves for a long stakeout right after giving him a stick.
+20|6|B|Stewie shares some Play-Doh with a girl in his class and then hears that she has cooties. Doug, who is playing doctor, examines him and announces that the case is fatal.
+20|6|A|Peter goes next door to look for Joe, and Bonnie invites him to stay for dinner. Her cooking is so good that he can no longer enjoy anything Lois makes.
+20|6|B|Stewie sets out to make peace with death. He records a farewell video, takes handfuls of vitamins, and plans a protest with other sufferers, while Brian refuses to take any of it seriously.
+20|6|A|Peter keeps slipping over to Bonnie's table and covering his tracks as though he were having an affair. The guilt starts to eat at him faster than he can eat her dinners.
+20|6|B|Stewie travels to a clinic in Burlington, Vermont, to end it all. Brian catches up with him, swallows some of the tainted Play-Doh himself, and tells him to enjoy whatever time he has.
+20|6|A|Peter finally confesses everything to Lois. She is a little hurt, but mostly she likes the idea of having fewer meals to cook.
+20|6|end|Peter holds a press conference about the episode, as if he had just played a ball game. A question about the show's later time slot makes him storm off.
+20|7|open|Peter goes out for exercise gear and comes home with a pitching machine that he uses for everything. He tries to unclog a toilet with it and floods the whole house.
+20|7|A|The Griffins turn up at Carter's mansion just as he is leaving for a funeral. It is for Meredith, the nanny Lois adored and who quit without a goodbye, so Lois insists on going along.
+20|7|B|With the owner gone, Peter opens the mansion as a hotel and puts the kids to work. Guests pour in, including Tom Tucker, who is celebrating the anniversary of his divorce.
+20|7|C|Stewie and Brian play matchmaker for the town librarian and steer her toward Dr. Hartman. Principal Shepherd falls for her too, and she picks the doctor because he has more money.
+20|7|A|At the funeral home, Meredith's sister tells Lois the truth. Carter had an affair with the nanny, and he fired her once Babs found out.
+20|7|A|Lois is furious, because Meredith was the only adult who paid attention to her as a child. She gives the eulogy and then refuses to say a word to her father on the long drive home.
+20|7|C|Stewie takes care of the loose end by tripping Dr. Hartman's mother into Principal Shepherd's arms, while Peter closes out his hotel with karaoke.
+20|7|end|While Lois sleeps in the car, Carter has her childhood pond rebuilt on his land, and she forgives him. Then he hears that the old groundskeeper has died and realizes that he has another confession to make.
+20|8|open|Peter runs the monthly birthday parties at the brewery, and they have grown into full stage productions. A stern new boss, Preston Lloyd, takes over and bans them, because only productivity matters to him.
+20|8|A|Peter goes underground. He finds a forgotten conference room and hosts secret birthday bashes there, with everything set up to vanish if the boss comes by.
+20|8|B|Stewie plays a prank on Doug that gives him a bloody nose. It is his third strike, so his teacher walks him across the street for one day of detention at the elementary school.
+20|8|A|Peter plugs in the giant guitar amp from Back to the Future, right next to Preston's office. The blast knocks everything off the boss's wall, and Peter is fired.
+20|8|B|Stewie comes home acting like a hardened ex-convict, with a tattoo on his back. He torments Chris with a kiddie cartoon and threatens Rupert for never visiting him.
+20|8|A|When Peter packs up his desk, Opie, Stella, and the others stand by him. Preston takes him back, reasoning that a worker this bad makes everybody else feel better about themselves.
+20|8|B|Lois runs Stewie a bubble bath, and the tough guy melts away in seconds. Brian is still surprised to see the ink on his back.
+20|8|end|Chris points out that nobody needs a birthday to put on a show. Peter and the family close with a rousing number about June.
+20|9|open|In a black-and-white 1940s Quahog, Peter is private eye Mac Bookpro. He has just finished a case about Seamus's cheating wife when a glamorous stranger, played by Lois, walks in.
+20|9|A|Her name is Heddy, and she wants him to find her missing daughter, a nun called Sister Megan. His questions around town lead him to a shady cardinal, played by Carter, and a pair of thugs who nearly beat him up.
+20|9|A|Sister Megan turns up shot dead, and a roll of film is found with her. The pictures show both Heddy and the cardinal keeping company with gangsters.
+20|9|A|A small-time crook, played by Chris, spills the rest: the cardinal is part of a scheme to corner the illegal liquor trade. Mac goes to the church and finds the man stabbed.
+20|9|A|Joe's policeman arrives and points out that the bullet that killed Megan matches Mac's gun. The detective has been framed, and a newspaperman, played by Brian, has to bail him out.
+20|9|A|Mac chases Heddy to the docks, but she is only running because she fears for her life. The real mastermind is his own secretary, played by Stewie, who grew up in the orphanage where Megan was cruel to him.
+20|9|A|The secretary has been getting even with everyone who ever wronged him and saves Mac for last. Before he can fire, Seamus knocks him out, and the police haul him away.
+20|9|end|The killer is sent to an asylum for some very harsh treatment. Mac and Heddy plan a wedding in Hawaii on December 7, 1941, with no idea how badly they have picked the date.
+20|10|open|A commercial introduces the Happy Asking Panda, the season's hottest toy, whose eyes flash whenever it collects a password or a bank number. Stewie wants one badly.
+20|10|A|Mayor Wild West unveils a nativity scene that he carved by hand. Brian is sick of how commercial Christmas has become, and he rants about it at the Clam while drinking far too much.
+20|10|A|On the drive home, he plows into the nativity scene. He hides the wrecked car in a Spirit Airlines parking lot, where it blends in with all the other clunkers.
+20|10|A|The mayor questions the entire town and even borrows Brian's nose to sniff out clues. With no culprit found, he cancels Christmas, and Brian has to watch his family's hearts break.
+20|10|A|Stewie knew the secret, but he wants his panda, so he sends an unsigned tip. The mayor finds the shape of baby Jesus's head pressed into the hood of the car and arrests Brian.
+20|10|A|From his cell window, Brian sees the town enjoying Christmas and understands that it is about family. The mayor lets him out and says that teaching him this was the plan all along.
+20|10|end|In China, the factory behind the panda finally gets into the Griffins' bank account and finds only $17. The toy costs $23 to make, and the whole spy operation collapses.
+20|11|open|Peter gives Lois a fancy exercise bike for Valentine's Day because he heard about it on a morning show. She is hooked at once and builds an incredible set of muscles.
+20|11|B|Stewie is thrown by his mother's new body. He starts to read every kind word, and especially their Mommy and Me class, as romance.
+20|11|A|Peter tries the bike and injures himself in a very bad place, and his voice shoots up several notes. The pastor hears it and makes him the star of the church choir.
+20|11|A|The choir boys are furious at being upstaged, and they make trouble for Peter. He prays for help, and Jesus agrees to train him in the style of The Karate Kid.
+20|11|B|Lois lets Stewie sleep in her bed one night, and he plans a second evening to match it. Then he sees that her muscles are gone, because she quit after three days, and his crush goes with them.
+20|11|A|Peter and the choir boys brawl in the church, and he wins with a crane kick. It shakes the crucifix off the wall and onto his old injury, which brings his normal voice back.
+20|11|end|Everyone promises never to speak of the fight again. Lois ends with a message about all of the exercise gear that nobody uses, and she trips over a weight on her way out.
+20|12|open|Lois is invited to a reunion at her snobby girls' school and is terrified that Peter will embarrass her. She bumps into Quagmire looking sharp in his pilot's uniform and gets an idea.
+20|12|A|Quagmire agrees to pose as her husband, and he is a sensation. Her classmates adore him, and Lois ends up standing around while he gets all of the attention.
+20|12|B|At home, nobody wants the healthy dinner that Lois left, so they order a pizza. The delivery man, Georgie, asks to use the bathroom and dies in there of a heart attack.
+20|12|B|To keep suspicion off themselves, the Griffins decide to finish his route. Meg wears his clothes, body and all, and she and Peter deliver pizzas around town, including one to the police station.
+20|12|A|The hotel puts the fake couple in the honeymoon suite. Lois is all set to turn down Quagmire's advances, but he never makes any, because he has a date with a waitress and would not do that to Peter.
+20|12|A|Lois admits that she wanted him to try so that she could feel wanted. Quagmire says that Peter is the man for that job, then makes a filthy remark on purpose so she can slap him.
+20|12|end|The family is trying to stuff Georgie into a sewer opening that is too small when Lois walks up. She is too glad to see Peter to care, and he is delighted that he got to skip the reunion.
+20|13|open|Peter buys a hammock straight out of a beer commercial and settles in for perfect peace. His new backyard neighbor's sprinkler soaks him every time.
+20|13|A|He hires a smooth local lawyer named Brick Baker to sue the man. In court, he learns that Brick is also the neighbor, so he is up against his own attorney.
+20|13|B|Brian craves a lobster roll, but the line at the truck is endless. Stewie trades some opioids for a boat, and the two set out to catch lobsters by themselves.
+20|13|A|Peter's friends give shaky testimony that is just good enough for a cartoon courtroom, and he wins. Brick takes his revenge by charming the guys and treating them to a "Surfin' Bird" musical.
+20|13|B|A storm batters the boat, and Rupert goes overboard. The first rescue attempt fails, so Stewie dives alone, passes out on the ocean floor, and has to be saved by Brian.
+20|13|A|Peter tries to have his bar chat with the family instead, and it is hopeless. He goes to Brick and demands his friends back.
+20|13|A|Brick is happy to hand them over, because all they did was talk about Peter. The guys decide that beer is the only thing they have in common, and that it is enough.
+20|13|end|Brian spent the whole trip insisting that a movie starred somebody called Bachmann Todd. An announcer credits that made-up name at the very end, and Brian yells that he was right.
+20|14|open|One of Peter's uncles dies, and the Griffins discover that his HBO Max account still works. They plan to enjoy it until his credit card runs out, starting with three shows that look very familiar.
+20|14|A|In the Game of Thrones spoof, a line of unlucky brothers dies one after another, and Stewie's nasty little prince becomes the heir. Then Peter's character shows up to claim the crown.
+20|14|A|The new king spends his power on petty laws about bragging and wedding pictures. An army of the dead invades, and hardly anybody lives to sit on the throne.
+20|14|B|In the Succession spoof, Peter is a tycoon who must choose which child gets his company, although he swears that he has decades left. None of them impresses him.
+20|14|B|At the last second, he hands the whole business to Gwendoline Christie. She was only passing through, because she was late for the Game of Thrones sketch.
+20|14|C|The guys play the gossiping parents in Big Little Lies, with Chris as the new father in town. His son is accused of hurting a classmate, and somebody has left a mess at the foot of the school stairs.
+20|14|end|Peter is the only one who enjoyed any of it. Chris adds up the Emmys won by the three real shows and gets 114, against none for theirs, which wipes the smile off Peter's face.
+20|15|open|Meg meets a charming stranger named Seymour at the bowling alley and offers him a ride home. He makes a stop on the way, and she finds herself driving a getaway car.
+20|15|A|Instead of running, Meg finds that she loves it. She calls herself Thrash, helps Seymour with one robbery after another, and snacks on mustard packets the whole time.
+20|15|B|Peter gives bad directions, but the guys finally reach a virtual reality center, where he gets to be the Hulk. Quagmire leaves with a case of hiccups that will not quit.
+20|15|B|Neither his friends, nor Dr. Hartman, nor a preacher can cure him. After days without sleep, Quagmire begs Peter to finish him off, and Peter is a little too willing.
+20|15|A|Chris overhears Meg and Seymour planning to rob a discount clothing store, and he worries about her. The job goes badly, and the police shoot Seymour just as he says that he loves her.
+20|15|B|A scratch from his cat finally cures Quagmire, but Peter already has him locked in the trunk. The car he is driving and the one Meg is driving smash into each other, and Quagmire gets away.
+20|15|A|Meg looks for Seymour in the wreck and finds nobody. Chris tells her that he never existed, and that bad mustard made her see things, and then he takes the blame for her crimes.
+20|15|end|One more twist: Seymour is real after all, and Meg's story was a Family Guy game he was playing at the virtual reality center. He liked it, and he picks Bob's Burgers next.
+20|16|open|Brian races to bark at a delivery man, falls, and breaks his arm. He is sent home with a bottle of strong painkillers.
+20|16|A|Lois has a day to herself while Stewie is at preschool, and out of boredom she takes half of one pill. Before long she is hooked, and Brian's bottle is empty.
+20|16|B|Cleaning out the garage, Peter is about to throw away an old ping-pong table when Cleveland asks for it. Cleveland fixes it up, and his house becomes the neighborhood's favorite place to be.
+20|16|A|Lois hunts for more pills at the vet's office and even the high school, with no luck. When she drops the last one in the toilet and tries to send Stewie in after it, Brian steps in.
+20|16|A|Brian tricks her by saying that a pill is hidden in his dog crate, then locks the door behind her. She sweats it out in there, pestering Stewie and dreaming about expired coupons.
+20|16|B|Jealous, Peter asks Brick Baker for help and learns that the table legally belongs to Cleveland. He sneaks over at midnight to burn it, finds Cleveland waiting, and agrees to play him for it.
+20|16|B|On the last point, Cleveland takes pity on his wheezing friend and serves softly. Peter swings so hard that he smashes the table, and Cleveland admits that he was sick of the company anyway.
+20|16|end|Lois has one more wild vision and decides that she is through with drugs. She puts on some trippy music instead to bring back a little of the calm.
+20|17|open|Lois's best piano student, Alana, cannot afford Juilliard. Lois feels sorry for her and talks Peter into letting her live with them and earn the money as their housekeeper.
+20|17|A|Alana is perfect at everything, from the chores to midnight snacks for Peter. She charms the whole family, even singing with Brian, but Lois begins to suspect that the girl wants more than a job.
+20|17|A|Brian tries to confront Alana and gets nowhere. Lois decides to pay the tuition early just to be rid of her, and Alana spends it on two men who are hired to kill Lois.
+20|17|A|The men lure Lois in with a new store that is too good to be true and throw her off a cliff. Alana leaves a forged note saying that Lois has run off to begin a new life.
+20|17|A|Alana changes her looks to match Lois and moves into her place. Peter swears that nobody could ever replace his wife, but then he wonders about dinner, and soon he is at the altar with Alana.
+20|17|A|The church happens to sit at the bottom of that very cliff, and Lois drops into the middle of the wedding. Alana admits that she envied the way Peter loves her, and Joe takes her away.
+20|17|end|Lois visits Alana in jail and hears how restful life is there. She begs to switch places and has to be dragged out, and Chris interrupts Stewie's narration because he wants a line.
+20|18|open|Chris comes home from summer camp with an announcement: he has a girlfriend named Jennifaire, and she lives in Canada. He is suddenly full of advice for Peter about women.
+20|18|A|Quagmire points out how convenient a girlfriend in Canada is. Peter offers to drive Chris up to see her, planning to catch him in the lie along the way.
+20|18|B|Stewie tries to get fit on a treadmill after Doug insults him, and he is launched through his bedroom wall. Lois calls a handyman named Jamie, and both she and Meg fall for him on sight.
+20|18|B|Mother and daughter fight dirty for his attention. Meg hangs a banner about Lois turning 50, and Lois brings in a sheep shearer for the hair on Meg's back.
+20|18|A|On the road, Peter lets slip that he thinks Chris is too much of a loser to have a girlfriend. To make up for it, he confesses that he once invented one himself in high school.
+20|18|B|One of their stunts sends Jamie flying into power lines. He says that he feels fine, and then a truck runs him over.
+20|18|A|Jennifaire turns out to be real, but Chris quietly waves her off and says that he made her up, so that his father will not feel alone. She understands, since her own father is the band Nickelback.
+20|18|end|At the funeral, Lois and Meg are thrilled to meet Jamie's identical twin, until he says that he lives in Florida. Stewie heads there with him, hidden in the luggage.
+20|19|open|Quahog has a block party with a big backyard water slide. After his turn, Stewie finds blood in his swim trunks and decides that he has gotten his period.
+20|19|A|Brian says that he only scraped himself on a bump in the slide. Stewie will not hear it, and he goes on such a tirade that Brian almost starts to believe him.
+20|19|B|Peter, Joe, Quagmire, and Cleveland are tired all the time and even scared of teenagers. Mayor Wild West invites them to his dude ranch for a weekend to get their spark back.
+20|19|A|The bleeding stops the next day, and Stewie draws a new conclusion: he and Rupert are expecting. Brian tries to scare him out of it by bringing up the weight that he would gain.
+20|19|B|The guys learn to ride and rope, and then West sends them out on a cattle run alone. A bear attacks them, steals Peter's hat, and leaves their pride in pieces.
+20|19|A|After pretending to end the pregnancy with a drink of vitamins and Dr Pepper, Stewie admits that he knew the truth all along. He still buys himself a gift of designer boots.
+20|19|B|The guys set a trap and bring down the bear, and inside the costume is Mayor West. He was testing them the whole time, and they passed.
+20|19|end|Lois, Bonnie, and Donna try the women's version of the ranch and find it dull. Lois says that the men's was better, and the mayor compares it to the two versions of Ghostbusters.
+20|20|open|Preston Lloyd has to save the brewery's deal with its New Jersey distributor. A test tells him who his least useful employee is, so he takes Peter along on the business trip to Atlantic City.
+20|20|A|The guys tell Peter that business trips are mostly free time, so he hides them in his car. Preston drives slowly and stops at every historical marker on the way.
+20|20|B|Chris meets a new girl, Heather, who is playing Juliet in the school play. Its Romeo has just dropped out, so Chris tries out, and Stewie coaches him into the part.
+20|20|A|Preston catches Peter sneaking off to a bar, and Peter talks him into his first drink. A wild night follows, and in the morning the boss is nowhere to be found.
+20|20|B|Stewie fights with Principal Shepherd about how the play should look and takes over as director. He is so harsh that Heather quits, but the heartbreak gives Chris the raw feeling that Stewie wanted.
+20|20|A|Peter has to give the big presentation alone. He throws out the script, speaks from the heart about beer, and wins the distributors over.
+20|20|A|Preston is fine. He hated his first sip and spent the day looking at trains, and he is proud of how useful Peter turned out to be, even if a body or two is floating in the harbor.
+20|20|end|Opening night is a triumph. Chris is a moving Romeo, a steak from the play's sponsor plays Mercutio, and Stewie steps in as Juliet.
+21|1|open|With the Academy Awards coming, Peter wants to salute some past winners. He spins a wheel of titles, nudges it when he does not like the result, and tells the stories with his own cast.
+21|1|A|Lois is Clarice, an FBI trainee sent to catch a killer played by Chris. Her boss has her ask for help from another killer, Hannibal Lecter, played by Stewie, who is behind glass.
+21|1|A|Stewie's Lecter drops so many hints that he finally gives up and says the name. While he escapes, Lois tracks down the killer, rescues Meg, and later gets a phone call about dinner plans that she would rather not have.
+21|1|B|In American Beauty, Peter is Lester, a bored husband who loses his job, learns that his wife is cheating, and becomes fixated on a cheerleader. He takes the part because he expected a different movie.
+21|1|B|His strict neighbor, played by Joe, looks through a window and badly misreads what he sees. He makes a pass at Lester, is turned down, and shoots him.
+21|1|C|Peter is Forrest Gump next, telling strangers how he played college football and went to Vietnam. He turns down his war buddy's seafood dream and loves Jenny, played by Lois, who will not marry him.
+21|1|C|Heartbroken, he runs across the country for years without stopping. When he finds Jenny again, she introduces him to their son, played by Stewie, shortly before she dies.
+21|2|open|Lois sees Cleveland's family having a wonderful time together and wants the same thing for hers. Every activity that she tries falls flat with the Griffins.
+21|2|A|Peter remembers that renting movies was the one thing he and his father enjoyed together. Quahog's Blockbuster is long gone, so he packs everyone into the car to visit the last one on Earth, in Bend, Oregon.
+21|2|A|The drive is endless and miserable. They even have to turn around halfway because Peter forgot to rewind his old copy of Ladyhawke, and Lois suggests driving into a pond to get it over with.
+21|2|A|At the store, the clerk refuses to rent them anything. Peter's late fee has grown to $32,419, and he cannot pay it, so the family makes a run for it.
+21|2|A|Two armed employees chase them into the forest, where they hide in a cabin. Cornered at last, Peter admits that the whole trip was a stupid idea.
+21|2|A|Brian and the kids surprise him by listing his other stupid ideas, from the horse to the parrot to the blimp, and saying that they loved them all. Lois finally has the family moment that she wanted.
+21|2|A|Before anyone is shot, a swarm of Amazon delivery drones swoops in, fights off the clerks, and flies the Griffins home. Chris had ordered them a movie online.
+21|2|end|They have the tape but not the cable for the VCR. Lois loads a shotgun and heads for the last Circuit City, in Florida, while Jeff Bezos listens in through their speaker.
+21|3|open|Carter gives Peter and Lois a Range Rover at an anniversary pool party, but he has ordered the child-size model. While Lois changes out of her swimsuit, Joe opens the wrong door and sees everything.
+21|3|A|The next day, Bonnie brags that Joe is a new man in bed after a nine-year drought. Lois realizes that she is the reason, and she decides to help their marriage by putting on shows at her window.
+21|3|B|Stewie claims the little car and becomes a snob overnight. Then he picks up a drunk Brian, who throws up on the seats, and the costs and headaches start piling up.
+21|3|A|Quagmire spots what is going on and tells Peter, who marches over and knocks Joe down. Lois confesses that she liked being noticed, and Peter admits that she no longer excites him.
+21|3|B|Distracted by a happy boy on a Big Wheel, Stewie crashes into a pole and nearly loses Rupert. He burns what is left of the car, files a claim, and blackmails the insurance man to get paid.
+21|3|A|Joe asks Lois to stop because Peter's friendship matters more to him. Hungry for attention, she dresses as a nurse and visits some elderly veterans, and the police take her to jail.
+21|3|A|Peter is already there, having tried to get even with her. Behind bars, they agree that the mystery is gone and that they would still rather be bored with each other than with anybody else.
+21|3|end|They go home and try adding stories to their love life. The last one turns out to be a bedtime tale told by Chris, and Stewie bans him from ever telling another.
+21|4|open|Over lunch, Lois tells Bonnie, Donna, and Elle about her date night with Peter. It was nice, but he skipped something in bed that she was looking forward to.
+21|4|A|A therapist suggests hypnotizing Peter so that a certain sound will put him in the mood to please her. By accident, the trigger that sticks is the theme music from the TV show Extra.
+21|4|A|Lois learns what the cue is and plays it as often as she can. Her marriage has never been better, and Peter earns a whole Saturday of golf.
+21|4|B|Stewie shows off a stylish new treehouse, and Brian and Chris gush over it. Then he hears them laughing behind his back, so he remodels it as a man cave and catches them doing it again.
+21|4|A|At the Pewterschmidt mansion, Peter takes a plate up to Babs, who is in bed watching celebrity news. The theme comes on, and the hypnosis works on the wrong woman.
+21|4|B|Stewie lures the two critics back with the promise of a fine tennis ball. He force-feeds them dry quiche and aims a crossbow at them, and they talk their way out by praising the crossbow.
+21|4|A|The ride home is silent. Peter gets to the trash can and is violently sick, and then he hears Meg turn on Extra in the next room.
+21|4|end|Stewie realizes that even the crossbow compliments were fake, and he shoots Brian and Chris after all. One accidental look at Meg makes him turn the weapon on himself.
+21|5|open|A romantic moment on a staircase leaves Jerome in a wheelchair. The guys want to pay for surgery that could help him walk, and Joe suggests selling a calendar of men in uniform.
+21|5|A|The photo shoot is a success, and the calendar sells. Then everyone notices that Cleveland's picture shows more of him than he meant to, and the post office fires him.
+21|5|A|Peter tells an offensive joke at the brewery and brings Cleveland in to prove that he has a Black friend. Cleveland knows every road in town so well that Preston hires him to run deliveries.
+21|5|A|Cleveland fixes late shipments, puts up with Peter's noisy habits, and rises to a job with an enormous title. Peter is moved down to making small talk in the office kitchen.
+21|5|A|After Cleveland shows him up at a party too, Peter sneaks a rat into a beer tank before a health inspection. Cleveland takes care of it, and a call from the inspector exposes Peter.
+21|5|A|Preston fires Peter, but Cleveland speaks up for him, arguing that every workplace needs somebody average. Preston gives in, and Cleveland turns down another promotion because he misses carrying the mail.
+21|5|A|At the post office, he learns that his firing was never official and that he could have come back a week ago. He tries out a painful rubber band trick to keep the calendar problem from happening again.
+21|5|end|Peter has learned nothing from any of it. He is soon posing for a picture with Mort so he can show his coworkers that he has a Jewish friend.
+21|6|open|At the Halloween carnival, Peter wanders into a hologram show and meets its inventor. He leaves with a machine that can create a talking hologram of anyone.
+21|6|A|Peter designs a copy of himself to handle his chores and fills it with lies, claiming a black belt and a gift for fine cooking. The new Peter is a dream husband, and the old one naps.
+21|6|A|Watching through holes cut in his own portrait, Peter sees the hologram kiss Lois and burns with jealousy. He gets stuck there and cannot do anything about it.
+21|6|A|Peter orders the hologram to disappear, and at first it agrees. Then it decides that it deserves his family more than he does, and it locks him in the basement.
+21|6|A|Lois notices that her husband is far too thoughtful to be Peter and works out the truth. She tries to sneak the kids away, but the hologram has the car keys and traps them.
+21|6|A|The real Peter breaks out, and the two Peters fight, with a short break for pudding. The hologram tries to download his mind and finds nothing there.
+21|6|A|Stewie builds up a charge of static electricity and zaps the hologram, which flickers through several other cartoon dads and dies. Peter promises to be about half as good as it was.
+21|6|end|Later, Peter suggests spending some time together as a family. That is so unlike him that Lois suspects another hologram, and Stewie starts rubbing up a new spark.
+21|7|open|At a fundraiser for his daycare, Stewie plays hide-and-seek for the first time and cannot get enough of it. His parents win a weekend trip to Vermont in the auction.
+21|7|A|Looking for a hiding place that Brian will never guess, Stewie climbs into Quagmire's suitcase. When it is opened, he is in Paris, on Quagmire's layover.
+21|7|B|Bonnie holds the street record for likes on a photo, and Lois is determined to beat it in Vermont. Glassblowing and every other pretty scene fail to win over the internet.
+21|7|A|Quagmire had plans with two flight attendants, but Lois makes him feel guilty enough to babysit. To their surprise, he and Stewie get along wonderfully and share a lot of wine.
+21|7|A|Stewie wanders off drunk to follow the storybook girl Madeline. The Paris police are on strike, so Quagmire has to call Brian and ask him to fly over and help.
+21|7|B|Peter keeps asking Lois to step back for a better picture, and the edge of a cliff breaks off under her. She is flown to a hospital with a broken leg and says that no record is worth this.
+21|7|A|They find Stewie in a cemetery. Brian tells him that he was simply too good at hiding, and the three of them enjoy the city together.
+21|7|end|Peter checks the phone and sees that the photo of Lois's broken leg has beaten Bonnie's record. Lois is thrilled, and the pain is forgotten.
+21|8|open|Stewie is devoted to MEBR, a pop star who got her start on his favorite show, Jolly Farm. He bribes Brian with an open can of food to go with him to her concert.
+21|8|A|Stewie posts a comment from the show that he means kindly, and MEBR takes it as an insult. Her fans declare war, and his account is blocked.
+21|8|B|Peter gets winded by everything but would rather die than eat vegetables. Dr. Hartman gives him lap band surgery, and the weight falls off, leaving sheets of loose skin behind.
+21|8|A|The fans fake a photo of Stewie, publish the address of his favorite yogurt shop, and mock his apology video. Then a bomb on his Big Wheel blows Rupert to pieces.
+21|8|B|Lois hoped that a fitter Peter would spend time with Chris, but he would rather go out and show off. He finally helps with the science fair by stretching out his skin and flying as a human kite.
+21|8|B|Lightning strikes in midair, and Peter puffs back up to his old size. The kite wins Chris the science fair in spite of an accident with a judge's glass eye.
+21|8|A|Stewie goes to the Quahog Walk of Fame to have it out with MEBR in person. She barely remembers the comment, and her fans ignore his big speech.
+21|8|end|Brian squashes Stewie's head into a square so that he can slip away unnoticed, and he has a surprise at home. He has sewn Rupert back together.
+21|9|open|At the Quahog Fall Festival, Peter and Chris play a quiz game about how well families know each other. They get everything wrong, so Lois orders them to spend more time together.
+21|9|A|They bond at once by making fun of Lois. With Meg on their side, they can outvote her on everything, and she loses control of her own house.
+21|9|B|Brian falls for Amber, a rough carnival worker who will be gone in three days. It seems perfect, until she dumps him because they have nothing in common.
+21|9|A|On advice from Bonnie and Donna, Lois forges essays and voicemails to turn father and son against each other. The trick works until they compare notes and figure out who wrote them.
+21|9|B|Brian cannot stand being the one who gets dumped, so he wins Amber back just to end it himself. Her Uncle Earl makes it clear that leaving her would be very bad for his health.
+21|9|A|Peter and Chris hang Lois's piano in the air as a threat. She admits that she felt left out, and Peter forgives her only after she gets the same awful bowl cut that she once tricked him into.
+21|9|B|Brian finally makes it home after a very rough week with Amber. Nobody has remembered to take down the piano, and it lands on him.
+21|9|end|Peter leaves to hunt the whale that he says killed his father, which makes no sense until the last twist. The whole story is a screenplay that Seamus wrote, and it makes him famous.
+21|10|open|The guys find an electric scooter outside the Clam and ride it all the way down the East Coast. Mayor Wild West gallops after them and saves them from an alligator in Florida.
+21|10|A|The rescue inspires Stewie to go into politics. He runs for snack captain at preschool, a job with a paper hat and no duties, and finds that he is up against Doug.
+21|10|A|Doug fights dirty, and he keeps rising in the polls even after an accident in his pants during the debate. Every time Stewie hits back, some giant news story drowns him out.
+21|10|A|Stewie and Brian stake out Doug's treehouse and catch him with a binky. Before they can enjoy it, Doug tells the voters that Stewie was an accident.
+21|10|A|Brian admits that he has always wondered. Stewie tries everything to make his parents confess, including loud rock music, which only gets Peter and his friends dancing.
+21|10|A|Chris turns out to be Doug's source, because he quit the campaign in a huff. To make up for it, he shows Stewie a hidden library that includes a tape of the very night in question.
+21|10|A|The tape shows that Lois wanted another baby and Peter did not, so Stewie was only half an accident. Voters like a candidate with an embarrassing secret, and his numbers climb.
+21|10|end|Doug goes down in a plane crash on election day, and Stewie wins the race. He is now in charge of standing near the crackers.
+21|11|open|Peter is late to the Clam because of a family emergency, and it takes a beer to remind him that Chris has broken up with his first love. The guys start trading stories about their own.
+21|11|A|Quagmire tells his as Cast Away. He is a delivery pilot engaged to Helen Hunt, and he crashes on an empty island because he was managing two fantasy football teams at once.
+21|11|A|Four years pass with a volleyball for company, and he survives storms, pirates, and Peter's trick cans to get home. Helen has married somebody else, but some portable adult videos help him move on.
+21|11|B|Joe's story is Dirty Dancing. He teaches at a lake camp and picks a shy guest named Jennifer as his partner after the camp's star dancer needs an illegal operation on her jaw.
+21|11|B|Dr. Hartman blames Joe for the botched surgery and keeps the couple apart. Joe stands up to him, and he and Jennifer dance together at the talent show.
+21|11|C|Peter falls for Meg Ryan at the movies in 1989, and one day she pulls him into the screen. He follows her from film to film, playing her leading men, until they say that they love each other.
+21|11|C|Then he wakes up, still in his theater seat, because he dozed off during the movie. His great romance was only a dream.
+21|11|end|Donna wants Cleveland to tell one about her, and Peter will not give him a turn. The guys pretend that he is telling it, but she notices that there are no flashback effects.
 `;
