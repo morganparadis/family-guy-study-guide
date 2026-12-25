@@ -45,7 +45,7 @@ export const makeCar = (ctx) => {
   const input = makeInput(ctx, {
     camera: () => { cam.view = (cam.view + 1) % VIEWS.length; },
     reset: () => { if (!frozen) phys.reset(); },
-    horn: () => { if (!frozen) horn(audio.shared, ctx.play?.save ? fitted(ctx.play.save, 'horn') : 'stock'); },
+    horn: () => { if (!frozen) { const id = ctx.play?.save ? fitted(ctx.play.save, 'horn') : 'stock'; horn(audio.shared, id); ctx.play?.emit?.('horn', { id }); } },
     sound: () => { const on = audio.setOn(!audio.on); input.setSound(on); if (opts) { opts.sound = on; ctx.play.keep?.(); } },
   });
   // Sound is on unless the player turned it off. Browsers only allow it after the first key press or tap.
