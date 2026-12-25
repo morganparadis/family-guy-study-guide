@@ -18,7 +18,8 @@
   .fix-hint,.gs-spots p,.stalls a>span:not(.face),.shelf-list small,.games a>span:not(.pics),.games em,.rk-list p a,.facts3 small,.tm-spots p,.wg-parts em,.wg-real small,.tally small,.cat-list button,.cat-list small,.fine,.badges small,.purse small,.stage p>small,footer,
   #v-gags .gm-find label,#v-gags .gm-kind,#v-gags #gm-hint,#v-gags .gm-paper label,#gm-tip,#v-explore .set>.cap,#v-explore .cap .meta,#v-explore .cap .meta a,#v-explore .quick a,#v-map label,#v-map .pm-key,#v-map .pm-side .pm-node,#v-map .pm-hub>p,#v-map .pm-how,#v-map .pm-eps li,
   #v-story .st-ep,#v-story .st-card li a,#v-story .st-also a,#v-story .st-turn small,#v-story .st-card .st-say p,#v-town .tm-tools label,#v-town .tm-tip p,#v-town .tm-list span,#v-town .tm-who a{font-size:16px}
-  .threads small,.threads b,.threads i,#v-gags .gm-card small,#v-gags .gm-big dt,#v-gags .gm-big dd span,#v-gags .gm-note,#gm-key,.wg-shot figcaption,.wg-role small,.album span:not(.face){font-size:15px}
+  .ct-cheers button,.mugs-row small,.wg-shot figcaption,.wg-role small,.album span:not(.face){font-size:16px}
+  .threads small,.threads b,.threads i,#v-gags .gm-card small,#v-gags .gm-big dt,#v-gags .gm-big dd span,#v-gags .gm-note,#gm-key{font-size:15px}
   /* headings that are links keep their looks, and a tap just above or below still counts */
   main h3>a,.from h2>a,.pcard h3>a,.faces h2>a,.dyk h3>a,.daily a{position:relative;display:inline-block}
   main h3>a::after,.from h2>a::after,.pcard h3>a::after,.faces h2>a::after,.dyk h3>a::after,.daily a::after{content:"";position:absolute;inset:-11px 0}

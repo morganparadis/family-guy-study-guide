@@ -66,14 +66,14 @@ const startPuzzles = h => {
     const found = z.tries.filter(t => right(z.n, t)).length, m = misses(z), before = F.sort[z.n]?.paid;
     if (today) { const y = new Date(z.day + 'T12:00'); y.setDate(y.getDate() - 1); if ((F.sortLast || '') < z.day) { F.sortStreak = F.sortLast === day(y) ? (F.sortStreak || 0) + 1 : 1; F.sortLast = z.day; } F.best.sortStreak = Math.max(F.best.sortStreak || 0, F.sortStreak); F.sort[z.n] = { n: z.n, tries: z.tries, won: z.won, ...(F.sort[z.n]?.did ? { did: 1 } : {}) }; }
     const kept = F.sort[z.n]; if (z.won && !before) F.sorted = (F.sorted || 0) + 1; if (z.won || before) kept.paid = 1; if (z.won) kept.did = 1; save();
-    if (today) win(z.won ? 20 - m * 3 + Math.min(10, F.sortStreak) : found * 2); else if (!before) win(z.won ? 8 - m : found); if (z.won) party(); over(z, today, true);
+    const n = today ? z.won ? 20 - m * 3 + Math.min(10, F.sortStreak) : found * 2 : before ? 0 : z.won ? 8 - m : found; win(n); if (z.won) party(); over(z, today, true, n);
   };
-  const over = (z, today, fresh) => {
+  const over = (z, today, fresh, paid = null) => {
     const m = misses(z), cards = cardsOf(z.n), grid = z.tries.map(t => t.map(i => squares[cards[i].g]).join('')).join('\n');
     const text = `Family Guy Sort it out, puzzle ${z.n + 1}: ${z.won ? m ? `solved with ${plural(m, 'mistake')}` : 'solved with no mistakes' : 'not this time'}${today && F.sortStreak > 1 ? `, ${F.sortStreak} days in a row` : ''}\n${grid}\n`;
-    el().innerHTML = `<h2 tabindex="-1">${z.won ? m ? 'Sorted!' : 'Sorted, with no mistakes!' : 'Not this time'}</h2><p>${z.won ? '' : `You found ${z.tries.length - m} of the 4 groups. `}${today ? `${F.sortStreak > 1 ? `That is ${F.sortStreak} days in a row. ` : ''}Everybody gets the same puzzle today, and a new one comes at midnight.` : `This was puzzle ${z.n + 1}.`}</p>
+    el().innerHTML = `${endBox({ head: z.won ? m ? 'Sorted!' : 'Sorted, with no mistakes!' : 'Not this time', pay: paid, stamp: z.won ? m ? 'Solved!' : 'Perfect!' : '', say: `${z.won ? m ? `You solved it with ${plural(m, 'mistake')}. ` : '' : `You found ${z.tries.length - m} of the 4 groups. `}${today ? `${F.sortStreak > 1 ? `That is ${F.sortStreak} days in a row. ` : ''}A new one comes at midnight.` : `This was puzzle ${z.n + 1}.`}`,
+      row: `${today ? '<a class="btn go" href="#play/sort/more">Play an older puzzle</a>' : '<button class="btn go" data-over>Play it again</button>'}<button class="btn" data-copy>Copy my result</button>${today ? '' : '<a class="lk" href="#play/sort/more">Older puzzles</a>'}<a class="lk" href="#play">More games</a>` })}<p role="status" data-said></p>${today ? '<p>Everybody gets the same puzzle today. This is how your guesses went:</p>' : ''}
     <div class="so-grid" role="img" aria-label="${plural(z.tries.length, 'guess').replace(/guesss$/, 'guesses')}, ${plural(m, 'mistake')}">${grid.split('\n').map(l => `<div>${l}</div>`).join('')}</div>
-    <div class="row"><button class="btn go" data-copy>Copy my result</button><a class="btn" href="#play/sort/more">Older puzzles</a>${today ? '' : '<button class="btn" data-over>Play it again</button>'}${back}</div><p role="status" data-said></p>
     <h3 class="so-why">Why they go together</h3>${all[z.n].map((g, i) => `<section class="so-group g${i}"><h4>${esc(g.label)}</h4><ul>${g.cards.map(c => { const f = proof(c), ep = f?.ep && byCode(f.ep); return `<li>${mug(c)}<div><b>${esc(c.full || c.name)}</b> ${f ? esc((c.is.test(f.name) ? '' : f.name + ': ') + f.text) : ''}${ep ? ` <a href="${epHref(ep)}">${esc(ep.title)}</a>` : ''}</div></li>`; }).join('')}</ul></section>`).join('')}`;
     if (fresh) el().querySelector('h2').focus({ preventScroll: true }); if (fresh) el().scrollIntoView({ block: 'start' });
     el().onclick = e => {
