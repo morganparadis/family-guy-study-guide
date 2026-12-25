@@ -141,7 +141,7 @@
 <script type="text/plain" data-late src="data/quiz-episodes.js?v=e276c1057a"></script>
 <script type="text/plain" data-late src="data/quiz-cutaways.js?v=826c84bae0"></script>
 <script type="text/plain" data-late src="data/quiz-people.js?v=277208df58"></script>
-<script type="text/plain" data-late src="data/quiz-lore.js?v=fca3fb5757"></script>
+<script type="text/plain" data-late src="data/quiz-lore.js?v=1735a6f904"></script>
 <script type="text/plain" data-late src="data/notes.js?v=c873a0d403"></script>
 <script>fgLate = () => Promise.all([...document.querySelectorAll('[data-late]')].map(t => t.got ||= new Promise((ok, no) => { const s = document.createElement('script'); s.src = t.src; s.async = false; s.onload = ok; s.onerror = () => { t.got = null; no(new Error('not loaded')); }; document.head.append(s); }))); if (document.getElementById('v-explore').hidden) fgLate().catch(() => {});</script>
 <script src="data/episodes.js?v=5e264b7b4a"></script>
@@ -183,7 +183,7 @@
 <script src="data/puzzles.js?v=83853c00ce"></script>
 <script src="puzzles.js?v=2981df59f3"></script>
 <script src="playground.js?v=aeadf33011"></script>
-<script src="app.js?v=71d0df981d"></script>
+<script src="app.js?v=2629f8e129"></script>
 <script src="corrections.js?v=59ebacc097"></script>
 <script src="analytics.js?v=5971e1540c"></script>
 </body>
