@@ -4,6 +4,9 @@ import { makeWriter } from './scenery-models.js';
 
 const N = 16, SEE = 95, BURSTS = 6, SPARKS = 72;
 
+// a flat heart, tip at (x, y) and pointing the way `turn` says (0: standing on its tip), seen from both sides
+const heart = (w, x, y, z, s, c, turn = 0) => { const P = [[0, 0]], C = Math.cos(turn), S = Math.sin(turn); for (let i = 1; i < 24; i++) { const t = Math.PI - i / 24 * 6.2832; P.push([-.95 * Math.sin(t) ** 3, 1 + (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) / 17]); } w.face(P.map(([a, b]) => [x + (a * C - b * S) * s, y + (a * S + b * C) * s, z]), c, 1.05, true); };
+
 export const SHAPES = {
   pumpkins: w => { const one = (x, z, s, c) => { w.lump(x, s * .78, z, s, s * .8, s, c, 8, 1); w.box(x - .04, s * 1.5, z - .04, x + .04, s * 1.5 + .14, z + .04, '#5d7a2f'); };
     const grin = (x, z, s) => { const y = s * .78, f = z + s * .97, t = (P, up = 1) => w.face(P.map(([a, b]) => [x + a * s, y + b * s * up, f]), '#ffc52e', 1, true); t([[-.42, .12], [-.12, .12], [-.27, .42]]); t([[.12, .12], [.42, .12], [.27, .42]]); t([[-.48, -.08], [-.3, -.36], [.3, -.36], [.48, -.08], [.16, -.18], [-.16, -.18]]); };
@@ -15,9 +18,8 @@ export const SHAPES = {
   balloons: (w, colors) => [() => { w.box(-.16, 0, -.16, .16, .24, .16, '#3a3f48'); for (let i = 0; i < 6; i++) { const a = i * 1.05, r = i ? .42 : 0, y = i ? 1.75 + (i % 3) * .24 : 2.35, x = Math.cos(a) * r, z = Math.sin(a) * r; w.bar([0, .24, 0], [x, y - .28, z], .018, '#dddddd'); w.lump(x, y, z, .24, .3, .24, colors[i % colors.length], 8); } }, () => {}],
   cake: w => [() => { w.tube(0, 0, 0, .1, .95, .95, '#c9ced6', 14); w.tube(0, 0, .1, .62, .82, .82, '#fff6dc', 14); w.tube(0, 0, .52, .66, .85, .85, '#e23a4e', 14); w.tube(0, 0, .66, 1.08, .52, .52, '#ffd60a', 12); w.tube(0, 0, 1, 1.12, .55, .55, '#fffdf6', 12); for (let i = 0; i < 6; i++) { const a = i * 1.047; w.tube(Math.cos(a) * .36, Math.sin(a) * .36, 1.12, 1.42, .035, .035, i % 2 ? '#2b62b8' : '#e23a4e', 5); } },
     () => { for (let i = 0; i < 6; i++) { const a = i * 1.047; w.lump(Math.cos(a) * .36, 1.5, Math.sin(a) * .36, .045, .09, .045, '#ffb52e', 5); } }],
-  hearts: w => { const heart = (x, y, z, s, c) => { w.bar([x, 0, z - .02], [x, y, z - .02], .05, '#f4f0ea'); const P = [[0, -1]]; for (let i = 1; i < 24; i++) { const t = Math.PI - i / 24 * 6.2832; P.push([-.95 * Math.sin(t) ** 3, (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) / 17]); } w.face(P.map(q => [x + q[0] * s, y + q[1] * s, z]), c, 1.05, true); };
-    return [() => { heart(0, 1.35, 0, .5, '#e0204e'); heart(-.8, .95, .25, .34, '#ff7aa8'); heart(.8, .9, .3, .32, '#ffd0de'); }, () => {}]; },
-  clovers: w => { const one = (x, y, z, s, c) => { w.bar([x, 0, z], [x, y, z], .06 * s + .02, '#2c7a35'); for (const a of [1.571, 3.665, 5.76]) w.lump(x + Math.cos(a) * .3 * s, y + Math.sin(a) * .3 * s, z, .29 * s, .29 * s, .06, c, 8); }; return [() => { one(0, 1.3, 0, 1, '#2fa84a'); one(-.8, .85, .25, .7, '#49c25f'); one(.8, .9, .3, .65, '#1f8a3c'); }, () => {}]; },
+  hearts: w => { const one = (x, y, z, s, c) => { w.bar([x, 0, z - .03], [x, y + s, z - .03], .05, '#f4f0ea'); heart(w, x, y, z, s, c); }; return [() => { one(0, .85, 0, .5, '#e0204e'); one(-.8, .6, .25, .34, '#ff7aa8'); one(.8, .58, .3, .32, '#ffd0de'); }, () => {}]; },
+  clovers: w => { const one = (x, y, z, s, c) => { w.bar([x, 0, z - .03], [x, y, z - .03], .05 * s + .02, '#2c7a35'); for (const a of [0, 2.094, 4.189]) heart(w, x, y, z, .3 * s, c, a); }; return [() => { one(0, 1.25, 0, 1.1, '#2fa84a'); one(-.85, .8, .25, .75, '#49c25f'); one(.85, .85, .3, .7, '#1f8a3c'); }, () => {}]; },
   flags: w => { const one = (x, z, h, s) => { w.bar([x, 0, z], [x, h, z], .05, '#e9e4d6'); w.lump(x, h + .05, z, .06, .06, .06, '#ffd23f', 5); const W = 1.05 * s, H = .62 * s; for (let i = 0; i < 7; i++) w.box(x + .03, h - H * (i + 1) / 7, z - .012, x + .03 + W, h - H * i / 7, z + .012, i % 2 ? '#ffffff' : '#c8202f'); w.box(x + .03, h - H * 4 / 7, z - .02, x + .03 + W * .42, h, z + .02, '#1f3a7a'); };
     return [() => { one(-.2, 0, 2.1, 1); one(-1, .3, 1.15, .55); one(1, .3, 1.15, .55); }, () => {}]; },
 };
@@ -42,8 +44,8 @@ export const makeDecor = (ctx, event) => {
     const at = Array.from({ length: BURSTS }, () => new THREE.Vector4(0, 0, 0, 9)), tint = Array.from({ length: BURSTS }, () => new THREE.Vector4(1, 1, 1, 20)), size = { value: 1 }, colors = event.fireworks.map(c => new THREE.Color(c));
     const m = new THREE.ShaderMaterial({ name: 'fireworks', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { at: { value: at }, tint: { value: tint }, size },
       vertexShader: `uniform vec4 at[${BURSTS}]; uniform vec4 tint[${BURSTS}]; uniform float size; attribute float who; varying vec4 vC;
-        void main(){ int i = int(who + .5); float t = at[i].w, k = 1. - exp(-2.6 * t); vec3 p = at[i].xyz + position * tint[i].w * k; p.y -= 2.2 * t * t; vC = vec4(tint[i].rgb, clamp(1.6 - t * .62, 0., 1.) * step(t, 2.6)); vec4 v = viewMatrix * vec4(p, 1.); gl_Position = vC.a > 0. ? projectionMatrix * v : vec4(2., 2., 2., 1.); gl_PointSize = clamp(size * 1300. / -v.z, 3., 24.); }`,
-      fragmentShader: `varying vec4 vC; void main(){ float d = length(gl_PointCoord - .5) * 2.; float a = smoothstep(1., .1, d) * vC.a; if (a < .01) discard; gl_FragColor = vec4(mix(vC.rgb, vec3(1.), smoothstep(.5, 0., d) * .6), a);
+        void main(){ int i = int(who + .5); float t = at[i].w, k = 1. - exp(-2.6 * t); vec3 p = at[i].xyz + position * tint[i].w * k; p.y -= 2.2 * t * t; vC = vec4(tint[i].rgb, clamp(1.6 - t * .62, 0., 1.) * step(t, 2.6)); vec4 v = viewMatrix * vec4(p, 1.); gl_Position = vC.a > 0. ? projectionMatrix * v : vec4(2., 2., 2., 1.); gl_PointSize = clamp(size * 1700. / -v.z, 3., 24.) * min(1., .3 + t * 2.); }`,
+      fragmentShader: `varying vec4 vC; void main(){ float d = length(gl_PointCoord - .5) * 2.; float a = smoothstep(1., .1, d) * vC.a; if (a < .01) discard; gl_FragColor = vec4(vC.rgb * 1.2 + smoothstep(.4, 0., d) * .25, a);
         #include <colorspace_fragment>
         }` });
     const sky = new THREE.Points(g, m); sky.name = 'fireworks'; sky.frustumCulled = false; sky.visible = false; scene.add(sky); let next = 1, n = 0;

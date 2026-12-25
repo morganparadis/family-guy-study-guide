@@ -9,21 +9,21 @@
 //   gift       what five right answers win, for good: { kind: 'paint' or 'plate', ... } as in mods.js
 // node scripts/check-holidays.mjs checks every row. ?day=2027-10-31 in the address plays as if it were that day, and ?december as if it were December.
 export const EVENTS = [
-  { id: 'halloween', title: 'Halloween', from: '10/15', to: '10/31', when: 'October 15 to 31', note: 'Happy Halloween!', ask: { words: "halloween|jack-o|trick.or.treat|pumpkin|haunted", eps: ['9x4'] },
+  { id: 'halloween', title: 'Halloween', from: '10/15', to: '10/31', when: 'from October 15 to 31', note: 'Happy Halloween!', ask: { words: "halloween|jack-o|trick.or.treat|pumpkin|haunted", eps: ['9x4'] },
     lights: ['#ff6a00', '#8a2be2', '#ff6a00', '#3ddc3d'], yard: 'pumpkins', field: 'pumpkin', gift: { kind: 'paint', id: 'pumpkin', name: 'Pumpkin Orange', color: '#f2600c', trim: '#23170f' } },
-  { id: 'thanksgiving', title: 'Thanksgiving', from: { nth: 4, day: 4, month: 11, add: -3 }, to: { nth: 4, day: 4, month: 11, add: 2 }, when: 'the week of Thanksgiving', note: 'Happy Thanksgiving!', ask: { words: 'thanksgiving|turkey|pilgrim', eps: ['10x6', '13x5'] },
+  { id: 'thanksgiving', title: 'Thanksgiving', from: { nth: 4, day: 4, month: 11, add: -3 }, to: { nth: 4, day: 4, month: 11, add: 2 }, when: 'in the week of Thanksgiving', note: 'Happy Thanksgiving!', ask: { words: 'thanksgiving|turkey|pilgrim', eps: ['10x6', '13x5'] },
     lights: ['#ffb040', '#ff7a1a', '#ffd890'], yard: 'harvest', field: 'pumpkin', gift: { kind: 'plate', id: 'gobble', name: 'GOBBLE', text: 'GOBBLE' } },
-  { id: 'christmas', title: 'Christmas', from: '12/1', to: '12/31', when: 'December', note: 'Merry Christmas!', ask: { words: 'christmas|santa claus|\\bxmas', eps: [] },
+  { id: 'christmas', title: 'Christmas', from: '12/1', to: '12/31', when: 'in December', note: 'Merry Christmas!', ask: { words: 'christmas|santa claus|\\bxmas', eps: [] },
     yard: 'tree', gift: { kind: 'plate', id: 'jingle', name: 'JINGLE', text: 'JINGLE' } },
-  { id: 'newyear', title: 'New Year', from: '12/31', to: '1/2', when: 'December 31 to January 2', note: 'Happy New Year!', ask: { words: "new year's|y2k|time machine|time travel", eps: ['2x3', '10x5'] },
+  { id: 'newyear', title: 'New Year', from: '12/31', to: '1/2', when: 'from December 31 to January 2', note: 'Happy New Year!', ask: { words: "new year's|y2k|time machine|time travel", eps: ['2x3', '10x5'] },
     lights: ['#ffd060', '#fff4dc', '#9cc8ff'], yard: 'balloons', evening: true, fireworks: ['#ffd060', '#fff4dc', '#7ab8ff', '#ff7ac0'], gift: { kind: 'paint', id: 'midnight', name: 'Midnight Countdown', color: '#1c1f63', trim: '#d8b24a' } },
-  { id: 'birthday', title: "The show's birthday", from: '1/31', to: '1/31', when: 'January 31', note: 'The show first aired on this day in 1999!', ask: { words: 'death has a shadow|in the pilot|very first (episode|scene|cutaway|pitch)|first cutaway', eps: ['1x1'], seasons: [1] },
+  { id: 'birthday', title: "The show's birthday", from: '1/31', to: '1/31', when: 'on January 31', note: 'The show first aired on this day in 1999!', ask: { words: 'death has a shadow|in the pilot|very first (episode|scene|cutaway|pitch)|first cutaway', eps: ['1x1'], seasons: [1] },
     lights: ['#ffd60a', '#ff2a2a', '#3a7bff'], yard: 'cake', evening: true, fireworks: ['#ffd60a', '#ff4a3a', '#4a8bff'], gift: { kind: 'plate', id: 'since99', name: 'SINCE99', text: 'SINCE99' } },
-  { id: 'valentine', title: "Valentine's Day", from: '2/10', to: '2/14', when: 'February 10 to 14', note: "Happy Valentine's Day!", ask: { words: 'valentine|\\bcupid\\b', eps: ['11x12'] },
+  { id: 'valentine', title: "Valentine's Day", from: '2/10', to: '2/14', when: 'from February 10 to 14', note: "Happy Valentine's Day!", ask: { words: 'valentine|\\bcupid\\b', eps: ['11x12'] },
     lights: ['#ff2a5a', '#ff8ab8', '#ffe0ea'], yard: 'hearts', gift: { kind: 'paint', id: 'sweetheart', name: 'Sweetheart Red', color: '#c4123f', trim: '#ffb3c9' } },
-  { id: 'stpatrick', title: "St. Patrick's Day", from: '3/14', to: '3/17', when: 'March 14 to 17', note: "Happy St. Patrick's Day!", ask: { words: "patrick's day|leprechaun|shamrock|\\birish\\b|\\bireland\\b", eps: ['13x17', '5x10'], not: 'kathy ireland|drink|drunk' },
+  { id: 'stpatrick', title: "St. Patrick's Day", from: '3/14', to: '3/17', when: 'from March 14 to 17', note: "Happy St. Patrick's Day!", ask: { words: "patrick's day|leprechaun|shamrock|\\birish\\b|\\bireland\\b", eps: ['13x17', '5x10'], not: 'kathy ireland|drink|drunk' },
     lights: ['#22d84a', '#f4fff0', '#7dff6a'], yard: 'clovers', gift: { kind: 'plate', id: 'lucky', name: 'LUCKY', text: 'LUCKY' } },
-  { id: 'july4', title: 'Fourth of July', from: '7/1', to: '7/5', when: 'July 1 to 5', note: 'Happy Fourth of July!', ask: { words: 'fourth of july|independence day|firework|firecracker|statue of liberty|founding father|george washington|petoria|uss constitution|abraham lincoln|uncle sam|civil war', eps: ['2x18'] },
+  { id: 'july4', title: 'Fourth of July', from: '7/1', to: '7/5', when: 'from July 1 to 5', note: 'Happy Fourth of July!', ask: { words: 'fourth of july|independence day|firework|firecracker|statue of liberty|founding father|george washington|petoria|uss constitution|abraham lincoln|uncle sam|civil war', eps: ['2x18'] },
     lights: ['#ff2a2a', '#ffffff', '#3a6bff'], yard: 'flags', evening: true, fireworks: ['#ff4038', '#ffffff', '#4a80ff', '#ffd060'], gift: { kind: 'plate', id: 'july4', name: 'JULY 4', text: 'JULY 4' } },
 ];
 
