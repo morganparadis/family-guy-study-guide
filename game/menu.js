@@ -127,7 +127,7 @@ ${go(ctx.first.begun ? 'Finish your first drive' : 'Start your first drive', 'go
 ${SMALL}` }) : ({ back: false, head: BRAND, html: `${NAME}
 <ul class="dx-facts"><li><b>${num(save.coins)}</b> coins</li><li><b>${num(rightAt(1))}</b> right answers</li><li><b>${ctx.collect?.total?.() ?? 0}</b> of ${tapes().length || 30} tapes</li></ul>
 ${places(true, 'Drive')}
-<p class="dx-turns">${matchMedia('(pointer: coarse)').matches ? 'Tight corner? Hold <b>DRIFT</b> while you turn.' : 'Tight corner? Hold <b>Space</b> to whip around it, or <b>Shift</b> to drift and keep your speed.'}</p>
+<p class="dx-turns">${matchMedia('(pointer: coarse)').matches ? 'Stuck? Stop, then hold <b>REVERSE</b>. Tight corner? Hold <b>DRIFT</b> while you turn.' : 'Tight corner? Hold <b>Space</b> to whip around it, or <b>Shift</b> to drift and keep your speed.'}</p>
 ${SMALL}` }),
     pause: () => ({ title: 'Paused', back: false,
       html: places(false, 'Keep driving', play.busy && play.busy !== 'daily' && ctx.missions?.quit ? big('go', ctx.first?.active && !ctx.first.racing ? 'Skip the lessons' : ctx.boats?.riding ? 'Back to the car' : ctx.friends?.racing || ctx.cup?.active ? 'Leave the race' : ctx.chases?.active ? 'End the chase' : ctx.hotseat?.active ? 'Leave the hot seat' : ctx.extras?.active === 'shift' ? 'End the shift' : ctx.extras?.active ? 'Call off the feud' : ctx.races?.active ? 'Quit the race' : 'Quit the mission', 'You keep your coins', '', 'quit-mission') : '') }),

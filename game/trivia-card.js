@@ -37,6 +37,15 @@ const CSS = `
 @media (orientation:landscape) and (max-height:520px){.tq-banner{padding:calc(var(--u)*.35) calc(var(--u)*.6) calc(var(--u)*.5)}.tq-q{font-size:max(14px,calc(var(--u)*1.4))}.tq-banner.done .tq-opts li:not(.yes):not(.no){display:none}.tq-banner.done .tq-opts{grid-template-columns:repeat(2,minmax(0,1fr))}.tq-banner.done .tq-q{font-size:var(--min,13px);font-family:inherit;font-weight:700}.tq-opts:has(.wide){grid-template-columns:repeat(2,minmax(0,1fr))}.tq-opts{margin-top:calc(var(--u)*.3);gap:calc(var(--u)*.3)}.tq-opts li{padding-block:.06em;line-height:1.05;letter-spacing:-.02em}.tq-bar{margin-top:calc(var(--u)*.35)}}
 @media (orientation:landscape) and (max-height:520px) and (max-width:760px){.hud.touch .tq-opts:has(.mid){grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (orientation:landscape) and (max-height:520px){.hud.touch .tq-banner.done .tq-top{display:none}.hud.touch .tq-banner .tq-res{margin-top:3px;line-height:1.15}.hud.touch .tq-banner .tq-res strong{font-size:1.1em}.hud.touch .tq-banner .tq-res small{margin-top:0}}
+/* phones: while driving, the question is a thin strip. The distance sits in the corner of the question, and the result shows only what matters. */
+@media (orientation:portrait) and (max-width:700px),(orientation:landscape) and (max-height:520px){
+.hud.touch .tq-banner{padding:4px 7px 5px;border-width:2.5px;border-radius:9px;box-shadow:0 2px 0 #111}
+.hud.touch .tq-top{float:right;margin:0 0 1px 8px;gap:4px;font-size:14px;line-height:1.1}.hud.touch .tq-top .tq-title{display:none}
+.hud.touch .tq-q,.hud.touch .tq-q.long{font-size:15px;line-height:1.1;text-wrap:wrap}.hud.touch .tq-q.long{font-size:14px}
+.hud.touch .tq-opts,.hud.touch .tq-opts:has(.wide){clear:both;margin-top:3px;gap:3px;grid-template-columns:repeat(min(var(--n,4),2),minmax(0,1fr))}
+.hud.touch .tq-opts li{border-width:2px;border-radius:7px;padding:0 4px 0 1px;gap:4px;font-size:14px;line-height:1;letter-spacing:-.02em}.hud.touch .tq-opts b{width:18px;height:18px;border-width:1.5px;font-size:14px}
+.hud.touch .tq-bar{height:4px;margin-top:4px}
+.hud.touch .tq-banner.done :is(.tq-top,.tq-q,.tq-opts){display:none}.hud.touch .tq-banner.done .tq-bar{margin-top:0}.hud.touch .tq-banner .tq-res{margin-top:4px;font-size:14px;line-height:1.15}.hud.touch .tq-banner .tq-res strong{font-size:15px;border-width:1.5px}.hud.touch .tq-banner .tq-res small{margin-top:0}}
 @keyframes tq-in{from{transform:translateY(-30%) scale(.9);opacity:0}}
 @keyframes tq-pop{0%{transform:scale(.6)}60%{transform:scale(1.12)}}
 @keyframes tq-nudge{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}

@@ -22,6 +22,7 @@ const CSS = `
 .drive.touch .pedals button{position:absolute;pointer-events:none;font-size:15px;letter-spacing:.03em}
 .drive.touch .gas{right:var(--r);bottom:calc(var(--b) + var(--u)*10.6);width:88px;height:88px;background:#d2161e;color:#fff!important;font-size:19px!important}
 .drive.touch .brake{right:calc(var(--r) + 96px);bottom:calc(var(--b) + var(--u)*10.6 - 22px);width:70px;height:70px;background:#ffd60a}
+.drive.touch .brake.back{font-size:13.5px;letter-spacing:-.02em;background:#fff}
 .drive.touch .slide{right:calc(var(--r) + 74px);bottom:calc(var(--b) + var(--u)*10.6 + 60px);width:62px;height:62px;background:#fff}
 .drive.touch .boost{right:calc(var(--r) + 4px);bottom:calc(var(--b) + var(--u)*10.6 + 98px);width:64px;height:64px;font-size:14px!important;letter-spacing:0!important;background:linear-gradient(#ffd60a,#ffd60a) bottom/100% calc(var(--fill,0)*100%) no-repeat #fff}
 .drive.touch .boost.low{color:#777}
@@ -131,12 +132,15 @@ export const makeInput = (ctx, on = {}) => {
     const k = c => keys.has(c), g = pad();
     let steer = (k('ArrowRight') || k('KeyD') ? 1 : 0) - (k('ArrowLeft') || k('KeyA') ? 1 : 0);
     let throttle = k('ArrowUp') || k('KeyW') ? 1 : 0, brake = k('ArrowDown') || k('KeyS') ? 1 : 0, handbrake = k('Space'), drift = k('ShiftLeft') || k('ShiftRight'), lookBack = k('KeyB') || k('KeyQ'), boost = k('KeyE') || touch.boost;
-    if (touch.steer) steer = touch.steer; if (touch.gas) throttle = 1; if (touch.brake) brake = 1; if (touch.slide) drift = true;
+    if (touch.steer) steer = touch.steer; if (touch.gas) throttle = 1; if (touch.brake) { brake = 1; throttle = 0; }   /* a thumb still resting on the gas does not stop the car from backing up */ if (touch.slide) drift = true;
     if (g) { if (Math.abs(g.steer) > Math.abs(steer)) steer = g.steer; throttle = Math.max(throttle, g.throttle); brake = Math.max(brake, g.brake); handbrake = handbrake || g.handbrake; drift = drift || g.drift; boost = boost || g.boost; lookBack = lookBack || g.lookBack; }
     out.steer = steer; out.throttle = throttle; out.brake = brake; out.handbrake = handbrake; out.drift = drift; out.boost = boost; out.lookBack = lookBack;
     return out;
   };
   // Hide the driving controls and drop held input while a menu or question card is up.
   const block = (v) => { if (v === blocked) return; blocked = v; el.classList.toggle('off', v); if (v) { keys.clear(); touch.pts.clear(); touch.id = null; touch.steer = 0; refresh(); setKnob(); } };
-  return { read, el, setSound, keys, touch, block };
+  // The brake backs the car up once it has stopped, so the button says which of the two it does now.
+  const brakeBtn = $('.brake'); let backs = null;
+  const gear = v => { if (v === backs) return; backs = v; brakeBtn.textContent = v ? 'REVERSE' : 'BRAKE'; brakeBtn.classList.toggle('back', v); };
+  return { read, el, setSound, keys, touch, block, gear };
 };

@@ -49,6 +49,11 @@ const CSS = `
 @media (orientation:portrait) and (max-width:700px){.hud.touch:not(:has(.slot-question>:not([hidden]))):has(.hint:not(.off)) .goals{visibility:hidden}}
 .hud.touch .msg{top:30%}.hud.touch :is(.msg,.hint){width:max-content}@media (orientation:portrait){.hud.touch .msg{max-width:94%}.hud.touch:has(.slot-question>:not([hidden])) .msg{top:39%}}@media (orientation:landscape){.hud.touch .msg{max-width:min(60%,calc(100% - 360px))}}
 @media (orientation:portrait) and (max-width:700px){.hud.touch:has(.msg.on) .goals:not(.slim){visibility:hidden}}
+/* an upright phone: the question takes the place of the small buttons and the map, and a mission's clock moves up beside the pause button, so the road stays in view */
+@media (orientation:portrait) and (max-width:700px){.hud.touch:has(.slot-question>.tq-banner:not([hidden])) .slot-question{top:calc(max(env(safe-area-inset-top),var(--u)*.8) + 50px)}
+.hud.touch:has(.slot-question>.tq-banner:not([hidden])) .map{visibility:hidden}body:has(.hud.touch .slot-question>.tq-banner:not([hidden])) .drive.touch .tools{visibility:hidden}
+.hud.touch .slot-question:has(>.tq-banner:not([hidden]))>.docked{position:absolute;top:-50px;right:0;left:auto;width:auto;max-width:calc(100% - 172px);height:44px;margin:0}.hud.touch .slot-question:has(>.tq-banner:not([hidden]))>.docked:not(:has(.hs-take)) .mis-step{display:none}
+.hud.touch .slot-question:has(>.tq-banner:not([hidden]))>.docked:is(:has(.hs-take),:has(.mis-meter:not([hidden]))){left:172px}}
 /* phones: big words stay off the answer arches while a question is up, and the cards at the left stay above the steering area when the car is slow */
 .hud.touch:has(.slot-question>.tq-banner:not([hidden])) .msg{top:54%;font-size:max(20px,calc(var(--u)*2.2))}
 @media (orientation:landscape) and (max-height:520px){.hud.touch:has(.slot-question>.tq-banner:not([hidden])) .msg{top:58%;max-width:min(40%,calc(100% - 420px))}}

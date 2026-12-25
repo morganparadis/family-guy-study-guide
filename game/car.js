@@ -192,7 +192,7 @@ export const makeCar = (ctx) => {
     fx.update(paused ? 0 : dt, camera);
 
     state.x = pose.x; state.y = pose.y; state.z = pose.z; state.heading = pose.heading; state.speed = p.speed; state.forward = p.forward; state.steer = p.steer;
-    state.braking = p.braking; state.drifting = p.drifting || (p.handbrake && p.speed > 3); state.airborne = p.airborne; state.reversing = p.reversing; state.surface = p.surface; state.mph = p.speed * 2.23694; state.frozen = frozen;
+    state.braking = p.braking; state.drifting = p.drifting || (p.handbrake && p.speed > 3); state.airborne = p.airborne; state.reversing = p.reversing; state.surface = p.surface; state.mph = p.speed * 2.23694; state.frozen = frozen; input.gear(p.reversing || p.forward < .8);
   };
 
   // Swap to another car from the garage, in place: same spot, same speed, new shape and handling.
