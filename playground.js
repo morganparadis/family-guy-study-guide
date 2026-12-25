@@ -4,12 +4,12 @@
 // Which questions are about whom. A question belongs to the first of the main characters it names, and to any smaller character it names or whose name is the answer.
 const MAIN_WHO = { peter: 'Peter', lois: 'Lois', stewie: 'Stewie', brian: 'Brian', chris: 'Chris', meg: 'Meg', quagmire: 'Quagmire', cleveland: 'Cleveland', joe: 'Joe' };
 const WHO_ENOUGH = 12, WHO_ROUND = 10;
-const askedAbout = (facts, people) => {
+const askedAbout = function* (facts, people) {
   const by = new Map(), put = (s, x) => { if (!by.has(s)) by.set(s, []); by.get(s).push(x); }, clean = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), first = { carter: 'Carter', barbara: 'Barbara', bonnie: 'Bonnie', loretta: 'Loretta', jillian: 'Jillian', herbert: 'Herbert', bruce: 'Bruce', mort: 'Mort', jerome: 'Jerome', donna: 'Donna' };
   const main = Object.entries(MAIN_WHO).map(([s, n]) => [s, new RegExp(`\\b${n}\\b(?!'s (Two|Got|Daughter|Def|Sister))`)]);
   const rest = people.filter(p => !MAIN_WHO[p.slug]).map(p => [p.slug, new RegExp(`(^|[^A-Za-z])(${[p.name, p.full, first[p.slug]].filter(Boolean).map(n => clean(n.replace(/ \(.*/, '').replace(/^The /, ''))).join('|')})(?![A-Za-z])`)]);
-  for (const x of facts) {
-    if (x.wrong.length !== 3) continue; if (x.who) { put(x.who, x); continue; }
+  let done = 0; for (const x of facts) {
+    if (++done % 25 === 0) yield; if (x.wrong.length !== 3) continue; if (x.who) { put(x.who, x); continue; }
     const q = x.q.replace(/"[^"]*"/g, ' ').replace(/Cleveland Jr/g, 'Junior').replace(/New Brian/g, 'the new dog'); let at = 1e9, one = null;
     for (const [s, re] of main) { const m = q.search(re); if (m >= 0 && m < at) { at = m; one = s; } if (x.a === MAIN_WHO[s] || x.a.startsWith(MAIN_WHO[s] + ' ' + (s === 'joe' ? 'Swanson' : 'Griffin'))) { one = s; at = -1; } }
     if (one) put(one, x); for (const [s, re] of rest) if (re.test(q) || re.test(x.a)) put(s, x);
@@ -21,7 +21,12 @@ const startPlay = h => {
   const { esc, plural, shuffle, faceOf, person, people, facts, store, save, calm, clips, playClip, epHref, byCode, pickNote, factQ, eps } = h;
   const blank = () => ({ all: 0, now: null, book: {},  streak: 0, last: '', daily: {}, punch: {}, wear: {}, who: {}, seen: {}, best: {}}), F = store.play = Object.assign(blank(), store.play), el = () => document.getElementById('play');
   const day = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, hash = s => { let n = 2166136261; for (let i = 0; i < s.length; i++) n = Math.imul(n ^ s.charCodeAt(i), 16777619); return n >>> 0; };
-  const about = askedAbout(facts, people), riders = people.filter(p => (about.get(p.slug) || []).length >= WHO_ENOUGH && faceOf(p.slug)).sort((a, b) => about.get(b.slug).length - about.get(a.slug).length), rides = new Set(riders.map(p => p.slug));
+  // the questions arrive after the front page is up, so everything sorted from them is filled in by learn()
+  let about = new Map(); const riders = [], rides = new Set(), byQ = new Map(), inEp = new Map(), anyQ = [];
+  const learn = function* () {
+    about = yield* askedAbout(facts, people); riders.push(...people.filter(p => (about.get(p.slug) || []).length >= WHO_ENOUGH && faceOf(p.slug)).sort((a, b) => about.get(b.slug).length - about.get(a.slug).length)); for (const p of riders) rides.add(p.slug);
+    yield; for (const x of facts) { byQ.set(x.q, x); if (x.wrong.length !== 3) continue; for (const [, t] of (x.q + ' ' + x.extra).matchAll(/"([^"]+)"/g)) { const k = t.replace(/[,.]$/, ''); if (!inEp.has(k)) inEp.set(k, []); inEp.get(k).push(x); } if ((x.level === 3 || x.level === 4) && !/\bwhich (episode|season)\b/i.test(x.q)) anyQ.push(x); }
+  };
   const RANKS = [[0, 'Freshman'], [75, 'Sophomore'], [250, 'Junior'], [600, 'Senior'], [1200, 'Honor student'], [2500, 'Class president'], [5000, 'Valedictorian']], rank = n => RANKS.filter(r => r[0] <= n).length - 1;
 
   // ---- points, and the little note that pops up when you win some ----
@@ -112,7 +117,7 @@ const startPlay = h => {
   const back = '<a class="btn" href="#play">More games</a>';
 
   // ---- the games ----
-  const dailyQs = d => { const lv = { 2: 1, 3: 2, 4: 2 }, out = []; for (const [l, n] of Object.entries(lv)) out.push(...facts.filter(x => x.level === +l && x.wrong.length === 3 && x.q.length < 130 && !/\bwhich (episode|season)\b/i.test(x.q)).sort((a, b) => hash(d + a.q) - hash(d + b.q)).slice(0, n)); return out.map(x => ({ ...factQ(x), opts: [x.a, ...x.wrong].sort((a, b) => hash(d + a) - hash(d + b)) })); };
+  const dailyQs = d => { const lv = { 2: 1, 3: 2, 4: 2 }, out = []; for (const [l, n] of Object.entries(lv)) out.push(...facts.filter(x => x.level === +l && x.wrong.length === 3 && x.q.length < 130 && !/\bwhich (episode|season)\b/i.test(x.q)).map(x => [hash(d + x.q), x]).sort((a, b) => a[0] - b[0]).slice(0, n).map(x => x[1])); return out.map(x => ({ ...factQ(x), opts: [x.a, ...x.wrong].sort((a, b) => hash(d + a) - hash(d + b)) })); };
   const daily = () => {
     const d = day(), had = F.daily.day === d && F.daily, show = z => {
       const row = [...z.marks].map(m => `<i class="${m === '1' ? 'y' : 'n'}">${m === '1' ? 'Right' : 'Wrong'}</i>`).join(''), text = `Family Guy Daily Quiz, ${new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric' })}: ${[...z.marks].map(m => m === '1' ? '\u{1F7E9}' : '\u{1F7E5}').join('')} ${z.right} of 5${F.streak > 1 ? `, ${F.streak} days in a row` : ''}`;
@@ -198,7 +203,7 @@ const startPlay = h => {
     const by = new Map(); for (const [who, o] of owners || []) if (rides.has(who)) { const x = by.get(o.owner) || by.set(o.owner, { name: o.name, mine: o.mine, who: [] }).get(o.owner); x.who.push(who); } const l = [...by.values()].sort((a, b) => b.who.length - a.who.length).slice(0, 20);
     el().innerHTML = `<h2>The honor roll</h2><p>Who owns the most characters right now. There are ${riders.length} to take.</p>${l.length ? `<ol class="honor">${l.map((x, i) => `<li class="${x.mine ? 'now' : ''}"><b>${i + 1}</b><div><strong>${esc(x.name)}${x.mine ? ' (you)' : ''}</strong><span>${plural(x.who.length, 'character')}</span></div><div class="mugs">${x.who.slice(0, 8).map(w => `<a href="#play/who/${w}" title="Take ${esc(person.get(w).name)}">${faceOf(w)}</a>`).join('')}</div></li>`).join('')}</ol>` : `<p><b>${owners ? 'Nobody owns a character yet.' : 'The honor roll is not open yet.'}</b> ${owners ? 'Take one and you are at the top.' : 'Your scores are kept on this device until it is.'}</p>`}<div class="row"><a class="btn go" href="#play/owners">Take a character</a><a class="btn" href="#scores">All the leaderboards</a>${back}</div>`;
   };
-  const lostBox = () => { const l = Object.entries(F.lost || {}).filter(([s]) => rides.has(s)).slice(0, 3); return l.length ? `<div class="deed lostbox"><div>${l.map(([s, n]) => `<b>${esc(n)} took ${esc(person.get(s).name)} from you</b>`).join('')}</div><a class="btn go" href="#play/who/${l[0][0]}">Take ${esc(person.get(l[0][0]).name)} back</a></div>` : ''; };
+  const lostBox = () => { const l = Object.entries(F.lost || {}).filter(([s]) => rides.size ? rides.has(s) : person.has(s)).slice(0, 3); return l.length ? `<div class="deed lostbox"><div>${l.map(([s, n]) => `<b>${esc(n)} took ${esc(person.get(s).name)} from you</b>`).join('')}</div><a class="btn go" href="#play/who/${l[0][0]}">Take ${esc(person.get(l[0][0]).name)} back</a></div>` : ''; };
   const trophies = () => { const got = Object.keys(F.punch).length; return `<h2 class="sec">Trophy case</h2><p>${got} of ${PUNCH.length} so far. Each one pays 25 points.</p><ul class="badges">${PUNCH.map(([id, name, say, at]) => { const [n, of] = at(); return `<li class="${F.punch[id] ? 'got' : ''}"><strong>${name}</strong><span>${say}</span><div class="bar"><i style="width:${F.punch[id] ? 100 : Math.min(100, n / of * 100)}%"></i></div><small>${F.punch[id] ? 'Got it' : `${Math.min(n, of)} of ${of}`}</small></li>`; }).join('')}</ul>`; };
   const home = () => {
     const r = rank(F.all), up = RANKS[r + 1], d = F.daily.day === day(), y = new Date(); y.setDate(y.getDate() - 1); const live = F.last === day() || F.last === day(y) ? F.streak : 0, look = shuffle(faced), mug = () => faceOf(look.pop().slug);
@@ -278,7 +283,6 @@ const startPlay = h => {
   };
 
   // ---- what you got wrong comes back until you get it right twice ----
-  const byQ = new Map(facts.map(x => [x.q, x]));
   const mark = (q, ok) => { if (!byQ.has(q)) return; const r = F.redo ||= {}; if (!ok) r[q] = 2; else if (r[q] && !--r[q]) { delete r[q]; F.fixed = (F.fixed || 0) + 1; } save(); };
   const owed = () => Object.keys(F.redo || {}).map(q => byQ.get(q)).filter(x => x && x.wrong.length === 3);
   const redo = () => {
@@ -288,8 +292,6 @@ const startPlay = h => {
   };
 
   // ---- one question on a page people came to read ----
-  const inEp = new Map(); for (const x of facts) if (x.wrong.length === 3) for (const [, t] of (x.q + ' ' + x.extra).matchAll(/"([^"]+)"/g)) { const k = t.replace(/[,.]$/, ''); if (!inEp.has(k)) inEp.set(k, []); inEp.get(k).push(x); }
-  const anyQ = facts.filter(x => x.wrong.length === 3 && (x.level === 3 || x.level === 4) && !/\bwhich (episode|season)\b/i.test(x.q));
   const popQuiz = (kind, id) => { const own = (kind === 'ep' ? inEp.get(byCode(id)?.title) : kind === 'who' ? about.get(id) : 0) || [], again = own.length ? own.filter(x => F.redo?.[x.q]) : owed(), l = again.length && Math.random() < .6 ? again : own.length ? own : anyQ, left = l.filter(x => !(F.popped ||= {})[hash(x.q).toString(36)]); return l.length ? `<section class="pop" data-pop="${kind}/${id}">${popAsk(shuffle(left.length ? left : l)[0])}</section>` : ''; };
   const asks = new Map(), popAsk = x => { const popQ = factQ(x), n = asks.size; asks.set(n, popQ); return `<h2>${F.redo?.[x.q] ? 'You missed this one before' : 'Answer this first'}</h2><p class="q">${esc(popQ.q)}</p><div class="ans" data-n="${n}">${popQ.opts.map((o, i) => `<button data-popped="${i}">${esc(o)}</button>`).join('')}</div>`; };
   document.addEventListener('click', e => {
@@ -316,17 +318,17 @@ const startPlay = h => {
   const LEVEL = { 2: 'Regular', 3: 'Superfan', 4: 'Obsessed', 5: 'Freakin\' impossible' };
   const topBar = async () => {
     const at = document.getElementById('ranks'); if (!at) return; const paint = (rows, lv, week) => {
-      const me = rows.find(x => x.mine), top = rows.slice(0, 3), n = owed().length;
+      const me = rows.find(x => x.mine), top = rows.slice(0, 3), n = byQ.size ? owed().length : Object.keys(F.redo || {}).length;
       at.innerHTML = `<div class="rk"><div class="rk-say"><h2>Think you know Family Guy?</h2><p>${!rows.length ? 'Ten questions. The best score goes right here.' : me && +me.place === 1 ? 'You are at the top. Somebody is coming for it.' : me ? `You are number ${me.place}. ${esc(top[0].name)} has the score to beat.` : `${esc(top[0].name)} has the score to beat. Ten questions, and your name goes here.`}</p><div class="row"><button class="btn go" data-level="${lv}">${me && +me.place === 1 ? 'Defend it' : rows.length ? `Beat ${esc(top[0].name)}` : 'Take the quiz'}</button><a class="btn" href="#play/owners">Own a character</a></div></div>
       <div class="rk-list"><h3>${LEVEL[lv]} trivia, ${week ? 'this week' : 'all time'}</h3><ol>${[0, 1, 2].map(i => top[i] ? `<li class="${top[i].mine ? 'now' : ''}"><b>${i + 1}</b><span>${esc(top[i].name)}${top[i].mine ? ' (you)' : ''}</span><em>${top[i].score} of ${top[i].total}</em></li>` : `<li class="open"><b>${i + 1}</b><span>${i ? 'Open' : 'Nobody yet'}</span><em>${i ? '' : 'Yours?'}</em></li>`).join('')}</ol><p><a href="#scores">All leaderboards</a> <a href="#play/honors">Honor roll</a> <a data-account-link href="#play/account">${window.fgAccount?.signedIn ? 'Your account' : 'Save my progress'}</a>${n ? ` <a href="#play/redo">${plural(n, 'missed question')} to make up</a>` : ''}</p></div></div>`;
       at.onclick = e => { const b = e.target.closest('[data-level]'); if (b) h.startQuiz(b.dataset.level); };
     };
-    if (!at.innerHTML) paint([], 2, true); if (!fgScores.on) return;
+    if (!at.onclick) paint([], 2, true); if (!fgScores.on) return;
     const look = async week => (await Promise.all([2, 3, 4, 5].map(async l => [l, await fgScores.top('trivia-' + l, week)]))).filter(x => x[1]?.length).sort((a, b) => b[1].length - a[1].length)[0];
     try { let hit = await look(true), week = true; if (!hit) { hit = await look(false); week = false; } if (hit) paint(hit[1], hit[0], week); } catch { /* the bar keeps its open spots */ }
   };
-  const band = () => { const open = shuffle(riders).slice(0, 4), d = F.daily.day === day(); setTimeout(fillPlates); return `<div class="band owned"><h2>Who knows them best?</h2>${lostBox()}<ul class="stalls">${open.map(p => `<li><a href="#play/who/${p.slug}">${faceOf(p.slug)}<strong>${esc(p.name)}</strong><span data-plate="${p.slug}">${plate(p.slug)}</span></a></li>`).join('')}</ul><div class="row"><a class="btn go" href="#play/${d ? 'sprint' : 'daily'}">${d ? 'Play Sixty Seconds' : 'Play today\'s five questions'}</a><a class="btn" href="#play">Everything to play</a></div></div>`; };
+  const band = () => { const open = shuffle(riders.length ? riders : Object.keys(MAIN_WHO).map(s => person.get(s))).slice(0, 4), d = F.daily.day === day(); setTimeout(fillPlates); return `<div class="band owned"><h2>Who knows them best?</h2>${lostBox()}<ul class="stalls">${open.map(p => `<li><a href="#play/who/${p.slug}">${faceOf(p.slug)}<strong>${esc(p.name)}</strong><span data-plate="${p.slug}">${plate(p.slug)}</span></a></li>`).join('')}</ul><div class="row"><a class="btn go" href="#play/${d ? 'sprint' : 'daily'}">${d ? 'Play Sixty Seconds' : 'Play today\'s five questions'}</a><a class="btn" href="#play">Everything to play</a></div></div>`; };
   dress(); count(); if (Object.keys(F.mine || {}).length) loadOwners();
   const adopt = p => { for (const k in F) delete F[k]; Object.assign(F, blank(), JSON.parse(JSON.stringify(p))); if (F.now == null) F.now = F.all; store.play = F; count(); dress(); };
-  return { adopt, busy: () => !!game || /^#play\/(zoom|match|clam|daily|redo)/.test(location.hash), mark, owed, topBar, draw, win, visit, band, ownerBox, popQuiz, riders };
+  return { learn, adopt, busy: () => !!game || /^#play\/(zoom|match|clam|daily|redo)/.test(location.hash), mark, owed, topBar, draw, win, visit, band, ownerBox, popQuiz, riders };
 };

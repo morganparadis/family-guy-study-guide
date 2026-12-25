@@ -7,11 +7,13 @@ const STORY = (() => {
   ARCS.forEach((a, i) => { byId.set(a.id, a); a.beats.forEach((b, j) => { if (!at.has(b.ep)) at.set(b.ep, []); at.get(b.ep).push({ arc: a, i: j, n: i }); }); });
 
   // Strands that meet often hang next to each other. Same answer every time, so the weave never jumps around.
-  const lane = (() => {
+  // It takes a while to work out, so it waits for the first page that shows a strand.
+  let lanes; const lane = () => lanes ||= (() => {
     const N = ARCS.length, w = ARCS.map(() => new Array(N).fill(0)), spot = ARCS.map((_, i) => i); let seed = 7;
     const rnd = n => (seed = (seed * 16807) % 2147483647) % n;
     for (const l of at.values()) for (const a of l) for (const b of l) if (a.n !== b.n) w[a.n][b.n]++;
-    const pull = (i, y, skip) => { let c = 0; for (let j = 0; j < N; j++) if (j !== i && j !== skip) c += w[i][j] * Math.abs(y - spot[j]); return c; };
+    const mates = w.map(r => r.flatMap((n, j) => n ? [j] : [])), ties = w.map((r, i) => mates[i].map(j => r[j]));
+    const pull = (i, y, skip) => { let c = 0; const l = mates[i], t = ties[i]; for (let k = 0; k < l.length; k++) if (l[k] !== skip) { const d = y - spot[l[k]]; c += t[k] * (d < 0 ? -d : d); } return c; };
     for (let k = 0; k < 40000; k++) {
       const a = rnd(N), b = rnd(N); if (a === b) continue;
       const d = pull(a, spot[b], b) + pull(b, spot[a], a) - pull(a, spot[a], b) - pull(b, spot[b], a);
@@ -19,8 +21,8 @@ const STORY = (() => {
     }
     return spot;
   })();
-  const hue = a => YARN[lane[ARCS.indexOf(a)] * 5 % YARN.length];
-  return { KIND, at, byId, lane, hue };
+  const hue = a => YARN[lane()[ARCS.indexOf(a)] * 5 % YARN.length];
+  return { KIND, at, byId, get lane() { return lane(); }, hue };
 })();
 
 const arcsFor = code => (STORY.at.get(code) || []).map(({ arc, i }) => ({ arc, i, prev: arc.beats[i - 1] || null, next: arc.beats[i + 1] || null }));
