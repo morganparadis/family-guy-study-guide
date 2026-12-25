@@ -31,6 +31,7 @@ const CSS = `
 .drive .item.going{background:#fff3b8}.drive .item.going i{display:block}.drive .item.going kbd{display:none}
 .drive .item.pop{animation:item-pop .35s cubic-bezier(.2,1.6,.4,1)}@keyframes item-pop{from{transform:scale(.4)}}
 .drive.touch .item{bottom:calc(var(--b) + 100px)}.drive.touch .item kbd{display:none}
+@media (orientation:landscape) and (max-height:520px){.drive.touch .item{left:calc(var(--l) + 184px);bottom:calc(var(--b) + 10px)}}
 @media (prefers-reduced-motion:reduce){.drive .item.pop{animation:none}}`;
 
 export const buildItems = ctx => {
