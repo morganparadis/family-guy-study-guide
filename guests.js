@@ -4,7 +4,7 @@
 const guestData = h => guestData.now ||= readGuests({ byCode: h.byCode, people: h.people, clips: CLIPS });
 const GUEST_MIC = '<svg class="gs-mic" viewBox="0 0 96 96" aria-hidden="true"><g fill="none" stroke="#111" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="34" y="12" width="28" height="44" rx="14" fill="#fff"/><path d="M35 28h26M35 38h26M24 42q0 26 24 26t24-26M48 68v16M32 84h32"/></g></svg>';
 const guestSpot = (x, h) => `${x.self ? 'Themselves' : x.who ? `<a href="#who/${x.who.slug}">${h.esc(x.role)}</a>` : h.esc(x.role)}`;
-const guestFace = (g, h) => { const p = g.who ? h.pics.who(g.who.slug) : g.clip ? h.pics.clip(g.clip) : null; return p ? h.showPic(p) : GUEST_MIC; };
+const guestFace = (g, h) => { const p = guestPic(g, h.pics); return p ? h.showPic(p) : GUEST_MIC; };
 const guestLink = (g, h) => `<a href="#guests/${g.slug}">${h.esc(g.name)}</a>`;
 const guestStars = (ep, h) => {
   const { esc } = h, D = guestData(h), l = D.inEp.get(ep); if (!l) return '';

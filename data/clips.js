@@ -560,7 +560,7 @@ const CLIPS = [
   ['peter', '5n22lCzt5v0luV6dIN', 'Peter reading a booklet between Lois and Meg'],
   ['stewie', '5h5K1wjNDDg7WI5nH8', 'Stewie dressed as a cat explaining the costume to Brian'],
   ['peter', 'fxefWqPgx5EzmPZcb5', 'Peter ordering more bacon at a drive-through'],
-  ['brian', '8FD50Lb1zSEk0JWbvS', 'Brian dancing past the cages with a top hat'],
+  ['brian', '8FD50Lb1zSEk0JWbvS', 'Brian dancing past the cages with a top hat', '17x2'],
   ['brian', 'bEql9sbulZrKkLrthU', 'Brian in a hat and headphones with Stewie'],
   ['brian', '5bocx4ti2Ls4gtX4eW', 'Brian on a dark, crowded dance floor'],
   ['brian', '7zGQ6pmXt2AD5a9yW4', 'Brian on a couch full of cats'],

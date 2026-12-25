@@ -150,7 +150,7 @@ const startWhoGame = h => {
   const KIND = { original: 'Written for the show', parody: 'A parody', cover: 'A song they cover', played: 'Music that plays in the scene' }, TOTAL = 10;
   const blank = s => esc(s).replace(/___/g, '<u aria-label="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>');
   const shot = x => {
-    const id = SONG_SHOTS[x.ep + '|' + x.title], v = id && VIDEOS.some(v => v[0] === id); if (id) return `<figure class="wg-shot"><img src="${v ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : `https://media.giphy.com/media/${id}/480w_s.jpg`}" alt="${esc(x.title)} on the show"><figcaption>The moment itself</figcaption></figure>`;
+    const id = SONG_SHOTS[x.ep + '|' + x.title], v = id && VIDEOS.some(v => v[0] === id); if (id) return `<figure class="wg-shot"><img src="${v ? `https://i.ytimg.com/vi/${id}/${SONG_FRAMES[id] ? 'hq' + SONG_FRAMES[id] : 'hqdefault'}.jpg` : `https://media.giphy.com/media/${id}/480w_s.jpg`}" alt="${esc(x.title)} on the show"><figcaption>The moment itself</figcaption></figure>`;
     const e = byCode(x.ep), n = e && STILLS[e.s + 'x' + e.n]; return n ? `<figure class="wg-shot"><img src="https://static.tvmaze.com/uploads/images/medium_landscape/${Math.floor(n / 2500)}/${n}.jpg" alt="Scene from ${esc(e.title)}"><figcaption>Another scene from this episode</figcaption></figure>` : '';
   };
   const tune = () => {

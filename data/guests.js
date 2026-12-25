@@ -930,6 +930,44 @@ const NOT_GUESTS_RAW = String.raw`
 24|4|Tom Brady|imitated|Josh Robert Thompson|The real one was a guest in season 4.
 `;
 // Everybody by name, with the picture of the character they played when this project has one. byCode turns "8x0b" into an episode.
+// Pictures picked by hand, each one looked at: the character on screen, or the guest as themselves. 'episode|guest': ['video id/frame' or 'GIPHY id', across %, down %, zoom], or the character file whose portrait it is
+const GUEST_SHOTS = {
+  '3x8|Josh Peck': ['D5aHMvSnYRU/hqdefault', 51, 41, 3.0],
+  '4x11|Gabrielle Union': 'shauna',
+  '4x13|Mía Maestro': 'loka',
+  '4x20|Tom Brady': ['YgyDKyjQ_NI/hq1', 51, 27, 2.8],
+  '7x3|Gregory Jbara': ['CNeA6gLbIzs/hq3', 24, 33, 3.3],
+  '8x12|Andrea Fay Friedman': ['qVH8Td4IHyA/hq2', 78, 32, 2.5],
+  '9x2|Rush Limbaugh': ['MMqlKk0yuaQ/hq1', 23, 31, 2.6],
+  '11x1|Elizabeth Banks': ['eBr733gywHk/hq2', 15, 42, 3.3],
+  '11x1|Martin Spanjers': ['eBr733gywHk/hq2', 88, 42, 3.3],
+  '11x2|J. J. Abrams': ['fXE5ExoXijY/hq3', 83, 54, 2.8],
+  '14x19|Liam Payne': ['xT4uQvhZtqAY45sNyg', 87, 62, 1.1],
+  '14x19|Louis Tomlinson': ['xT4uQvhZtqAY45sNyg', 87, 62, 1.1],
+  '15x2|Kyle Chandler': ['vYMiwdCHMfo/hq2', 71, 25, 3.3],
+  '15x2|Frank Sinatra Jr.': ['lFMgNRPoY6s/hqdefault', 58, 31, 2.8],
+  '15x6|Sean Penn': ['i4h4PHrmUjg/hq1', 57, 31, 2.8],
+  '15x20|Portia de Rossi': ['Kxkle4kGS1A/hq2', 48, 37, 2.8],
+  '16x1|Sofía Vergara': ['ZWS62Lv19fI/hq2', 59, 33, 2.8],
+  '16x1|Louis C.K.': ['Wgkf7H3fchc/hq1', 72, 34, 3.3],
+  '17x7|Tara Lipinski': ['rqD8u0bE2lE/hq2', 81, 46, 3.6],
+  '17x13|H. Jon Benjamin': ['efXqznwMdRI/maxres2', 85, 29, 4.5],
+  '17x19|Denis Leary': ['YK7UP8GVuMg/hq2', 24, 26, 3.3],
+  '18x4|Gary Newman': ['qMKWwnxLwyI/hq1', 41, 37, 2.8],
+  '18x4|Dana Walden': ['qMKWwnxLwyI/hq1', 83, 28, 2.6],
+  '18x4|Judy Greer': ['ZZkKNoMCUwlFbT2xiD', 86, 32, 2.1],
+  '20x13|Wendie Malick': ['BcK-becbNEc/hq2', 57, 33, 2.8],
+  '22x5|Chris Daughtry': ['b3ATDhoEDxA/hqdefault', 50, 30, 2.8],
+  '22x11|Jack Quaid': ['z7VbpCJB7Gc/hq2', 17, 42, 1.6],
+  '22x11|Jimmy Tatro': ['z7VbpCJB7Gc/hq2', 17, 42, 1.6],
+  '24x9|Carlos Alazraqui': ['z5KjVlQVnTk/hq1', 67, 63, 2.8],
+};
+// the picture for a guest, or for one appearance: the character's portrait, else a picked shot, else a clip; or null
+const guestPic = (g, pics) => {
+  const l = g.all || [g]; for (const x of g.who ? [g, ...l] : l) { const p = x.who && pics.who(x.who.slug); if (p) return p; }
+  const q = l.find(x => x.shot); if (!q) return g.clip ? pics.clip(g.clip) : null;
+  const [id, x, y, z] = q.shot; return { src: id.includes('/') ? `https://i.ytimg.com/vi/${id}.jpg` : `https://media.giphy.com/media/${id}/480w_s.jpg`, alt: q.self ? `${q.name} on the show` : q.role, tag: q.self ? '' : q.role, x, y, z };
+};
 const readGuests = ({ byCode, people, clips }) => {
   const plain = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’]/g, ''), slug = s => plain(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const words = s => plain(s).split(/[^a-z0-9]+/).filter(w => w.length > 2 && !['the', 'and', 'mrs'].includes(w));
@@ -937,11 +975,11 @@ const readGuests = ({ byCode, people, clips }) => {
   const whoPlayed = x => people.find(p => plain(p.voice || '').includes(plain(x.name)) && (x.self ? p.name === x.name : words(x.role).some(w => words(p.name).includes(w)))) || (x.self ? null : people.find(p => !p.voice && p.name === x.role));
   const lines = s => s.trim().split(/\r?\n/).map(l => l.split('|')), by = new Map(), inEp = new Map(), at = ep => inEp.get(ep) || inEp.set(ep, { real: [], not: [] }).get(ep);
   for (const [s, e, name, role, kind, note = ''] of lines(GUESTS_RAW)) {
-    const x = { s: +s, ep: byCode(s + 'x' + e), name, self: kind === 'self', role, note }; x.who = whoPlayed(x);
+    const x = { s: +s, ep: byCode(s + 'x' + e), name, self: kind === 'self', role, note }; const pick = GUEST_SHOTS[`${s}x${e}|${name}`]; x.who = typeof pick === 'string' ? people.find(p => p.slug === pick) : whoPlayed(x); x.shot = Array.isArray(pick) ? pick : null;
     x.clip = x.who ? null : clips.find(c => c[3] === x.ep.s + 'x' + x.ep.e && plain(c[2]).includes(plain(x.self ? name : role)) && words(x.self ? name : role).length > 1) || null;
     if (!by.has(name)) by.set(name, { name, slug: slug(name), all: [] }); by.get(name).all.push(x); at(x.ep).real.push(x);
   }
-  const all = [...by.values()]; for (const g of all) { const l = g.all.filter(x => x.who).map(x => x.who), n = p => l.filter(q => q === p).length; g.who = [...new Set(l)].sort((a, b) => n(b) - n(a))[0]; g.clip = g.who ? null : g.all.find(x => x.clip)?.clip; g.eps = new Set(g.all.map(x => x.ep)).size; g.hay = plain([g.name, ...g.all.flatMap(x => [x.role, x.note, x.ep.title])].join(' ')); }
+  const all = [...by.values()]; for (const g of all) { const own = g.all.find(x => x.self && x.shot); if (own) for (const x of g.all) if (x.self) x.shot ||= own.shot; const l = g.all.filter(x => x.who).map(x => x.who), n = p => l.filter(q => q === p).length; g.who = [...new Set(l)].sort((a, b) => n(b) - n(a))[0]; g.clip = g.who ? null : g.all.find(x => x.clip)?.clip; g.eps = new Set(g.all.map(x => x.ep)).size; g.hay = plain([g.name, ...g.all.flatMap(x => [x.role, x.note, x.ep.title])].join(' ')); }
   const not = lines(NOT_GUESTS_RAW).map(([s, e, name, kind, voice, note = '']) => { const x = { s: +s, ep: byCode(s + 'x' + e), name, old: kind === 'old footage', voice, note, real: by.get(name) }; x.hay = plain([name, voice, note, x.ep.title].join(' ')); at(x.ep).not.push(x); return x; });
   return { all, not, inEp, plain, bySlug: new Map(all.map(g => [g.slug, g])), credits: all.reduce((n, g) => n + g.all.length, 0) };
 };
