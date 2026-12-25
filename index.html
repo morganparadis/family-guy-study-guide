@@ -147,9 +147,9 @@
 <script type="text/plain" data-late src="data/quiz-people.js?v=5e584e3f76"></script>
 <script type="text/plain" data-late src="data/quiz-lore.js?v=3b7b87942d"></script>
 <script type="text/plain" data-late src="data/notes.js?v=50fe8697c5"></script>
-<script type="text/plain" data-late src="data/stories-1.js?v=5ce0efc4b2"></script>
-<script type="text/plain" data-late src="data/stories-2.js?v=ae7d93d610"></script>
-<script type="text/plain" data-late src="data/stories-3.js?v=35eeb3dd9f"></script>
+<script type="text/plain" data-late src="data/stories-1.js?v=2109b9e90a"></script>
+<script type="text/plain" data-late src="data/stories-2.js?v=49690165fc"></script>
+<script type="text/plain" data-late src="data/stories-3.js?v=0ad51a5f42"></script>
 <script type="text/plain" data-late src="data/stories-4.js?v=d7cc932ac4"></script>
 <script>fgLate = () => Promise.all([...document.querySelectorAll('[data-late]')].map(t => t.got ||= new Promise((ok, no) => { const s = document.createElement('script'); s.src = t.src; s.async = false; s.onload = ok; s.onerror = () => { t.got = null; no(new Error('not loaded')); }; document.head.append(s); }))); if (document.getElementById('v-explore').hidden) fgLate().catch(() => {});</script>
 <script src="data/episodes.js?v=5e264b7b4a"></script>
