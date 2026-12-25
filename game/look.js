@@ -58,7 +58,9 @@ export const makeLook = ctx => {
     get reducedMotion() { return reduced(); },
     set(level) { level = Math.max(0, Math.min(STEPS.length - 1, level | 0)); if (level === quality.level) return; const s = STEPS[level]; quality.level = level;
       quality.pixelRatio = Math.min(devicePixelRatio || 1, s.ratio); quality.viewDistance = s.view; quality.shadowReach = s.reach;
-      sun.castShadow = s.shadow > 0;
+      // Shadows go off by leaving the map alone and putting every point outside it. Taking them from the light itself would give
+      // every material another shader, and making those stops the game for half a second, twice (three seconds the first time).
+      if (software) sun.castShadow = s.shadow > 0; else if (!(sun.shadow.autoUpdate = s.shadow > 0)) sun.shadow.matrix.set(0, 0, 0, -1, 0, 0, 0, -1, 0, 0, 0, -1, 0, 0, 0, 1);
       if (s.shadow && (quality.shadowSize !== s.shadow || !sun.shadow.map)) { quality.shadowSize = s.shadow; sun.shadow.mapSize.set(s.shadow, s.shadow); sun.shadow.map?.dispose(); sun.shadow.map = null; }
       const c = sun.shadow.camera; c.left = c.bottom = -s.reach; c.right = c.top = s.reach; c.updateProjectionMatrix();
       quality.thin = Math.max(0, Math.min(1, (520 - s.view) / 320)); quality.haze = .3 + .3 * quality.thin; // a short view starts its haze later and lets bad weather take less of it
