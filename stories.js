@@ -23,15 +23,16 @@ const plotBeats = beats => {
   const one = k => beats.filter(b => b.kind === k || b.kind === 'open' || b.kind === 'end'), l = ['A', 'B', 'C'].map(one).filter(l => l.length > 4);
   return l.length ? l : null;
 };
+const GRIM = /\b(rap(e|es|ed|ist)|suicid|kill (him|her)self|strangl|molest|abus|assault|overdos|hitler|nazi|holocaust|abortion|miscarr|slave)/i; // too sad or cruel to make a game of
 const plotGame = h => {
-  const { esc, shuffle, byCode, epHref, scene, faceOf, F, rack } = h, all = [...STORIES].map(([k, b]) => [byCode(k), plotBeats(b)]).filter(x => x[0] && x[1]); let seen = [], ep;
+  const { esc, shuffle, byCode, epHref, scene, faceOf, F, rack } = h, all = [...STORIES].filter(([, b]) => !GRIM.test(b.map(x => x.text).join(' '))).map(([k, b]) => [byCode(k), plotBeats(b)]).filter(x => x[0] && x[1]); let seen = [], ep;
   const deal = () => {
     seen = seen.slice(-Math.floor(all.length / 2)); const [e, l] = shuffle(all.filter(x => !seen.includes(x[0])))[0]; seen.push(ep = e);
     const beats = shuffle(l)[0], keep = new Set(shuffle(beats).slice(0, 5)); return beats.filter(b => keep.has(b));
   };
   rack({ key: 'plot', more: ['Next story', 'Try another story'], deal: run => {
     const want = deal();
-    return { want, pic: () => '', note: x => STORY_KIND[x.kind],
-      top: () => `<div class="row spread"><b>Put the story in order</b><b>${run ? `${run} in a row` : F.best.plot ? `Best run: ${F.best.plot}` : 'The start goes at the top'}</b></div><div class="pl-ep">${scene(ep) || faceOf('peter')}<div><h2>${esc(ep.title)}</h2><p>${ep.code}. Put these five moments in the order they happen, with the first at the top. Use the arrows, or drag them. <a href="${epHref(ep)}">Read the whole story</a></p></div></div>` };
+    return { want, after: `<a class="btn" href="${epHref(ep)}">Read the whole story</a>`, pic: () => '', note: x => STORY_KIND[x.kind],
+      top: () => `<div class="row spread"><b>Put the story in order</b><b>${run ? `${run} in a row` : F.best.plot ? `Best run: ${F.best.plot}` : 'The start goes at the top'}</b></div><div class="pl-ep">${scene(ep) || faceOf('peter')}<div><h2>${esc(ep.title)}</h2><p>${ep.code}. Put these five moments in the order they happen, with the first at the top. Use the arrows, or drag them.</p></div></div>` };
   } });
 };

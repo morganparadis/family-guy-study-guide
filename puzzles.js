@@ -93,7 +93,7 @@ const startPuzzles = h => {
   const rack = o => {
     let run = 0;
     const next = () => {
-      const { want, top, pic, note } = o.deal(run), N = want.length; let l = shuffle(want); if (l.every((x, i) => x === want[i])) l = [l[1], l[0], ...l.slice(2)];
+      const { want, top, pic, note, after = '' } = o.deal(run), N = want.length; let l = shuffle(want); if (l.every((x, i) => x === want[i])) l = [l[1], l[0], ...l.slice(2)];
       el().innerHTML = `${top(run)}
       <ol class="or-list">${l.map((x, i) => `<li data-i="${i}"><span class="or-grip" aria-hidden="true"></span><p>${esc(x.text)}</p><span class="or-move"><button data-up aria-label="Move up: ${esc(x.text)}">\u25B2</button><button data-down aria-label="Move down: ${esc(x.text)}">\u25BC</button></span></li>`).join('')}</ol>
       <p class="so-say" role="status" data-say></p><div class="row" data-foot><button class="btn go" data-check>Check the order</button><a class="lk" href="#play">Leave the game</a></div>`;
@@ -118,7 +118,7 @@ const startPuzzles = h => {
         const mine = rows().map(x => l[+x.dataset.i]), good = mine.filter((x, i) => x === want[i]).length, ok = good === N; run = ok ? run + 1 : 0; F.best[o.key] = Math.max(F.best[o.key] || 0, run); F[o.key + 'Day'] = day(); save(); if (ok) { win(4 + Math.min(4, run - 1)); if (run % 5 === 0) party(); }
         list.classList.add('told'); list.innerHTML = want.map((x, i) => { const p = mine.indexOf(x); return `<li class="${p === i ? 'yes' : 'no'}">${pic(x)}<div><p>${esc(x.text)}</p><p class="meta"><b>${p === i ? 'Right spot' : `You had this at number ${p + 1}`}</b> ${note(x)}</p></div></li>`; }).join('');
         say(ok ? `Right. That is ${run} in a row.` : `Not quite. ${good ? `${good} of ${N} ${good === 1 ? 'was' : 'were'} in the right spot.` : 'None were in the right spot.'} Here is the real order.`);
-        el().querySelector('[data-foot]').innerHTML = `<button class="btn go" data-more>${o.more[ok ? 0 : 1]}</button>${back}`; el().querySelector('[data-more]').focus({ preventScroll: true });
+        el().querySelector('[data-foot]').innerHTML = `<button class="btn go" data-more>${o.more[ok ? 0 : 1]}</button>${after}${back}`; el().querySelector('[data-more]').focus({ preventScroll: true });
       };
     }; next();
   };

@@ -1,5 +1,5 @@
 /* The whole story of an episode as a comic strip (.tale), and the game "Put the story in order" (.pl-). Generated episode pages use this file too. */
-.tale{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:12px;counter-reset:beat}
+.tale{list-style:none;margin:16px 0 34px;padding:0;display:flex;flex-wrap:wrap;gap:12px;counter-reset:beat}
 .tale li{--in:#ffd60a;counter-increment:beat;flex:1 1 270px;display:flex;flex-direction:column;border:4px solid var(--k);background:#fff;color:#111}
 .tale .t-B{--in:#8fc6f0}.tale .t-C{--in:#8fd19a}.tale .t-open,.tale .t-end{--in:#d3b3ec}
 .tale .has{flex:2 1 520px;flex-direction:row}
