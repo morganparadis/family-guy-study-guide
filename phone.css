@@ -1,20 +1,36 @@
 /* Easier to use everywhere: names for screen readers, and room for fingers on phones. Loaded last. */
 .sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .st-mark.is-start{background:#2a7d3c}
-@media(max-width:760px){
+@media(max-width:760px),(max-height:500px){
   nav>a.drive,nav>a.purse-tab{min-height:44px;display:grid;place-content:center}nav>a.purse-tab{display:flex;align-items:center;gap:3px;min-width:44px}
-  .pin,.canon-nav a,.login{min-height:44px}
+  .pin,.login{min-height:44px}
   .row>.lk,.after .lk,.after>a,.body>.lk,.turn>a,.tm-back a,.pm-go a,footer .lk{min-height:44px;display:inline-flex;align-items:center}
   .tm-list li{padding:0}.tm-list a{display:block;padding:9px 0}.tm-list li:has(span) a{padding-bottom:3px}.tm-list li span{padding-bottom:9px}
-  .ttl{min-height:44px}
+  .ttl,.lk,.crumbs a,.gm-back a{min-height:44px}.crumbs a{display:inline-flex;align-items:center}
+  .pm-eps li{padding:0!important}.pm-eps a{display:block;padding:10px 0}#v-map .pm-node{min-height:48px}#v-map .pm-go a{padding:0}
+  .rk-list p{display:flex;flex-wrap:wrap;gap:0 4px}.rk-list p a:not([data-account-link]){display:inline-flex!important}.rk-list p a{min-height:44px;align-items:center}html[data-account] .rk-list p [data-account-link]{display:inline-flex!important}
+  main h2.sec>a,#v-gags dd>a{padding-block:12px}#v-town .tm-list a{padding-block:9px}
+  .cat-eps a,.acct-line a,.tm-spots a,.tm-who a,.roll h2 a,.tm-exits a{padding-block:12px}.tm-out-list a{min-width:44px}
+  /* words that are for reading are 16 pixels or more. Labels on pictures can be a little smaller */
+  .fix-hint,.gs-spots p,.stalls a>span:not(.face),.shelf-list small,.games a>span:not(.pics),.games em,.rk-list p a,.facts3 small,.tm-spots p,.wg-parts em,.wg-real small,.tally small,.cat-list button,.cat-list small,.fine,.badges small,.purse small,.stage p>small,footer,
+  #v-gags .gm-find label,#v-gags .gm-kind,#v-gags #gm-hint,#v-gags .gm-paper label,#gm-tip,#v-explore .set>.cap,#v-explore .cap .meta,#v-explore .cap .meta a,#v-explore .quick a,#v-map label,#v-map .pm-key,#v-map .pm-side .pm-node,#v-map .pm-hub>p,#v-map .pm-how,#v-map .pm-eps li,
+  #v-story .st-ep,#v-story .st-card li a,#v-story .st-also a,#v-story .st-turn small,#v-story .st-card .st-say p,#v-town .tm-tools label,#v-town .tm-tip p,#v-town .tm-list span,#v-town .tm-who a{font-size:16px}
+  .threads small,.threads b,.threads i,#v-gags .gm-card small,#v-gags .gm-big dt,#v-gags .gm-big dd span,#v-gags .gm-note,#gm-key,.wg-shot figcaption,.wg-role small,.album span:not(.face){font-size:15px}
   /* headings that are links keep their looks, and a tap just above or below still counts */
-  .list h3>a,.from h2>a,.pcard h3>a,.faces h2>a,.dyk h3>a,.daily a{position:relative;display:inline-block}
-  .list h3>a::after,.from h2>a::after,.pcard h3>a::after,.faces h2>a::after,.dyk h3>a::after,.daily a::after{content:"";position:absolute;inset:-11px 0}
+  main h3>a,.from h2>a,.pcard h3>a,.faces h2>a,.dyk h3>a,.daily a{position:relative;display:inline-block}
+  main h3>a::after,.from h2>a::after,.pcard h3>a::after,.faces h2>a::after,.dyk h3>a::after,.daily a::after{content:"";position:absolute;inset:-11px 0}
   .meta a,.facts a{overflow-wrap:anywhere;white-space:normal}
-  .shot .tag{white-space:normal;max-width:100%;line-height:1.2}
   .grid b{font-size:12px;letter-spacing:-.04em}
 }
 @media(max-width:640px){
   /* four portraits with names that can be read, instead of five with tiny ones */
   #v-explore .wall-row a:nth-child(n+5){display:none}#v-explore .wall-row a{font-size:12.5px;letter-spacing:-.02em}
 }
+/* the footer waits below the screen while a page loads, so it is not shoved down a moment later */
+main{min-height:100vh;min-height:100svh}
+@media(max-width:374px){nav>a,.menu>button{padding-inline:5px}nav>a.drive{padding-inline:7px}nav>a.purse-tab{padding-inline:7px}}
+/* a phone on its side is short: pop-ups leave some of the page showing */
+@media(max-height:500px){.event{grid-template-columns:64px minmax(0,1fr) 40px;padding:8px}#eggsay{max-height:calc(100vh - 16px)}}
+/* the map takes every drag, so on a phone held sideways it leaves a strip of page to scroll by */
+@media(max-height:560px){#v-town .tm-city{height:max(240px,calc(100vh - 100px));height:max(240px,calc(100svh - 100px));width:calc(100% - 56px)}}
+@media(max-width:760px){#v-town .tm-skip{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*max(4vw,16px));padding:4px max(4vw,16px)}#v-town .tm-skip .btn{flex:none}}
