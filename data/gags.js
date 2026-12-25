@@ -2993,4 +2993,156 @@ const GAGS_RAW = String.raw`
 8x18|He finds out about Ida and lets it out
 14x15|He screams the very same scream
 17x19|It plays again as he flies over the horizon
+# Carter Pewterschmidt|who|Lois's father, a billionaire who would trade several relatives for a good parking space.
+3x6|He offers Peter a million dollars to leave Lois
+3x13|He wins CNN at the poker table and disowns his greyhound
+4x24|He pays for Peter's erotic novels and loses everything
+7x7|Peter and the guys go after his vault
+8x20|He plays the Emperor, and no acting is required
+9x3|His affair comes out, and Peter blackmails him over it
+10x9|He retires, falls apart, and has to be put back in his office
+11x22|He credits another rich family with the first buckle on a hat
+14x9|He promises to make up a better story for Peter
+15x8|He dates Tricia Takanawa until he works out why
+17x5|He is in a vegetative state, and Dr. Hartman beats him at Mario Kart
+21x15|His reputation needs saving after an oil spill
+# Bertram|who|Stewie's half brother, with the same head and the same plans, and room for only one of them.
+3x11|He and Stewie meet as sperm cells and end up singing a duet
+4x22|He is born at last and fights Stewie for the playground
+9x16|He goes back to kill Leonardo da Vinci, and Stewie kills him
+# Horace|who|The Drunken Clam's original bartender, who had a hard life before it got worse.
+3x4|He sells the bar, moves to Florida, and buys it back
+4x3|Peter pulls him out of a fire
+4x4|His forgotten karaoke machine saves the bar
+5x18|He falls off a ladder, and Death comes to have a look
+8x2|Peter's cardboard girlfriend turns out to be his
+11x15|A phone call to him sets off a bomb
+11x19|Jerome hits a ball straight back at him, and that is that
+# Fouad|who|A brewery worker who has just learned about irony and thinks it is the best thing ever.
+5x7|He teaches Peter about sarcasm
+6x1|He is an Imperial officer in the prison block
+6x6|Peter suspects him of being in the country illegally
+14x15|He sits on a dream bench for forgotten characters
+16x17|He swaps bodies with the studio ostrich
+21x10|He enjoys a pun from off camera, and Brian is surprised that he still lives here
+# Francis Griffin|who|The man who raised Peter. He was hard on everybody, including the Pope.
+2x2|He retires from the mill, moves in, and goes to work for the Pope
+4x18|He fights Peter's Fonz religion, then becomes its last follower
+5x10|A drunken Peter falls on him from a unicycle, and he dies
+8x2|His ghost comes to talk Peter out of being Jewish
+24x5|Peter says his name at a very bad moment
+# Thelma Griffin|who|Peter's mother: smoker, gambler, and keeper of one very large secret.
+2x2|Her trip to Las Vegas is going well enough
+5x2|She leaves Francis and dates Tom Tucker
+5x10|The truth about Peter's father comes out
+6x6|She admits that Peter was born in Mexico
+10x9|She calls from a retirement home, hoping for a visit
+12x12|She dies, and her cat goes with her
+16x9|We see her as a young woman, with Lois's voice
+# Jasper and Ricardo|who|Brian's cousin and his husband, who always seem to be having a better time than Brian.
+2x18|Peter brings Jasper home as a new dog
+3x1|Jasper sings at Club Med
+3x2|Jasper lends Brian a place to stay, and we meet Ricardo
+4x14|They flash by at a parade
+4x25|They get married in the Griffins' backyard
+12x6|They come back for Brian's funeral
+# Vinny|who|The dog who took Brian's place, called his mother a lot, and did not hold a grudge.
+12x6|The family brings him home from the pet shop
+12x7|He takes Brian's spot in the opening titles
+12x8|He helps save the dog whose job he took
+15x1|Olivia hires him as her singing dog
+# Miss Tammy|who|Stewie's preschool teacher, who is holding on until nap time.
+13x9|She moves Stewie up to the purple room
+13x17|She slips out for cigarettes while Lois covers the class
+14x1|She thinks that Stewie needs a professional
+15x6|She breaks the news about the measles
+15x14|She makes a fuss over Stewie's scoliosis
+20x8|She lets him go by Griffin-Suarez, for Rupert
+# Mayor Wild West|who|Adam West's cowboy cousin came for a visit and was somehow elected.
+19x7|He comes to town, saves a librarian, and wins the race
+20x10|Brian drives into the nativity scene he carved
+20x19|His dude ranch comes with a bear
+21x10|He turns out to be a graduate of a kindness camp
+21x12|His outlaw father comes back every Father's Day
+22x3|He used to sing with Tom Selleck in Cold Hard Stash
+22x15|His narration is sped up because the show ran long
+24x12|He teaches cats to play dead, online
+# Carol West|who|Lois's sister, who has had more last names than most families.
+3x11|Husband number eight leaves, so Peter and Lois help with the baby
+5x15|The Griffins hide at her house in Texas during honeymoon number nine
+9x15|She meets Mayor West and marries again
+11x12|She strays with a different mayor
+14x14|She and a glass of wine get the mayor to change a law
+17x20|She thinks that Brian should be the next mayor
+# Muriel Goldman|who|Mort's wife, who kept the pharmacy afloat by overcharging everybody in it.
+3x8|She and Mort are introduced
+3x19|She and Mort play Eagles records along with old movies
+9x1|She does not make it out of the mansion
+10x15|The pharmacy starts losing money without her
+13x1|Peter asks Homer to pass on a hello
+16x4|There is a bench in her memory, and Neil talks to it
+16x17|Her headstone gives her dates
+17x15|She comes back as a ghost
+20x13|She turns up in Peter's imagination, flirting
+# The Salesman|who|Boats, cars, tanks, tattoos, volcano insurance. If you should not buy it, he has one left.
+2x8|Peter turns down his boat for a mystery box
+2x16|He sells Peter a car that is not finished
+3x10|He runs a tattoo parlor and a bank for people who cannot pay
+3x22|Peter buys volcano insurance
+4x10|His pyramid scheme is called Cash$cam
+5x3|Peter goes for a car and comes home with a tank
+5x14|He sells Peter flannel pajamas
+14x15|He is on the bench with the other forgotten characters
+# Santos and Pasquel|who|Peter's fishing crew, who deserved a better captain.
+3x18|Peter pays them in chips
+4x5|They save Joe's life
+4x8|They offer to babysit, and Stewie turns them down
+4x12|Peter cannot afford them anymore, and they have to swim for it
+6x6|They are working at the Clam, and Peter is not happy about it
+# Tomik and Bellgarde|who|Two foreign friends who can almost pass for Americans. Almost.
+6x11|They go over last night at the discotheque
+8x9|They are back
+8x12|They stop by the rescue and mention Gerbitz Day
+9x1|They were invited to the mansion too
+9x7|They try to explain Christmas
+9x10|They come to Peter's 12-step meeting
+12x17|Tomik now writes for a sitcom
+# Preston Lloyd|who|The brewery boss who loves trains and productivity, and does not love birthday cake.
+20x8|He takes over and bans office birthdays
+20x20|He takes Peter to Atlantic City and tastes the beer for the first time
+21x5|He believes that America runs on mediocre people
+21x6|His Halloween costume is one hat
+21x18|He has everybody pay a coworker back for the party snacks
+22x2|He forgives a man who drained the budget, because of his hair
+22x10|The Griffins win a stay at his cabin
+# Paddy Tanniger|who|A short man with a short temper. You want to fight about it?
+2x21|He runs the golf course
+4x12|He sells Hummers alongside Brian
+5x3|Brian and Stewie run him over with a tank
+18x17|He is on the ship of the dead
+# Mr. Weed|who|Peter's first boss, and the first boss that Peter outlived.
+1x1|Peter loses his job at the toy factory
+2x8|He has Peter sent off for sensitivity training
+3x1|Peter wins a week off at his company picnic
+3x3|Peter gets tired of being his doormat
+3x9|He chokes on a dinner roll at the Griffins' table
+6x5|Stewie asks Lois to say hello to him in the afterlife
+# Elle Hitler|who|Quahog's librarian, whose last name is a lot to get past.
+4x26|She is only a librarian in the background, named Joanna
+6x2|Stewie tries to set her up with Brian
+19x7|She runs for mayor, and Peter burns down her library
+20x7|Stewie plays matchmaker for her
+23x9|She is Quagmire's secret girlfriend
+24x12|Brian mauls one of her cats
+# Meg's friends|who|Ruth, Patty, and Esther: the three people who will sit with Meg, most days.
+4x4|They arrive as a set
+5x10|They come to the birthday party that ends badly for Francis
+9x4|Ruth goes with Meg to Connie's costume party
+10x20|Ruth talks Meg into studying in Paris
+12x4|They explain why it makes sense to leave Meg behind
+14x12|Patty enjoys any movie in which a teenager gets sick
+15x13|Meg and Ruth rap at the talent show
+15x16|Ruth's birthday is where Meg finds roller derby
+22x6|Patty's cat gets a funeral
+24x7|Something is wrong at a sleepover, and Patty gets the blame first
 `;
