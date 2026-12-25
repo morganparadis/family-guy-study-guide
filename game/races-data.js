@@ -14,12 +14,21 @@ export const MEDALS = ['No medal yet', 'Bronze', 'Silver', 'Gold'];
 export const ORDINAL = ['', '1st', '2nd', '3rd', '4th', '5th'];
 
 // The other drivers: a body style from traffic-models.js and a paint of their own.
+//   skill: share of the course's pace, cut: how much of a bend they cut, temper: how hard they answer when they are passed (0 to 1)
 export const RIVALS = [
-  { name: 'Red coupe', kind: 'coupe', paint: '#e02a22', skill: 1 },
-  { name: 'Blue pickup', kind: 'pickup', paint: '#1f6fe0', skill: .965 },
-  { name: 'Orange compact', kind: 'compact', paint: '#ff8a1f', skill: .93 },
-  { name: 'Purple van', kind: 'van', paint: '#7a3fd0', skill: .9 },
+  { name: 'Red coupe', kind: 'coupe', paint: '#e02a22', skill: 1, cut: 1.15, temper: .9 },
+  { name: 'Blue pickup', kind: 'pickup', paint: '#1f6fe0', skill: .97, cut: .7, temper: .3 },
+  { name: 'Orange compact', kind: 'compact', paint: '#ff8a1f', skill: .945, cut: 1.3, temper: 1 },
+  { name: 'Purple van', kind: 'van', paint: '#7a3fd0', skill: .92, cut: .5, temper: .1 },
 ];
+// How the field races at each level, in the street races and in the cup.
+//   up, down: the most a rival hurries when it is behind the player, and waits when it is ahead     reach: meters of gap for all of that
+//   lead: where the quickest rival likes to be, in meters ahead of the player, apart: how much farther back each of the others settles     bend: the hardest they ever take one (m/s2; the wagon holds 17)     slip: seconds between small mistakes
+export const FIELD = {
+  Easy: { up: .5, down: .24, reach: 120, lead: 18, apart: 12, bend: 13, slip: 17 },
+  Medium: { up: .5, down: .22, reach: 105, lead: 56, apart: 12, bend: 14, slip: 24 },
+  Hard: { up: .45, down: .2, reach: 100, lead: 72, apart: 11, bend: 15, slip: 34 },
+};
 
 // Ramps made for stunts, on top of the ones props.js scatters. h: the way they throw you. The harbor one is worked out from the pier.
 export const RAMPS = [

@@ -90,12 +90,15 @@ export const buildMissions = ctx => {
     if (m.boss) { const n = EXAM.filter(o => o !== m && !medalOf(o)).length; return n ? TEXT.bossLocked(n) : ''; }
     if (m.ep) return ''; const n = CHAPTERS[m.chapter - 1].needs - (m.chapter > 1 ? medalsIn(m.chapter - 1) : 0); return n > 0 ? TEXT.locked(n) : '';
   };
+  // the mission to take next: the nearest unfinished one in the earliest chapter that still has an open one. It stays the same until another is clearly nearer, and it is the only star with an arrow at the edge of the round map
+  let aim = null; const nextUp = () => { let best = null, ch = 1e9, low = 1e9; for (const s of spots) { if (s.m.chapter > ch || medalOf(s.m) || lockOf(s.m)) continue; if (s.m.chapter < ch) { ch = s.m.chapter; low = 1e9; } const d = Math.hypot(s.x - car.x, s.z - car.z) - (s === aim ? 150 : 0); if (d < low) { low = d; best = s; } }
+    if (best !== aim) { for (const [s, on] of [[aim, false], [best, true]]) { const p = s && play.pins.get('mission:' + s.m.id); if (p) p.edge = on; } aim = best; } return aim; };
   const dress = () => { // colors and minimap pins for the start spots
-    let next = true;
+    nextUp();
     for (const s of spots) {
       const locked = !!lockOf(s.m), medal = medalOf(s.m), color = locked ? STATE.locked : medal ? STATE[medal] : STATE.open;
       s.color = color; if (s.beacon) { fx.setColor(s.beacon, color); s.beacon.obj.visible = !run; }
-      if (run || locked) play.pins.delete('mission:' + s.m.id); else { play.pins.set('mission:' + s.m.id, { x: s.x, z: s.z, color, shape: 'star', edge: next && !medal }); if (!medal) next = false; }
+      if (run || locked) play.pins.delete('mission:' + s.m.id); else { play.pins.set('mission:' + s.m.id, { x: s.x, z: s.z, color, shape: 'star', edge: s === aim }); }
     }
   };
 
@@ -447,6 +450,6 @@ export const buildMissions = ctx => {
   };
 
   dress();
-  const view = s => { const m = s.m, mine = save[m.id], ch = CHAPTERS[m.chapter - 1]; return { id: m.id, n: s.n + 1, title: m.title, chapter: m.chapter, chapterName: ch.name, type: m.type, typeName: TYPES[m.type], brief: m.brief, steps: m.steps, questions: m.rounds.length, need: m.need, time: m.time, reward: m.reward, x: s.x, z: s.z, locked: !!lockOf(m), lockedWhy: lockOf(m), medal: mine?.medal || 0, best: mine?.best || 0, tries: mine?.tries || 0 }; };
-  return { get list() { return spots.map(view); }, get active() { return run ? run.m.id : null; }, start, quit, update, chapters: CHAPTERS, spots, fx, get run() { return run; } };
+  const view = s => { const m = s.m, mine = save[m.id], ch = CHAPTERS[m.chapter - 1]; return { id: m.id, n: s.n + 1, title: m.title, chapter: m.chapter, chapterName: ch.name, type: m.type, typeName: TYPES[m.type], brief: m.brief, steps: m.steps, questions: m.rounds.length, need: m.need, time: m.time, reward: m.reward, x: s.x, z: s.z, locked: !!lockOf(m), lockedWhy: lockOf(m), next: s === aim, medal: mine?.medal || 0, best: mine?.best || 0, tries: mine?.tries || 0 }; };
+  return { nextUp, get list() { return spots.map(view); }, get active() { return run ? run.m.id : null; }, start, quit, update, chapters: CHAPTERS, spots, fx, get run() { return run; } };
 };
