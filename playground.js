@@ -163,14 +163,14 @@ const startPlay = h => {
   };
   const sprint = () => {
     const pool = () => shuffle(facts.filter(x => x.level < 4 && x.wrong.length === 3 && x.q.length < 105 && Math.max(x.a.length, ...x.wrong.map(w => w.length)) < 40));
-    const intro = () => { el().innerHTML = `<h2>Sixty Seconds</h2><p>Answer as many as you can in a minute. A right answer adds one, a wrong one takes one away, and five in a row buys five more seconds.</p><p>${F.best.sprint ? `Your best is ${F.best.sprint}.` : 'No score yet.'}</p><div class="row"><button class="btn go" data-go>Start the clock</button>${back}</div>`; el().onclick = e => { if (e.target.closest('[data-go]')) go(); }; };
+    const intro = () => { el().innerHTML = `<h2>Sixty Seconds</h2><p>Answer as many as you can in a minute. A right answer adds one, a wrong one takes one away, and five in a row buys five more seconds. Your score is added to your points.</p><p>${F.best.sprint ? `Your best is ${F.best.sprint}.` : 'No score yet.'}</p><div class="row"><button class="btn go" data-go>Start the clock</button>${back}</div>`; el().onclick = e => { if (e.target.closest('[data-go]')) go(); }; };
     const go = () => {
       const qs = pool(), me = game = { sprint: 1 }; let i = 0, n = 0, top = 0, hot = 0, end = Date.now() + 60000;
-      el().innerHTML = '<div class="row spread"><b data-left>60</b><b data-n>0</b></div><div class="bar"><i data-fuse style="width:100%"></i></div><div class="card quick"><p class="q"></p><div class="ans"></div></div><p data-hot role="status"></p>';
+      el().innerHTML = '<div class="row spread"><b data-left>60 seconds</b><b data-n>Score: 0</b></div><div class="bar"><i data-fuse style="width:100%"></i></div><div class="card quick"><p class="q"></p><div class="ans"></div></div><p data-hot role="status"></p>';
       const draw = () => { const q = me.q = factQ(qs[i++ % qs.length]), held = !document.activeElement || document.activeElement === document.body || el().contains(document.activeElement); el().querySelector('.q').textContent = q.q; el().querySelector('.ans').innerHTML = q.opts.map((o, k) => `<button data-pick="${k}">${esc(o)}</button>`).join(''); if (held) el().querySelector('[data-pick]').focus({ preventScroll: true }); };
       el().onclick = e => {
         const b = e.target.closest('[data-pick]'); if (!b || me.wait || me !== game) return; const ok = me.q.opts[+b.dataset.pick] === me.q.a; me.wait = true; mark(me.q.q, ok); if (!ok) (me.miss ||= []).push(me.q); b.className = ok ? 'yes' : 'no'; if (!ok) el().querySelectorAll('.ans button')[me.q.opts.indexOf(me.q.a)].className = 'yes';
-        n = Math.max(0, n + (ok ? 1 : -1)); top = Math.max(top, n); hot = ok ? hot + 1 : 0; if (hot && hot % 5 === 0) end += 5000; el().querySelector('[data-n]').textContent = n; el().querySelector('[data-hot]').textContent = hot > 1 ? `${hot} in a row${hot % 5 ? '' : '. Five more seconds!'}` : '';
+        n = Math.max(0, n + (ok ? 1 : -1)); top = Math.max(top, n); hot = ok ? hot + 1 : 0; if (hot && hot % 5 === 0) end += 5000; el().querySelector('[data-n]').textContent = `Score: ${n}`; el().querySelector('[data-hot]').textContent = hot > 1 ? `${hot} in a row${hot % 5 ? '' : '. Five more seconds!'}` : '';
         setTimeout(() => { me.wait = false; if (game === me) draw(); }, ok ? 220 : 900);
       };
       draw(); clearInterval(tick); tick = setInterval(() => {
@@ -198,7 +198,7 @@ const startPlay = h => {
   };
   const match = () => {
     const cards = shuffle(shuffle(faced).slice(0, 8).flatMap(p => [p, p])); let open = [], turns = 0, left = 8, wait = false;
-    el().innerHTML = `<div class="row spread"><b>Memory Match</b><b data-n>0 turns</b></div><p class="sr" role="status" data-say></p><div class="mem">${cards.map((p, i) => `<button data-c="${i}" aria-label="Card ${i + 1}, face down"><span class="flap"></span></button>`).join('')}</div><div class="row" data-foot><a class="lk" href="#play">Leave the game</a></div>`;
+    el().innerHTML = `<div class="row spread"><b>Memory Match</b><b data-n>0 turns</b></div><p>Turn over two cards at a time and find the eight pairs. The fewer turns you take, the more points you win.</p><p class="sr" role="status" data-say></p><div class="mem">${cards.map((p, i) => `<button data-c="${i}" aria-label="Card ${i + 1}, face down"><span class="flap"></span></button>`).join('')}</div><div class="row" data-foot><a class="lk" href="#play">Leave the game</a></div>`;
     el().onclick = e => {
       if (e.target.closest('[data-more]')) { match(); el().querySelector('[data-c]').focus({ preventScroll: true }); el().scrollIntoView({ block: 'start' }); return; } const b = e.target.closest('[data-c]'); if (!b || wait || b.classList.contains('up')) return; const p = cards[+b.dataset.c]; b.classList.add('up'); b.innerHTML = `${faceOf(p.slug)}<small>${esc(p.name)}</small>`; b.setAttribute('aria-label', p.name); open.push(b);
       if (open.length < 2) return; turns++; el().querySelector('[data-n]').textContent = plural(turns, 'turn'); const [a, c] = open, say = t => { el().querySelector('[data-say]').textContent = t; }; open = [];
