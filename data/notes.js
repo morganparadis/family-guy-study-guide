@@ -5393,6 +5393,257 @@ const NOTES_RAW = String.raw`
 12|21|L|Behind the scenes|Tight, but missing Brian|Eric Thurm of The A.V. Club gave the finale a B-minus. He called it one of the most focused recent episodes, though Stewie's story suffered with Brian mostly absent.
 12|21|L|Small facts|Ruined television time|Stewie's plan to erase his own birth begins when Peter and Chris spoil his time in front of the TV.
 12|21|L|Behind the scenes|A finale that still won its block|The season ended with 3.88 million viewers, the lowest of the season, yet the episode was the most-watched on Fox's animation block that night.
+7|1|L|Behind the scenes|Just behind The Simpsons|About 9.1 million people watched this season premiere, a hair fewer than saw The Simpsons open its own season the same night. King of the Hill was well behind both.
+7|1|L|Behind the scenes|A premiere that split the critics|IGN's Ahsan Haque scored it 8.9 out of 10 and Steve Heisler of The A.V. Club gave it a B+. Robin Pierson of The TV Critic went as low as 29 out of 100.
+7|2|L|Behind the scenes|Fox's biggest show that night|With about 8.4 million viewers, the Jesus episode was the most-watched program on Fox the evening it premiered.
+7|2|L|Behind the scenes|Critics preferred the bird to Jesus|IGN gave it 7 out of 10 and wanted more from a guest as big as Jesus. The A.V. Club's Steve Heisler also liked the "Surfin' Bird" half better.
+7|2|L|Behind the scenes|A writer plays Jesus|Jesus is voiced by staff writer Alec Sulkin, not by one of the visiting celebrities.
+7|3|L|Behind the scenes|A 9.6 for the trip to Germany|IGN's Ahsan Haque gave the episode 9.6 out of 10 and called it one of the best in years. TV Guide's Alex Rocha found it average.
+7|3|L|Behind the scenes|A sound editing nomination|Bob Newlan's team was up for a Golden Reel Award for the episode's sound editing. The prize went to Star Wars: The Clone Wars.
+7|3|L|Behind the scenes|Nine million for a Road trip|About 9 million people watched the premiere, which made it the top show in Fox's animation block that night.
+7|4|L|Behind the scenes|The biggest audience of season 7|Almost 10 million people watched on November 2, 2008. No other episode that season drew as many.
+7|4|L|Behind the scenes|Popular with viewers, not with critics|The season's most-watched episode got a C from Steve Heisler of The A.V. Club, and IGN's Ahsan Haque ranked it among the show's weakest in years.
+7|4|L|Banned, cut, and changed|Two different last lines|On television, the closing exchange has Cleveland mention his spinoff. The DVD ends with Quagmire swearing in frustration instead.
+7|4|L|Behind the scenes|Carl is in the cast|Joe Flaherty and Jacob Pressman have small parts, while H. Jon Benjamin returns as Carl, the convenience store clerk.
+7|5|L|Behind the scenes|Dominic Bianchi's first episode|This was Dominic Bianchi's debut as a director on the show. Later work includes "Brian & Stewie" and "Back to the Pilot."
+7|5|L|Behind the scenes|New Brian got an A-minus|Genevieve Koski of The A.V. Club gave the episode an A-minus and liked the New Brian story far more than the Jackass setup. IGN scored it 7.5 out of 10.
+7|5|L|Behind the scenes|8.5 million met New Brian|About 8.5 million people watched the premiere, the largest audience in Fox's animation block that night.
+7|6|L|Behind the scenes|8.5 out of 10 for third grade|IGN's Ahsan Haque enjoyed the tangled plot and gave the episode 8.5 out of 10. The A.V. Club gave it a B, and about 8.5 million people watched.
+7|6|L|Behind the scenes|Who is who in the guest cast|Debbie Reynolds plays Mrs. Wilson, Chace Crawford is Omar, Elisha Cuthbert is New Bedford, and Kaylee DeFer is Dakota.
+7|7|R|People|Don LaFontaine|The famous movie trailer announcer is heard as himself. LaFontaine died in September 2008, about five months before the episode aired.
+7|7|L|Behind the scenes|Frank Welker plays Megatron again|Frank Welker, the voice of Megatron in the original Transformers cartoon, performs the robot's voice here.
+7|7|L|Behind the scenes|Second only to Desperate Housewives|Among adults under 50, the episode finished second in the ratings that night. ABC's Desperate Housewives was first.
+7|7|L|Behind the scenes|The papers noticed the Bale gag|The Los Angeles Times, the New York Post, and The Guardian all wrote about the Christian Bale scene, which aired soon after the real tape leaked.
+7|8|L|Behind the scenes|IGN and The A.V. Club disagree|IGN gave the episode 7.9 out of 10. Steve Heisler of The A.V. Club gave it a C-minus and thought it was too pleased with itself.
+7|8|L|Behind the scenes|7.1 million for the gene test|About 7.1 million people watched the first broadcast on March 8, 2009, down from 7.4 million for "Ocean's Three and a Half."
+7|9|L|Behind the scenes|A middling score for the lost episode|IGN's Ahsan Haque scored it 5.5 out of 10 and Steve Heisler of The A.V. Club gave it a C+. Both had doubts about the dated references.
+7|9|L|Behind the scenes|It still led the block|Reviews were cool, but about 7.3 million people watched, more than for any other show in Fox's animation block that night.
+7|10|L|Behind the scenes|Top of the Fox block|About 7.3 million people watched on March 22, 2009. The episode was the leader of Fox's animation block that evening.
+7|10|L|Behind the scenes|One A.V. Club B, one shrug|Steve Heisler of The A.V. Club gave it a B and thought it was the show's best in a long while. TV Guide's Alex Rocha found it mostly dull.
+7|10|R|People|Al Gore|The former vice president appears in the Fox News story, voiced by The Office's Ed Helms.
+7|11|L|Behind the scenes|The Star Trek half won the reviews|IGN found the episode refreshing and praised the Star Trek scenes. Steve Heisler of The A.V. Club gave it a C and was tired of how the show used Meg.
+7|11|L|Behind the scenes|8.1 million beamed in|The Next Generation reunion drew about 8.1 million viewers, the best audience for the show since before the winter break.
+7|12|L|Banned, cut, and changed|Venezuela took the show off the air|Officials in Venezuela objected to this episode's support for legal marijuana. In September 2009, they told channels to drop Family Guy or face fines.
+7|12|L|Behind the scenes|Stoner of the Year|High Times magazine named Brian its Stoner of the Year for 2009, a title that is said to have never gone to a cartoon character before.
+7|12|L|Behind the scenes|Strong scores for the marijuana episode|IGN gave it 8.5 out of 10 and Genevieve Koski of The A.V. Club gave it a B. Both singled out the big musical number for praise.
+7|13|L|Behind the scenes|Chris's half was the favorite|IGN scored the episode 8.2 out of 10, mostly for Chris's story. Steve Heisler of The A.V. Club gave it a C because the plots felt too short.
+7|13|L|Behind the scenes|Elyse Keaton and Fred Flintstone|Meredith Baxter-Birney plays Elyse Keaton, her Family Ties role, and Jeff Bergman does the voice of Fred Flintstone.
+7|13|L|Behind the scenes|A watchdog's weekly pick|The Parents Television Council named this the worst show of its week, but in August 2009, when it was a rerun.
+7|14|L|Behind the scenes|Conrad's night on top|About 6.6 million people watched the Lauren Conrad episode, more than for any other show in Fox's animation block that evening.
+7|14|L|Behind the scenes|The talk show clips won over critics|IGN gave the episode 8 out of 10 and admired how the live-action footage was blended in. The A.V. Club's Steve Heisler gave it a B-minus.
+7|15|L|Behind the scenes|Two Jaws stars, one parody|Richard Dreyfuss and Roy Scheider, who hunted the shark together in Jaws, play grown-up versions of the boys in the Stand by Me story.
+7|15|L|Behind the scenes|Misery was the reviewers' pick|Steve Heisler of The A.V. Club gave the episode a B-minus and liked the Misery part best. IGN scored it 8.4 out of 10.
+7|15|L|Behind the scenes|The smallest audience of season 7|About 6.4 million people watched, the season's lowest count. It still beat The Simpsons, American Dad!, and King of the Hill that night.
+7|16|L|Behind the scenes|A finale with a D|Emily St. James of The A.V. Club gave the season finale a D, while Robin Pierson of The TV Critic called it good fun. About 7.4 million people watched.
+8|1|L|Behind the scenes|An Emmy for the storyboards|Director Greg Colton won a 2010 Primetime Emmy for individual achievement in animation, for storyboarding this episode.
+8|1|L|Behind the scenes|The only audience above 10 million|About 10.1 million people watched the season 8 premiere, more than for The Simpsons that night. No later episode that season reached 10 million.
+8|1|L|Behind the scenes|Rated the best of them all|Tom Eames of Digital Spy put this first on a list of the best Family Guy episodes. IGN gave it 9.6 out of 10 and The A.V. Club gave it a B+.
+8|2|L|Behind the scenes|First in its batch|The production code, 7ACX01, marks this as the first episode of its production run, although "Road to the Multiverse" was shown a week earlier.
+8|2|L|Behind the scenes|A C-minus and a "worst" label|The A.V. Club gave the episode a C-minus, and the Parents Television Council named it the week's worst show. The Toronto Star recommended it.
+8|3|L|Behind the scenes|Critics liked the stars more than the improv|The A.V. Club gave the episode a B and praised Chevy Chase and Dan Aykroyd. IGN gave it 7.7 out of 10, and both were bored by Peter's improv story.
+8|3|L|Behind the scenes|Two old sitcom faces|Gary Cole plays Mike Brady and Henriette Mantel plays Alice, the parts they had in the 1990s Brady Bunch movies.
+8|4|L|Behind the scenes|Beaten by the episode after it|Fox showed this and "Hannah Banana" on the same night. This one drew about 7.3 million viewers and the later one drew 8 million.
+8|4|L|Behind the scenes|A B and a 6.5|The A.V. Club gave the episode a B for having more story than usual. IGN's Ahsan Haque gave it 6.5 out of 10 and saw a missed chance.
+8|5|L|Behind the scenes|The best number of a MacFarlane night|About 8 million people watched, more than for The Cleveland Show, Seth MacFarlane's comedy special, or the other new Family Guy that evening.
+8|5|L|Behind the scenes|Goodbye to the monkey, mixed reviews|IGN gave the episode 8.5 out of 10. The A.V. Club gave it a C-minus, and TV Squad felt that the Evil Monkey lost some mystery once Chris got to know him.
+8|6|L|Behind the scenes|Marty McFly's bully has a part|Tom Wilson, who played Biff in Back to the Future, voices a character called First Step. Brittany Snow plays Candy, and Christine Lakin plays a receptionist.
+8|6|L|Behind the scenes|8.5 million for Quagmire's daughter|About 8.5 million people watched. Only The Simpsons drew more among Fox's cartoons that night.
+8|7|L|Behind the scenes|Quagmire's speech got the good reviews|IGN gave the episode just 6.4 out of 10, but its critic and The A.V. Club's both enjoyed Quagmire's rant about why he cannot stand Brian.
+8|7|L|Behind the scenes|A new friend, a winning night|About 7.5 million people met Jerome, more than watched The Simpsons, The Cleveland Show, or American Dad! that evening.
+8|8|L|Behind the scenes|An award from animal lovers|The episode won a 2010 Genesis Award, which honors work that raises concern for animals. Its prize, for comedy, was named after Sid Caesar.
+8|8|L|Behind the scenes|PETA was not laughing|A staff member at PETA criticized the episode for showing so many cartoon dogs dying violently. It later won an award for its message about animals.
+8|8|L|Behind the scenes|A cable news host visits|Chris Matthews of MSNBC plays himself for the first time on the series, and Fred Tatasciore does an impression of Kurtwood Smith.
+8|9|L|Behind the scenes|Jokes for insiders|The A.V. Club gave the episode a B-minus and felt that its story was mostly an excuse for gags. TV Squad enjoyed the inside jokes and the Scooby-Doo chase.
+8|10|L|Behind the scenes|A D for Peter's amnesia|The A.V. Club gave the episode a D for a thin plot. TV Squad liked Dwayne Johnson's scene with the toys.
+8|10|L|Behind the scenes|Adrianne Palicki is Tiffani Thiessen|Adrianne Palicki, later a lead on Seth MacFarlane's The Orville, voices the actress Tiffani Thiessen.
+8|11|L|Behind the scenes|The smallest Fox audience of season 8|About 6.2 million people watched Meg's prison story, the season's lowest count on Fox. It still beat The Simpsons among younger adults.
+8|11|L|Behind the scenes|Praised for its story, attacked for its violence|IGN and TV Squad liked how well the plot held together. The Parents Television Council named it the worst show of the week for its violence.
+8|12|L|Behind the scenes|An Emmy nomination for Chris's song|Chris's musical number was up for the 2010 Emmy for original music and lyrics. It lost to a song from the detective series Monk.
+8|12|L|Behind the scenes|Shown on Valentine's Day|Chris's date story had a fitting air date, February 14, 2010. About 6.4 million people watched.
+8|12|L|Behind the scenes|MacFarlane sang it live|Seth MacFarlane performed the episode's Emmy-nominated song for fans at San Diego Comic-Con in 2010.
+8|12|L|Behind the scenes|Better when Chris is on screen|The A.V. Club gave the episode a B-minus and liked Chris's story best. IGN gave it 7.7 out of 10 and called the plot uneven.
+8|13|L|Behind the scenes|Lockerbie families objected|Relatives of people who died in the 1988 bombing over Scotland criticized the Jolly Farm rhyme about it.
+8|13|L|Behind the scenes|Three critics, three verdicts|IGN gave the episode 6 out of 10. The A.V. Club was pleasantly surprised by Stewie's story, and TV Squad liked its quieter character scenes.
+8|14|L|Behind the scenes|Mostly cool reviews|IGN thought that the two stories should have been separate episodes, though its critic praised Carrie Fisher. About 6.7 million people watched.
+8|15|L|Behind the scenes|A nomination for model work|Four artists were nominated at the Visual Effects Society Awards for the models in this episode's space battle.
+8|15|L|Behind the scenes|A split over Brian's television dream|TV Squad praised both stories, but IGN did not find Brian's funny. About 7.3 million people watched, and the episode beat The Simpsons among younger adults.
+8|16|L|Behind the scenes|Francine Smith slips in|Wendy Schaal has an uncredited part as Francine from American Dad!, her regular role on that show.
+8|16|L|Behind the scenes|Beat The Simpsons, not the critics|About 7 million people watched, and the episode beat The Simpsons among younger adults. IGN and The A.V. Club were both lukewarm, while TV Squad enjoyed Peter's attempts to bond.
+8|17|L|Behind the scenes|Two names on the complaint list|The Parents Television Council named the vault episode the worst show of its week and asked the FCC to look into it.
+8|17|L|Behind the scenes|Critics could not agree on the vault|Ken Tucker of Entertainment Weekly found the episode tedious. MTV's Adam Rosenberg and IGN's Ramsey Isler admired its serious side.
+8|17|L|Behind the scenes|Made after two later episodes|The production code, 7ACX20, comes after those of "Quagmire's Dad" and "The Splendid Source," although both were shown later.
+8|18|L|Behind the scenes|GLAAD raised concerns|The LGBTQ media group GLAAD objected to parts of the episode, and Brent Hartinger of AfterElton called it insensitive.
+8|18|L|Behind the scenes|On one list of the ten best|Tom Eames of Digital Spy ranked the episode tenth among the show's best. About 7.2 million people watched the premiere.
+8|19|L|Behind the scenes|The story first ran in a magazine|Richard Matheson's tale about the hidden source of dirty jokes was published in Playboy in May 1956, more than 50 years before this version.
+8|19|L|Behind the scenes|Great idea, weaker ending|John Teti of The A.V. Club and Ramsey Isler of IGN both loved the premise and were let down by where it went. About 7.7 million people watched.
+8|20|L|Behind the scenes|A win for the sound editors|Bob Newlan and the sound team won a Golden Reel Award for this Star Wars parody, in the category for work released straight to video.
+8|20|L|Behind the scenes|A code from two seasons back|Its production codes, 6ACX21 and 6ACX22, belong to the run that supplied season 7. Fox did not show it until the end of season 8.
+8|20|L|Behind the scenes|6.3 million had waited|The parody had been on DVD for five months, yet about 6.3 million people tuned in when Fox showed it on May 23, 2010.
+8|0|L|Behind the scenes|A million British viewers|About 1 million people saw the premiere on BBC Three, a small number next to a normal Fox audience of 6 million or more.
+8|0|L|Behind the scenes|Kinder reviews than expected|The Associated Press reviewer laughed in spite of the subject, a critic at Salon praised the show for taking it on, and IGN gave it 7 out of 10.
+9|1|L|Behind the scenes|An Emmy nomination for the score|Walter Murphy's music for the murder mystery was nominated for a 2011 Primetime Emmy for dramatic scoring.
+9|1|L|Behind the scenes|Over nine million at the mansion|About 9.1 million people watched the season premiere. Emily St. James of The A.V. Club gave it a B+.
+9|1|L|Behind the scenes|Best of its season, said one list|A 2019 Screen Rant article that named the best episode of each season gave the season 9 spot to this one.
+9|2|L|Behind the scenes|A D for the Limbaugh episode|Rowan Kaiser of The A.V. Club gave it a D and could not see the point. TV Squad's Jason Hughes was glad that Rush Limbaugh took part.
+9|2|L|Behind the scenes|Politics reviewed from both sides|Entertainment Weekly thought that the jokes were fairly balanced. A writer at the conservative National Review was uneasy about the whole team-up.
+9|3|L|Behind the scenes|The real Lipnicki took it well|Jonathan Lipnicki said afterward that the joke about growing up was all in fun.
+9|3|L|Behind the scenes|Seven million for Carter's affair|About 7 million people watched, enough to beat The Simpsons among younger adults. Rowan Kaiser of The A.V. Club gave it a C.
+9|4|L|Behind the scenes|A sports channel played the wrong clip|SportsNet New York used audio from this episode in a Mets broadcast on April 1, 2011. The channel later said that one employee had made a very bad call.
+9|4|L|Behind the scenes|Eight million trick-or-treaters|About 8 million people watched on November 7, 2010. The special beat The Simpsons, American Dad!, and The Cleveland Show among younger adults.
+9|4|L|Behind the scenes|A good Halloween, a bad prank|Emily St. James of The A.V. Club gave the episode a C+. She enjoyed Stewie and Brian's night and disliked the prank war.
+9|4|L|Behind the scenes|Patrick Stewart as Dick Pump|Patrick Stewart's part in this one is a character called Dick Pump. Nana Visitor plays Justin's mother.
+9|5|L|Behind the scenes|A B for Lois's boxing career|Emily St. James of The A.V. Club gave the episode a B, the second-best grade in her roundup that night. About 7 million people watched.
+9|6|L|Behind the scenes|Good story, odd panel|The A.V. Club gave the episode a B but thought that the Bill Maher scene fell flat. TV Squad liked its jokes about self-help books.
+9|7|L|Behind the scenes|A Grammy nomination for Christmas|"Christmastime Is Killing Us" was nominated for a Grammy as the best song written for visual media. MacFarlane, Ron Jones, and Danny Smith shared the credit.
+9|7|L|Behind the scenes|Four award nominations in all|Three Emmy nominations and one Grammy nomination came out of this special. The sound mixing Emmy was the one it won.
+9|7|L|Behind the scenes|An A-minus from The A.V. Club|Emily St. James gave the special an A-minus for its songs and its grim North Pole. Kate Moon of TV Fanatic thought that it was too gory.
+9|8|L|Behind the scenes|The biggest audience of season 9|About 9.3 million people watched on January 9, 2011. That topped even the season's hour-long premiere.
+9|8|L|Behind the scenes|Best grade of the evening|Rowan Kaiser of The A.V. Club gave the episode a B, the highest mark in that night's roundup of Fox cartoons.
+9|9|L|Behind the scenes|A C-minus for the twist|Rowan Kaiser of The A.V. Club gave the episode a C-minus and thought that the reveal of Joyce's past cheated. About 7.1 million people watched.
+9|11|L|Behind the scenes|A D-minus for Herbert's war|Rowan Kaiser of The A.V. Club gave the episode a D-minus, objecting to Herbert as a lead character. Jason Hughes of TV Squad enjoyed the final fight.
+9|12|L|Behind the scenes|Third out of four|Rowan Kaiser of The A.V. Club gave the episode a C+ and placed it third of the four Fox cartoons that night. It led them among younger adults.
+9|13|L|Behind the scenes|Kinder to the kids than usual|The A.V. Club gave the episode a B for letting Chris and Meg do more than get picked on. About 6.6 million people watched.
+9|15|L|Behind the scenes|Another recast for Carol|Carol Kane first played Lois's sister Carol. Julie Hagerty took over the part with this episode.
+9|15|L|Behind the scenes|Like a modern Simpsons|Rowan Kaiser of The A.V. Club gave the episode a B and compared it to a recent Simpsons story, good but not a classic.
+9|16|L|Behind the scenes|6.5 million went back in time|About 6.5 million people watched on May 8, 2011, two weeks before the season ended.
+9|17|L|Behind the scenes|First script for a new team|Anthony Blasucci and Mike Desilets earned their first Family Guy writing credit here, with Pete Michels directing. They later wrote "Finders Keepers."
+9|18|L|Behind the scenes|Another Golden Reel win|Bob Newlan's sound team won a Golden Reel Award for this one, just as it had for "Something, Something, Something, Dark Side."
+9|18|L|Behind the scenes|First made in widescreen, not first seen|This was the first episode produced in high definition. "And Then There Were Fewer" has a later production code but aired first.
+9|18|L|Behind the scenes|The smallest audience of season 9|About 5.8 million people watched the last Star Wars parody on Fox. It had already been on sale on DVD and Blu-ray for months.
+10|1|L|Behind the scenes|A premiere below the last one|About 7.7 million people watched, down from season 9's 9.1 million. Kevin McFarland of The A.V. Club gave it a C and wanted more jokes.
+10|2|L|Behind the scenes|A D-plus for Meg's big day|Kevin McFarland of The A.V. Club gave the episode a D+, and the site Ology gave it 4.5 out of 10. Neither was convinced by the ending.
+10|2|L|Behind the scenes|The best of the hurricane night|About 7 million people watched, and it had the top rating of the three storm episodes.
+10|2|L|Behind the scenes|A leftover from the run before|Its code, 8ACX20, shows that it was made with season 9. "Screams of Silence" and "Amish Guy" came from the same earlier batch.
+10|4|L|Behind the scenes|Too little Ryan Reynolds|Kevin McFarland of The A.V. Club gave the episode a C-minus and wanted more from its guest star. About 5.8 million people watched.
+10|4|L|Behind the scenes|How the news got out|Ryan Reynolds's guest role was announced to television critics at their summer press tour in 2011.
+10|5|L|Behind the scenes|A favorite with critics|The A.V. Club gave the episode an A-minus, and Tom Eames of Digital Spy ranked it second among the show's best.
+10|5|L|Behind the scenes|The September 11 jokes drew notice|Writers at Time and Deadline questioned whether the show had gone too far with its altered version of the attacks.
+10|6|L|Behind the scenes|A C or a 9|Kevin McFarland of The A.V. Club gave the episode a C and thought that the war debate was bland. Terren R. Moore of Ology gave it 9 out of 10.
+10|6|L|Behind the scenes|Thanksgiving's 6 million|About 6 million people watched, more than for The Simpsons or American Dad! that night, even with the American Music Awards on ABC.
+10|7|L|Behind the scenes|Praise by comparison|Kevin McFarland of The A.V. Club gave the episode a B-minus and said that it handled a Simpsons-style family trip well. About 5.5 million people watched.
+10|7|R|Music|Highway to Hell|Peter picks this AC/DC song when he tries to introduce young Ezekiel to rock music.
+10|8|L|Behind the scenes|More than seven million|About 7.1 million people watched the road trip, the best number since the season premiere. Kevin McFarland of The A.V. Club gave it a C.
+10|9|L|Behind the scenes|Used as a stand-in a year later|When "Jesus, Mary and Joseph!" was pulled in December 2012, Fox filled the hole with a repeat of this episode.
+10|9|L|Behind the scenes|A C-plus for Carter's old age|Kevin McFarland of The A.V. Club gave the episode a C+. About 6.1 million people watched on December 11, 2011.
+10|10|L|Behind the scenes|One hated it, one loved it|Kevin McFarland of The A.V. Club gave the episode a D. TV Fanatic gave the same episode 4.5 out of 5.
+10|10|L|Behind the scenes|Tom Devanney and Joseph Lee's episode|Tom Devanney wrote it and Joseph Lee directed it. The production code is 9ACX03, and about 6.2 million people watched.
+10|11|L|Behind the scenes|The biggest audience of season 10|More than 8 million people watched on January 15, 2012. No other episode that season reached 8 million.
+10|11|L|Behind the scenes|Near the top of the season|Kevin McFarland of The A.V. Club gave the episode a B+ and preferred only "Back to the Pilot" among that season's stories so far.
+10|11|L|Behind the scenes|Who made The Blind Side|Cherry Chevapravatdumrong wrote it and Bob Bowen directed it. The production code is 9ACX06.
+10|11|L|Behind the scenes|Kate and her mother|Sara Fletcher voices Kate, Brian's blind girlfriend, and Nana Visitor plays Kate's mother.
+10|11|L|Behind the scenes|Sookie is a future Ted star|Jessica Barth voices Sookie Stackhouse from True Blood. She also played Tami-Lynn in Seth MacFarlane's movie Ted later that year.
+10|12|L|Behind the scenes|Who made Livin' on a Prayer|Danny Smith wrote it and Pete Michels directed it. The production code is 9ACX09, and about 5.9 million people watched.
+10|12|L|Behind the scenes|Better on religion, said the critic|Kevin McFarland of The A.V. Club gave the episode a B-minus and thought that it treated faith more thoughtfully than earlier ones. TV Fanatic gave it 4.3 out of 5.
+10|12|R|Movies|Thelma & Louise|One guest part belongs to Louise Sawyer, half of this 1991 road movie's runaway pair, with Nicole Sullivan as the voice.
+10|12|L|Behind the scenes|The boy who plays Scotty|Max Burkholder voices Scotty Jennings, the sick boy. He had already played various children on the show.
+10|14|L|Behind the scenes|A C-minus for the dolphin|Kevin McFarland of The A.V. Club gave the episode a C-minus. About 5.5 million people watched the first broadcast.
+10|14|L|Behind the scenes|Julius Wu in the director's chair|Julius Wu directed this one, coded 9ACX11, the director's second of the season after "Stewie Goes for a Drive."
+10|15|L|Behind the scenes|Insurance fraud by the numbers|About 5.3 million people watched on March 4, 2012. Kevin McFarland of The A.V. Club gave the episode a C.
+10|15|L|Callbacks across seasons|The pharmacy opens again|Mort's shop stays closed after the fire here until its grand reopening, which starts the story of "Tea Peter."
+10|16|L|Behind the scenes|A hot dog contest wins the night|About 5.7 million people watched, the best number in Fox's animation block that evening. Kevin McFarland of The A.V. Club gave it a B.
+10|16|L|Behind the scenes|Who took over as Patrick|Oliver Vaquer voices Patrick Pewterschmidt in place of Robert Downey Jr., and Robert Wu plays the eating champion Charles Yamamoto.
+10|17|L|Behind the scenes|Brian Iles directs a town with no people|Brian Iles directed the episode, which has the production code 9ACX14. About 5.6 million people watched.
+10|18|L|Behind the scenes|A D on April Fools' Day|The episode aired on April 1, 2012, to about 5.1 million viewers. Kevin McFarland of The A.V. Club gave it a D.
+10|18|L|Behind the scenes|Who made Peter's kids' show|Julius Sharpe wrote the episode and Bob Bowen directed it. The production code is 9ACX15.
+10|20|L|Behind the scenes|Too much Taken?|Kevin McFarland of The A.V. Club gave the episode a B-minus and liked the action. Carter Dotson of TV Fanatic thought that it leaned too hard on the film.
+10|21|L|Behind the scenes|The smallest audience of season 10|About 4.9 million people watched. It ran against the last episode of Desperate Housewives on ABC and lost to it among younger adults.
+10|21|L|Behind the scenes|A C-plus for the politics|Kevin McFarland of The A.V. Club gave the episode a C+, enjoying its cutaways more than its thin plot. TV Fanatic gave it 2.7 out of 5.
+10|21|L|Behind the scenes|More voices in the crowd|Christine Lakin voices Joyce Kinney, Fred Tatasciore plays a priest, and Alexandra Breckenridge has an uncredited part as a talking key.
+10|22|L|Behind the scenes|Three stories, three grades|The A.V. Club graded each part separately. The British story got an A-minus, "Fatman and Robin" a C, and Stewie's point of view a B-minus.
+10|22|L|Behind the scenes|A familiar idea, said Yahoo|Tucker Cummings of Yahoo! TV thought that the show was leaning on an idea from 2002, but liked the British and Stewie segments as concepts.
+10|23|L|Behind the scenes|Who made Internal Affairs|Wellesley Wild wrote the season finale and Julius Wu directed it. The production code is 9ACX20.
+10|23|L|Behind the scenes|A B and a 1.5|Kevin McFarland of The A.V. Club gave the finale a B. TV Fanatic gave it only 1.5 out of 5. About 5.4 million people watched.
+11|1|L|Behind the scenes|A season that opened with a C|Kevin McFarland of The A.V. Club gave the premiere a C for reusing old ideas. Carter Dotson of TV Fanatic gave it 3.5 out of 5.
+11|1|L|Behind the scenes|6.55 million on premiere night|About 6.55 million people watched on September 30, 2012, more than a million fewer than had watched the season 10 premiere.
+11|1|L|Behind the scenes|The Fishman family's voices|Chris Cox plays Lois's old boyfriend Ross Fishman, Elizabeth Banks is Ross's wife Pam, and Martin Spanjers is their son Ben.
+11|1|L|Behind the scenes|Made with season 10|The production code, 9ACX21, belongs to the previous season's batch. "Ratings Guy" was the first episode of the new run.
+11|2|L|Behind the scenes|The night's most-watched cartoon|About 6.7 million people watched the ratings episode, the top show in Fox's animation block that evening.
+11|2|L|Behind the scenes|A strong start, a weaker middle|Kevin McFarland of The A.V. Club gave the episode a B-minus and felt that it lost its way in the second act.
+11|3|L|Behind the scenes|Funniest of the season so far|Kevin McFarland of The A.V. Club gave the episode a B and called it the funniest that season had offered up to then.
+11|3|L|Behind the scenes|Star Trek's Q has a corporate job|John de Lancie, famous as Q on Star Trek: The Next Generation, voices an executive at Pewterschmidt Industries.
+11|3|L|Behind the scenes|Who made the cancer cure episode|Mike Desilets and Anthony Blasucci wrote it and Brian Iles directed it. The code, 9ACX22, is the last of the season 10 batch.
+11|3|L|Behind the scenes|Just behind The Simpsons again|About 5.1 million people watched, second in Fox's animation block to the 5.5 million who watched The Simpsons.
+11|4|L|Behind the scenes|A split over the backward episode|TV Fanatic's Carter Dotson gave the episode 4 out of 5 for its focused story. Sonia Saraiya of The A.V. Club gave it a C.
+11|4|L|Behind the scenes|John Holmquist runs it backward|John Holmquist directed the milestone from a Mark Hentemann script. About 5.6 million people watched.
+11|4|L|Behind the scenes|Meg's first voice, once more|Lacey Chabert is credited as Meg, the part she left after the first season. Chris Cox plays Ferris Bueller.
+11|5|L|Behind the scenes|Bob Bowen directs a manhunt|Bob Bowen directed from a script by Julius Sharpe. The production code is AACX03, one before the backward episode that aired a week earlier.
+11|5|L|Behind the scenes|Four stars for Joe|Carter Dotson of TV Fanatic gave Joe's story 4 out of 5, and The A.V. Club gave it a B.
+11|6|L|Behind the scenes|A B-minus for Lois's second youth|Kevin McFarland of The A.V. Club gave the episode a B-minus. The plot seemed familiar, the review said, but better built than others that season.
+11|6|L|Behind the scenes|Danny Smith and Joe Vaux's episode|Danny Smith wrote the script and Joe Vaux directed it. Hunter Gomez does the voice of Justin Bieber.
+11|7|L|Behind the scenes|Jerry Langford directs Meg's crush|Cherry Chevapravatdumrong wrote it and Jerry Langford directed it. The code, AACX02, makes it the second episode of its run.
+11|7|L|Behind the scenes|A big gap between critics|The A.V. Club gave the episode a B. TV Fanatic gave it only 2.5 out of 5. About 5.6 million people watched.
+11|8|L|Behind the scenes|Nearly tied with a repeat|About 5.5 million people watched on December 23, 2012. A Simpsons rerun drew only slightly more.
+11|8|L|Behind the scenes|Too gentle for one critic|Kevin McFarland of The A.V. Club gave the Nativity spoof a C because it was so mild. Carter Dotson of TV Fanatic thought that delaying it was wise.
+11|9|L|Behind the scenes|The biggest audience of season 11|About 7.2 million people watched on January 6, 2013, the best number of the season. Only The Simpsons beat it that night.
+11|9|L|Behind the scenes|Who made Space Cadet|Alex Carter wrote the script and Pete Michels directed it. The production code is AACX06.
+11|9|R|People|Brian Williams|The NBC news anchor of the time plays himself in the episode.
+11|9|L|Behind the scenes|Python gave its permission|Terry Gilliam, the animator behind the original Monty Python titles, said that the show had permission for the spoof. Gilliam had no hand in making it.
+11|9|L|Behind the scenes|Principal Shepherd's voice|Gary Cole plays Principal Shepherd, who calls Peter and Lois in to talk about Chris's schoolwork.
+11|9|L|Banned, cut, and changed|Two voices left on Earth|John O'Hurley recorded a character named Zardan and Mae Whitman played an astronaut's date. Both can be found only in deleted scenes.
+11|9|L|Behind the scenes|A crowded flight, said the critic|Kevin McFarland of The A.V. Club gave the episode a B-minus. In that review, the cutaways got in the way of Chris's story.
+11|10|L|Behind the scenes|An A-minus for Brian's envy|Kevin McFarland of The A.V. Club gave the episode an A-minus, the best grade that The A.V. Club gave the show that season.
+11|10|L|Behind the scenes|First in the block|About 6 million people watched. The episode beat The Simpsons and every other Fox cartoon that night.
+11|10|R|People|Alan Bennett|The English playwright voices himself among the famous writers in New York. Bennett's published diary describes recording the part in London.
+11|10|L|Behind the scenes|Two characters from the stage|Jackson Rathbone is credited as Stanley Kowalski from A Streetcar Named Desire, and Lucas Grabeel as Seymour from Little Shop of Horrors.
+11|11|R|TV|The Good Wife|The episode's title swaps Quagmire's catchphrase into the name of this CBS legal drama.
+11|11|L|Behind the scenes|Sofía Vergara sells flowers|The Modern Family star voices a flower seller. Megan Hilty of Smash plays Helen Keller's teacher.
+11|11|L|Behind the scenes|Who made The Giggity Wife|Andrew Goldberg wrote it and Brian Iles directed it. The production code is AACX09.
+11|11|L|Behind the scenes|Number one with viewers, not critics|About 5.6 million people watched, the best in Fox's animation block. The A.V. Club gave it a C-minus and TV Fanatic gave it 2 out of 5.
+11|12|L|Behind the scenes|The 200th to air had the smallest crowd|This was the 200th episode broadcast, yet its 4.7 million viewers were the fewest of season 11.
+11|12|L|Behind the scenes|Jessica Biel and other valentines|Jessica Biel voices Brooke, Drew Barrymore is back as Jillian, Keir Gilchrist is Toby, and Cheryl Tiegs plays herself.
+11|12|L|Behind the scenes|The highest score from TV Fanatic|Carter Dotson gave the episode 4.5 out of 5. Kevin McFarland of The A.V. Club gave it a B and liked how it mocked star-filled romance movies.
+11|13|L|Behind the scenes|Anne Murray saved it|TV Fanatic gave the episode 1.5 out of 5 and called Anne Murray its funniest part. Alasdair Wilkins of The A.V. Club gave it a C.
+11|13|L|Behind the scenes|Who made Chris Cross|Anthony Blasucci and Mike Desilets wrote it and Jerry Langford directed it. The production code is AACX10.
+11|13|L|Behind the scenes|4.9 million and first place|About 4.9 million people watched, more than for any other cartoon in Fox's lineup that night, The Simpsons included.
+11|14|L|Behind the scenes|John Holmquist takes the call|John Holmquist directed from a script by Wellesley Wild. The production code is AACX12.
+11|14|L|Behind the scenes|A wasted idea or a solid one|Kevin McFarland of The A.V. Club gave the episode a C-minus and thought it wasted its premise. TV Fanatic gave it 3.5 out of 5.
+11|15|R|People|Bob Costas|The veteran sportscaster is one of the guest stars and voices himself.
+11|15|L|Behind the scenes|A D for old-fashioned jokes|Kevin McFarland of The A.V. Club gave the episode a D and said that it felt about ten years out of date.
+11|15|L|Behind the scenes|Omid Abtahi is Mahmoud|Omid Abtahi voices Peter's new friend Mahmoud. Artie Johann and Shawn Ries wrote the episode, and Joe Vaux directed it.
+11|16|R|People|Padma Lakshmi|The host of Top Chef is one of the guest stars and plays herself.
+11|16|L|Behind the scenes|The judge has a long name|Phil LaMarr voices the judge, who is credited as Dignified Q. Blackman.
+11|16|L|Behind the scenes|A jury that beat The Simpsons|About 5.2 million people watched, the top number in Fox's animation block that night. Kevin McFarland of The A.V. Club gave it a B-minus.
+11|17|L|Behind the scenes|Mike Judge is Hank Hill|Mike Judge, who created King of the Hill, voices Hank in the opening. Wendy Schaal, Rachael MacFarlane, and Scott Grimes play the Smiths.
+11|17|R|People|Bill Maher|The talk show host plays himself, as in the live-action scene from "Brian Writes a Bestseller."
+11|17|L|Behind the scenes|Too hard on Meg|Kevin McFarland of The A.V. Club gave the episode a C, partly because of how much it picks on Meg. About 5 million people watched.
+11|17|L|Behind the scenes|Brian Scully and Julius Wu go wild|Brian Scully wrote the episode and Julius Wu directed it. The production code is AACX15.
+11|18|L|Behind the scenes|Kristin Long and Joseph Lee's episode|Kristin Long wrote the script and Joseph Lee directed it. The production code is AACX16.
+11|18|L|Behind the scenes|From C-minus to a rave|The A.V. Club gave the episode a C-minus. Mark Trammell of TV Equals had not laughed so much at the show in a while.
+11|18|L|Behind the scenes|4.9 million and the top spot|About 4.9 million people watched, which made it the leading show in Fox's animation block that night.
+11|19|R|People|Tim Gunn|The fashion expert from Project Runway plays himself in this episode.
+11|19|L|Behind the scenes|One actor, two very different voices|Fred Tatasciore is credited both as actress Kathleen Turner and as football player Archie Manning.
+11|19|L|Behind the scenes|A future Better Call Saul star|Rhea Seehorn has a small part as the friend of a female baseball player, about two years before Better Call Saul began.
+11|19|L|Behind the scenes|Beaten by a sister show|About 4.8 million people watched. American Dad! was the only Fox cartoon to do better that night.
+11|19|L|Behind the scenes|More laughs than in months|Kevin McFarland of The A.V. Club gave the episode a B. The review disliked its stereotypes but found more laughs than in the previous few months.
+11|20|L|Behind the scenes|Who made Farmer Guy|Patrick Meighan wrote it and Mike Kim directed it. The production code is AACX19.
+11|20|L|Behind the scenes|Mother's Day on top|The episode aired on Mother's Day, May 12, 2013, to about 4.8 million viewers, and led Fox's five cartoons. The A.V. Club gave it a B.
+11|21|L|Behind the scenes|Second-best grade of the season|Kevin McFarland of The A.V. Club gave the trip a B+, a mark topped that season only by the A-minus for "Brian's Play."
+11|21|L|Behind the scenes|5.3 million on finale night|About 5.3 million people watched, a little more than stayed for "No Country Club for Old Men" right after it.
+11|22|L|Behind the scenes|Two British stars as decorations|Tom Hiddleston voices a statue of Peter's ancestor and Sean Bean voices a portrait of him.
+11|22|L|Behind the scenes|The Barringtons' famous voices|Hank Azaria, a longtime voice on The Simpsons, plays Reginald Barrington. Emma Roberts plays Amanda Barrington.
+11|22|R|People|Nick Cannon|The host of America's Got Talent at the time plays himself when Peter tries out for the show.
+11|22|L|Behind the scenes|A weak finish, said TV Fanatic|Carter Dotson gave the finale 1.5 out of 5, matching the lowest score of the season. Kevin McFarland of The A.V. Club gave it a C+.
+12|2|L|Behind the scenes|Behind only The Simpsons|The episode was second in Fox's animation block, ahead of American Dad! and Bob's Burgers. Eric Thurm of The A.V. Club gave it a C+.
+12|4|R|People|Jeff Daniels|The star of The Newsroom and Dumb and Dumber plays himself in this episode.
+12|4|L|Behind the scenes|The bully is Steve Smith's voice|Scott Grimes, who is Steve on American Dad! and Kevin Swanson here, plays the bully Mike Pulaski.
+12|6|L|Behind the scenes|The petition to save Brian|A fan in Alabama started an online petition to bring Brian back. It gained tens of thousands of names within a few days.
+12|6|L|Behind the scenes|An A-minus for a sad goodbye|Eric Thurm of The A.V. Club gave the episode an A-minus, the best grade of the season, and was moved by Brian's last scene.
+12|7|L|Behind the scenes|An Emmy nomination without Brian|Seth MacFarlane was nominated for a 2014 Emmy for character voice work in this episode. Brian, one of the parts that MacFarlane usually plays, is not in it.
+12|8|L|Behind the scenes|A role borrowed from Home Alone|Lucas Van Wormer voices Kevin McCallister, the boy from Home Alone.
+12|11|L|Behind the scenes|The girls on the teen show|Ashley Benson plays Dakota and Emily Osment plays Cheyenne. Lucas Grabeel, from High School Musical, is Cameron.
+12|12|L|Behind the scenes|Ariana Grande has a small part|Ariana Grande is credited as an Italian daughter. The singer was only 20 when the episode aired.
+12|13|R|Sports|Buffalo Bills|C.J. Spiller and Mario Williams, who both played for this football team at the time, voice themselves.
+12|13|L|Behind the scenes|Adam Carolla as Death|Adam Carolla returns as Death, the part first played by Norm Macdonald. Emily Osment voices Carrie Underwood.
+12|13|L|Behind the scenes|A B with a complaint|Kevin McFarland of The A.V. Club gave the episode a B. The review liked more of its cutaways than usual but found the travel scenes mean.
+12|15|L|Behind the scenes|Cary Elwes is Dr. Watson|Cary Elwes plays Sherlock Holmes's friend Dr. Watson, and Dee Bradley Baker plays an owl. Marlee Matlin and Carrie Fisher are back as Stella and Angela.
+12|16|R|People|Bryan Cranston|The Breaking Bad star appears as himself in a live-action scene.
+12|16|L|Behind the scenes|Patrick Stewart narrates|Patrick Stewart is the narrator of one cutaway, and Freddy Rodriguez plays Handy Manny.
+12|17|L|Banned, cut, and changed|Two and a Half Men left out|Jon Cryer and Ashton Kutcher recorded lines as Alan and Walden, their characters on Two and a Half Men. Both are only in deleted scenes.
+12|18|L|Behind the scenes|Keke Palmer is Pam|Keke Palmer voices Jerome's daughter Pam. Kevin Michael Richardson returns as Jerome, and Cedric Yarbrough plays a lobster.
+12|18|L|Behind the scenes|First place with 4 million|About 4 million people watched, a small crowd for the show, but it still led Fox's animation block that night.
+12|19|L|Behind the scenes|The night's top cartoon|With 4.4 million viewers, the episode beat American Dad!, Bob's Burgers, and The Simpsons.
+12|20|L|Behind the scenes|Donna comes along|Sanaa Lathan returns as Donna, Cleveland's wife, the part that she played on The Cleveland Show.
+12|21|L|Behind the scenes|A very British guest list|David Thewlis plays the father, with Isaac Hempstead-Wright of Game of Thrones and Aaron Taylor-Johnson as the sons. Cary Elwes is Nigel.
 13|1|R|TV|The Tracey Ullman Show|The Simpsons began on this variety series and had not been so fully featured on any other show since.
 13|1|R|Music|Pour Some Sugar on Me|Homer and Peter hold a car wash with stolen cars to this Def Leppard song.
 13|1|R|Music|The Planets|The score as Peter walks away from the big fight pays tribute to this Gustav Holst suite, according to the DVD commentary.
