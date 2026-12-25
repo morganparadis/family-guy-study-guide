@@ -41,7 +41,7 @@ const change = (f, s) => {
   return s;
 };
 const sources = new Map(), text = f => sources.get(f) || sources.set(f, (s => ({ s, code: codeOnly(s) }))(change(f, read(f)))).get(f);
-const home = new Map(); for (const f of late.keys()) for (const n of topNames(text(f).code)) home.set(n, f);
+const home = new Map(helper ? JSON.parse(process.env.COLD_NAMES) : []); if (!helper) for (const f of late.keys()) for (const n of topNames(text(f).code)) home.set(n, f);
 const siteFiles = [...html.matchAll(/<script\b[^>]*\bsrc="([\w./-]+\.js)/g)].map(m => m[1]).filter(f => !f.startsWith('data/') || late.has(f));
 
 // ---- what went wrong ----
@@ -99,7 +99,7 @@ if (helper) {
     problems.clear(); shapes.clear(); ran.clear();
   });
 } else {
-  const crew = Array.from({ length: Math.max(2, Math.min(8, os.cpus().length)) }, () => fork(fileURLToPath(import.meta.url))), stuck = 90e3;
+  const crew = Array.from({ length: Math.max(2, Math.min(8, os.cpus().length)) }, () => fork(fileURLToPath(import.meta.url), [], { env: { ...process.env, COLD_NAMES: JSON.stringify([...home]) } })), stuck = 90e3;
   const share = async jobs => { const back = []; await Promise.all(crew.map(async c => { while (jobs.length) { const job = jobs.shift(); const r = await new Promise(ok => { const done = x => { clearTimeout(t); c.off('message', done); c.off('exit', gone); ok(x); }, gone = () => done(null), t = setTimeout(gone, stuck); c.on('message', done); c.on('exit', gone); c.send(job); }); if (!r) { say('This page never finished: a loop that does not end?', '#' + job.page); c.kill(); return; }
     back.push(r); visits += r.visits; presses += r.presses; for (const [k, w] of r.problems) for (const x of w) say(k, x); for (const [k, x] of r.shapes) if (!shapes.has(k)) shapes.set(k, x); for (const [k, l] of r.ran) { if (!ran.has(k)) ran.set(k, new Map()); for (const [set, at] of l) if (!ran.get(k).has(set)) ran.get(k).set(set, at); } if (process.env.COLD_TIME && job.links) console.log(job.page, job.part, (r.took / 1000).toFixed(1) + 's', r.visits, r.presses); } })); return back; };
   const start = await share([{ page: '' }, { page: 'play' }]), views = start.find(r => r.views)?.views, games = start.find(r => r.games)?.games;
@@ -107,8 +107,9 @@ if (helper) {
   if (!views?.length || !games?.length) say('Could not read the list of pages: the front page or the Play page did not start', 'the start');
   pages = [...views || [], ...(games || []).map(g => 'play/' + g)].filter(p => p.startsWith(only)); const found = new Map(pages.map(p => [p, new Set()]));
   for (const r of await share(pages.map(page => ({ page })))) for (const l of r.links) { const [v, x] = l.split('/'), of = found.has(v + '/' + x) ? v + '/' + x : v; if (l !== of) found.get(of)?.add(l); }
+  const alike = new Set(), odd = p => { const k = [...late.keys()].filter(f => loads(p, f)).join(); return !alike.has(k) && alike.add(k); }; // searching is slow to start, so pages with the same files share one search
   const heavy = p => /^(town|ep|who|map)$/.test(p) ? 1 : 0; // the slow ones go first, so nobody waits for them at the end
-  await share([...pages].sort((a, b) => heavy(b) - heavy(a) || found.get(b).size - found.get(a).size).flatMap(page => { const links = [...found.get(page)]; return ['cold', 'use', links.length && 'deep', !page.includes('/') && 'search'].filter(Boolean).map(part => ({ page, links, part })); }));
+  await share([...pages].sort((a, b) => heavy(b) - heavy(a) || found.get(b).size - found.get(a).size).flatMap(page => { const links = [...found.get(page)]; return ['cold', 'use', links.length && 'deep', !page.includes('/') && odd(page) && 'search'].filter(Boolean).map(part => ({ page, links, part })); }));
   for (const c of crew) c.kill(); report();
 }
 
