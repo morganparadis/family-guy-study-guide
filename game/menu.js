@@ -20,8 +20,8 @@ const CONTROLS = [
   ['Honk', 'H', 'Left bumper', 'Horn button'],
   ['Camera', 'C', 'Y', 'Camera button'],
   ['Back on the road', 'R', 'Select', 'Reset button'],
-  ['All sound', 'M', 'Start', 'Sound button'],
-  ['Map of the town', 'T', 'In the pause menu', 'Tap the round map'],
+  ['All sound', 'V', 'Start', 'Sound button'],
+  ['Map of the town', 'M', 'In the pause menu', 'Tap the round map'],
   ['Garage (spend coins)', 'G', 'In the pause menu', 'Tap the next car, under the coins'],
   ['Music', 'N', 'In the options', 'In the options and on the pause screen'],
   ['Pause and menu', 'P or Escape', 'Press either stick', 'Pause button, top left'],
@@ -256,7 +256,7 @@ ${done ? `<p class="note" role="status"><b>${d.picked === q.answer ? 'Right!' : 
     e.stopImmediatePropagation();                                                    // the game underneath hears none of it
     if (k === 'Tab') { const list = focusables(), i = list.indexOf(doc.activeElement); root.classList.add('keys'); e.preventDefault(); if (list.length) list[(i + (e.shiftKey ? -1 : 1) + list.length) % list.length].focus(); }
     else if (k === 'Escape' || (k === 'Backspace' && !typing)) { e.preventDefault(); stack.length === 1 && stack[0].name === 'pause' ? close() : back(); }
-    else if (k === 'KeyT' && !typing && !e.repeat && stack[stack.length - 1].name === 'map') { e.preventDefault(); back(); }
+    else if ((k === 'KeyM' || k === 'KeyT') && !typing && !e.repeat && stack[stack.length - 1].name === 'map') { e.preventDefault(); back(); }
     else if (k === 'KeyP' && stack[0]?.name === 'pause' && stack.length === 1) { e.preventDefault(); close(); }
     else if (k.startsWith('Arrow') && !typing) { e.preventDefault(); move(k === 'ArrowLeft' ? -1 : k === 'ArrowRight' ? 1 : 0, k === 'ArrowUp' ? -1 : k === 'ArrowDown' ? 1 : 0); }
     else if (/^(Digit|Numpad)[1-4]$/.test(k) && stack[stack.length - 1].name === 'ask') { e.preventDefault(); acts.pick(+k.slice(-1) - 1); }
@@ -308,9 +308,9 @@ ${done ? `<p class="note" role="status"><b>${d.picked === q.answer ? 'Right!' : 
   };
   quest.addEventListener('click', () => { if (stack.length || play.busy || ctx.trivia?.asking || ctx.trivia?.busy) return; hud.setPaused(true); if (!stack.length) open('pause'); open('missions'); });
   addEventListener('keydown', e => { if (e.code !== 'KeyG' || e.repeat || e.ctrlKey || e.metaKey || e.altKey || stack.length) return; toGarage(); });
-  // the map: T, or a tap on the round one. It also opens in the middle of a mission, but not over a question.
+  // the map: M (or T, its old key), or a tap on the round one. It also opens in the middle of a mission, but not over a question.
   const toMap = () => { if (stack.length || hud.paused || ctx.trivia?.asking || ctx.trivia?.cardOpen) return; open('map'); };
-  hud.onMap = toMap; addEventListener('keydown', e => { if (e.code !== 'KeyT' || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return; toMap(); });
+  hud.onMap = toMap; addEventListener('keydown', e => { if ((e.code !== 'KeyM' && e.code !== 'KeyT') || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return; toMap(); });
   play.on('coins', d => { if (d?.n > 0 && !save.options.coinTip && !play.busy && !stack.length) { save.options.coinTip = true; play.keep(); hud.message('Coins buy new cars!', 3200); } });
   const tickGoal = () => { const hide = !!(play.busy || stack.length || ctx.trivia?.busy); if (goals.hidden !== hide) goals.hidden = hide; if (!hide && --goalT <= 0) { goalT = 15; drawGoal(); drawQuest(); } };
   // while driving: pressing a stick opens the pause menu

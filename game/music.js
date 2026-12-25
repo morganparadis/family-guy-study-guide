@@ -2,7 +2,7 @@
 // Free roam rotates three songs. A mission plays the same song faster with more players. Police stars bring the chase tune, one layer per star.
 // A question card gets a quiet vamp, the title screen has its own theme, and answers, missions, tapes, and new cars get short stings.
 // Songs change on a beat with a cross-fade. Notes are scheduled a third of a second ahead by a timer, so a slow frame never makes the band stumble.
-// Options: ctx.play.save.options.music (on unless false) and .musicVolume (0 to 1, default MUSIC_VOLUME). The sound switch (M) silences it too. N turns the music on and off, Shift+N skips to the next song.
+// Options: ctx.play.save.options.music (on unless false) and .musicVolume (0 to 1, default MUSIC_VOLUME). The sound switch (V) silences it too. N turns the music on and off, Shift+N skips to the next song.
 import { makeSynth } from './music-synth.js';
 import { song, sting, ROAM, IDS, STING_IDS } from './music-songs.js';
 

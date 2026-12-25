@@ -55,7 +55,7 @@ export const makeHud = (ctx, { reduced }) => {
   const ticks = Array.from({ length: 13 }, (_, i) => { const a = (-210 + i * 20) * Math.PI / 180, big = i % 2 === 0, r0 = big ? 33 : 36, x = Math.cos(a), y = Math.sin(a); return `<line x1="${(x * r0).toFixed(1)}" y1="${(y * r0).toFixed(1)}" x2="${(x * 41).toFixed(1)}" y2="${(y * 41).toFixed(1)}" stroke="${i > 9 ? '#ffd60a' : '#fff'}" stroke-width="${big ? 3.4 : 2}" stroke-linecap="round"/>`; }).join('');
   el.innerHTML = `<div class="lines" aria-hidden="true"></div>
 <div class="tl"><div class="coins" role="status" aria-label="Coins"><span class="coin" aria-hidden="true">$</span><span class="ink n">0</span></div><button class="pause" type="button" aria-label="Pause" title="Pause (P)"><i></i></button></div>
-<button class="map" type="button" aria-label="Open the map of the town" title="Map (T)"><canvas aria-hidden="true"></canvas><span class="ink" aria-hidden="true">Map</span></button>
+<button class="map" type="button" aria-label="Open the map of the town" title="Map (M)"><canvas aria-hidden="true"></canvas><span class="ink" aria-hidden="true">Map</span></button>
 <div class="speed" aria-hidden="true"><svg viewBox="-52 -52 104 104"><circle r="48" fill="#111"/><circle r="44" fill="#d2161e"/><circle r="44" fill="none" stroke="#a80f16" stroke-width="7" stroke-dasharray="46 400" transform="rotate(52)"/>
 <path d="M-38.1 22A44 44 0 0 0 38.1 22L30 40H-30Z" fill="#111"/>${ticks}
 <g class="needle"><path d="M-3.2 0L0 -37L3.2 0Z" fill="#ffd60a" stroke="#111" stroke-width="2.4" stroke-linejoin="round"/></g><circle r="6.5" fill="#111"/><circle r="2.6" fill="#ffd60a"/>
@@ -86,7 +86,7 @@ export const makeHud = (ctx, { reduced }) => {
   addEventListener('keydown', e => { if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return; if (e.code === 'KeyP' || e.code === 'Escape') { e.preventDefault(); hud.togglePause(); } else hintEl.classList.contains('off') || (clearTimeout(hintTimer), hintTimer = setTimeout(() => hintEl.classList.add('off'), 2500)); });
   const touch = matchMedia('(pointer: coarse)').matches;
   const fit = () => el.classList.toggle('touch', touch || !!host.querySelector('.drive.touch')); fit(); setTimeout(fit, 0); setTimeout(fit, 1500); addEventListener('resize', fit); // on-screen driving controls own the bottom of the screen
-  hud.hint(touch ? 'Steer and drive with the on-screen controls. Hold DRIFT for tight turns. Collect coins to buy new cars!' : '<b>W A S D</b> or <b>arrow keys</b> to drive &nbsp; hold <b>Space</b> for tight turns &nbsp; hold <b>Shift</b> to drift &nbsp; <b>C</b> camera &nbsp; <b>R</b> reset &nbsp; <b>T</b> map &nbsp; <b>P</b> pause &nbsp; <b>G</b> garage', 10000);
+  hud.hint(touch ? 'Steer and drive with the on-screen controls. Hold DRIFT for tight turns. Collect coins to buy new cars!' : '<b>W A S D</b> or <b>arrow keys</b> to drive &nbsp; hold <b>Space</b> for tight turns &nbsp; hold <b>Shift</b> to drift &nbsp; <b>C</b> camera &nbsp; <b>R</b> reset &nbsp; <b>M</b> map &nbsp; <b>P</b> pause &nbsp; <b>G</b> garage', 10000);
 
   // ---- minimap: the streets round the car are drawn onto a square of map, a round window follows the car, and the square is redrawn when the car nears its edge ----
   const SCALE = .62, HALF = 320, roads = ctx.city?.roads || [], A = ctx.AREA || { x0: 0, z0: 0, x1: 1, z1: 1 }, O = ctx.ORIGIN || { x: 0, z: 0 }, MW = ctx.city?.W, MH = ctx.city?.H;
