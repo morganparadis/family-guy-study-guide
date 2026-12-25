@@ -105,7 +105,7 @@ export const makeKit = ctx => {
   const padStart = () => { if (!go) return; let down = false; const l = navigator.getGamepads ? navigator.getGamepads() : []; for (const p of l) if (p?.connected && p.buttons[0]?.pressed) down = true; if (down && !padWas) press(); padWas = down; };
 
   // ---- every frame of a chase. held: an answer is being read, so nothing falls on the car ----
-  const clear = () => { for (const d of drops) d.on = false; for (const p of puds) p.t = 0; for (const b of booms) b.t = 0; if (P) for (const k in P) flush(P[k], 0); fence.n = 0; lane(0, 0, 0, 0, 0, 0); rope(null); slip = 0; };
+  const clear = () => { titleT = 0; titleEl?.classList.remove('on'); for (const d of drops) d.on = false; for (const p of puds) p.t = 0; for (const b of booms) b.t = 0; if (P) for (const k in P) flush(P[k], 0); fence.n = 0; lane(0, 0, 0, 0, 0, 0); rope(null); slip = 0; };
   const update = (dt, held) => {
     if (titleT > 0 && (titleT -= dt) <= 0) titleEl.classList.remove('on');
     if (P) {
