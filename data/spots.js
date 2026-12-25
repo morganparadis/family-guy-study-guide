@@ -282,6 +282,8 @@ const SPOTS_RAW = String.raw`
 - The last shot suggests that he is not staying buried.|14x4
 = 14x4|Research at an abandoned asylum
 = 14x4|The man with the hook meant well
+= 14x4|Out through the vent
+= 14x4|Peter's phone does the screaming
 = 14x4|The hero was a fraud
 = 14x4|Something stirs at the asylum
 = 14x4|Peter's phone does the screaming
@@ -1136,17 +1138,6 @@ const SPOTS_RAW = String.raw`
 - Peter and his friends come here while they are looking for his old mattress, and the staff lock them up as patients.|14x3
 - Quagmire is the only one of them who is not judged insane.|14x3
 = 14x3|Brookfield Insane Asylum
-# abandoned-asylum|The abandoned asylum|Work|Address unknown|14x4
-> Four men wanted to write a horror movie. They ended up in one.
-- The guys break into an empty asylum to get ideas for a horror movie.|14x4
-- They beat a man with a hook for a hand to death in the basement, then learn that he only wanted to help.|14x4
-- They bury him, notice his car, and have to bury that as well.|14x4
-- A terrible scream in the dark turns out to be a video of a noisy sheep on Peter's phone.|14x4
-- At the very end, a hook and a car door push up through the dirt.|14x4
-= 14x4|Research at an abandoned asylum
-= 14x4|Peter's phone does the screaming
-= 14x4|Out through the vent
-= 14x4|Something stirs at the asylum
 # west-mansion|Mayor West's mansion|Home|Quahog, address unknown|4x5
 > A safe place to hide, if you can stand the host.
 - Peter hides Quagmire here to keep him safe from Cleveland.|4x5
