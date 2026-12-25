@@ -36,6 +36,12 @@ for (const l of not) {
   if (real.has(key)) fail('both a guest and an imitation', l);
 }
 // the reader has to find every episode, and give everybody an address of their own
+for (const [k, v] of Object.entries(load('guests.js', 'GUEST_SHOTS'))) { // a picked picture needs a real appearance, and a video of ours from that episode or a clip of ours
+  const [at, name] = k.split('|'), [s, e] = at.split('x'); if (!real.has([s, e, norm(name)].join('|'))) fail('a picture for nobody', k);
+  if (typeof v === 'string') { if (!load('characters.js', 'CHARACTERS_RAW').includes(`# ${v}|`)) fail('no such character', k); continue; }
+  const [id, x, y, z] = v, ok = id.includes('/') ? load('videos.js', 'VIDEOS').some(q => q[0] === id.split('/')[0] && q[2] === at) : load('clips.js', 'CLIPS').some(c => c[1] === id && (!c[3] || c[3] === at));
+  if (!ok || !(x >= 0 && x <= 100 && y >= 0 && y <= 100 && z >= 1 && z < 6)) fail('picture', k);
+}
 const D = load('guests.js', `readGuests({ byCode: c => ({ s: +c.split('x')[0], e: c.split('x')[1], title: c }), people: [], clips: [] })`);
 if (D.bySlug.size !== D.all.length) fail('two people share an address');
 for (const g of D.all) if (!g.slug || g.slug === 'imitated') fail('address', g.name);

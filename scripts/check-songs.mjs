@@ -1,7 +1,7 @@
 // Checks data/songs.js: real episodes, every field filled in, valid kinds, no duplicates, no long quoted lines that could be lyrics.
 import fs from 'node:fs'; import vm from 'node:vm'; import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('..', import.meta.url));
-const { EPISODES, SONGS_RAW, SONG_SHOTS, CLIPS, VIDEOS } = vm.runInNewContext(['episodes', 'songs', 'clips', 'videos'].map(f => fs.readFileSync(`${root}data/${f}.js`, 'utf8')).join('\n;') + ';({ EPISODES, SONGS_RAW, SONG_SHOTS, CLIPS, VIDEOS })');
+const { EPISODES, SONGS_RAW, SONG_SHOTS, SONG_FRAMES, CLIPS, VIDEOS } = vm.runInNewContext(['episodes', 'songs', 'clips', 'videos'].map(f => fs.readFileSync(`${root}data/${f}.js`, 'utf8')).join('\n;') + ';({ EPISODES, SONGS_RAW, SONG_SHOTS, SONG_FRAMES, CLIPS, VIDEOS })');
 const lines = raw => raw.trim().split(/\r?\n/).filter(l => l.trim());
 const eps = new Set(), KINDS = ['original', 'parody', 'cover', 'played'], seen = new Set(), count = {}; let bad = 0, lastS = 0;
 const fail = (...a) => { bad++; console.log('FAIL', ...a); };
@@ -26,5 +26,6 @@ for (const [k, id] of Object.entries(SONG_SHOTS)) { // a picked clip has to exis
   const [at, title] = k.split(/\|(.*)/), from = VIDEOS.find(v => v[0] === id)?.[2] || CLIPS.find(c => c[1] === id)?.[3];
   if (!seen.has(`${at.replace('x', '|')}|${slug(title)}`)) fail('a clip for a song that is not listed', k); if (from !== at) fail('the clip is from', from, k);
 }
+for (const [id, n] of Object.entries(SONG_FRAMES)) if (!Object.values(SONG_SHOTS).includes(id) || ![1, 2, 3].includes(n)) fail('a frame for a video no song uses', id);
 console.log(seen.size, 'songs', JSON.stringify(count) + ',', bad, 'failures');
 process.exit(bad ? 1 : 0);
