@@ -259,7 +259,7 @@ fgLate = (() => {
   load.ahead = async () => { for (const t of document.querySelectorAll('[data-late]:not([data-late^="notes-"])')) if (!t.got) try { await (await fetch(t.src || t.href, { priority: 'low' })).blob(); } catch { return; } }; // one at a time, into the browser's cache
   // the question files in a new order on every visit, and for a page that starts on a piece, that piece
   load.deal = [...document.querySelectorAll('[data-late^="quiz quiz-"]')].map(t => [Math.random(), t.dataset.late.split(' ')[1]]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
-  load.start = page => { const s = page.match(/^ep\/(\d+)x/); for (const p of s ? ['notes-' + s[1]] : page === 'trivia' ? [page, load.deal[0]] : [page]) load.fetch(p); };
+  load.start = page => { const s = page.match(/^ep\/(\d+)x/); load.fetch(s ? 'notes-' + s[1] : page); };
   return load;
 })();
 if (document.getElementById('v-explore').hidden) fgLate.start(location.hash.slice(1).split('/').slice(0, 2).join('/')); // a link straight to an inner page
