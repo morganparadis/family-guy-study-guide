@@ -140,4 +140,46 @@ const GUIDES_RAW = String.raw`
 2x20,4x13,4x16,5x5,7x6,8x14,9x13,15x8,16x5,17x9,19x8,20x8,20x20,21x5,21x18,22x2,23x3
 # drunken-clam|A round at the Drunken Clam|Owners, fires, and the best booth in Quahog.
 3x4,4x3,4x28,11x19,12x16,13x12,16x15,18x12,22x12
+# meg-in-love|Meg in love episodes|A convict, a chicken, and a gay best friend. She keeps trying.
+3x8,3x18,5x8,6x7,8x11,9x12,10x7,10x10,11x7,18x9,19x6,20x15,21x20,23x5,24x4
+# chris-in-love|Chris in love episodes|A teacher, a chief's daughter, and at least one mannequin.
+4x2,4x13,6x12,8x12,10x13,11x22,12x18,13x11,15x5,15x19,19x5,20x18
+# meg-jobs|Meg gets a job|She has worked harder than anyone in that house, and nobody has noticed.
+2x5,3x8,5x3,6x2,10x18,11x19,13x9,13x13,22x13,24x4
+# lois-jobs|Lois gets a job|Boxer, mayor, model, and very briefly a teacher.
+2x15,4x10,5x5,5x6,5x17,7x10,9x5,11x14,12x9,14x17,18x10,23x4
+# brian-jobs|Brian gets a job|Proof that he can earn money. It never lasts.
+3x1,3x2,4x2,4x15,4x23,5x2,12x11,13x4,15x3,15x13,16x7,23x13
+# behind-the-wheel|Trouble behind the wheel|Hand over the keys. All of you, including the baby.
+1x2,4x19,4x28,5x3,8x8,10x4,10x9,17x19,19x11,20x10,21x3
+# in-the-air|Up in the air|Planes, blimps, parachutes, and one accidental rocket launch.
+1x1,2x15,5x12,11x9,11x15,11x17,15x10,16x2,23x1,23x6
+# at-sea|Lost at sea|Fishing trips, cruises, and boats that should have stayed at the dock.
+3x10,4x12,6x4,13x7,16x19,18x1,18x17,20x13,22x5,23x16,24x3
+# peter-and-meg|Peter and Meg|He can be a good dad to her. You just have to know where to look.
+4x8,6x7,12x19,15x18,16x8,17x11,17x15,17x19,21x14,23x5,23x7
+# stewie-and-chris|Stewie and Chris|The two brothers nobody thinks of as a team.
+12x15,13x7,15x15,17x2,19x2,19x3,20x20,23x6
+# ghosts|Ghosts and Death|The Grim Reaper, a few famous spirits, and one very haunted backyard.
+2x6,3x6,4x26,5x18,8x2,9x10,16x9,17x20,20x4
+# not-real|None of it was real|Dreams, jokes, hoaxes, and endings that take it all back.
+2x3,8x16,18x10,18x13,18x17,20x15,22x10
+# knows-its-a-show|The show knows it is a show|The Griffins look right at the camera and talk business.
+15x4,16x1,16x16,17x16,18x1,18x4,19x4
+# under-the-knife|Under the knife|Transplants, nips, tucks, and a baby with a scalpel.
+2x17,6x3,9x8,15x3,17x13,19x12,20x1,21x5,21x8
+# brian-causes|Brian has a cause|He means well. He also wants you to know that he means well.
+4x11,4x25,7x11,7x12,8x8,18x5,19x8,23x16,23x17
+# ida|The Ida list|Quagmire's parent, from the first visit on.
+8x18,12x3,14x7,16x19,17x13,18x2
+# big-and-small|Bigger and smaller|Shrunk, stretched, bulked up, or ballooned.
+2x17,3x11,3x21,4x22,7x13,15x16,17x2,17x4,19x3,20x11,24x11
+# goldmans|The Goldmans|Mort, Muriel, Neil, and a pharmacy with a fire problem.
+3x8,4x8,7x3,8x14,10x15,13x15,16x19,19x14
+# fathers-and-sons|Fathers and sons|Stern ones, missing ones, and one who works for the Pope.
+2x2,4x16,5x10,6x11,12x11,14x2,14x5,15x20,21x12,23x1
+# giant-chicken|Peter versus the chicken|It all started with a coupon, and it is not over.
+10x23,16x4,18x17,19x10,23x5
+# peter-gets-fired|Peter gets fired|He always finds another job. That is the worrying part.
+4x28,8x14,9x13,12x9,16x5,20x8
 `;

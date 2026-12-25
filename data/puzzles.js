@@ -14,7 +14,7 @@ Cats|cat|Principessa; Pouncy; Miss Tiggywinkles; Buttercup@-
 Dated Brian|Brian|Jillian; Rita; Kate; Ellie^1
 Passengers on the ship of the dead in Peter's coma|coma/cruise ship|Nigel Pinchley; Paddy Tanniger; Franz Gutentag; Mike Pulaski
 
-Used to go by another name|born Glenn/stage name/Bermudagrass/real name|Quagmire; Joyce Kinney^2; Mr. Weed^3; Rupert^4
+Used to go by another name|born Glenn/original name/Bermudagrass/real name|Quagmire; Nate Griffin; Mr. Weed^3; Rupert^4
 Quahog 5 News|anchor/report|Tom Tucker; Tricia Takanawa; Ollie Williams; Dallas Portland
 Has been over Peter at the brewery|boss/manager/management/working under|Angela; Preston Lloyd; Bert and Sheila; Opie
 Stewie has fallen for them|Stewie|Olivia Fuller; Susie Swanson; Janet from Daycare; LaDawn
@@ -49,9 +49,9 @@ Locked up or arrested|prison/arrest|Alana Fitzgerald; Rodrigo; Bobby Briggs; Mis
 Has a part that is not the original|wig/glass eye/wooden/fake|Quagmire^2; Joe^2; Seamus; Tom Tucker^2
 In the medical line of work|psychiatrist/psychologist/paramedic/medical student|Dr. Kaplan; Dr. Pritchfield; Stryker Foxx; Michael Milano
 
-The show gave them a diagnosis|sclerosis/Crohn/Hodgkin/scoliosis|Randy Fulcher; Ida Davis^3; Scotty Jennings^2; Stewie
+The show gave them a diagnosis|sclerosis/dyslexic/Hodgkin/scoliosis|Randy Fulcher; Dr. Hartman; Scotty Jennings^2; Stewie
 Stewie's friends, for a while|Stewie|Hudson; Lyle the Robot; Chadley; Julie
-Served in uniform, in peace or war|war/Navy/Iraq|Herbert; Carter; Kevin Swanson; Quagmire
+Served in uniform, in peace or war|war/Navy/Iraq|Herbert; Carter; Franz Gutentag; Quagmire
 Burned|burn/fire|Goldman's Pharmacy~burn down his own store; The library~burned down the library; Frank's Restaurant, Jr.; The Medieval Castle
 
 Peter started it|Peter|Petoria; Big Pete's House of Munch; Peter's Wife's Cookies; New Quahog
@@ -179,8 +179,8 @@ Shows that exist only in Family Guy|series/show/Revue|Sex Farm; Parent Boppers; 
 Put on in a Quahog theater|play/theater/premiere/King and I|Hamlet; The Odd Couple; To Kill a Mockingbird; The King and I
 Songs heard on the show|song/sang/soundtrack/hit/chimed|Hot Hot Hot; Uptown Girl; Pump Up the Jam; Carol of the Bells
 
-The Griffins have lived there|Griffins/family|Bumblescum; London~stay in London; Farmton^2; New Quahog
-On the Rhode Island map|Rhode Island/Providence/Block Island|Weekapaug; Newport; Providence; Block Island
+The Griffins have lived there|Griffins/family|Bumblescum; London~stay in London; Italy~reluctant locals; New Quahog
+On the Rhode Island map|Rhode Island/Providence/Block Island|Weekapaug; Narragansett Beach; Providence; Block Island
 Hotels|hotel/motel|Grey Sands; Newport Shores?2; Park Barrington; Quahog Motel
 Colleges|college/university|Brown University; Green Mountain College; Boston University; Skidmore College
 
@@ -195,8 +195,8 @@ Liked Meg, at least for a while|Meg|Neil; Kevin; Nugget; Eli
 On the town payroll|judge/principal/librarian/police|Judge Blackman~Judge Dignified; Principal Shepherd; Elle Hitler; Nora
 
 Where Stewie's time machine has gone|Stewie/Mort/time|The Titanic; Warsaw; The Renaissance; 1994~goes back to 1994
-Where Brian and Stewie went the ordinary way|Brian/Road to|Las Vegas^3; The North Pole; India; Vermont
-Where Peter went on his own business|Peter|Ireland~He heads to Ireland; Atlantic City; Chicago~business trip to Chicago; Kentucky
+Where Brian and Stewie went the ordinary way|Brian/Road to|Aspen~travel by truck and helicopter to Aspen; The North Pole; India; Vermont
+Where Peter went on his own business|Peter|Ireland~He heads to Ireland; Atlantic City; Chicago^2~business trip to Chicago; Kentucky
 Where Meg's troubles took her, or nearly did|Meg|Paris; Amish country; Mars; Russia^2~Meg.s Russian husband/From Russia with Love.*Meg
 
 Not a face or body you forget|jaw/upside-down/glass eye/wooden|Jake Tucker^2; Bottomtooth; Joe; Seamus
@@ -318,6 +318,321 @@ Peter's best friend for a while|Peter|Stryker Foxx; Mahmoud; Billy Finn; Big Fat
 Nearly killed one of the Griffins|Lois/Peter/Chris|Gretchen Mercer~held Lois at gunpoint; Patrick^3~nearly added Peter; Charles Yamamoto~trying to strangle Chris; Diane Simmons~about to shoot Lois
 Related to a Griffin by blood or marriage|Peter|Chip Griffin; Karen; Thelma; Mickey
 Dated Chris|Chris|Pam; Isabella; Amanda Barrington; Lindsey
+
+Peter has passed himself off as one|.|Mel Gibson~impersonates Mel Gibson; Joe~Peter pretends to be Joe; A brave single father~brave single father; A war veteran~perks of posing as veterans
+Brian has passed himself off as one|.|A millionaire~Brian pretends to be a millionaire; Just a very hairy man~simply a very hairy man; Another couple's pet dog~posing as the couple's new pet dog; A born-again Christian~so Brian pretended to be one too
+Stewie has passed himself off as one|.|A girl named Karina~Stewie dresses as a girl named Karina; Brian's nurse~with Stewie as his nurse; A teen actor~undercover as a teen actor; Meg's troubled son~passes Stewie off as her
+Quagmire has passed himself off as one|.|A dead man^2~homemade video of his death; Lois's husband^2~passes Quagmire off as her husband; A dog lover~Quagmire pretends to love dogs; A rich old husband~husband is Quagmire in disguise
+
+Meg has had this job|.|Lifeguard~Meg finds peace as a lifeguard; Foot model?2~only her feet are wanted; Pancake house waitress~Meg waits tables at a pancake; Airport worker~Meg's job at the airport
+Lois has had this job|.|Flight attendant~becomes a flight attendant; Mail carrier~Lois joins the postal service; Stand-up comic^3~Lois becomes a hit stand-up comic; Boxer~Lois stumbles into a boxing match
+Brian has had this job|.|Cab driver~Brian becomes a cab driver; Real estate agent~slick real estate agent; Guide dog~Brian takes a job as Carter's guide dog; Radio host~Brian gets a radio show
+Peter has had this job|.|Press secretary~Donald Trump's press secretary; Night watchman~new night watchman; Fisherman~becomes a fisherman; Supreme Court justice~lands on the Supreme Court
+
+Lois was hooked on it|.|Painkillers~Lois gets hooked on the painkillers; Shoplifting~Lois gets hooked on shoplifting; A pumpkin spice latte~Hooked on a seasonal latte; Casino games~Lois is hooked on gambling
+Peter was hooked on it|.|Energy drinks~Peter's energy drink habit; "Surfin' Bird"~Peter plays Surfin' Bird until; Van Halen~Hooked on Van Halen; Cigarettes^3~Peter takes up cigarettes himself
+Stewie was hooked on it|.|Cough medicine~Stewie gets hooked on the cough medicine; Vaping~Chris and Stewie take up vaping; Memes~Stewie becomes so obsessed with memes; A tanning bed~tan-obsessed Stewie
+Brian was hooked on it|.|Cocaine~Brian gets hooked on cocaine; Playing the stock market~Brian keeps chasing profits; ADHD pills^3~starts taking them to power through; Life on Garbage Island~lazy island life suits him
+
+What somebody was called before|.|Skippy~called him Skippy; Shredder~his old name was Shredder; Joanna?2~librarian named Joanna; Montclair~given name is Montclair
+Somebody's wife, real or not|wife/remarried|Lorraine@-~divorced three times, from Lorraine; Nicole; Rachel@-~remarried in New Orleans, to Rachel; Marian@-~his wife, Marian, who is imaginary
+False names somebody has used|.|Karina?2@-~girl named Karina; Lando@-~teenager named Lando; Noah@-~calling himself Noah; Doug@-~calling himself Doug
+Pets|cat/dog/rabbit|Jesse@-~Jesse, an elderly dog; James@-~His cat James; Steven@-~rabbit named Steven; Mittens@-~her cat Mittens
+
+"Death" is missing from the title|.|___ Lives; ___ Has a Shadow; ___ Is a Bitch; Chitty Chitty ___ Bang
+"Dog" is missing from the title|.|___ Gone; ___ Bites Bear; Dead ___ Walking; The Heartbreak ___
+"Wife" is missing from the title|.|The Giggity ___; Take My ___?4; A ___-Changing Experience; Whistle While Your ___ Works
+"Baby" is missing from the title|.|___ Not on Board; ___ Got Black; ___, You Knock Me Out; ___, It's Cold Inside
+
+"Love" is missing from the title|.|Must ___ Dogs; ___ Thy Trophy; We ___ You, Conrad; Jungle ___
+"Fat" is missing from the title|.|Into ___ Air; ___ Gun; The ___ Lotus; Saturated ___ Guy
+"Old" is missing from the title|.|Grumpy ___ Man?2; ___ World Harm; No Country Club for ___ Men; Rich ___ Stewie?2
+"Girl" is missing from the title|.|Call ___; ___, Internetted; ___friend, Eh?; Pumpkin Spice ___s
+
+"Father" is missing from the title|.|Fore, ___; The ___, the Son, and the Holy Fonz; The Courtship of Stewie's ___; Brian's a Bad ___?4
+"Chris" is missing from the title|.|No ___ Left Behind; ___ Cross; Run, ___, Run; Peter, ___ & Brian
+"Quagmire" is missing from the title|.|I Take Thee ___; ___ and Meg?2; Meet the ___s; The Lois ___
+"Big" is missing from the title|.|___ Man on Hippocampus; The ___ Bang Theory; ___fat; ___ Trouble in Little Quahog
+
+"Guy" is missing from the title|.|German ___; Coma ___; Roasted ___; Love Story ___
+"Family" is missing from the title|.|___ Gay; ___ Goy; ___ Cat; The Griffin ___ History
+"Meg" is missing from the title|.|___ Stinks!?4; Martian ___?1; Better Off ___; ___ Goes to College
+"Peter" is missing from the title|.|___ Problems?2; Tea ___; I Am ___, Hear Me Roar; The ___ Principal
+
+"Christmas" is missing from the title|.|___ Guy; ___ Crime; ___ Is Coming; Don't Be a Dickens at ___
+"Boy" is missing from the title|.|___s Do Cry; ___s & Squirrels; ___'s Best Friend; The ___s in the Band
+"Adventure" is missing from the title|.|Island ___; Stu and Stewie's Excellent ___; Stewie, Chris, & Brian's Excellent ___; The New ___s of Old Tom
+"Meg" is missing from the title|.|Hard Boiled ___; The Chicken or the ___; White ___ Can't Jump?2; Quagmire and ___
+
+Famous, and lived with or near the Griffins|.|Rob Gronkowski~Gronkowski moves in next door; Chevy Chase?3~New neighbors Chevy Chase and Dan Aykroyd; Dan Aykroyd~New neighbors Chevy Chase and Dan Aykroyd; O.J. Simpson~golf with O.J. Simpson and brings him home
+Famous, and went out with a Griffin|.|Jennifer Love Hewitt~he dates Jennifer Love Hewitt; Taylor Swift~Taylor Swift accepts Chris's invitation; Lauren Conrad~wakes up beside reality star Lauren Conrad; Cheryl Tiegs~great love, Cheryl Tiegs
+Famous, and got hurt by somebody from Quahog|.|Will Ferrell~Los Angeles to punch Will Ferrell; Justin Bieber~knocks out Justin Bieber; Homer Simpson^1~drives Peter and Homer into an epic brawl; William Shatner~run over William Shatner
+Famous, and used to be president|.|Bill Clinton^2; Abraham Lincoln; George W. Bush; Ronald Reagan
+
+How old somebody turned out to be|.|61~gives his age as 61; 35~shows him at 35 as an unremarkable; 52~He is 52 but told; 46~turned 46 at a party
+Money the Griffins came into|.|$150,000~gets .150,000 thanks; $50,000~worth .50,000 to the Griffins; $10,000~win .10,000 from a bottle; $1.5 million~until .1.5 million pours in
+Money somebody owed, or was asked to pay|.|$34,000~Unable to pay a .34,000; $18 million~ran up .18 million in debt; $100 million?2~bids .100 million; $600~Potato Head that costs .600
+How many there were|.|113 messages~left 113 phone messages; 30 burgers~Thirty burgers in one sitting; 41 hot dogs~until Chris finished 41; 200,000 tickets~200,000 lottery tickets
+
+Left behind by a death|widow/After Muriel's murder/late husband|Mort; Jillian; Evelyn; Lucy Stools
+Divorced|divorce/ex-wife|Tom Tucker; Evil Monkey; Principal Shepherd; Donna~Donna divorced her first
+Almost married a Griffin|marry/marri/wedding/altar/engagement|Prince Faisal@-~Prince Faisal planned to marry; Michael Milano; Alana Fitzgerald; Rita
+Has killed somebody|kill/strangle|Mrs. Lockhart^1~She killed her husband herself; Penelope; Diane Simmons^1; Quagmire^12
+
+Birds|chicken/ostrich/macaw|Ernie@giant-chicken; Eddie the Ostrich; Gonzo the Parrot; Nicole
+Dogs|dog/greyhound/stray|Ellie; Seabreeze; Jasper; George Townsend
+Cats|cat|Pouncy; Principessa; Mittens@-; Miss Tiggywinkles
+Never alive, but somebody got attached|.|Rupert; Oscar the Bear; Heather; Eduardo?3~named it Eduardo and kept it
+
+Cannot hear, or cannot see|deaf/blind/hearing|Stella^2; Gary^3@-~deaf brother named Gary; Greased-up Deaf Guy; Kate
+Works, or worked, at the brewery|brewery|Opie; Fouad; Angela; Preston Lloyd
+Quagmire's family|Quagmire/Glenn|Ida Davis; Brenda Quagmire; Crystal Quagmire; Courtney
+Makes a living from the law|judge/lawyer/police|Joe; Nora; Judge Blackman; Brick Baker
+
+Shared the womb with a twin|twin|Tom Tucker^4; Chris^3; Meg^23; Stewie
+Was born with, or used to have, another name|.|Quagmire~born Glenn Quagglechek; Rallo~given name is Montclair; Elle Hitler~librarian named Joanna; Mr. Weed~born Jonathan Bermudagrass
+Goes to high school in Quahog|school|Neil; Connie; Ruth; Pam
+Quahog 5 News|anchor/report|Joyce Kinney^2; Diane Simmons^2; Ollie Williams; Tricia Takanawa
+
+Turned out to be a robot, or was built as one|robot|Miley Cyrus^2; Robot Brian; Lyle the Robot^4; Ted B.@-
+Singers|sing/song/band|Conway Twitty; Frank Sinatra Jr.; Anne Murray; Taylor Swift
+Nice at first, but had a secret plan|.|Alana Fitzgerald~schemes to replace her; Mahmoud~he was a terrorist using Peter; Pouncy~Her goal was to turn Meg; George Townsend~His real aim was payback
+Stewie's friends, for a while|Stewie|Hudson; Scotty Jennings; Julie; Chadley
+
+Peter and Chris did it together|.|Sold fake memorabilia~Peter and Chris start selling phony; Went to fat camp~gets him and Peter sent to fat camp; Raided hotel breakfasts~Peter and Chris sneak into hotel breakfast; Went bear hunting~takes Chris hunting
+Peter and Meg did it together|.|Skipped a college interview~skip the interview; Won at basketball~but only when Peter is shouting insults; Made her an internet star~Peter pushes Meg toward web stardom; Learned to throw a ball~Meg gives him the push that he needs
+Stewie and Chris did it together|.|Sold toy oven pizza~backyard pizzeria out of a toy oven; Raised a baby squirrel~Chris and Stewie nurse an orphaned baby squirrel; Took up vaping?1~Chris and Stewie take up vaping; Went to a lake house~lures his brother to a lake house
+Stewie and Brian did it together|.|Sold bee honey~Brian's idea to sell the honey; Sold taffy as medicine~peddle it as a miracle cure; Ran a bed-and-breakfast~open a bed-and-breakfast; Posed as chiropractors~pose as chiropractors
+
+Turned out to be worth real money|.|A coin under the carpet~rare old coin found under the carpet; A misprinted dollar~misprinted dollar worth a fortune; A toy found inside Peter~rare G.I. Joe inside Peter; A Banksy on Peter's face~Banksy painted on Peter's face
+Peter took it|.|Lois's brooch~grabs Lois's childhood brooch; Jet fuel~steals jet fuel; A Mel Gibson sequel~steals an unwanted Passion; A chief's skull~digs up a Native American chief's skull
+Stewie lost it, or had it taken|.|His tricycle^2~tosses out Stewie's tricycle; His Halloween candy^2~Stewie's Halloween candy keeps vanishing; His teddy bear~Brian accidentally sells Rupert; His monkey~gotten rid of Stewie's monkey
+The whole town made a fuss over it|.|A treasure map~placemat is a genuine treasure map; A parade trophy~turn on one another when the trophy vanishes; A brewery founder's statue~fight over his statue; A nativity scene~cancels Christmas until the culprit
+
+Voiced by Nicole Sullivan|Voiced by.*Nicole Sullivan|Muriel?4; Stacy; Joan; Amber
+Voiced by John Viener|Voiced by.*John Viener|New Brian; Derek; Fjurg; Tomik and Bellgarde
+Voiced by Danny Smith|Voiced by.*Danny Smith|Buzz Killington; The Salesman; Al Harrington; Ernie@giant-chicken
+Voiced by Alex Borstein|Voiced by.*Alex Borstein|Pearl Burton; Elle Hitler; Aunt Marguerite; Nicole
+
+Voiced by Seth MacFarlane|Voiced by.*Seth MacFarlane|Carter; Dr. Hartman; Seamus; Jake Tucker
+Voiced by Mike Henry|Voiced by.*Mike Henry|Rallo^4; Consuela; Herbert; Greased-up Deaf Guy
+Voiced by Alex Borstein|Voiced by.*Alex Borstein|Barbara; Tricia Takanawa; Loretta^4; Natalia
+From Cleveland's side of the family|Cleveland|Donna; Roberta; Broderick@-; Cookie@-~his mother Cookie
+
+TV shows the Griffins acted out|.|The Bear?3~The Bear, The Dropout; Succession~Game of Thrones, Succession; Game of Thrones~Game of Thrones, Succession; The Dropout~The Bear, The Dropout
+Movies the Griffins acted out|.|The Silence of the Lambs~The Silence of the Lambs, with; American Beauty~American Beauty, and Forrest Gump; Forrest Gump~American Beauty, and Forrest Gump; Return of the Jedi~retelling Return of the Jedi
+Fairy tales and school books, as told by Peter|.|Jack and the Beanstalk~Jack and the Beanstalk; Cinderella~roles: Cinderella; Of Mice and Men~classics.*Of Mice and Men; The Great Gatsby~classics.*Great Gatsby
+Bible stories the Griffins acted out|.|Noah's Ark~tales: Noah's Ark; Adam and Eve~tales: Noah's Ark, Adam and Eve; The Last Supper~Last Supper; The Nativity~loose account of the Nativity
+
+Plays put on in Quahog|.|Hamlet~triple bill is made up; The Odd Couple~triple bill is made up; To Kill a Mockingbird~triple bill is made up; The King and I~stages The King and I
+Love stories, as acted out by Quahog|.|Romeo and Juliet^1~Romeo and Juliet, Helen; Helen of Troy~Helen of Troy; Fatal Attraction~Fatal Attraction; Dirty Dancing~Joe's story recasts this romance
+History, as acted out by Quahog|.|The French Revolution~lead roles: the French; The Civil War~the Civil War, and World; World War II^4~Civil War, and World War II; The Oregon Trail~take the Oregon Trail
+Brian and Stewie went there by time machine|.|The Titanic~aboard the Titanic; The Renaissance~travels to the Renaissance; Warsaw in 1939~Warsaw as the Nazis; The first episode~the day of the show's first episode
+
+Sports did them in|swimming/ball/stunt/football|Horace; Stryker Foxx^2; Angela; Mr. Trampledon@-
+Fell, or something fell on them|fell/fall|Francis; Franz Gutentag; Vivienne; Loretta
+Shot|shot/fired/wound|Big Fat Paulie; Bobby Briggs~but the wound was fatal; Diane Simmons^2; Vern and Johnny
+Choked, or had a heart attack or a stroke|heart/stroke/choked|Thelma; Charles Yamamoto; Dr. Pritchfield; Mr. Weed
+
+"Hard" is missing from the title|.|Rock ___; ___ Boiled Meg; ___ Times at Adam West High?4; Breaking Out Is ___ to Do
+"Back" is missing from the title|.|___ to the Pilot; ___ to the Woods; Welcome ___, Carter; Brian Goes ___ to College
+"Not" is missing from the title|.|___ All Dogs Go to Heaven; Baby ___ on Board; Forget-Me-___; Believe It or ___, Joe's Walking on Air
+"West" is missing from the title|.|Old ___; Wild Wild ___; Adam ___ High; A Few More Ways to Die in the ___
+
+"Man" is missing from the title|.|Big ___ on Hippocampus; The Old ___ and the Big 'C'; ___-Fest Destiny; The Most Interesting ___ in the World
+"Stewie" is missing from the title|.|Tall ___; Get ___; Chap ___?1; The Talented Mr. ___
+"Brian" is missing from the title|.|___ & Stewie; ___'s Play; ___'s a Bad Father; The Former Life of ___
+"Griffin" is missing from the title|.|___ Winter Games; The ___ Family History; Mr. ___ Goes to Washington; Encyclopedia ___
+
+Played by a Griffin in the Star Wars specials|.|Luke Skywalker~Chris as Luke; Han Solo^4~Peter as Han Solo; Princess Leia~Lois is Princess Leia; Chewbacca~Brian as Chewbacca
+Played by a neighbor in the Star Wars specials|.|Boba Fett~Ernie plays Boba Fett; Obi-Wan Kenobi~Herbert: He is Obi-Wan; C-3PO~Quagmire supplies the voice; The Emperor~Carter plays the Emperor
+Star Trek crew|Trek/Kirk/Enterprise/crew|Captain Kirk; Picard; Spock; Ensign Ricky
+Somebody Peter has been, for a while or in a story|.|Lando Griffin^2@-~cool new student Lando Griffin; Maverick~hotshot pilot Maverick; Mac Bookpro; Griffin Peterson~he was once Griffin Peterson
+
+A regular's brother|brother|Lacrosse@-; Broderick@-; Tim@-; Gary@-
+A regular's husband or wife|husband/wife/remarried|Rachel@-~remarried in New Orleans, to Rachel; Juan?4@-~husband named Juan; Wendell~husband named Wendell; Jeffrey~marrying Jeffrey
+A regular's mother|mother/parents|Irene@-~mother, Irene; Thelma; Biscuit@-; Cookie@-~his mother Cookie
+A regular's son|son|Rodrigo@-; Woody@-~a son named Woody; Nugget; Dylan
+
+Stewie could not stand them|Stewie|Brad; Victor@-~Victor, Stewie's rival; Tyler@-; Doug?4
+Stewie fell for them|Stewie|Olivia Fuller; Janet from Daycare; LaDawn; Susie^1
+Has something of Stewie in them|Stewie|Bertram^1; Boston Stewie; Evil Stewie^1; Stu@-~his adult self, Stu
+Stewie's friends, for a while|Stewie|Hudson; Chadley; Scotty Jennings; Lyle the Robot
+
+Peter has fought them, or tried to|fight/fought/brawl/beat/match|Ernie@giant-chicken; Mr. Washee Washee; Kyle; Liam Neeson~he could beat this action star
+Peter's best friend for a while|Peter|Stryker Foxx; Mahmoud; James Woods; Billy Finn
+Peter was with them, in one story or another|Peter|Gretchen Mercer; Scott; Jennifer Love Hewitt; Molly Ringwald
+Peter's family|Peter|Karen^1; Chip Griffin; Mickey; Thelma
+
+Lois went out with them once|Lois|Ross Fishman; Gene Simmons; Jerome; Naomi and Dale~Naomi shared a room with Lois
+Lois has had it in for them|Lois/She|Dottie; Deirdre Jackson; Stephanie the Bully; Connie~Lois got her expelled
+Lois's family|Lois|Babs; Jacqueline@-; Carol; Patrick
+Made Lois jealous|.|Heather@-~treated her so well that Lois; Kimi~made Lois so jealous; Tatum^3~Lois was sick with envy; Bonnie~photo that will out-like Bonnie
+
+In Quagmire's family|Quagmire/Glenn/mother to|Ida Davis; Crystal Quagmire; Brenda Quagmire; Courtney?2
+Quagmire fell in love with them|Quagmire|Cheryl Tiegs~He lost Cheryl Tiegs; Joan; Sonja; Sujin
+Quagmire's cats|cat|Principessa; James@-~His cat James; Buttercup@-; A whole cafe's worth~take all the cats home
+Belongs to Quagmire|Quagmire|Biplane; A trap for a couch~couch is a trap; An emergency DNA kit~DNA kit that Quagmire keeps; A ventriloquist's dummy~his old ventriloquist act
+
+Cleveland has had this job|.|Auctioneer~fast-talking auctioneer; Mail carrier~found steadier work delivering mail; Therapist~Cleveland becomes a therapist; Deli owner~His deli was wiped out
+It knocked out Cleveland's bathtub|bathtub/tub|A tank~Peter's tank blows open; A missile~sets off a missile; A stolen giraffe~giraffe that Peter stole; Brian, out a window~Peter throws Brian out a window
+Married Cleveland, or went out with him|Cleveland|Loretta; Donna; Bernice?4; Carolyn
+In Cleveland's family|Cleveland/Rallo|Broderick@-; Rallo; Roberta; Cookie@-~his mother Cookie
+
+You would find it at Joe's|.|A home theater~home theater with its own; A room of clues~whole room at home filled with clues; The street's only paid cable~only person on Spooner Street who pays; A pool called Joehio?3~annexes Joe's pool
+You would find it at Carter's|.|A Rancor in a pit~Rancor in a pit; A vault with an odd question~His vault has; A greyhound track star~prize greyhound; A copy of a childhood pond~copy of the pond
+You would find it at the Griffins'|.|A panic room~Trapped in the panic room; A tunnel to the Clam~digs a tunnel to the Clam; A friendly closet monkey~Evil Monkey in his closet; An attic man cave~claims the attic
+Mayor West's business|.|A life raft in his stomach~a life raft, and a magazine; A gold cereal frog~gold cereal frog; A hunt for a water thief~stealing his water; Graves sealed with cement~graves sealed
+
+Meg fell for him|.|Eli~falls in love with a local boy named Eli; Kent~Kent, the boy she adores; Seymour~charming crook, Seymour; Tom Brady~Tom Brady hires Meg
+Chris fell for her, or she fell for him|.|Mrs. Lockhart~Chris has a crush on new teacher Mrs; Lindsey~Chris dates Lindsey; Isabella~girlfriend Isabella; Ana~named Ana takes a liking to Chris
+Brian fell for her|.|Jess~Brian falls for Jess; Carmen~food vendor Carmen; Ellie~show dog named Ellie; Rita~older woman, Rita
+Stewie fell for her|.|Janet~girl named Janet; Liddane?3~babysitter Liddane; Olivia~child star Olivia; Penelope~Stewie meets Penelope
+
+The guys went there together|.|South Korea~soap opera in South Korea; Fire Island~proves to be Fire Island; New Orleans^3~take off for New Orleans; San Francisco^2~San Francisco put the guys
+Stewie and Brian went there|.|India~drags Stewie to India; Garbage Island~travel to Garbage Island; Russia~Stewie, and Meg to Russia; China~Stewie drags Brian there
+The whole family ended up there|.|Italy~On vacation in Italy; Amish country~strands the Griffins in Amish; Oregon~plan to drive to Oregon; Springfield~land in Springfield
+Lois went, and left Peter at home|.|Paris^2~trip to Paris; The tropics~run off to the tropics; Washington^3~class trip to Washington; A cruise~Lois goes on a cruise without
+
+Peter opened it|.|A bar in the basement~opens a bar in his basement; A raunchy TV station~his own raunchy TV station; A food truck~launches a food truck; A detective agency~open a detective agency
+Brian and Stewie ran it|.|A canceled coffee shop~inherit a coffee shop; An edgier kids' band~edgier kids' band; An improv duo~flailing improv duo; An Italian restaurant~open an Italian restaurant
+Lois ran it|.|A cookie shop^1~open a cookie shop; A bootleg latte business^4~start a bootleg business; A local theater~takes over the local theater; A walking group~Lois's walking group
+Meg or Chris ran it|.|A toy oven pizzeria?2~pizzeria out of a toy oven; A tear-powered bakery~tears make amazing cookies; Videos of sitting on food~videos of him sitting on food; A shady video business~shady video business
+
+It happened to Peter|.|Lost his fingers~blows off Peter's fingers; Went blind?2~goes blind, yet; Got a high voice~ends up with a high voice; Hair turned white~hair turns white
+It happened to Joe|.|Got a leg transplant~leg transplant gets Joe; Was paralyzed from the neck down~paralyzed from the neck down; Became a party animal~sleepwalking party animal; Got a glass eye~has a glass eye because
+It happened to Brian|.|Lost his teeth~costs Brian his teeth; Broke his leg?1~Laid up with a broken leg, Brian; Woke up with a Cuban accent~Cuban accent; Found out he had a brain tumor~find a brain tumor
+It happened to Stewie|.|Got scoliosis~diagnosed with scoliosis; Got a concussion~Stewie through a concussion; Caught cooties~fatal case of cooties; Had to live in a bubble~in a sterile bubble
+
+Peter went through a phase as one|.|Redneck~Peter turns redneck; Pirate~become a pirate; Feminist~sensitive feminist; Millennial~full-blown millennial
+Brian went through a phase as one|.|Republican~gung-ho Republican; Runner~throws himself into running; Right-wing hero~unwilling right-wing hero; Sought-after singer~sought-after singer
+Stewie went through a phase as one|.|Muscle-bound bully^1~muscle-bound bully; Hardened convict~hardened convict; Ordinary baby~ordinary baby; English lord~grand English manor
+Meg went through a phase as one|.|Basketball star~becomes a basketball star; Terrific homemaker~terrific homemaker; Olympic biathlete~Olympic biathlete; Roller derby player~roller derby team
+
+An animal Peter got attached to|.|A pirate's parrot~pet parrot inspires; A dolphin~Billy, a dolphin; Birds in his beard~rare birds nest; Hitler's old macaw~ancient macaw
+A creature Stewie got involved with|.|An evil turtle~turtle named Sheldon; A hive of bees~Stewie keeps bees; Water bears~tribe of water bears; A toy panda~new toy panda
+An animal Brian had trouble with|.|A skunk~sprayed by a skunk; A shelter kitten?4~kills a shelter kitten; A dog in the road~runs over a dog; A champion greyhound~champion greyhound
+An animal Quagmire had to deal with|cat/kittens/feline|Principessa; Buttercup's kittens@-~kittens made Quagmire; A whole cafe of cats^3~opens a cat cafe; A singing army of cats^3~feline army
+
+It went into Peter|.|A rare G.I. Joe~G.I. Joe inside Peter; Unlimited burgers~unlimited burgers; A whole Thanksgiving turkey~eats the turkey; Kerosene~homemade version with kerosene
+It went into Stewie|.|Too much Communion wine~Communion wine; A grape~choking on a grape; Steroids~injected with steroids; Too much cough medicine~hooked on the cough medicine
+It went into Brian|.|Magic mushrooms~magic mushrooms; ADHD pills^2~pills for ADHD; Tainted Play-Doh~tainted Play-Doh; Chocolate cake?1~chocolate cake caught
+They sold it to the public|.|Saltwater taffy~saltwater taffy; Honey~sell the honey; Cookies made with tears~tears make amazing cookies; Bootleg lattes~start a bootleg business
+
+Peter founded it, or made it|.|Petoria~founds Petoria; New Quahog~founds New Quahog; The church of Fonzie~church devoted to Fonzie; A chick flick~chick flick of his own
+Stewie built it|.|A shrink ray~builds a shrink ray; A weather machine~builds a weather machine; A better best friend~builds himself a robot; A machine to enter his dreams~builds a machine that sends Brian
+Brian wrote it|.|A novel that sold no copies~book sells no copies; A script that became a sitcom~Brian's serious script; A hit play~his hit play; A kind article about Meg~kind magazine article
+Lois made it|.|A steamy old movie?1~once made an adult film; A folk duo^1~revive their folk duo; A comedy act~hit stand-up comic; A staging of The King and I~stages The King and I
+
+Moved in with the Griffins|.|Principal Shepherd~Movin' In .Principal Shepherd; Kevin James~star Kevin James; Billy Finn; Dylan~Dylan, who is dropped off
+Moved in down the street|.|Joe~new neighbor Joe; Rob Gronkowski~Rob Gronkowski moves in; Chevy Chase~neighbors Chevy Chase; Brick Baker~neighbor is Brick
+Had a Griffin move in with them|.|Consuela~live with Consuela; Herbert~live with Herbert; Rush Limbaugh~moves in with his new idol; Jillian~moves in with Jillian
+Took a Griffin's place for a while|.|Vinny^1~greyhound named Vinny; New Brian^1~called New Brian; James Woods~takes over his house; A hologram~hologram of his best self
+
+Has been Peter's boss|.|Angela~his boss Angela; Preston Lloyd~his boss, Preston; Bert and Sheila~bosses Bert and Sheila; Mr. Weed
+Worked beside Peter at the brewery|brewery|Opie; Fouad; Stella; Cleveland?3~outshines Peter at the brewery
+In the business of making people better|psychiatrist/psychologist/paramedic/doctor|Dr. Hartman; Dr. Kaplan; Dr. Pritchfield; Stryker Foxx
+In the business of teaching|teacher|Mr. Berler; Miss Emily; Lucy Stools; Mrs. Lockhart
+
+What Peter did|.|Kidnapped the Pope~kidnaps the Pope; Burned down a pharmacy~burning it down for the insurance; Blew up a hospital wing~blown up a children's hospital; Got rich growing meth~meth pays better than crops
+What Lois did|.|Stole the Christmas presents~steals the presents; Kidnapped the witnesses~kidnaps the witnesses; Went on a shoplifting spree~hooked on shoplifting; Robbed a coffee shop^3~rob the coffee shop
+What Meg did|.|Hid a convict~hides her escaped convict; Stole from the elderly~stealing from the residents; Drove a getaway car~driving his getaway car; Ran over William Shatner~run over William Shatner
+What Brian did|.|Took the mayor hostage~takes the mayor hostage; Hit a nativity scene~plows into Mayor West's nativity; Got busted for possession~Busted for possession; Helped fake a movie?1~never intend to make
+
+Peter on the air|.|A children's program~children's program of his own; A talk show for men~talk show for men; Made-up news~makes up the news; An angry news segment~hit news segment
+Stewie on the air|.|A peanut butter commercial~peanut butter commercial; A crude morning zoo~crude morning zoo; A part as Karina~girl named Karina to land; Field reports for Channel 5~reporting on location
+Lois on the air|.|Fox News~Hired by Fox News; A slip on live TV~slips on live TV; A basement folk act^1~revive their folk duo; An exposed old film~Joyce broadcasts it
+Meg on the air|.|Refrigerator Meg~Refrigerator Meg; A dating show~chicken suit on a dating show; A daytime talk show~daytime talk show; A live kiss with Neil~broadcasts their pity kiss
+
+Peter's day in sports|.|Joining the Patriots~signs him to the Patriots; Jousting~dream of jousting; Wrestling his sister~meets her in the ring; A ceremonial first pitch?2~with the first pitch
+Chris's day in sports|.|Pitching for real~gifted pitcher; Speed walking~brilliant speed walker; Winning an eating contest~victory in an eating contest; Working at a golf course~golf course job
+Stewie's day in sports|.|Olympic gymnastics~Olympic gymnastics; A ski race~loses a ski race; Swim class~Outshone in swim class; A tennis tournament~tennis club tournament
+Lois's day in sports|.|Boxing^1~natural, since she pictures; Bowling with the guys~sick Peter at bowling; Martial arts~learns martial arts; A Red Sox fantasy camp^1~Red Sox fantasy camp
+
+Peter has been at the wheel of it|.|A tank~car money on a tank; A forklift~driving a forklift; A pickup truck~buys a pickup; A fishing boat~buys a boat, becomes
+Stewie has been at the wheel of it|.|A tiny Range Rover~kid-size Range Rover; A tricycle~out Stewie's tricycle; A big wheel~Stewie's big wheel; A stolen car in Aspen~flees in a stolen car
+Brian has been at the wheel of it|.|A Prius~wrecks his Prius; A loaner Hummer~loaner Hummer; A cab~becomes a cab driver; A boat he won?1~Brian wins a boat
+Somebody else gets around in it|.|A Cadillac Escalade~drives a Cadillac Escalade; A purple motorcycle~purple motorcycle; High-wheeled bicycles~high-wheeled bicycles; A van full of Froot Loops~crushed Froot Loops
+
+Famous, and got mixed up with Peter|.|Vladimir Putin~writes to Vladimir Putin; Ryan Reynolds~visiting star Ryan Reynolds; Brad Pitt~Peter protests when Brad Pitt; O.J. Simpson~golf with O.J. Simpson
+Famous, and got mixed up with Meg|.|Luke Perry^1~actor Luke Perry; Tom Brady^1~Tom Brady hires Meg; Donald Trump^1~crosses a line with Meg; William Shatner~run over William Shatner
+Famous, and got mixed up with Brian|.|Bill Maher~Bill Maher takes him apart; Rush Limbaugh~heckle Rush Limbaugh; George R. R. Martin~pitch George R. R. Martin; Mark Twain?4~Brian brings Mark Twain
+Famous, and got mixed up with Stewie|.|Will Ferrell~punch Will Ferrell; Miley Cyrus~Stewie befriends Miley Cyrus; A tiny Tom Cruise~miniature Tom Cruise; Taylor Swift~Stewie grills Taylor Swift
+
+Quagmire, on the side|.|Gigolo~working as a gigolo; Korean soap star~acted in a soap opera; Ventriloquist~old ventriloquist act; Folk singer^4~hit folk duo
+Cleveland, on the side|.|Santa at the festival^4~job of Santa; Calendar model~saucy calendar; Therapist~becomes a therapist; Cuban baseball player~Cuban baseball defector
+Joe, on the side|.|Children's author~Joe publish a children's; Extreme sports show-off~extreme sports show-off; Camp dance teacher~camp dance instructor; Decathlon athlete~enters him in a decathlon
+Peter, on the side|.|Movie star~teach him about life as a big man; Talent agent~Tom Tucker's agent; DJ~try being a DJ; Private eye~private eye Mac Bookpro
+
+Swansons, by blood or by marriage|Joe/Bonnie/Swanson|Bud; Kevin; Susie; Denise@-~sister Denise
+Goldmans, by blood or by marriage|Mort/Neil|Muriel; Neil; Rachel@-~remarried in New Orleans, to Rachel; Jennifer Love Hewitt?4~His niece is actor Jennifer
+On Lois's side of the family|Lois|Babs; Carol; Patrick; Aunt Marguerite
+On Peter's side of the family|Peter|Karen; Mickey; Chip Griffin; Nate Griffin^3
+
+A secret Peter had|.|Born in Mexico~he was born in Mexico; A wife before Lois~had a wife before Lois; A hidden credit card~secret credit card; Meals at Bonnie's house?2~sneaks off to enjoy Bonnie's
+A secret Lois had|.|An adult film~once made an adult film; Jewish roots^4~Lois has Jewish roots; A brother in an institution^4~secret brother her parents hid; A husband who was not Peter~passes Quagmire off as her husband
+A secret Quagmire had|.|No hair under there~living as a bald man; A soap opera past~once acted in a soap opera; Dating Elle Hitler~secret girlfriend is Elle; Working as a gigolo~working as a gigolo
+A secret Carter had|.|A cure for cancer~hiding a cure for cancer; An affair with the nanny~had an affair with the woman; Toxic chemicals in the beer~toxic chemicals; A sunny side for an orphan~being a loving father
+
+Stewie played the part|.|Darth Vader~pint-size Stewie as Darth; Hannibal Lecter~Stewie as Hannibal; Elton John~Stewie as Elton; Sherlock Holmes~Stewie plays Sherlock
+Peter played the part|.|A Top Gun hotshot~hotshot pilot Maverick; Jim Morrison~Peter as Jim Morrison; A hefty James Bond~hefty James Bond; An Old West outlaw~outlaw Peter hunts
+Quagmire played the part|.|A fading tennis star~fading tennis star; A castaway?2~Quagmire is a castaway; The inventor of aerobics~inventor of aerobics; A painful variety host~painful 1960s variety show
+Lois played the part|.|Princess Leia~Lois as Leia; A big-city pie executive~pie executive Lois; A thieving schoolteacher~schoolteacher, Lois; A glamorous client~glamorous Lois to find
+
+"Road" is missing from the title|.|___ to Rhode Island; ___ to Europe; ___ to Germany; ___ to India
+"High" is missing from the title|.|___ School English; Adam West ___; Fast Times at Buddy Cianci Jr. ___; ___ School History
+"Quahog" is missing from the title|.|Hell Comes to ___; April in ___; Big Trouble in Little ___; Candy, ___ Marshmallow?4
+"White" is missing from the title|.|The Thin ___ Line; Single ___ Dad; ___ Meg Can't Jump; Gift of the ___ Guy
+
+"World" is missing from the title|.|Twain's ___?4; Old ___ Harm; The Kiss Seen Around the ___; The Most Interesting Man in the ___
+"Goes" is missing from the title|.|Mr. Griffin ___ to Washington; Brian ___ Back to College; Stewie ___ for a Drive; Meg ___ to College
+"Take" is missing from the title|.|I ___ Thee Quagmire; ___ My Wife; ___ a Letter; ___ This Job and Love It
+"Two" is missing from the title|.|One If by Clam, ___ If by Sea; Peter's ___ Dads; The Man with ___ Brians; Tiegs for ___
+
+Meg's love life|Meg in love episodes|Amish Guy; Hard Boiled Meg; Friends Without Benefits; Meg's Wedding
+Chris's love life|Chris in love episodes|Baby Got Black; Encyclopedia Griffin; Dearly Deported; Extra Large Medium
+Brian's love life|Brian falls in love|Road to India; The Blind Side; We Love You, Conrad; Bri-Da
+Stewie's love life|Stewie in love|Dammit Janet; Martian Meg?1; The Marrying Kind; Take a Letter
+
+Meg gets a job|Meg gets a job|This Little Piggy; Lifeguard Meg; Save the Clam; Hell Comes to Quahog^4
+Lois gets a job|Lois gets a job|Take a Letter; Fox-y Lady; Baby, You Knock Me Out; Peter Problems?4
+Brian gets a job|Brian gets a job|Deep Throats; Brian the Closer; The Finer Strings; Mother Tucker
+Peter gets a job|Peter gets a job|Trump Guy; Drunk with Power; A Fish Out of Water; How the Griffin Stole Christmas
+
+Somebody should not be driving|Trouble behind the wheel|Boy's Best Friend; Girl, Internetted; I Never Met the Dead Man; Stewie B. Goode
+A lot of it happens in the air|Up in the air|Airport '07; Space Cadet; Death Has a Shadow; Turban Cowboy
+A lot of it happens at sea|Lost at sea|Lawyer Guy; Perfect Castaway?4; Stewie Kills Lois; Row v. Wade
+Somebody leaves the country|Out of the country|Road to Germany; La Famiglia Guy; Scammed Yankees; Candy, Quahog Marshmallow
+
+A Peter and Meg story|Peter and Meg|Meg Stinks!; White Meg Can't Jump; Trump Guy; Pitch Imperfect
+A Peter and Chris story|Peter and Chris|Killer Queen; Girlfriend, Eh?; Fore, Father; Carny Knowledge
+A Stewie and Chris story|Stewie and Chris|The Talented Mr. Stewie; Boys & Squirrels; Secondhand Spoke; Dog is My Co-Pilot?4
+Brian and Stewie at war|Brian versus Stewie|Patriot Games; The Bird Reich?2; PeTerminator; Dog Bites Bear
+
+Halloween episodes|Halloween episodes|Halloween on Spooner Street; Happy Holo-ween; Peter, Peter, Pumpkin Cheater; A Little Fright Music^2
+Music episodes|Music episodes|Yacht Rocky^3; Wasted Talent; Into Harmony's Way; The Finer Strings
+Vacation episodes|Vacation episodes|Boopa-dee Bappa-dee; Into Fat Air; Cabin Pressure; Old World Harm
+Religion episodes|Religion episodes|Holy Crap; Family Goy; Livin' on a Prayer?2; Faith No More
+
+A ghost or the Grim Reaper turns up|Ghosts and Death|Death Lives; 80's Guy; Petergeist; Don't Be a Dickens at Christmas
+Some of it never really happened|None of it was real|April in Quahog; Rich Old Stewie; Da Boom; Cabin Pressure
+The show knows it is a show|The show knows it is a show|Inside Family Guy; You Can't Handle the Booth!; Cutawayland; Disney's The Reboot?4
+Somebody might be a killer|Murder mysteries|And Then There Were Fewer; V Is for Mystery; Killer Queen; 12 and a Half Angry Men
+
+Somebody needs a surgeon|Under the knife|Believe It or Not, Joe's Walking on Air; American Gigg-olo; Unzipped Code; Get Stewie?2
+Somebody grows, or shrinks|Bigger and smaller|Emission Impossible; Family Guy Viewer Mail #1; Big Trouble in Little Quahog; Boys & Squirrels
+Somebody is under the weather|Hospital and sick day episodes|Herpe the Love Sore; Cootie & The Blowhard; Fecal Matters; Hot Shots
+Somebody gets a whole new look|Makeover episodes|HTTPete; Short Cuts; Don't Make Me Over; Hefty Shades of Gray
+
+Trouble for the Goldmans|The Goldmans|Burning Down the Bayit; Once Bitten; Road to Germany; The Unkindest Cut^2
+Ida is in this one|The Ida list|Quagmire's Dad; Bri-Da; Hot Pocket-Dial; Trans-Fat
+Carter is in the middle of it|The Carter list|Fresh Heir; Grumpy Old Man; Business Guy; Adoptation
+A Mayor West is in the middle of it|The best of Mayor West|Wild Wild West; First Blood; Old West; Underage Peter
+
+The chicken is back|Peter versus the chicken|Internal Affairs; Follow the Money; Fecal Matters; The Chicken or the Meg
+Peter loses his job|Peter gets fired|Trading Places; Three Directors; The Birthday Bootlegger; Peter Problems
+Fathers, sons, and hard feelings|Fathers and sons|Holy Crap; A House Full of Peters; Fat Gun; Papa Has a Rollin' Son
+Brian takes a stand|Brian has a cause|420; Cat Fight?1; Dog Gone; Row v. Wade
 `;
 // Every fact in the data files as { name, text, ep }, so a card can show why it belongs. The site passes what it has already read; the check script reads the files.
 const puzzleFacts = ({ characters, spots, gags, cutaways, notes, lore, episodes, summaries, references, guides, canon }) => {
