@@ -41,5 +41,8 @@ for (const s of K.seasons) {
   if (!u.finals.length) fail(`season ${s}: no final`); u.finals.forEach((f, i) => quiz(`season ${s}, final ${i + 1}`, f, K.FINAL, e => e?.s === s)); asked += all.length;
   if (process.argv.includes('--list')) console.log(`Season ${s}: ${u.eps.length} episodes, ${u.lessons.length} lessons, checks ${u.lessons.map(l => l.checks.length).join(' ')}, finals ${u.finals.length}`);
 }
+// a lesson with nothing right is not done, and a season needs every lesson and a passed final
+{ const s = K.seasons[0], u = K.plan(s), full = n => Object.fromEntries(u.lessons.map(l => [l.id, n])), was = (l, x) => K.finished({ l, x: x == null ? {} : { [s]: x } }, s);
+  if (!was(full(1), K.PASS)) fail('a finished season does not count'); if (was({ ...full(5), [u.lessons[0].id]: 0 }, 20)) fail('a lesson with nothing right counts as done'); if (was(full(5), K.PASS - 1)) fail('a failed final counts'); if (was(full(5))) fail('a season without its final counts'); if (was({}, 20)) fail('a season without lessons counts'); if (D.gradeOf(K.PASS / K.FINAL * 100) !== 'D') fail('passing is not a D'); }
 for (const [n, g] of [[100, 'A+'], [95, 'A'], [80, 'B'], [75, 'C'], [60, 'D'], [55, 'F']]) if (D.gradeOf(n) !== g) fail('grade for', n);
 console.log(bad ? `${bad} problems` : `${K.seasons.length} seasons, ${lessons} lessons, ${cards} picture cards (${exact} of the exact moment), ${asked} questions, none repeated inside a season`); process.exit(bad ? 1 : 0);
