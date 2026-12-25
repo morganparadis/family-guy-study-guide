@@ -2049,6 +2049,7 @@ const NOTES_RAW = String.raw`
 5|2|L|Small facts|The Griffins hope for a crash|The family goes to the Quahog air show expecting an accident, and Peter is bored when a pilot lands safely.
 5|2|L|Behind the scenes|Lucasfilm checks every Star Wars joke|The Darth Vader scene was sent to Lucasfilm for its approval, as the show does with all of its "Star Wars" material.
 5|2|L|Hidden details|Tom goes further than the film|Tom spanks Peter after the ice cream standoff, though no spanking happens in "Kramer vs. Kramer." One does occur in its 1995 Indian remake.
+5|2|L|Banned, cut, and changed|Peter objects with a movie|In a longer DVD scene, Peter tells Tom Tucker that he and Thelma are like the couple in "Harold and Maude" and asks what her grandchildren would think.
 5|3|R|People|Jennifer Love Hewitt|The show exaggerates the actor's figure when she is seen on "Ghost Whisperer."
 5|3|R|Places|United Skates of America|The rink where Peter forgets Meg shares its name with a real chain that has a location in Rumford, Rhode Island.
 5|3|R|TV|The Dukes of Hazzard|The show's orange car, the General Lee, is parked for sale on the dealership's lot.
@@ -2529,6 +2530,7 @@ const NOTES_RAW = String.raw`
 5|15|L|Behind the scenes|Brian Iles directs his first episode|This was Brian Iles's first Family Guy episode as director. Cherry Chevapravatdumrong wrote it and shared executive story editor duties with Patrick Meighan.
 5|15|L|Behind the scenes|Boys Do Cry on DVD|The episode reached US stores in a three-disc set on October 21, 2008, along with commentaries, deleted scenes, and a look at animating "100th Episode Special."
 5|15|L|Behind the scenes|Guest voices in Boys Do Cry|Drew Barrymore, Bill Engvall, and Gilbert Gottfried guest star. Alex Breckenridge, Ralph Garman, Lori Alan, Chris Cox, and Adam West are among the recurring voices.
+5|15|L|Small facts|Jillian brings bad news|While the Griffins hide out in Texas, Jillian tells Brian that Quahog has called off its hunt for Stewie. That leaves the family free to go home.
 5|16|R|Movies|Wilhelm scream|The famous stock sound effect plays when Peter and the Giant Chicken smash into a plane and the pilot cries out.
 5|16|R|Movies|Rocky|Chris fires Rocky Balboa from a meat plant for punching the sides of beef, as the boxer does in training.
 5|16|R|Books & stage|Swan Lake|The Griffins see the ballet at the Quahog Opera House, where Stewie tells Meg how the dancers stay thin.
@@ -4862,6 +4864,7 @@ const NOTES_RAW = String.raw`
 11|2|L|Behind the scenes|Homer had a stand-in before this|Homer had been on Family Guy before, in "The Juice Is Loose" and "Movin' Out (Brian's Song)." Impressionist Jeff Bergman voiced him both times.
 11|2|L|Deaths and returns|One of Michael Clarke Duncan's last roles|Michael Clarke Duncan recorded a brief cutaway part in May 2012 and died that September, before the episode aired. He had earlier voiced a stork in Stewie Griffin: The Untold Story.
 11|2|L|Behind the scenes|More stars as themselves|Jon Hamm and Dick Wolf play cartoon versions of themselves, while Billy Gardell repeats his Mike & Molly role as Mike Biggs.
+11|2|L|Banned, cut, and changed|Mr. TV Ruiner|Bruce is still mad about what Peter did to television when he cuts his hair in the uncensored version. He calls him "Mr. TV Ruiner."
 11|3|R|Music|Who Let the Dogs Out|Brian and Carter discuss this Baha Men novelty hit while spending time together.
 11|3|L|Behind the scenes|Baseball pushed it back|The episode was scheduled for October 21, 2012. A rainout moved Game 6 of the National League Championship Series into that slot, and Fox's animated shows were bumped.
 11|3|L|Contradictions and retcons|Brian misdates the Baha Men|Brian says that "Who Let the Dogs Out" came out in 1999, but it was released in 2000.
@@ -5435,6 +5438,13 @@ const NOTES_RAW = String.raw`
 8|0|L|Behind the scenes|Kinder reviews than expected|The Associated Press reviewer laughed in spite of the subject, and a critic at Salon praised the show for taking it on.
 9|1|L|Behind the scenes|An Emmy nomination for the score|Walter Murphy's music for the murder mystery was nominated for a 2011 Primetime Emmy for dramatic scoring.
 9|1|L|Behind the scenes|Best of its season, said one list|A 2019 Screen Rant article that named the best episode of each season gave the season 9 spot to this one.
+9|1|L|Banned, cut, and changed|Tom's Freddy is still a newsman|The DVD shows Tom Tucker trying out as Freddy Krueger. He has the costume, but he keeps his anchorman voice and says the character's last name wrong.
+9|1|L|Banned, cut, and changed|What the guests smell like|On the DVD, Brian sniffs his way along the bedroom doors. Seamus and Quagmire both smell of wood, Joe shares a scent with Consuela, and Carl smells of Cheetos.
+9|1|L|Banned, cut, and changed|Seamus and the acorns|Dr. Hartman jumps out at Seamus with a knife as a joke in a DVD scene. Seamus is so scared that splinters fall out of his pants, and he says that they are acorns.
+9|1|L|Banned, cut, and changed|Two characters, one voice|Hiding in the dark on the DVD, Dr. Hartman and Seamus agree that they sound too much alike. Seth MacFarlane voices both of them.
+9|1|L|Banned, cut, and changed|Peter names the search parties|A longer DVD scene has Peter call out team names. Quagmire leads the Bushmen and Seamus has the Pirates. Carl and Mayor West are both given the Tigers.
+9|1|L|Banned, cut, and changed|Small talk before the murders|In a DVD scene, Herbert and Seamus pass the time at the mansion by talking about "NCIS" and Jay Leno.
+9|1|L|Banned, cut, and changed|Carl casts a race car movie|Jillian, Joe, and Lois feed Carl ideas during the storm on the DVD. When he gets to Tom Cruise in a race car, it turns out that he is picturing his own bed sheets.
 9|2|L|Behind the scenes|Politics reviewed from both sides|Entertainment Weekly thought that the jokes were fairly balanced. A writer at the conservative National Review was uneasy about the whole team-up.
 9|3|L|Behind the scenes|The real Lipnicki took it well|Jonathan Lipnicki said afterward that the joke about growing up was all in fun.
 9|4|L|Behind the scenes|A sports channel played the wrong clip|SportsNet New York used audio from this episode in a Mets broadcast on April 1, 2011. The channel later said that one employee had made a very bad call.
@@ -13779,6 +13789,7 @@ const NOTES_RAW = String.raw`
 15|8|L|Callbacks across seasons|The teacher has a record|Stewie is an odd choice for a driving coach. In "Stewie Goes for a Drive," he took Brian's car, hit a streetlight, and ran away from home.
 15|8|L|Hidden details|A cast of one|Stewie plays every person in the scary driving film that he makes for Brian.
 15|8|L|Deaths and returns|Shown weeks before Carrie Fisher died|Carrie Fisher's boss, Angela, was back on the air on December 4, 2016. The actress died that same month, on December 27.
+15|8|L|Banned, cut, and changed|Carter's terrible punishment|On the DVD, the law makes Carter sell his company after Tricia's story, and he earns a fortune. Chris points out that he is also stuck with the flashy car she had him buy.
 17|8|R|TV|How I Met Your Mother|The sitcom's whole title is hidden among the surnames in Pip's ridiculous full name.
 17|8|R|TV|Game of Thrones|Pip's string of surnames includes Lannister, the family of Cersei on this fantasy series.
 17|8|R|Movies|The Sound of Music|Von Trapp, the name of this musical's singing family, is one of Pip's many surnames.
@@ -14169,6 +14180,8 @@ const NOTES_RAW = String.raw`
 12|13|L|Small facts|God tries to deny it|God first claims that He has nothing to do with football scores. Peter keeps pressing until He admits to following the games a little.
 12|13|L|Small facts|Peter roughs up God|Peter celebrates the Patriots deal by giving God a noogie.
 12|13|L|Small facts|Brian is still not a believer|The guys come home from Heaven with quite a story, and Brian remains an atheist anyway.
+12|13|L|Small facts|Jesus borrows forty dollars|Jesus gets $40 from Carrie Underwood so that he can buy a Toby Keith hat.
+12|13|L|Places and things|Heaven looks like a vacation|When Death brings the guys to see God, Heaven turns out to look like a beach resort.
 13|15|L|Small facts|What sent Brian to the vet|Brian's illness turns out to be the result of his drinking, and the cure is a medicine he has no intention of taking.
 13|15|L|Small facts|Peter tries tricks, then muscle|Peter attempts to fool Brian into taking his medicine. When that fails he tries to force it on him, and he gets bitten.
 13|15|L|Small facts|A prank too far for the new Brian|A drunk Peter wants to pee in Meg's bed, and the retrained Brian is horrified. That is when Peter starts to miss his old friend.
@@ -14295,6 +14308,7 @@ const NOTES_RAW = String.raw`
 9|3|L|Small facts|Peter cannot keep a secret|Peter's blackmail works perfectly until he blurts out the affair with both Barbara and Lois in the room.
 9|3|L|Small facts|Roommates, not newlyweds|Barbara's forgiveness has limits. Carter may move back in, but she will not marry him again.
 9|3|L|Hidden details|A genie has to wait|Peter comes across a magic lamp in the last moments, but the credits talk him into saving it for another week.
+9|3|L|Banned, cut, and changed|Carter calls the owlery|A seagull will not stop laughing at Peter's jokes in a DVD scene. Carter picks up a phone and has his owls released, and they carry the gull away.
 11|13|L|Small facts|A bad party leads to Anne Murray|Stewie discovers Anne Murray by accident. He is cranky after an awful birthday party, and Lois turns on some music in the car.
 11|13|L|Small facts|Both critics are told they are right|Brian and Stewie travel to Canada to settle an argument over "Snowbird," and Anne Murray politely accepts both of their theories.
 11|13|L|Small facts|Brian sticks up for the singer|Stewie calls Anne Murray a fraud for not writing her own hit. Brian tries to explain that this is normal in the music business.
@@ -14347,6 +14361,7 @@ const NOTES_RAW = String.raw`
 8|8|L|Small facts|Brian hides the evidence first|Brian's crusade for dogs begins badly. He tries to get rid of the body of the one he hit before guilt makes him confess.
 8|8|L|Small facts|A confession nobody wants|Brian expects outrage when he admits to killing a dog. The shrugs he gets are what turn him into an activist.
 8|8|L|Small facts|Stewie stages a death to be kind|Stewie does a rare sweet thing for Brian. He fakes the dog's death so that Brian can see how much the family would miss him.
+8|8|L|Banned, cut, and changed|Consuela takes the lamp|In a longer cut, Consuela keeps walking in on Peter in the bathroom. She asks whether a lamp is trash, and she takes it home even though he tells her that it works.
 10|7|L|Small facts|Eli explains the wreckage|The Griffins do not understand why their house was attacked until Eli tells them that they are now in a feud.
 11|15|L|Small facts|Peter gives himself away with one word|Peter tells the guys that he is trying to seem "inauspicious." The odd remark makes them wonder what his new friends are up to.
 11|15|L|Small facts|Accidents do not stop Peter|The guys try skydiving together, and Peter is hooked. He keeps at it even though most of his landings go wrong.
@@ -14518,6 +14533,8 @@ const NOTES_RAW = String.raw`
 12|10|L|Small facts|The woodsman keeps going|Peter's woodsman cuts open the wolf with a chainsaw and dashes to the house next door. The screams leave Red unsure that he was a hero.
 12|10|L|Small facts|Jack will not fight|The giant wants to settle the goose theft with a fight. Jack prefers to run.
 12|10|L|Small facts|Red drops the act|Stewie's Red Riding Hood gets tired of pretending that the wolf is grandma, and the wolf is happy to stop too.
+12|10|L|Small facts|Carter is the landlord|Carter Pewterschmidt owns the shoe where Consuela lives. He says that he could always rent it to Goldilocks and the three bears.
+12|10|L|Small facts|Two familiar faces try the slipper|Angela and Tricia Takanawa are among the women hoping that Cinderella's slipper will fit them. Seamus is the knight in charge of the search.
 13|8|L|Small facts|Neil says no|Brian is not the first choice to sit Meg's SAT. Neil Goldman is asked and turns it down.
 13|8|L|Small facts|Flattery gets Brian to cheat|Brian is unsure about taking the SAT for Meg until she quotes a line from his novel.
 13|8|R|Places|Florida|The state is one of the stops when Peter introduces Brian to the pleasures of being dumb, alongside demolition derbies.
@@ -14603,6 +14620,7 @@ const NOTES_RAW = String.raw`
 14|18|L|Small facts|It all began with underwear|Peter ruins Lois's underwear during one of his stunts. Her trip to replace it is the reason the family goes to the mall and leaves without him.
 14|18|L|Places and things|Cereal shopping under pressure|Hoping to hurry a swallowed ring along, Brian and Stewie take Chris to Quahog Natural Foods for a high-fiber cereal. Asking for advice only draws a crowd of gray-haired art teachers.
 14|18|L|Small facts|Ratings save Tom's job|Tom Tucker is not rehired out of kindness. The rooftop drama pulls in so many viewers that Quahog 5 gives him his desk back.
+14|18|L|Banned, cut, and changed|Peter takes Tom to a fight|To make Tom Tucker seem younger, Peter takes him to a mixed martial arts match on the DVD. Tom is horrified, because one of the fighters has clearly been dead for some time.
 15|16|L|Small facts|Ten dollars a sandwich|Peter's food truck career starts when strangers follow the smell of his cooking and hand over $10 apiece for a sandwich made in his car.
 15|16|L|Small facts|Cleveland follows his nose|Cleveland is stuck on a health kick at home, too. The smell of Peter's late-night cooking leads him right to the car, and Peter shares.
 15|16|L|Small facts|Discovered at Ruth's birthday|Meg is not looking for a sport when roller derby finds her. A coach spots her at the rink while she is celebrating her friend Ruth's birthday.
@@ -14688,6 +14706,10 @@ const NOTES_RAW = String.raw`
 11|16|L|Small facts|Quagmire uses the break to scold|When Bruce calls for a recess, Quagmire spends it chewing out Brian for not giving in when he had the chance.
 11|16|L|Small facts|A phone in the wrong place|One of the episode's long, drawn-out jokes has Peter reaching around in a public toilet to get his phone back.
 11|16|L|Small facts|Tom Tucker against bare lips|Tom Tucker complains about people who have no mustache, then sees that his prejudice has turned him into his father.
+11|16|L|Banned, cut, and changed|Seamus cannot make up his mind|In the uncensored jury room, Seamus says "me too" when Peter changes his vote. When Peter changes it back, Seamus does as well.
+11|16|L|Banned, cut, and changed|Seamus has a favorite song|After the trial, Peter looks up his new friends from the jury on his phone in the uncensored version. Seamus has played "Mony Mony" more than 2,000 times.
+11|16|L|Banned, cut, and changed|Carl wants some privacy|Carl complains in an uncensored scene that Dr. Hartman stared at him through the gap in the bathroom door for much too long.
+11|16|L|Small facts|Bruce counts the votes|When the jury votes in writing, Bruce is the one who reads the slips aloud.
 12|4|L|Small facts|Neil gets it first|Meg finds out how dangerous Mike is by watching him rough up Neil Goldman. Soon afterward, she makes herself his next target.
 12|4|L|Small facts|Meg's escape plans|Before agreeing to face Mike, Meg looks into changing schools. When that does not help, she tries to get herself expelled.
 12|4|L|Hidden details|Peter is the motivation|Quagmire trains Meg to fight by telling her to aim all of her anger at one person. That person is Peter.
@@ -14801,6 +14823,7 @@ const NOTES_RAW = String.raw`
 10|13|L|Small facts|One silly story too many|Tom turns down Peter's Hollywood plan at first. Having to read a pointless news item on the air changes his mind.
 10|13|L|Small facts|Spotted over coffee|Lois is having coffee with Bonnie when she sees Lindsey kissing somebody who is definitely not Chris.
 10|13|L|Small facts|Dreams are for Chris|Peter gives a speech about following dreams, rejects Meg's wish to dance, and promises to attend Chris's recital. Chris hates his lessons.
+10|13|L|Banned, cut, and changed|Strangers on the Walk of Fame|On the DVD, Peter and Tom Tucker read the stars on the Hollywood Walk of Fame. Peter gets angry because he does not know any of the names, most of them from very old movies.
 11|5|L|Small facts|The police are in on it|The officers who arrest Joe, Peter, and Quagmire for meddling are crooked. They have been helping Bobby Briggs stay hidden.
 11|5|L|Small facts|Getaway in a squad car|After slipping out of their handcuffs, Joe and the guys continue the hunt for Briggs in a stolen police cruiser.
 11|5|L|Small facts|The chief says no|Joe asks to be put on the Briggs case, and the police chief refuses. The road trip is Peter's idea.
@@ -14812,6 +14835,7 @@ const NOTES_RAW = String.raw`
 11|22|L|Small facts|Carter's boot is stopped|Carter is about to give Peter the boot at the country club. Then he learns that the Griffins are guests of the Barringtons.
 11|22|L|Behind the scenes|Teresa Hsiao's first script|This finale was the first Family Guy episode credited to Teresa Hsiao. She went on to help create Awkwafina Is Nora from Queens.
 11|22|L|Small facts|Two very fake nobles|To outrank the Barringtons, Peter and Carter pose as Viscount James Earl Tennis Racket and the Duke of Lacrosse Team.
+11|22|L|Banned, cut, and changed|Carter gets the guest menu|In an uncensored scene, the club's real menu is for members only, so Carter has to order from a placemat with a word scramble. He asks for chicken fingers and SpaghettiOs.
 13|4|R|People|Frank Sinatra|The singer's take on "When You're Smiling" is a fitting choice for a montage about a dog with a dazzling new set of teeth.
 13|4|L|Small facts|Brian is shy about his smile|Brian's oversized new teeth embarrass him at first. It takes encouragement from the family before he starts showing them off.
 13|4|L|Small facts|Tears get results|Brian's crying at the bar is what moves Quagmire, of all people, to share his dentist's phone number.
@@ -15013,6 +15037,8 @@ const NOTES_RAW = String.raw`
 7|2|L|Small facts|A dollar starts the Second Coming|Nobody pays attention to Jesus's return until Peter's dollar blows into a public fountain. Jesus walks across the water to fetch it.
 7|2|L|Small facts|A vacation every century|Jesus says that he visits Earth about once every hundred years to relax, and that he normally tries not to be noticed.
 7|2|L|Small facts|How Jesus asks for bail|Peter is in no hurry to get Jesus out of jail. He changes his mind when a lamp in the living room flies into his head.
+7|2|L|Banned, cut, and changed|Jesus does a card trick|The DVD shows Jesus entertaining Peter with a trick in which a playing card goes up in smoke. Then he heads off to bed because he has to open the record store in the morning.
+7|2|L|Banned, cut, and changed|The doorman has never seen the show|On the DVD, the doorman at Paris Hilton's party turns Peter away because he has never heard of "Family Guy." Jesus gets the family in with a round of high fives.
 10|6|L|Small facts|Two Kevins at the door|Just as everything is settled, a second Kevin walks in and calls the first one a fake. Peter says there is no time for that, and the episode ends.
 10|6|L|Quahog history|Joe once let a burglar go|Kevin remembers his father catching a thief who was trying to feed a hungry family. Joe released him, saying that laws are only words on paper.
 10|6|L|Small facts|Kevin's memory saves him|Joe is ready to arrest his own son for deserting. Kevin gets out of it by reminding Joe of a time when he bent the rules himself.
@@ -15366,6 +15392,7 @@ const NOTES_RAW = String.raw`
 4|30|L|Behind the scenes|Who plays Meg's future self|Writer John Viener is the voice of Ron, the name Meg goes by in Stu's time.
 4|30|L|Behind the scenes|Lois's voice plays her daughter-in-law|Alex Borstein voices both Lois and Vanessa, the wife whom Lois cannot stand.
 4|30|L|Behind the scenes|Britney Spears is a MacFarlane|Rachael MacFarlane, Seth's sister, is the voice of Britney Spears in the movie.
+4|30|L|Banned, cut, and changed|Tom Tucker's handheld habit|The DVD ends with a party after the movie. Tom Tucker is caught playing a Game Boy under the table instead of doing his job.
 5|1|L|Behind the scenes|Mike Kim directs the opener|Mark Hentemann wrote this premiere and Mike Kim directed it. With about 9.93 million viewers, it was the most watched episode of season 5.
 5|1|L|Behind the scenes|Season four's leftovers|The first five episodes of season 5 have codes that start with 4ACX. They were made as part of season 4's order.
 5|7|L|Behind the scenes|Olivia is a MacFarlane too|Rachael MacFarlane, Seth's sister, voices child star Olivia.
@@ -15392,8 +15419,12 @@ const NOTES_RAW = String.raw`
 6|7|L|Behind the scenes|Caught by the strike|The episode was not finished when the writers' strike began in November 2007. It was completed and aired later that month.
 6|7|L|Behind the scenes|Seven weeks until the next one|Fans waited from November 25, 2007, until January 13, 2008, for "McStroke."
 6|7|L|Callbacks across seasons|Twitty's second engagement|Conway Twitty had first interrupted the show in "Bill & Peter's Bogus Journey," just eight months earlier.
+6|7|L|Banned, cut, and changed|The ten-speed guy explains himself|On the DVD, Tricia Takanawa asks a man known for riding a ten-speed bike everywhere how long he has lived in Quahog. He used to live in the city and finds the town more relaxing.
 6|8|L|Behind the scenes|Season six's biggest crowd|About 11.33 million viewers tuned in, even more than for "Blue Harvest."
 6|8|L|Behind the scenes|Connie and Gina's voices|Lisa Wilhoit plays Connie D'Amico, and Camille Guaty plays her friend Gina.
+6|8|L|Banned, cut, and changed|The secret mustache meeting|A DVD scene has Peter join a secret club for men with mustaches. Tom Tucker guards the door and runs the meeting, and the password is "mustache."
+6|8|L|Banned, cut, and changed|A birthday for a mustache|At the club's meeting, Dr. Hartman asks what to send Wilford Brimley's mustache for its 70th birthday. Tom Tucker suggests a card with a mustache on it.
+6|8|L|Banned, cut, and changed|The Must-Stash|Asked how to raise awareness of mustaches, Tom Tucker plugs a stocking stuffer called the Must-Stash. The members then wish each other a good mustache.
 6|9|L|Behind the scenes|Barry Manilow and James Woods|Both men voice themselves, and David Van Dam plays David Letterman. Tom Devanney wrote the episode.
 6|9|L|Behind the scenes|The smallest audience of season six|This got about 7.29 million viewers. One month earlier, "McStroke" had drawn over 11 million.
 6|9|R|People|David Letterman|Peter goes on his talk show disguised as James Woods and ruins the actor's name.
@@ -15419,6 +15450,8 @@ const NOTES_RAW = String.raw`
 4|23|L|Behind the scenes|Kermit has Fred's voice|Frank Welker plays the frog that Brian meets as his secret source. Welker is also the longtime voice of Fred on "Scooby-Doo."
 4|28|L|Behind the scenes|Elmer Fudd runs in the family|Noel Blanc plays Elmer Fudd here. His father, Mel Blanc, was the original voice of Bugs Bunny.
 4|28|L|Behind the scenes|"Office Space" star at the video store|Ron Livingston is the guest voice of the video store clerk.
+4|28|L|Banned, cut, and changed|Tricia ruins an interview|On the DVD's red carpet, Tricia Takanawa gets one sentence out of David Bowie before she wraps herself around his leg.
+4|28|L|Banned, cut, and changed|The wrong kind of remains|Diane Simmons reports that Big Fat Paulie's remains have been found. The station has no footage, so the DVD's newscast shows clips from "The Remains of the Day."
 5|10|L|Behind the scenes|The drinking song was up for an Emmy|"My Drunken Irish Dad" was nominated in 2007 for the Emmy for original music and lyrics.
 5|10|L|Behind the scenes|High on MacFarlane's list|Seth MacFarlane has named this as one of his favorites, along with "PTV" and "Road to Rhode Island."
 6|5|L|Behind the scenes|Side by side in the top ten|BBC Three once ranked its ten best Family Guy episodes. "Stewie Kills Lois" came eighth and this one ninth.
