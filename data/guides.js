@@ -106,16 +106,16 @@ const GUIDES_RAW = String.raw`
 3x13,3x14,4x10,7x7,7x12,8x9,9x3,10x9,11x3,11x22,12x8,12x14,14x12,15x8,15x13,16x4,17x5,18x3,20x7,21x15
 # mayor-west|The best of Mayor West|The strangest man ever to run a town, plus the cowboy cousin who took over his job.
 2x19,4x23,4x25,5x17,8x3,9x15,11x16,14x14,17x20,19x7,20x10,20x19,21x10,21x12,22x3
-# brian-versus-stewie|Brian versus Stewie|Beatings, blackmail, and one snub at a wedding. They always make up by the next trip.
+# brian-versus-stewie|Brian versus Stewie|Beatings, revenge, and one snub at a wedding. They always make up by the next trip.
 4x20,11x10,14x3,14x4,16x11,17x4,19x13,21x4,21x16,22x7,24x13
 # lois|When Lois has had enough|She takes a job, a black belt, a hostage, or somebody else's shampoo.
 2x7,2x15,3x7,4x9,4x10,5x6,5x17,7x10,9x5,9x9,11x6,19x15,20x1,20x16,21x17,22x11,23x4,23x14
 # newsroom|Live from Channel 5|The news team is worth watching, as long as you do not need the news.
-3x8,4x28,7x10,9x9,10x13,14x18,17x10,17x11
-# cleveland|Cleveland gets a turn|A cheating wife, a goodbye, a comeback, and a very short career at the post office.
+3x8,4x28,9x9,10x13,14x18,17x10
+# cleveland|Cleveland gets a turn|A cheating wife, a goodbye, a comeback, and the end of a career at the post office.
 4x5,7x1,12x20,13x13,14x9,14x19,21x5
-# peter-tells-a-story|Peter tells it his way|The power goes out, a sermon runs long, or a door is locked, and Peter has a story that is not quite how it went.
-4x27,6x1,8x20,9x18,11x8,18x19
+# peter-tells-a-story|Peter tells it his way|The power goes out, a storm blows in, or a door is locked, and Peter has a story that is not quite how it went.
+4x27,6x1,7x15,8x20,9x18,11x8,18x19
 # abroad|Out of the country|London, Italy, Russia, India, and one unlucky stop in North Korea. Pack light.
 3x20,4x13,5x4,5x10,7x3,10x20,12x5,14x10,14x12,14x20,17x7,19x5,21x7,21x19,21x20,23x11
 # lawsuits|See you in court|Somebody sues, somebody is sued, and Peter is under oath, which has never helped.
@@ -123,9 +123,9 @@ const GUIDES_RAW = String.raw`
 # fights|Put up your dukes|Boxing, wrestling, martial arts, and grown men who should be at home.
 3x7,4x5,9x5,9x11,10x23,13x1,14x6,16x4
 # fame|Famous for a week|A Griffin gets a taste of stardom and is unbearable by the second act.
-3x18,4x4,9x6,12x7,12x11,17x9,17x19,20x1,22x8
+3x18,4x4,9x6,12x7,17x9,17x19,20x1,22x8
 # rupert|The Rupert list|Love, loss, and stuffing. He has never said a word about any of it.
-5x1,5x9,11x18,12x3,16x11,19x2,21x8,23x11,23x15,24x13
+5x1,5x9,11x18,12x3,16x11,19x2,23x11,23x15,24x13
 # babies|New arrivals|Babies who were planned, babies who were not, and one litter of puppies.
 3x11,4x22,7x7,8x6,13x12,22x1
 # friends-fall-out|Friends fall out|The guys at the Clam stop speaking, or somebody new gets a seat in the booth.
@@ -138,6 +138,6 @@ const GUIDES_RAW = String.raw`
 4x15,6x10,7x12,8x15,9x6,11x10,14x1,21x16,22x2,23x18,24x0
 # brewery|A day at the brewery|The work, the bosses, and all of the ways that Peter has lost this job.
 2x20,4x13,4x16,5x5,7x6,8x14,9x13,15x8,16x5,17x9,19x8,20x8,20x20,21x5,21x18,22x2,23x3
-# drunken-clam|A round at the Drunken Clam|Owners, fires, karaoke, and the best booth in Quahog.
-3x4,4x3,4x4,4x28,11x19,12x16,13x12,14x14,16x15,18x12,20x2,22x12,23x17
+# drunken-clam|A round at the Drunken Clam|Owners, fires, and the best booth in Quahog.
+3x4,4x3,4x28,11x19,12x16,13x12,16x15,18x12,22x12
 `;
