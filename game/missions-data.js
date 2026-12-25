@@ -60,7 +60,7 @@ export const MISSIONS = [
   { id: 'housecall', chapter: 2, type: 'rings', title: 'House Calls',
     brief: 'Field trip. Each question describes something that happened at a place in town. Find the place and pull into its driveway. The neighbors will assume you are lost.',
     steps: ['Each ring is in the driveway of a place in town', 'Pull into the driveway of the place the question is about', '3 of 4 passes'],
-    rounds: rounds('rings', 4, [2, 3, 3, 3]), place: true, time: 270, gold: 90, silver: 210, need: 3, reward: 130 },
+    rounds: rounds('rings', 4, [2, 3, 3, 3]), place: true, time: 290, gold: 90, silver: 210, need: 3, reward: 130 },
   { id: 'factcheck', chapter: 2, type: 'smash', title: 'Fact Check Wrecking Crew',
     brief: 'More yard signs, and this time whoever planted them was confident. One answer a round survives the fact check, by not surviving you.',
     steps: ['Every round has one true sign', 'Knock down the right one only', '3 of 4 passes'],
