@@ -5366,6 +5366,8 @@ const NOTES_RAW = String.raw`
 7|3|L|Behind the scenes|A sound editing nomination|Bob Newlan's team was up for a Golden Reel Award for the episode's sound editing. The prize went to Star Wars: The Clone Wars.
 7|3|R|People|Adolf Hitler|Stewie dresses up as him to steal uranium, then has to act as his reflection when the real one appears.
 7|3|R|People|"Mean" Joe Greene|The former football star is the unlikely person who hands over the uranium in 1939 Berlin.
+7|3|R|History & news|Academy Awards|The neighbors are at the Griffins' house to watch this show when Mort goes looking for a bathroom.
+7|3|R|History & news|Invasion of Poland|The time machine drops Mort in Warsaw on September 1, 1939, the day that World War II began.
 7|4|L|Behind the scenes|Popular with viewers, not with critics|Almost 10 million people watched, more than for any other episode of season 7. Reviewers were far less happy, and IGN's Ahsan Haque ranked it among the show's weakest in years.
 7|4|L|Banned, cut, and changed|Two different last lines|On television, the closing exchange has Cleveland mention his spinoff. The DVD ends with Quagmire swearing in frustration instead.
 7|4|L|Behind the scenes|Carl is in the cast|Joe Flaherty and Jacob Pressman have small parts, while H. Jon Benjamin returns as Carl, the convenience store clerk.
@@ -11209,6 +11211,7 @@ const NOTES_RAW = String.raw`
 21|19|L|Small facts|Chris's screen name|Chris goes by ChrisGriffin420 on Instagram, and interrupts Brian's livestream to ask whether Brian wants a ride.
 21|19|L|Hidden details|The thick cable home|Ivan's house stands out from its surroundings because of the enormous internet cable running up to it.
 21|19|L|Hidden details|Peter's glasses go missing|When Lois's curved spine returns and startles Peter, the middle of his glasses vanishes.
+21|19|R|TV|Euphoria|Stewie wants to know if Brian wrote to Zendaya as the star of this drama or as the Disney Channel kid.
 10|21|L|Small facts|Joe Workingman|Carter poses at the Tea Party rally as an ordinary laborer who goes by the name Joe Workingman.
 10|21|L|Places and things|Life without city services|Five days after city government closes, matters have grown so bad that power and water are unavailable and citizens are rioting in the streets.
 10|21|L|Small facts|Peter checks his reviews|After his speech persuades the town to restore government, Peter looks online to see what people are saying about him and is disappointed.
@@ -11522,6 +11525,7 @@ const NOTES_RAW = String.raw`
 10|3|L|Hidden details|The wandering tooth gap|Quagmire loses a tooth fighting Jeff, and the gap keeps changing position for the rest of the episode.
 10|3|L|Hidden details|A splint appears|Brenda's hands look bare as she announces the engagement, but when she mentions the ring her finger is suddenly in a splint.
 10|3|L|Behind the scenes|A TV host's reaction|A. J. Hammer of "Showbiz Tonight" said he was shocked, and Wendy Walsh of "The Doctors" argued that real abusive relationships are far more complicated.
+10|3|R|People|Eddie Izzard|The comedian is mentioned as somebody who could be trusted to keep things discreet.
 10|17|R|TV|My Name Is Earl|Peter decides he thinks his name is Earl, which cues the theme song of this NBC sitcom.
 10|17|R|TV|Looney Tunes|Joe imagines he voiced a cartoon bird, and the cutaway shows a yellow canary delivering a flat version of Tweety's famous catchphrase.
 10|17|R|TV|Dragnet|Quagmire's story about a drowning in a bathtub while he and Joe smoked pot borrows the plot of a 1967 episode called "The Big High."
@@ -13185,6 +13189,8 @@ const NOTES_RAW = String.raw`
 18|1|R|People|Kenny Loggins|Joe meets the singer face to face and still argues with him about who performed "I'm Alright."
 18|1|R|People|Seals and Crofts|This soft rock duo opens Peter's listening session with the guys.
 18|1|L|Small facts|Escape by going down|With the ship upside down, the passengers have to head for its bottom, since that is where the hull is thinnest.
+18|1|R|TV|The Bachelor|The brewery decides who will lose his job with a rose ceremony like the one on this dating show.
+18|1|R|Music|American Top 40|The episode closes with a salute to this radio countdown and its host, Casey Kasem.
 11|11|R|People|Betty Friedan|The author's best-known book does not agree with Peter's stomach.
 11|11|R|People|Scott Baio|Peter's idea of Beowulf has this actor in the starring role.
 11|11|R|People|Billy Joel|His "Uptown Girl" is the soundtrack to Charmese's day at the stores.
@@ -13600,6 +13606,7 @@ const NOTES_RAW = String.raw`
 13|18|L|Small facts|Last couple standing|Peter and Lois are the final pair led away by the fake rebels, and they declare their love on the way out.
 13|18|L|Small facts|Lois regrets the retreat|Seeing Peter paired with Kimi makes Lois so jealous that she admits to booking a bad trip and insists on going home.
 13|18|L|Callbacks across seasons|Peter is bad luck for planes|The rescue plane is not the first aircraft that Peter has brought down. He played with the door in midair in "Bigfat," and that flight crashed in Canada.
+13|18|R|History & news|Dyngus Day|Carter wants the kids to honor this Easter Monday custom, which has them find a girl and tap her with a branch.
 14|8|L|Small facts|Romance at the car wash|Brian meets Tori at a car wash, before he learns that she has a Navy SEAL for a husband.
 14|8|L|Hidden details|The culprit is put on guard|Vic suspects that somebody is seeing his wife, so he chains up a guard dog. He picks Brian, the very one he is looking for.
 14|8|L|Small facts|Stewie spots a familiar dog|On a trip to the park with Lois, Stewie sees Vic walking Brian on a leash. Brian brags about the arrangement.
@@ -13781,6 +13788,9 @@ const NOTES_RAW = String.raw`
 17|20|L|Small facts|Viewers asked to vote|Both candidates are presumed dead in the crash, so the Griffins invite fans to choose the next mayor online.
 17|20|L|Small facts|The pool that was not there|Brian dives off Quagmire's tiki bar during a "pool party" and hits solid ground. He had forgotten that Quagmire has no pool.
 17|20|L|Callbacks across seasons|Richard Marx again|The singer's ballads keep turning up. One plays at the prom in "Barely Legal," another delights Vader in season 8, and he appears in person in "Young Parent Trap."
+17|20|R|People|Chip and Joanna Gaines|The home makeover couple unveils the school's new name and bickers through the ceremony.
+17|20|R|People|James Woods|The actor's name comes off the high school, and the episode takes a few shots at his Twitter posts.
+17|20|R|People|Sean Hannity|The show gets a laugh from a picture of the news host's face.
 18|6|R|TV|MTV Beach House|Carter sends the whole gang to this 1990s party spot so that Peter can be caught in a trap.
 18|6|L|Small facts|Tom Tucker was Carter's choice|By the time Peter is ready to propose, Lois is already engaged to Tom Tucker, because her father pushed for it.
 18|6|L|Small facts|Peter's mix tape|Peter uses a very 1990s method to win Lois back. He makes her a mix tape.
@@ -13964,10 +13974,13 @@ const NOTES_RAW = String.raw`
 22|13|L|Small facts|Peter goes under in the shallowest water|Meg finally throws Peter and his friends out for breaking rules, then has to give him CPR when he passes out in the kiddie pool.
 22|13|L|Small facts|Stewie takes over the CPR|Peter collapses a second time, on the stairs at home. This time it is Stewie who brings him around.
 22|13|L|Places and things|Sunny Side Cup's last makeover|Once Brian and Stewie are canceled too, Principal Shepherd inherits the coffee shop and makes it look like a teachers' lounge.
+22|13|R|Brands & games|Kohl's|Meg's painful turn in ruby slippers ends as an ad for this store's wide shoes.
+22|13|R|Brands & games|Chase Bank|Peter tries to say "I love you" in sign language and accuses this bank of paying for a pipeline instead.
 23|18|R|People|Mark Twain|Of all the writers on Stewie's time travel tour, he impresses Brian the most and is the only one invited home.
 23|18|R|Movies|Wayne's World|The title swaps Mark Twain into the name of this Mike Myers comedy.
 23|18|L|Behind the scenes|Sharpe's other season 23 script|Julius Sharpe also wrote "Drunk with Power," shown in March 2025.
 23|18|L|Behind the scenes|A July finale|Season 23 ended in the middle of summer. Its last three episodes aired on three Thursdays in a row in July 2025.
+23|18|R|Brands & games|Bud Light|The beer brand comes up in one of the episode's cutaways.
 24|7|L|Small facts|Brian's nose at the pharmacy|Brian first shows off his talent for smelling illness at Goldman's Pharmacy, where he diagnoses the people around him.
 24|7|L|Small facts|What really bothered Peter|Peter admits that Lois's secret number was not his main complaint. He was sore that he had done a dare and she had not.
 24|7|L|Small facts|Brian hears it from the doctor|Meg's lie lasts one day. Dr. Hartman's news reaches Brian by phone, and he scolds her for being selfish.
@@ -14033,6 +14046,7 @@ const NOTES_RAW = String.raw`
 19|10|L|Small facts|A rough resuscitation|Ernie does die for a moment. Peter storms in and pounds on him so hard that he comes back to life.
 19|10|L|Hidden details|Peter's strange night-light|The story closes with Peter spotting Ernie outside in the dark. He switches the outdoor lights back off and goes to bed content.
 19|10|L|Small facts|Stewie writes Brian a report|Stewie makes his own version of Brian's DNA results. It is mainly a list of flaws, but it ends by calling him a great guy.
+19|10|R|Movies|X-Men: Days of Future Past|Meg's burst of super speed copies the scene in which Quicksilver runs around a room of frozen people.
 20|17|L|Small facts|How Alana gets in the door|Alana says that she cannot afford college. Lois feels sorry for her and persuades Peter to take her on as the housekeeper.
 20|17|L|Hidden details|Lois pays for her own hitmen|Lois offers Alana tuition money just to get her to leave. Alana spends it on two men hired to kill Lois.
 20|17|L|Small facts|A shop too good to be true|The hitmen catch Lois with a brand-new store, a fake that lures her in during her errands.
@@ -14044,6 +14058,9 @@ const NOTES_RAW = String.raw`
 22|15|L|Small facts|Jesus is a hit|Jesus does well as a comedian once he gets the chance, but the new career does not save him from the cross.
 22|15|L|Small facts|Brian defends a world without faith|Brian speaks up for the religion-free present he helped create. He and Stewie take a beating and agree to put everything back.
 22|15|L|Hidden details|Brian ends up in church|After all his work to erase Christianity, Brian finishes the episode singing hymns with Stewie.
+22|15|R|Brands & games|Del Taco|This Mexican fast-food chain comes up in one of the episode's cutaways.
+22|15|R|People|John Hinckley Jr.|In one changed timeline, he gets the credit for painting the Sistine Chapel.
+22|15|R|People|Moses|Stewie goes back in time and pays him to walk away, so Judaism never begins.
 23|10|R|People|Sunny Balwani|In the spoof of The Dropout, Peter plays this executive, who takes over Elizabeth's blood testing company and steers it where she does not want to go.
 23|10|L|Hidden details|Peter's three parts|Peter has a role in every spoof. He is the murdered neighbor Tim, then the pushy executive Sunny, and finally the chef Carmy.
 23|10|L|Hidden details|Stewie the food critic|Stewie plays the local reviewer whom Carmy hopes to impress in the last spoof, after hosting a podcast in the first.
@@ -14455,6 +14472,15 @@ const NOTES_RAW = String.raw`
 18|4|L|Small facts|Evicted over big band|In "Family Guy Again," Joe shares a home with Chris and Tricia Takanawa, who are married. His record collection gets him thrown out.
 18|4|L|Small facts|Bingeing made easy|Told that viewers want something to binge, Peter offers a show whose episodes last only moments.
 18|4|L|Small facts|The client is Peter in a mask|Lois gets her promotion at the winery after Peter disguises himself as an important executive and gives her credit for winning his business.
+18|4|R|TV|Riverdale|"The Q" makes fun of this dark teen drama, where everyone is gorgeous and somebody is always being murdered.
+18|4|R|TV|The Mary Tyler Moore Show|The show about Lois and her career is a modern spin on this sitcom about a single working woman.
+18|4|R|TV|Young Sheldon|The focus group thinks that Family Guy could simply copy this prequel series.
+18|4|R|TV|Antiques Roadshow|One of the quick reboot ideas turns Family Guy into this program about old treasures.
+18|4|R|TV|Carpool Karaoke|Copying these celebrity sing-alongs is another suggestion for the reboot.
+18|4|R|Sports|Olympic Games|One short reboot idea presents the show like coverage of the Olympics.
+18|4|R|People|H. Jon Benjamin|One idea is to have the star of Bob's Burgers do every voice on the show.
+18|4|R|TV|Brooklyn Nine-Nine|The squirrel that approved the reboot is also said to have given this police comedy the go-ahead.
+18|4|R|Places|Glendale|The focus group meets at a mall in this California city.
 20|7|L|Small facts|Bad timing at the mansion|The Griffins turn up at the Pewterschmidt home just as Carter is leaving for the nanny's funeral, and Lois will not be left behind.
 20|7|L|Quahog history|The only one who noticed Lois|Lois is furious with Carter because the nanny he fired was the one person who took an interest in her as a child.
 20|7|L|Small facts|A very quiet drive|After Lois gives the eulogy, she and Carter do not speak on the way home. She nods off, and that gives him time to plan his apology.
@@ -14593,6 +14619,7 @@ const NOTES_RAW = String.raw`
 20|9|L|Small facts|The client becomes the bride|Heady first comes to Mac as a mother hiring a detective to find her missing daughter. By the end of the case, the two are planning their wedding.
 20|9|L|Small facts|Running for the docks|Mac follows Heady to the waterfront after the cardinal's murder. She tells him that she is running away because she is afraid for her life.
 20|9|L|Small facts|One very long grudge|The secretary's crimes are all part of a complicated plan to get even with every person who ever wronged him.
+20|9|R|Brands & games|Ace Hardware|Joe's police officer in this detective story is named after the chain of hardware stores.
 20|18|R|Music|Nickelback|Chris's girlfriend understands why he had to hide her from Peter. She is embarrassed by her own father, who is this Canadian rock band.
 20|18|L|Hidden details|The girlfriend was real|Chris's Canadian girlfriend truly exists and comes out of her house. He waves her away and pretends he made her up, so that Peter will not feel worse about his own lie.
 20|18|L|Small facts|Stewie goes through the wall|The handyman story begins with Stewie trying to get in shape to impress Doug. His workout sends him crashing through a wall, and Lois insists on a repairman.
@@ -14802,6 +14829,9 @@ const NOTES_RAW = String.raw`
 19|13|R|Brands & games|Instagram|The picture that ruins everything shows Stewie posing with his own future self. Brian's snide comment on it brings a whole crowd of robots.
 19|13|L|Small facts|Stewie blames the wrong person|Stewie and Brian first assume that some enemy from the future reprogrammed the robot. The culprit turns out to be Brian himself.
 19|13|L|Small facts|Good intentions do not last|Back from 2060, Stewie and Brian are set on never having their big falling-out. They are soon irritating each other anyway.
+19|13|R|Movies|Terminator 2: Judgment Day|The logo, the highway chase, and the liquid metal robot all come from this 1991 sequel.
+19|13|R|Movies|When Harry Met Sally...|Brian's rude comment on Stewie's selfie is a twist on this title, and it wrecks their friendship for decades.
+19|13|R|History & news|Make America Great Again|Cleveland explains that he is armed in case anybody tries to make this slogan come true.
 19|19|R|Places|Charles University|The real scientist in Quagmire's photo teaches at this school in Prague. Besides the cat parasite, he has studied how the Rh blood factor affects people.
 19|19|L|Small facts|A shared love of home shows|The renovation business starts after Peter learns that his friends all enjoy watching HGTV.
 21|1|R|Movies|Rocky|The boxing film has a space on Peter's wheel of Oscar winners, but it does not get a parody.
@@ -15172,6 +15202,8 @@ const NOTES_RAW = String.raw`
 2|4|L|Behind the scenes|Brian's therapist is Sam Waterston|Sam Waterston, best known for "Law & Order," is the guest voice of Dr. Kaplan.
 2|4|L|Behind the scenes|First of the second batch|The code 2ACX01 makes this the first episode of the second production season. It was the eleventh to air. Gary Janetti wrote it and Jack Dyer directed.
 2|5|L|Behind the scenes|One guest, two roles|Debra Wilson plays both Mrs. Kraner and Sandy Belford.
+2|5|R|Movies|Mulan|A boy at the foster home throws this Disney title at a girl during the fight over what Santa looks like.
+2|5|R|People|Mahatma Gandhi|One foster child calls another by his name while they argue about Santa Claus.
 2|6|L|Behind the scenes|DiMartino's third episode|Michael Dante DiMartino directed this after two in season 1, "I Never Met the Dead Man" and "Brian: Portrait of a Dog."
 2|7|L|Behind the scenes|One director, one busy night|Monte Young directed this and "I Am Peter, Hear Me Roar," the two new episodes that Fox ran on March 28, 2000.
 2|8|L|Behind the scenes|Second in line, eighth on air|This was only the second episode made for season 2. "The King Is Dead," shown the same night, came from the batch before it.
@@ -15180,12 +15212,14 @@ const NOTES_RAW = String.raw`
 2|10|L|Behind the scenes|Real people on the campaign trail|Lee Majors and political adviser James Carville both voice themselves. Dwight Schultz, the pope in "Holy Crap," plays Randall Fargus.
 2|10|L|Behind the scenes|A director who came back years later|John Holmquist directed this in 2000. His next one on the air was "Airport '07" in 2007, and he then made "Stewie Kills Lois."
 2|10|L|Behind the scenes|A first-season leftover|The code 1ACX09 shows that this was made with the first batch, though it aired almost a year after season 1 ended.
+2|10|R|People|Lee Majors|The Six Million Dollar Man star is standing by the school lockers, and Peter blames him for a sexist remark.
 2|11|L|Behind the scenes|Gavin Dell's first|Gavin Dell directed this one, then "The Story on Page One" and "Brian Does Hollywood." Craig Hoffman wrote the script.
 2|12|L|Behind the scenes|Steve Callaghan's first script|This was the first aired episode written by Steve Callaghan, who went on to write many more, including "Lois Kills Stewie." Scott Wood directed.
 2|12|L|Behind the scenes|On the watchdogs' list|The Parents Television Council used this episode as an example of what it did not want to see on TV.
 2|13|L|Behind the scenes|An Emmy nomination|This was up for the Emmy for best animated program under an hour. It lost to "Behind the Laughter" from "The Simpsons."
 2|14|L|Behind the scenes|Gregg Allman stops by|Rock singer Gregg Allman is the guest star, and he plays himself.
 2|14|L|Behind the scenes|Glen Hill's debut|Glen Hill directed this episode first. "He's Too Sexy for His Fat" and "The Thin White Line" followed.
+2|14|R|Brands & games|Tootsie Pop|An ad against toad licking copies the candy's famous commercial about how many licks it takes.
 2|15|L|Behind the scenes|Bert Ring takes the wheel|This was the first Family Guy episode directed by Bert Ring. He came back for "Wasted Talent" and three more in season 3.
 2|15|R|People|Kurt Cobain|A cutaway imagines how things might have gone if the Nirvana singer had quit.
 2|15|R|People|Colonel Sanders|Peter uses his free flights to go to Kentucky and meet the man from the fried chicken bucket.
@@ -15350,6 +15384,7 @@ const NOTES_RAW = String.raw`
 6|11|L|Behind the scenes|Smaller parts in the family drama|Chace Crawford is Paul, Erinn Hayes is the mother Brian tries to impress, and Max Burkholder is a child at the magic show.
 6|12|L|Behind the scenes|A season cut short|Because of the 2007-2008 writers' strike, this finale closed season 6 after only 12 episodes.
 6|12|R|Brands & games|Snapple|Peter's parrot repeats what it heard in the car and asks for an empty bottle of this drink, for an unpleasant reason.
+6|12|R|Music|Down Under|Peter serenades Chris and his date with this Men at Work hit.
 4|20|L|Behind the scenes|Everybody looked up "Shipoopi"|The Television Academy reports that the song's odd title was the most searched word online the day after this aired.
 4|20|R|People|Carol Channing|The Broadway star gets up after every punch until Mike Tyson is too tired to go on, and Brian loses his bet.
 4|20|R|People|Bob Costas|The sportscaster plays himself and interviews Peter and Tom Brady.
@@ -15543,6 +15578,7 @@ const NOTES_RAW = String.raw`
 21|13|R|Movies|Dumbo|Timothy, the mouse from this Disney classic, gets mixed up in Peter's dinner disaster. Jay Pharoah does the voice.
 21|16|R|People|Richard Kind|He voices Rabbi Goldstein, whom Peter visits for advice about his parrot.
 21|17|R|People|Casey Wilson|She voices Dottie, the rental owner who gives Lois a terrible review.
+21|17|R|People|Donald Trump|His rallies turn out to be the perfect place to sell ChewAnon.
 21|18|R|People|Karan Brar|The former Disney Channel star voices Chase, whose online stunts have been deadly for his dogs.
 22|3|R|People|Josh Robert Thompson|The impressionist provides the voice of Tom Selleck in the commercial that talks Peter into a bad loan.
 22|4|R|People|Henry Winkler|He voices the leader of the friendly retirees who secretly want Peter and Lois's organs.
@@ -15554,4 +15590,6 @@ const NOTES_RAW = String.raw`
 22|11|R|People|Jack Quaid|The star of "The Boys" voices one of the two popular students who have a crush on Lois.
 22|11|R|People|Jimmy Tatro|He voices the other popular student in Chris's class, opposite Jack Quaid.
 22|12|R|Movies|Star Wars: The Force Awakens|The spy spoof ends with Peter's agent swinging Kylo Ren's lightsaber on a rooftop.
+22|12|R|Movies|Die Hard|Carter, as the police chief, wakes Cleveland in the middle of the night to talk about this movie.
+22|12|R|Places|Las Vegas|Blofella plans to blow up the city because it is the only way out of a bad timeshare.
 `;
