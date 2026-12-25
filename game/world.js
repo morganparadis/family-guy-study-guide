@@ -60,10 +60,10 @@ export const buildWorld = ctx => {
   const update = (dt, s) => {
     green.update(dt);
     const x = s && s.x === s.x ? s.x : px, z = s && s.z === s.z ? s.z : pz;
-    if (dt > 0) { const jx = (x - px) / dt, jz = (z - pz) / dt; if (Math.hypot(jx, jz) < 90) { vx += (jx - vx) * .15; vz += (jz - vz) * .15; } else vx = vz = 0; }
+    let jumped = false; if (dt > 0) { const jx = (x - px) / dt, jz = (z - pz) / dt; if (Math.hypot(jx, jz) < 90) { vx += (jx - vx) * .15; vz += (jz - vz) * .15; } else { vx = vz = 0; jumped = true; } }
     px = x; pz = z;
     const i = Math.floor(x / CH), j = Math.floor(z / CH);
-    if (!blocks.has(key(i, j)) && ground.has(i, j)) { finish(); while (work(x, z, x, z, 120, 1e9)); idleX = 1e9; } // the car has jumped somewhere new: the land under it comes first
+    if (jumped || !blocks.has(key(i, j)) && ground.has(i, j)) { finish(); while (work(x, z, x, z, 120, 1e9)); idleX = 1e9; tick = 1; } // the car has jumped somewhere new: the land under and around it comes first, curbs and paint too
     if (job || Math.abs(x - idleX) + Math.abs(z - idleZ) > 6) { if (!work(x, z, x + vx * AHEAD, z + vz * AHEAD, SHOW, SLICE)) { idleX = x; idleZ = z; } }
     if (++tick >= 20) { tick = 0; for (const b of blocks.values()) if (away(b.i, b.j, x, z) > KEEP) { drop(b); break; } } // one at a time is plenty
     if (tick % 5 === 2) for (const b of blocks.values()) { const d = away(b.i, b.j, x, z), list = b.small; for (let n = 0; n < list.length; n++) list[n].visible = d < list[n].userData.far; }
