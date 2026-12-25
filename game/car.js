@@ -19,7 +19,7 @@ export const makeCar = (ctx) => {
   const { THREE, scene } = ctx, world = ctx.world || {}, solids = ctx.solids || { near: () => [] };
   const heightAt = (x, z) => { const h = world.heightAt ? world.heightAt(x, z) : 0; return h === h ? h : 0; };
   let kind = carById(ctx.play && ctx.play.save ? ctx.play.save.car : 'wagon'), spec = { ...SPEC, ...kind.spec };
-  const phys = makePhysics({ heightAt: world.heightAt, surfaceAt: world.surfaceAt, solids, spawn: world.spawn, spec, lane: (x, z, heading) => {
+  const phys = makePhysics({ heightAt: world.heightAt, surfaceAt: world.surfaceAt, solids, spawn: world.start || world.spawn, spec, lane: (x, z, heading) => {
     const o = {}, g = ctx.traffic?.graph; if (!g || !g.near(x, z, o) || !(o.d < 14) || !o.edge) return null;
     if (Math.cos(o.heading - heading) >= 0) return o;                                          // already the lane going our way; otherwise the one across the center line
     const hw = o.edge.w / 2, off = 2 * Math.min(hw * 0.47, hw - 1.6);

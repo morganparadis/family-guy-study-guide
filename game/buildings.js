@@ -178,7 +178,7 @@ export const buildTown = ctx => {
     if (cur || Math.abs(x - idleX) + Math.abs(z - idleZ) > 6) { if (!work(x, z, x + vx * AHEAD, z + vz * AHEAD, SLICE)) { idleX = x; idleZ = z; } }
   };
 
-  // ---- named places: a floating name tag, a dot on the map, and the name on screen the first time the car comes near on each visit ----
+  // ---- named places: a floating name tag, a dot on the map, and a 'place' event the first time the car comes near on each visit ----
   const spots = typeof SPOTS === 'object' && SPOTS ? SPOTS : {}, tags = makeTags(ctx, group), near = new Map(), pins = ctx.play?.pins;
   const tagY = l => { const y = heightAt(l.x, l.z); return Math.max(y + 7, Math.min(y + 17, (l.top ?? y + 9) + .7)); };
   lift = l => tags.lift(l.slug, tagY(l));
@@ -187,9 +187,12 @@ export const buildTown = ctx => {
     tags.add(l.slug, name, x, tagY(l), z); near.set(l.slug, { slug: l.slug, name, x, z, inside: false });
     if (pins && !pins.has('place:' + l.slug)) pins.set('place:' + l.slug, { x: l.x, z: l.z, color: '#fffdf2', shape: 'dot', place: l.slug, label: name }); });
   const busy = () => { const t = ctx.trivia; return !!(t && (t.cardOpen || t.open || t.asking)); };
-  let cool = 0; // one name at a time: the nearest place first, the next a moment later if the car is still near it
-  const update = (dt, car) => { if (!car || !isFinite(car.x)) return; stream(dt, car.x, car.z); tags.update(car); cool -= dt; let best = null, low = 30;
+  let from = null; // where the car waits at the start: no names on the screen until it has driven off
+  let cool = 0; // one place at a time: the nearest place first, the next a moment later if the car is still near it
+  const update = (dt, car) => { if (!car || !isFinite(car.x)) return; stream(dt, car.x, car.z);
+    if (from !== true) { if (!from) { from = { x: car.x, z: car.z }; for (const n of near.values()) if (Math.hypot(n.x - car.x, n.z - car.z) < 48) n.inside = true; } if (Math.hypot(car.x - from.x, car.z - from.z) < 14) { tags.hide(); return; } from = true; }
+    tags.update(car); cool -= dt; let best = null, low = 30;
     for (const n of near.values()) { const d = Math.hypot(n.x - car.x, n.z - car.z); if (n.inside) { if (d > 48) n.inside = false; } else if (d < low) { low = d; best = n; } }
-    if (best && cool <= 0 && !busy()) { best.inside = true; cool = 2.6; ctx.look?.hud?.message?.(best.name, 2200); ctx.play?.emit?.('place', { slug: best.slug, name: best.name, x: best.x, z: best.z }); } };
+    if (best && cool <= 0 && !busy()) { best.inside = true; cool = 2.6; ctx.play?.emit?.('place', { slug: best.slug, name: best.name, x: best.x, z: best.z }); } };
   return { group, stats, types: names, places: [...near.values()], update, blocks };
 };

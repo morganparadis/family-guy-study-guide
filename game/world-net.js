@@ -255,5 +255,7 @@ export const makeNet = ctx => {
   { const r = spooner || roads[0], g = named.griffin, s = g ? g.s : r.len / 2, p = at(r, s), east = p.tx >= 0 ? 1 : -1; // drive toward +x
     const fx = p.tx * east, fz = p.tz * east, off = r.hw * .5; spawn = { x: p.x - fz * off, z: p.z + fx * off, heading: Math.atan2(fx, fz) }; }
 
-  return { B, town, roads, at, dist, blend, nearest, scan: (x, z) => { scan(x, z); return { found, rid, rd, rs }; }, base, ground, slope, fade, pad, padLot: () => padLot, cut, rise, heightAt, surfaceAt, driveAt, lots, lotsNear, lotsAt, corners, named, missing, spawn, outside, REACH, home, wet, nearWater, sink, land, BED };
+  // the car itself waits in the Griffins' driveway, nose toward the street
+  const gl = lots.find(l => l.slug === 'griffin'), v0 = gl ? gl.d / 2 - 3.2 : 0, start = gl ? { x: gl.x + gl.drive.u * gl.c + v0 * gl.s2, z: gl.z - gl.drive.u * gl.s2 + v0 * gl.c, heading: gl.rot } : spawn;
+  return { start, B, town, roads, at, dist, blend, nearest, scan: (x, z) => { scan(x, z); return { found, rid, rd, rs }; }, base, ground, slope, fade, pad, padLot: () => padLot, cut, rise, heightAt, surfaceAt, driveAt, lots, lotsNear, lotsAt, corners, named, missing, spawn, outside, REACH, home, wet, nearWater, sink, land, BED };
 };

@@ -92,7 +92,7 @@ body.dx-open .hud,body.dx-open .drive{visibility:hidden}
 .dx-watch .clip{position:relative;border:4px solid var(--k);background:var(--k);width:min(100%,560px);justify-self:center}
 .dx-watch video{width:100%;max-height:52vh;object-fit:contain}
 .dx-watch .clip .btn{position:absolute;left:8px;bottom:8px;min-height:44px;padding:4px 14px}
-.dx-watch .cap{font-weight:600}
+.dx-watch .cap{font-weight:600}.dx-watch .about{max-width:68ch}
 
 /* garage: the car is drawn by the game itself, through a window in the page */
 .dx.on-garage{background:none}

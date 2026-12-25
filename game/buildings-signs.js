@@ -78,11 +78,12 @@ export const makeTags = (ctx, group) => {
     let px = 112; g.font = `${px}px ${FONT}`; const wd = g.measureText(text).width; if (wd > W - 90) { px *= (W - 90) / wd; g.font = `${px}px ${FONT}`; } g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#16161d'; g.fillText(text, W / 2, 8 + bh / 2 + px * .05); };
   const add = (slug, text, x, y, z) => { const cv = document.createElement('canvas'); cv.width = 64 * Math.max(6, Math.min(12, Math.ceil(text.length * .9 + 2))); cv.height = 224; draw(cv, text);
     const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4; const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, fog: false }), sp = new THREE.Sprite(mat), h = 3.3;
-    sp.scale.set(h * cv.width / cv.height, h, 1); sp.center.set(.5, 0); sp.position.set(x, y, z); sp.renderOrder = 5; sp.name = 'tag-' + slug; group.add(sp); tags.push({ slug, text, x, z, sp, cv, tex, h, w: h * cv.width / cv.height });
+    sp.scale.set(h * cv.width / cv.height, h, 1); sp.center.set(.5, 0); sp.position.set(x, y, z); sp.renderOrder = 5; sp.name = 'tag-' + slug; sp.visible = false; group.add(sp); tags.push({ slug, text, x, z, sp, cv, tex, h, w: h * cv.width / cv.height });
     document.fonts?.load(`40px ${FONT}`).then(() => { draw(cv, text); tex.needsUpdate = true; }).catch(() => {}); };
   // far away the tag grows a little so it stays readable; inside 34 m it fades, inside 16 m it is gone
   const update = s => { for (const t of tags) { const d = Math.hypot(t.x - s.x, t.z - s.z), a = Math.max(0, Math.min(1, (d - 16) / 18)), far = d > 190, k = 1 + Math.max(0, Math.min(1.5, (d - 40) / 40));
     t.sp.visible = a > .02 && !far; if (t.sp.visible) { t.sp.material.opacity = a; t.sp.scale.set(t.w * k, t.h * k, 1); } } };
   const lift = (slug, y) => { const t = tags.find(t => t.slug === slug); if (t) t.sp.position.y = y; };
-  return { add, lift, update, tags };
+  const hide = () => { for (const t of tags) t.sp.visible = false; };
+  return { add, lift, hide, update, tags };
 };

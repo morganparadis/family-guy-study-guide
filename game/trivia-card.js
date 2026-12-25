@@ -82,6 +82,20 @@ const CSS = `
 @media (max-width:520px){.tq-card ol{grid-template-columns:1fr}.tq-body{padding:12px}}
 @media (max-height:480px){.tq-card h2{padding:6px 12px;font-size:19px}.tq-body{padding:8px 12px 10px;gap:8px}.tq-card .tq-q{font-size:17px}.tq-card .tq-q.long{font-size:14px;line-height:1.22}.tq-card ol{gap:8px}.tq-card ol button{min-height:46px;padding:4px 10px 4px 6px;font-size:14.5px}.tq-card ol button b{width:30px;height:30px;font-size:17px}
   .tq-card.done ol li.tq-rest{display:none}.tq-card .tq-res{font-size:14.5px}.tq-go{min-height:46px}}
+.tq-clip{margin:0;border:4px solid #111;background:#fff}
+.tq-clip[hidden]{display:none}
+.tq-clip .tq-pic{display:block;width:100%;aspect-ratio:16/9;background:#111 center/contain no-repeat;border-bottom:4px solid #111}
+.tq-clip img{display:block;width:100%;height:100%;object-fit:contain}
+.tq-clip figcaption{padding:6px 10px 8px;font-size:15px;line-height:1.3;font-weight:600}
+.tq-clip figcaption b{display:block;font-weight:800}
+.tq-clip figcaption small{display:block;font-size:13px;color:#55504a}
+.tq-clip a{color:inherit;text-underline-offset:2px;scroll-margin-bottom:110px}
+.tq-clip a:focus-visible{outline:4px solid #111;outline-offset:2px}
+.tq-card.clip.done ol li.tq-rest{display:none}
+.tq-card.clip.done .tq-row{position:sticky;bottom:0;z-index:1;margin:0 -16px -16px;padding:10px 16px 14px;background:#fff;border-top:4px solid #111}
+@media (max-width:520px){.tq-card.clip.done .tq-row{margin:0 -12px -12px;padding:8px 12px 12px;flex-wrap:nowrap}.tq-card.clip.done .tq-row a{font-size:15px;line-height:1.2;padding:6px 0}.tq-card.clip.done .tq-go{flex:none}.tq-card.clip.done ol button{min-height:46px;padding:3px 8px 3px 6px}}
+@media (max-height:480px){.tq-card.clip.done .tq-row{margin:0 -12px -10px;padding:6px 12px 8px}}
+@media (min-width:640px){.tq-clip:not([hidden]){display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}.tq-clip .tq-pic{border-bottom:0;border-right:4px solid #111}}
 @media (prefers-reduced-motion:reduce){.tq-banner.in,.tq-card.in,.tq-banner .tq-res strong,.tq-card .tq-res strong{animation:none!important}}
 .tq-why{display:block;margin-top:calc(var(--u)*.35);padding:calc(var(--u)*.35) calc(var(--u)*.55);background:#fff3c4;color:#111;border:2px solid #111}
 .tq-calm .tq-banner.in,.tq-calm .tq-banner .tq-res strong,.tq-calm.tq-root .tq-card.in,.tq-calm.tq-root .tq-res strong{animation:none!important}
@@ -95,6 +109,8 @@ export const pickNote = (q, picked) => {
   const is = typeof whatIs === 'function' ? whatIs(name, q.options[q.answer]) : ''; return is ? { head: `You picked ${name}:`, text: is } : null;
 };
 const reasonOf = (q, r) => { if (r.right) return q.why || ''; const own = q.reason ?? q.why ?? ''; if (own || typeof whatIs !== 'function') return own; const is = whatIs(q.options[q.answer], q.options[q.answer]); return is && is[0].toUpperCase() + is.slice(1); };
+// a question may carry its clip: q.clip = { src: the moving picture, still, alt, caption, from: the episode, credit: its page }. It is shown only with the answer.
+const clipHtml = (c, still) => `<span class="tq-pic"${c.still ? ` style="background-image:url('${esc(c.still)}')"` : ''}><img src="${esc(still && c.still || c.src)}" alt="${esc(c.alt)}"></span><figcaption>${c.from ? `<b>${esc(c.from)}</b>` : ''}${esc(c.caption)}<small>Clip: ${c.credit ? `<a href="${esc(c.credit)}" target="_blank" rel="noopener">GIPHY<span class="tq-sr"> (opens in a new tab)</span></a>` : 'GIPHY'}</small></figcaption>`;
 export const readTime = (q, picked = -1) => Math.max(4.5, Math.min(20, 2.5 + (String(q.why || '') + ' ' + q.options[q.answer] + ' ' + Object.values(pickNote(q, picked) || {}).join(' ')).split(/\s+/).length / 3)); // seconds to read the answer and the reason
 
 export const makeUi = (ctx, { calm = () => false } = {}) => {
@@ -143,13 +159,13 @@ export const makeUi = (ctx, { calm = () => false } = {}) => {
 
   // ---- the card: a dialog over the game, for a stopped car ----
   const root = doc.createElement('div'); root.className = 'hud tq-root'; root.hidden = true;  // "hud" so taps on its buttons are let through like the HUD's own
-  root.innerHTML = `<div class="tq-veil"></div><div class="tq-card" role="dialog" aria-modal="true" aria-labelledby="tq-h" aria-describedby="tq-cq"><h2><span id="tq-h"></span><span></span></h2><div class="tq-bar" hidden aria-hidden="true"><i></i></div><div class="tq-body"><p class="tq-q" id="tq-cq"></p><ol></ol><p class="tq-res" role="status" hidden></p><div class="tq-row" hidden><button type="button" class="tq-go">Keep driving</button><a target="_blank" rel="noopener">Study this on the site<span class="tq-sr"> (opens in a new tab)</span></a></div></div></div>`;
+  root.innerHTML = `<div class="tq-veil"></div><div class="tq-card" role="dialog" aria-modal="true" aria-labelledby="tq-h" aria-describedby="tq-cq"><h2><span id="tq-h"></span><span></span></h2><div class="tq-bar" hidden aria-hidden="true"><i></i></div><div class="tq-body"><p class="tq-q" id="tq-cq"></p><ol></ol><figure class="tq-clip" hidden></figure><p class="tq-res" role="status" hidden></p><div class="tq-row" hidden><button type="button" class="tq-go">Keep driving</button><a target="_blank" rel="noopener">Study this on the site<span class="tq-sr"> (opens in a new tab)</span></a></div></div></div>`;
   host.append(root);
-  const cardEl = $(root, '.tq-card'), cH = $(root, '#tq-h'), cTag = cH.nextElementSibling, cBar = $(cardEl, '.tq-bar'), cFill = $(cBar, 'i'), cQ = $(root, '#tq-cq'), cList = $(cardEl, 'ol'), cRes = $(cardEl, '.tq-res'), cRow = $(cardEl, '.tq-row'), cGo = $(cardEl, '.tq-go'), cLink = $(cRow, 'a');
+  const cardEl = $(root, '.tq-card'), cH = $(root, '#tq-h'), cTag = cH.nextElementSibling, cBar = $(cardEl, '.tq-bar'), cFill = $(cBar, 'i'), cQ = $(root, '#tq-cq'), cList = $(cardEl, 'ol'), cRes = $(cardEl, '.tq-res'), cRow = $(cardEl, '.tq-row'), cGo = $(cardEl, '.tq-go'), cLink = $(cRow, 'a'), cClip = $(cardEl, '.tq-clip');
   let cur = null; // the open card: { q, onPick, onClose, picked, t0, limit, left, pad }
   const buttons = () => [...cList.querySelectorAll('button')];
-  const focusables = () => cur && cur.picked != null ? [cGo, ...(cLink.hidden ? [] : [cLink])] : buttons();
-  const move = step => { const f = focusables(); if (!f.length) return; const i = f.indexOf(doc.activeElement); root.classList.add('keys'); f[((i < 0 ? (step > 0 ? -1 : 0) : i) + step + f.length) % f.length].focus({ preventScroll: true }); };
+  const focusables = () => cur && cur.picked != null ? [cGo, ...(cLink.hidden ? [] : [cLink]), ...cClip.querySelectorAll('a')] : buttons();
+  const move = step => { const f = focusables(); if (!f.length) return; const i = f.indexOf(doc.activeElement); root.classList.add('keys'); f[((i < 0 ? (step > 0 ? -1 : 0) : i) + step + f.length) % f.length].focus({ preventScroll: true }); if (cClip.contains(doc.activeElement)) doc.activeElement.scrollIntoView({ block: 'nearest' }); };
   const pick = i => {
     if (!cur || cur.picked != null || performance.now() - cur.t0 < 350) return; // a key held from driving is not an answer
     cur.picked = i; const q = cur.q, r = cur.onPick(i) || { right: i === q.answer, picked: i };
@@ -157,7 +173,8 @@ export const makeUi = (ctx, { calm = () => false } = {}) => {
     buttons().forEach((b, k) => { b.setAttribute('aria-disabled', 'true'); b.tabIndex = -1; if (k === q.answer) { b.classList.add('yes'); b.querySelector('span').insertAdjacentHTML('beforeend', '<em>Right answer</em>'); } else if (k === i) { b.classList.add('no'); b.querySelector('span').insertAdjacentHTML('beforeend', '<em>Your answer</em>'); } else b.parentElement.classList.add('tq-rest'); });
     cRes.hidden = false; cRes.innerHTML = resHtml(q, r, r.head || (r.right ? 'Right!' : i < 0 ? 'Time is up.' : 'Not quite.'));
     cRow.hidden = false; cLink.hidden = !q.link; if (q.link) cLink.href = q.link; cGo.textContent = cur.next || 'Keep driving';
-    cGo.focus({ preventScroll: true }); cardEl.scrollTop = cardEl.scrollHeight;
+    if (q.clip) { cClip.hidden = false; cClip.innerHTML = clipHtml(q.clip, calm()); const img = $(cClip, 'img'); img.onerror = () => { img.onerror = null; if (q.clip.still) img.src = q.clip.still; }; }
+    cGo.focus({ preventScroll: true }); cardEl.scrollTop = q.clip ? 0 : cardEl.scrollHeight; // with a clip the button stays in view, so reading starts at the top
   };
   const close = () => { if (!cur) return; const c = cur; cur = null; root.hidden = true; removeEventListener('keydown', onKey, true); cancelAnimationFrame(c.raf); try { if (c.back && doc.contains(c.back) && c.back !== doc.body) c.back.focus({ preventScroll: true }); else doc.activeElement?.blur?.(); } catch (e) { /* nothing to give focus back to */ } c.onClose(c.picked == null ? -1 : c.picked, c.picked == null); };
   const onKey = e => {
@@ -169,7 +186,7 @@ export const makeUi = (ctx, { calm = () => false } = {}) => {
     else if (e.code === 'Tab') { e.preventDefault(); move(e.shiftKey ? -1 : 1); }
     else if (e.code === 'ArrowDown' || e.code === 'ArrowRight') { e.preventDefault(); move(1); }
     else if (e.code === 'ArrowUp' || e.code === 'ArrowLeft') { e.preventDefault(); move(-1); }
-    else if ((e.code === 'Enter' || e.code === 'Space' || e.code === 'NumpadEnter') && !e.repeat) { if (cur.picked != null && doc.activeElement !== cLink) { e.preventDefault(); close(); } else if (!cardEl.contains(doc.activeElement)) e.preventDefault(); }
+    else if ((e.code === 'Enter' || e.code === 'Space' || e.code === 'NumpadEnter') && !e.repeat) { if (cur.picked != null && doc.activeElement?.tagName !== 'A') { e.preventDefault(); close(); } else if (!cardEl.contains(doc.activeElement)) e.preventDefault(); }
     e.stopPropagation();
   };
   cList.addEventListener('click', e => { const b = e.target.closest('button'); if (b && cur && cur.picked == null) pick(+b.dataset.i); });
@@ -197,11 +214,11 @@ export const makeUi = (ctx, { calm = () => false } = {}) => {
       if (cur) close();
       cur = { q, onPick, onClose, picked: null, t0: performance.now(), last: performance.now(), limit: seconds > 0 ? seconds : 0, left: seconds, pad: null, back: doc.activeElement, next, pausedAtOpen: !!hud?.paused };
       root.classList.toggle('touch', isTouch()); root.classList.toggle('tq-calm', calm()); root.classList.remove('keys');
-      cardEl.className = 'tq-card' + (calm() ? '' : ' in'); cH.textContent = title; cTag.textContent = tag;
+      cardEl.className = 'tq-card' + (q.clip ? ' clip' : '') + (calm() ? '' : ' in'); cH.textContent = title; cTag.textContent = tag;
       cQ.textContent = q.q; cQ.classList.toggle('long', q.q.length > 120);
       const wide = q.options.some(o => o.length > 34);
       cList.className = wide || q.options.length < 3 ? 'one' : ''; cList.innerHTML = q.options.map((o, i) => `<li><button type="button" data-i="${i}" style="--c:${COLORS[i][1]};--t:${COLORS[i][2]}" aria-label="${COLORS[i][0]}: ${esc(o)}"><b aria-hidden="true">${COLORS[i][0]}</b><span>${esc(o)}</span><kbd aria-hidden="true">${i + 1}</kbd></button></li>`).join('');
-      cBar.hidden = !cur.limit; cBar.classList.remove('low'); cFill.style.transform = ''; cRes.hidden = true; cRes.innerHTML = ''; cRow.hidden = true;
+      cBar.hidden = !cur.limit; cBar.classList.remove('low'); cFill.style.transform = ''; cRes.hidden = true; cRes.innerHTML = ''; cRow.hidden = true; cClip.hidden = true; cClip.innerHTML = '';
       root.hidden = false; cardEl.scrollTop = 0; addEventListener('keydown', onKey, true);
       buttons()[0]?.focus({ preventScroll: true });
       cur.raf = requestAnimationFrame(padStep);

@@ -1,8 +1,9 @@
 // Things to find: coin lines along good routes, 30 hidden tapes that each unlock an official clip
-// once you say where it is from, and the daily run (ten questions answered by driving, the same for everyone on a date).
+// once you answer a question about its scene, and the daily run (ten questions answered by driving, the same for everyone on a date).
 // buildCollect(ctx) returns { tapes, startDaily(), quitDaily(), retry(id), dailyPlan(day), update }.
 import { coinParts, tapeParts, ringParts } from './collect-models.js';
 import { EDGE } from './world-net.js';
+import { TAPES } from './tapes-data.js';
 
 const hash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return h | 0; };
 const SITE = 'https://familyguystudyguide.com/';
@@ -58,14 +59,8 @@ export const buildCollect = ctx => {
   const route = (x, z) => { const out = []; for (let k = cellOf(x, z), n = 0; k >= 0 && reach[k] && n < 9999; k = from[k], n++) out.push([cx(k), cz(k)]); return out.reverse(); };
   const street = (x, z) => net.nearest(x, z)?.road?.name || '';
 
-  // ---- the 30 tapes: real clips whose episode is known, hidden where a car can still get ----
+  // ---- the 30 tapes: real clips, fixed in tapes-data.js, hidden where a car can still get ----
   const EP = new Map(); for (const e of typeof EPISODES === 'object' ? EPISODES : []) if (!EP.has(e[0] + 'x' + e[1])) EP.set(e[0] + 'x' + e[1], { s: e[0], e: e[1], title: e[2], code: e[1] ? `S${e[0]} E${e[1]}` : `S${e[0]} special`, key: e[0] + 'x' + e[1] });
-  const known = [...(typeof CLIPS === 'object' ? CLIPS : []), ...(typeof PLACE_CLIPS === 'object' ? PLACE_CLIPS : [])].filter(c => c[1] && c[3] && EP.has(c[3]));
-  const pickClips = () => { // one clip an episode while that lasts, in an order that stays the same from visit to visit
-    const order = [...known].sort((a, b) => hash(a[1]) - hash(b[1])), out = [], seen = new Set(), ids = new Set();
-    for (const pass of [0, 1]) for (const c of order) { if (out.length === 30 || ids.has(c[1]) || (!pass && seen.has(c[3]))) continue; seen.add(c[3]); ids.add(c[1]); out.push(c); }
-    return out;
-  };
   const SPOT_KIND = { edge: 'Out past the last houses', behind: 'Behind the houses', open: 'Off the road' };
   const pickSpots = n => {
     const rnd = ctx.random(9917), spots = [], far = (x, z, d) => spots.every(s => (s.x - x) ** 2 + (s.z - z) ** 2 > d * d);
@@ -83,22 +78,21 @@ export const buildCollect = ctx => {
     for (let gap = 70; spots.length < n && gap > 8; gap *= .8) { take(behind, n, gap, 'behind'); if (gap < 30) take(open, n, gap, 'open'); }
     return spots;
   };
-  const clips = pickClips(), spots = pickSpots(clips.length);
-  save.found ||= []; save.tapes ||= {};
+  const clips = TAPES.filter(t => EP.has(t.ep)), spots = pickSpots(clips.length);
+  save.found ||= []; save.tapes ||= {}; save.asked ||= {};
   const tapes = clips.slice(0, spots.length).map((c, i) => {
-    const s = spots[i], ep = EP.get(c[3]), name = street(s.x, s.z), y = ground(s.x, s.z);
-    return { id: c[1], n: i + 1, x: s.x, z: s.z, y, kind: s.kind, hint: SPOT_KIND[s.kind] + (name ? ' near ' + name : ''), clip: c, text: c[2], ep, link: '../#ep/' + ep.key,
-      get found() { return save.found.includes(c[1]); }, get unlocked() { return !!save.tapes[c[1]]; }, tries: 0 };
+    const s = spots[i], ep = EP.get(c.ep), name = street(s.x, s.z), y = ground(s.x, s.z);
+    return { id: c.id, n: i + 1, x: s.x, z: s.z, y, kind: s.kind, hint: SPOT_KIND[s.kind] + (name ? ' near ' + name : ''), text: c.text, ask: c.ask, about: c.ask.map(a => a.why), ep, link: '../#ep/' + ep.key,
+      get found() { return save.found.includes(c.id); }, get unlocked() { return !!save.tapes[c.id]; } };
   });
   const byId = new Map(tapes.map(t => [t.id, t]));
   const total = () => tapes.filter(t => t.unlocked).length;
 
-  // The question a tape asks. The words and the answers all come from the site's own lists of clips and episodes.
+  // The question a tape asks: one of its two about the scene. Another try brings the other one. The clip itself shows up with the answer.
   const ask = t => {
-    const rnd = ctx.random(hash(t.id) + 77 * ++t.tries), others = [...EP.values()].filter(e => e.key !== t.ep.key), near = others.filter(e => Math.abs(e.s - t.ep.s) <= 2), same = near.filter(e => e.s === t.ep.s);
-    const wrong = []; for (const pool of [same, near, near, others, others]) { if (wrong.length === 3) break; const e = pool[Math.floor(rnd() * pool.length)]; if (e && !wrong.includes(e) && e.title !== t.ep.title) wrong.push(e); }
-    const answer = Math.floor(rnd() * (wrong.length + 1)), options = wrong.map(e => `${e.title} (${e.code})`); options.splice(answer, 0, `${t.ep.title} (${t.ep.code})`);
-    return { id: 'tape:' + t.id, q: `The tape shows: ${t.text}. Which episode is that from?`, options, answer, why: `${t.text} is a scene from "${t.ep.title}" (${t.ep.code}).`, link: t.link, level: 3, kind: 'clip', topic: 'Clips', about: String(t.ep.s) };
+    const k = save.asked[t.id] = save.asked[t.id] === 0 ? 1 : 0, a = t.ask[k], pic = 'https://media.giphy.com/media/' + t.id; play.keep();
+    return { id: 'tape:' + t.id, ...a, link: t.link, level: 3, kind: 'clip', topic: 'Clips', about: String(t.ep.s),
+      clip: { src: pic + '/200.gif', still: pic + '/480w_s.jpg', alt: t.text, caption: `${t.text}.`, from: `${t.ep.code}: ${t.ep.title}`, credit: 'https://giphy.com/gifs/' + t.id } };
   };
   let asking = false;
   const quiz = async (t, title) => {

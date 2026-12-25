@@ -70,5 +70,5 @@ export const buildWorld = ctx => {
   };
   // lots also carry: y (ground height of the level pad), street, and drive { x, z, w, len, side } (the driveway)
   // blocks (the land made so far) and parts (the three makers) are here for tests
-  return { group, heightAt: net.heightAt, surfaceAt: net.surfaceAt, spawn, lots: net.lots, update, net, stats, blocks, parts: { ground, marks, green } };
+  return { group, heightAt: net.heightAt, surfaceAt: net.surfaceAt, spawn, start: net.start, lots: net.lots, update, net, stats, blocks, parts: { ground, marks, green } };
 };
