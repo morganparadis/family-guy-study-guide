@@ -3145,4 +3145,146 @@ const GAGS_RAW = String.raw`
 15x16|Ruth's birthday is where Meg finds roller derby
 22x6|Patty's cat gets a funeral
 24x7|Something is wrong at a sleepover, and Patty gets the blame first
+# Loretta Brown|who|Cleveland's first wife, who wanted a little more passion and found it next door.
+1x4|She makes her first appearance
+2x7|She loses the lead in the play to Diane Simmons
+3x4|Lois wants her as a witness, and she misses the whole confession
+4x5|Her affair with Quagmire ends the marriage
+7x1|She is tricked into coming back and says that she still loves Cleveland
+12x18|Peter does her voice for a prank call
+# Cleveland Jr.|who|Cleveland's son, who went away a small ball of energy and came back a large ball of calm.
+2x5|He makes his first appearance
+2x21|Peter thinks he has found the next golf star
+3x15|He is in a cheering crowd for a split second
+8x19|He comes back much bigger
+14x9|Peter shoots him by mistake while he climbs in a window
+14x17|His pants come from a company that makes grill covers
+16x4|He turns up at the drug den
+21x2|He calls Lois "sad lady" to her face
+21x9|He names his father's strangest hobby
+22x10|He is the first guest to get yelled at in the cabin
+23x12|The meat sticks in his socks attract a coyote
+# Rallo and Roberta|who|Cleveland's stepkids, who moved to Quahog when their own show ended.
+8x19|Rallo answers Peter with a fat joke at dinner
+9x18|Rallo is the Millennium Falcon's copilot
+12x20|They come to town with the family
+14x11|Rallo attends the premiere of a peanut butter ad
+14x16|Roberta is a guest at Bonnie's party
+15x9|Roberta goes sledding with the neighbors
+19x5|Peter and Cleveland both get Roberta's last name wrong
+21x6|Roberta wears a costume to the Halloween carnival
+# Stella|who|Peter's deaf coworker, who can tell who did it without hearing a thing.
+10x11|She takes Opie's place at the brewery
+12x15|Her cigarette breaks talk Peter into smoking
+12x17|Peter goes to Chicago in her place
+15x12|Peter asks her for advice when he loses his own hearing
+21x16|She gets six weeks off to mourn a cat
+# Jeffrey|who|Bruce's longtime boyfriend, then husband, then a sad story about a hat.
+12x1|He and Bruce once crossed to Block Island by sailboard
+14x14|Viewers finally get a good look at him
+19x6|Bruce marries him at the end of Meg's wedding
+22x1|Meg has a baby for the two of them
+23x13|He goes into the ocean after his hat
+# Olivia Fuller|who|A child star and Stewie's ex. The breakup involved a cardboard house and a match.
+3x18|She and Stewie are a hit until they are not
+5x7|They marry in a playhouse, and it goes badly
+15x1|She pushes Stewie out of his own band
+# Quagmire's kids|who|Nobody has the full count, least of all Quagmire.
+4x11|One of them lives in Madrid and has the catchphrase
+7x6|Three look-alikes at the same school call him Dad
+8x6|A baby named Anna Lee is left at his door
+10x21|One is a giraffe with his face, and he denies it
+17x15|He meets his grown daughter Courtney at a prom
+# Stacy Tucker|who|Tom Tucker's wife, and then very much not Tom Tucker's wife.
+1x2|Diane brings her up on the air
+2x7|She and Tom argue in a bar with Jake between them
+3x15|Tom calls to say that he will be late and mentions the pool boy
+5x2|Tom reports that the divorce is done
+20x7|Tom celebrates the anniversary of the divorce
+# Cheryl Tiegs|who|The model Quagmire never got over, who was a joke for years before she showed up.
+4x12|Quagmire mentions her
+8x7|He calls her the love of his life
+9x1|He is still angry that James Woods took her
+9x14|She finally appears, and Brian dates her
+# Michael Eisner|who|The man who ran Disney spent several seasons running into the Griffins.
+3x2|Brian washes his car in Hollywood
+3x13|He is at Carter's poker game
+3x21|He is back in the viewer mail stories
+4x7|He hands Brian a goodbye gift that is really a bill
+4x16|He is the villain at the end of the ride chase
+# Gene Shalit|who|A film critic with a large mustache and a pun for every crime.
+3x15|He gets his first mention
+3x21|Peter uses his face to end a kiss
+4x19|He robs Peter in movie titles
+9x14|Peter wears his face again to argue with somebody
+13x2|We see him at home with a wife the show made up
+# Kenny Loggins|theme|He sang half of the movies that Peter likes, and the show keeps paying him for it.
+5x1|His song plays as Peter passes a college exam
+5x18|A song of his plays as young Lois walks past the pool
+14x5|"Danger Zone" plays while young Peter swings nunchucks
+16x14|Peter hands out sunglasses that play his songs
+17x10|The guys watch Caddyshack, theme song included
+18x1|Joe tells him that the gopher sang it better
+20x4|He says that the show has bought him several hot tubs
+# Jolly Farm Revue|gag|The British children's show that Stewie loves enough to leave the country for.
+3x20|Stewie runs away to London to join the cast
+8x13|He gets on the show in disguise
+10x18|Peter would be lost without it
+12x19|Chris and Stewie watch it together
+13x10|It is on at Peter's party
+21x8|Its former child stars are not doing well
+# Cutaways that go wrong|gag|The show's favorite joke is a quick trip somewhere else. Sometimes the trip has problems.
+5x4|Stewie sets one up, and there is no clip
+6x3|Cleveland complains about shows that do this
+6x9|James Woods threatens to do one
+8x3|Vladimir Putin introduces the Russian version
+9x12|Peter steals one from Meg
+10x5|We see what everybody does while a cutaway plays
+10x14|Viewers have to read this one
+10x22|The British version of the show has its own
+12x9|A raise lets Peter afford a fancy lead-in
+12x13|Peter spends his Sundays preparing them
+13x1|Peter teaches Homer how they work
+13x17|Liam Neeson does one, and it is not funny
+13x18|The last one cost too much, so this one is old footage
+17x3|There is no time left for the cast of Parks and Recreation
+17x18|Lois declutters hers down to almost nothing
+19x4|Peter and Lois are trapped inside them
+19x19|Pouncy the cat gets a turn
+# Stewie gets drunk|gag|He is one year old. Somebody should really be checking his bottle.
+3x17|Brian gives him apple juice and tells him it is wine
+4x28|He drinks for real and drives into the Clam
+8x17|He and Brian share a bottle in a bank vault
+13x3|Cough medicine puts him in a top hat
+21x7|He and Quagmire have too much wine in Paris
+# Stewie gains weight|gag|The football head stays the same size. The rest of him does not.
+2x17|He eats until he is enormous
+11x17|Peter and the guys build him a jungle gym
+20x18|He tries to get in shape and goes through a wall
+# Bad disguises|gag|A hat, a mustache, and total confidence. It works more often than it should.
+1x6|Peter goes as a horse
+5x15|Stewie goes as a girl and feels right
+7x3|Three travelers sneak through wartime Germany
+8x13|Stewie gets a job as an actress
+10x20|Stewie ends up for sale at an auction
+16x10|Peter's Valentine disguise mostly involves missing glasses
+18x9|Brian goes as Santa to help Stewie
+20x12|Meg wears a dead man's pizza uniform
+21x8|Brian squashes Stewie's head into a square
+21x10|Peter goes out for drinks as a waffle
+# Communion wine|gag|It is one sip. Nobody in this family has ever stopped at one sip.
+1x1|Peter overdoes it in church
+2x12|Meg shows everybody the clip
+5x15|Stewie has too much and is declared possessed
+9x9|Now it is Lois who gets drunk on it
+# Hit by a car|gag|In Quahog, looking both ways is a matter of opinion.
+1x2|Meg runs over William Shatner
+2x4|Brian hits Dean Koontz while living life to the fullest
+3x17|Pearl goes outside for the first time in decades and meets a truck
+4x28|A boy chases Stewie's ball and becomes Casper
+10x20|The best lead in Paris runs in front of a bus
+12x6|Brian is hit, and for once it counts
+16x18|A hoverboard rider is texting when the bus comes
+18x5|A bus ends the fight between Brian and Quagmire
+20x1|Lois hits Doug
 `;
