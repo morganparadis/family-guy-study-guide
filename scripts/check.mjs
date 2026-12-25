@@ -5,7 +5,7 @@ import vm from 'node:vm';
 const load = (f, v) => vm.runInNewContext(fs.readFileSync(new URL('../data/' + f, import.meta.url), 'utf8') + ';' + v);
 const EP = load('episodes.js', 'EPISODES'), TYPES = ['Movies', 'TV', 'Music', 'Books & stage', 'History & news', 'Brands & games', 'People', 'Sports', 'Places'];
 const lines = s => s.trim().split('\n').map(l => l.split('|'));
-const refs = lines(load('references.js', 'REFERENCES_RAW')), facts = [...lines(load('facts.js', 'FACTS_RAW')), ...lines(load('hard.js', 'HARD_RAW')), ...[['episodes', 'EPISODES'], ['cutaways', 'CUTAWAYS'], ['people', 'PEOPLE']].flatMap(([f, n]) => lines(load(`quiz-${f}.js`, `QUIZ_${n}_RAW`)))].filter(f => f[0]);
+const refs = lines(load('references.js', 'REFERENCES_RAW')), facts = [...lines(load('facts.js', 'FACTS_RAW')), ...lines(load('hard.js', 'HARD_RAW')), ...[['episodes', 'EPISODES'], ['cutaways', 'CUTAWAYS'], ['people', 'PEOPLE'], ['lore', 'LORE']].flatMap(([f, n]) => lines(load(`quiz-${f}.js`, `QUIZ_${n}_RAW`)))].filter(f => f[0]);
 let bad = 0; const fail = (...a) => { bad++; console.log('FAIL', ...a); };
 const norm = s => s.toLowerCase().replace(/[’']/g, '').replace(/&(nbsp;)?/g, 'and').replace(/[^a-z0-9]+/g, ' ').trim();
 const seen = new Set();

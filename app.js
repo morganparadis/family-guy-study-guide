@@ -17,7 +17,7 @@ const refs = REFERENCES_RAW.trim().split('\n').map(l => {
   const [s, e, type, how, target, clue] = l.split('|'), ep = epAt.get(s + '|' + e);
   return { id: `r:${s}:${e}:${target}`, s: +s, ep, type, how, target, clue, who: WHO.filter(w => clue.includes(w)), hay: norm([target, ALSO[target] || '', clue, ep.title, type, ep.code].join(' ')) };
 });
-const facts = [FACTS_RAW, HARD_RAW, QUIZ_EPISODES_RAW, QUIZ_CUTAWAYS_RAW, QUIZ_PEOPLE_RAW].flatMap(x => x.trim().split('\n')).filter(Boolean).map(l => {
+const facts = [FACTS_RAW, HARD_RAW, QUIZ_EPISODES_RAW, QUIZ_CUTAWAYS_RAW, QUIZ_PEOPLE_RAW, QUIZ_LORE_RAW].flatMap(x => x.trim().split('\n')).filter(Boolean).map(l => {
   const [q, ans, wrong, level, extra, why = '', about] = l.trim().split('|'), reasons = why.split(';;').map(x => x.trim()), [a, ...also] = ans.split('~');
   return { id: 'f:' + q, q, a, also, who: about, wrong: wrong.split(';').map(x => x.trim()), level: +level, extra, notes: Object.fromEntries(wrong.split(';').map((x, i) => [x.trim(), reasons[i]]).filter(x => x[1])) };
 });
