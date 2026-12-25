@@ -2990,4 +2990,35 @@ const CUTAWAYS_RAW = String.raw`
 20|11|In memory of unused gym gear||A mournful tribute set to a Bee Gees tune honors home workout machines that now only collect dust.|Bee Gees, "Tragedy"|exercise equipment memorial treadmill lois weight
 20|14|Backstory Beach||As Chris runs along the shore, old clips play of his voice actor, Seth Green, in Dads, Can't Hardly Wait, and Greg the Bunny.|Big Little Lies|flashback jogging ocean memories montage
 22|15|Brian's winning goal|Brian Griffin|One good scratch behind the ears has Brian imagining a game-winning goal at a FIFA match.|FIFA|soccer dog ear spot stadium fantasy
+13|15|Don't Get Shot by a Bullet||A theater ad in the style of a cheery old snack bar promo gives some very basic safety advice.|Let's All Go to the Lobby|movie cinema gun popcorn 1950s jingle
+14|5|A word about Vodka Beer||The episode opens with a commercial for a made-up drink called Vodka Beer.||fake ad alcohol brewery cold open sponsor
+14|6|The Cosby Show, looking back||The Griffins watch the sitcom's opening redone in light of the charges against its star. He dances while his co-stars sit passed out.|The Cosby Show|bill cosby theme credits noid bea arthur nbc peacock
+14|18|Male models on The Price Is Right||Drew Carey's game show brings in male models. A contestant takes one look at Ken beside the new car and says no thanks.|The Price Is Right|drew carey prize showcase handsome tv
+15|9|How David Lynch Stole Christmas||Chris and Meg watch a holiday special in which director David Lynch comes down the chimney, hands a scared child a thumb, and wants black coffee.|David Lynch; How the Grinch Stole Christmas!|twin peaks santa confusing weird gift box
+15|10|On Stephen Curry's lap|Peter Griffin|Peter meets Stephen Curry in San Francisco and gets to sit on his lap at a press conference, acting up like the player's little girl.|Stephen Curry and his daughter Riley|basketball golden state warriors nba interview
+15|15|Arnold's new housekeeper||The guys watch a program at the bar in which Arnold Schwarzenegger is looking for a new housekeeper to romance.|Arnold Schwarzenegger|maid dating show tv clam affair
+15|16|Brigitte Nielsen on the brain|Peter Griffin|Peter tries to do math, but all that floats through his head is Brigitte Nielsen, with a James Brown song playing.|Brigitte Nielsen; "Living in America"|rocky iv numbers thinking daydream
+15|20|Fruit bouquet commercial||A TV ad sells bouquets made of fruit, to the same music as the old Ball in a Cup commercial.||edible arrangement gift birthday pineapple melon
+16|1|Vedder Call Saul||The Griffins watch a legal drama that mixes the lawyer Saul Goodman with the singer of Pearl Jam.|Better Call Saul; Eddie Vedder|grunge attorney breaking bad mumble tv
+16|18|Marvel's The Offenders||At the Clam, the guys watch a superhero team-up show whose cast is made up of famous men caught up in the #MeToo news, Harvey Weinstein and Bill Cosby among them.|The Avengers; #MeToo|matt lauer marvel heroes scandal tv bar
+18|10|Lego Spotlight||The family watches the serious newspaper drama Spotlight remade in Lego, with "Yakety Sax" playing over it.|Spotlight; The Lego Movie|boston globe reporters church benny hill toy bricks
+19|5|Predictions from February 2019||The show keeps bringing up forecasts it says were made in February 2019, all of them wildly wrong. One has Melania Trump deported to Slovenia.|Donald Trump, Melania Trump, Mike Pence, Chris Christie|future politics election white house running joke
+19|9|The letters of H&R Block||The letters in the tax company's name get voices, and so do a couple of letters that are not in it.|H&R Block|taxes alphabet talking accountant
+19|14|How the Muppet tune got stuck|Peter Griffin|Peter wonders why a Muppet song is in his head, then remembers it playing as his van dropped off a bridge.|Inception; The Muppet Show|dream slow motion fall water earworm
+19|17|Hurt knee in another language||An African man does Peter's old knee-clutching routine, with a click in place of the groan.||shin pain trip fall ow translation language
+20|1|Thom Yorke, by Casey Kasem|Dr. Hartman|Dr. Hartman puts on his Casey Kasem voice and insults the singer of Radiohead.|Casey Kasem; Radiohead's Thom Yorke|impression radio countdown top 40 doctor
+20|6|The magic wand wedding gift||The Griffins give the Swansons a plain stick as a wedding present, and Peter swears that it is a magic wand.||joe bonnie cheap bible leviticus regift
+20|7|The fitted sheet||In a scene made to look like a silent movie from the World War I era, Meg and Chris fail to fold a fitted sheet.|Silent movies|laundry bed black and white old film
+20|8|Detention with Bart Simpson|Stewie Griffin|Stewie sits in detention while Bart fills the chalkboard with praise for Disney. When Stewie objects, Mickey Mouse's voice comes out of him.|The Simpsons; Mickey Mouse|school lines punishment boss company
+20|13|West's Wonders||Mayor Wild West hosts a short trivia segment and claims that 40 percent of the ocean is fish urine.||sea water fact pee host education
+20|13|Lobsters on disability|Stewie Griffin|Blaming Brian for spilling Percocet in the sea, Stewie pictures lazy lobsters cheating the disability system.||boat pills opioid painkiller fishing benefits
+20|19|Joe counts sheep|Joe Swanson|Joe counts sheep to get to sleep, but his disabled one sues the farmer and ends up running the farm.|The Americans with Disabilities Act|bedtime insomnia wheelchair lawsuit fence ramp
+20|20|Welcome to Atlantic City||The New Jersey resort is introduced as the place behind Bruce Springsteen's gloomiest song.|Bruce Springsteen's "Atlantic City"|casino boardwalk commercial ad gambling
+21|3|Save Ellen's crew||A sad charity ad asks for help, but the poor mistreated creatures are the people who work on Ellen DeGeneres's talk show.|ASPCA ads; The Ellen DeGeneres Show|sarah mclachlan animals grip teamster sandwich eye contact
+21|10|Shawn Mendes saves the day|Lois Griffin|When the Coffee Hut won't take Lois's payment, singer Shawn Mendes steps in to rescue her.|Shawn Mendes|pop star card cafe pay hero
+21|10|The shiny keys show|Lois Griffin|Stewie refuses to put on his shoes until he is promised a show that is only keys being dangled.||baby distract jingle toddler tv
+21|17|Five miles away||A woman five miles from the Griffins calls Lois "The Pelican," and her husband has no idea whom she means.||nickname airbnb couple neighbor bird
+22|2|The WeWork Lunatic||A man known as the WeWork Lunatic takes the whole budget for the brewery's open office and pays it to himself as a holiday bonus.|WeWork|founder ceo money startup desk company
+22|2|Peter the tap dancer|Peter Griffin|Peter pictures himself with a career in tap dancing, which would bring in three figures a month.||shoes stage dance job income juilliard
+23|11|ER with Eastern medicine|Stewie Griffin|To make Rupert feel at home, Stewie records new lines over an old hospital drama and swaps in Eastern medicine.|ER|dub voice doctor china bear hospital
 `;
