@@ -46,6 +46,8 @@ node scripts/check-pics.mjs
 node scripts/stamp.mjs   # run last, before every publish, so browsers load the new files
 ```
 
+`stamp.mjs` also runs `scripts/pieces.mjs`, which cuts the notes and questions into the small files in `data/pieces/`. Those load faster on a phone. Never edit them, but do commit them.
+
 ## Sources
 
 Cutaways (`data/cutaways.js`), lore (`data/lore.js`), the full episode notes (`data/notes.js`), and character files (`data/characters.js`) are adapted and reworded from the fan-written [Family Guy Wiki](https://familyguy.fandom.com), and the text in those files is shared under [CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/), like the original. Some episode notes also draw on English Wikipedia season and episode articles and English Wikiquote season pages, both CC BY-SA, and are written fresh. They have not been checked against the episodes themselves.

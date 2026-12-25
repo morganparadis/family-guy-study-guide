@@ -154,3 +154,5 @@ a.credit{display:flex;align-items:center;min-height:44px;line-height:1.2}.meta a
 .top.pic{gap:14px}.top.pic>.lead{order:-1}.lead.mug{width:min(56vw,220px)}
 .jump,.filters{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*max(4vw,16px));padding:4px max(4vw,16px)}.jump a{flex:none}
 .filters{display:flex;gap:10px}.filters label{flex:0 0 150px;white-space:nowrap}.filters label:has(input){order:-1;flex:1 0 52vw}h1+.filters{margin-top:12px}.count{margin-top:14px}}
+/* a part of an episode page whose file is on its way: the tall ones keep a screen of room, so nothing in view jumps when they come */
+.soon:empty{display:none}.soon:not(:empty){min-height:100vh}.soon.lost-part{min-height:0;border:4px solid var(--k);background:#fff;padding:20px;margin-bottom:28px}.soon p{margin:0}
