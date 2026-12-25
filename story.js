@@ -62,7 +62,7 @@ const drawStory = (() => {
     let knots = [], tall = false, cur = null, pinned = false, wide = 0;
     const lay = () => {
       const W = weave.clientWidth; if (!W || W === wide) return; wide = W; tall = W < 640;
-      const N = ARCS.length, gutter = tall ? 46 : W > 1000 ? 292 : 246, step = tall ? (W - gutter - 26) / (N - 1) : W > 1000 ? 23 : matchMedia('(pointer:coarse)').matches ? 28 : 21, // fingers need taller rows than a mouse
+      const touch = matchMedia('(pointer:coarse)').matches, N = ARCS.length, gutter = tall ? 46 : W > 1000 ? 292 : touch ? 280 : 246, step = tall ? (W - gutter - 26) / (N - 1) : W > 1000 ? 23 : touch ? 28 : 21, // fingers need taller rows than a mouse
         H = tall ? NS * 92 + 20 : (N - 1) * step + 76;
       const time = t => tall ? 10 + t * 92 : gutter + 14 + t / NS * (W - gutter - 34), across = l => tall ? gutter + 12 + l * step : 38 + l * step;
       const P = (t, l) => tall ? [across(l), time(t)] : [time(t), across(l)];
