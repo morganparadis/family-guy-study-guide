@@ -819,6 +819,47 @@ francis|meg|family|He raised her father, and he died at her birthday party.|5x10
 carol-west|patrick-pewterschmidt|family|They are brother and sister, and Lois is the third.|4x17
 carol-west|stewie|family|She is his aunt, and she keeps getting married.|9x15
 marguerite-pewterschmidt|stewie|family|She was his mother's great-aunt, and she left the family a mansion.|2x1
+stu-griffin|stewie|family|They are the same person, about 30 years apart.|4x30
+stu-griffin|lois|family|She is still his mother in the future.|4x30
+francois|bonnie|love|He courted her in Paris, but a call to Joe brought her home.|9x17
+francois|joe|enemies|He tried to win Joe's wife while Joe was home in Quahog.|9x17
+francois|lois|knows|She walked in and found him with Bonnie.|9x17
+daggermouth|peter|enemies|Peter hunted it for the reward and found out that it was a robot.|3x10
+daggermouth|salty|work|Salty built it to sell merchandise.|3x10
+daggermouth|seamus|knows|Seamus warned Peter about it.|3x10
+salty|peter|knows|He paid Peter $50,000 to keep quiet about the robot fish.|3x10
+hennessey|peter|enemies|He tormented Peter and gave him bad directions on purpose.|3x10
+black-knight|peter|enemies|Peter's childhood hero became his rival, and Peter beat him in a joust.|3x9
+black-knight|mort|enemies|Mort ran from their joust and then had his car towed.|3x9
+dallas-portland|tom-tucker|enemies|He took Tom's job at the news desk.|14x18
+shelby-jeweler|brian|love|He pretended to be rich to date her, and the lie bothered her most.|14x18
+shelby-jeweler|chris|knows|He swallowed the $10,000 ring that Brian bought at her store.|14x18
+gloria-ironbachs|peter|enemies|She sent him off to learn how to treat women.|2x8
+gloria-ironbachs|lois|enemies|They fought at a charity dinner after she insulted Lois's family.|2x8
+gloria-ironbachs|sarah-bennett|work|She was Sarah's lawyer in the case over Peter's joke.|2x8
+sarah-bennett|peter|enemies|She sued because of a joke he told at work.|2x8
+sarah-bennett|jonathan-weed|work|They both worked with Peter at the toy factory.|2x8
+boothbishop|peter|enemies|Pirate Peter attacked his car and stole his cargo.|6x12
+anna-vet-intern|chris|love|They dated until he followed Peter's advice and treated her badly.|6x12
+anna-vet-intern|peter|knows|His advice to Chris is what ended the romance.|6x12
+adrien-beaky|peter|friends|Peter stole him and became a pirate to match.|6x12
+jamie-handyman|lois|love|She had a crush on him and fought Meg for his attention.|20x18
+jamie-handyman|meg|knows|Meg went as far as stilts to impress him.|20x18
+jamie-handyman|stewie|knows|Stewie hid in the luggage of his twin brother.|20x18
+chase-stuntman|brian|enemies|He used Brian as Rover IV in stunts that had killed three earlier dogs.|21x18
+chase-stuntman|stewie|enemies|Stewie tried to trick him out of reward money.|21x18
+dennis-boyfriend|bruce|love|They met in Bermuda, and Bruce married him after Jeffrey's death.|25x0b
+dennis-boyfriend|jeffrey|knows|He met Jeffrey on the trip where Jeffrey was killed by sharks.|23x13
+bj-bruce-jeffrey|bruce|family|Bruce is his father.|25x0b
+bj-bruce-jeffrey|liza-baby|family|She is his sister.|25x0b
+bj-bruce-jeffrey|jeffrey|family|He is named in honor of Bruce's late husband.|25x0b
+the-devil|stewie|enemies|Stewie complained so much that he quit running Hell.|25x0
+the-devil|brian|enemies|He handed Hell over to Brian and Stewie when he quit.|25x0
+steve-bellows|joe|enemies|Joe jailed him, and he wanted revenge when Joe landed in the same prison.|3x4
+steve-bellows|peter|enemies|He planned to kill Peter along with the rest of Joe's friends.|3x4
+eliza-pinchley|nigel-pinchley|family|He is her father.|3x4
+eliza-pinchley|stewie|friends|Stewie taught her proper speech to win a bet.|3x4
+eliza-pinchley|brian|knows|Brian bet against Stewie's speech lessons for her.|3x4
 `;
 // Episodes each character appears in, mostly from the wiki's cast lists. * means nearly every episode.
 // Plain mentions and scenes only on the DVD are left out, and the lists have gaps.
@@ -1046,4 +1087,24 @@ vivienne-tycoon|24x10
 guillermo-softball|1x5,2x7,2x12
 dr-kaplan|2x4,2x13,3x1
 meredith-nanny|20x7
+stu-griffin|4x29,4x30
+francois|9x17
+daggermouth|3x10
+salty|3x10
+hennessey|3x10
+black-knight|3x9
+dallas-portland|14x18
+shelby-jeweler|14x18
+gloria-ironbachs|2x8
+sarah-bennett|2x8
+boothbishop|6x12,17x8
+anna-vet-intern|6x12
+adrien-beaky|6x12
+jamie-handyman|20x18
+chase-stuntman|21x18
+dennis-boyfriend|23x13,24x2,25x0b
+bj-bruce-jeffrey|25x0b
+the-devil|25x0
+steve-bellows|3x4
+eliza-pinchley|3x4
 `;

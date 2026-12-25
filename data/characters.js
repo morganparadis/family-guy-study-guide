@@ -2173,4 +2173,142 @@ const CHARACTERS_RAW = String.raw`
 - Lois got the truth from her sister, Jacqueline, whose eyesight comes and goes.|20x7
 - Carter blamed the affair on Babs and a five-year headache brought on by a Phil Collins song.|20x7
 - He had a copy of the pond built near the mansion to make it up to Lois.|20x7
+# stu-griffin|Stu|Stu Griffin|Stewie at 35|Seth MacFarlane|4x30
+> Stewie set off to meet his father and found himself instead. He was not impressed by what he had turned into.
+- He is Stewie as a grown man, met on a trip into the future.|4x30
+- He is a timid, lonely clerk at an electronics store, and he dreads working the returns counter on Tuesdays.|4x30
+- Stewie first spotted him on television and hoped that he was looking at his real father.|4x29
+- An accident at the pool as a baby is what made him so timid. Stewie went back and fixed it.|4x30
+- Stewie's meddling with his life cost him his job.|4x30
+- He has news from history: Walt Disney was thawed out, and the tales of Jesus's powers were a bit exaggerated.|4x30
+# francois|François|François|Bonnie's admirer in Paris||9x17
+> He had charm, a French accent, and a lot in common with Joe. That last part was the trouble.
+- He took a shine to Bonnie when she and Lois went to Paris.|9x17
+- He gets around in a wheelchair, just like the husband Bonnie had left at home.|9x17
+- He borrowed his romantic lines from Meat Loaf's "I'd Do Anything for Love."|9x17
+- He admitted that Paris has its problems too, chiefly mimes attacking other mimes.|9x17
+- Lois came back from shopping and found him in Bonnie's room.|9x17
+# daggermouth|Daggermouth|Daggermouth|The most feared fish in Quahog||3x10
+> A monster of the deep with a price on its head. It was also a machine with a merchandise line.
+- It was a legendary killer fish, and there was a reward for anybody who caught it.|3x10
+- Peter went after the reward because he needed the money.|3x10
+- Seamus warned Peter about it before he set out.|3x10
+- It turned out to be a robot, built by a fisherman named Salty to sell souvenirs.|3x10
+- It ends the story with a show of its own, called Daggermouth and Boom Boom.|3x10
+- A punk band from Vancouver took its name.|3x10
+# salty|Salty|Salty|Fisherman who faked a sea monster|Brian Doyle-Murray|3x10
+> Everybody thought a fish had killed him. He was alive, well, and working on a television pitch.
+- The town believed that the killer fish Daggermouth had finished him off.|3x10
+- He had really built the fish himself, as a robot, to sell merchandise.|3x10
+- He pitched Daggermouth to Nickelodeon as a series.|3x10
+- He gave Peter $50,000 to keep the secret.|3x10
+# hennessey|Hennessey|Hennessey|Rival fisherman|Michael Chiklis|3x10
+> Peter took up fishing for a living. This man took up making him regret it.
+- He was a fellow fisherman who picked on Peter from the start.|3x10
+- He sent Peter to a "great fishing spot" that turned out to be Sharon, Massachusetts.|3x10
+- Following his directions, Peter's boat crashed into a bar mitzvah.|3x10
+- His voice belongs to Michael Chiklis.|3x10
+# black-knight|The Black Knight|The Black Knight|Star of the Renaissance fair|Will Ferrell|3x9
+> He was Peter's boyhood hero. Then Peter met him as a grown man, and the armor came off.
+- Peter remembers him as a hero who once rescued him, but Peter had been given LSD that day and told it was a cheeseburger.|3x9
+- Peter lost his job at the toy factory and tried out as a jouster to be near him.|3x9
+- He got jealous over his girlfriend, Maid Madeline, and chased Peter away.|3x9
+- Mort was so afraid of him that he ran away from their joust.|3x9
+- He lost to Peter after hearing, in the middle of the match, that his Hyundai was being towed.|3x9
+- Peter was offered his job as the champion and turned it down.|3x9
+# dallas-portland|Dallas Portland|Dallas Portland|The reporter who replaced Tom Tucker|Ken Marino|14x18
+> He is named for two cities and handsome enough for both.
+- He is the younger, better-looking man who took over Tom Tucker's news desk.|14x18
+- The wives in the neighborhood got together just to watch him read the news.|14x18
+- He came out to cover Tom's threat to jump.|14x18
+- Peter pretended to be the desperate one, which gave Tom the chance to look like a hero on camera.|14x18
+# shelby-jeweler|Shelby|Shelby|The jeweler Brian lied to||14x18
+> She could spot a real diamond. Spotting a fake millionaire took a little longer.
+- She works at a store called Jason Jewelry, where Brian met her.|14x18
+- Brian told her that he was a millionaire.|14x18
+- He bought a $10,000 ring to keep the act going.|14x18
+- Chris swallowed the ring because he took it for a lug nut.|14x18
+- She minded the lying more than she minded his empty wallet.|14x18
+# gloria-ironbachs|Gloria Ironbachs|Gloria Ironbachs|Lawyer who tried to fix Peter|Candice Bergen|2x8
+> She set out to teach Peter some respect. It worked too well, and then Lois had to undo it.
+- She is a feminist lawyer who took the case when Peter's joke got him sued.|2x8
+- She said that the case would go away if Peter took a sensitivity class at the community center.|2x8
+- The class did nothing for him, so he was sent on a women's retreat.|2x8
+- She insulted Lois's family at a charity dinner, and the two of them got into a fight.|2x8
+- Her suit was torn before that fight was over.|2x8
+# sarah-bennett|Sarah Bennett|Sarah Bennett|The co-worker who sued over a joke|Faith Ford|2x8
+> Peter told her a joke. She told a lawyer.
+- She heard one of Peter's jokes at the factory and did not find it funny.|2x8
+- She sued, with Gloria Ironbachs as her lawyer.|2x8
+- The case is the reason that Peter went to sensitivity training and then to a women's retreat.|2x8
+- Faith Ford is her voice. She and Candice Bergen, the voice of the lawyer, are also together in the show's Murphy Brown gag.|2x8,2x11
+# boothbishop|Boothbishop|Boothbishop|The British driver Peter robbed||6x12
+> He was out for a drive in a classic green Mini. Then a pirate ship on wheels pulled up beside him.
+- He was attacked on the road while Peter was living as a pirate.|6x12
+- The two of them fought with swords through the car windows, with one driver's wheel on the right and one on the left.|6x12
+- Cannons blasted from car to car, like two warships meeting.|6x12
+- Peter's crew made off with a load of spices, tobacco, and sugar cane.|6x12
+- His name comes back years later in another episode with British characters.|17x8
+# anna-vet-intern|Anna|Anna|Chris's girlfriend from the vet's office|Amanda Bynes|6x12
+> Chris won her heart by being himself. Then he took dating advice from his father.
+- She worked as an intern at the animal hospital, where Chris met her.|6x12
+- Chris sang "Crazy for You" to her.|6x12
+- Peter told Chris to be mean to her, and she broke up with him for it.|6x12
+- Her hair is red in the publicity art and blonde in the episode.|6x12
+- She is counted among Chris's past girlfriends in a later story.|20x18
+# adrien-beaky|Adrien Beaky|Adrien Beaky|The parrot who made Peter a pirate||6x12
+> One stolen bird, one eye patch, and Peter had a whole new career.
+- Peter stole him from the vet's office.|6x12
+- Having a parrot on his shoulder is what turned Peter into a pirate.|6x12
+- His name is a pun on the actor Adrien Brody.|6x12
+- He died of his battle wounds back at the vet's, and word is that he did not go with much dignity.|6x12
+- Peter was sad only until a pipe organ took his mind off it.|6x12
+- The theft gets a mention again in season 21.|21x2
+# jamie-handyman|Jamie|Jamie|The handyman Meg and Lois fought over|Justin Hartley|20x18
+> He came to fix a few things around the house. He left it in pieces, and so did a rocket.
+- Meg and Lois both fell for him and competed for his attention.|20x18
+- The sight of him makes Lois blurt out, "Bocce balls!"|20x18
+- Meg tried stilts to get him to notice her.|20x18
+- He was launched by rocket into the power lines, said he was fine, and was hit by a truck.|20x18
+- Arby's did the food at his funeral, where guests were told to litter.|20x18
+- He has an identical twin from Florida, and Stewie went home in the twin's luggage.|20x18
+# chase-stuntman|Chase|Chase|Stunt star of the internet|Karan Brar|21x18
+> He makes dangerous videos with his dog. Ask what happened to the last dog.
+- He is an influencer who lives in a TikTok house full of ring lights.|21x18
+- He calls every one of his dogs Rover, and Brian was Rover IV.|21x18
+- The number is there because his stunts keep killing the dogs.|21x18
+- Stewie and Brian had been trying to cheat him out of a reward.|21x18
+# dennis-boyfriend|Dennis|Dennis|Bruce's second husband||23x13
+> He met Bruce on a trip that went very badly for somebody else. By Christmas they were married.
+- He met Bruce, Jeffrey, and Stewie on vacation and told them there would be a "sacrifice" on the volcano. It was a group selfie.|23x13
+- He comforted Bruce after sharks killed Jeffrey.|23x13
+- He was Bruce's new boyfriend by the next fall.|24x2
+- He and Bruce are married by the Christmas of season 25.|25x0b
+# bj-bruce-jeffrey|B.J.|Bruce Jeffrey|Bruce's son|Mike Henry|25x0b
+> His name is a tribute to the man his father lost. He also has a job lined up on another show.
+- He is the son of Bruce and the brother of Liza, and the Griffins learned about him at the Christmas festival.|25x0b
+- The letters stand for Bruce Jeffrey, in honor of Bruce's late husband.|25x0b
+- Mike Henry, who also plays Bruce, is his voice.|25x0b
+- He is due to be a main character in the spinoff Stewie, planned for 2027.|25x0b
+# the-devil|The Devil|The Devil|Tired boss of Hell|Kieran Culkin|25x0
+> He never asked for this job. One day with Stewie and Brian was enough to make him quit it.
+- Stewie and Brian met him after they were killed by an SUV.|25x0
+- He says that he did not want the job, and that it comes with a lot of office chores.|25x0
+- Their constant complaints made him walk out and leave the two of them in charge.|25x0
+- A pep talk got him to come back to work.|25x0
+- He keeps a list of sins, and it includes things that Stewie and Brian did many seasons ago.|25x0
+# steve-bellows|Steve Bellows|Steve Bellows|Criminal out to get Joe|Ed Asner|3x4
+> Joe put him away. He spent his time in prison planning a visit.
+- He is one of the toughest criminals Joe ever sent to jail.|3x4
+- He was locked up in the same prison as Joe and the guys after the fire at the bar.|3x4
+- He planned to kill Joe and all of his friends at midnight on Saturday.|3x4
+- Ed Asner is the actor who gives him his gruff voice.|3x4
+# eliza-pinchley|Eliza Pinchley|Eliza Pinchley|The neighbor girl Stewie tried to refine||3x4
+> Stewie bet that he could teach her to speak like a lady. He won for almost a whole party.
+- She is the daughter of Nigel Pinchley, the Englishman who took over the Drunken Clam.|3x4
+- Stewie bet Brian that he could cure her of her Cockney accent before her birthday party.|3x4
+- The story follows My Fair Lady, with Stewie as the teacher.|3x4
+- She spoke beautifully at the party until an accident brought the old accent right back.|3x4
+- Her father was hanged, and she was sent to an orphanage.|3x4
+- She wrote Stewie a letter that included her plan to kill Lois.|3x4
 `;
