@@ -42,15 +42,15 @@ export const makeDecor = (ctx, event) => {
   if (event.fireworks) { const pos = [], who = []; for (let b = 0; b < BURSTS; b++) for (let k = 0; k < SPARKS; k++) { const y = rnd() * 2 - 1, a = rnd() * 6.2832, r = Math.sqrt(1 - y * y), v = .82 + rnd() * .18; pos.push(Math.cos(a) * r * v, y * v, Math.sin(a) * r * v); who.push(b); }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('who', new THREE.Float32BufferAttribute(who, 1));
     const at = Array.from({ length: BURSTS }, () => new THREE.Vector4(0, 0, 0, 9)), tint = Array.from({ length: BURSTS }, () => new THREE.Vector4(1, 1, 1, 20)), size = { value: 1 }, colors = event.fireworks.map(c => new THREE.Color(c));
-    const m = new THREE.ShaderMaterial({ name: 'fireworks', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { at: { value: at }, tint: { value: tint }, size },
+    const m = new THREE.ShaderMaterial({ name: 'fireworks', transparent: true, depthWrite: false, uniforms: { at: { value: at }, tint: { value: tint }, size },
       vertexShader: `uniform vec4 at[${BURSTS}]; uniform vec4 tint[${BURSTS}]; uniform float size; attribute float who; varying vec4 vC;
-        void main(){ int i = int(who + .5); float t = at[i].w, k = 1. - exp(-2.6 * t); vec3 p = at[i].xyz + position * tint[i].w * k; p.y -= 2.2 * t * t; vC = vec4(tint[i].rgb, clamp(1.6 - t * .62, 0., 1.) * step(t, 2.6)); vec4 v = viewMatrix * vec4(p, 1.); gl_Position = vC.a > 0. ? projectionMatrix * v : vec4(2., 2., 2., 1.); gl_PointSize = clamp(size * 1700. / -v.z, 3., 24.) * min(1., .3 + t * 2.); }`,
-      fragmentShader: `varying vec4 vC; void main(){ float d = length(gl_PointCoord - .5) * 2.; float a = smoothstep(1., .1, d) * vC.a; if (a < .01) discard; gl_FragColor = vec4(vC.rgb * 1.2 + smoothstep(.4, 0., d) * .25, a);
+        void main(){ int i = int(who + .5); float t = at[i].w, k = 1. - exp(-2.6 * t); vec3 p = at[i].xyz + position * tint[i].w * k; p.y -= 2.2 * t * t; vC = vec4(tint[i].rgb, clamp(1.6 - t * .62, 0., 1.) * step(t, 2.6)); vec4 v = viewMatrix * vec4(p, 1.); gl_Position = vC.a > 0. ? projectionMatrix * v : vec4(2., 2., 2., 1.); gl_PointSize = clamp(size * 2900. / -v.z, 4., 40.) * min(1., .3 + t * 2.); }`,
+      fragmentShader: `varying vec4 vC; void main(){ float d = length(gl_PointCoord - .5) * 2.; float a = smoothstep(1., .1, d) * vC.a; if (a < .01) discard; gl_FragColor = vec4(vC.rgb * 1.15 + smoothstep(.4, 0., d) * .35, a);
         #include <colorspace_fragment>
         }` });
     const sky = new THREE.Points(g, m); sky.name = 'fireworks'; sky.frustumCulled = false; sky.visible = false; scene.add(sky); let next = 1, n = 0;
     parts.push((dt, s) => { let live = false; for (const p of at) if (p.w < 2.6) { p.w += dt; live = true; }
-      if ((next -= dt) <= 0) { next = .7 + rnd() * 1.3; if (dark() > .6 && !calm()) { const a = (s.heading || 0) + (rnd() - .5) * 2, r = 110 + rnd() * 90, p = at[n]; p.set(s.x + Math.sin(a) * r, (s.y || 0) + 48 + rnd() * 34, s.z + Math.cos(a) * r, 0); const c = colors[rnd() * colors.length | 0]; tint[n].set(c.r, c.g, c.b, 17 + rnd() * 12); n = (n + 1) % BURSTS; live = true; } }
+      if ((next -= dt) <= 0) { next = .35 + rnd() * .7; if (dark() > .6 && !calm()) { const a = (s.heading || 0) + (rnd() - .5) * 1.5, r = 110 + rnd() * 90, p = at[n]; p.set(s.x + Math.sin(a) * r, (s.y || 0) + 36 + rnd() * 26, s.z + Math.cos(a) * r, 0); const c = colors[rnd() * colors.length | 0]; tint[n].set(c.r, c.g, c.b, 22 + rnd() * 14); n = (n + 1) % BURSTS; live = true; } }
       size.value = ctx.look?.renderer?.getPixelRatio?.() || 1; sky.visible = live; }); }
   return { yards, close, meshes, update: (dt, s) => { for (const p of parts) p(dt, s); } };
 };
