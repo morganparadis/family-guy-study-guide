@@ -8569,6 +8569,7 @@ const NOTES_RAW = String.raw`
 21|6|L|Small facts|Stewie wants the credit|Beating the hologram with static was Stewie's plan, and he resents that no one mentions it.
 21|6|L|Small facts|Peter's modest promise|Peter pledges to be a better husband and father, aiming for half the quality of his hologram.
 21|6|L|Behind the scenes|Written by Evan Waite|Evan Waite wrote the script and Joseph Lee directed it. The production code is MACX03.
+21|6|L|Small facts|No car keys, no escape|Lois and the kids work out that the perfect new Peter is a fake and try to leave. They get nowhere, because he is the one with the car keys.
 21|7|R|Brands & games|Ben & Jerry's|Lois gets Peter to bid on a Vermont trip by dangling a visit to this ice cream maker.
 21|7|R|Brands & games|TED Talks|Brian says that he is preparing one of these lectures, but Stewie sees adult videos reflected in his eyes.
 21|7|R|Brands & games|Kibbles 'n Bits|Brian insists on first class to Paris, no male flight attendants, and this dog food with the kibbles taken out.
@@ -8797,6 +8798,8 @@ const NOTES_RAW = String.raw`
 21|11|L|Small facts|Peter coined another phrase|Meg Ryan gives Peter credit for being the first to use the line "So that happened."
 21|11|L|Hidden details|A laptop of its time|Peter's story comes with a period prop, a gigantic laptop of the kind sold in the 1990s.
 21|11|L|Behind the scenes|Written by Patrick Meighan|The script is by Patrick Meighan, with Steve Robertson directing. It carries production code MACX02. It is number 2 in its production run but aired eleventh in the season.
+21|11|R|Movies|In the Cut|Peter follows Meg Ryan from one of her movies to the next. They finally say that they love each other in the middle of this dark 2003 thriller.
+21|11|L|Small facts|Two jaw operations in one love story|Joe's first dance partner, Dancy McGee, drops out because of jaw trouble. His new partner, Jennifer Schnozz, needs a jaw operation, too, before the two of them dance in the talent show.
 21|12|R|People|Al Pacino|News of a scavenger hunt brings out Peter's "inner" version of this actor, shown as movie clips playing inside his mouth.
 21|12|R|Movies|Nomadland|Principal Shepherd's pedal bus is filthy because he has been living in it, in the style of this film.
 21|12|R|Brands & games|Goodwill|Cleveland Jr. and Meg each got their very first bra from this thrift store.
@@ -11227,6 +11230,7 @@ const NOTES_RAW = String.raw`
 21|19|L|Hidden details|The thick cable home|Ivan's house stands out from its surroundings because of the enormous internet cable running up to it.
 21|19|L|Hidden details|Peter's glasses go missing|When Lois's curved spine returns and startles Peter, the middle of his glasses vanishes.
 21|19|R|TV|Euphoria|Stewie wants to know if Brian wrote to Zendaya as the star of this drama or as the Disney Channel kid.
+21|19|L|Hidden details|The check mark is green|Brian thinks that he has been verified, but Stewie sees that the check mark is green. The real one is blue, so somebody must have hacked the account.
 10|21|L|Small facts|Joe Workingman|Carter poses at the Tea Party rally as an ordinary laborer who goes by the name Joe Workingman.
 10|21|L|Places and things|Life without city services|Five days after city government closes, matters have grown so bad that power and water are unavailable and citizens are rioting in the streets.
 10|21|L|Small facts|Peter checks his reviews|After his speech persuades the town to restore government, Peter looks online to see what people are saying about him and is disappointed.
@@ -14205,6 +14209,7 @@ const NOTES_RAW = String.raw`
 21|3|L|Small facts|Joe puts a stop to it|Joe is the one who ends the window shows. He tells Lois that his friendship with Peter matters more.
 21|3|L|Small facts|Making up behind bars|Peter and Lois patch things up at the jail. Each admits that the mystery is gone and that they would still choose each other.
 21|3|L|Small facts|A carload of plush passengers|Rupert is not riding alone when Stewie crashes. Other stuffed animals are along for the drive.
+21|3|R|Brands & games|Range Rover|Carter means to give Peter and Lois a real one for their anniversary. He buys the child-size version by mistake, and Stewie takes up the fancy lifestyle that goes with it.
 23|1|L|Hidden details|The school takes the sequel's name|Maverick comes back after decades away to find that the flight academy is now called Top Gun: Maverick.
 23|1|L|Small facts|How Goose is lost|Goose dies on a mission during their training, when the plane he shares with Maverick goes down.
 23|1|L|Small facts|Shot down and reconciled|Rooster is not really ready to be a pilot. He and Maverick settle their differences only after both of them lose their jets over enemy land.
@@ -14345,6 +14350,7 @@ const NOTES_RAW = String.raw`
 20|12|L|Small facts|The pizza was forbidden|The whole disaster starts because nobody wants the healthy dinner that Lois left. They order a pizza behind her back.
 20|12|L|Small facts|Peter is glad he was left out|Lois says she is sorry for taking Quagmire to the reunion. Peter is not hurt at all, and he hugs her for sparing him the trip.
 23|14|L|Small facts|Peter keeps quiet about Joe|Lois comes home having done nothing. Peter is the one with a secret, and he is a nervous wreck trying to hide it.
+23|14|L|Behind the scenes|Fox sent out the wrong plot|One of Fox's two announcements for this episode described a trip to a fancy resort with Quagmire. That was the plot of "The Fat Lotus," which had aired 11 days earlier.
 2|8|L|Places and things|Quahog Airport Inn|The promise of a free boat brings Peter to this hotel, where he has to survive a pushy timeshare pitch.
 2|8|L|Small facts|The class that did not work|Gloria offers to let the lawsuit go if Peter takes sensitivity training. He learns nothing, so he is shipped to the women's retreat.
 2|8|L|Small facts|Pain changes Peter|Talking does nothing for Peter at the retreat. What finally transforms him is a dose of pain on the level of giving birth.
@@ -14455,6 +14461,7 @@ const NOTES_RAW = String.raw`
 24|12|L|Small facts|Cleveland looks it up|Peter has no idea what his old toy is worth. Cleveland does the research and comes up with $100,000.
 24|12|L|Small facts|Three clean results|Peter is the only one of the four friends with a surprise inside him. Cleveland, Joe, and Quagmire all pass their exams.
 24|12|L|Small facts|Whose cat was it?|Brian thinks that he has gotten away with the accident at the shelter. Then he learns that the kitten belongs to the mayor.
+24|12|L|Small facts|Same time in five years|Quagmire suggests renting the same cabin for the next round of colonoscopies, five years from now. Peter has to tell him that the owner is furious about the mess.
 2|9|R|TV|Jeopardy!|At the TV station, ABC's screen is devoted to quiz programs in the style of this one.
 2|9|R|TV|Dawson's Creek|The WB's screen in the network hallway stands for teen dramas like this one.
 2|9|R|People|Greg Gumbel|He and his brother Bryant are the stars of the canceled beach crime show that Peter cannot live without.
@@ -14519,6 +14526,7 @@ const NOTES_RAW = String.raw`
 24|13|L|Small facts|The ring from Rupert|Stewie shows off an engagement ring and says that it came from his teddy bear.
 24|13|L|Small facts|Chris scolds Brian|When Brian refuses to attend the wedding, it is Chris who tells him that he is thinking only of himself.
 24|13|L|Small facts|The tape makes the news|Peter and Lois learn how far their private video has traveled when Quahog 5 News reports on it.
+24|13|L|Small facts|Chris is up for the award, too|Chris wraps up the wedding story as the narrator. He adds that he is in the running for the same award that his parents won for their tape.
 7|9|L|Small facts|The wire is discovered|O.J. finds out that Peter is recording him and is sad that he cannot get away from the accusations. Peter feels so bad that he declares him innocent.
 7|9|L|Small facts|Peter's shrug of a verdict|Peter defends his new friend for most of the episode. After the stabbings, he calmly concedes that O.J. was probably guilty.
 7|9|L|Small facts|The party was meant to help|Peter invites the town over so that people can get to know O.J. The guests arrive as a mob instead.
@@ -14883,6 +14891,7 @@ const NOTES_RAW = String.raw`
 21|1|R|Movies|No Country for Old Men|It is one of eight titles on Peter's wheel, and one of the five that are left without a parody.
 21|1|R|People|Jodie Foster|When Lois's Clarice collects an Oscar, the joke blends the FBI trainee with the actress who played her.
 21|1|L|Small facts|Lecter gives up on hints|Stewie's Lecter gets so frustrated trying to guide Lois's Clarice that he simply tells her the killer's name.
+21|1|L|Hidden details|Brian is on the menu|Brian plays Frederick Chilton, who takes Clarice to meet Lecter. When Lecter calls her at the end, he has just seen Brian get off a plane and has dinner plans for him.
 24|1|R|Brands & games|Oreo|Stewie's scheme to steal the cookies from Lois's shopping sets the whole story in motion. At the end, she still will not give him one.
 24|1|L|Small facts|Candy that was not candy|Stewie's first high is an accident. He finds Brian's gummies from the dispensary and takes them for ordinary sweets.
 24|1|L|Small facts|Daycare catches Stewie|Stewie's condition is noticed at daycare. He is sent home, and Lois loses custody of him for a while to Joe and Bonnie.
@@ -15105,6 +15114,7 @@ const NOTES_RAW = String.raw`
 18|18|R|Music|Daughtry|Lois is still a proud fan of this rock band, going by her Instagram name, @DaughtryMom.
 21|15|R|History & news|Emmy Awards|Peter gets only black coffee and toast at Bob's restaurant, because he has none of these trophies to show.
 21|15|R|TV|House Hunters|A cutaway imagines an Australian edition of the real estate show.
+21|15|L|Small facts|Peter looks in from a giraffe|At the end, Peter turns up outside the Pewterschmidt mansion on a giraffe. He agrees that Carter's dinner table is too long.
 9|13|R|History & news|Columbine High School massacre|One of Peter's failed teenage looks is a trench coat outfit that alludes to this 1999 tragedy.
 9|13|L|Small facts|Carter attacks a bench|Carter hires a backhoe to wreck the things that Peter loves, and a sidewalk bench is slowly crushed along the way.
 7|9|R|Music|Dust in the Wind|This Kansas song plays as Peter wanders around town, worrying about spending a day with O.J. Simpson.
@@ -15483,6 +15493,8 @@ const NOTES_RAW = String.raw`
 25|0|L|Behind the scenes|Three Halloweens in a row|This is Hulu's third straight Halloween special from the show, after "Peter, Peter, Pumpkin Cheater" in 2024 and "A Little Fright Music" in 2025.
 25|0|L|Behind the scenes|An Oscar winner in Hell|Kieran Culkin had won an Academy Award for "A Real Pain" before he took on the Devil.
 25|0|L|Callbacks across seasons|Lois is on the charge sheet|Stewie's many attempts to kill Lois are among his sins, even though he gave up on that goal long ago.
+25|0|L|Places and things|Hell has a waiting room|Stewie and Brian do not land in a pit of fire. They wake up in the Devil's waiting room, and he takes them on a tour from there.
+25|0|L|Small facts|Stewie wants tougher rules|Hell already has a section for people who share a streaming password. Stewie argues that they deserve something even worse.
 25|0b|R|Music|Jingle Bells|Chris likes to open his caroling set with the playground version of this song, the one about Batman.
 25|0b|R|Brands & games|AirPods|Lois decides to be the kind of mom who always has these in, so she can play a podcast while Peter complains.
 25|0b|R|History & news|Jesus|He tells Brian that risking his health for a good performance is a form of charity.
@@ -15579,6 +15591,9 @@ const NOTES_RAW = String.raw`
 24|1|L|Behind the scenes|Not written as a milestone|Nobody set out to make this the 450th episode. The producers picked it from several finished stories because they liked it best.
 24|1|L|Behind the scenes|The audience heard it first|The script went over so well with a crowd at a live table read in Los Angeles that Alec Sulkin counts it among his favorites.
 24|1|L|Behind the scenes|Almost a two-person play|Showrunner Richard Appel has compared the last act to a play with only two characters, Lois and Stewie.
+24|1|L|Behind the scenes|A reading at PaleyFest|The live reading was part of PaleyFest, as part of a celebration of the show's 25th anniversary. Alex Borstein got to play the big conversation face to face with Seth MacFarlane.
+24|1|L|Behind the scenes|Borstein needed this one|Alex Borstein said that the episode felt like therapy, both for Lois and for herself as a mother. She hopes that it leads to more stories about Lois and Stewie.
+24|1|L|Behind the scenes|The 450th, or maybe the 447th|Fox promoted this as episode 450. Count the episodes in the order that they came out, with the Hulu specials included, and it is number 447. The same thing happened with "Get Stewie" and number 400.
 24|4|R|Sports|Super Bowl|Meg picks the biggest game of the year as the place to trick Tom Brady into proposing.
 24|5|R|People|Alfred Molina|He voices Dr. Snelling, the therapist who tells Peter to write to his dead father.
 24|6|R|People|Chris Diamantopoulos|The voice of Sauron in the fantasy segment is this actor, who has also been a voice of Mickey Mouse.
@@ -15592,6 +15607,7 @@ const NOTES_RAW = String.raw`
 24|6|L|Small facts|The angel named Jerry|Peter prays for help in the snowy mountains, and an angel by the name of Jerry clears the way for the wagon.
 24|6|L|Small facts|The marching band walks on|The band from Quagmire's variety show turns up again in the closing scene, where Stewie has to let it go by.
 24|6|L|Small facts|Why Quagmire's show ended|Quagmire wraps up his variety hour because the 1970s have arrived, and he figures that the new decade will have no use for it.
+24|6|L|Small facts|Lois is a guest star|Lois appears on Quagmire's 1960s variety show as a writer named Dr. Sharon Feinblatt. The other guests are Orson Welles and somebody called Tiny Tex.
 24|8|R|TV|Seinfeld|Chris bursts into The Odd Couple as Kramer, who has nothing to do with the play.
 24|8|R|Movies|Ghost|The spirit of Hamlet's father asks his son to act out the pottery scene from this romance.
 24|8|R|People|Mickey Mantle|A radio left on during The Odd Couple reports one of the baseball legend's big hits.
@@ -15626,17 +15642,24 @@ const NOTES_RAW = String.raw`
 20|17|R|People|Elizabeth Gillies|She voices Alana, the piano student who moves in with the Griffins to earn money for school.
 20|18|R|People|Justin Hartley|The "This Is Us" star voices Jamie the handyman and also Jamie's identical twin.
 21|4|L|Behind the scenes|The hypnotist's voice|Comedian Naomi Ekperigin voices the therapist who helps Lois and her friends hypnotize Peter.
+21|4|L|Small facts|The trigger goes off upstairs|Peter is bringing a plate of food to Babs, who is ill in bed, when the music from "Extra" comes out of her television. That is why nobody wants to talk on the way home.
 21|7|L|Behind the scenes|Going once, going twice|Toks Olagundoye voices the auctioneer who sells Peter and Lois their trip to Vermont.
+21|7|L|Small facts|Lois leaves by air|Lois's fall from the cliff puts an end to the Vermont trip. She is flown out to the nearest hospital with a broken leg.
 21|8|R|People|Emmy Raver-Lampman|The "Umbrella Academy" star voices the pop singer whom Stewie adores until his post about her takes off.
 21|9|R|People|Nicole Sullivan|She voices Amber, the carnival worker Brian expects to date for only three days.
 21|9|R|People|Mark Davis|Peter will not forgive Lois until she gets the same bowl haircut as this football team owner.
+21|9|L|Small facts|Last place in Generation Gap|Peter and Chris finish at the bottom of the festival's parent and child quiz because they know so little about each other. That is why Lois makes them spend time together.
+21|9|L|Small facts|Peter goes after a whale|Near the end, Peter walks out on Lois to track down the killer whale that he says killed his father. Then it turns out that none of the story was real.
 21|12|R|People|Gerald McRaney|He voices Old West, the father Mayor Wild West has never forgiven for leaving.
 21|12|R|People|Tony Hale|The "Veep" star voices Allen, stepfather to Mayor Wild West.
+21|12|L|Small facts|Story time in the backyard|Old West camps out in the Griffins' yard. That is where he explains how he tried, and failed, to stop being an outlaw for his son's sake.
 21|13|R|Movies|Dumbo|Timothy, the mouse from this Disney classic, gets mixed up in Peter's dinner disaster. Jay Pharoah does the voice.
 21|16|R|People|Richard Kind|He voices Rabbi Goldstein, whom Peter visits for advice about his parrot.
 21|17|R|People|Casey Wilson|She voices Dottie, the rental owner who gives Lois a terrible review.
 21|17|R|People|Donald Trump|His rallies turn out to be the perfect place to sell ChewAnon.
 21|18|R|People|Karan Brar|The former Disney Channel star voices Chase, whose online stunts have been deadly for his dogs.
+21|18|L|Small facts|A lost dog named Rover|Stewie and Brian find a flyer that offers $1,000 for a missing dog. Rover looks a lot like Brian, so they decide to collect the money with a disguise.
+21|18|L|Small facts|Brian becomes an ad|Chase ties Brian to a drone and sends him out over the ocean to film a commercial. The drone goes out of control when Chris jumps on Chase.
 22|3|R|People|Josh Robert Thompson|The impressionist provides the voice of Tom Selleck in the commercial that talks Peter into a bad loan.
 22|4|R|People|Henry Winkler|He voices the leader of the friendly retirees who secretly want Peter and Lois's organs.
 22|9|R|People|Tony Danza|He is among the old sitcom stars who come walking out of the corn at the end.
