@@ -86,7 +86,8 @@ export const makeSession = (bank, rnd = Math.random, seen = {}, saved = () => {}
       const kinds = opts.kind ? [].concat(opts.kind).map(k => String(k).toLowerCase()) : null, wantPlace = !!kinds && kinds.some(k => PLACE_KINDS.includes(k)), topics = kinds ? kinds.filter(k => bank.topics.some(t => t.toLowerCase() === k)) : [];
       const ak = bank.aboutKind(opts.about), byAbout = !!ak && ak !== 'none', narrow = byAbout || wantPlace || topics.length > 0;
       const onTopic = it => (!byAbout || bank.isAbout(it, String(opts.about))) && (wantPlace ? it.topic === 'Places' : !topics.length || topics.includes(it.topic.toLowerCase()));
-      const rest = bank.items.filter(it => !avoid.has(it.id) && !avoid.has(it.a)), unasked = rest.filter(it => !now.has(it.id)), base = unasked.length ? unasked : rest, pool = opts.short ? base.filter(it => it.short) : base;
+      const rest = bank.items.filter(it => !avoid.has(it.id) && !avoid.has(it.a) && (!opts.only || opts.only.has(it.id))), unasked = rest.filter(it => !now.has(it.id)), base = unasked.length ? unasked : rest, pool = opts.short ? base.filter(it => it.short) : base;
+      if (opts.only && !(unasked.length && pool.length)) return null; // a set of ids to choose from: null once they have all been asked on this visit
       const use = pool.length ? pool : base.length ? base : bank.items; // never empty-handed: a long question goes on a card instead
       const fresh = it => !(it.seen in seen); count++;
       const give = (it, how) => { const q = bank.make(it, rnd); mark(it); if (how) q[how] = true; if (narrow && !onTopic(it)) q.loose = true; return q; };

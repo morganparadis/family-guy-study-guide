@@ -7,6 +7,7 @@ import { buildProps } from './props.js';
 import { buildScenery } from './scenery.js';
 import { makeCar } from './car.js';
 import { makePlay } from './play.js';
+import { event } from './holidays.js';
 
 if (core.software || new URLSearchParams(location.search).has('nocard')) { // stop before building anything, so a slow computer never locks up
   window.loading?.done();
@@ -35,7 +36,7 @@ await stage(.84, 'Warming up the wagon...');
 const car = ctx.car = makeCar(ctx);           // car, controls, chase camera
 await window.questionFiles; // the systems below read the question files (see index.html)
 const systems = [];
-for (const [name, file, build] of [['music', './music.js', 'buildMusic'], ['trivia', './trivia.js', 'buildTrivia'], ['traffic', './traffic.js', 'buildTraffic'], ['cops', './cops.js', 'buildCops'], ['missions', './missions.js', 'buildMissions'], ['collect', './collect.js', 'buildCollect'], ['extras', './extras.js', 'buildExtras'], ['feel', './feel.js', 'buildFeel'], ['damage', './damage.js', 'buildDamage'], ['races', './races.js', 'buildRaces'], ['items', './items.js', 'buildItems'], ['life', './life.js', 'buildLife'], ['sky', './sky.js', 'buildSky'], ['boats', './boats.js', 'buildBoats'], ['friends', './friends.js', 'buildFriends'], ['chases', './chases.js', 'buildChases'], ['cup', './cup.js', 'buildCup'], ['first', './first.js', 'buildFirst'], ['next', './next.js', 'buildNext'], ['menu', './menu.js', 'buildMenu']]) {
+for (const [name, file, build] of [['music', './music.js', 'buildMusic'], ['trivia', './trivia.js', 'buildTrivia'], ['traffic', './traffic.js', 'buildTraffic'], ['cops', './cops.js', 'buildCops'], ['missions', './missions.js', 'buildMissions'], ['collect', './collect.js', 'buildCollect'], ['extras', './extras.js', 'buildExtras'], ['feel', './feel.js', 'buildFeel'], ['damage', './damage.js', 'buildDamage'], ['races', './races.js', 'buildRaces'], ['items', './items.js', 'buildItems'], ['life', './life.js', 'buildLife'], ['sky', './sky.js', 'buildSky'], ['boats', './boats.js', 'buildBoats'], ['friends', './friends.js', 'buildFriends'], ['chases', './chases.js', 'buildChases'], ['cup', './cup.js', 'buildCup'], ...(event ? [['holiday', './holiday-event.js', 'buildHoliday']] : []), ['first', './first.js', 'buildFirst'], ['next', './next.js', 'buildNext'], ['menu', './menu.js', 'buildMenu']]) {
   await stage(Math.min(.96, .86 + systems.length * .015), systems.length < 2 ? 'Writing the questions...' : systems.length < 4 ? 'Waking up the neighbors...' : 'Hiding the tapes...');
   try { systems.push(ctx[name] = (await import(file))[build](ctx)); } catch (e) { console.warn(name + ' is not running:', e.message); }
 }

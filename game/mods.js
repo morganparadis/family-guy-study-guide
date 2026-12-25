@@ -1,5 +1,8 @@
 // Paint, plates, and horns: what coins buy between cars. Right answers unlock each one, then coins pay for it.
+// A few are prizes for holiday questions instead: they come from the rows of holidays.js, cost nothing, and have `event` in place of a price.
 // Everything here is ours: the names are nods for fans, and every horn is a sound made up in code.
+import { EVENTS } from './holidays.js';
+const gifts = kind => EVENTS.filter(e => e.gift.kind === kind).map(e => ({ ...e.gift, event: e }));
 export const PAINTS = [
   { id: 'stock', name: 'Factory paint' },
   { id: 'clam', name: 'Clam Green', color: '#1f8a4c', trim: '#0f4a28', level: 2, right: 5, price: 80 },
@@ -11,6 +14,7 @@ export const PAINTS = [
   { id: 'giggity', name: 'Giggity Pink', color: '#ff4f9a', trim: '#8f2a5c', level: 4, right: 15, price: 320 },
   { id: 'conway', name: 'Conway Black', color: '#17181c', trim: '#3c4048', level: 4, right: 25, price: 400 },
   { id: 'gold', name: 'Season Finale Gold', color: '#d4a017', trim: '#6e5208', level: 5, right: 15, price: 700 },
+  ...gifts('paint'),
 ];
 export const PLATES = [
   { id: 'stock', name: 'Factory plate' },
@@ -19,6 +23,7 @@ export const PLATES = [
   { id: 'cutaway', name: 'CUTAWAY', text: 'CUTAWAY', level: 3, right: 10, price: 80 },
   { id: 'petoria', name: 'PETORIA', text: 'PETORIA', level: 3, right: 20, price: 100 },
   { id: 'custom', name: 'Write your own', text: '', level: 3, right: 30, price: 250 },
+  ...gifts('plate'),
 ];
 // Horn notes: [start, length, from Hz, to Hz, wave, loudness]
 export const HORNS = [

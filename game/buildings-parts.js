@@ -16,9 +16,9 @@ export const makeParts = (k, atlas) => {
     const c = [0, 0, 0]; for (const p of pts) { c[0] += p[0] / n; c[1] += p[1] / n - t / 2; c[2] += p[2] / n; }
     for (let i = 0; i < n; i++) if (edges[i]) { const j = (i + 1) % n; polyO('trim', [low[i], low[j], pts[j], pts[i]], P.trim, c); }
   };
-  // December: a string of lights from a to b, hanging just under both, and a wreath (sky-xmas.js). S.xmas is 0 for none, or 1 to 4 for the kind.
+  // December and other holidays: a string of lights from a to b, hanging just under both, and in December a wreath (sky-xmas.js). S.xmas is 0 for none, or 1 to 4 for the kind.
   const strand = (a, b) => { if (!S.xmas) return; const L = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]) * k.scale() / .42)), v = S.xmas - 1; poly('xmas', [[a[0], a[1] - .42, a[2]], [b[0], b[1] - .42, b[2]], b, a], null, [[0, v], [L, v], [L, v + .99], [0, v + .99]]); };
-  const wreath = (x, y, z, r = .3) => { if (S.xmas) panel('xmas', x - r, y - r, x + r, y + r, z, null, [0, 5, 1, 5.99]); };
+  const wreath = (x, y, z, r = .3) => { if (S.xmas && S.wreath) panel('xmas', x - r, y - r, x + r, y + r, z, null, [0, 5, 1, 5.99]); };
   const gutter = (x0, x1, z, y, dir) => { if (dir > 0) strand([x0, y, z + .2], [x1, y, z + .2]); box('trim', x0, y - .17, z, x1, y - .03, z + dir * .16, S.P.gutter, dir > 0 ? NZ : PZ); };
   const down = (x, zw, dir, yTop, ov) => {
     const c = S.P.gutter, zo = zw + dir * (ov + .08), zi = zw + dir * .08, gl = S.ground(x, zw + dir * .3), ye = yTop - Math.max(.25, ov * .7);

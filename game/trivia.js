@@ -42,7 +42,10 @@ export const buildTrivia = ctx => {
   const quiet = () => { if (bank) return; try { const early = !!document.getElementById('load'), made = work(early ? 20 : 5); if (made) open(made); else setTimeout(quiet, early ? 0 : 30); } catch (e) { console.warn('trivia bank failed to build', e); } }; // a little at a time: most of it behind the loading screen, and any that is left between frames, so the car never stutters
   setTimeout(quiet, 0); // or all at once, at the first question
   let level = Math.max(2, Math.min(5, Math.round(rec.level))), streak = 0, ups = 0, downs = 0;
-  const question = (o = {}) => { open(); if (!bank.size) return null; return session.next({ level: o.level ?? level, about: o.about, kind: o.kind, avoid: o.avoid, stay: o.stay, short: !!(o.short || o.fit === 'gate') }); };
+  let theme = null; // holiday-event.js sets this: now and then it gives { only: a set of question ids, title } for a question with no subject or level of its own, asked while just driving around
+  const question = (o = {}) => { open(); if (!bank.size) return null;
+    const t = !o.about && !o.kind && o.level === undefined && play.busy == null && theme?.(), q = t && session.next({ level, avoid: o.avoid, only: t.only, short: !!(o.short || o.fit === 'gate') }); if (q) { q.holiday = t.title; return q; }
+    return session.next({ level: o.level ?? level, about: o.about, kind: o.kind, avoid: o.avoid, stay: o.stay, short: !!(o.short || o.fit === 'gate') }); };
 
   // ---- the study record ----
   const missed = [], stats = { get right() { return rec.right; }, get wrong() { return rec.wrong; }, get best() { return rec.best; }, topics: rec.topics };
@@ -158,7 +161,7 @@ export const buildTrivia = ctx => {
     if (every && !job && !queued && play.busy == null && !s.frozen) {
       if (Math.abs(s.speed || 0) > 5 && !s.airborne) roam += dt;
       if (roam >= nextOffer && (probe -= dt) <= 0) { probe = 1.2;
-        if (arches.find(s, { n: 4, strict: true })) { const q = question({ short: true }); if (q) { roam = 0; nextOffer = every; gates({ question: q, optional: true, strict: true, title: `Pop quiz \u00b7 ${LEVELS[q.level] || 'Level ' + q.level}` }); } } }
+        if (arches.find(s, { n: 4, strict: true })) { const q = question({ short: true }); if (q) { roam = 0; nextOffer = every; gates({ question: q, optional: true, strict: true, title: `${q.holiday || 'Pop quiz'} \u00b7 ${LEVELS[q.level] || 'Level ' + q.level}` }); } } }
     }
   };
 
@@ -169,6 +172,7 @@ export const buildTrivia = ctx => {
     get level() { return level; }, set level(v) { level = Math.max(2, Math.min(5, Math.round(+v || 2))); rec.level = level; ups = downs = 0; },
     stats, missed, mostMissed: (n = 12) => Object.values(rec.missed).map(m => ({ question: m.q, count: m.n })).sort((a, b) => b.count - a.count).slice(0, n),
     get busy() { return !!job || ui.card.open; }, get cardOpen() { return ui.card.open; }, get asking() { return ui.card.open; }, get reading() { return !!job && job.phase === 'read'; }, get active() { return job ? job.q : null; },
+    set theme(fn) { theme = fn; }, get items() { return bank?.items || null; }, // items: null until the bank is ready, so asking never holds up a frame
     get zones() { return arches.zones; }, get bank() { return open(); }, levels: LEVELS, arches, ui,
   };
 };
