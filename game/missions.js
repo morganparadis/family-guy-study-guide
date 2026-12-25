@@ -74,7 +74,7 @@ export const buildMissions = ctx => {
   let look = 0; const lights = () => { const s = spots[look = (look + 1) % spots.length]; if (!s.m.ep) return; const d = Math.hypot(car.x - s.x, car.z - s.z);
     if (!s.beacon && d < 240 && !run) light(s); else if (s.beacon && (d > 300 || run)) { fx.kept.delete(s.beacon); fx.free(s.beacon); s.beacon = null; } };
   MISSIONS.forEach((m, n) => {
-    const reach = [0, 190, 300, 1e4][m.chapter], by = m.start && net.named[m.start] ? front(net.named[m.start]) : null; // a story mission starts beside a place let best = null, top = -1e9;
+    const reach = [0, 190, 300, 1e4][m.chapter], by = m.start && net.named[m.start] ? front(net.named[m.start]) : null; let best = null, top = -1e9; // a story mission starts beside a place
     for (const c of cands) {
       const d = far(c, home); let near = 1e9; for (const s of spots) near = Math.min(near, far(c, s));
       const score = by ? -far(c, by) - (near < 40 ? 500 : 0) - (far(c, by) < 14 ? 30 : 0) : n === 0 ? -Math.abs(d - 45) - Math.abs(c.z - home.z) * 4 : Math.min(near, 140) - (d > reach ? (d - reach) * 2 : 0) - (near < 60 ? 500 : 0);

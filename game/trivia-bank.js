@@ -82,11 +82,11 @@ export const makeSession = (bank, rnd = Math.random, seen = {}, saved = () => {}
       const rest = bank.items.filter(it => !avoid.has(it.id) && !avoid.has(it.a)), unasked = rest.filter(it => !now.has(it.id)), base = unasked.length ? unasked : rest, pool = opts.short ? base.filter(it => it.short) : base;
       const use = pool.length ? pool : base.length ? base : bank.items; // never empty-handed: a long question goes on a card instead
       const fresh = it => !(it.seen in seen); count++;
+      const give = (it, how) => { const q = bank.make(it, rnd); mark(it); if (how) q[how] = true; if (narrow && !onTopic(it)) q.loose = true; return q; };
       if (opts.stay && byAbout) { // stay on the subject: new questions first (a card takes the long ones, which do not fit on the arches), then the nearest level, then whatever was asked longest ago. Null when the subject has run out.
         const on = rest.filter(it => onTopic(it) && (!opts.short || it.short)), cost = it => (now.has(it.id) ? 1e7 : 0) + (seen[it.seen] ? 1e5 + seen[it.seen] * 10 : 0) + Math.abs(it.level - level) + (!opts.short && it.short ? 3 : 0) + rnd() * .9; let got = null, low = 1e12;
         for (const it of on) { const c = cost(it); if (c < low) { low = c; got = it; } } return got && give(got);
       }
-      const give = (it, how) => { const q = bank.make(it, rnd); mark(it); if (how) q[how] = true; if (narrow && !onTopic(it)) q.loose = true; return q; };
       // a missed question comes back after a few others, when it fits the request
       const due = missed.findIndex(m => m.due <= count && bank.byId.has(m.id) && use.includes(bank.byId.get(m.id)) && onTopic(bank.byId.get(m.id)));
       if (due >= 0 && rnd() < .25) return give(bank.byId.get(missed.splice(due, 1)[0].id), 'again');
