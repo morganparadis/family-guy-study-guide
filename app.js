@@ -339,7 +339,7 @@ const rows = {
 
 // ---- search: ranks everything by how well it fits a loose description ----
 // (search.js does the work; the data is only handed over when somebody uses the box)
-const finder = makeSearch(() => ({ eps, cuts, allRefs, lore, people, gags, facts, cast, CANON, arcs: ARCS, spots: TOWN.all, names, byCode, lists: GUIDES_RAW, videos: VIDEOS, clips: CLIPS, songs: SONGS.songs, guests: guestData(kit).all, ties: TIES_RAW.trim().split('\n').map(l => { const [a, b, kind, how] = l.trim().split('|'); return { a, b, kind, how }; }) }), { norm, esc, day, extra: ALSO });
+const finder = makeSearch(() => ({ eps, cuts, allRefs, lore, people, gags, facts, cast, CANON, arcs: ARCS, spots: TOWN.all, names, byCode, stories: STORIES, lists: GUIDES_RAW, videos: VIDEOS, clips: CLIPS, songs: SONGS.songs, guests: guestData(kit).all, ties: TIES_RAW.trim().split('\n').map(l => { const [a, b, kind, how] = l.trim().split('|'); return { a, b, kind, how }; }) }), { norm, esc, day, extra: ALSO });
 const lookup = finder.lookup, findAnswer = finder.answer, answerCard = a => finder.card(a, { showPic, pics, credit, epHref });
 Object.assign(rows, finder.row({ pictured, showPic, pics, epHref, play, tube, songPic: x => songPic(x, x.ep.s + 'x' + x.ep.n, CLIPS, VIDEOS), songKinds: SONG_KINDS }));
 $('q').addEventListener('focus', () => need().then(finder.warm, () => {}));
@@ -499,7 +499,7 @@ const drawEp = c => {
   const files = people.flatMap(p => p.facts.filter(notes).map(f => ({ p, f })));
   const pic = scene(ep, 'original_untouched'), used = new Set();
   el.innerHTML = `<div class="top${pic ? ' pic' : ''}"><div><span class="code">Season ${ep.s}, ${ep.e ? 'episode ' + ep.e : 'special'}</span><h1>${esc(ep.title)}</h1><p>${esc(ep.about)}</p><p class="meta">First aired ${day(ep.date)}${ep.writer ? `. Written by ${esc(ep.writer)}` : ''}. <a href="${link(ep)}">Read the full plot</a></p><div class="row do">${canQuiz(ep) ? `<button class="btn go" data-epquiz="${ep.s}x${ep.n}">Quiz me on this episode</button>` : ''}${seenBtn(ep)}</div></div>${pic}</div>
-  <div class="body picks">${PLAY.popQuiz('ep', ep.s + 'x' + ep.n)}${threadStrip(ep.s + 'x' + ep.n, kit)}${videosIn(ep).length ? `<h2>Longer scenes from this episode</h2>${tubes(videosIn(ep), true)}${TUBE_NOTE}` : ''}${(s => s.length ? `<h2>Clips from this episode</h2><ul class="shots wide">${s.map(c => `<li>${play(c)}<p>${esc(c[2])}</p></li>`).join('')}</ul>` : '')(shotsIn(ep).filter(c => !ep.cuts.some(x => shotFor(ep, x.title) === c)))}
+  <div class="body picks">${PLAY.popQuiz('ep', ep.s + 'x' + ep.n)}${storyStrip(ep, kit, used)}${threadStrip(ep.s + 'x' + ep.n, kit)}${videosIn(ep).length ? `<h2>Longer scenes from this episode</h2>${tubes(videosIn(ep), true)}${TUBE_NOTE}` : ''}${(s => s.length ? `<h2>Clips from this episode</h2><ul class="shots wide">${s.map(c => `<li>${play(c)}<p>${esc(c[2])}</p></li>`).join('')}</ul>` : '')(shotsIn(ep).filter(c => !used.has(c[1]) && !ep.cuts.some(x => shotFor(ep, x.title) === c)))}
   ${guestStars(ep, kit)}
   ${(l => l.length ? `<h2>Where this episode goes</h2>${spotCards(l)}` : '')(TOWN.inEp(ep.s + 'x' + ep.n).slice(0, 8))}
   ${ep.cuts.length ? `<h2>${plural(ep.cuts.length, 'cutaway')}</h2>${cardGrid(ep.cuts.map(c => card(pics.cut(c, used), `<a href="${cutHref(c)}">${esc(c.title)}</a>`, esc(c.text), c.ref ? `<p class="meta">Spoofs ${esc(c.ref)}</p>` : '')))}` : ''}
@@ -597,7 +597,7 @@ const breathe = () => new Promise(ok => { const c = new MessageChannel(); c.port
 const need = () => coming ||= (async () => {
   try { await fgLate(); } catch (e) { coming = null; throw e; }
   await breathe(); for (const x of readFacts()) facts.push(x);
-  await breathe(); markSeasons(); await breathe(); addNotes(); addSongs(); channels = [];
+  await breathe(); markSeasons(); await breathe(); addNotes(); addSongs(); readStories(); channels = [];
   for (let t = performance.now(), l = PLAY.learn(); !l.next().done;) if (performance.now() - t > 30) { await breathe(); t = performance.now(); }
   full = true;
 })();

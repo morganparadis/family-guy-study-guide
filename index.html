@@ -25,6 +25,7 @@
 <link rel="stylesheet" href="eggs.css?v=3c33e11fd1">
 <link rel="stylesheet" href="playground.css?v=8a283a3a93">
 <link rel="stylesheet" href="puzzles.css?v=6e476beaca">
+<link rel="stylesheet" href="stories.css?v=3c9733b577">
 <link rel="stylesheet" href="course.css?v=a7dd1d697d">
 <link rel="stylesheet" href="spotit.css?v=aab368d3c9">
 <link rel="stylesheet" href="gagmap.css?v=cc45658a09">
@@ -150,6 +151,10 @@
 <script type="text/plain" data-late src="data/notes.js?v=50fe8697c5"></script>
 <script type="text/plain" data-late src="data/guests.js"></script>
 <script type="text/plain" data-late src="data/songs.js"></script>
+<script type="text/plain" data-late src="data/stories-1.js?v=b56c6e6f59"></script>
+<script type="text/plain" data-late src="data/stories-2.js?v=93fbc8df6e"></script>
+<script type="text/plain" data-late src="data/stories-3.js?v=088da448c1"></script>
+<script type="text/plain" data-late src="data/stories-4.js?v=ec783913ff"></script>
 <script>fgLate = () => Promise.all([...document.querySelectorAll('[data-late]')].map(t => t.got ||= new Promise((ok, no) => { const s = document.createElement('script'); s.src = t.src; s.async = false; s.onload = ok; s.onerror = () => { t.got = null; no(new Error('not loaded')); }; document.head.append(s); }))); if (document.getElementById('v-explore').hidden) fgLate().catch(() => {});</script>
 <script src="data/episodes.js?v=5e264b7b4a"></script>
 <script src="data/references.js?v=e5682ac71e"></script>
@@ -177,7 +182,7 @@
 <script src="canon.js?v=58e60ad6c6"></script>
 <script src="data/arcs.js?v=237b87e979"></script>
 <script src="story.js?v=15a6bb6fb3"></script>
-<script src="pics.js?v=6ce72803f3"></script>
+<script src="pics.js?v=f593a78a0d"></script>
 <script src="data/fakes.js?v=13329f1d95"></script>
 <script src="eggs.js?v=98f87df37c"></script>
 <script src="scores.js?v=2e534f5745"></script>
@@ -190,14 +195,15 @@
 <script src="clam.js?v=4851eccef5"></script>
 <script src="data/guides.js?v=722431f397"></script>
 <script src="data/puzzles.js?v=7b18cf5804"></script>
-<script src="puzzles.js?v=e43d7e62fc"></script>
+<script src="stories.js?v=977078667e"></script>
+<script src="puzzles.js?v=e597ae17a9"></script>
 <script src="course.js?v=ecfde1f7b8"></script>
-<script src="playground.js?v=e167bffb82"></script>
+<script src="playground.js?v=27394d6fdc"></script>
 <script src="data/clues.js?v=155ecfd8b7"></script>
 <script src="spotit.js?v=2ae75bdae2"></script>
 <script src="gagmap.js?v=fd5745cabb"></script>
-<script src="search.js?v=8130fed75a"></script>
-<script src="app.js?v=b57df88aa2"></script>
+<script src="search.js?v=98e5ddccd9"></script>
+<script src="app.js?v=5e9ef31627"></script>
 <script src="corrections.js?v=59ebacc097"></script>
 <script src="analytics.js?v=5971e1540c"></script>
 </body>

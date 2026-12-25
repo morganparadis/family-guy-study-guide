@@ -35,6 +35,25 @@ const makePics = ({ clips, videos = [], frames = {}, stills, refPics, people, FA
     if (!best) return null; used.add(best.id); return best.make();
   };
   const moment = (e, used, text, slug) => fresh(e, used, text, slug) || scene(e);
+  // everybody a line names who has a portrait, in the order they come up
+  const cast = (text, e, most = 3) => {
+    whoIn(''); const at = new Map(); for (const [s, r, only] of named) { if (only && !(e && only.has(key(e)))) continue; const i = String(text || '').search(r); if (i >= 0 && !(at.get(s) <= i)) at.set(s, i); }
+    return [...at].sort((a, b) => a[1] - b[1]).slice(0, most).map(x => x[0]);
+  };
+  // for an episode's story, beat by beat: a clip or a video frame only when its caption is about the very thing the beat tells. Most beats get none
+  const PLAIN = /^(griffin|family|scene|old|new|man|guy|get|got|goe|make|take|one|out|over|time|top)$/;
+  const beats = (e, texts, used) => {
+    whoIn(''); const main = Object.entries(SHORT).map(([s, n]) => [s, new RegExp('\\b' + n + '\\b')]), cast = t => [...main, ...named.filter(q => !SHORT[q[0]])].filter(([, r]) => r.test(t)).map(q => q[0]), told = texts.map(t => [new Set(cast(t)), wordsOf(t)]), all = [], out = texts.map(() => null);
+    const weigh = (id, say, make) => {
+      const who = [...new Set(cast(say))], own = wordsOf(who.map(s => people.find(p => p.slug === s).name + ' ' + (SHORT[s] || '')).join(' ')), w = [...wordsOf(say)].filter(x => !own.has(x) && !PLAIN.test(x)); if (!w.length || used.has(id)) return;
+      told.forEach(([in1, has], i) => { const n = w.filter(x => has.has(x)).length, part = n / w.length; if (who.every(s => in1.has(s)) && (n > 1 && part >= .75 || part === 1 && who.length > 1)) all.push({ i, id, make, score: n + part + who.length / 2 }); });
+    };
+    for (const c of byEp.get(e.s + 'x' + e.e) || []) if (!c[4]) weigh(c[1], c[2], () => ofClip(c, '', true)); // one that belongs to a cutaway or a note is shown with it
+    // the middle frame is often the video's cover, which the page already shows
+    for (const v of videos) if (v[2] === key(e)) for (const [, n, narrow] of (frames[v[0]] || '').matchAll(/([13])(n?)/g)) { const src = `https://i.ytimg.com/vi/${v[0]}/hq${n}.jpg`; weigh(src, v[1], () => ({ src, alt: `Scene from the video "${v[1]}"`, tag: '', x: 50, y: 50, z: narrow ? 1.34 : 1.12, of: v[0] })); }
+    const films = new Set(); for (const q of all.sort((a, b) => b.score - a.score)) { if (out[q.i] || used.has(q.id)) continue; const p = q.make(); if (p.of && films.has(p.of)) continue; films.add(p.of); used.add(q.id); out[q.i] = p; }
+    return out;
+  };
   const names = new Map(people.map(p => [p.name, p.slug])), label = new Map(people.map(p => [p.slug, p.name.split(' ')[0] === 'Glenn' ? 'Quagmire' : p.name.split(' ')[0].length > 3 || SHORT[p.slug] ? SHORT[p.slug] || p.name : p.name]));
   const hash = s => { let h = 7; for (let i = 0; i < s.length; i++) h = h * 31 + s.charCodeAt(i) >>> 0; return h; };
   // the usual portrait, or with a seed, one of the character's clips, so a page of entries does not repeat one face
@@ -60,7 +79,7 @@ const makePics = ({ clips, videos = [], frames = {}, stills, refPics, people, FA
   const any = f => (...a) => f(...a) || who(['peter', 'lois', 'stewie', 'brian', 'chris', 'meg'][hash(JSON.stringify(a.map(x => x?.title || x?.name || (typeof x === 'string' ? x : '')))) % 6], 'x');
   return {
     gag: any((name, note, e, used) => exact(e, name) || seen(whoIn(name, e) || whoIn(note, e), e, name + ' ' + note, used) || moment(e, used, name + ' ' + note)),
-    any: (seed = '') => any(() => null)(seed), clip: ofClip, scene, moment, ref, who, whoIn, exact,
+    any: (seed = '') => any(() => null)(seed), clip: ofClip, scene, moment, beats, cast, ref, who, whoIn, exact,
     cut: any((c, used) => exact(c.ep, c.title) || once(ref(c.ref), used) || someone(c.ep, c.title, c.text, c.by, used) || moment(c.ep, used, c.title + ' ' + c.text)),
     refer: any((e, target, text, used) => exact(e, target) || once(ref(target), used) || someone(e, '', text, [], used) || moment(e, used, text)),
     lore: any((x, used) => x.eps.map(e => exact(e, x.title)).find(Boolean) || once(refIn(x.title), used) || someone(x.eps[0], x.title, '', [], used) || once(refIn(x.text), used) || someone(x.eps[0], '', x.text, [], used) || x.eps.map(e => moment(e, used, x.title + ' ' + x.text)).find(Boolean) || who('peter', x.title)),

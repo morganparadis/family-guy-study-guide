@@ -50,7 +50,7 @@ const makeSearch = (get, { norm, esc, day, extra = {} }) => {
   // hands the work out in small pieces, so it can be done while the page is idle
   const steps = function* () {
     D = get(); docs = []; index = new Map(); epDoc = new Map(); known = new Map(); let i = 0;
-    for (const e of D.eps) { epDoc.set(e, put('ep', e, [e], [[e.title, 2.6], [e.about, 1.35], [NICK[e.s + 'x' + e.n], 2.2], [e.words, 1.2], [e.writer, 1], [e.code, 3]])); if (++i % 40 === 0) yield; }
+    for (const e of D.eps) { epDoc.set(e, put('ep', e, [e], [[e.title, 2.6], [e.about, 1.35], [NICK[e.s + 'x' + e.n], 2.2], [e.words, 1.2], [(D.stories.get(e.s + 'x' + e.n) || []).map(b => b.text).join(' '), .7], [e.writer, 1], [e.code, 3]])); if (++i % 40 === 0) yield; }
     for (const p of D.people) { put('who', p, [], [[p.name + ' ' + p.full, 3], [p.role, 1.2], [p.about, 1], [p.voice, 1.2], [p.facts.map(f => f.text).join(' '), .45]]); if (++i % 20 === 0) yield; }
     for (const g of D.gags) { put('gag', g, [], [[g.name, 2.6], [g.about, 1.5], [g.at.map(x => x.note).join(' '), .5]]); if (++i % 20 === 0) yield; }
     for (const a of D.arcs) put('arc', a, [], [[a.name, 2.6], [a.hook, 1.3], [a.beats.map(b => b.name).join(' '), 1.1], [a.beats.map(b => b.say).join(' '), .6]]); yield;
