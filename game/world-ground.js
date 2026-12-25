@@ -2,6 +2,7 @@
 // A grid of squares (small near the road edges, big elsewhere) is sliced along the field's contour lines,
 // so streets merge cleanly where they meet and nothing overlaps or leaves a gap, inside a block or between two.
 import { CURB, FACE, CURB_W, WALK, EDGE, PAD_SIDE, PAD_FRONT, FALL_FRONT, WATER } from './world-net.js';
+import { makeWater } from './water.js';
 
 const FLARE = .7;
 
@@ -15,8 +16,8 @@ export const makeGround = (ctx, net, CH = 192, OUT = 176) => {
   const wave = (x, z) => Math.sin(x * .071 + Math.sin(z * .053) * 1.7) * Math.sin(z * .063 + Math.sin(x * .047) * 1.3); // slow blotches, -1..1
   const fine = (x, z) => Math.sin(x * .93 + z * .31) * Math.sin(z * .77 - x * .43);
   const tinted = name => { const m = look.mat(name).clone(); m.vertexColors = true; m.needsUpdate = true; return m; }; // our own copy, so the shared one is untouched
-  const mats = NAMES.map(tinted), sea = new THREE.MeshLambertMaterial({ color: '#3d9bd6', transparent: true, opacity: .88 });
-  const group = new THREE.Group(); group.name = 'ground';
+  const mats = NAMES.map(tinted), water = ctx.water = makeWater(ctx, net), sea = water.material; // one moving material for all the water
+  const group = new THREE.Group(); group.name = 'ground'; group.add(water.group);
   // a dark sheet far below, so a hairline between two squares can never show the sky
   const under = new THREE.Mesh(new THREE.PlaneGeometry(X1 - X0, Z1 - Z0).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#2c4a23' })); under.position.set((X0 + X1) / 2, -9, (Z0 + Z1) / 2); under.updateMatrix(); under.matrixAutoUpdate = false; group.add(under);
   // each lot's cut lines: [A, Bz, C] in world terms, which local axis it is constant on (0 = u along the street, 1 = v toward it), its value, and the stretch of the other axis it matters on
@@ -199,7 +200,7 @@ export const makeGround = (ctx, net, CH = 192, OUT = 176) => {
   });
   if (wetHere) { // the water: one flat sheet over the whole block; the land hides it wherever it is dry
     const g = new THREE.PlaneGeometry(CH, CH).rotateX(-Math.PI / 2).translate(CX + CH / 2, WATER, CZ + CH / 2); g.computeBoundingSphere();
-    const mesh = new THREE.Mesh(g, sea); mesh.name = 'water'; mesh.matrixAutoUpdate = false; meshes.push(mesh); tris += 2; }
+    const mesh = new THREE.Mesh(g, sea); mesh.name = 'water'; mesh.receiveShadow = true; mesh.matrixAutoUpdate = false; meshes.push(mesh); tris += 2; }
   return { meshes, tris };
   };
   return { group, has, build, box: { X0, Z0, X1, Z1 } };

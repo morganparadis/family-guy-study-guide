@@ -31,7 +31,7 @@ const props = ctx.props = buildProps(ctx);    // things to smash
 await stage(.84, 'Warming up the wagon...');
 const car = ctx.car = makeCar(ctx);           // car, controls, chase camera
 const systems = [];
-for (const [name, file, build] of [['music', './music.js', 'buildMusic'], ['trivia', './trivia.js', 'buildTrivia'], ['traffic', './traffic.js', 'buildTraffic'], ['cops', './cops.js', 'buildCops'], ['missions', './missions.js', 'buildMissions'], ['collect', './collect.js', 'buildCollect'], ['extras', './extras.js', 'buildExtras'], ['menu', './menu.js', 'buildMenu']]) {
+for (const [name, file, build] of [['music', './music.js', 'buildMusic'], ['trivia', './trivia.js', 'buildTrivia'], ['traffic', './traffic.js', 'buildTraffic'], ['cops', './cops.js', 'buildCops'], ['missions', './missions.js', 'buildMissions'], ['collect', './collect.js', 'buildCollect'], ['extras', './extras.js', 'buildExtras'], ['boats', './boats.js', 'buildBoats'], ['menu', './menu.js', 'buildMenu']]) {
   await stage(Math.min(.96, .86 + systems.length * .015), systems.length < 2 ? 'Writing the questions...' : systems.length < 4 ? 'Waking up the neighbors...' : 'Hiding the tapes...');
   try { systems.push(ctx[name] = (await import(file))[build](ctx)); } catch (e) { console.warn(name + ' is not running:', e.message); }
 }

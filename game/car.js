@@ -214,7 +214,7 @@ export const makeCar = (ctx) => {
     group, camera, state, update, cars: CARS, setCar, refit, preview, freeze, placeAt,
     get id() { return kind.id; }, get model() { return model; }, get spec() { return spec; },
     reset: (toSpawn) => phys.reset(toSpawn), physics: phys, input, fx,
-    setSound: (v) => input.setSound(audio.setOn(v)), audio: audio.shared,
+    setSound: (v) => input.setSound(audio.setOn(v)), audio: audio.shared, sound: audio,
     setView: (n) => { cam.view = ((n | 0) % VIEWS.length + VIEWS.length) % VIEWS.length; },
   };
 };
