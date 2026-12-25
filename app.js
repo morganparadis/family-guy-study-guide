@@ -338,50 +338,12 @@ const rows = {
 };
 
 // ---- search: ranks everything by how well it fits a loose description ----
-const STOP = new Set('a an the and or of to in on at is are was were be been it its that this there with for from by as he she they them his her their him i me my you your we when where who what which one does do did has have had about like gets get got goes going into out up down then so some part episode scene cutaway family guy joke gag thing remember'.split(' '));
-const SAME = 'movie film cinema|song music sing singing tune musical|kid child boy baby|doctor hospital surgeon medical|car drive driving truck|fight brawl battle punch|drunk beer drinking alcohol booze|dog puppy|police cop officer arrest|president politician government|god jesus church religion heaven|dead death die dies kill|boss work job office|school teacher class student|fat overweight|commercial ad advertisement|robot machine|space alien ufo|gun shoot shooting|cry crying tears sad|old elderly senior|money rich cash|plane airplane flight pilot|chicken rooster|dad father|mom mother|wife marriage husband wedding|dance dancing|food eat eating restaurant|cartoon animated animation|bathroom toilet|fcc censorship censor|universe multiverse dimension|hurt injure injury pain|internet computer online web|steal stealing stole theft shoplifting kleptomania|jail prison convict|sex romance dating|pregnant birth'.split('|').map(g => g.split(' '));
-const root = w => w.length > 5 && w.endsWith('ing') ? w.slice(0, -3) : w.length > 4 && w.endsWith('ies') ? w.slice(0, -3) + 'y' : w.length > 4 && w.endsWith('ed') ? w.slice(0, -2) : w.length > 3 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w;
-const tokens = s => norm(s).split(/[^a-z0-9]+/).filter(Boolean).map(root);
-const syn = new Map(); for (const g of SAME) for (const w of g) syn.set(root(w), g.map(root).filter(x => x !== root(w)));
-let docs, index;
-// built in small steps, so typing never waits on all of it at once
-const indexing = function* () {
-  docs = []; index = new Map();
-  const put = (kind, x, fields) => { const n = docs.push({ kind, x }) - 1; for (const [t, w] of fields) for (const k of new Set(tokens(t || ''))) { if (!index.has(k)) index.set(k, new Map()); const m = index.get(k); m.set(n, Math.max(m.get(n) || 0, w)); } return n; };
-  for (const c of cuts) { const n = put('cut', c, [[c.title, 2], [c.ref, 2], [c.text, 1.3], [c.by.join(' '), .9], [c.words, 1], [c.ep.title, .7], [c.ep.code, 1.5]]); if (n % 100 === 0) yield; }
-  for (const r of allRefs) { const n = put('ref', r, [[r.target + ' ' + (ALSO[r.target] || ''), 2.2], [r.clue, 1.3], [r.ep.title, .7], [r.type, .6], [r.ep.code, 1.5]]); if (n % 100 === 0) yield; }
-  for (const x of lore) { const n = put('lore', x, [[x.title, 2], [x.text, 1.2], [x.eps.map(e => e.title).join(' '), .7]]); if (n % 100 === 0) yield; }
-  for (const c of CANON.clashes) put('canon', c, [[c.title + ' canon conflict contradiction', 2.2], [[c.first, c.later, ...c.more].map(s => s.text).join(' '), 1.2], [c.now, .6]]);
-  for (const s of CANON.sections) for (const x of s.items) put('canon', x, [[x.title, 2.2], [x.text, 1.25], ['canon ' + s.name, .6]]);
-  yield; for (const p of people) put('who', p, [[p.name + ' ' + p.full, 3], [p.role, 1.2], [p.about, 1], [p.voice, 1.2], [p.facts.map(f => f.text).join(' '), .45]]);
-  yield; for (const g of gags) put('gag', g, [[g.name, 2.6], [g.about, 1.5], [g.at.map(x => x.note).join(' '), .5]]);
-  yield; for (const a of ARCS) put('arc', a, [[a.name, 2.6], [a.hook, 1.3], [a.beats.map(b => b.name).join(' '), 1.1], [a.beats.map(b => b.say).join(' '), .6]]);
-  for (const x of TOWN.all) put('spot', x, [[x.name, 2.6], [x.say, 1.1], [(x.where || '') + ' ' + (x.kind || ''), .6], [(x.facts || []).map(f => f.text).join(' '), .7]]);
-  yield; for (const e of eps) put('ep', e, [[e.title, 2.6], [e.about, 1.2], [e.words, 1], [e.writer, 1], [e.code, 2.5]]);
-};
-let steps, indexed = false; const step = () => { steps ||= indexing(); if (!indexed) indexed = steps.next().done; return indexed; }, buildIndex = () => { while (!step()); };
-const lookup = q => {
-  buildIndex();
-  let ts = [...new Set(tokens(q).filter(t => !STOP.has(t)))]; if (!ts.length) ts = [...new Set(tokens(q))];
-  const total = new Map(), hits = new Map(), N = docs.length;
-  for (const t of ts) {
-    const best = new Map(), add = (k, scale) => { const m = index.get(k); if (!m) return; const idf = Math.log(1 + N / m.size); for (const [d, w] of m) best.set(d, Math.max(best.get(d) || 0, w * idf * scale)); };
-    add(t, 1); for (const k of syn.get(t) || []) add(k, .5);
-    if (t.length > 2) for (const k of index.keys()) if (k !== t && k.startsWith(t) && k.length - t.length < 5) add(k, .75);
-    // nothing matched, so allow for a typo
-    if (!best.size && t.length > 3) for (const k of index.keys()) if (Math.abs(k.length - t.length) < 2 && k[0] === t[0] && edits(k, t) <= (t.length > 6 ? 2 : 1)) add(k, .6);
-    for (const [d, s] of best) { total.set(d, (total.get(d) || 0) + s); hits.set(d, (hits.get(d) || 0) + 1); }
-  }
-  const whole = norm(q).trim(), out = [];
-  for (const [d, s] of total) {
-    const x = docs[d].x, part = hits.get(d) / ts.length; if (part < (ts.length > 4 ? .4 : ts.length > 2 ? .5 : 1)) continue;
-    const label = norm(x.title || x.target || x.name || '');
-    out.push({ ...docs[d], raw: s * part, s: s * part * (label === whole ? 3 : whole.length > 3 && label.includes(whole) ? 1.5 : 1) });
-  }
-  out.sort((a, b) => b.s - a.s);
-  const top = Math.max(...out.map(o => o.raw)); return out.filter(o => o.raw > top * .28);
-};
-const TABS = { '': 'Everything', cut: 'Cutaways', ref: 'References', ep: 'Episodes', who: 'Characters', arc: 'Storylines', spot: 'Places', lore: 'Deep lore', canon: 'Canon', gag: 'Running gags' };
+// (search.js does the work; the data is only handed over when somebody uses the box)
+const finder = makeSearch(() => ({ eps, cuts, allRefs, lore, people, gags, facts, cast, CANON, arcs: ARCS, spots: TOWN.all, names, byCode, lists: GUIDES_RAW, videos: VIDEOS, clips: CLIPS, ties: TIES_RAW.trim().split('\n').map(l => { const [a, b, kind, how] = l.trim().split('|'); return { a, b, kind, how }; }) }), { norm, esc, day, extra: ALSO });
+const lookup = finder.lookup, findAnswer = finder.answer, answerCard = a => finder.card(a, { showPic, pics, credit, epHref });
+Object.assign(rows, finder.row({ pictured, showPic, pics, epHref, play, tube }));
+$('q').addEventListener('focus', () => need().then(finder.warm, () => {}));
+const TABS = { '': 'Everything', cut: 'Cutaways', ref: 'References', ep: 'Episodes', who: 'Characters', arc: 'Storylines', spot: 'Places', lore: 'Deep lore', canon: 'Canon', gag: 'Running gags', clip: 'Clips and videos', cast: 'Voice cast', writer: 'Writers', list: 'Watch lists', tie: 'Connections' };
 let query = '', tab = '', shown = 25;
 const pickSome = (a, n) => shuffle(a).slice(0, n);
 // each season's square shows a scene from it, and plays a clip (or flips through scenes) when pointed at
@@ -424,10 +386,10 @@ const drawResults = () => {
   }
   if (!full) { el.innerHTML = '<h2 role="status">Looking...</h2>'; need().then(() => { if (view === 'explore' && query.trim()) drawResults(); }, () => { el.innerHTML = SORRY; }); return; }
   const all = lookup(query), n = k => all.filter(o => !k || o.kind === k).length; if (tab && !n(tab)) tab = '';
-  const hit = all.filter(o => !tab || o.kind === tab);
-  el.innerHTML = all.length ? `<h2 role="status">${all.length === 1 ? 'One match' : `${num(all.length)} matches`}, best first</h2><div class="tabs">${Object.entries(TABS).filter(([k]) => n(k)).map(([k, t]) => `<button data-tab="${k}" aria-pressed="${k === tab}">${t} (${num(n(k))})</button>`).join('')}</div>
+  const hit = all.filter(o => !tab || o.kind === tab), said = !tab && findAnswer(query, all);
+  el.innerHTML = (said ? answerCard(said) : '') + (all.length ? `<h2 role="status">${all.near ? 'Nothing fits that exactly. These come closest' : all.length === 1 ? 'One match' : `${num(all.length)} matches`}${all.near ? '' : ', best first'}</h2>${all.near ? '<p>Or try the most unusual word you remember, like an object, a job, or a celebrity.</p>' : ''}<div class="tabs">${Object.entries(TABS).filter(([k]) => n(k)).map(([k, t]) => `<button data-tab="${k}" aria-pressed="${k === tab}">${t} (${num(n(k))})</button>`).join('')}</div>
   <ul class="list" style="margin-top:20px">${(used => hit.slice(0, shown).map(o => rows[o.kind](o.x, used)).join(''))(new Set())}</ul>${hit.length > shown ? '<button class="btn" id="more">Show more</button>' : ''}`
-    : `<h2 role="status">Nothing fits that yet</h2><p>Try the most unusual word you remember, like an object, a job, or a celebrity.</p>`;
+    : `<h2 role="status">Nothing fits that yet</h2><p>Try the most unusual word you remember, like an object, a job, or a celebrity.</p>`);
 };
 const setSearch = q => { query = q; tab = ''; shown = 25; $('q').value = q; drawResults(); };
 let wait; $('q').addEventListener('input', e => { clearTimeout(wait); wait = setTimeout(() => { query = e.target.value; tab = ''; shown = 25; drawResults(); }, 140); });
@@ -735,7 +697,7 @@ const need = () => coming ||= (async () => {
   for (let t = performance.now(), l = PLAY.learn(); !l.next().done;) if (performance.now() - t > 30) { await breathe(); t = performance.now(); }
   full = true;
 })();
-const warm = () => { const go = left => { const t = performance.now(); while (performance.now() - t < Math.min(30, Math.max(8, left?.timeRemaining?.() || 8))) if (step()) return; soon(go); }; soon(go); }, soon = f => window.requestIdleCallback ? requestIdleCallback(f) : setTimeout(f, 30);
+const warm = () => finder.warm();
 const route = () => {
   let rest, sub; [view, rest, sub] = location.hash.slice(1).split('/'); if (!Object.hasOwn(views, view)) view = 'explore'; const at = location.hash;
   for (const v in views) $('v-' + v).hidden = v !== view;
