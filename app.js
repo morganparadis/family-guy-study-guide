@@ -471,7 +471,7 @@ const drawRefs = catalog('refs', 'References', `${num(allRefs.length)} movies, s
 // ---- one cutaway, with its clip ----
 const drawCut = (at, slug) => {
   const ep = byCode(at || ''), c = ep?.cuts.find(c => cutSlug(c.title) === slug); if (!c) { location.replace('#cutaways'); return; }
-  const i = cuts.indexOf(c), prev = cuts[i - 1], next = cuts[i + 1], shot = shotFor(ep, c.title), film = videosIn(ep).find(v => v[3] === c.title), more = ep.cuts.filter(x => x !== c), pic = shot ? reel(shot) : scene(ep, 'original_untouched');
+  const i = cuts.indexOf(c), prev = cuts[i - 1], next = cuts[i + 1], shot = shotFor(ep, c.title), film = videosIn(ep).find(v => v[3]?.split(';').includes(c.title)), more = ep.cuts.filter(x => x !== c), pic = shot ? reel(shot) : scene(ep, 'original_untouched');
   $('v-cut').innerHTML = `<div class="top pic cutaway"><div><span class="code">Cutaway from ${code(ep)}</span><h1>${esc(c.title)}</h1><p>${esc(c.text)}</p>
   <dl><dt>Episode</dt><dd><a href="${epHref(ep)}">${esc(ep.title)}</a>, ${day(ep.date)}</dd>${c.by.length ? `<dt>Set up by</dt><dd>${c.by.map(whoLink).join(', ')}</dd>` : ''}${c.ref ? `<dt>Spoofs</dt><dd>${esc(c.ref)}</dd>` : ''}</dl></div>
   ${film ? `<figure>${tube(film)}<figcaption>${esc(film[1])}, from the show's official YouTube channel.</figcaption></figure>` : pic ? `<figure>${pic}${shot ? '' : '<figcaption>There is no clip of this cutaway here yet. This is another scene from the same episode.</figcaption>'}</figure>` : ''}</div>
@@ -533,7 +533,7 @@ const drawEp = c => {
   ${ep.refs.length ? `<h2>${plural(ep.refs.length, 'reference')}</h2>${cardGrid(ep.refs.map(r => [pics.refer(ep, r.target, r.clue, used), r]).sort((a, b) => !!(b[0]?.exact || b[0]?.credit) - !!(a[0]?.exact || a[0]?.credit)).map(([p, r]) => card(p, esc(r.target), esc(r.clue))))}` : ''}
   ${ep.lore.length || files.length ? `<h2>Lore from this episode</h2>${cardGrid([...ep.lore.map(x => card(pics.lore(x, used), esc(x.title), esc(x.text))), ...files.map(({ p, f }) => card(pics.fact(p, f, used), `<a href="#who/${p.slug}">${esc(p.name)}</a>`, esc(f.text)))])}` : ''}
   ${(([a, b]) => a.length || b.length ? `<h2>Canon in this episode</h2>${a.map(c => canonBits(kit).clash(c, used)).join('')}${b.length ? cardGrid(b.map(x => canonBits(kit).fact(x, used))) : ''}` : '')(inCanon(ep))}
-  ${g.length ? `<h2>Running gags</h2>${cardGrid(g.map(x => { const own = shotFor(ep, x.g.name), w = pics.whoIn(x.g.name) || pics.whoIn(x.note); return card(pics.exact(ep, x.g.name) || (own && pics.clip(own, '', true)) ? pics.exact(ep, x.g.name) || pics.clip(own, '', true) : w ? pics.who(w, x.g.name + ep.title, ep, used) || pics.scene(ep) || pics.any(x.g.name) : pics.scene(ep) || pics.any(x.g.name), `<a href="#gags/${x.g.i}">${esc(x.g.name)}</a>`, esc(x.note) + '.'); }))}<button class="lk" data-m="${ep.s}|${ep.e}">See these on the gag map</button>` : ''}
+  ${g.length ? `<h2>Running gags</h2>${cardGrid(g.map(x => { return card(pics.gag(x.g.name, x.note, ep, used), `<a href="#gags/${x.g.i}">${esc(x.g.name)}</a>`, esc(x.note) + '.'); }))}<button class="lk" data-m="${ep.s}|${ep.e}">See these on the gag map</button>` : ''}
   <div class="turn">${prev ? `<a href="${epHref(prev)}">Previous: ${esc(prev.title)}</a>` : '<span></span>'}${next ? `<a href="${epHref(next)}">Next: ${esc(next.title)}</a>` : ''}</div></div>`;
 };
 $('v-ep').addEventListener('click', e => { if (e.target.dataset.m) { pick = epAt.get(e.target.dataset.m); location.hash = 'gags'; } });
