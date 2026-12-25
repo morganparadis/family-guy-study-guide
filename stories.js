@@ -26,6 +26,8 @@ const plotBeats = beats => {
   return l.length ? l : null;
 };
 const GRIM = /\b(rap(e|es|ed|ist)|suicid|kill (him|her)self|strangl|molest|abus|assault|overdos|hitler|nazi|holocaust|abortion|miscarr|slave)/i; // too sad or cruel to make a game of
+// While somebody is sorting, a moment is only its first sentence, or two when the first is very short. A period after a title or an initial does not end a sentence.
+const plotBrief = t => { const l = t.split(/(?<!\b(?:Dr|Mr|Mrs|Ms|St|Jr|Sr|vs|No|[A-Z])\.)(?<=[.!?]["']?)\s+(?=["']?[A-Z])/); let s = l.shift(); while (l.length && s.length < 45) s += ' ' + l.shift(); return s; };
 const plotGame = h => {
   const { esc, shuffle, byCode, epHref, scene, faceOf, F, rack } = h, all = [...STORIES].filter(([, b]) => !GRIM.test(b.map(x => x.text).join(' '))).map(([k, b]) => [byCode(k), plotBeats(b)]).filter(x => x[0] && x[1]); let seen = [], ep;
   const deal = () => {
@@ -33,7 +35,7 @@ const plotGame = h => {
     const beats = shuffle(l)[0], keep = new Set(shuffle(beats).slice(0, 5)); return beats.filter(b => keep.has(b));
   };
   rack({ key: 'plot', more: ['Next story', 'Try another story'], deal: run => {
-    const want = deal();
+    const want = deal().map(x => ({ ...x, brief: plotBrief(x.text) }));
     return { want, after: `<a class="btn" href="${epHref(ep)}">Read the whole story</a>`, pic: () => '', note: x => STORY_KIND[x.kind],
       top: () => `<div class="row spread"><b>Put the story in order</b><b>${run ? `${run} in a row` : F.best.plot ? `Best run: ${F.best.plot}` : 'The start goes at the top'}</b></div><div class="pl-ep">${scene(ep) || faceOf('peter')}<div><h2>${esc(ep.title)}</h2><p>${ep.code}. Put these five moments in the order they happen, with the first at the top. Use the arrows, or drag them.</p></div></div>` };
   } });

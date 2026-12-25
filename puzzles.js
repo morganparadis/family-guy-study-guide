@@ -103,7 +103,7 @@ const startPuzzles = h => {
     const next = () => {
       const { want, top, pic, note, after = '' } = o.deal(run), N = want.length; let l = shuffle(want); if (l.every((x, i) => x === want[i])) l = [l[1], l[0], ...l.slice(2)];
       el().innerHTML = `${top(run)}
-      <ol class="or-list">${l.map((x, i) => `<li data-i="${i}"><span class="or-grip" aria-hidden="true"></span><p>${esc(x.text)}</p><span class="or-move"><button data-up aria-label="Move up: ${esc(x.text)}">\u25B2</button><button data-down aria-label="Move down: ${esc(x.text)}">\u25BC</button></span></li>`).join('')}</ol>
+      <ol class="or-list">${l.map((x, i) => `<li data-i="${i}"><span class="or-grip" aria-hidden="true"></span><p>${esc(x.brief || x.text)}</p><span class="or-move"><button data-up aria-label="Move up: ${esc(x.brief || x.text)}">\u25B2</button><button data-down aria-label="Move down: ${esc(x.brief || x.text)}">\u25BC</button></span></li>`).join('')}</ol>
       <p class="so-say" role="status" data-say></p><div class="row" data-foot><button class="btn go" data-check>Check the order</button><a class="lk" href="#play">Leave the game</a></div>`;
       const list = el().querySelector('.or-list'), say = t => { el().querySelector('[data-say]').textContent = t; }, rows = () => [...list.children];
       const ends = () => rows().forEach((x, i, a) => { x.querySelector('[data-up]').setAttribute('aria-disabled', i === 0); x.querySelector('[data-down]').setAttribute('aria-disabled', i === a.length - 1); }); ends();
