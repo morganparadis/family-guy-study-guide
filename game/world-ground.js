@@ -15,7 +15,7 @@ export const makeGround = (ctx, net, CH = 192, OUT = 176) => {
   const wave = (x, z) => Math.sin(x * .071 + Math.sin(z * .053) * 1.7) * Math.sin(z * .063 + Math.sin(x * .047) * 1.3); // slow blotches, -1..1
   const fine = (x, z) => Math.sin(x * .93 + z * .31) * Math.sin(z * .77 - x * .43);
   const tinted = name => { const m = look.mat(name).clone(); m.vertexColors = true; m.needsUpdate = true; return m; }; // our own copy, so the shared one is untouched
-  const mats = NAMES.map(tinted), sea = new THREE.MeshLambertMaterial({ color: '#3d9bd6', transparent: true, opacity: .88 });
+  const mats = NAMES.map(tinted), sea = new THREE.MeshLambertMaterial({ color: '#3d9bd6', transparent: true, opacity: .88 }); sea.name = 'water';
   const group = new THREE.Group(); group.name = 'ground';
   // a dark sheet far below, so a hairline between two squares can never show the sky
   const under = new THREE.Mesh(new THREE.PlaneGeometry(X1 - X0, Z1 - Z0).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#2c4a23' })); under.position.set((X0 + X1) / 2, -9, (Z0 + Z1) / 2); under.updateMatrix(); under.matrixAutoUpdate = false; group.add(under);

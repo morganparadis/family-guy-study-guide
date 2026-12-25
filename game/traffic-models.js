@@ -132,11 +132,12 @@ export const buildTrafficModels = ctx => {
 
   // One shared material. The shader swaps in each car's own paint and lights its lamps.
   const material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .36, metalness: .22, envMap: ctx.look?.env || null, envMapIntensity: .9 });
-  material.onBeforeCompile = sh => {
+  material.name = 'traffic'; material.onBeforeCompile = sh => {
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float part;\nattribute vec3 aPaint;\nattribute vec3 aLamp;\nattribute vec4 aDent;\nvarying float vGlow;\nvarying float vGlass;')
       .replace('#include <color_vertex>', 'vColor = part > .5 && part < 1.5 ? color * aPaint : color;\nvGlow = part < 1.5 ? 0. : part < 2.5 ? .22 + aLamp.x * 1.7 : part < 3.5 ? aLamp.y * 2.2 : part < 4.5 ? aLamp.z * 2.2 : part < 5.5 ? .55 : 0.;\nvGlass = part > 5.5 && part < 6.5 ? 1. : 0.;\nif (aDent.z > 0.) { float dk = aDent.z * smoothstep(1.5, .2, distance(position.xz, aDent.xy)); vColor *= 1. - .5 * dk * (.7 + .3 * sin(position.y * 23. + position.z * 31.)); if (part > 8.5 && aDent.w > 3.5) vColor = vec3(.02); }')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nif (aDent.z > 0.) { float dk = aDent.z * smoothstep(1.5, 0., distance(position.xz, aDent.xy)); transformed.xz -= normalize(aDent.xy + .001) * dk * .4; transformed += dk * .08 * vec3(sin(position.y * 19. + position.z * 11.), sin(position.x * 17. + position.z * 13.), sin(position.x * 15. + position.y * 21.)); float gone = mod(aDent.w, 4.); if ((part > 6.5 && part < 7.5 && mod(gone, 2.) > .5) || (part > 7.5 && part < 8.5 && gone > 1.5)) transformed = vec3(0., .5, 0.); }');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vGlow;\nvarying float vGlass;').replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, .8, vGlass);').replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\nmetalnessFactor *= 1. - vGlass;').replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += vColor * vGlow;');
+    ctx.look?.air?.U.patch.call(material, sh);
   };
   material.customProgramCacheKey = () => 'traffic-cars-3';
 

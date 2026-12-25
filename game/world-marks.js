@@ -57,7 +57,7 @@ export const makeMarks = (ctx, net, CH = 192) => {
         ring(.47, .2, LIFT * .5); ring(.4, .38, LIFT * .7); ring(.3, .3, LIFT * .9); for (let k = -1; k <= 1; k++) poly([[c[0] - .2, c[1] + k * .13 - .025], [c[0] + .2, c[1] + k * .13 - .025], [c[0] + .2, c[1] + k * .13 + .025], [c[0] - .2, c[1] + k * .13 + .025]], [1, 1, 1], .2, LIFT); }
     }
   }
-  const mat = new THREE.MeshLambertMaterial({ vertexColors: true, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
+  const mat = new THREE.MeshLambertMaterial({ vertexColors: true, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 }); mat.name = 'marks';
   const build = (ci, cj) => { const k = ci * 4096 + cj;
     for (const run of byBlock.get(k) || []) if (!run.done) paint(run); // after this nothing more can land in this block
     let t = tiles.get(k); if (!t) return null;

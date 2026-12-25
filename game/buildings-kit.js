@@ -5,6 +5,8 @@ export const PX = 1, NX = 2, PY = 4, NY = 8, PZ = 16, NZ = 32, SIDES = PY | NY;
 export const makeKit = (THREE, chunked = new Set(), TS = .25) => {
   const buckets = new Map(), colors = new Map(), WHITE = [1, 1, 1];
   let T = { a: 1, b: 0, c: 0, d: 1, x: 0, y: 0, z: 0, s: 1, f: false }, chunk = 0, part = 0, tris = 0, peak = -1e9; // peak: the highest point drawn since it was last reset
+  // At night (sky-shade.js) a large u in the texture position means light: 128 a lamp, 96 a wall of glass, 64 to 79 a window on a far building; on a near window the whole part of u is its number.
+  const LAMP = /^#(fff1b0|fff6c9)$/, PANE = /^#(2f4354|55809c|7fb9dd|a9cfe2|a5cbe6|9fc3e6|7fa3bd|7f9fb0|cfe3ea)$/, glowOf = h => typeof h !== 'string' ? 0 : LAMP.test(h) ? 128 : PANE.test(h) ? 96 : 0; let pane = 0;
   const col = h => { if (!h) return WHITE; if (typeof h !== 'string') return h; let c = colors.get(h); if (!c) { const k = new THREE.Color(h); colors.set(h, c = [k.r, k.g, k.b]); } return c; };
   const tint = (h, f) => { const c = col(h); return [c[0] * f, c[1] * f, c[2] * f]; };
   // Everything is kept apart per map chunk. The materials in `chunked` (the big ones) are split again by the part of the chunk they are in.
@@ -26,10 +28,10 @@ export const makeKit = (THREE, chunked = new Set(), TS = .25) => {
     const l = Math.hypot(nx, ny, nz); if (l < 1e-9) return; nx /= l; ny /= l; nz /= l;
     let tx = 1, tz = 0; const h = Math.hypot(nx, nz); if (h > .02) { tx = nz / h; tz = -nx / h; }
     const bx = ny * tz, by = nz * tx - nx * tz, bz = -ny * tx;
-    const b = get(m); if (!b) return; const c = col(color), base = b.count, wnx = (T.a * nx + T.b * nz) / T.s, wnz = (T.c * nx + T.d * nz) / T.s;
+    const b = get(m); if (!b) return; const c = col(color), base = b.count, mark = pane || glowOf(color), wnx = (T.a * nx + T.b * nz) / T.s, wnz = (T.c * nx + T.d * nz) / T.s;
     for (let i = 0; i < n; i++) { const p = P[i], wy = T.s * p[1] + T.y; if (wy > peak) peak = wy;
       b.p.push(T.a * p[0] + T.b * p[2] + T.x, T.s * p[1] + T.y, T.c * p[0] + T.d * p[2] + T.z); b.n.push(wnx, ny, wnz); b.c.push(c[0] * f0, c[1] * f1, c[2] * f2);
-      if (uv) b.u.push(uv[i][0], uv[i][1]); else b.u.push((p[0] * tx + p[2] * tz) * TS, (p[0] * bx + p[1] * by + p[2] * bz) * TS); }
+      if (uv) b.u.push(uv[i][0], uv[i][1]); else b.u.push(mark || (p[0] * tx + p[2] * tz) * TS, (p[0] * bx + p[1] * by + p[2] * bz) * TS); }
     for (let i = 1; i < n - 1; i++) T.f ? b.i.push(base, base + i + 1, base + i) : b.i.push(base, base + i, base + i + 1);
     b.count += n; tris += n - 2;
   };
@@ -56,8 +58,9 @@ export const makeKit = (THREE, chunked = new Set(), TS = .25) => {
   };
   // A flat picture facing +z at depth z; uv = [u0, v0, u1, v1].
   const panel = (m, x0, y0, x1, y1, z, color, uv = [0, 0, 1, 1]) => {
-    if (far) { if (!/^(window|door)/.test(m) || (x1 - x0) * (y1 - y0) * T.s * T.s < .5) return; flat = true; poly(m, [[x0, y0, z + .1], [x1, y0, z + .1], [x1, y1, z + .1], [x0, y1, z + .1]], color); flat = false; return; }
-    const [u0, v0, u1, v1] = uv; poly(m, [[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]], color, T.f && (m === 'decal' || m === 'signs') ? [[u1, v0], [u0, v0], [u0, v1], [u1, v1]] : [[u0, v0], [u1, v0], [u1, v1], [u0, v1]]);
+    const wide = m.startsWith('window') ? (q => { const v = Math.abs(Math.sin(q[0] * 12.9 + q[1] * 37.7 + q[2] * 78.2) * 43758.5); return Math.floor((v - Math.floor(v)) * 16); })(toWorld((x0 + x1) / 2, (y0 + y1) / 2, 0)) : 0;
+    if (far) { if (!/^(window|door)/.test(m) || (x1 - x0) * (y1 - y0) * T.s * T.s < .5) return; flat = true; pane = m.startsWith('window') ? 64 + wide : 0; poly(m, [[x0, y0, z + .1], [x1, y0, z + .1], [x1, y1, z + .1], [x0, y1, z + .1]], color); flat = false; pane = 0; return; }
+    let [u0, v0, u1, v1] = uv; if (m.startsWith('window')) { u0 = wide + Math.max(.003, u0); u1 = wide + Math.min(.997, u1); } poly(m, [[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]], color, T.f && (m === 'decal' || m === 'signs') ? [[u1, v0], [u0, v0], [u0, v1], [u1, v1]] : [[u0, v0], [u1, v0], [u1, v1], [u0, v1]]);
   };
   // A square bar from p to q, w wide and h tall.
   const beam = (m, p, q, w, color, h = w, caps = false) => {
@@ -138,7 +141,7 @@ export const makeKit = (THREE, chunked = new Set(), TS = .25) => {
   const heading = () => Math.atan2(T.b, T.d);   // which way the frame's +z points in the world
 
   // Turns everything written so far into meshes and starts afresh. group is a Group, or a function that gives the Group for a chunk.
-  const FLAT = /^(path|glass|far|decal|signs|garage|window|door\d)/; // lie flat on a wall or the ground, or are too far off: no shadow of their own
+  const FLAT = /^(path|glass|far|xmas|decal|signs|garage|window|door\d)/; // lie flat on a wall or the ground, or are too far off: no shadow of their own
   const meshes = (mats, group) => {
     const out = [];
     for (const b of buckets.values()) { if (!b.i.length) continue;
@@ -150,5 +153,5 @@ export const makeKit = (THREE, chunked = new Set(), TS = .25) => {
       (typeof group === 'function' ? group(b.k) : group).add(mesh); out.push(mesh); }
     buckets.clear(); return out;
   };
-  return { peak: reset => { const h = peak; if (reset) peak = -1e9; return h; }, poly, polyO, up, box, panel, beam, blob, ball, raw, orb, tube, torus, at, toWorld, localY, heading, col, tint, meshes, setChunk: (c, p = 0) => { chunk = c; part = p; }, setFar: (on, tint) => { far = !!on; if (tint) farTint = tint; }, flipped: () => T.f, scale: () => T.s, tris: () => tris };
+  return { glow: v => { pane = v; }, peak: reset => { const h = peak; if (reset) peak = -1e9; return h; }, poly, polyO, up, box, panel, beam, blob, ball, raw, orb, tube, torus, at, toWorld, localY, heading, col, tint, meshes, setChunk: (c, p = 0) => { chunk = c; part = p; }, setFar: (on, tint) => { far = !!on; if (tint) farTint = tint; }, flipped: () => T.f, scale: () => T.s, tris: () => tris };
 };
