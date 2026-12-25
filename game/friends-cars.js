@@ -52,7 +52,7 @@ export const makeCars = ctx => {
     const cam = ctx.car.camera.position, far = Math.hypot(p.x - cam.x, p.z - cam.z), M = f.made, on = far < SEEN && far > 2; f.mesh.visible = on; f.sprite.visible = on && far < 260; if (f.sayT > 0 && (f.sayT -= dt) <= 0) f.said = '';
     const away = !!(p.flags & FLAG.away); if (away !== f.away || !f.said) { f.away = away; drawLabel(f); } if (!on) return;
     const s = Math.sin(p.heading), co = Math.cos(p.heading), air = p.flags & FLAG.air, a = M.axle; let pitch = 0; if (!air) pitch = -Math.atan2(high(p.x + s * a, p.z + co * a, p.y) - high(p.x - s * a, p.z - co * a, p.y), a * 2);
-    f.mesh.position.set(p.x, p.y, p.z); f.mesh.rotation.set(pitch, p.heading, 0); const brake = !!(p.flags & FLAG.brake); if (brake !== f.brake) lamps(f, brake);
+    f.mesh.castShadow = far < 70; f.mesh.position.set(p.x, p.y, p.z); f.mesh.rotation.set(pitch, p.heading, 0); const brake = !!(p.flags & FLAG.brake); if (brake !== f.brake) lamps(f, brake);
     f.spin = (f.spin + p.speed * (p.flags & FLAG.reverse ? -1 : 1) / M.R * dt) % 6.283185;
     if (count < MAX * 4 && far < 160) for (let i = 0; i < 4; i++) { const w = M.rims[i]; D.position.set(p.x + co * w[0] + s * w[2], p.y + w[1] - Math.sin(pitch) * w[2], p.z - s * w[0] + co * w[2]); D.rotation.set(f.spin, p.heading - (i < 2 ? p.steer * .45 : 0), 0); D.scale.set(M.wide, M.R, M.R); D.updateMatrix(); wheels.setMatrixAt(count++, D.matrix); }
     const k = Math.max(2.6, Math.min(15, far * .13)); f.sprite.scale.set(k, k * .28125, 1); f.sprite.position.set(p.x, p.y + M.top + .35 + k * .14, p.z);

@@ -39,7 +39,7 @@ export const makeSignal = (code, { local, db }) => local ? localSignal(code) : c
 // Everybody is connected to everybody. Of any two, the one with the lower id makes the offer, so they never both call at once.
 // hooks: open(id), close(id, why), pos(id, buffer), event(id, text), refused(why), ready(), trouble(id), down()
 export const makeRoom = ({ code, id: me, fresh = false, signal, ice = STUN, hooks }) => {
-  const peers = new Map(), met = new Set(), tries = new Map(), timers = new Set(); let over = false, door = true, first = fresh, lastHello = -1e9;
+  const peers = new Map(), met = new Set(), out = new Set(), tries = new Map(), timers = new Set(); let over = false, door = true, first = fresh, lastHello = -1e9;
   const many = bucket(40, 15), calls = bucket(12, .5), later = (ms, fn) => { const t = setTimeout(() => { timers.delete(t); if (!over) fn(); }, ms); timers.add(t); };
   const tell = (k, to, more) => { try { signal.send({ v: 1, k, from: me, ...(to ? { to } : {}), ...more }); } catch (e) { console.warn('friends: signal', e); } };
   const live = () => [...peers.values()].filter(p => p.open), fits = id => peers.has(id) || peers.size < MAX_PLAYERS - 1;
@@ -70,7 +70,7 @@ export const makeRoom = ({ code, id: me, fresh = false, signal, ice = STUN, hook
 
   signal.onmessage = async raw => {
     if (over || !many(now())) return; let d = raw; if (typeof raw === 'string') { if (raw.length > SIGNAL_CHARS) return; try { d = JSON.parse(raw); } catch { return; } }
-    if (!d || typeof d !== 'object' || d.v !== 1 || !isId(d.from) || d.from === me || (d.to !== undefined && d.to !== me)) return; const id = d.from, p = peers.get(id), known = met.has(id), alone = !live().length;
+    if (!d || typeof d !== 'object' || d.v !== 1 || !isId(d.from) || d.from === me || out.has(d.from) || (d.to !== undefined && d.to !== me)) return; const id = d.from, p = peers.get(id), known = met.has(id), alone = !live().length;
     if (d.k === 'hello') { if (p?.open && now() - p.heard < 4) return; if (!door && !known) return tell('shut', id); if (d.fresh === true && !first && !known) return tell('taken', id); if (!fits(id)) return tell('full', id); if (me < id) { if (calls(now()) && !(p && !p.open)) call(id); } else tell('hi', id); }
     else if (d.k === 'hi') { if (d.to === me && me < id && !p && fits(id) && calls(now())) call(id); }
     else if (['taken', 'full', 'shut'].includes(d.k)) { if (d.to === me && alone && now() - lastHello < 10 && (d.k !== 'taken' || first)) hooks.refused?.(d.k); }
@@ -87,7 +87,7 @@ export const makeRoom = ({ code, id: me, fresh = false, signal, ice = STUN, hook
     code, get size() { return live().length; }, ids: () => live().map(p => p.id),
     sendAll(text) { for (const p of peers.values()) if (p.open) put(p, text); }, sendTo(id, text) { const p = peers.get(id); return !!p?.open && put(p, text); },
     sendPos(buf) { for (const p of peers.values()) if (p.open && p.pos.readyState === 'open' && p.pos.bufferedAmount < 400) { try { p.pos.send(buf); } catch { /* closing */ } } },
-    setDoor(open) { door = open; }, drop(id, why) { const p = peers.get(id); if (p) drop(p, why); },
+    setDoor(open) { door = open; }, drop(id, why) { if (why === 'noise') out.add(id); const p = peers.get(id); if (p) drop(p, why); },
     wake() { if (!over && now() - lastHello > 5) hello(); },                                                           // back after the page was asleep
     leave() { if (over) return; for (const p of peers.values()) if (p.open) put(p, '{"e":"bye"}'); else tell('bye', p.id); over = true; clearInterval(watch); for (const t of timers) clearTimeout(t); const all = [...peers.values()]; peers.clear(); setTimeout(() => { for (const p of all) { clearTimeout(p.timer); try { p.pc.close(); } catch { /* closed */ } } signal.close(); }, 150); },
   };
