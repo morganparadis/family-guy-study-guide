@@ -1315,7 +1315,7 @@ const GAGS_RAW = String.raw`
 10x4|A contestant wins a trip to her parents' house in Delaware
 14x20|Brian loses on a quiz in India, which helps Padma decide
 16x4|Seamus gets robbed by a Whammy
-17x11|The family is back from Washington in time to watch Peter on Jeopardy!
+17x11|The family is back from Washington to watch Peter play Jeopardy! on TV
 20x18|Peter says that his Canadian girlfriend hosts one
 23x16|Brian looks down on the whole thing until they call his name
 # Presidents|theme|Commanders in chief drink, dance, hide in treehouses, and ruin marriages.
@@ -3155,7 +3155,7 @@ const GAGS_RAW = String.raw`
 2x3|She and Tom eat Tricia Takanawa after the Y2K disaster
 2x6|Tom comes after her with a chainsaw
 2x7|Peter casts her, and she looks back on her student film
-2x12|She hosts a daytime show called Diane!
+2x12|She hosts Diane!, a daytime show
 4x20|Tom brings up her late husband on the news, and she cries
 5x3|Her words set off the theme from The Electric Company
 9x1|Lois works out that she is the killer

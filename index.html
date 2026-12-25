@@ -271,6 +271,9 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-look]')) document.getElementById('q').focus();
 });
 document.getElementById('q').addEventListener('focus', () => fgLate.fetch('find'), { once: true });
+document.getElementById('find').addEventListener('submit', () => { const r = document.getElementById('results'); if (fgLate.live || !document.getElementById('q').value.trim()) return; r.innerHTML = '<h2 role="status">Looking...</h2>'; r.scrollIntoView(); }); // app.js runs the search when it gets here
+// everything has come or failed, and app.js could not start: say so, instead of loading forever
+addEventListener('load', () => { if (!fgLate.live) document.getElementById('wait').innerHTML = document.getElementById('results').innerHTML = '<h2 role="alert">Part of the site did not load</h2><p>Check your connection, then <button class="lk" onclick="location.reload()">try again</button>.</p>'; });
 addEventListener('hashchange', () => {
   const page = location.hash.slice(1), front = !page || page === 'explore'; if (fgLate.live || !(front || document.getElementById('v-' + page.split('/')[0]))) return;
   document.getElementById('v-explore').hidden = !front; document.getElementById('wait').hidden = front; for (const o of document.querySelectorAll('.menu > button')) { o.nextElementSibling.hidden = true; o.setAttribute('aria-expanded', false); }
