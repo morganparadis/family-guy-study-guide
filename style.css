@@ -147,3 +147,10 @@ a.credit{display:flex;align-items:center;min-height:44px;line-height:1.2}.meta a
 .page main :is(p,small,.meta,.via,dd)>a:not(.btn):not(.credit):not(:has(img)),.page footer p a{padding-block:9px}}
 /* the row of canon and guest star pages slides sideways, so the page itself starts sooner */
 @media(max-width:760px){.top>.canon-nav{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*max(4vw,16px));padding:4px max(4vw,16px)}.top>.canon-nav a{flex:none}.top>.canon-nav [aria-current]{order:-1}}
+/* on a phone the picture, the search box, or the first card comes before anything else: slim headers, and rows of links and filters that slide sideways */
+@media(max-width:760px){.top{padding-block:16px 18px}.top p{font-size:16px;margin-top:8px}.body{padding-top:20px}.scene{height:96px}
+.page header nav{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;width:100%}.page header nav a{flex:none}
+.trail ol{flex-wrap:nowrap}.trail li{flex:0 1 auto}.trail li:first-child{flex:none}.trail li:last-child{min-width:72px}.trail a,.trail span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.page main .trail a{white-space:nowrap}
+.top.pic{gap:14px}.top.pic>.lead{order:-1}.lead.mug{width:min(56vw,220px)}
+.jump,.filters{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*max(4vw,16px));padding:4px max(4vw,16px)}.jump a{flex:none}
+.filters{display:flex;gap:10px}.filters label{flex:0 0 150px;white-space:nowrap}.filters label:has(input){order:-1;flex:1 0 52vw}h1+.filters{margin-top:12px}.count{margin-top:14px}}

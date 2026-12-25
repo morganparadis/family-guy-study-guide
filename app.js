@@ -660,6 +660,7 @@ const route = () => {
   if (!open) { for (const v in views) $('v-' + v).hidden = true; scrollTo(0, 0); if (waiting !== at) { waiting = at; const mine = () => waiting === at && location.hash === at; need(page).then(() => { if (mine()) { waiting = ''; route(); } }, () => { if (mine()) { waiting = ''; $('wait').innerHTML = SORRY; } }); } return; }
   waiting = '';
   $('play-h').hidden = !rest || rest === 'clam' || at === '#play/course'; stopSeason(); views[view](rest, sub); if (location.hash !== at) return; // an address that does not exist was sent on, and gets drawn on its own
+  shorten(rest);
   if (view === 'explore') run($('screen').querySelector('.vid'));
   const name = view === 'ep' ? byCode(rest || '')?.title : view === 'cut' ? byCode(rest || '')?.cuts.find(c => cutSlug(c.title) === sub)?.title : view === 'song' ? SONGS.find(rest, sub)?.title : view === 'who' ? person.get(rest)?.name : (view === 'story' && ARCS.find(a => a.id === rest)?.name) || (view === 'town' && (TOWN.by.get(rest) || TOWN.AWAY.find(a => a.slug === rest))?.name) || (view === 'catalog' && CAT().by.get(rest)?.name) || (view === 'ontv' && (ONTV.find(rest)?.name || (Object.hasOwn(ONTV_KINDS, rest || '') && ONTV_KINDS[rest][0] + ' on TV in Quahog'))) || (view === 'guests' && guestData(kit).bySlug.get(rest)?.name) || (view === 'lists' && topLists(kit).find(l => l.id === rest)?.title) || NAMES[view];
   document.title = name ? name + ' - Family Guy Study Guide' : 'Family Guy Clips, Lore, References, and Cutaways | Family Guy Study Guide'; scrollTo(0, 0); PLAY.visit(view, rest, sub);
@@ -670,12 +671,20 @@ const route = () => {
 let arrived = false;
 // on a phone, the button that comes after an answer can land below the screen, so it is brought up just far enough to see
 const phone = () => matchMedia('(max-width:760px)').matches;
+// and a long introduction there shows two lines, with a button for the rest, so the page itself starts on the first screen
+const brief = p => {
+  if (!p || !phone() || p.classList.contains('brief')) return;
+  p.classList.add('brief'); const note = p.parentElement.querySelector(':scope > .tl-note'); if (!note && p.scrollHeight <= p.clientHeight + 2) return p.classList.remove('brief');
+  const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-label', 'More about this page'); b.innerHTML = '<span>More</span>';
+  b.onclick = () => { p.classList.remove('brief'); b.remove(); p.tabIndex = -1; p.focus({ preventScroll: true }); }; p.append(b);
+};
+const shorten = rest => { if (!rest || rest === 'course' || view === 'guests' || view === 'canon' || view === 'ontv') brief($('v-' + view).querySelector('.top h1 + p:not(.pm-say), .st-head h1 + p')); };
 document.addEventListener('focusin', e => { if (phone() && e.target.matches('#next,[data-next],[data-more],[data-on],[data-fake="next"]')) e.target.scrollIntoView({ block: 'nearest' }); });
 document.querySelector('.skip').addEventListener('click', e => { e.preventDefault(); $('main').focus(); });
 // progress that arrives from another device, or from another tab on this one
 const adopt = s => { for (const k of ['box', 'best', 'seen', 'caught', 'asked', 'askedN', 'board', 'nick']) if (s[k] !== undefined) store[k] = s[k]; else if (k === 'nick') delete store.nick; else store[k] = k === 'askedN' ? 0 : k === 'board' ? [] : {}; if (view !== 'trivia' && s.quiz !== undefined) store.quiz = s.quiz; /* a quiz going in another tab stays whole when this one saves */ PLAY.adopt(s.play || {});
   // redraw what is showing, without counting it as a visit, jumping to the top, or taking away a name being typed or a scene being watched
-  if (((view === 'play' && $('wait').hidden && !PLAY.busy()) || view === 'explore') && !document.activeElement?.closest('#play form') && !document.querySelector('#results iframe')) views[view](...location.hash.slice(1).split('/').slice(1)); };
+  if (((view === 'play' && $('wait').hidden && !PLAY.busy()) || view === 'explore') && !document.activeElement?.closest('#play form') && !document.querySelector('#results iframe')) { const at = location.hash.slice(1).split('/').slice(1); views[view](...at); shorten(at[0]); } };
 addEventListener('storage', e => { if (e.key === KEY && !e.newValue) location.reload(); /* signed out in another tab: this one must not write the old progress back */ else if (e.newValue) try { if (e.key === KEY) adopt(JSON.parse(e.newValue)); else if (e.key === 'fg-real-or-fake' && fgLate.has('fake')) Object.assign(fakeRec, JSON.parse(e.newValue)); } catch { /* keep what this tab has */ } });
 history.scrollRestoration = 'manual'; // every page opens at its top
 addEventListener('hashchange', () => { arrived = true; route(); });

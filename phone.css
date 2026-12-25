@@ -44,3 +44,19 @@ main{min-height:100vh;min-height:100svh}
 /* the map takes every drag, so on a phone held sideways it leaves a strip of page to scroll by */
 @media(max-height:560px){#v-town .tm-city{height:max(240px,calc(100vh - 100px));height:max(240px,calc(100svh - 100px));width:calc(100% - 56px)}}
 @media(max-width:760px){#v-town .tm-skip{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*max(4vw,16px));padding:4px max(4vw,16px)}#v-town .tm-skip .btn{flex:none}}
+/* the first screen of a page belongs to its picture, map, search box, or first card */
+.brief>button{display:none}
+@media(max-width:760px){
+  /* two lines of an introduction show, and "More" opens the rest (see brief in app.js) */
+  .brief{position:relative;line-height:24px;max-height:48px;overflow:hidden}.brief:has(a:focus-visible){max-height:none}.top:has(>.brief)>.tl-note{display:none}
+  .brief>button{position:absolute;right:0;bottom:0;width:76px;height:48px;padding:0;border:0;background:none;color:var(--k);font:inherit;line-height:24px;font-weight:800;text-decoration:underline;display:flex;align-items:flex-end;justify-content:flex-end;cursor:pointer}
+  .brief>button span{background:linear-gradient(90deg,transparent,var(--brief,var(--sun)) 24px);padding-left:30px}
+  .tg-kinds,#v-map .pm-key,#v-town .tm-jump,#scores .tabs{flex-wrap:nowrap;overflow-x:auto}.tg-kinds button,#v-town .tm-jump .btn{flex:none}#v-map .pm-key li{flex:none}
+  .tg-kinds{margin-bottom:14px}#v-map .pm-top{margin-bottom:16px}#v-town .tm-jump{margin-inline:calc(-1*max(4vw,16px));padding:4px max(4vw,16px);width:100vw}
+  .top.tw-head{grid-template-columns:auto minmax(0,1fr);gap:0 14px;align-items:start}.top .tw-day{width:76px}.tw-day b{font-size:16px}.tw-day span{font-size:36px}
+  #v-story .st-head{--brief:var(--lav);padding-block:16px}
+  .stage{padding-top:22px}#play .daily+h2.sec{margin-top:14px}
+  .purse{margin-top:12px;gap:8px 16px}.purse>div{flex-basis:150px}
+  .picker{flex-wrap:nowrap;margin:12px 0}.picker label{flex:1;min-width:0}.picker select{width:100%}.picker .btn{flex:none;padding-inline:12px}#seen{margin-bottom:14px}
+  .daily{display:flex;overflow-x:auto;margin-inline:calc(-1*max(4vw,16px));padding:4px max(4vw,16px)}.daily li{flex:0 0 172px;flex-direction:column;align-items:flex-start;gap:4px;padding:10px 12px}
+}
