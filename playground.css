@@ -51,10 +51,14 @@ nav>a.purse-tab{padding:7px 12px;margin-right:4px;min-height:0;white-space:nowra
 .cat-eps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 24px;margin-top:14px}.cat-eps .bar{height:12px;margin:4px 0}
 @media(max-width:800px){.cat-list{grid-template-columns:minmax(0,1fr)}.cat-top,.cat-eps,.cat-at{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.cat-at{grid-template-columns:minmax(0,1fr)}.cat-list li{gap:9px}.cat-list button{min-width:88px;font-size:14px}}
 /* the header has one more thing in it now */
-@media(min-width:761px) and (max-width:1060px){header{flex-direction:column;align-items:center;padding-bottom:0}header nav{margin:0}}
+@media(min-width:761px) and (max-width:1200px){header{flex-direction:column;align-items:center;padding-bottom:0}header nav{margin:0}}
 /* the bar game */
 .seats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.seats input{min-height:50px;border:3px solid var(--k);padding:8px 12px;font:inherit}.tab-sheet.card{min-height:0}
 .bar-tab{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.bar-tab li{border:4px solid var(--k);background:#fff;padding:8px 14px;display:grid;justify-items:center;gap:4px;min-width:96px}.bar-tab .up{background:var(--sun)}.mug{width:34px;height:42px;border:3px solid #111;border-radius:0 0 5px 5px;background:linear-gradient(#fff,#fff) 0 calc((1 - var(--full))*100%)/100% 6px no-repeat,linear-gradient(to top,#f2a516 calc(var(--full)*100%),#fffdf4 0);position:relative}.mug::after{content:"";position:absolute;left:100%;top:8px;width:10px;height:18px;border:3px solid #111;border-left:0;border-radius:0 9px 9px 0}.sipped{background:var(--sun)!important}
 @media(max-width:560px){header nav{margin:0;justify-content:center}nav>a[href="#explore"]{display:none}nav>a,.menu>button{padding-inline:7px;font-size:15px}nav>a.drive{padding:4px 9px}.purse-tab span{font-size:0}.purse-tab span::after{content:"pts";font-size:15px}}
 /* signing in: the links stay out of sight until accounts are open */
 [data-account-link]{display:none!important}html[data-account=in] [data-account-link],html[data-account=out] [data-account-link]{display:inline-block!important}html[data-account=in] .purse .btn,html[data-account=out] .purse .btn{display:inline-grid!important}.acct.card{min-height:0;justify-content:flex-start}.acct .row{align-items:center}.acct-line{font-weight:700}
+/* sign in, at the top right of every page of the app */
+header .login{align-self:center;flex:none;background:#fff;color:var(--k);border:3px solid var(--k);padding:7px 14px;font-weight:800;text-decoration:none;white-space:nowrap}header .login:hover{background:var(--yellow,#ffd60a)}
+@media(max-width:1200px){header{position:relative}header .login{position:absolute;right:max(4vw,16px);top:18px}}
+@media(max-width:560px){html[data-account=in] header .brand,html[data-account=out] header .brand{align-self:flex-start}html[data-account=in] header .logo,html[data-account=out] header .logo{width:58vw}header .login{right:12px;top:12px;padding:8px 10px;font-size:15px}}
