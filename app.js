@@ -325,7 +325,7 @@ document.addEventListener('click', e => {
   else { const v = d.querySelector('video'); v.paused ? run(d, true) : v.pause(); }
 });
 // longer scenes with sound: a picture until somebody presses play, so nothing loads from YouTube's player before that
-const tube = v => `<div class="yt" data-yt="${v[0]}"><img src="https://i.ytimg.com/vi/${v[0]}/hqdefault.jpg" alt="" loading="lazy"><button aria-label="Play: ${esc(v[1])}"></button></div>`;
+const tube = v => `<div class="yt" data-yt="${v[0]}"><img src="https://i.ytimg.com/vi/${v[0]}/${v.cover || 'hqdefault'}.jpg" alt="" loading="lazy"><button aria-label="Play: ${esc(v[1])}"></button></div>`;
 const tubes = (l, plain) => `<ul class="shots tubes">${l.map(v => { const x = v[2] && byCode(v[2]); return `<li>${tube(v)}<p>${esc(v[1])}</p>${x && !plain ? `<p class="meta"><a href="${epHref(x)}">${code(x)}, ${esc(x.title)}</a></p>` : ''}</li>`; }).join('')}</ul>`;
 const TUBE_NOTE = '<p class="via">These play in YouTube\'s player, from the show\'s official channels and the networks that air it. <a href="videos/">All the videos</a></p>', videosIn = x => VIDEOS.filter(v => v[2] === x.s + 'x' + x.n);
 document.addEventListener('click', e => {

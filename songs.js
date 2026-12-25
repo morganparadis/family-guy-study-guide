@@ -11,7 +11,7 @@ const readSongs = (eps, epOf) => {
 // only a clip or video of that very moment, or nothing
 const songPic = (x, key, clips, videos) => {
   const id = SONG_SHOTS[key + '|' + x.title], v = id && videos.find(v => v[0] === id), c = id && clips.find(c => c[1] === id);
-  return v ? { src: `https://i.ytimg.com/vi/${id}/${SONG_FRAMES[id] ? 'hq' + SONG_FRAMES[id] : 'hqdefault'}.jpg`, alt: v[1], film: v, exact: true } : c ? { src: `https://media.giphy.com/media/${id}/480w_s.jpg`, alt: c[2], clip: c, exact: true } : null;
+  return v ? { src: `https://i.ytimg.com/vi/${id}/${SONG_FRAMES[id] ? 'hq' + SONG_FRAMES[id] : 'hqdefault'}.jpg`, alt: v[1], film: SONG_FRAMES[id] ? Object.assign([...v], { cover: 'hq' + SONG_FRAMES[id] }) : v, exact: true } : c ? { src: `https://media.giphy.com/media/${id}/480w_s.jpg`, alt: c[2], clip: c, exact: true } : null;
 };
 // the same song, or the same performer or source, in other episodes
 const songKin = (x, songs) => { const base = s => songSlug(s.title.replace(/, .*/, '')), tags = s => [s.by, s.from].filter(t => t && !/Griffin|cast|uncredited|singers|band$/i.test(t)); return songs.filter(s => s !== x && s.ep !== x.ep && (base(s) === base(x) || tags(s).some(t => tags(x).includes(t)))).slice(0, 8); };
