@@ -54,6 +54,7 @@ export const makeHeats = ({ me, now, people, tell, course, roll = Math.random, o
   // a few times a second, from a timer of its own, so a menu or a hidden tab cannot hold anybody up
   const tick = () => { const t = now(); if (offer && offer.host === me() && t > offer.until) lineUp(); else if (offer && t > offer.until + 6) drop('late');
     const h = heat; if (!h || h.over) return; const r = h.racers.get(h.me), late = time() - limit(); if (r.state === 'on') { if (late > 0) { r.state = 'out'; report(); call('late'); call('change'); } else if (t - sentAt >= TICK && t > h.go) { sentAt = t; report(); } }
+    for (const o of h.racers.values()) if (o.state === 'on' && o !== r && t - Math.max(o.at, h.go) > GRACE) { o.state = 'lost'; o.lostAt = t - GRACE; call('gone', o); call('change'); } // silent for that long is gone, even if nobody said so (a last message can arrive after the goodbye)
     if (late > 5) for (const o of h.racers.values()) if (o.state === 'on' || o.state === 'lost') { o.state = 'out'; } settle(); };
 
   // home first by time (the same time is the same place), then whoever is farthest along, then whoever is out. The same list on every screen.

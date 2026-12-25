@@ -1,17 +1,17 @@
 // Checks races between friends without a browser: simulated players on a slow, uneven connection, with a clock that runs as fast as the computer can.
-// Run: node scripts/check-friendrace.mjs
+// Run: node scripts/check-friendrace.mjs (add a number for another set of random races)
 import { readFileSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs'; import { tmpdir } from 'node:os'; import { join } from 'node:path'; import { pathToFileURL } from 'node:url'; import { webcrypto } from 'node:crypto';
 globalThis.crypto ??= webcrypto;
 const dir = mkdtempSync(join(tmpdir(), 'friendrace-')), use = async name => { const f = join(dir, name + '.mjs'); writeFileSync(f, readFileSync(new URL(`../game/${name}.js`, import.meta.url), 'utf8')); return import(pathToFileURL(f)); };
 const N = await use('friends-net'), G = await use('friends-race-rules'); let bad = 0, n = 0; const ok = (what, v) => { n++; if (!v) { bad++; console.error('FAILED: ' + what); } };
 const known = { cars: [], paints: [], horns: [] }, GOAL = 1200;
-let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+let seed = +process.argv[2] || 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
 
 // a small world: everybody is connected to everybody, messages keep their order between two people, and each takes its own time to arrive
 const world = (speeds, { lag = .08, ids } = {}) => {
   const W = { t: 100, mail: [], all: [], cut: new Set() }, pair = (a, b) => [a.id, b.id].sort().join(), due = new Map();
   W.send = (from, text, to, extra = 0) => { for (const p of W.all) if (p !== from && p.up && from.up && !W.cut.has(pair(from, p)) && (!to || p.id === to)) { const k = from.id + p.id, at = Math.max(due.get(k) || 0, W.t + lag * (.5 + rnd()) + extra); due.set(k, at); W.mail.push({ at, from, p, text }); } };
-  speeds.forEach((v, i) => { const p = { id: ids?.[i] || N.newId(), v, up: true, s: -4 - i * 5, right: 0, say: [], got: 0, says: true, guards: new Map() };
+  speeds.forEach((v, i) => { const p = { id: ids?.[i] || Array.from({ length: 12 }, () => Math.floor(rnd() * 16).toString(16)).join(''), v, up: true, s: -4 - i * 5, right: 0, say: [], got: 0, says: true, guards: new Map() };
     p.near = () => W.all.filter(o => o !== p && o.up && p.up && !W.cut.has(pair(o, p))).map(o => o.id);
     p.heats = G.makeHeats({ me: () => p.id, now: () => W.t, people: p.near, roll: rnd, course: c => c < 6 ? { goal: GOAL, par: 60 } : null, tell: (e, d = {}, to) => { const ev = N.checkEvent({ e, ...d }, known); if (!ev) { ok('a message that fits its own rules: ' + e + JSON.stringify(d), false); return; } W.send(p, JSON.stringify(ev), to); },
       on: { invite: () => { p.say.push('invite'); if (p.says !== null) W.mail.push({ at: W.t + 1 + rnd(), run: () => p.heats.offer?.host !== p.id && p.heats.answer(p.says) }); }, begin: h => { p.say.push('begin'); p.s = -4 - h.ids.indexOf(p.id) * 5.4; p.right = 0; }, over: () => p.say.push('over'), late: () => p.say.push('late'), nobody: () => p.say.push('nobody'), close: w => p.say.push('close ' + w) } });
@@ -52,7 +52,7 @@ for (let i = 0; i < 20; i++) { const W = world([30, 28, 26, 24], { lag: .3 }), [
   const V = world([30, 28, 20]), [x, y, z] = V.all; x.heats.propose(0, Q); V.run(40); V.lose(x, y); V.run(9); V.join(x, y); V.run(3); ok('a finish missed meanwhile arrives', x.heats.standings().filter(r => r.state === 'home').length === 2 && V.same([x, y])); V.run(60); ok('all agree', V.same(V.all) && z.heats.heat.over); }
 
 // ties
-{ const W = world([30, 30, 30], { ids: ['cccccccccccc', 'aaaaaaaaaaaa', 'bbbbbbbbbbbb'], lag: 0 }), [a, b, c] = W.all; a.heats.propose(0, []); W.run(45.2); for (const p of W.all) p.asleep = true; W.run(1); a.heats.home(35.123, 0); b.heats.home(35.123, 0); W.run(1); const l = c.heats.standings(); ok('the same time is the same place', l[0].place === 1 && l[1].place === 1 && l[0].id === b.id && l[0].ms === l[1].ms && l[0].ms > 0); c.heats.home(36.5, 0); W.run(1); ok('and the next one is third', W.same(W.all) && a.heats.place(c.id) === 3 && a.heats.heat.over); }
+{ const W = world([30, 30, 30], { ids: ['cccccccccccc', 'aaaaaaaaaaaa', 'bbbbbbbbbbbb'], lag: 0 }), [a, b, c] = W.all; a.heats.propose(0, []); W.run(20); while (Math.max(...W.all.map(p => p.s)) < 1185) W.run(.05); for (const p of W.all) p.asleep = true; W.run(1); a.heats.home(35.123, 0); b.heats.home(35.123, 0); W.run(1); const l = c.heats.standings(); ok('the same time is the same place', l[0].place === 1 && l[1].place === 1 && l[0].id === b.id && l[0].ms === l[1].ms && l[0].ms > 0); c.heats.home(36.5, 0); W.run(1); ok('and the next one is third', W.same(W.all) && a.heats.place(c.id) === 3 && a.heats.heat.over); }
 
 // strangers, liars, and nonsense
 { const W = world([30, 28, 26]), [a, b, c] = W.all; a.heats.propose(0, Q); W.run(12); const h = a.heats.heat, n0 = h.n, before = () => JSON.stringify(a.heats.standings().map(r => [r.id, r.state, r.r, r.ms])), was = before(), no = (what, from, e, d) => { a.heats.heard(from, e, d); ok('ignored: ' + what, before() === was); }, x = 'ffffffffffff';
