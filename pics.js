@@ -17,9 +17,10 @@ const makePics = ({ clips, videos = [], frames = {}, stills, refPics, people, FA
   let named;
   // somebody with a one-word name and only an episode or two is only looked for in those episodes, so "Sam" is not found in "Sam Elliott"
   const home = p => { const k = new Set(p.facts.flatMap(f => f.eps).map(key)); return !p.name.includes(' ') && !SHORT[p.slug] && k.size < 3 ? k : null; };
+  const NOT_IN = { doug: new Set(['4x7']) }, away = (s, e) => !!e && !!NOT_IN[s]?.has(key(e)); // Chris named a pimple Doug, years before Stewie's rival
   const whoIn = (text, e) => {
-    named ||= people.filter(p => p.slug !== 'death' && p.slug !== 'god' && (PIC[p.slug] || FACE[p.slug])).flatMap(p => [p.name, SHORT[p.slug]].filter(Boolean).map(n => [p.slug, new RegExp((p.slug === 'old-west' ? '(?<!the )(?!Old West dancing)' : '') + NOT_AFTER + '\\b' + n.replace(/[.*+?()]/g, '\\$&') + '\\b(?! Show| High\\b|, Ohio)' + (n.includes(' ') ? '' : '(?! (?!Griffin|Swanson|Brown|Pewterschmidt|Goldman)[A-Z])')), home(p)]));
-    let best, at = 1e9; for (const [s, r, only] of named) { if (only && !(e && only.has(key(e)))) continue; const i = String(text || '').search(r); if (i >= 0 && i < at) { at = i; best = s; } } return best;
+    named ||= people.filter(p => p.slug !== 'death' && p.slug !== 'god' && (PIC[p.slug] || FACE[p.slug])).flatMap(p => [p.name, SHORT[p.slug]].filter(Boolean).map(n => [p.slug, new RegExp((p.slug === 'old-west' ? '(?<!the )(?!Old West (?:dancing|spoof))' : p.slug === 'brian' ? '(?<!\\bNew )' : p.slug === 'jesus' ? '(?<!\\bbaby |")' : '') + NOT_AFTER + '\\b' + n.replace(/[.*+?()]/g, '\\$&') + '\\b(?! Show| High\\b|, Ohio)' + (n.includes(' ') ? '' : '(?! (?!Griffin|Swanson|Brown|Pewterschmidt|Goldman)[A-Z])')), home(p)]));
+    let best, at = 1e9; for (const [s, r, only] of named) { if (only && !(e && only.has(key(e))) || away(s, e)) continue; const i = String(text || '').search(r); if (i >= 0 && i < at) { at = i; best = s; } } return best;
   };
   // frames of the official videos from an episode; an "n" marks an old, narrow picture that is zoomed past its side bars. All are zoomed a little, since YouTube adds bars above and below
   const shotsOf = new Map(); for (const v of videos) for (const [, n, narrow] of (v[2] && frames[v[0]] || '').matchAll(/(\d)(n?)/g)) push(shotsOf, v[2], { src: `https://i.ytimg.com/vi/${v[0]}/hq${n}.jpg`, alt: `Scene from the video "${v[1]}"`, tag: 'From this episode', x: 50, y: 50, z: narrow ? 1.34 : 1.12 });
@@ -37,7 +38,7 @@ const makePics = ({ clips, videos = [], frames = {}, stills, refPics, people, FA
   const moment = (e, used, text, slug) => fresh(e, used, text, slug) || scene(e);
   // everybody a line names who has a portrait, in the order they come up
   const cast = (text, e, most = 3) => {
-    whoIn(''); const at = new Map(); for (const [s, r, only] of named) { if (only && !(e && only.has(key(e)))) continue; const i = String(text || '').search(r); if (i >= 0 && !(at.get(s) <= i)) at.set(s, i); }
+    whoIn(''); const at = new Map(); for (const [s, r, only] of named) { if (only && !(e && only.has(key(e))) || away(s, e)) continue; const i = String(text || '').search(r); if (i >= 0 && !(at.get(s) <= i)) at.set(s, i); }
     return [...at].sort((a, b) => a[1] - b[1]).slice(0, most).map(x => x[0]);
   };
   // for an episode's story, beat by beat: a clip or a video frame only when its caption is about the very thing the beat tells. Most beats get none
