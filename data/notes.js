@@ -13504,4 +13504,371 @@ const NOTES_RAW = String.raw`
 19|19|L|Small facts|Too far gone to save|Quagmire takes the sweater in Meg's place because he figures that the cats already have him anyway.
 19|19|L|Small facts|Brian promises to do better|Once Meg is safe, Brian vows to treat her the way a good pet should.
 19|19|L|Callbacks across seasons|Another Lannister joke|The Westeros house hunter borrows Cersei Lannister's walk of shame. The Lannister name had already been tucked into Pip's long string of surnames in "Con Heiress."
+20|5|L|Small facts|The present that causes trouble|Lois brings home a toy monkey for Stewie, and life with Rupert soon gets tense.
+20|5|L|Small facts|Lois likes the wrong briefs|Lois has no complaints about Peter while he is wearing Quagmire's underwear, because romance picks up. Brian finds the new Peter much harder to enjoy.
+20|5|L|Small facts|Quagmire almost leaves|The swap embarrasses Quagmire so badly that he thinks about moving away. In the end, he values Peter too much to go.
+20|5|L|Small facts|Funny to everyone but two|Once the mix-up is explained, Peter and Quagmire can barely face each other. Everybody else has a great time with it.
+20|5|L|Hidden details|Who really killed the cat?|Doug is ready with a camera the moment Stewie finds Miss Tiggywinkles dead. The story never settles whether Doug did the deed himself.
+20|5|L|Small facts|Doug keeps his half|Doug deals with the monkey right on schedule. When Stewie stalls on the cat, Doug threatens to let everyone know that he backs out of deals.
+23|4|R|People|Louis C.K.|The episode's title fits Lois into the name of this stand-up comedian.
+23|4|R|Brands & games|Squatty Potty|The arena where Lois was supposed to spend her big night out is named after this bathroom product.
+23|4|L|Small facts|Lois starts out as a heckler|Before she ever tells a joke, Lois is in the crowd making fun of Seamus's act. Her friends then push her to try it herself.
+23|4|L|Small facts|Peter gets boring on purpose|When Peter learns that he is the punch line, he starts behaving sensibly. He lasts long enough to leave Lois with nothing to say in her special.
+23|4|L|Small facts|The guys break the news|Peter does not find out about the act from Lois. His friends are the ones who tell him that she earns money by making fun of him.
+23|4|L|Small facts|A regional star|Weeks of sets around Quahog earn Lois a television special, but only on a regional station.
+23|4|L|Hidden details|No time for a long apology|Peter and Lois patch things up at top speed because the episode is nearly over, and they know it.
+24|6|L|Hidden details|Wrong way on the wagon trail|The pioneer Griffins travel the famous route in reverse. They begin in Oregon and head for Rhode Island.
+24|6|L|Hidden details|Three questions, three stories|Each segment answers a fan. One asked about Chris's missing earring, one about how the family reached Quahog, and one about a series for Quagmire.
+24|6|L|Small facts|One earring starts a war|Sauron's piece of jewelry is all it takes to set the elves and the orcs against each other.
+24|6|L|Small facts|Stewie and Brian insist on DMs|Stewie and Brian introduce the stories together, and they are careful to say that nobody mailed them a letter.
+24|6|L|Hidden details|Pioneer Peter sees the future|Peter spoils the happy ending by predicting that, two hundred years on, people will skip over parts of what is happening around him.
+24|6|L|Small facts|Quagmire flubs his own opening|Quagmire's lost variety hour gets off to a rough start when he mangles the musical number. Pretty women keep him supplied with drinks anyway.
+24|11|L|Small facts|Height goes to Stewie's head|The boots do more than make Stewie taller. He becomes so full of himself that Brian buys stilts just to compete.
+24|11|L|Small facts|Peter guards his own secret|Peter badly wants to call Lois out for being on a dating app. His problem is doing it without revealing that he uses the same one.
+2|4|L|Small facts|A puddle gets misread|Peter and Lois do not believe Stewie when he says the wet carpet was not his doing. They decide that the time has come for potty training.
+2|4|L|Small facts|Brian's late-night cleanup|The true culprit gives himself away to viewers early on, when Brian tries to scrub away a fresh puddle after dark.
+2|4|L|Small facts|The first diagnosis is off|Dr. Kaplan initially blames a midlife crisis, so Brian sets off to see the world. The accidents turn out to have another cause.
+2|4|L|Small facts|Brian and Lois talk it out|Brian's feelings do not stay hidden from Lois. The two have an honest conversation and settle on friendship.
+2|4|L|Places and things|The Municipal Golf Course|The closing joke at Peter's expense takes place at Quahog's public golf course.
+2|4|L|Hidden details|How runners know their time is up|In the film behind Brian's dream, everyone has a flower in the hand that changes color with age. The final color means that life is over at 30.
+6|12|L|Small facts|A joke turns Peter into a pirate|Peter does not think of piracy by himself. His friends tease him about always having the parrot around and tell him to get an outfit to match.
+6|12|L|Small facts|A crew of three|Peter's reign of terror is a small operation. He signs up just three other pirates.
+6|12|L|Hidden details|A sea battle on dry land|The fight with Boothbishop is staged like two warships meeting, with cannons blasting from car to car.
+6|12|L|Small facts|The parrot's undignified end|Word from the vet's office is that Peter's parrot did not go out with much dignity.
+6|12|L|Small facts|Kindness was working|Chris and Anna are happy together until Peter scolds his son for being nice to her. One date with Peter's method ends it.
+6|12|L|Small facts|Lois tells Chris to trust himself|Lois defends Peter's motives but not his methods. Her advice is that Chris should follow his own judgment about Anna.
+6|12|R|Brands & games|BMW|This German carmaker is behind the bigger, modern version of the little car that Boothbishop drives.
+8|13|L|Small facts|Why Stewie needs a disguise|Stewie would happily audition as himself, but Jolly Farm has openings for girls only.
+8|13|L|Small facts|It starts with one gray hair|Peter's teasing about Lois's age begins when he spots a single gray strand on her head.
+8|13|L|Small facts|The boyfriend before Anthony|Meg's parents have a reason to doubt her taste. Her last boyfriend, Justin, had no legs.
+8|13|L|Small facts|Randall works there too|Julie's bad boyfriend is also a castmate. Stewie finds him a pain on the Jolly Farm set before he learns that the two are a couple.
+8|13|L|Hidden details|Julie's wish gives Stewie the idea|Julie tells Karina that things would be different if she were a boy. Stewie answers by dropping the disguise in the middle of a Jolly Farm broadcast.
+10|1|L|Small facts|It began with a loan request|Before the lottery mania, Peter asks Lois for sushi restaurant money. She answers with a lecture on the family's tight budget.
+10|1|L|Small facts|Drinking buddies by guilt|Peter gives up work to sit in the Clam all day. When his friends have to leave, he lays on the guilt until they stay.
+10|1|L|Small facts|Broke by lunch|Peter learns that the fortune is gone while he is treating the family to a meal out.
+10|1|L|Small facts|Peter's cardboard future|When Peter finally says sorry to Quagmire and Joe, he adds that his next address will be a cardboard box.
+10|1|L|Small facts|No happy ending for the ex-rich|Lois tries to be cheerful about ordinary life, but nobody joins in. The family is still gloomy over the lost fortune when the story ends.
+10|1|L|Behind the scenes|The contest had a name|Fox gave its tie-in sweepstakes the title "Great News, We're Rich!"
+11|4|L|Small facts|The counter that gave Brian away|Stewie's time machine keeps count of its trips. Brian breaks it while trying to roll the number back and hide his dates.
+11|4|L|Hidden details|Bonnie's belly is a warning|Stewie realizes how much danger he is in after he sees Bonnie pregnant again. If time keeps rewinding, his own birth is on the way.
+11|4|L|Time travel and other universes|The rewind picks up speed|Time does not run backward at a steady pace. The longer Stewie works on repairs, the faster the years slip away.
+11|4|L|Small facts|Stewie runs out of legs|As he gets younger, Stewie can no longer walk, which leaves the rest of the repair job to Brian.
+11|4|L|Small facts|Brian's simple fix|Brian gets past the machine's security program, then saves the day by doing the thing that broke it in reverse.
+11|4|L|Behind the scenes|Really number 192|Fox celebrated this as episode 200, but only 191 others had been broadcast before it.
+11|4|L|Behind the scenes|A table read joke about the end|At the table read, Stewie remarked that after so many episodes, people might want to picture a world without any of the characters. Brian nervously agreed.
+11|4|L|Callbacks across seasons|Peter falls up the stairs|One of the old scenes shown in rewind is Peter's staircase tumble from "The Blind Side."
+11|4|R|Places|Ford's Theatre|Lincoln's fatal night out is set at this playhouse, where two Muppets are among the audience.
+11|19|L|Deaths and returns|Horace was going for the strikeout|Horace is pitching when he dies. He wants to get Jerome out and win the game, and the ball comes back at him.
+11|19|L|Small facts|Peter does not blame Jerome|Jerome says that he is sorry at the funeral. Peter tells him that it was plain bad luck.
+11|19|L|Small facts|The farewell party has no bar|The guys leave the funeral ready for a huge night in Horace's honor. They reach the Clam and discover that it has been foreclosed on.
+11|19|L|Small facts|Lois ends the home bar|With the Clam closed, the guys try drinking at home. Lois will not have it, so they break into their old bar.
+11|19|L|Hidden details|Chris explains his missing frown|After his face is taken, Chris has to inform Meg of his displeasure, since he has nothing left to frown with.
+12|16|L|Small facts|Cleveland sees the whip|Peter's tour of the neighborhood with Quagmire's whip includes a stop to see Cleveland.
+12|16|L|Small facts|Stewie's cover-up fails|Stewie wears a disguise to hide his cold sore at school, but his teacher takes it off him.
+12|16|L|Small facts|Life on the bar stools|Kicked out of their booth, the guys try sitting at the bar. It feels all wrong, and they confess to being cowards.
+12|16|L|Small facts|Lois sends Peter back|Peter would have let the booth go. Lois is the one who insists that he return and defend himself.
+12|16|L|Small facts|Quagmire joins late|Quagmire wants no part of the booth fight, and Peter and Joe go in without him. He changes his mind once they are facing the other men.
+12|16|L|Small facts|Brian swears off lying|Brian first denies giving Stewie the sore. After the revenge campaign, he says sorry and vows to be honest from then on.
+14|2|L|Small facts|The question that starts it all|Cleveland mentions that Father's Day is near, and Peter wonders why nobody has ever been introduced to Joe's father.
+14|2|L|Small facts|Cleveland plans the swap|After the horse idea flops, Cleveland suggests that Peter and Joe trade outfits and lives.
+14|2|L|Small facts|Joe among the Griffins|While Peter plays Joe, the real Joe stays at the Griffins' house. The family cannot work out what he is doing there.
+14|2|L|Small facts|Garbage duty ends the act|Bud sees Joe hauling trash outside, so Peter goes over to order him back indoors. That argument becomes the fight that exposes the truth.
+14|2|L|Small facts|Tom Cruise comes to daycare|Stewie thinks that he is rid of Tom Cruise until the star pops up at playtime. Stewie bolts for home and tells Brian, who has his doubts.
+14|2|L|Small facts|The trap in the park|Stewie and Brian choose the park as the place to snare their tiny movie star.
+16|7|R|People|Jeff Probst|The Survivor host opens the episode by catching viewers up on how Brian has been living.
+16|7|R|Brands & games|Facebook|When charm fails on Martha, Brian studies her page on this site instead.
+16|7|L|Small facts|Peter's big claim|Peter's letter to Vladimir Putin goes well past a complaint about a movie. He declares that no Russian could beat an American in a fight.
+16|7|L|Small facts|Not a fair fight|Peter's first scrap with Vladimir Putin is lopsided, because the visitor's bodyguards have hold of him.
+16|7|L|Small facts|Peter gets out of a trip|Peter has to talk Lois into going without him so that he can keep his movie date with the guys.
+18|7|R|Movies|Hercules|Paris wants this film's characters at his wedding. Disney says no, even though the company owns Family Guy as well.
+18|7|R|Brands & games|Chef Boyardee|Juliet's father has picked out a nobleman for her, and the family name is Boyardee.
+18|7|L|Small facts|The snack that started a war|In Peter's version of history, Greece and Troy go to war after peanut butter and chocolate get mixed together.
+18|7|L|Small facts|No horse required|Menelaus is all set to build his wooden horse when Achilles notices that only a beaded curtain blocks the way in.
+18|7|L|Small facts|An anniversary getaway on foot|The bookstore will not accept Peter and Lois's card, so they grab an armful of goods and bolt.
+18|7|L|Hidden details|The boy fires the last shot|Peter's Dan thinks that he has finished off Alex in the bathtub. When she rises again, Stewie is the one who shoots her.
+18|7|L|Small facts|The wrong pie, and a hot one|Chris settles for chicken pot pie only because the store had sold out of apple. He gets a nasty burn for his trouble.
+20|2|L|Small facts|Bad rock movies start the talk|The musical tales grow out of a record store gripe about how poorly films treat rock stars.
+20|2|L|Small facts|Jerome corrects Peter|Jerome tells the Muddy Drawers story because Peter has just given white musicians the credit for creating rock.
+20|2|L|Small facts|Stewie's story starts with a record|Stewie is browsing the same store as the guys. The album he stops at decides whose life he will act out.
+20|2|R|Places|Hollywood Hills|Elton and Bernie's big falling-out happens on the way to a party in this Los Angeles neighborhood.
+20|2|R|Places|Paris|Peter's Jim Morrison moves to this city once his career collapses, and he dies there.
+20|2|L|Small facts|A hospital stay ends the feud|Elton and Bernie stay apart until Elton lands in the hospital, where the two make up.
+21|7|L|Small facts|The best hiding spot backfires|Stewie climbs into Quagmire's luggage to win at hide-and-seek and is carried off to France.
+21|7|L|Small facts|One fundraiser, two trips|A daycare fundraiser launches both stories. Stewie learns his new favorite game there, and his parents come away with a Vermont vacation.
+21|7|L|Small facts|Lois talks Quagmire into babysitting|Quagmire does not want a toddler along for his two days in Paris. Lois makes him feel guilty enough to say yes.
+21|7|L|Small facts|Blame the wine|Stewie and Quagmire are getting along nicely in Paris until too much wine causes them to lose track of each other.
+21|7|L|Small facts|A broken leg beats Bonnie|Lois gives up on the perfect vacation picture after her fall. The shot of her injury then becomes the one that tops Bonnie's likes.
+21|7|L|Small facts|Glassblowing for likes|One of Lois's failed attempts at a hit photo comes from a glassblowing class in Vermont.
+23|7|L|Small facts|No sympathy for the elbow|When Peter's arm fails at the fair, his friends and family do not worry about him. They question his manhood.
+23|7|L|Small facts|BS Chiropractics starts strong|Brian and Stewie's clinic does good business at first, even though it is built on milking patients and not on curing them.
+23|15|L|Small facts|Rejection sends Meg to space|Meg signs up for Mars because she feels unwanted. Finding out that her mother went to the show with other people is the last straw.
+2|16|L|Small facts|A sketch under the hood|Peter ignores Lois at the dealership and buys a car with a picture where its engine should be. It dies before leaving the lot.
+2|16|L|Small facts|Why Peter fears the classifieds|Peter will not buy a used car from a newspaper ad. He blames such a purchase for a disease that a man he knew once caught.
+2|16|L|Places and things|The offer at Cleveland's Deli|Peter's dealings with the mob begin at Cleveland's Deli, where a gangster proposes wrecking his dud car to get him a new one.
+2|16|L|Small facts|The price is a movie date|The Don wants no money for the car. Peter only has to take Big Fat Paulie to a movie, although the Don says nobody else can bear a minute with him.
+2|16|L|Small facts|Paulie dies too soon|Peter talks Paulie out of having Lois killed, but Paulie is gunned down before he can phone in the change of plans.
+2|16|L|Small facts|A favor wasted on a snack|Peter gets one wedding day request from the Don and spends it asking for the man's snack.
+2|16|L|Hidden details|The groom kills for a living|The man marrying the Don's daughter is a hitman, which makes the wedding an awkward place to beg for Lois's life.
+2|16|L|Small facts|The warning comes late|The hit is off, but the new car still blows up. The Don's son-in-law runs up to warn Peter and Lois after the blast.
+3|7|L|Quahog history|The leafers|Fall is tourist season in Quahog. New Yorkers pour in to see the foliage, and the locals call them leafers.
+3|7|L|Small facts|Bonnie's bright idea|Lois takes up Tae Jitsu because Bonnie asks her along. She races to a black belt.
+3|7|L|Small facts|Lois turns on her teacher|One sign that Lois has gone too far is that she beats up the man who taught her to fight.
+3|7|L|Hidden details|The pills did nothing|The tablets that Brian passes around as mood boosters are fakes with no medicine in them.
+3|7|L|Small facts|Stewie's graham crackers|Stewie flies into a rage when he catches Peter snacking on his graham crackers.
+3|7|L|Places and things|Quahog Child Psychology Center|Stewie hits Peter with a bat, so Lois takes him to this clinic. He goes after the doctor, a psychiatrist named Morin.
+3|7|L|Small facts|A painting stops the fight|The family brawl pauses when Peter gets a horse picture broken over his head and ends up as the animal's back half.
+3|7|L|Small facts|Stewie gets the last chair in|Everyone is laughing and ready to make peace when Stewie smacks Lois with a chair and starts the battle again.
+8|15|L|Small facts|Brian forgot his own script|Brian's drama has been sitting in the basement so long that he no longer remembers it. Stewie stumbles on it while retrieving Rupert.
+8|15|L|Small facts|A toy ship in the ear|Rupert ends up in the basement because Stewie jams a toy spaceship in his father's ear, and Peter flings the bear down there.
+8|15|L|Small facts|James Woods plays it for laughs|Elijah Wood reads for the lead, but James Woods gets the room laughing. That is the start of the drama's slide into sitcom.
+8|15|L|Small facts|Enter the chimp|The network's improvements to Brian's drama include a studio audience and a chimpanzee.
+8|15|L|Small facts|A diary causes the injury|Stewie's fall is collateral damage. Meg is chasing Chris for reading her diary when they knock him down the stairs.
+8|15|L|Small facts|Peter has done this before|Peter is calm about Stewie being out cold. He tells Chris and Meg that he has knocked them both unconscious many times.
+8|15|L|Small facts|Peter frames Lois|Peter tosses the unconscious Stewie under Lois's car as she backs out, so that she will think she hit him.
+9|13|L|Small facts|The swap is Lois's idea|Lois proposes that parents and kids live each other's lives for a week, and nobody objects.
+9|13|L|Small facts|One good day at school|Peter and Lois get through their first day as students without trouble. Their popularity does not last.
+9|13|L|Small facts|Everyone gets their old life back|After his collapse, Chris admits that grown-ups do not have it easy. Peter is hired back at his old job.
+10|20|L|Small facts|Meg pays her own way|Peter and Lois agree to the Paris semester once Meg says that her savings will cover it.
+10|20|L|Small facts|A bus takes out the best lead|Brian and Stewie track down the man from the shared ride. He runs from them, straight into the path of a bus.
+10|20|L|Small facts|Stewie taped the phone call|Stewie has the kidnapper's chat with Peter on tape. Posing as salesmen, he and Brian use software to match the voice.
+10|20|L|Small facts|The wrong girl in Meg's hat|Brian and Stewie think that they have found Meg when they see her hat. Another captive is wearing it, and she points them to the auction.
+10|20|L|Small facts|Their chains become a weapon|Locked in a basement, Brian pulls loose the pipes that hold him and Stewie, then clobbers the guard with them.
+10|20|L|Small facts|The other boat comes back|During the yacht shootout, Brian accidentally hits a waiter on a boat going by. The boat returns, and its gunfire ends up saving Brian.
+10|20|L|Hidden details|Stewie erases his own crime|Stewie has a selfish reason for wiping Meg's memory. She remembers that her prince died, but not who shot him.
+11|21|L|Small facts|Brian's prize from Pride Day|The Las Vegas trip starts at Quahog's Pride celebration, where Brian wins the concert tickets.
+11|21|L|Hidden details|Stewie thinks the machine is a dud|The teleporter seems to do nothing, so one Brian and Stewie leave for the airport. They have no idea that their doubles have already been sent.
+11|21|L|Small facts|One jackpot, one broken machine|The slots sum up the whole trip. One Brian wins big right away, and the other finds a machine that is out of order.
+11|21|L|Small facts|The seats are already taken|The unlucky pair cannot get into the concert because their doubles have used the same tickets.
+11|21|L|Small facts|No way home|The unlucky Brian wants to give up and leave, but Stewie has already gambled away the trip back.
+11|21|L|Hidden details|The backpacks trade their luck|The pairs sit close together while betting on basketball and leave with the wrong bags. The cash changes hands, and so does the good fortune.
+11|21|L|Deaths and returns|One survivor from each pair|The Brian and Stewie who come home did not leave together. The lucky Brian meets the unlucky Stewie at the bus station.
+11|21|L|Deaths and returns|A reunion in Heaven|The Stewie killed by the loan shark's man and the Brian who fell from the hotel find each other in the afterlife.
+14|1|L|Hidden details|Same pills, opposite results|The attention medicine leaves Stewie in a daze. Brian takes the same prescription and becomes a man possessed.
+14|1|L|Small facts|Quagmire proves it with dinner|Nobody expects much when Quagmire has the guys over to eat. The food is so good that they tell him to try television.
+14|1|L|Small facts|Quagmire fires Peter first|Peter's clowning gets him kicked off their joint show by Quagmire. The producer promptly gives him a program of his own.
+14|1|L|Small facts|Too loud next door|Quagmire cannot film in peace because of the racket from Peter's show, so he insists that one of them must leave.
+14|1|L|Small facts|Cleveland helps Peter|Peter's teammate for the cook-off is Cleveland.
+14|1|L|Small facts|Winning is not enough|Quagmire keeps his show after the cook-off, then decides that he would rather have Peter as a friend.
+22|13|L|Small facts|A coffee shop with no coffee|Brian and Stewie use up their whole preparation period picking a name, so opening day arrives with nothing to pour. Brian swipes Folgers from a neighboring bodega.
+22|13|L|Small facts|How Meg gets hired|Stewie nearly drowns among the marine mammals, and Meg pulls him out. The rescue lands her the lifeguard job.
+22|13|L|Small facts|Peter goes under in the shallowest water|Meg finally throws Peter and his friends out for breaking rules, then has to give him CPR when he passes out in the kiddie pool.
+22|13|L|Small facts|Stewie takes over the CPR|Peter collapses a second time, on the stairs at home. This time it is Stewie who brings him around.
+22|13|L|Places and things|Sunny Side Cup's last makeover|Once Brian and Stewie are canceled too, Principal Shepherd inherits the coffee shop and makes it look like a teachers' lounge.
+23|18|R|People|Mark Twain|Of all the writers on Stewie's time travel tour, he impresses Brian the most and is the only one invited home.
+24|7|L|Small facts|Brian's nose at the pharmacy|Brian first shows off his talent for smelling illness at Goldman's Pharmacy, where he diagnoses the people around him.
+24|7|L|Small facts|What really bothered Peter|Peter admits that Lois's secret number was not his main complaint. He was sore that he had done a dare and she had not.
+24|7|L|Small facts|Brian hears it from the doctor|Meg's lie lasts one day. Dr. Hartman's news reaches Brian by phone, and he scolds her for being selfish.
+24|7|L|Small facts|Lois's kind fib|Lois soothes Peter after her confession by assuring him that he measures up better than any of her exes. It is not true.
+1|4|L|Small facts|The punch that grounds Peter|Peter hits a parent for mocking Chris's soccer skills, thinking it is a man. It is a pregnant woman, and he ends up under house arrest.
+1|4|L|Places and things|Why the basement bar exists|Peter cannot go out to see his friends, so he builds a bar downstairs to bring them to him. It soon becomes the place to be in Quahog.
+1|4|L|Small facts|The angry wives switch sides|Peter sends the customers' wives downstairs to stop Lois from singing. After hearing how he treats her, they take her side.
+1|4|L|Time travel and other universes|Stewie undoes the whole episode|Stewie turns back the clock to keep his blueprints secret. That also erases the soccer brawl, the bar, and the fire, but not his toothache.
+1|4|L|Small facts|Why Stewie builds a time machine|The invention starts as a teething remedy. Lois says the pain will go away in time, so Stewie decides to skip ahead to that day.
+2|10|L|Small facts|The ad that wins the race|Peter's last campaign commercial shows voters a photo of Lois in lingerie and insults her. He wins by a mile.
+2|10|L|Small facts|Peter is briefly good at the job|To Lois's amazement, Peter's first weeks on the school board produce several worthwhile programs. Then the magazines turn up.
+2|10|L|Small facts|Peter cannot blame Lois|Peter starts to follow his consultant's advice at the microphone, but he loses his nerve and confesses that the magazines were his.
+2|10|L|Small facts|Why Peter enters the race|Peter runs against his own wife because she will not promise to rehire Mr. Fargus.
+8|2|L|Small facts|Where the cutout came from|Peter's cardboard girlfriend starts out as the property of Horace, the bartender. Joe is the one who tells Peter about her.
+8|2|L|Small facts|A funeral for cardboard|Peter finds the Kathy Ireland cutout in Chris's room, decides that she has been unfaithful, breaks her, and buries the pieces.
+8|2|L|Quahog history|A checkup reveals Lois's roots|Lois learns about her Jewish background by accident. Her cancer test is clear, but the doctor spots the news in her family records.
+8|2|L|Small facts|A ghost changes Peter's mind|Peter is thrilled about the family's new religion until his dead father, Francis, pays him a visit and turns him against it.
+8|2|L|Small facts|Quagmire discovers the internet|Quagmire finds out that there is adult material online and stops leaving his house.
+9|4|L|Small facts|Dozens of missing eggs|Lois learns of the plan to prank Quagmire when she catches Peter emptying the refrigerator of eggs.
+9|4|L|Small facts|Lois collects with interest|Lois marches Stewie to a bully's home to get his candy back, then frightens the boy's mother into handing over money as well.
+9|4|L|Small facts|Quagmire wins the prank war|Quagmire's kamikaze trance is an act. After a night of being tormented by Peter and Joe, he scares them worse than they ever scared him.
+9|4|L|Small facts|One rock beats a rocket launcher|Stewie loses his standoff with the candy thieves when a single stone knocks him off the roof and sets off his weapon.
+9|4|L|Small facts|Brian's turn to be bullied|Brian goes to reason with the boys who robbed Stewie. After they paint him, he drops the peaceful approach and recommends violence.
+10|9|L|Small facts|Joe ends Carter's driving days|Joe goes to the hospital after the crash to collect Carter's license, which starts the talk about whether he should retire.
+10|9|L|Small facts|Bingo wins Carter over|Carter wants no part of the Florida retirement village. Peter gets him to try a single day, and some shopping and bingo do the rest.
+10|9|L|Small facts|Retirement drains Carter|Half a year in Florida leaves Carter blank and silent, so Barbara phones Lois for help.
+10|9|L|Small facts|Peter cures Carter with bad management|Peter sits in Carter's office and starts giving the company orders. Carter snaps awake to take back control.
+10|9|L|Small facts|Thelma's Thanksgiving call|Peter's mother telephones from her own nursing home to ask for a holiday visit. Peter dodges the question, and Lois makes sure that she stays put.
+11|6|L|Small facts|Where Stewie found Sheldon|Sheldon comes from a pond in a park. Stewie brings the turtle home as a pet and gives him his name.
+11|6|L|Small facts|Down the toilet and back|Stewie tries to get rid of Sheldon by flushing him, but the turtle rides the pipe to its end and heads straight back.
+11|6|L|Small facts|Heads in boxes|Sheldon's cruelest move is a pair of packages. One holds Rupert's head, and the other holds the head of somebody Stewie does not know.
+11|6|L|Small facts|Peter cannot keep up|Peter likes most of the new Lois until he runs out of energy at a party. She leaves him behind for a younger crowd.
+11|6|L|Small facts|The news gives Lois away|Peter finds out where Lois has gone from a TV story about Justin Bieber, which shows her among his teenage fans.
+12|6|L|Time travel and other universes|Guns at Jamestown|The opening chase is Stewie and Brian's own fault. They left firearms with the Native Americans at Jamestown, and the colonists were wiped out.
+12|6|L|Time travel and other universes|A borrowed way home|Bullets ruin Stewie's return pad, so he and Brian use the equipment of that timeline's own Stewie to repair history.
+12|6|L|Hidden details|The junkyard trip that dooms Brian|Stewie scraps his time machine for safety's sake. On that same errand, he and Brian pick up the street hockey net they are setting up when the car hits.
+12|6|L|Small facts|One month of mourning|The family waits about a month after the funeral before Lois suggests a new pet.
+12|6|L|Small facts|How Vinny wins over Stewie|Vinny finds Stewie in tears and tells him that he is grieving too, for the owner he had before the Griffins.
+13|2|L|Small facts|A secret comes out at a pool party|Peter learns that Joe writes for children while the neighbors are at the Swansons' house for a swim.
+13|2|L|Small facts|Joe nearly quits writing for good|Peter comes to say sorry and catches Joe putting his writing supplies in the trash.
+13|2|L|Small facts|Joe gives Peter some credit|Joe forgives Peter in the end, saying that without him the book would never have been published at all.
+13|2|L|Small facts|Brian's new body|Brian proudly displays the results of his training. Stewie is not impressed but alarmed.
+15|3|L|Small facts|Quagmire's secret gets out|Quagmire makes an excuse to skip a night with his friends. They tail him and find him on stage at a strip club.
+15|3|L|Small facts|Peter's first cut|Peter's career as a manager begins with a ride home. Quagmire has no money for one, so Peter picks him up, and he leaves with a share of the fee.
+15|3|L|Small facts|Brian the expert|A job at Mega Hardware turns Brian into a know-it-all handyman, though he has none of the skills. Customers, coworkers, and Stewie all tire of it.
+15|3|L|Small facts|Stewie hires consultants|Stewie rounds up a group of day laborers and questions them about the best way to cost Brian his job.
+16|8|L|Small facts|The red trail|What convinces Brian that a murder took place is the sight of Principal Shepherd hauling a big trash bag that drips red.
+16|8|L|Small facts|The watcher gets watched|Brian looks over at the apartment across the street and discovers that Principal Shepherd is staring right back at him.
+16|8|L|Small facts|Brian goes out the window|Principal Shepherd's visit to confront his spies ends with a swing of a baseball bat and Brian falling out the window, which adds to his injuries.
+16|8|L|Small facts|One hangover is enough|Meg's drinking days are short. Her first morning after, spent at sea with Peter, makes her give up alcohol.
+19|10|L|Small facts|Dr. Hartman shames Peter|Peter does not want the chicken as a patient, but Dr. Hartman makes him feel guilty enough to do the job.
+19|10|L|Small facts|A rough resuscitation|Ernie does die for a moment. Peter storms in and pounds on him so hard that he comes back to life.
+19|10|L|Hidden details|Peter's strange night-light|The story closes with Peter spotting Ernie outside in the dark. He switches the outdoor lights back off and goes to bed content.
+19|10|L|Small facts|Stewie writes Brian a report|Stewie makes his own version of Brian's DNA results. It is mainly a list of flaws, but it ends by calling him a great guy.
+20|17|L|Small facts|How Alana gets in the door|Alana says that she cannot afford college. Lois feels sorry for her and persuades Peter to take her on as the housekeeper.
+20|17|L|Hidden details|Lois pays for her own hitmen|Lois offers Alana tuition money just to get her to leave. Alana spends it on two men hired to kill Lois.
+20|17|L|Small facts|A shop too good to be true|The hitmen catch Lois with a brand-new store, a fake that lures her in during her errands.
+20|17|L|Small facts|Dinner settles it|Peter swears that nobody could ever take Lois's place. Then Meg brings up dinner, and the next thing we see is his wedding to Alana.
+20|17|L|Small facts|Joe's favorite arrest|Joe takes Alana into custody and says that he has never enjoyed arresting anybody more.
+20|17|L|Small facts|Lois envies the prisoner|Lois goes to see Alana behind bars and decides that jail looks relaxing. She demands to trade places and has to be dragged out.
+20|17|L|Hidden details|Chris breaks into the narration|Stewie narrates the story until Chris cuts in at the end, wanting a line of his own.
+22|15|L|Small facts|Brian competes with Jesus|Brian's first plan in ancient Israel is to outshine Jesus so that nobody will bother to follow him.
+22|15|L|Small facts|Jesus is a hit|Jesus does well as a comedian once he gets the chance, but the new career does not save him from the cross.
+22|15|L|Small facts|Brian defends a world without faith|Brian speaks up for the religion-free present he helped create. He and Stewie take a beating and agree to put everything back.
+22|15|L|Hidden details|Brian ends up in church|After all his work to erase Christianity, Brian finishes the episode singing hymns with Stewie.
+23|10|R|People|Sunny Balwani|In the spoof of The Dropout, Peter plays this executive, who takes over Elizabeth's blood testing company and steers it where she does not want to go.
+23|10|L|Hidden details|Peter's three parts|Peter has a role in every spoof. He is the murdered neighbor Tim, then the pushy executive Sunny, and finally the chef Carmy.
+23|10|L|Hidden details|Stewie the food critic|Stewie plays the local reviewer whom Carmy hopes to impress in the last spoof, after hosting a podcast in the first.
+24|3|L|Small facts|Brian creates the monster|Stewie learns about memes from Brian, who then spends the rest of the episode wishing that he had never explained them.
+24|3|L|Small facts|Nobody listens to Brian|Brian tries to convince the public that memes are lazy and unoriginal. The speech gets him nowhere, so he turns to surgery.
+24|3|L|Small facts|How the guys get lost|The search for a famous terrorist's remains is cut short by a storm, which leaves Peter and his friends stranded on an island.
+2|19|L|Small facts|Meg's corrected headline|Meg's follow-up article announces that Luke Perry is straight and complains in the same breath that this has done nothing for her.
+2|19|L|Small facts|Peter's photo trap|Peter hopes to beat the lawsuit by getting a picture that will prove his false story. Luke Perry does not take the bait.
+2|19|L|Small facts|Why Stewie takes over Chris|The mind control scheme starts with envy. Stewie is sick of being short and wants somebody larger to carry out his orders.
+3|9|L|Quahog history|Mr. Weed's video will|Mr. Weed leaves instructions on tape that his toy factory be torn down once he is dead. Everybody who works there loses a job.
+3|9|L|Small facts|The promotion Peter almost had|Mr. Weed plans to put Peter in charge of toy development, but he does not live to the end of the meal.
+3|9|L|Small facts|Brian charms the boss|One of the things Mr. Weed enjoys most at the Griffins' house is Brian, whom he sees as an amusing dog who can talk.
+3|9|L|Small facts|Why the Black Knight hates Peter|The Black Knight drives Peter away from the fair because his girlfriend has been flirting with the new recruit.
+3|9|L|Small facts|Peter has no ear for old English|Peter loves training for the joust but quickly loses patience with having to say "ye" and "thou."
+9|8|L|Small facts|Dr. Hartman gives up a kidney|Brian is ready for surgery when Dr. Hartman walks in and offers himself as the donor. He turns out to be a match.
+9|8|L|Hidden details|Brian's sacrifice might have failed|Dr. Hartman doubts that a dog's kidneys would even work in Peter, so the first plan could have killed them both.
+9|8|L|Small facts|Meg wrote the winning words|Chris wins the essay contest with a speech that he took from Meg. She tells people the truth, and nobody believes her.
+10|8|R|Places|Georgia|The road trip never gets past a crooked police force in this state, which sends the four friends to a work camp.
+10|8|L|Places and things|Dungarees County Work Camp|This is the prison camp where the guys serve their time. The labor turns out to be harder than the chores they left home to avoid.
+10|8|L|Small facts|A sentence that keeps growing|The guys are supposed to serve two weeks. When that becomes thirty days, with more likely to follow, they plan a breakout.
+10|8|L|Small facts|Joe's lunch break phone call|The sheriff is waiting in Quahog when the fugitives arrive by freight train. Joe had called his fellow officers during a meal stop, so the lawman is the one surrounded.
+10|8|L|Small facts|Joe gets rough justice|Joe pays back the sheriff with a bullet to the leg and tells him to leave town.
+10|8|L|Small facts|Brian the bumblebee|Lois, Donna, and Bonnie get drunk together and put Brian in a bee costume. Stewie meets their next prank with a gun.
+10|8|L|Hidden details|Peter mumbles the moral|Peter figures that he has given the closing speech about lessons learned too many times. He hums its rhythm instead, and the family joins in.
+11|7|L|Hidden details|Kent's early clue|Kent makes a point of chatting with Chris when he comes to pick up Meg, a hint about which Griffin he really likes.
+11|7|L|Small facts|Brian's cold comfort|Brian cheers Meg up by saying that sooner or later some guy is bound to make a mistake.
+11|7|L|Small facts|Stewie's itchy ending|Stewie falls asleep near Meg's drugged houseplant and wakes up worried that he has poison ivy.
+13|9|L|Small facts|Meg is discovered at preschool|The photographer who offers Meg work spots her at Stewie's preschool graduation.
+13|9|L|Small facts|Joe lends a foot|Lois and Peter can take Meg home from the party only if they leave a replacement. They offer up one of Joe's feet.
+13|9|L|Small facts|Joe's foot is expecting|The episode's last bit of nonsense has Joe fretting because his foot has become pregnant.
+13|9|L|Small facts|Stewie dresses older|Stewie puts on a disguise at the festival so that people will not notice how young he is.
+14|7|L|Small facts|Lois is flattered|Peter stews over Quagmire's crush for days, while Lois finds the whole thing funny.
+14|7|L|Small facts|The fear behind Peter's anger|Peter confesses that he is scared Lois will leave him. She promises that she is staying, but he still wants Quagmire punished.
+14|7|L|Hidden details|Peter's toothpick leads to the crush|Peter and Lois run into Quagmire and Ida only because Peter goes back for a new toothpick. They sit down together, and Quagmire is smitten.
+23|3|L|Small facts|The worst student on the tour|Brett Kavanaugh gets a personal tour of the brewery but pays no attention to how it operates. He is there for the samples.
+23|3|L|Small facts|Brian reads Peter the job description|Peter is having a fine time joking around with the justices until Brian points out that he has to help decide a case.
+23|3|L|Small facts|Brett returns before the vote|Peter's plan to end marriage never reaches an actual vote. Brett walks back in first and wants his identity returned.
+24|4|L|Small facts|Meg mistakes work for friendship|While she feeds Tom Brady his lines, Meg believes the two of them have really clicked. She is wrong, and she finds out by eavesdropping.
+24|4|L|Small facts|The dinner party ends the IKEA era|Stewie and Brian drop the whole furniture store fantasy once keeping the secret means taking their own guests captive.
+24|10|L|Small facts|Robbed through a train window|Nobody boards the train to steal Vivienne's sack of money. The thief reaches in from outside, and his hired guards have to saddle up.
+24|10|L|Small facts|Burp's gang fires its leader|Burp admits to his men that he has fallen for the very thief they were paid to catch. They turn on him, and he and Lucy run.
+24|10|L|Small facts|A tough crowd in Golden Stream|Kitt and Dog Holloway's first improv show in town goes so badly that they are lucky to get out of it.
+24|10|L|Small facts|Gold saves the act|Kitt and Dog Holloway are in the middle of a fight over whether to keep performing when they notice gold in a cliff.
+2|2|L|Small facts|Retirement is not Francis's idea|Francis moves in with the Griffins after the mill makes him stop working. Peter hopes that living together will finally win him some affection.
+2|2|L|Small facts|Holding hands is too much for Francis|Meg gets a dose of her grandfather's guilt for nothing worse than holding a local boy's hand.
+2|2|L|Small facts|Fired by his own father|Francis is so good at toy making that he is soon promoted to foreman. His first move is to get rid of Peter.
+2|2|L|Small facts|Francis yells at the Pope|Not even the Pope is safe from Francis's temper. One scolding is enough to convince him that Peter must be a very patient son.
+2|2|L|Small facts|Francis lands a holy job|Francis ends the episode on the road with the Pope as a member of his security team, and he is not gentle about it.
+2|2|R|Sports|All-American Girls Professional Baseball League|The movie Peter uses to argue that baseball brings families together is about the beginnings of this women's league.
+6|2|L|Small facts|Peter gets the ice show ticket|Brian skips the skating show and hands his seat to Peter, who has a wonderful day out with Jillian.
+6|2|L|Small facts|Peter caused the whole mess|Peter tells Jillian to give Brian a choice between living together and breaking up. When it all falls apart, he scolds Brian for having asked her to move in.
+6|2|L|Small facts|A baby covers half the rent|Brian cannot afford the apartment, so Stewie chips in with his newspaper money. Brian keeps that from Jillian and claims that Stewie was lonely without him.
+6|2|L|Small facts|Chris gets Meg's promotion|Meg finds Chris a job at her store, and Carl gives him the better position he had promised to her. She complains and is fired.
+6|2|L|Small facts|Chris goes on a movie opinion strike|To get Meg rehired, Chris stops sharing his thoughts on films with Carl until Carl gives in. Meg then decides that she does not want the job.
+8|6|L|Small facts|Chris explains the static|Chris is the one who tells Peter that radio static can be a line to the dead, which sets up the Reagan mix-up.
+8|6|L|Small facts|An argument ends at a basket|Peter and Quagmire are still fighting over a refund for the radio when they notice that somebody has left a baby.
+8|6|L|Small facts|Anna Lee ruins the mood|The baby's crying keeps spoiling Quagmire's dates, and that is what pushes him to look into adoption.
+8|6|L|Small facts|Quagmire comes back for his daughter|Quagmire regrets the adoption and goes to see Anna Lee at her new home. She looks so content there that he leaves her where she is.
+8|6|L|Small facts|A clone made by a clone|Stewie does not feel like building Brian's double, so he leaves the work to Bitch-Stewie. The copy of a copy turns out even worse.
+9|16|L|Time travel and other universes|A time machine for better comebacks|Stewie's feeble answer to one of Brian's insults gets him laughed at. He travels back just to have a better line ready.
+9|16|R|People|Leonardo da Vinci|The Renaissance master turns out to be Stewie's ancestor, and his early flying machines are borrowed for a battle in the sky.
+9|16|L|Small facts|Bertram's toy lawn mower|Caught sneaking in to use the time machine, Bertram keeps Stewie busy with a toy mower and slips away to the past.
+9|16|L|Time travel and other universes|Why Bertram went back so far|Both half brothers get DNA from Peter. Bertram has to find an ancestor who belongs to Stewie alone, or he would erase himself too.
+9|16|L|Time travel and other universes|A fifteen-minute head start|Stewie and Brian set the time machine for a quarter of an hour ahead of Bertram's arrival, so they get to Leonardo first.
+9|16|L|Small facts|Saved by an artist's palette|Bertram's first attack on Leonardo is a thrown knife. Stewie leaps into its path and stops it with a painter's palette.
+9|16|L|Small facts|Stewie's wake-up kiss|Dug up after centuries on ice, Stewie hints that only a kiss can wake him. Brian suggests that Meg could do it, and the act is over.
+10|17|L|Small facts|How Peter made the paper|The laser tag newspaper is only a souvenir. Peter earns the top score and pays to have his picture on the front.
+10|17|L|Small facts|Odd lights on the way to the Clam|The last thing the group sees before the hospital is a set of strange lights on the drive to the bar.
+10|17|L|Small facts|Friends all over again|With no memory of their past, Brian and Peter get to know each other and become pals a second time. Brian then urges the others not to rush to judgment.
+11|17|L|Small facts|Quagmire writes the cover story|Quagmire asks the guys to hide the real purpose of the Canada trip because he is tired of hearing their wives complain to him.
+11|17|L|Small facts|Quagmire reads French|Quagmire shows off his French while the guys are building Stewie's jungle gym, just before he invites them to Canada.
+11|17|L|Small facts|Peter crashes the plane|Quagmire gets hold of a fancy private jet, and Peter brings it down by fooling around with the door in midair.
+11|17|L|Small facts|Lost in somebody's yard|Peter hikes off to find help because he is the only one fit to walk. Moments later, the others learn that they have been sitting behind a house all along.
+11|17|L|Small facts|Peter's messages to himself|The family plays videos that Peter recorded before he went wild, hoping to bring him around. They only make him worse.
+11|17|L|Small facts|Meg's goodbye cures Peter|Peter is walking back to the wild when Meg says farewell. The urge to tell her to shut up is so strong that he learns to talk again.
+11|17|L|Small facts|Mrs. Garrett takes the stage|Peter finally gets to a Canadian strip club and finds that one of the dancers is Edna Garrett, the woman his forest doll was based on.
+12|13|L|Small facts|A postgame interview starts the quest|The search for God begins with television. Peter hears the winning players thank Him for the victory and wants to have a word.
+12|13|L|Small facts|Wrong day to visit church|The guys start their search in a church, and Cleveland's big entrance lands him in the middle of a funeral.
+12|13|L|Small facts|God tries to deny it|God first claims that He has nothing to do with football scores. Peter keeps pressing until He admits to following the games a little.
+12|13|L|Small facts|Peter roughs up God|Peter celebrates the Patriots deal by giving God a noogie.
+12|13|L|Small facts|Brian is still not a believer|The guys come home from Heaven with quite a story, and Brian remains an atheist anyway.
+13|15|L|Small facts|What sent Brian to the vet|Brian's illness turns out to be the result of his drinking, and the cure is a medicine he has no intention of taking.
+13|15|L|Small facts|Peter tries tricks, then muscle|Peter attempts to fool Brian into taking his medicine. When that fails he tries to force it on him, and he gets bitten.
+13|15|L|Small facts|A prank too far for the new Brian|A drunk Peter wants to pee in Meg's bed, and the retrained Brian is horrified. That is when Peter starts to miss his old friend.
+13|15|L|Small facts|Neil was after Meg all along|Neil bonds with Chris as a fellow outcast, but it is a scheme to get close to Chris's sister.
+13|15|L|Small facts|Meg gives Neil an earful|While Neil begs for Chris's friendship outside the house, Meg yells at him for dumping her after she had finally given him a chance.
+15|20|L|Small facts|Lois opens the door to the kids|Peter wants to stay an anonymous donor. Lois is the one who persuades him to meet his offspring, and they get a backyard dinner.
+15|20|L|Small facts|Larry and Lois share a kiss|A friendly afternoon out ends with a kiss. Lois feels terrible about it and tries to go back to being just friends.
+15|20|L|Small facts|A suspicious back rub|Peter walks in as Larry is using his teeth on Lois's bra strap. Larry then confesses that he loves her, and the fight is on.
+15|20|L|Small facts|Why Lois picks the older model|Larry may resemble a younger Peter, but Lois explains that he cannot match what a couple builds over many years.
+16|15|L|Small facts|Stewie draws the line at dog shakes|Stewie walks away from the protein shake deal when he finds out what is in it, which leaves Brian to go on alone.
+16|15|L|Small facts|Rupert joins the rescue|Brian nearly becomes an ingredient at the company he backed. Stewie shows up at the last second with Rupert at his side.
+19|16|L|Small facts|Joe has to arrest his friend|Peter's raid on the Henderson house wins Brian back, but it is also a crime, and Joe is the officer who takes him in.
+19|16|L|Small facts|A break-in proves Peter's love|The Griffins try to adjust to life without Brian until Peter goes to fetch him by force. Brian is moved that anyone would go to that much trouble.
+21|3|L|Small facts|A wrong turn at the mansion|The trouble starts at Carter and Babs's party, when Joe opens the bathroom door while Lois is getting out of her swimsuit.
+21|3|L|Small facts|Lois gets no reaction at home|Lois tries the same charms on Peter that worked so well on Joe, and he could not care less. He later says that she no longer excites him.
+21|3|L|Small facts|Joe puts a stop to it|Joe is the one who ends the window shows. He tells Lois that his friendship with Peter matters more.
+21|3|L|Small facts|Making up behind bars|Peter and Lois patch things up at the jail. Each admits that the mystery is gone and that they would still choose each other.
+21|3|L|Small facts|A carload of plush passengers|Rupert is not riding alone when Stewie crashes. Other stuffed animals are along for the drive.
+23|1|L|Hidden details|The school takes the sequel's name|Maverick comes back after decades away to find that the flight academy is now called Top Gun: Maverick.
+23|1|L|Small facts|How Goose is lost|Goose dies on a mission during their training, when the plane he shares with Maverick goes down.
+23|1|L|Small facts|Shot down and reconciled|Rooster is not really ready to be a pilot. He and Maverick settle their differences only after both of them lose their jets over enemy land.
+23|1|L|Small facts|Charlie has company|Charlie does not capture the pilots alone. Another woman who was dropped from the sequel helps her.
+23|1|L|Small facts|Escape in a stolen jet|Maverick and Rooster get away in a plane that is not theirs. Iceman, whom everyone took for dead, stops the women who are chasing them.
+23|13|L|Hidden details|The story rewinds a week|After the casket goes onto the plane, the episode jumps back seven days, and viewers spend the trip guessing who is inside.
+23|13|L|Small facts|One bite of guilt|Peter thinks he is about to expose an affair. What Lois and Quagmire are really hiding is that each had a single taste of his cheesecake and then got rid of it.
+23|13|L|Small facts|Stewie's new vacation friends|Stewie spends the trip with Bruce, Jeffrey, and Dennis. They like him so much that they bring him along on their volcano hike.
+24|15|L|Time travel and other universes|The time machine needs tech support|Stewie is trying to get help with his broken time machine when Brian brags that a history book does the same job and never breaks down.
+24|15|L|Small facts|The king sends the peasants his bill|Louis XVI finds out that his spending has put France in debt, and his solution is to tax the poor.
+24|15|L|Small facts|The revolution eats its leaders|Robespierre and Danton enjoy the guillotine too much. They use it on anyone who bothers them and finally on each other.
+24|15|R|History & news|Gettysburg Address|Booth hopes to launch an improv career at this event, but Lincoln takes his spot. That gives the assassin a show business grudge.
+24|15|R|People|Ulysses S. Grant|The Union general is put in charge of the freed men whom Lincoln sends straight to the front.
+24|15|R|People|Winston Churchill|The British leader is the one who breaks the news to Roosevelt that war has come to Europe.
+24|15|R|History & news|Attack on Pearl Harbor|Roosevelt stays out of the war at first. This attack is what gets America to plan its move against Hitler.
+24|15|R|Movies|The Sound of Music|Hitler is too busy chasing the Von Trapp family around Austria to notice the American counterattack coming.
+24|15|R|People|Harry S. Truman|Truman is told to make peace with Japan and misunderstands the order in the worst possible way.
+3|1|L|Small facts|Peter wins a week off|Peter comes out on top in Mr. Weed's challenge at the toy company picnic. The prize is a paid week away from work.
+3|1|L|Small facts|Rehab sinks the family cruise|The Griffins have a cruise planned, but it is called off so that Brian can get treatment.
+3|1|L|Small facts|Peter checks in as a fake addict|One look at the clinic's fancy comforts gives Peter an idea. He pretends to have a drug problem so he can spend his vacation there.
+3|1|L|Small facts|Brian leaves in a cab|Brian's welcome home party is cut short when he announces that he is going off to find himself. The story continues in the next episode.
+3|17|L|Small facts|Why Brian meets Pearl|Brian's visits to Pearl begin as a punishment. He is caught driving drunk, and the court assigns him to help the elderly.
+3|17|L|Small facts|Brian finally snaps at Pearl|Brian puts up with weeks of Pearl's insults before he answers with a tirade of his own and walks out.
+3|17|L|Small facts|The world thinks Pearl is dead|Pearl hid herself away so completely after her failed concert that the public came to believe she had died.
+3|17|L|Deaths and returns|Pearl's first steps outside|Brian's big song gives Pearl the courage to leave her house. She walks proudly into the road and is hit by a truck.
+3|17|L|Small facts|Pearl does not blame Brian|In the hospital, Pearl tells Brian that the day he got her out of the house was the happiest she ever had.
+3|17|L|Small facts|Peter is a better bird dad|Three chicks hatch in Peter's beard, and he gives them more care than Meg, Chris, and Stewie ever got.
+3|17|L|Small facts|Too soon to date|At the end, an attractive woman and a humanlike bird approach Brian and Peter at the bar. Neither one feels ready to move on.
+9|11|L|Small facts|Peter's hobby hunt flops|Lois and Peter want Chris to find a healthier pastime. Peter's own suggestions fail, and Chris finds the puppet shop by himself.
+9|11|L|Small facts|The wrong door|Chris learns the truth about Franz by accident. He is looking for the bathroom and walks into a room full of Nazi keepsakes.
+9|11|L|Small facts|The birthday test|Holding the gun and unsure whom to trust, Chris asks both men when he was born. Only Franz knows, so Chris shoots Peter.
+9|11|L|Small facts|A rescue wasted on Meg|Locked in the basement, Peter and Chris get one good chance to call for help through the window. They use it to make fun of Meg.
+9|11|L|Small facts|Jesse to the rescue|Herbert walks right past the basement window. It is his old dog, Jesse, who notices the prisoners.
+9|11|L|Small facts|A uniform under the sweater vest|When Herbert arrives dressed for battle, Franz strips off his cozy clothes and shows that he has been wearing his own uniform beneath them.
+9|11|L|Small facts|The slowest fight in Quahog|Herbert and Franz have to stop their duel for naps and medication. At one point, Franz cannot get up from the couch.
+10|11|L|Small facts|Brian is slow to notice|Brian asks Kate out at the bar right away and discovers only afterward that she cannot see.
+10|11|L|Small facts|Stewie suspects a guide dog plot|Stewie's theory is that Kate is only dating Brian to get herself a free seeing-eye dog.
+10|11|L|Small facts|Respect is Brian's excuse|Brian avoids getting intimate with Kate while he is hiding that he is a dog. He tells her that he is being a gentleman.
+10|11|L|Small facts|Stewie suggests the second try|Brian is ready to mope after the breakup. It is Stewie who points out that a new voice is all he needs to start over with Kate.
+11|20|L|Small facts|A robbery starts the move|The Griffins watch a news story about crime in Quahog and then come home to a burglary. Peter decides that country life is the answer.
+11|20|L|Hidden details|What was in the storm cellar|The family hides from a tornado and finds a meth lab under their new farm. The drug business was there before they were.
+11|20|L|Small facts|Lois agrees to just a little crime|Lois's first thought is to report the lab. She gives in because the farm is going broke, but only until they are making money.
+11|20|L|Small facts|Drugs by pigeon|Peter sets up carrier pigeons to make his deliveries and grows more paranoid by the day. Stewie is in charge of buying cough syrup.
+11|20|L|Places and things|The farmhouse explodes|Lois is already talking everyone into going home when the farmhouse blows up and settles the matter.
+13|12|L|Small facts|Brian does the expectant father routine|Brian ends up going along to Stewie's checkup, his shopping trip for new clothes, and his pregnancy photo shoot.
+13|12|L|Callbacks across seasons|A second chance after Dylan|Stewie sells Brian on fatherhood by calling it a chance to do better than he did with his son Dylan.
+13|12|L|Small facts|A worrying day at the park|An outing with the litter makes it clear that several of the babies have health problems. Stewie and Brian start to fret about the bills.
+13|12|L|Small facts|The news plants the idea|Peter and his friends decide to become internet stars after watching a report about somebody else's hit video.
+16|3|L|Small facts|Goats instead of a lawn mower|Peter gets a herd of goats so he will not have to cut the grass. They are tearing up the house when Lois's parents drop by.
+16|3|L|Small facts|A getaway booked while drunk|Peter and Lois come home tipsy and learn that they have made plans for a weekend away. They decide to go anyway.
+16|3|L|Small facts|The kids save the marriage|Peter and Lois drive home planning to separate. Seeing their children waiting for them changes their minds.
+16|3|L|Small facts|Stewie leaves by parachute|Natalia straps a parachute to Stewie and throws him out of her getaway jet. He lands near home and wants to do it again.
 `;

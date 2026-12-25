@@ -1,5 +1,5 @@
 // Places that have no spot on the town map, reworded from the Family Guy Wiki (CC BY-SA).
-// # slug|name|kind|where|first episode, then > intro, then - fact|episodes, then = code|title of an entry about it
+// # slug|name|kind|where|first episode, then > intro, then - fact|episodes, then = code|title of an entry about it, then * clip numbers from the show's GIPHY account, then + YouTube id|what it shows|episode (both only when they really show the place)
 const SPOTS_RAW = String.raw`
 # post-office|The Quahog Post Office|Work|Quahog|14x17
 > Cleveland carries the mail, Lois lasted one episode, and an old love letter turned out to be a time bomb.
@@ -71,6 +71,8 @@ const SPOTS_RAW = String.raw`
 = 16x10|Brian wins, then balks
 # convention-center|Quahog Convention Center|Fun|Quahog|4x15
 > Costumes, mascots, and monster trucks all get their weekend here.
+* UowJc4Vqy1G9Yx3Dwn QsyToTWVUcerSGEVsL TIjzZTqX75nBE5zx7P
++ OliDdyGq1fw|The Griffins go to Streaming Con|17x19
 - Peter, Joe, Cleveland, and Quagmire dress as the A-Team at a TV convention and take the costume prize.|4x15
 - Brian's newspaper story about that convention gets him noticed by The New Yorker.|4x15
 - Appearing as brewery mascots, Brian is mobbed by women while Peter gets spat on.|17x9
@@ -83,6 +85,7 @@ const SPOTS_RAW = String.raw`
 = 17x19|Refrigerator Meg
 # proiettos|Proietto's|Food & drink|Quahog|16x10
 > The Griffins' choice for a nice dinner, even on the night it burned down around them.
+* RkWrm456veID5P7J5o
 - Brian leans in for a kiss after dinner with Ellie and learns that her contract promises her to a dog show winner.|16x10
 - A fire spreads through the dining room, and nobody looks up from a phone long enough to see it.|16x18
 - On a dinner date with Ida, Brian cannot hide how embarrassed he is.|18x2
@@ -160,6 +163,8 @@ const SPOTS_RAW = String.raw`
 = 22x6|Chris's online name
 # franks|Frank's Restaurant, Jr.|Food & drink|Quahog|15x2
 > Frank Sinatra Jr. was a wonderful host. That was the problem.
+* l0MYDz4aCnzxwtMxa
++ lFMgNRPoY6s|Frank Sinatra Jr. welcomes the crowd|15x2
 - Brian and Stewie run into Frank Sinatra Jr. at an Italian street festival, and he pitches a restaurant.|15x2
 - It opens in a vacant storefront to a very quiet first night.|15x2
 - Crowds come once Frank agrees to greet the customers himself.|15x2
@@ -172,6 +177,9 @@ const SPOTS_RAW = String.raw`
 = 15x2|Frank calls Brian Elliot
 # barista-cats|The Barista-Cats|Food & drink|Quahog|18x5
 > Quagmire's cat cafe was his bid to be known for something wholesome.
+* eHjbgISSEAIVGbiPur Vh8K3KgNwHNobvfoUB
++ vyGH-ZMLNjk|Quagmire opens a cat cafe|18x5
++ wC9kRIq-4P8|Brian protests the cat cafe|18x5
 - Quagmire opens it beside the bar Brian likes best, which starts a feud.|18x5
 - Brian gets it closed as a health risk, and the same reasoning keeps him out of his bar.|18x5
 - Quagmire has to take all the cats home and is in no way ready for them.|18x5
@@ -192,6 +200,7 @@ const SPOTS_RAW = String.raw`
 = 22x13|Brian's coffee shop font size
 # house-of-brews|House of Brews|Food & drink|Quahog|19x15
 > Lois's quiet place, right up until she wanted her picture on the wall.
++ f65axv1fSMU|Customer of the Week|19x15
 - Lois comes here for a break from housework and gets fixated on the weekly award for customers.|19x15
 - Passed over again, she takes a tip from Chris and plans to rescue a barista from an allergy attack.|19x15
 - The peanuts she plants lead to a burning car wreck instead of a rescue.|19x15
@@ -215,6 +224,8 @@ const SPOTS_RAW = String.raw`
 = 14x3|Brian steals Stewie's tweets
 # playhouse|The Quahog Playhouse|Fun|Quahog|8x3
 > Local theater at its bravest, if not its best.
++ 75nEr-akZwA|The Quahog Playhouse presents Hamlet|24x8
++ DHUUVJRg56s|The Quahog Playhouse presents To Kill a Mockingbird|24x8
 - Quagmire's improv troupe has its first show here, and Peter bulldozes every scene.|8x3
 - Death turns up in the audience for that improv show, along with the Goldmans.|8x3
 - Brian's play, A Passing Fancy, has its premiere on this stage.|11x10
@@ -228,6 +239,7 @@ const SPOTS_RAW = String.raw`
 = 24x8|The unsafe balcony
 # flea-market|Quahog Flea Market|Shop|Quahog|22x3
 > Come for the antiques, stay for the turf war with Bruce.
+* tlUsRsoQNvItXbkVK4 oTJUA1ODUHsB16eMI8
 - Peter puts the family home at risk to buy a Mr. Potato Head that costs $600.|22x3
 - Stewie resells a teapot at a big profit and gets hooked on the business.|22x3
 - He and Brian bet against Bruce, with the lower seller to leave the market for good.|22x3
@@ -323,6 +335,8 @@ const SPOTS_RAW = String.raw`
 = 1x4|Cleveland and Quagmire's night out
 # millennial-village|Millennial Village|Home|Quahog|19x17
 > Peter and Lois move in with the young and hip, and their knees give them away.
+* dDrufgrJtCd19y3k6K mgjY7NjhuVspTit2R7 seRCwGUPSsKzO0qXy3
++ cctD65aXin4|A new couple arrives at Millennial Village|19x17
 - Matt and Kate, parents from Stewie's school, assume that Peter and Lois are around their own age.|19x17
 - A bathroom stop leads Peter to a vacant apartment with a toilet modeled on Hungry Hungry Hippos.|19x17
 - Meg and Chris, left behind at home, rent a unit of their own to expose their parents.|19x17
@@ -335,6 +349,8 @@ const SPOTS_RAW = String.raw`
 = 19x17|Peter's old-fashioned phone number
 # state-prison|Rhode Island State Prison|Out of town|Rhode Island|18x8
 > The guys picked jail over Thanksgiving with the in-laws and got more jail than they ordered.
++ D1fLDNw1CpU|The guys are taken to the state prison|18x8
++ mlJuBcbkzM8|Peter has no prison gang|18x8
 - They commit a small crime on purpose because Joe says the local jail puts on a lovely holiday.|18x8
 - The city jail is full, so they are sent to the much tougher state prison.|18x8
 - No judge can see them until Monday, and each man needs a gang to stay safe.|18x8
@@ -358,6 +374,8 @@ const SPOTS_RAW = String.raw`
 = 7x6|Andy Dick
 # newport-shores|Newport Shores Hotel|Stay|Newport, Rhode Island|20x12
 > Lois brings a borrowed husband to her class reunion and gets a surprise upgrade.
+* fQQB7gqkTdulWrkgaD
++ Rv_8XN5OvQA|Quagmire plays Lois's husband at the reunion|20x12
 - Afraid of what Peter might do, Lois asks Quagmire to play her husband.|20x12
 - Quagmire has stayed here so often that the staff moves them up to the honeymoon suite.|20x12
 - Lois's old classmates adore him.|20x12
@@ -456,6 +474,7 @@ const SPOTS_RAW = String.raw`
 = 10x10|Meg's second on-screen birthday
 # new-quahog|New Quahog|Out of town|Natick, Massachusetts|2x3
 > A fresh start for humanity, built around a snack cake factory and run by Peter.
++ qg54tcgvRb8|Welcome to New Quahog|2x3
 - The Griffins walk to Natick after Y2K destroys the world, hoping the Twinkie plant made it through.|2x3
 - Peter founds the town and names himself mayor.|2x3
 - Jobs are drawn from a hat, so an old woman becomes the fire department.|2x3
@@ -469,6 +488,8 @@ const SPOTS_RAW = String.raw`
 = 2x3|Two Dallas stars redo the shower scene
 # smugglers-notch|Smugglers' Notch|Out of town|Vermont|16x11
 > Stewie climbs a mountain to say goodbye to Rupert, with the culprit tagging along.
++ kx8WLy8VP7Y|Brian and Stewie argue on the way up|16x11
++ CCmk9BILyZY|Brian carries Stewie up the mountain|16x11
 - Stewie wants to carry Rupert's ashes up Mount Mansfield and spread them there.|16x11
 - Brian joins him, and a fight on the trail makes him admit that he ruined Rupert on purpose.|16x11
 - Stewie goes over a cliff and hurts his ankle too badly to walk.|16x11
@@ -629,6 +650,8 @@ const SPOTS_RAW = String.raw`
 = 17x16|New Phone, Who Dis? without commentary
 # sunrise-woods|Sunrise Woods Bible Camp|Worship|Out in the woods|18x5
 > Sign the pledge, line up for the baptism, and keep an eye on your car keys.
+* mDY2lWrXHeNWPDRK81 YT2tcy4y2YcVmQDqow
++ 5C2HU0ZFELo|Chris, Lois, and Meg go to camp|18x5
 - Lois signs up Meg and Chris after trouble at school, and she goes along with them.|18x5
 - New arrivals get a contract in which they swear off drugs, alcohol, and other fun.|18x5
 - Chris refuses to be rushed and wants his lawyer to see the paperwork.|18x5
@@ -641,6 +664,7 @@ const SPOTS_RAW = String.raw`
 = 18x5|Peter at Christian camp
 # super-splash-city|Super Splash City|Fun|Out of town|15x19
 > Chris came for the slides and left with a stolen top and a lot of responsibility.
++ eS6mTz2lUcg|The family goes to the water park|15x19
 - The Griffins visit to celebrate an anniversary.|15x19
 - Chris swipes the top of a stranger named Isabella, and she comes to get it back.|15x19
 - Stewie is the one who nudges him into asking for a date.|15x19
@@ -721,6 +745,7 @@ const SPOTS_RAW = String.raw`
 = 11x9|Over-exaggerating Italian
 # newport-zoo|Newport Zoo|Fun|Newport, Rhode Island|21x15
 > The wolves flatter you, the hyenas heckle you, and the gorillas have read your book.
+* Kr1Dfg8TsKJpeHL4jN
 - Carter brings the Griffins and his adopted daughter, Tatum, for a day out.|21x15
 - Lois, busy being jealous, loses Tatum in the restroom.|21x15
 - Tatum is spotted inside the gorilla exhibit, and Lois goes in after her.|21x15
@@ -771,6 +796,7 @@ const SPOTS_RAW = String.raw`
 = 3x18|The Weakest Link
 # ocean-park|Quahog Family Ocean Park|Fun|Quahog|22x13
 > Stingless jellyfish, a lonely stingray, and a lifeguard named Meg.
++ _sfEeEuOjB4|Meg rescues Stewie from drowning|22x13
 - Meg pulls Stewie out of a marine mammal tank and is offered a lifeguard job for it.|22x13
 - She loves the work, mostly because her family is somewhere else.|22x13
 - Peter and his friends begin spending every day at the pool and ignore all the rules.|22x13
@@ -793,6 +819,7 @@ const SPOTS_RAW = String.raw`
 = 6x9|Peter loses his wallet
 # nifty-fifties|Nifty Fifties Diner|Food & drink|Quahog|7x2
 > The 1950s are alive on the menu, and one song from the 1960s is not welcome.
+* ysnrvDaPIGXRK
 - The jukebox plays "Surfin' Bird," and Peter is instantly obsessed.|7x2
 - The staff pulls the record because it came out in the wrong decade.|7x2
 - Peter offers up Meg in trade and takes the record home.|7x2
@@ -825,6 +852,7 @@ const SPOTS_RAW = String.raw`
 = 7x13|He-Man and the Masters of the Universe
 # racquet-club|Quahog Racquet Club|Fun|Quahog|14x13
 > Tennis is available, but the bar gets most of Brian's attention.
+* l46C4xCduX4iqywMg 3o6ZtmDAQdrDfaTWEw
 - Stewie trains here, and Brian comes along only as his driver.|14x13
 - The drinks and the women change Brian's mind, so he brags about his tennis and signs up as a doubles partner.|14x13
 - He skips practice and has to confess that he cannot play.|14x13
@@ -860,6 +888,7 @@ const SPOTS_RAW = String.raw`
 = 17x8|Pip was Meg
 # petoria|Petoria|Home|Spooner Street|2x18
 > Population: one family. National flag: a bath towel.
++ jPkSQY_9H14|Peter faces the U.S. Army|2x18
 - Peter wants to dig a pool and learns from Mayor West that his house is not on American soil.|2x18
 - He declares independence and uses his immunity to break laws all over Quahog.|2x18
 - He seizes Joe's swimming pool and renames it Joehio.|2x18
@@ -883,6 +912,7 @@ const SPOTS_RAW = String.raw`
 = 6x9|Top Men, second appearance
 # ship-of-the-dead|The Cruise Ship of the Dead|Out of town|Panama Canal, inside Peter's coma|18x17
 > All of your departed favorites are on board. The Wi-Fi is not.
+* W2KjpA9Oa9wRcd093v
 - Peter dreams it up after wrecking his car in a drag race with the giant chicken.|18x17
 - The passengers are characters who have died, and they urge him to join them.|18x17
 - Big Fat Paulie, Paddy Tanniger, and Nigel Pinchley are among those aboard.|18x17

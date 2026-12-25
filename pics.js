@@ -13,9 +13,11 @@ const makePics = ({ clips, videos = [], stills, refPics, people, FACE, PIC }) =>
   // ---- people in the text ----
   const SHORT = { peter: 'Peter', lois: 'Lois', chris: 'Chris', meg: 'Meg', stewie: 'Stewie', brian: 'Brian', quagmire: 'Quagmire', cleveland: 'Cleveland', joe: 'Joe', bonnie: 'Bonnie', carter: 'Carter', mort: 'Mort', herbert: 'Herbert', consuela: 'Consuela', bruce: 'Bruce', 'mayor-west': 'Adam West' };
   let named;
-  const whoIn = text => {
-    named ||= people.filter(p => p.slug !== 'death' && p.slug !== 'god' && (PIC[p.slug] || FACE[p.slug])).flatMap(p => [p.name, SHORT[p.slug]].filter(Boolean).map(n => [p.slug, new RegExp((p.slug === 'old-west' ? '(?<!the )(?!Old West dancing)' : '') + '(?<!Jimmy |The |St\\. )\\b' + n.replace(/[.*+?()]/g, '\\$&') + '\\b(?! Show)' + (n.includes(' ') ? '' : '(?! (?!Griffin|Swanson|Brown|Pewterschmidt|Goldman)[A-Z])'))]));
-    let best, at = 1e9; for (const [s, r] of named) { const i = String(text || '').search(r); if (i >= 0 && i < at) { at = i; best = s; } } return best;
+  // somebody with a one-word name and only an episode or two is only looked for in those episodes, so "Sam" is not found in "Sam Elliott"
+  const home = p => { const k = new Set(p.facts.flatMap(f => f.eps).map(key)); return !p.name.includes(' ') && !SHORT[p.slug] && k.size < 3 ? k : null; };
+  const whoIn = (text, e) => {
+    named ||= people.filter(p => p.slug !== 'death' && p.slug !== 'god' && (PIC[p.slug] || FACE[p.slug])).flatMap(p => [p.name, SHORT[p.slug]].filter(Boolean).map(n => [p.slug, new RegExp((p.slug === 'old-west' ? '(?<!the )(?!Old West dancing)' : '') + '(?<!Jimmy |The |St\\. )\\b' + n.replace(/[.*+?()]/g, '\\$&') + '\\b(?! Show)' + (n.includes(' ') ? '' : '(?! (?!Griffin|Swanson|Brown|Pewterschmidt|Goldman)[A-Z])')), home(p)]));
+    let best, at = 1e9; for (const [s, r, only] of named) { if (only && !(e && only.has(key(e)))) continue; const i = String(text || '').search(r); if (i >= 0 && i < at) { at = i; best = s; } } return best;
   };
   // another moment from the same episode that this page has not shown yet, else the episode's own photo
   const moment = (e, used) => { const c = used && e && (byEp.get(e.s + 'x' + e.e) || []).find(c => !used.has(c[1])); if (!c) return scene(e); used.add(c[1]); return ofClip(c, 'From this episode'); };
@@ -27,7 +29,7 @@ const makePics = ({ clips, videos = [], stills, refPics, people, FACE, PIC }) =>
     if (seed) { const mine = bySlug.get(slug) || [], here = e ? mine.filter(c => c[3] === e.s + 'x' + e.e) : [], pool = here.length ? here : mine; if (pool.length > 2 || here.length) { let i = hash(seed) % pool.length; for (let n = 0; used && used.has(pool[i][1]) && n < pool.length; n++) i = (i + 1) % pool.length; if (!used?.has(pool[i][1])) { used?.add(pool[i][1]); return ofClip(pool[i], tag); } if (pool !== mine) return who(slug, seed, null, used); return ofClip(pool[i], tag); } }
     if (seed && used) { if (used.has('face ' + slug)) return null; used.add('face ' + slug); } // one portrait per list, then scenes
     const [id, kind = 'medium_portrait', x = 50, y = 12, z = 1] = PIC[slug] || []; if (id) return { src: tv(id, kind), alt: tag, tag, x, y, z };
-    const f = FACE[slug], c = f && (bySlug.get(slug) || [])[f[1]]; return c ? { ...ofClip(c, tag), x: f[2], y: 30 } : null;
+    const f = FACE[slug], c = f && (typeof f[1] === 'string' ? [slug, f[1], tag] : (bySlug.get(slug) || [])[f[1]]); return c ? { ...ofClip(c, tag), x: f[2], y: f[3] ?? 30, z: f[4] } : null;
   };
   // a known name inside a title: "Mila Kunis pitched Meg's makeover"
   const refIn = text => { const w = String(text || '').split(/\s+/); for (let n = 5; n > 0; n--) for (let i = 0; i + n <= w.length; i++) { const t = w.slice(i, i + n).join(' ').replace(/['’]s$|[,.:;?!)"]+$/g, '').replace(/^["(]+/, ''); if ((n > 1 || (i && t.length > 6)) && /^[A-Z0-9]/.test(t) && refPics[t]) return ref(t); } return null; };
@@ -35,13 +37,13 @@ const makePics = ({ clips, videos = [], stills, refPics, people, FACE, PIC }) =>
   // a video of that exact moment comes before a silent clip of it
   const films = new Map(videos.filter(v => v[3]).map(v => [v[2] + '|' + v[3], v])), film = (e, name) => { const v = e && (films.get(e.s + 'x' + e.e + '|' + name) || films.get(key(e) + '|' + name)); return v ? { src: `https://i.ytimg.com/vi/${v[0]}/hqdefault.jpg`, alt: v[1], tag: '', film: v, exact: true } : null; };
   const exact = (e, name) => { const f = film(e, name); if (f) return f; const c = e && (byEp.get(e.s + 'x' + e.e) || []).find(c => c[4] && c[4].split(';').includes(name)); return c ? ofClip(c, '', true) : null; };
-  const someone = (e, title, text, by, used) => { const s = whoIn(title) || whoIn(text) || (by || []).map(n => names.get(n)).find(s => s && (PIC[s] || FACE[s])); return s ? who(s, title + text, e, used) : null; };
+  const someone = (e, title, text, by, used) => { const s = whoIn(title, e) || whoIn(text, e) || (by || []).map(n => names.get(n)).find(s => s && (PIC[s] || FACE[s])); return s ? who(s, title + text, e, used) : null; };
   const any = f => (...a) => f(...a) || who(['peter', 'lois', 'stewie', 'brian', 'chris', 'meg'][hash(JSON.stringify(a.map(x => x?.title || x?.name || (typeof x === 'string' ? x : '')))) % 6], 'x');
   return {
     any: (seed = '') => any(() => null)(seed), clip: ofClip, scene, ref, who, whoIn, exact,
     cut: any((c, used) => exact(c.ep, c.title) || once(ref(c.ref), used) || someone(c.ep, c.title, c.text, c.by, used) || moment(c.ep, used)),
     refer: any((e, target, text, used) => exact(e, target) || once(ref(target), used) || someone(e, '', text, [], used) || moment(e, used)),
     lore: any((x, used) => x.eps.map(e => exact(e, x.title)).find(Boolean) || once(refIn(x.title), used) || someone(x.eps[0], x.title, '', [], used) || once(refIn(x.text), used) || someone(x.eps[0], '', x.text, [], used) || x.eps.map(e => moment(e, used)).find(Boolean) || who('peter', x.title)),
-    fact: any((p, f, used) => { const other = whoIn(f.text.replaceAll(p.name, '')); return once(refIn(f.text), used) || (other && other !== p.slug ? who(other, f.text, f.eps[0], used) : null) || who(p.slug, f.text, f.eps[0], used) || f.eps.map(e => scene(e)).find(Boolean); }),
+    fact: any((p, f, used) => { const other = whoIn(f.text.replaceAll(p.name, ''), f.eps[0]); return once(refIn(f.text), used) || (other && other !== p.slug ? who(other, f.text, f.eps[0], used) : null) || who(p.slug, f.text, f.eps[0], used) || f.eps.map(e => scene(e)).find(Boolean); }),
   };
 };

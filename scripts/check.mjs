@@ -83,9 +83,11 @@ for (const x of places) {
   for (const s of T.spots) if (!s.facts.some(f => f.eps.some(k => T.inEp(k).some(o => o.x === s)))) fail('place is not linked from an episode', s.slug);
 }
 const KINDS = ['Shop', 'Food & drink', 'School', 'Work', 'Fun', 'Stay', 'Health', 'Worship', 'Home', 'Out of town'], spotSlugs = new Set(places.map(p => p.slug)); let spotN = 0;
+const clipIds = new Set(vm.runInNewContext(['clips', 'places'].map(f => fs.readFileSync(new URL(`../data/${f}.js`, import.meta.url), 'utf8')).join('\n') + ';[...CLIPS, ...PLACE_CLIPS]').map(c => c[1]));
 for (const l of load('spots.js', 'SPOTS_RAW').trim().split(/\r?\n/).filter(Boolean)) { const p = l.slice(2).split('|');
   if (l[0] === '#') { spotN++; if (p.length !== 5 || !KINDS.includes(p[2]) || !keys.has(p[4]) || spotSlugs.has(p[0])) fail('more places', l); spotSlugs.add(p[0]); }
   else if (l[0] === '-') { if (p.length !== 2 || (p[1] && !p[1].split(',').every(c => keys.has(c.trim())))) fail('more places', l); }
+  else if (l[0] === '*') { if (!l.slice(2).split(' ').every(id => clipIds.has(id))) fail('more places clip', l); } else if (l[0] === '+') { if (p.length !== 3 || !/^[\w-]{11}$/.test(p[0]) || !keys.has(p[2])) fail('more places video', l); }
   else if (l[0] === '=') { if (!entries.has(l.slice(2))) fail('more places entry', l); } else if (l[0] !== '>' || p.length !== 1) fail('more places', l); }
 console.log(spotN, 'more places');
 console.log(places.length, 'places,', places.flatMap(x => x.rooms.flatMap(m => words(m.clips))).length, 'clips on the map');

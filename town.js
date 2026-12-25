@@ -28,7 +28,7 @@ const TOWN = (() => {
   ].map(([slug, sign, x, y, name, say, list]) => ({ slug, sign, x, y, name, say, list: list.split(' ') }));
   const spots = []; for (const l of SPOTS_RAW.trim().split(/\r?\n/)) {
     const t = l.slice(2), x = spots.at(-1); if (l[0] === '#') { const [slug, name, kind, where, first] = t.split('|'); spots.push({ slug, name, kind, where, first, facts: [], rooms: [{ name: '', clips: '', stills: '', notes: [] }] }); }
-    else if (l[0] === '>') x.say = t; else if (l[0] === '=') x.rooms[0].notes.push(t); else if (l[0] === '-') { const [text, eps] = t.split('|'); x.facts.push({ text, eps: eps.split(',').map(c => c.trim()).filter(Boolean) }); }
+    else if (l[0] === '>') x.say = t; else if (l[0] === '*') x.rooms[0].clips = t; else if (l[0] === '+') (x.videos ||= []).push(t.split('|')); else if (l[0] === '=') x.rooms[0].notes.push(t); else if (l[0] === '-') { const [text, eps] = t.split('|'); x.facts.push({ text, eps: eps.split(',').map(c => c.trim()).filter(Boolean) }); }
   }
   const all = [...PLACES, ...spots], by = new Map(all.map(x => [x.slug, x])), clip = new Map([...PLACE_CLIPS, ...CLIPS].map(c => [c[1], c]));
   const end = s => /[.!?]"?$/.test(s) ? s : s + '.';
