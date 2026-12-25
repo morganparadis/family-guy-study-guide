@@ -146,7 +146,7 @@ export const buildMissions = ctx => {
   const back = (r, sec, words) => { r.used = Math.max(0, r.used - sec); r.clock += sec; say(`${words} ${sec} seconds back`, 1700); };
   // sweets along the drive to the next arch, each worth a second
   const lay = (r, to) => { for (const s of r.sweets.splice(0)) fx.remove(s); const p = route(car.x, car.z, to.x, to.z, car.heading); let next = 30, d = 0, all = 0; for (let k = 1; k < p.length; k++) all += Math.hypot(p[k][0] - p[k - 1][0], p[k][1] - p[k - 1][1]);
-    const gap = Math.max(24, (all - 45) / 10); for (let k = 1; k < p.length; k++) { const x = p[k][0] - p[k - 1][0], z = p[k][1] - p[k - 1][1], L = Math.hypot(x, z) || 1; while (next <= d + L && next < all - 14) { const f = (next - d) / L; r.sweets.push(fx.sweet(p[k - 1][0] + x * f, p[k - 1][1] + z * f, next)); next += gap; } d += L; } };
+    const gap = Math.max(24, (all - 45) / 10); for (let k = 1; k < p.length; k++) { const x = p[k][0] - p[k - 1][0], z = p[k][1] - p[k - 1][1], L = Math.hypot(x, z) || 1; while (next <= d + L && next < all - 14) { const f = (next - d) / L; r.sweets.push(fx.sweet(p[k - 1][0] + x * f, p[k - 1][1] + z * f, next, r.m.tickets)); next += gap; } d += L; } };
   const pips = r => H.pips(r.marks, r.i);
   const ask = o => { // one question from trivia.js; a place or topic that has run dry falls back to any question of that level
     const t = T(); if (!t?.question) return null; let q = null;
@@ -156,7 +156,9 @@ export const buildMissions = ctx => {
     try { q = t.question(o) || (o.about || o.kind ? t.question({ level: o.level, short: o.short }) : null); } catch (e) { console.warn('no question', e); }
     return q && Array.isArray(q.options) && q.options.length > 1 ? q : null;
   };
-  const need = (r, o) => { const q = ask(o); if (!q) throw { fail: 'noQuestions' }; r.q = q; return q; };
+  // A round can bring its own question ({ q, a, wrong, why }). It is asked until it has been gotten right once, and then the bank takes over.
+  const ownOf = (r, o) => { const a = [o.a, ...o.wrong].map(v => [rnd(), v]).sort((x, y) => x[0] - y[0]).map(v => v[1]); return { id: 'own:' + r.m.id, q: o.q, options: a, answer: a.indexOf(o.a), why: `${o.a}. ${o.why}`, reason: o.why, notes: a.map(() => ''), link: '../#ep/' + r.m.ep, level: 3, kind: 'fact', topic: 'Episodes', short: true, own: true, ep: r.m.ep, season: +r.m.ep.split('x')[0], place: '' }; };
+  const need = (r, o, own) => { if (own && !save[r.m.id]?.own) return r.q = ownOf(r, own); const q = ask(o); if (!q) throw { fail: 'noQuestions' }; r.q = q; return q; };
 
   // The question banner for rounds answered with rings, signs, or vans: trivia's own banner, so every question looks the same.
   const titleOf = r => `${r.m.title} \u00b7 ${r.i + 1} of ${r.m.rounds.length}`;
@@ -181,14 +183,14 @@ export const buildMissions = ctx => {
   const arch = async (r, q, at, seconds) => {
     r.q = q; r.live = true; r.asking = q.id; r.readT = 6;
     const wait = guard(r, T().gates({ question: q, at, seconds, title: titleOf(r) })), spot = T().arches?.spot;
-    guide(r, spot?.x ?? at.x, spot?.z ?? at.z); if (r.m.sweets) { lay(r, spot || at); H.meter(`${r.m.sweets}: ${r.got}`, 1); }
+    guide(r, spot?.x ?? at.x, spot?.z ?? at.z); if (r.m.sweets) { lay(r, spot || at); tally(r); }
     const from = r.used, res = await wait;
     r.live = false; r.held = false; r.asking = null; unguide(r);
     if (r.m.draw && res?.right && r.used - from <= r.m.draw) back(r, 4, 'Quick draw!');
     return { right: !!res?.right, picked: res?.picked ?? -1, question: q };
   };
 
-  const crateName = r => r.m.cargo || 'Crates', loaded = r => { r.crates++; fx.crates(r.crates); say(TEXT.crateWon, 1200); H.meter(`${crateName(r)}: ${r.crates}`, 1); };
+  const crateName = r => r.m.cargo || 'Crates', tally = r => H.meter([r.m.type === 'carry' && `${crateName(r)}: ${r.crates}`, r.m.sweets && `${r.m.sweets}: ${r.got}`].filter(Boolean).join(' \u00b7 '), 1), loaded = r => { r.crates++; fx.crates(r.crates); say(TEXT.crateWon, 1200); tally(r); };
   // a stretch of street by a place with room for a row of signs, facing the way the car will come from
   const nearest = slug => { const f = front(net.named[slug]); let c = cands[0], low = 1e9; for (const o of cands) { if (o.road.len < 100 || o.s < 46 || o.s > o.road.len - 46) continue; const d = far(o, f) + (far(o, car) < 60 ? 90 : 0); if (d < low) { low = d; c = o; } }
     const way = (c.x - car.x) * c.tx + (c.z - car.z) * c.tz >= 0 ? 1 : -1; return { x: c.x, z: c.z, heading: Math.atan2(c.tx * way, c.tz * way), c }; };
@@ -200,8 +202,8 @@ export const buildMissions = ctx => {
     careful: story.careful, race: story.race, shadow: story.shadow,
 
     async gates(r, round) {
-      const q = need(r, { level: round.level, short: true }), at = round.at ? story.near(round.at) : ahead(reading(110, 11), r.m.drone ? 110 : 60);
-      H.step(round.at ? STORY_TEXT.drive(story.name(round.at)) : TEXT.pickGate); if (round.sky && round.sky !== r.sky && ctx.sky?.hold) { r.sky = round.sky; ctx.sky.hold(.3, round.sky); }
+      const q = need(r, { level: round.level, short: true }, round.own), at = round.at ? story.near(round.at) : ahead(reading(110, 11), r.m.drone ? 110 : 60);
+      H.step(round.at ? STORY_TEXT.drive(story.name(round.at)) : TEXT.pickGate); if (round.sky && round.sky !== r.sky && ctx.sky?.hold) { r.sky = round.sky; ctx.sky.hold(.3, round.sky); } if (round.say) say(round.say, 3600);
       const res = await arch(r, q, at, Math.round(22 + far(at, car) / 7)); if (round.crate && res.right) loaded(r); return res;
     },
 
@@ -277,7 +279,7 @@ export const buildMissions = ctx => {
       guide(r, s.x, s.z, '#fff'); H.step(round.at ? round.clue ? STORY_TEXT.park : STORY_TEXT.drive(story.name(round.at)) : TEXT.toPickup); r.live = !round.crate;
       await until(r, () => Math.hypot(car.x - s.x, car.z - s.z) < SPOT_R + 1 && Math.abs(car.speed) < 1.6);
       fx.remove(ring); unguide(r); if (round.say) say(round.say, 3600);
-      const res = await card(r, need(r, { level: round.level }));
+      const res = await card(r, need(r, { level: round.level }, round.own));
       if (round.crate && res.right) loaded(r);
       return res;
     },
@@ -310,6 +312,7 @@ export const buildMissions = ctx => {
       const round = m.rounds[r.i]; pips(r);
       const res = await MODES[round.mode === 'follow' && !graph() ? 'rings' : round.mode](r, round);
       if (r.dead) throw r.dead;
+      if (res.right && res.question.id === 'own:' + m.id) save[m.id].own = 1;
       r.marks[r.i] = res.right ? 1 : 2; res.right ? r.right++ : r.wrong++; pips(r);
       if (!res.right) { const q = res.question; r.missed.push({ q: q.q, picked: res.picked >= 0 ? q.options[res.picked] : '', answer: q.options[q.answer], why: q.why, link: q.link }); }
       play.emit('mission-step', { id: m.id, text: `${r.i + 1} of ${m.rounds.length}`, right: res.right });
@@ -426,7 +429,7 @@ export const buildMissions = ctx => {
       if (r.clock <= 0) { r.clock = 0; H.clock(0, false); fail(r, 'timeUp'); return; }
     }
     H.clock(r.clock, !ticking);
-    if (r.drone && !r.held && (r.grace -= dt) < 0) { // the drone flies straight at the car; a right answer knocks it back and stuns it
+    if (r.drone && !r.held && !T()?.cardOpen && (r.grace -= dt) < 0) { // the drone flies straight at the car; a right answer knocks it back and stuns it. It waits while a card is up, because the car cannot move then
       const d = r.drone, dx = car.x - d.x, dz = car.z - d.z, gap = Math.hypot(dx, dz) || 1, v0 = Math.abs(car.speed);
       r.mercy -= dt; if (r.readT > 0) r.readT -= dt;
       if ((r.bump || r.wasV - v0 > 4) && r.mercy <= 0 && d.stun <= 0) { r.mercy = 8; d.stun = 2.5; r.danger = Math.min(r.danger, .3); }   // a crash is bad luck: the drone backs off once in a while
@@ -444,7 +447,7 @@ export const buildMissions = ctx => {
     }
     if (m.lives && !r.drone && r.wrong !== r.wrongShown) { r.wrongShown = r.wrong; H.meter(`Strikes left: ${m.lives - r.wrong}`, 1 - r.wrong / m.lives, '#ffd60a'); }
     if (r.target && (r.routeT -= dt) <= 0) { r.routeT = 1.5; play.route = route(car.x, car.z, r.target.x, r.target.z, car.heading); }
-    for (let k = r.sweets.length - 1; k >= 0; k--) { const s = r.sweets[k]; if (Math.hypot(car.x - s.x, car.z - s.z) > 2.8) continue; fx.remove(s); r.sweets.splice(k, 1); r.got++; r.used = Math.max(0, r.used - 1); r.clock++; H.meter(`${m.sweets}: ${r.got}`, 1); }
+    for (let k = r.sweets.length - 1; k >= 0; k--) { const s = r.sweets[k]; if (Math.hypot(car.x - s.x, car.z - s.z) > 2.8) continue; fx.remove(s); r.sweets.splice(k, 1); r.got++; r.used = Math.max(0, r.used - 1); r.clock++; tally(r); }
     if (r.tick) { r.tick(dt); if (r.dead) return; }
     for (let k = r.waits.length - 1; k >= 0; k--) { const w = r.waits[k]; if (!w) break; if (w.fn && w.fn(dt)) { r.waits.splice(k, 1); w.res(); } }
   };

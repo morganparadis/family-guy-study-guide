@@ -218,7 +218,8 @@ export const makeFx = ctx => {
 
   // A wrapped sweet as big as a football, floating over the street.
   const sweetGeo = merge([[new THREE.SphereGeometry(.5, 12, 8), '#ff4f9a'], [new THREE.SphereGeometry(.52, 12, 3, 0, Math.PI * 2, 1.35, .45), '#fff'], [new THREE.ConeGeometry(.38, .5, 8).rotateZ(-Math.PI / 2).translate(-.7, 0, 0), '#ffd60a'], [new THREE.ConeGeometry(.38, .5, 8).rotateZ(Math.PI / 2).translate(.7, 0, 0), '#ffd60a']]);
-  const sweet = (x, z, turn) => { const obj = new THREE.Mesh(sweetGeo, paintMat); obj.position.set(x, ground(x, z) + 1, z); obj.rotation.y = turn; return add({ kind: 'sweet', obj, x, z }); };
+  const ticketGeo = merge([[new THREE.BoxGeometry(1.7, .9, .08), '#ffd60a'], [new THREE.BoxGeometry(1.1, .5, .12), '#fff'], [new THREE.BoxGeometry(.12, .9, .12).translate(-.68, 0, 0), '#d2161e'], [new THREE.BoxGeometry(.12, .9, .12).translate(.68, 0, 0), '#d2161e']]);
+  const sweet = (x, z, turn, ticket) => { const obj = new THREE.Mesh(ticket ? ticketGeo : sweetGeo, paintMat); obj.position.set(x, ground(x, z) + 1, z); obj.rotation.y = turn; return add({ kind: 'sweet', obj, x, z }); };
 
   // The stack of crates on the player's roof.
   const stack = []; let roofY = 0, rack = null;
