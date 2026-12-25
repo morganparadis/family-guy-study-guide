@@ -457,7 +457,7 @@ const STORIES_1_RAW = String.raw`
 4|12|end|Brian then learns that Lois had been about one day away from warming up to him. The old family is back together, and his timing is as bad as ever.
 4|13|open|Chris is about to be a freshman, and Joe warns him about the paddling that awaits new students. Lois tells him that it is a myth, then yells that a freshman has arrived.
 4|13|A|Everybody at school gets a swing at him, and even Mayor West joins in. Brian talks about his own days in the Peace Corps, and Chris sees a way to escape.
-4|13|B|Peter gets his dream job at the Pawtucket Brewery, where the beer is free as long as nobody drinks on the job. He cannot wait, so he is demoted to work under Opie.
+4|13|B|Peter lands the job of his dreams, making beer in Pawtucket. Workers may have all they want for free, but not during a shift. He cannot wait, so he is demoted to work under Opie.
 4|13|A|Chris is a big hit in a South American village. He leads everybody in a dance and learns too late that, by local custom, he has just married the chief's daughter, Loka.
 4|13|A|The Griffins fly down to see him, and Peter discovers that $37 makes him the richest man around. He pays people pocket change to entertain him, and he plans to stay.
 4|13|A|Chris accuses his father of hiding from his problems, and Lois points out that he is doing the same thing. He decides to go home and face high school.
@@ -469,7 +469,7 @@ const STORIES_1_RAW = String.raw`
 4|14|A|Peter, Brian, and Stewie answer with a big musical number about the censors. The FCC enjoys the song, shuts the station down, and begins to censor real life in Quahog.
 4|14|A|Black bars cover people, and air horns drown out swearing. When the rules get between Lois and her husband, she admits that he was right, and a banner he hung years ago drops down.
 4|14|end|The Griffins take the fight to Congress, which refuses to budge. Peter points out what the famous buildings of Washington look like, and the lawmakers give in.
-4|15|open|Peter, Joe, Cleveland, and Quagmire win a costume contest as the A-Team. Brian writes about it for the local paper, and The New Yorker likes the story enough to call him.
+4|15|open|The guys dress up as the A-Team and take first prize in a costume contest. Brian writes about it for the local paper, and The New Yorker likes the story enough to call him.
 4|15|A|Brian gets an office, a brandy glass, and very snobbish coworkers. He mentions that he never finished college, and they throw him out the same day.
 4|15|B|The guys love their costumes so much that they decide to be the A-Team for real. They get a van and offer to protect the people of Quahog, whether they need it or not.
 4|15|A|Lois pushes Brian to finish his degree at Brown, and Stewie sneaks along as his roommate. One tough professor makes his life miserable, so Brian starts copying Stewie's work.

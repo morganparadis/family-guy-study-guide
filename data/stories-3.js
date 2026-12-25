@@ -161,7 +161,7 @@ const STORIES_3_RAW = String.raw`
 14|4|A|Too late, they learn that he was the caretaker and only wanted to help. Quagmire wants to confess, but Joe, the policeman, talks them into burying him.
 14|4|B|Brian starts wearing glasses to look deep and impress women. Stewie cannot bear it and swears to destroy them.
 14|4|A|The killing makes Peter so jumpy that he nearly pulls a knife on Lois over dirty dishes. He sneaks out to frame Quagmire and finds all the guys trying to frame each other.
-14|4|B|Stewie recruits Chris to steal the glasses from Brian's locker at the spa, and they get trapped in the sauna. He finally smashes them off Brian's face with a baseball bat.
+14|4|B|Stewie recruits Chris to steal the glasses from Brian's locker at the spa, and they get trapped in the sauna. In the end, he simply takes a bat to them while Brian is wearing them.
 14|4|A|With shovels raised, the friends realize that they are living in a horror movie, and a poor one. The news that their victim was a terrible person soon cures their guilt.
 14|4|end|The guys turn their night into a movie called Cereal Killer. Out at the grave, a hook and a car door push up through the dirt.
 14|5|open|After a fake commercial for a drink called Vodka Beer, a letter from the estate sends Peter to his late mother's house. He wants his old adult magazines back.
@@ -217,7 +217,7 @@ const STORIES_3_RAW = String.raw`
 14|11|end|Peter and Lois apologize for pushing him so hard. Brian winks at Stewie about their secret plan, and Peter, who sees it, is deeply spooked.
 14|12|open|Babs no longer trusts Carter to be home alone, so she and Lois go to a spa and leave Peter to watch him.
 14|12|A|They have nothing to say to each other until Peter introduces Carter to the internet. A supposed African prince promises a million dollars, and both men send money.
-14|12|B|Brian drives Meg's friends to practice to get rid of them. Then he notices that Patty has a surprisingly good figure, and he starts to pursue her.
+14|12|B|Brian drives Meg's friends to practice to get rid of them. Then he decides that Patty is really quite pretty, and he starts to pay her a lot of attention.
 14|12|A|Peter and Carter fly to Africa to get their cash back and are captured. The village turns out to have been saved by Carter's money, and it treats him as a hero.
 14|12|A|Carter orders them to tear down everything that the money built. When Peter objects to his cruelty, Carter pays to have him locked up again.
 14|12|B|Meg confesses that she hid Patty's looks from her so that she would stay in the group. Patty forgives her and remains her friend.
@@ -227,9 +227,9 @@ const STORIES_3_RAW = String.raw`
 14|13|A|One app books a strange vacation by mistake, and Peter grumbles his way through Hawaii because he is allergic to nearly everything there.
 14|13|A|Chris likes a classmate named Marcy and sends her one terribly judged photo. Her father finds it, and Chris is put on the offender registry.
 14|13|B|Brian drives Stewie to tennis practice, notices the club's bar and its women, and decides to stay. He brags that he is terrific, and they enter the tournament as partners.
-14|13|A|Chris is put on medication that shuts down his urges. His grades shoot up and he starts tutoring, but he is hardly himself anymore.
+14|13|A|Chris is put on medication that calms him down completely. His grades shoot up and he starts tutoring, but he is hardly himself anymore.
 14|13|B|Brian skips practice to flirt, and the tournament shows that he cannot play. Stewie threatens an official over a call, and they are thrown out.
-14|13|A|Marcy explains that she never meant to report him, and one touch on the arm brings back the old Chris. Sadly, it is too much for the school's elderly librarian.
+14|13|A|Marcy explains that she never meant to report him, and Chris is soon back to his old self.
 14|14|A|A bet over hot sauce at the Clam starts Peter doing stunts for money. He drinks from a fire hydrant on a dare and floods the library.
 14|14|A|Mayor West responds by raising the drinking age to 50. None of the guys is old enough, but Brian is, if you count in dog years.
 14|14|A|Peter whistles for Brian, who comes running in hope of a car ride. Instead he is asked to be the group's beer buyer, and he goes along with it.
@@ -412,7 +412,7 @@ const STORIES_3_RAW = String.raw`
 15|18|B|The women take over the inn and decide that it would run better with the owners dead. Brian and Stewie step outside to discuss an offer and are locked out.
 15|18|B|Stewie calls the police on his own business. He and Brian watch the raid from a bench across the street, sharing the raisin bread that he got back through the mail slot.
 15|18|A|Lois warns the board how far Peter means to go, and Shepherd returns from a sleazy vacation to take back his job. Meg tells Peter that she liked having a dad who defended her.
-15|19|open|Chris meets Isabella at a water park after snatching her swimsuit top. She tracks him down to yell at him, and Stewie talks him into asking her out.
+15|19|open|Chris meets Isabella at a water park, where he embarrasses her by accident. She tracks him down to yell at him, and Stewie talks him into asking her out.
 15|19|A|The romance goes well, though Lois has doubts when she learns that Isabella has twin baby boys. Then Isabella says that she is being deported to Mexico, and Chris offers to watch them.
 15|19|A|Feeding two babies is far beyond him, but he will not give up. Consuela, who is Isabella's aunt, tells the family that her niece will not be allowed back.
 15|19|A|Chris is ready to quit school and find a job. To stop him, Lois takes everyone south to return the twins, but the village is so dangerous that she offers to bring them all home.
@@ -618,7 +618,7 @@ const STORIES_3_RAW = String.raw`
 17|7|A|Peter is freed, and the same conductor promptly throws him off the train again, this time between the two countries. Meg grabs her skis and rifle, attacks the soldiers' base, and frees her father.
 17|8|A|Stewie sees Brian in a society photo with a very rich and very old widow named Pip. He guesses that it is a con and insists on joining in.
 17|8|A|They move in close and start waiting for the end, only to meet her elderly husband. It is Quagmire in disguise, running the same scheme.
-17|8|B|Peter teaches Chris how to mow lawns for money. Herbert sees Peter from behind in shorts, takes him for another boy, and offers $600 to have him come over.
+17|8|B|Peter teaches Chris how to mow lawns for money. Herbert sees Peter from behind in shorts, takes him for another boy, and offers him $600.
 17|8|A|Quagmire is tired of waiting and offers Brian and Stewie a share if they hurry things along. The news then reports that Pip has died of a heart attack.
 17|8|B|Chris is jealous of Herbert's new favorite and angry that Peter leaves him all the work. The two end up wrestling on the lawn.
 17|8|A|The heirs gather for the reading of the will and learn that Pip was millions in debt. Now all of it belongs to them.
