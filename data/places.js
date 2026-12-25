@@ -1,5 +1,5 @@
 // Places on the map of Quahog. Clips and stills were matched to a place by looking at them; the notes were picked by hand.
-// eps: "episode|what happens here" for places with few clips. Their photo is from the episode, not always from the place, and the page says so.
+// eps: "episode|what happens here" for events that the clips and notes leave out. Their photo is from the episode, not always from the place, and the page says so.
 // clips: GIPHY ids from CLIPS or PLACE_CLIPS. stills: episodes whose still shows the place. notes: "episode|entry title" from the catalog.
 // PLACE_CLIPS come from verified GIPHY accounts (family-guy, foxtv, anidom): [who, GIPHY id, what it shows, episode if known]
 // videos: longer scenes on the show's official YouTube channels (FamilyGuyFOX, AniDom): [YouTube id, what it shows, episode if known, second to start at]
@@ -448,7 +448,7 @@ const PLACES = [
       '2x18|The nation with a towel for a flag',
       '2x18|A cold open too dark for Petoria'
     ] } ] },
-  { slug: 'quagmire', name: 'Quagmire\'s house', say: 'Home of an airline pilot with a rotating bed\'s worth of secrets. Few guests see the whole place.', videos: [
+  { slug: 'quagmire', name: 'Quagmire\'s house', say: 'Home of an airline pilot with a rotating bed\'s worth of secrets. Few guests see the whole place.', eps: ['8x6|A baby girl is left on Quagmire\'s doorstep, and his garage sale gives Peter an old radio to fix', '12x18|Peter and Quagmire both fall asleep in a contest to stay awake, and the security camera shows that Peter won', '10x3|Peter and Joe come to take Quagmire fishing and find him unconscious', '9x4|Peter and Joe spend Halloween night playing pranks on Quagmire', '10x19|Peter turns up for company after Lois wants to sleep apart'], videos: [
     ['LqMBGNqsWOg', 'Quagmire babysitting the Griffin kids', ''],
     ['wnln2Chu8_E', 'Quagmire asking Courtney to move in', '17x15'],
     ['EK0CH1GTI5Q', 'Chris at his desk as Quagmire\'s assistant', '15x1'],
@@ -471,7 +471,7 @@ const PLACES = [
       '24x5|Peter leaves his pajamas at Quagmire\'s',
       '24x0|Quagmire\'s Halloween lawn'
     ] } ] },
-  { slug: 'swanson', name: 'The Swansons\' house', say: 'Joe and Bonnie\'s place, next door to the Griffins. It has had a zeppelin land on it.', rooms: [
+  { slug: 'swanson', name: 'The Swansons\' house', say: 'Joe and Bonnie\'s place, next door to the Griffins. It has had a zeppelin land on it.', eps: ['21x19|Stephanie knocks Lois into the pool by accident while she and Peter play catch', '13x2|The neighbors come over to swim, and Peter learns that Joe writes books for children', '24x14|Peter gets bored of Joe\'s pool parties, where the snack is a vegetable tray warming in the sun', '24x1|Joe and Bonnie take Stewie in after Lois loses custody of him for a while'], rooms: [
     { clips: 'XxVdavDBznK3t5HcFg 7AHfFGctz9sRE8yqRU nmVAzag4ffti4jHlZ3 QOzxzp3c8TAGLEPjIl QvFj2WbaxsS6RawgDL', stills: '9x12 14x2', notes: [
       '4x19|Joe\'s wheelchair ramp',
       '4x26|Rocky versus a Martian',
@@ -479,7 +479,7 @@ const PLACES = [
       '23x6|Joe\'s phone is in the pool',
       '2x18|Petoria becomes a history lesson'
     ] } ] },
-  { slug: 'brown', name: 'Cleveland\'s house', say: 'The bathroom wall comes off this house so often that the tub has its own fans.', videos: [
+  { slug: 'brown', name: 'Cleveland\'s house', say: 'The bathroom wall comes off this house so often that the tub has its own fans.', eps: ['14x9|Peter brings a drink and cigars to make peace, and sets the house on fire', '12x20|Cleveland moves back in, and Peter drives the moving truck into the house', '2x12|Meg quits the family\'s reality show and tries living here', '21x5|Peter comes to steal ketchup for the kids and goes home with nothing', '24x9|Brian attacks Cleveland and his house over how he delivers the mail', '11x4|Time runs in reverse, and the bathtub climbs back into the house'], videos: [
     ['GAEce6dzIxY', 'Cleveland\'s bathtub falling, over and over', ''],
     ['3Jxo49vWe-s', 'Neighbors playing table tennis in Cleveland\'s driveway', '20x16'],
     ['11cm7ob-cD0', 'Peter and Cleveland settling the ping-pong table fight', '20x16']
@@ -494,7 +494,7 @@ const PLACES = [
       '22x12|The pantsless joke at dinner',
       '5x3|Where the falling bathtub began'
     ] } ] },
-  { slug: 'herbert', name: 'Herbert\'s house', say: 'An old man, an older dog, and more traps than you would expect.', rooms: [
+  { slug: 'herbert', name: 'Herbert\'s house', say: 'An old man, an older dog, and more traps than you would expect.', eps: ['11x13|Chris runs away to live here and is thrown out for being a slob'], rooms: [
     { clips: '', stills: '11x13 23x15', notes: [
       '4x16|Herbert\'s scenes were cut back',
       '16x7|Brigitte Nielsen',
@@ -502,7 +502,7 @@ const PLACES = [
       '8x3|Herbert\'s moving address',
       '23x6|Herbert\'s fake library'
     ] } ] },
-  { slug: 'clam', name: 'The Drunken Clam', say: 'The guys\' regular booth is here. The bar has burned down, been sold to an Englishman, and changed bartenders.', videos: [
+  { slug: 'clam', name: 'The Drunken Clam', say: 'The guys\' regular booth is here. The bar has burned down, been sold to an Englishman, and changed bartenders.', eps: ['5x5|The Clam closes for the night, so the guys go to the brewery to keep drinking', '19x20|The cable is out, so the guys make up stories about their sports careers', '19x13|A naked robot Peter walks in, and the real Peter throws his clothes out the restroom window', '10x11|Quagmire holds a night for women with disabilities, and Brian meets Kate', '12x12|Peter introduces Evelyn to his friends, and they run', '12x3|Sonja grabs Quagmire outside and drives off with him in his own car', '13x14|An argument about a pudding billboard starts the whole adventure', '13x13|Cleveland settles a fight between Joe and Quagmire and decides to be a therapist', '14x19|The guys walk out and leave Cleveland with the check', '19x1|Foreign sports fans take over the bar'], videos: [
     ['7r9ftUi0dcw', 'The guys offering to run the bar', '16x15'],
     ['Sq3cn1HGOeA', 'Carolers coming into the bar', '16x9'],
     ['YHoDGCn5IH8', 'The guys deciding on a cruise', '18x1'],
@@ -590,7 +590,7 @@ const PLACES = [
       '3x4|The bar that will not stay standing',
       '11x19|The softball game that ended an era'
     ] } ] },
-  { slug: 'brewery', name: 'Pawtucket Brewery', say: 'Peter\'s employer since season 4, home of Pawtucket Patriot Ale and a string of patient bosses.', videos: [
+  { slug: 'brewery', name: 'Pawtucket Brewery', say: 'Peter\'s employer since season 4, home of Pawtucket Patriot Ale and a string of patient bosses.', eps: ['16x18|Peter takes over as the millennial expert after a bus hits the last one', '17x14|Peter pulls the fire alarm on the stairs and floods the building', '18x1|One man has to be let go, and the worry makes Peter faint', '9x13|Chris gets promoted until the job gives him a heart attack', '6x6|Peter gets undocumented workers fired, then finds out that he is one', '4x16|Opie keeps beating Peter to Employee of the Month', '8x14|Peter\'s boss, Angela, gives him unwanted attention, so he pays Mort to take his place', '13x13|Cleveland joins Peter at work after a racy calendar costs him his mail job'], videos: [
     ['m6ADdkjFFsM', 'Peter arriving for a day at the brewery', '16x5'],
     ['cbM1S6OX4g0', 'Peter wrecking a brewery vat to save a coworker', '16x5'],
     ['xFV2Wn58WWY', 'Carter laying down new rules at the brewery', '15x8'],
@@ -650,7 +650,7 @@ const PLACES = [
       '5x5|The security code is a director\'s birthday',
       '21x18|The ending that kills the whole family'
     ] } ] },
-  { slug: 'toy', name: 'Happy-Go-Lucky Toy Factory', say: 'Peter\'s first job in the show, under Mr. Weed. It did not last past season 3.', videos: [
+  { slug: 'toy', name: 'Happy-Go-Lucky Toy Factory', say: 'Peter\'s first job in the show, under Mr. Weed. It did not last past season 3.', eps: ['3x3|A tobacco company buys the factory and makes Peter president', '3x1|Workers at the factory picnic try to catch the Greased-Up Deaf Guy', '3x4|A flashback to 1977 shows Peter already at work here'], videos: [
     ['VCOlsrR8ab4', 'Peter at the toy factory, from a longer video about his worst jobs', '', 618]
   ], rooms: [
     { clips: '', stills: '', notes: [
@@ -660,7 +660,7 @@ const PLACES = [
       '12x19|Peter looks back on the toy factory',
       '3x9|What was built over the toy factory'
     ] } ] },
-  { slug: 'news', name: 'Quahog 5 News', say: 'The local station. If something awful happens in town, somebody here will be cheerful about it.', videos: [
+  { slug: 'news', name: 'Quahog 5 News', say: 'The local station. If something awful happens in town, somebody here will be cheerful about it.', eps: ['17x10|Peter becomes an anchor and makes up the stories', '18x14|Tom Tucker\'s father joins him on the air, drinks at the desk, and insults working women', '9x9|New anchor Joyce Kinney airs an adult film that Lois made in college', '10x6|A rival newsroom, channel 6, turns out to exist too', '24x13|The station reports on Peter and Lois\'s private video', '19x15|Tom Tucker gives a case a clumsy nickname and says that the newsroom needs better ones', '17x1|A report about Brian marrying a sick woman makes Quagmire call him a good guy'], videos: [
     ['CRVm6P7u5B4', 'A run of news team moments', ''],
     ['1uP4j7aRSbw', 'More from the Quahog 5 news team', ''],
     ['ZvLIov6RyJQ', 'Peter on air with what grinds his gears', '4x28'],
@@ -680,7 +680,7 @@ const PLACES = [
       '23x7|Quahog 5\'s cooking segment mishap',
       '24x3|A sinkhole under Quahog 5'
     ] } ] },
-  { slug: 'school', name: 'The high school', say: 'James Woods High for years, Adam West High since season 17. Meg and Chris go here and neither enjoys it.', videos: [
+  { slug: 'school', name: 'The high school', say: 'James Woods High for years, Adam West High since season 17. Meg and Chris go here and neither enjoys it.', eps: ['12x3|The flag in the gym has only 39 stars', '23x14|Peter gives the family\'s VCR to the school auction, then bids to get it back', '20x16|Lois comes looking for pills, and not one student has any to sell', '15x2|Chris hits the coach\'s door with an apple and is put on the baseball team', '10x20|Connie D\'Amico and her friends pelt Meg with dodgeballs', '24x1|Meg has to pass a course on harassment before she can go near the janitors', '5x4|An army recruiter visits the school', '23x8|Chris gives an embarrassing book report and goes back in time to undo it', '5x8|Brian takes Meg to the junior prom'], videos: [
     ['MDMGF36Lupk', 'Chris auditioning for the school play', '20x20'],
     ['rTJIuytHveM', 'Chris blackmailing the principal', ''],
     ['Iqyi8dL6t9o', 'Peter at the talent show with three newborns', '15x13'],
@@ -720,7 +720,7 @@ const PLACES = [
       '24x14|Field hockey uniforms for sale',
       '4x11|The high school that took two tries to rename'
     ] } ] },
-  { slug: 'preschool', name: 'Stewie\'s preschool', say: 'Finger painting, snack politics, and one classmate who is always ahead of you.', videos: [
+  { slug: 'preschool', name: 'Stewie\'s preschool', say: 'Finger painting, snack politics, and one classmate who is always ahead of you.', eps: ['14x2|A tiny Tom Cruise turns up at playtime, and Stewie runs home', '21x7|Stewie learns hide-and-seek at a daycare fundraiser, and his parents win a trip to Vermont', '19x12|Stewie\'s plastic surgery comes undone while his picture is being taken', '24x1|Stewie is sent home because of the state he is in', '20x5|We learn that Lois\'s parents pay for Stewie to go here', '11x4|Stewie mentions that the giant chicken\'s child goes here too'], videos: [
     ['2GPOTO7iQfg', 'Stewie bringing a shell to show and tell', '20x4'],
     ['FfK8gA2OIpY', 'Stewie hearing bad news about the Play-Doh', '20x6'],
     ['ox_cnPA5x3U', 'Stewie learning that he has cooties', '20x6'],
@@ -754,7 +754,7 @@ const PLACES = [
       '22x6|What Quahog Preschool teaches',
       '22x6|The classroom alphabet'
     ] } ] },
-  { slug: 'hospital', name: 'Quahog\'s hospital', say: 'Dr. Hartman practices here, in every sense of the word.', videos: [
+  { slug: 'hospital', name: 'Quahog\'s hospital', say: 'Dr. Hartman practices here, in every sense of the word.', eps: ['10x17|The four friends wake up here to find the whole town empty', '15x15|Chris walks out of the nursery with a baby, because he thinks that they are free', '10x3|Quagmire wakes from a coma when his sister sings him a childhood rhyme', '6x7|Meg wakes from a coma and falls for a medical student named Michael', '2x6|Peter writes on a form that he is dead to get out of paying the bill, and Death comes for him', '7x7|Bonnie has baby Susie, and Joe goes to a loan shark to pay for it', '8x18|Peter keeps Quagmire company while Ida has her operation', '19x2|Dr. Hartman hopes that Chris\'s heart is available for another patient', '19x9|Lois\'s heart swells so much that she has to be treated here', '11x7|Meg brings Chris in after squirrels trick him into eating poisoned cheese', '12x20|One of Peter and Cleveland\'s schemes lands Cleveland here', '17x19|Brian\'s huge loaner car gets Meg here in time', '11x2|Dr. Hartman is named the lowest-rated doctor in the building', '11x18|Peter keeps trying to stay hoarse for Lois and ends up a patient'], videos: [
     ['3QO1KIrh6GQ', 'Nurse Peter finding Ernie the Giant Chicken on his ward', '19x10'],
     ['e5Pd15qQjao', 'Quagmire opening up to Nurse Peter', '19x10'],
     ['XK2KYkMrHfc', 'Dr. Hartman and Joe after his leg surgery', '6x3'],
@@ -790,7 +790,7 @@ const PLACES = [
       '24x7|The hospital\'s dogs share a college',
       '4x19|Doctor or vet?'
     ] } ] },
-  { slug: 'pharmacy', name: 'Goldman\'s Pharmacy', say: 'Mort Goldman runs it. Prices, privacy, and the returns policy are all bad.', videos: [
+  { slug: 'pharmacy', name: 'Goldman\'s Pharmacy', say: 'Mort Goldman runs it. Prices, privacy, and the returns policy are all bad.', eps: ['10x21|Mort holds a grand reopening, and Peter buys a sign that gives him an idea for a business', '8x11|Meg comes to rob the place, and Brian talks her out of it', '24x7|Brian sniffs the customers and tells them what is wrong with them', '11x19|Mort brings Jerome in to help the pharmacy\'s softball team', '3x17|The sign is missing two letters and says "armacy"'], videos: [
     ['WvR0CgT5Gx0', 'Brian and the gunman at the pharmacy', '18x11']
   ], rooms: [
     { clips: 'SqcIrVoEO3W96daUiy fvfgse74dQfGb8Ub48', stills: '', notes: [
@@ -809,7 +809,7 @@ const PLACES = [
       '23x15|The cheapest pill at Goldman\'s',
       '10x15|The pharmacy\'s insurance fire'
     ] } ] },
-  { slug: 'market', name: 'Stop N Shop', say: 'The supermarket where Lois has worked, been banned, and been mourned.', videos: [
+  { slug: 'market', name: 'Stop N Shop', say: 'The supermarket where Lois has worked, been banned, and been mourned.', eps: ['2x4|Brian has an accident in line, which proves that Stewie was innocent all along', '19x1|Lois is shut out of the store and wipes her tears with a stinging wipe', '2x17|Peter shops in the liquor section, which a real Rhode Island grocery store could not have', '16x15|Stewie owns all the coin-operated horses outside', '20x17|Lois says that nobody else in the family may do the food shopping'], videos: [
     ['cJpQnKQimMs', 'Peter getting Lois banned from the store', ''],
     ['sSUFqkHPDH0', 'Stewie being mistaken for a girl in the cart', '15x15'],
     ['RGCLcinlCMo', 'Lois finding Peter at work in the produce aisle', '22x2'],
@@ -836,7 +836,7 @@ const PLACES = [
       '23x9|Stewie runs for ripe mangoes',
       '24x15|Peter blames a grocery robot'
     ] } ] },
-  { slug: 'mall', name: 'The Quahog Mall', say: 'Santa works here every winter. Meg is not always welcome.', videos: [
+  { slug: 'mall', name: 'The Quahog Mall', say: 'Santa works here every winter. Meg is not always welcome.', eps: ['4x4|Meg gets a makeover in a giveaway hosted by Tricia Takanawa', '4x1|Mel Gibson\'s priests chase through the mall and smash a piano', '13x6|Peter and Lois run into Jesus here right before Christmas', '14x11|The Griffins come to return a metal detector and find tryouts for a peanut butter ad', '19x11|Brian meets Holly, who works at the shoe store'], videos: [
     ['rNXI8pThfZY', 'Stewie meeting the mall Santa', '18x9'],
     ['VnBMw3Ys_F0', 'Peter discovering the perks of being Santa', '15x9']
   ], rooms: [
@@ -862,7 +862,7 @@ const PLACES = [
       '24x1|Lois fell while expecting Chris',
       '24x11|Peter falls for the same lie twice'
     ] } ] },
-  { slug: 'church', name: 'The church', say: 'Several pastors have tried their luck here. Peter has started his own competition.', videos: [
+  { slug: 'church', name: 'The church', say: 'Several pastors have tried their luck here. Peter has started his own competition.', eps: ['22x15|Brian tries to erase Christianity and ends up singing hymns with Stewie'], videos: [
     ['8_kSJkwt-vE', 'Peter going to church', '20x11'],
     ['2x6G7w-pkWw', 'Brian marrying Jess in front of a full church', '17x1'],
     ['4w2XHucCvog', 'Peter asking the pastor for help', '20x11']
@@ -895,7 +895,7 @@ const PLACES = [
       '24x11|Lois\'s blank certificate',
       '19x1|The church that keeps changing its sign'
     ] } ] },
-  { slug: 'bowling', name: 'The bowling alley', say: 'Bruce is at the counter, and Meg turns out to be good at this.', videos: [
+  { slug: 'bowling', name: 'The bowling alley', say: 'Bruce is at the counter, and Meg turns out to be good at this.', eps: ['7x11|Wil Wheaton wins Rupert out of the crane machine', '23x0b|A calzone from here helps Brian tell that a pile of ashes is Meg'], videos: [
     ['wkKXUCF6IHo', 'Meg meeting Seymour at the bowling alley', '20x15'],
     ['5gYnT1TdJcQ', 'Peter bowling like Fred Flintstone', '22x1']
   ], rooms: [
@@ -910,7 +910,7 @@ const PLACES = [
       '22x1|Peter was going bowling anyway',
       '22x1|Joe has the lucky ramp'
     ] } ] },
-  { slug: 'theater', name: 'The movie theater', say: 'For watching films, or for being removed from them.', videos: [
+  { slug: 'theater', name: 'The movie theater', say: 'For watching films, or for being removed from them.', eps: ['9x10|Peter and Brian cause a drunken scene and are sent to Alcoholics Anonymous', '13x15|Neil starts to kiss Meg and sees her face turn into Chris\'s'], videos: [
     ['9kTBoJ8MQzU', 'Lois and Stewie giggling through a movie', '24x1']
   ], rooms: [
     { clips: 'iDaxgDyOPRO6rkSoFD hKBCpsgOzoFRb30VXg jpuGpsXE7O1I8pxgF8', stills: '21x11', notes: [
@@ -936,7 +936,7 @@ const PLACES = [
       '18x14|A ballpark borrowed from Pawtucket',
       '11x19|The softball game that ended an era'
     ] } ] },
-  { slug: 'police', name: 'Police station and jail', say: 'Joe works on one side of the bars. The Griffins have spent time on the other.', videos: [
+  { slug: 'police', name: 'Police station and jail', say: 'Joe works on one side of the bars. The Griffins have spent time on the other.', eps: ['3x4|The guys are locked up for burning down the Drunken Clam', '14x9|Carter visits Peter and brings him a lawyer who goes after Cleveland Jr.', '20x10|Brian wakes up behind bars on Christmas and can see his family outside', '20x17|Lois visits Alana, decides that jail looks relaxing, and asks to trade places', '19x14|Peter sneaks in so that he and Chris can keep having breakfast together', '15x15|Joe buys special cheese for the station\'s gerbil, who outranks him', '13x17|Liam Neeson pays Peter\'s way out so that he can have a word with him', '18x8|The jail is full, so the guys are sent to the state penitentiary', '7x2|Peter leaves Jesus in jail until a lamp hits him in the head'], videos: [
     ['C6N0VY803AU', 'Brian working as a police dog', ''],
     ['fJu90n4bM_c', 'Joe handing his guitar to a very quiet pizza man', '20x12']
   ], rooms: [
@@ -951,7 +951,7 @@ const PLACES = [
       '21x3|Applebee\'s',
       '21x12|Strip poker with a horse'
     ] } ] },
-  { slug: 'court', name: 'The courthouse', say: 'Watch the wall. Somebody always says "Oh no!"', videos: [
+  { slug: 'court', name: 'The courthouse', say: 'Watch the wall. Somebody always says "Oh no!"', eps: ['11x16|Mayor West is tried for the murder of an aide who tried to blackmail him', '13x10|Quagmire gets 20 years, and his mother changes the judge\'s mind', '14x9|The defense tricks Cleveland Jr. into holding a knife', '19x16|Peter goes free because every juror is Patrick Swayze', '24x13|Brian agrees to marry Stewie, and the courthouse says no', '3x17|Brian is caught driving drunk and has to help the elderly', '18x8|Nobody can let the guys out until court opens on Monday'], videos: [
     ['dnZtBkYgK3U', 'A judge sentencing the guys to the Coast Guard', '16x14'],
     ['BcK-becbNEc', 'Peter\'s slick lawyer with his feet on the table', '20x13']
   ], rooms: [
@@ -969,7 +969,7 @@ const PLACES = [
       '18x18|Meg remembers the Kool-Aid Man',
       '18x20|Stewie wins the book lawsuit'
     ] } ] },
-  { slug: 'cityhall', name: 'City Hall and the square', say: 'Run by Mayor Adam West, then by his cousin Wild West. Neither was a normal choice.', videos: [
+  { slug: 'cityhall', name: 'City Hall and the square', say: 'Run by Mayor Adam West, then by his cousin Wild West. Neither was a normal choice.', eps: ['3x8|A gunman is on the roof, so the station sends its interns, and Neil lands on Meg', '20x10|Brian drives into the town\'s nativity scene, and the mayor calls off Christmas'], videos: [
     ['6DKXyS84iUs', 'Wild West arriving in Quahog', '19x7']
   ], rooms: [
     { clips: 'VIFZ0BlqIFTj6A6ZXz 0Wb0S3F6CcPZy9pT7j UjK9By5Q6I0ulUjwrc', stills: '12x21 19x7', notes: [
@@ -987,7 +987,7 @@ const PLACES = [
       '21x12|Shredder advice from a cowboy',
       '24x1|How Quahog got its dispensary'
     ] } ] },
-  { slug: 'library', name: 'The public library', say: 'Books, puppets, and one novel that fights back.', videos: [
+  { slug: 'library', name: 'The public library', say: 'Books, puppets, and one novel that fights back.', eps: ['10x12|Stewie meets Scotty at a sing-along led by Bruce'], videos: [
     ['PY8E9Mz4J-I', 'Brian trying to meet women at the library', '16x6']
   ], rooms: [
     { clips: 'iIMdm4azVJ9DgsPyXA Y4NP8uqcngvdmEe2ta', stills: '14x14', notes: [
@@ -1000,7 +1000,7 @@ const PLACES = [
       '23x9|Peter\'s reasons to visit the library',
       '23x9|Joe hid among the books'
     ] } ] },
-  { slug: 'museum', name: 'The museum', say: 'Peter does not behave well here.', rooms: [
+  { slug: 'museum', name: 'The museum', say: 'Peter does not behave well here.', eps: ['19x12|A ticket taker guesses that Stewie is three, so he gets plastic surgery', '23x16|Peter goes on display at the Quahog Urban Museum before his auction', '19x8|The founder\'s statue is pulled from the river and put on show here', '3x14|Quahog also has a Museum of Irish Heritage'], rooms: [
     { clips: 'SqrH2g5nHHV1AXeYjp', stills: '', notes: [
       '2x11|Young Robert Mapplethorpe',
       '2x20|How the dinosaurs died',
@@ -1009,7 +1009,7 @@ const PLACES = [
       '10x15|A museum tragedy the insurer would not cover',
       '18x2|Movie audio in the background'
     ] } ] },
-  { slug: 'mansion', name: 'The Pewterschmidt mansion', say: 'Lois grew up here. Her father, Carter, would like Peter to leave.', videos: [
+  { slug: 'mansion', name: 'The Pewterschmidt mansion', say: 'Lois grew up here. Her father, Carter, would like Peter to leave.', eps: ['21x3|Joe opens the bathroom door on Lois during her parents\' party', '6x6|Peter works for Carter, and the Griffins move into the workers\' settlement nearby', '7x7|Peter\'s crew tries to rob Carter\'s vault to pay Joe\'s hospital bill', '11x3|Stewie looks in on Carter through a hidden camera feed'], videos: [
     ['v19o6ceQg68', 'Peter turning the mansion into a hotel', '20x7'],
     ['7RV5ITy-R-E', 'Carter throwing Peter out with the trash', '18x3'],
     ['mXxnWiG-Cd4', 'Peter and Babs sharing beers in the garage', '18x3'],
@@ -1023,7 +1023,7 @@ const PLACES = [
       '21x4|Twitch',
       '4x24|Julia Roberts loves herself'
     ] } ] },
-  { slug: 'zoo', name: 'The zoo', say: 'The animals tend to come out ahead.', videos: [
+  { slug: 'zoo', name: 'The zoo', say: 'The animals tend to come out ahead.', eps: ['13x5|Brian falls in with the lions, and Peter gets him out with a flamingo', '14x5|Peter throws tater tots at a panda until Chris finds him'], videos: [
     ['9Ztr4OC5JRo', 'Peter\'s weekend job at the zoo', '17x8'],
     ['Z85F7v3WoBI', 'Peter doing stand-up for the hyenas', '21x15'],
     ['ZFy326BSuwI', 'The family finding Tatum in the gorilla pit', '21x15'],
@@ -1036,7 +1036,7 @@ const PLACES = [
       '21x15|A tough crowd of hyenas',
       '21x15|The zookeeper who tries to help'
     ] } ] },
-  { slug: 'park', name: 'The park and playground', say: 'Swings, a slide, and Peter ruining both.', videos: [
+  { slug: 'park', name: 'The park and playground', say: 'Swings, a slide, and Peter ruining both.', eps: ['12x17|Peter slips off to the Clam and brings home somebody else\'s child', '14x8|Stewie sees Vic walking Brian on a leash', '14x2|Stewie and Brian set a trap for a tiny Tom Cruise', '10x19|Stewie meets Penelope, a girl as clever and wicked as he is', '4x22|Stewie and Bertram go to war over the playground', '13x12|Stewie and Brian take their puppies out and see that some of them are unwell', '16x4|Neil insults the bench that honors his mother, Muriel'], videos: [
     ['XptBDKv2gmg', 'Stewie asking if his new friend can come over', '17x3'],
     ['cYSp5dj5ggo', 'Stewie and Doug racing up the jungle gym', '20x4'],
     ['2Bb3m60EBGM', 'Stewie and Doug talking atop the jungle gym', '20x4']
@@ -1056,7 +1056,7 @@ const PLACES = [
       '22x13|A manatee admires Meg',
       '23x4|Peter the prank video producer'
     ] } ] },
-  { slug: 'airport', name: 'The airport', say: 'Quagmire flies from here. Security has met Stewie.', videos: [
+  { slug: 'airport', name: 'The airport', say: 'Quagmire flies from here. Security has met Stewie.', eps: ['3x1|Brian finds a suitcase of cocaine on his first shift and gets hooked', '18x17|Peter races here and stops his family from leaving', '19x12|Quagmire hands over a fake cap to be signed at a fan event'], videos: [
     ['bEWN2PVKTYE', 'Brian landing a plane', ''],
     ['U1CZnnn6leA', 'Lois and Meg flying off while Peter gets a babysitter', '22x7']
   ], rooms: [
@@ -1079,7 +1079,7 @@ const PLACES = [
       '23x13|Peter\'s outdated party glasses',
       '2x13|The airport scene that aired once'
     ] } ] },
-  { slug: 'cemetery', name: 'The cemetery', say: 'A gravestone in Quahog usually gets the last laugh.', videos: [
+  { slug: 'cemetery', name: 'The cemetery', say: 'A gravestone in Quahog usually gets the last laugh.', eps: ['5x10|Peter tries a pet cemetery first, then buries Francis in an ordinary one', '12x12|Peter hugs an old friend of his mother\'s too hard and breaks her back', '16x17|The headstones show that Diane Simmons was born two years after Muriel Goldman'], videos: [
     ['DC_4YtMio2g', 'Peter speaking at Angela\'s funeral', '17x9']
   ], rooms: [
     { clips: '26xivbNl4oC2XAPPa', stills: '', notes: [
@@ -1090,7 +1090,7 @@ const PLACES = [
       '24x5|A defense of the gravestone\'s dates',
       '24x5|Francis never said his epitaph'
     ] } ] },
-  { slug: 'harbor', name: 'The waterfront', say: 'Beaches, boats, and the pier.', rooms: [
+  { slug: 'harbor', name: 'The waterfront', say: 'Beaches, boats, and the pier.', eps: ['17x12|Brian\'s robot copy goes to the marina to meet men', '9x15|Carol and Mayor West have their first kiss at the beach', '24x11|Stewie falls off his stilts in a beach challenge, and Brian saves him', '3x10|A trip to the docks gives Peter the idea to become a fisherman'], rooms: [
     { clips: 'CYZdht54YL7JGefqiG 4QFLiQ8Wsa0Qh63bA6 7JvnV85LGCoXW6udnU nmuGS8m5PrRnnHWgys xT0xeGczU8ks49CrQs 3o6fIVnsF0b83Qbc7m UuYwihkHeDptzuEkrG 5BWuP8QUW4oK6Hjwu6 FpZYqRtKED5W61xZsZ', stills: '10x14 22x5', notes: [
       '11x17|Beach guy',
       '15x14|Peter at the beach',
@@ -1123,7 +1123,7 @@ const PLACES = [
       '5x3|Meg knew before anyone else',
       '5x3|The tank should not have fired'
     ] } ] },
-  { slug: 'pets', name: 'Quahog Pets', say: 'Do not wander into the back.', videos: [
+  { slug: 'pets', name: 'Quahog Pets', say: 'Do not wander into the back.', eps: ['2x16|A pet store is a front for the mob, and asking for a "bunny" gets you a gun', '12x6|The Griffins get Vinny from a pet shop after Brian dies'], videos: [
     ['pD-PN0_B0jY', 'Peter touring the "About To Die" section of the pet store', '21x16']
   ], rooms: [
     { clips: '', stills: '', notes: [
@@ -1131,7 +1131,7 @@ const PLACES = [
       '3x6|Animals can sense Death',
       '19x20|Pet Shop Boys'
     ] } ] },
-  { slug: 'therapy', name: 'The therapist\'s office', say: 'Where the Griffins pay somebody else to listen.', videos: [
+  { slug: 'therapy', name: 'The therapist\'s office', say: 'Where the Griffins pay somebody else to listen.', eps: ['24x5|Dr. Snelling tells Peter to write a letter to his dead father', '13x13|Cleveland tries being a therapist and works out that Mayor West is a sociopath', '19x3|Stewie says "Whaaa?" in the middle of couples therapy', '21x4|A therapist teaches Lois and her friends to hypnotize Peter', '5x10|Hypnosis with Bruce reveals that Francis is not Peter\'s real father', '3x1|A therapist tells Brian to volunteer, and later traces his cocaine habit to his mother', '23x11|Stewie needs an appointment after somebody calls Rupert a toy'], videos: [
     ['BZFiAVcdReU', 'Stewie arriving to see Dr. Pritchfield', '16x12'],
     ['IPBvDzLtSDw', 'Stewie telling Dr. Pritchfield about himself', '16x12'],
     ['ZJ75q6Rivk4', 'Peter and Lois seeing a therapist about his father', ''],
@@ -1150,7 +1150,7 @@ const PLACES = [
       '16x12|A runny nose became a showpiece',
       '2x4|The dream is about growing old'
     ] } ] },
-  { slug: 'records', name: 'The record store', say: 'Jesus works the counter.', videos: [
+  { slug: 'records', name: 'The record store', say: 'Jesus works the counter.', eps: ['20x2|A complaint about bad rock movies leads to three tales about music legends'], videos: [
     ['xlhT5KUoXwE', 'Peter meeting Jesus at the record store', '7x2']
   ], rooms: [
     { clips: '', stills: '7x2', notes: [
@@ -1159,7 +1159,7 @@ const PLACES = [
       '7x2|Aerosmith',
       '7x2|Van Halen'
     ] } ] },
-  { slug: 'coffee', name: 'The coffee shop', say: 'Laptops, unfinished novels, and nobody buying a second cup.', videos: [
+  { slug: 'coffee', name: 'The coffee shop', say: 'Laptops, unfinished novels, and nobody buying a second cup.', eps: ['13x16|A group of hip strangers takes Peter for the barista and likes him so much that he joins them', '14x5|Chris has had enough of Brian\'s act and says so in front of everyone at a book reading'], videos: [
     ['sgoQ25ieZig', 'Lois having coffee with Ernie the Giant Chicken', '16x4'],
     ['f65axv1fSMU', 'Lois chasing the customer of the week award', '19x15', 104],
     ['WMBEugC3N_A', 'Brian and Stewie running a hipster coffee shop', '22x13'],
@@ -1217,13 +1217,13 @@ const PLACES = [
       '13x5|Performance and stamina',
       '4x14|Montage clip of the mini mart'
     ] } ] },
-  { slug: 'fuzzy', name: 'The Fuzzy Clam', say: 'The other Clam. The guys know it well.', eps: ['10x23|Peter sets up a second first meeting for Joe and Bonnie', '8x9|Carter has the bachelor party he never got', '15x9|Peter stumbles out and runs into the real Santa'], rooms: [
+  { slug: 'fuzzy', name: 'The Fuzzy Clam', say: 'The other Clam. The guys know it well.', eps: ['10x23|Peter sets up a second first meeting for Joe and Bonnie', '8x9|Carter has the bachelor party he never got', '15x9|Peter stumbles out and runs into the real Santa', '2x21|Quagmire brings Chris, and a dancer talks him into giving Peter another chance'], rooms: [
     { clips: '', stills: '', notes: [
       '11x15|The library is still the same',
       '10x23|Africa',
       '12x1|Escape to the strip club'
     ] } ] },
-  { slug: 'fire', name: 'The fire station', say: 'Drop-off point for more than one Griffin kid.', videos: [
+  { slug: 'fire', name: 'The fire station', say: 'Drop-off point for more than one Griffin kid.', eps: ['6x8|Peter\'s mustache gets him mistaken for a firefighter'], videos: [
     ['JPBQD3VFrn4', 'The guys posing outside for Peter\'s dating profile', '24x11']
   ], rooms: [
     { clips: 'l1J9FUbQcJvV9AuwU', stills: '', notes: [
@@ -1234,7 +1234,7 @@ const PLACES = [
       '21x10|The Griffins and the fire station',
       '22x8|Meg and the fire station'
     ] } ] },
-  { slug: 'retire', name: 'The retirement home', say: 'Carter lasted about a day. Peter\'s mother moved in.', eps: ['10x9|Thelma lives in a home now, and Peter swears he never will', '14x16|Meg does her community service at a nursing home'], videos: [
+  { slug: 'retire', name: 'The retirement home', say: 'Peter\'s mother lives here now. Carter tried a place in Florida, and it nearly finished him.', eps: ['10x9|Thelma lives in a home now, and Peter swears he never will', '14x16|Meg does her community service at a nursing home', '22x11|Bonnie visits her mother at a nursing home once a month', '23x0|Peter sneaks into a senior home to steal back a brooch'], videos: [
     ['r-y44nKc3mc', 'Meg volunteering at an old woman\'s bedside', '14x16']
   ], rooms: [
     { clips: '', stills: '', notes: [
