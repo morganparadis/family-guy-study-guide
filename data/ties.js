@@ -1,7 +1,7 @@
 // Who knows whom, reworded from the Family Guy Wiki and Wikipedia (CC BY-SA).
 // slug|slug|kind (family, love, friends, work, enemies, knows)|how they know each other|episode, or blank
 const TIES_RAW = String.raw`
-peter|lois|love|They met while Peter was a towel boy working for Lois's aunt Marguerite. Carter offered him a million dollars not to marry her.|2x14
+peter|lois|love|They met while Peter was a towel boy working for Lois's aunt Marguerite. Carter offered him a million dollars not to marry her.|3x6
 peter|chris|family|Father and son.|1x1
 peter|meg|family|Father and daughter. He picks on her the way his own sister once picked on him.|14x6
 peter|stewie|family|Father and son, although one old film hints that somebody else could be the father.|9x9
@@ -9,7 +9,7 @@ peter|brian|friends|Brian was a stray washing windshields when Peter took him in
 peter|quagmire|friends|They met in the Navy, though a later trip to the 1980s shows them already acquainted.|3x6
 peter|cleveland|friends|They met in the 1970s, when Cleveland gave Peter a ride in his van after a breakup.|3x6
 peter|joe|friends|Joe was a new neighbor when Peter recruited him for the company softball team.|1x5
-peter|carter|enemies|Carter offered Peter a million dollars not to marry Lois and still cannot stand his son-in-law.|2x14
+peter|carter|enemies|Carter offered Peter a million dollars not to marry Lois and still cannot stand his son-in-law.|3x6
 peter|barbara|family|His mother-in-law, who puts up with him far better than Carter does.|3x22
 peter|francis|family|Francis raised Peter, who learned only as an adult that they were not related by blood.|5x10
 peter|thelma|family|Mother and son. She gave birth to him in Mexico and never filed the paperwork.|6x6

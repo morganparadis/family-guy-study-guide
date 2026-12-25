@@ -445,6 +445,7 @@ const GAGS_RAW = String.raw`
 22x14|Peter coaches Brad Pitt on being fat, then takes over the role
 # Peter's bad vehicles|gag|Peter should never be trusted with an aircraft, but the Petercopter and the Hindenpeter happened anyway.
 1x1|Peter dumps his welfare money out of a blimp over the Super Bowl
+4x5|Peter leaves in the Petercopter and wrecks the Hindenpeter
 8x8|Lois questions the Petercopter, just as Joe once did
 11x22|Peter fakes being royalty with a helicopter carrying a yacht carrying a limo
 15x4|SEAL Team 6 borrows the Petercopter to hunt Osama bin Laden
@@ -2954,7 +2955,7 @@ const GAGS_RAW = String.raw`
 12x8|The line gets one more twist
 15x12|It is mixed into the closing theme
 # "Buttscratcher!"|gag|Somewhere in the cheap seats, a vendor is yelling the name of a product nobody asked for.
-5x16|Peter invents the sales pitch
+5x16|Peter sells them at the ballpark at the top of his lungs
 9x5|A vendor shouts it during Lois's boxing match
 15x12|It is mixed into the closing theme
 21x14|A vendor yells it at Meg's basketball game
@@ -2986,12 +2987,6 @@ const GAGS_RAW = String.raw`
 10x4|Stewie tunes them in while he drives
 16x7|Russia turns out to have its own version of them
 18x16|They now go by their real names, Devin and Lawrence
-# The Petercopter and the Hindenpeter|gag|Peter's private air force: one homemade helicopter, one blimp, and no license for either.
-4x5|Peter leaves in the Petercopter and wrecks the Hindenpeter
-15x4|The prop crew says it was borrowed for the bin Laden raid
-18x17|It comes back while Peter is in a coma
-20x16|Peter nearly throws the helicopter out with the garage junk
-21x2|The kids remember the blimp fondly
 # Zac Sawyer|gag|Stewie puts on a teenager's name and is instantly more popular than any real teenager.
 6x8|Stewie goes to high school as Zac and wins over the popular kids
 12x11|He storms out of a television studio as Zac

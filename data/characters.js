@@ -214,7 +214,7 @@ const CHARACTERS_RAW = String.raw`
 - Cleveland took over his spot in the opening titles when he came home to Quahog.|9x2,12x20
 # carter|Carter Pewterschmidt|Carter Pewterschmidt|Billionaire industrialist, Lois's father|Seth MacFarlane|2x1
 > He owns a steel company, a movie monster, and most of the people he meets. The one thing money never fixed is his son-in-law.
-- He offered Peter a million dollars not to marry Lois, and also refused to pay ransom when Lois was kidnapped.|2x14
+- He offered Peter a million dollars not to marry Lois, and also refused to pay ransom when Lois was kidnapped.|3x6
 - He keeps a Rancor in a pit under the mansion and once dropped a debt-collecting lawyer in with it.|4x24
 - Backing Peter's erotic novels cost him his fortune, his wife, and his home until Barbara came back with new money.|4x24
 - He has owned CNN twice, once by winning it at poker and once through his remarriage.|3x13,4x24

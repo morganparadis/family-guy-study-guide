@@ -288,7 +288,7 @@ const ARCS = [
     who: ['carter', 'peter', 'lois', 'barbara', 'chris'],
     threads: [{ id: 'marriage', why: 'He tried to buy off the groom' }, { id: 'lois-past', why: 'He hid a brother from her' }, { id: 'fathers', why: 'Peter collects difficult dads' }, { id: 'novel', why: 'He paid two million copies to win an argument' }],
     beats: [
-      { ep: '2x14', kind: 'start', name: 'A million to leave', say: 'Carter\'s first offer to his future son-in-law is cash.' },
+      { ep: '3x6', kind: 'start', name: 'A million to leave', say: 'Carter\'s first offer to his future son-in-law is cash.' },
       { ep: '3x13', kind: 'turn', name: 'Almost friends', say: 'Peter finally gets along with him, and then Brian gets the prize greyhound pregnant.' },
       { ep: '3x14', kind: 'turn', name: 'Reparations', say: 'Peter finds out that Carter\'s family enslaved his ancestor, and sends the bill.' },
       { ep: '4x10', kind: 'callback', name: 'Joint kidnapping', say: 'They team up to remove Lois from a party.' },
