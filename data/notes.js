@@ -11085,6 +11085,16 @@ const NOTES_RAW = String.raw`
 18|10|L|Small facts|Strike three|Lois sends Connie to the principal for acting up in class, not realizing it is the third offense that gets the girl expelled.
 18|10|L|Small facts|Cut brake lines|Connie appears to die in a car crash caused by cut brake lines, shortly after Lois publicly threatens her.
 18|10|L|Small facts|Prison-buffed Lois|Lois comes home from jail muscular and amorous, and Peter ends the episode as her victim.
+18|10|L|Small facts|The crime report nobody hears|Lois does not want to call the police because she cannot compete with ringing phones and typewriters. The station is just that loud for her, and then quiet when Peter reports something.
+18|10|R|Brands & games|Nerf|Peter finds out that Lois has been hiding his toy gun from this brand.
+18|10|L|Callbacks across seasons|Innocent this time|Lois did not hurt Connie, but her record is not clean. She confesses to killing a jaywalker in "Boy (Dog) Meets Girl (Dog)" and turns out to have killed a waitress in "Undergrounded."
+18|10|L|Callbacks across seasons|Connie gets back into school|Being expelled does not stick. Connie is on the class trip to Washington, D.C., in "Live, Laugh, Love."
+18|10|L|Small facts|Lois sees herself in Connie|Lois was a popular girl once too. She feels that she understands Connie and hopes to win her over with music.
+18|10|L|Small facts|Brian's advice backfires|Brian tells Lois to show Connie who is in charge. Following that advice ends with a feud, an arrest, and jail.
+18|10|L|Small facts|A tomato in music class|Connie answers one of Lois's lessons by throwing a tomato at her, which earns a trip to Principal Shepherd's office.
+18|10|L|Behind the scenes|The voice of Danny McBride|Josh Robert Thompson does the impression of the actor.
+18|10|L|Behind the scenes|Sitting in for Bob's Burgers|On premiere night, this episode came right after "The Simpsons," a spot that usually belonged to "Bob's Burgers" at the time.
+18|10|L|Behind the scenes|Two hard terms for Shepherd|Joseph Lee directed this and "Movin' In (Principal Shepherd's Song)." Both stories begin with trouble at the high school.
 18|20|L|Callbacks across seasons|A title joke used twice|An earlier episode, "Movin' Out (Brian's Song)," had already borrowed the same Billy Joel song that this one's title plays on.
 18|20|R|TV|Phineas and Ferb|Chris's book pitch ends with a publisher interested in adult fan fiction about this Disney cartoon, on which Seth Green had voiced a character.
 18|20|R|People|Gerard Depardieu|Trying to speak French, Chris falls back on the name of this actor.
@@ -11095,6 +11105,17 @@ const NOTES_RAW = String.raw`
 18|20|L|Small facts|School at home|Principal Shepherd gradually turns the Griffin house into a copy of James Woods High, rules and all.
 18|20|L|Small facts|Shepherd gets his job back|After bonding with their guest, the family successfully petitions the school board to reinstate him.
 18|20|L|Small facts|Brian writes back|Brian says losing the lawsuit inspired him to write again, and his revenge is an unflattering book about Stewie.
+18|20|L|Callbacks across seasons|Shepherd's luck keeps getting worse|His wife had left him by "Crimes and Meg's Demeanor," where he was caught taking food from the school. This time he loses the school too.
+18|20|L|Callbacks across seasons|Shepherd and Chris have a history|In "Stand by Meg," Shepherd sent Chris off to trade school, and Chris had to win his way back in.
+18|20|L|Callbacks across seasons|Two authors in one house|Stewie is not the first Griffin with a hit book. Brian had one in "Brian Writes a Bestseller," and Stewie was the one who helped it sell.
+18|20|L|Behind the scenes|Danny Smith closes another season|Smith also wrote "Road to India," the finale of season 14.
+18|20|L|Behind the scenes|Danny Smith's first in a while|Smith's last script before this was "Don't Be a Dickens at Christmas," more than two years earlier.
+18|20|L|Behind the scenes|Mike Henry goes to court|Mike Henry voices Brian's lawyer. A little over a month after this aired, he announced that he would stop playing Cleveland.
+18|20|L|Behind the scenes|Lawn care by Pitbull|Ignacio Serricchio is credited as Lawnmower Guy. He was the voice of Pitbull in "The Unkindest Cut."
+18|20|L|Behind the scenes|Doug makes the finale|Chris Parnell has a small part as Doug. One critic asked for the show to use Parnell more often.
+18|20|L|Behind the scenes|Two short parts|Allison Munn is credited as Suits Actress, and John Viener is credited as a TV announcer.
+18|20|L|Behind the scenes|Gary Cole gets the spotlight|Principal Shepherd is usually good for a scene or two. This time Gary Cole's character drives the main story from start to finish.
+18|20|L|Small facts|Familiar faces in the courtroom|Brian's old girlfriends, Quagmire, and Peter all turn up for the trial over Stewie's books.
 2|11|R|Books & stage|A Picture Is Worth a Thousand Words|The episode title twists the old saying about a picture's worth, fitting a story where one of Chris's paintings brings the family cash and a trip to New York.
 2|11|R|Movies|Full Metal Jacket|At a carnival shooting gallery, Stewie sings the military rifle rhyme made famous by this war film, putting a drill chant in a baby's mouth.
 2|11|R|TV|Monty Python's Flying Circus|A penny dropped from a rooftop splits a policeman open to reveal a small naked man, a gag much like Terry Gilliam's animations for this sketch series.
@@ -11297,6 +11318,7 @@ const NOTES_RAW = String.raw`
 18|9|L|Hidden details|Real footage of Connors|The clip of Jimmy Connors celebrating comes from his match against Paul Haarhuis at the 1991 US Open.
 18|9|L|Hidden details|Ice cream sample goof|When Stewie takes a second chocolate sample at the parlor, the scooped spot takes a few frames to show in the tub.
 18|9|L|Hidden details|Seamus appears from nowhere|Seamus and Woody suddenly sit at a table that was empty moments earlier as Stewie approaches the fountain.
+18|9|L|Behind the scenes|One writer, two trips|Travis Bowe also wrote the season's first episode, "Yacht Rocky," so he took the Griffins to a sinking ship and then to every mall around.
 19|14|R|Movies|Inception|Peter wonders how a Muppet tune got stuck in his head, then recalls it playing as his van fell off a bridge.
 19|14|R|Brands & games|Netflix|Mort keeps using a password from his late wife's uncle, and Chris says their crime story became a so-so documentary there.
 19|14|L|Small facts|Stewie takes a bat to the car|Discovering that his bride slept with Brian, Stewie attacks Brian's car with a baseball bat and then breaks down in tears.
@@ -11305,6 +11327,18 @@ const NOTES_RAW = String.raw`
 19|14|L|Small facts|Brothers from Sweden|Peter coaches Chris to say they are Swedish brothers with the same mom and different dads.
 19|14|L|Small facts|Visiting Chris in prison|Peter gets into the jail by killing guards and taking their uniforms so father and son can keep eating breakfast together.
 19|14|L|Small facts|Mort's wedding vows|The vows trade romance for complaints and habits, including plastic furniture covers and a disregard for stop signs.
+19|14|R|Brands & games|Alpha-Bits|Peter's bowl of this letter-shaped cereal spells out an order to murder his family.
+19|14|L|Callbacks across seasons|Stewie has been a husband before|In "Chick Cancer," Stewie married his fellow child star Olivia. That marriage did not end well, either.
+19|14|L|Callbacks across seasons|Mort's first wife|Mort had been a widower since "And Then There Were Fewer," in which Muriel was killed at a dinner party.
+19|14|L|Small facts|A bargain wedding|Mort chose the place because somebody's bar mitzvah was canceled and he could get a deal.
+19|14|L|Small facts|Stewie cleans the cars|Working at the rental counter is not all car keys. Stewie also has to scrub vomit out of the seats by himself.
+19|14|L|Small facts|It opens with a song|Peter and the guys start things off by singing the "Muppet Show" theme together.
+19|14|L|Behind the scenes|Pushed back a week|Fox's early announcement had this one airing on March 7, 2021. "PeTerminator" was shown that night instead.
+19|14|L|Behind the scenes|The new Mrs. Goldman|Courtenay Taylor voices Rachel, Mort's bride.
+19|14|L|Behind the scenes|Mindy Sterling checks in|Mindy Sterling, who played Frau Farbissina in the "Austin Powers" movies, voices a businesswoman.
+19|14|L|Behind the scenes|Hotel staff and one squirrel|Rachael MacFarlane plays a front desk clerk, Charlet Chung plays a waitress, and executive producer Mark Hentemann plays a squirrel.
+19|14|L|Behind the scenes|One critic preferred the start|Marcus Gibson of Bubbleblabber gave this 6 out of 10. He enjoyed the Muppet singalong and thought the rest was average.
+19|14|L|Behind the scenes|Doug is on the cast list|Chris Parnell is credited as Doug, Stewie's daycare rival.
 9|6|R|People|Christopher Hitchens|Brian is booked to discuss church and state with him on the talk show, but he cannot attend and other panelists fill in.
 9|6|R|People|Renee Zellweger|Brian spots the actress at the front of a restaurant and berates Stewie for not getting them a table up there.
 9|6|L|Small facts|A very bad finish on air|Trying to win back Bill Maher's respect, Brian panics and wets himself, and Maher chases him off the set with a newspaper.
@@ -11732,6 +11766,11 @@ const NOTES_RAW = String.raw`
 18|16|L|Small facts|A movie about a hockey dog|After a failed table read, Brian, Stewie, and Chris make a film about a hockey-playing dog, and audiences revolt at a racist remark it makes.
 18|16|L|Small facts|Super HR|Lois kisses Peter and ends up before HR, then the HR woman is hauled before Super HR for touching Peter's hand.
 18|16|L|Small facts|Peter gives up working from home|When Lois turns the whole house into an office, Peter takes the hint and asks his boss to let him come back.
+18|16|L|Behind the scenes|Good timing for working from home|Peter's story about working at home reached the air on April 19, 2020, when a great many viewers were doing the same.
+18|16|L|Behind the scenes|Back after five weeks|The show had been off since "Baby Stewie" on March 15, 2020.
+18|16|L|Behind the scenes|Daniel Peck's second script|Peck's first was "Bookie of the Year" in season 15. His third, "Must Love Dogs," came in season 20.
+18|16|L|Behind the scenes|Emma Stone has a MacFarlane voice|Rachael MacFarlane, Seth's sister, is credited as the movie star.
+18|16|L|Behind the scenes|Small parts, busy actors|Khary Payton, Martha MacIsaac, and Issac Ryan Brown are all in the guest cast.
 3|4|R|Books & stage|Paul Revere's Ride|The episode's title plays on Longfellow's poem about the patriot's ride, where lantern signals were to warn whether the British were coming by land or by sea.
 3|4|R|TV|King of the Hill|After losing their bar, Peter and the guys stand by a fence drinking beer and saying little beyond agreement, just like the men on this animated sitcom.
 3|4|R|History & news|First Navy Jack|Cleveland enters the British pub quoting the motto from this striped flag with a rattlesnake, as the guys try to take back their bar.
@@ -11969,6 +12008,8 @@ const NOTES_RAW = String.raw`
 19|9|L|Hidden details|Cindy Lou Stewie|When Lois is caught taking the tree, Stewie appears dressed as Cindy Lou Who, one of several nods to the 1966 Grinch special.
 19|9|L|Small facts|The wrong man blamed|While Lois lies in the hospital, a Muslim neighbor is blamed for the theft she committed and is deported.
 19|9|L|Small facts|Neighbors mishear Lois|As Lois storms off, neighbors rush up one after another, each mishearing her plan, until Peter says the exchange has turned into deaf jokes.
+19|9|L|Callbacks across seasons|The Grinch had a title before he had a plot|Season 15's Christmas episode is called "How the Griffin Stole Christmas." This is the one that follows the Grinch's actual plot.
+19|9|L|Behind the scenes|One of the season's three biggest|About 1.84 million people watched. Only the season opener and "Fecal Matters" drew more in season 19.
 24|11|R|Movies|Toy Story|Stewie's party costume is Woody the cowboy, and its elevated boots are what first make him tall.
 24|11|R|History & news|Slender Man|Chris mistakes the stretched-out Stewie for this internet horror figure and reacts in a way that nods to a violent 2014 crime linked to it.
 24|11|R|Sports|NFL blue tent|The episode works in the pop-up medical tent used on football sidelines to examine injured players out of public view.
@@ -13672,6 +13713,11 @@ const NOTES_RAW = String.raw`
 18|12|L|Small facts|Peter has a point|Even while saying he is sorry for the lying, Peter gets in a complaint that Lois treats him like one of the children.
 18|12|R|People|Patrick Warburton|Joe's boast about being on Seinfeld is really about this actor, who voices him and was a familiar face on that sitcom.
 18|12|R|People|Mila Kunis|Meg's sudden interest in where to stream two comedies makes sense once you know that this actress stars in both and voices Meg.
+18|12|R|Brands & games|UPS|Peter brags about his secret credit card to this company's driver, who lets it slip to Lois.
+18|12|R|TV|Lassie|Brian breaks the news about the trapped men the way this famous dog would.
+18|12|L|Small facts|Not that kind of reunion|Lois and Peter run to each other as if this were a romance. She punches him.
+18|12|L|Small facts|Stewie does the crying|Brian never has to break his promise to Lois's face. He tells Stewie, and Stewie wails like a normal baby until she gets the message.
+18|12|L|Behind the scenes|Good, but only one story|SpoilerTV's review liked the episode and noted that it has no real second plot to go with the tunnel.
 18|18|L|Small facts|Chris profits from grief|Losing a sister makes Chris the most popular kid at school. When Meg calls to say she is alive, he would rather keep the fame.
 18|18|L|Small facts|Shipped out of town|Instead of bringing Meg home, Chris pushes her into a moving van. Its driver ties her up in a warehouse.
 18|18|L|Small facts|Meg's slippery escape|Tied up on a warehouse floor, Meg knocks her head on the concrete until there is enough blood to slide free.
@@ -13682,6 +13728,12 @@ const NOTES_RAW = String.raw`
 19|5|R|Places|Slovenia|One of the show's fake 2019 forecasts, all wildly wrong, has Melania Trump being deported here.
 19|5|L|Small facts|Brian keeps crossing the family|Brian's repeated deaths are mob movie punishments, each one earned by annoying a different Griffin.
 19|5|L|Small facts|Joe sees his chance|Joe worries about the real Mafia noticing Peter's gang, then decides that the attention could help him bring the mob down.
+19|5|L|Behind the scenes|Rick Dees drops by|The radio host behind the novelty hit "Disco Duck" is in the cast. His part is listed as Peter as Rick Dees.
+19|5|R|People|Gordon Ramsay|Liam McIntyre voices the famously angry chef in this mob story.
+19|5|L|Contradictions and retcons|Peter did not care for The Godfather|Peter confessed in "The Griffin Family History" that he does not like the movie. He seems happy enough to live in it here.
+19|5|L|Hidden details|More dons with silly names|The voice credits list a Don Amnesia, played by John Colella, and a Don De-Don-Don, played by show writer Damien Fahey.
+19|5|L|Small facts|Dressed for the job|Peter's idea of a crime boss includes a white suit, a cat, and Italian greetings for everybody he meets.
+19|5|L|Behind the scenes|The fake Italian won over a critic|Jesse Bereta of Bubbleblabber gave this 6.5 out of 10. He thought the captioned Italian scenes had the best jokes.
 19|12|L|Small facts|Junk with a story|Peter and Chris stock their first memorabilia show with a pile of secondhand sports gear.
 19|12|L|Small facts|Chris thinks bigger|It is Chris who decides that fake sports souvenirs are not enough, which is how a phony pilot's cap gets onto their table.
 19|12|L|Small facts|Peter offers to run the errand|Desperate to keep the fake cap away from its supposed owner, Peter volunteers to get it signed himself. Quagmire insists on going.
@@ -13875,6 +13927,13 @@ const NOTES_RAW = String.raw`
 19|18|L|Small facts|Meg strikes first|Before Peter exposes her, Meg calls him a fraud for hanging around campus. He answers by telling everyone about her application.
 19|18|L|Small facts|Brian hires the enemy|The trainer who works out best for Brian is Doug, the neighbor boy whom Stewie considers his rival.
 19|18|L|Small facts|Brian gives up on fitness|Brian does not look for a third trainer. Seeing Stewie so let down makes him drop exercise for good.
+19|18|R|TV|Sesame Street|Meg's college application includes a fake letter of recommendation from Big Bird.
+19|18|L|Callbacks across seasons|Meg has seen Brown before|Meg visited this same university in "The Story on Page One," back in season 2.
+19|18|L|Behind the scenes|A rock singer in class|Patrick Stump, the lead singer of Fall Out Boy, voices a student.
+19|18|L|Behind the scenes|Two more names in the cast|Megan Hilty is credited as Grace, and Stephanie Beatriz is credited as Lola.
+19|18|L|Behind the scenes|The season's smallest audience|About 1.14 million people watched, the lowest number of season 19.
+19|18|L|Behind the scenes|The dog and baby scenes come out ahead|Marcus Gibson of Bubbleblabber gave this 5 out of 10. He liked Brian and Stewie's workouts better than Meg's troubles.
+19|18|L|Behind the scenes|Another critic's favorite moment|Jonathon Wilson of Ready Steady Cut thought the funniest part was Doug being stuck at the top of a staircase.
 16|20|L|Small facts|Peter gripes about the wait|Peter grumbles that the elevator is taking forever. That complaint is what gets God to admit where they are and what is being decided.
 16|20|L|Hidden details|A knowing word for Stewie|Peter's farewell to Stewie hints that he has noticed more about his son than he usually lets on.
 16|20|L|Small facts|God waits until everyone is home|On the night his extra day runs out, Peter first gets the family safely back to the house. Only then does God come to join him.
@@ -14005,9 +14064,20 @@ const NOTES_RAW = String.raw`
 18|6|L|Contradictions and retcons|Two stories of the last days before the wedding|In "Take a Letter," Peter writes to an old girlfriend about his doubts a week before the wedding. Here there is no week to wait, because he and Lois elope.
 19|2|L|Small facts|Chris is good to the bear|The camera inside Rupert first shows Stewie that the bear is getting along fine with Chris, which only makes him feel worse.
 19|2|L|Small facts|A good day starts it all|Stewie comes home from daycare in such high spirits that he decides to make Rupert a collage. That is how he learns about the bear's past.
+19|2|R|Books & stage|Becoming|Stewie tries to read this Michelle Obama memoir in bed, but he cannot stop thinking about Rupert and Chris.
+19|2|R|Movies|Annabelle|The haunted doll from this horror movie is up in the attic when Stewie goes looking for old photos.
+19|2|L|Small facts|Anton the other bear|Stewie brings home a teddy bear named Anton to make Rupert jealous. It only makes Stewie feel worse.
+19|2|L|Small facts|The Busy Bee award|This daycare honor is behind Stewie's good mood at the start of the story. Losing Rupert ruins his winning streak.
+19|2|L|Small facts|Stops on the grand tour|Stewie's trip to find himself includes Bali, Venice, and a retreat in India.
+19|2|L|Behind the scenes|Janetti sticks with Stewie|Gary Janetti's previous script was "Send in Stewie, Please," another episode that spends nearly all of its time with Stewie.
+19|2|L|Behind the scenes|Rupert's rivals and a guru|Rachael MacFarlane is credited as Peaches, Kevin Michael Richardson as a bear, and Sunkrish Bala as a guru.
+19|2|L|Behind the scenes|Three real acts|Jesse Bereta of Bubbleblabber gave this 7 out of 10 and liked that it tells one complete story with very few cutaways.
 19|17|L|Callbacks across seasons|Same ballad, sadder use|"Right Here Waiting" announces Richard Marx here. Two seasons earlier, the same song played over the farewell clips of Mayor West in "Adam West High."
 19|17|L|Small facts|Peter and Lois blow every cover|When Peter and Lois give up the act, they also tell their new friends that the other young couple is really a pair of teenagers.
 19|17|L|Small facts|How they found the apartment|Peter and Lois do not go looking for a new home. They notice the empty unit while admiring the place that belongs to their new friends.
+19|17|L|Behind the scenes|The writer keeps moving Meg around|Emily Towers wrote "Better Off Meg" a season earlier. There, Meg left her family for a new life. Here, her parents leave her.
+19|17|L|Behind the scenes|New friends, familiar voices|Rachael MacFarlane plays Kate, show writer Damien Fahey plays Matt, and Liam McIntyre plays Isaac.
+19|17|L|Behind the scenes|Stewie's teacher and classmate|Laura Bell Bundy voices Miss Laura, and Issac Ryan Brown voices a child named Cobain.
 19|19|L|Small facts|An apology too late|Brian means to tell Meg that he is sorry for making a scene, but by morning Pouncy has already led her away.
 19|19|L|Small facts|No one listens to Brian|Brian learns that the cat can talk and has plans for Meg, but he cannot get anybody in the house to hear him out.
 19|19|L|Small facts|Too far gone to save|Quagmire takes the sweater in Meg's place because he figures that the cats already have him anyway.
@@ -14644,6 +14714,12 @@ const NOTES_RAW = String.raw`
 16|12|L|Small facts|Tea and a long story|Dr. Pritchfield tells his life story after offering Stewie tea. Stewie finds it too long and cuts him off.
 18|5|L|Small facts|Why Quagmire wanted a cafe|Quagmire tells Brian that he was tired of being famous only for his sex life and hoped to do something good for the town.
 18|5|L|Small facts|Animals are allowed again|The health board finally drops its ban, so Brian's troubles at the bar were only temporary.
+18|5|L|Behind the scenes|The writer runs the camp|Steve Callaghan wrote the script and also voices a counselor. John Viener, another of the show's writers, plays one too.
+18|5|L|Behind the scenes|Meg's new father|Robert Wu voices the dad of the anime family that takes Meg in.
+18|5|L|Callbacks across seasons|The feud had just heated up|Three episodes earlier, in "Bri-Da," Brian was involved with Quagmire's parent Ida again. That did not make the two neighbors any friendlier.
+18|5|R|Brands & games|Google|Lois learns about the Christian camp from an ad that this company aimed right at her.
+18|5|R|TV|Minnie Mouse|Quagmire wears an oversized sweater with this Disney character on it once he has a house full of cats.
+18|5|L|Behind the scenes|As average as they come|Jesse Bereta of Bubbleblabber gave this 6.5 out of 10. He was happy to see a story that truly wraps up.
 19|4|R|People|Donald Trump|Tom Brady's hat supporting this president kills the mood when Peter and Lois visit his shower.
 19|4|L|Small facts|The other party is a hit|Principal Shepherd comes back to find the Griffins' house empty and hosts his fellow principals there. It goes far better than Meg's party.
 19|4|L|Small facts|A fan theory to the rescue|Joe's escape plan for Peter and Lois comes from a devoted fan's theory about how the cutaways work.
@@ -14651,6 +14727,7 @@ const NOTES_RAW = String.raw`
 19|4|L|Small facts|The wish goes wrong|Peter and Lois wish to be with their children again. Instead of going home, they find the family stuck with them at Tom Brady's locker.
 19|4|L|Small facts|The bees get the last word|The dream is over, but Lois's day is not. She goes to put litter in a beach trash can, and bees swarm her.
 19|4|L|Small facts|Peter takes the gun|At Charlton Heston's funeral, Peter pries a gun out of the late actor's hands.
+19|4|L|Behind the scenes|Voices from other gags|Liam McIntyre is credited as an Australian man, and John Viener is credited as the "Big Brother" narrator.
 20|1|L|Small facts|Why Lois keeps faking|Lois's sight returns overnight, but she stays quiet because her new brand depends on her being blind.
 20|1|L|Small facts|Meg's idea for a sad Lois|The first video is Meg's suggestion. She wants her mother to talk about her feelings and cheer up.
 20|1|L|Small facts|An offer about some shoes|Doug's father ignores him to go and see his mistress. Chris and Brian each volunteer to use the man's shoes as a toilet.
