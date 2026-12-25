@@ -740,69 +740,53 @@ bonnie|donna-tubbs-brown|friends|They stay home with Lois and get silly while th
 donna-tubbs-brown|quagmire|friends|They go jogging together once a week, and it is on the calendar.|21x3
 donna-tubbs-brown|joe|knows|A couples counselor swapped everybody around, and they ended up paired together.|13x18
 bonnie|quagmire|knows|A couples counselor made them partners for part of a very bad trip.|13x18
-cleveland|lois|friends|A couples counselor traded the partners around and put the two of them together.|13x18
+cleveland|lois|knows|A couples counselor traded the partners around and put the two of them together.|13x18
 cleveland|jerome|friends|Jerome bought him a beer after the other guys left him with the check.|14x19
-cleveland|mort|friends|They both started to pack when an angry mob came down the street.|24x2
-bruce|cleveland|friends|They both saw the angry mob and started to pack.|24x2
-bruce|mort|friends|They agreed that a street full of angry people was a good reason to leave.|24x2
 jerome|mort|knows|Mort signed him up to help the pharmacy's softball team beat the Clam.|11x19
 jerome|vinny|enemies|Vinny said something to him that was so rude that even the DVD bleeps it.|12x6
 hartman|ida-davis|knows|He performed her surgery, which is not one of his usual three or four specialties.|8x18
 hartman|susie-swanson|knows|He delivered her, because he does every job in that hospital.|7x7
 hartman|cleveland-jr|knows|Somebody tried to rob him, and Cleveland Jr. was the one who fired the shot.|16x4
-hartman|tom-tucker|enemies|They were on the same jury until he put Tom in his place.|11x16
+hartman|tom-tucker|knows|Tom was holding up their jury's decision until he put Tom in his place.|11x16
 hartman|james-woods|enemies|Woods mixed up the bones of his office skeleton, and his anatomy has not been the same since.|9x1
 hartman|mayor-west|knows|One strange checkup made him wonder about the mayor.|11x16
 hartman|carter|knows|They sound exactly the same, and it took Peter to point it out to them.|6x3
 hartman|stewie|knows|He read Stewie's chart wrong and told him that he would always be short.|14x2
-hartman|chris|knows|He delivered at least one of the Griffin children, and he did not do it well.|24x13
+hartman|chris|knows|He stopped by while Chris was recovering in the hospital, hoping that his heart was available.|19x2
 hartman|bruce|knows|He was there when Bruce's baby was born, and he was hurt that nobody brought him a gift.|22x1
 joyce-kinney|tricia-takanawa|work|Tricia promoted a book about throwing things out on Joyce's talk show.|17x18
 neil-goldman|tom-tucker|work|Neil was an intern at the station and got his kiss with Meg on the news.|3x8
 neil-goldman|jake-tucker|knows|Meg brought Jake along to make him jealous, and Jake came for the presents.|4x8
 neil-goldman|ruth-cochamer|knows|A moody reboot has them working out who killed Meg.|18x4
 jasper|mayor-west|enemies|West banned gay marriage just as he was planning his own wedding.|4x25
-al-harrington|carol-west|knows|She was briefly sweet on the mayor of the town where he sells his inflatable tube men.|11x12
-connie-damico|neil-goldman|knows|They are classmates, and they showed up in the same episode.|2x14
-mort|seamus|friends|They sat ringside to watch Lois box, and later lost the same pie contest.|9x5
-bruce|carl|knows|They served on the jury for the mayor's murder trial.|11x16
 brian|bruce|enemies|He and Stewie went to war with Bruce over sales at the flea market.|22x3
 bruce|stewie|friends|Bruce and his friends liked him so much on vacation that they took him up a volcano.|23x13
 jeffrey|stewie|friends|He spent a whole vacation with Jeffrey and Bruce and was invited on their hike.|23x13
-bruce|quagmire|knows|Bruce called for a break in the jury room, and he used it to yell at Brian.|11x16
 bruce|lois|friends|She did not think that he was right for Meg until she had dinner with his parents.|19x6
-mayor-west|quagmire|enemies|He ran for the late mayor's job only to spoil it for Brian.|17x20
+mayor-west|quagmire|knows|He ran for the late mayor's job only to spoil it for Brian.|17x20
 mayor-west|principal-shepherd|knows|The school that Shepherd runs is named for him.|17x20
 james-woods|mayor-west|knows|The town took Woods's name off the high school and gave it to the late mayor.|17x20
 james-woods|principal-shepherd|knows|Shepherd ran the school that was named after him for years.|18x20
 mayor-west|seamus|knows|He took the late mayor's place in the opening song.|18x1
 mayor-west|deirdre-jackson|knows|She crashed the party that he threw for Lois, looking for a fight.|9x5
 mayor-west|stewie|enemies|He and Brian chased the mayor to Russia, because the mayor was a sleeper agent.|8x3
-mayor-west|kent-lastname|knows|Meg was thinking about Kent when she stepped in front of the mayor's car.|11x7
 mayor-west|cleveland|knows|He was the mayor's therapist for one session, and he did not enjoy what he learned.|13x13
-wild-west|joe|friends|He roped Joe and the guys out of the water after a scooter trip went wrong.|21x10
+wild-west|joe|friends|He came to the rescue when a scooter trip with the guys went wrong.|21x10
 wild-west|cleveland|friends|He toughened up Cleveland and the others at his ranch, and then a bear came.|20x19
 wild-west|meg|knows|His campaign ad describes her as though she were a pickup truck.|19x7
 wild-west|bruce|knows|Bruce got a little faint watching him coil up a garden hose.|19x7
 old-west|joe|knows|He listens to Joe's podcast, and he has the same trouble with the discount code.|21x12
 fouad|brian|knows|Brian heard him laughing off screen and was surprised that he still lived in town.|21x10
-fouad|doug|knows|Somebody has to explain Doug's puns, and nobody enjoys it more than he does.|21x10
-brian|consuela|enemies|He ran into her car and suddenly needed a lot of money.|16x15
+fouad|doug|knows|He could be heard off screen, reacting to Doug's wordplay.|21x10
+brian|consuela|knows|He ran into her car and suddenly needed a lot of money.|16x15
 herbert|meg|knows|She offered him a free concert ticket, and even he said no.|23x15
-buzz-killington|herbert|knows|They work the same comedy nights in Quahog.|23x4
 jillian|james-woods|enemies|Her husband was murdered at his dinner party.|9x1
-derek-wilcox|muriel-goldman|knows|They were both killed on the same night in the same mansion.|9x1
-muriel-goldman|priscilla|knows|Neither one of them made it home from the mansion.|9x1
-muriel-goldman|angela|knows|They stood among the glowing ghosts together on the night of the camping trip.|17x15
 muriel-goldman|peter|knows|She shows up in his imagination to say that they could have had a fling.|20x13
 stacy-tucker|thelma|knows|Thelma started to date Tom after Stacy's marriage to him was over.|5x2
 jake-tucker|thelma|knows|She dated his father for a while, after his parents had split up.|5x2
 jake-tucker|peter|knows|His father dated Peter's mother, so for a while they had a dad in common.|5x2
 greased-up-deaf-guy|donna-tubbs-brown|knows|She has talked about him, but she gets his name a little wrong.|9x8
-nigel-pinchley|paddy-tanniger|knows|They share a cruise ship, and nobody on board is alive.|18x17
 nigel-pinchley|peter|enemies|He burned down his own bar, and Peter went to jail for it.|3x4
-phineas-and-barnaby|vern-and-johnny|knows|Stewie dreams of them on a bench for characters who have been let go.|14x15
-holden-caulfield|pawtucket-pat|enemies|He joined the crowd that was fighting over Pat's statue.|19x8
 griffin-peterson|seamus|knows|A man who looks just like Seamus sailed with him to found Quahog.|7x16
 boston-stewie|meg|work|She filmed him sitting on food, and people paid to see it.|22x6
 boston-stewie|chris|work|He and Meg made money from videos of him online.|22x6
@@ -810,9 +794,8 @@ mort|meg|friends|He threw a smoke bomb to help her and Lois get away through his
 mort|lois|friends|He helped her hide by sending her to the returns department, which is an empty field.|22x7
 mort|stewie|knows|He got lost in Stewie's time machine and had to be brought home from 1939.|7x3
 mort|brian|enemies|He and Stewie went after the $10,000 reward on Mort's head.|16x19
-seamus|santos-and-pasquel|work|He told their boss, Peter, where the good fishing was, and it was in a hurricane.|4x12
 tom-tucker|stewie|knows|Tom used the baby's bad behavior against Peter to get him fired.|4x28
-tom-tucker|seamus|knows|They shared a jury room, and later dressed up in a line of swapped neighbors.|11x16
+tom-tucker|seamus|knows|They sang an Alanis Morissette song together to win Lois over.|18x6
 joe|principal-shepherd|knows|He rode along on a tour that Shepherd gave with a pedal bus and a headset.|21x12
 joe|brian|friends|He got Brian a job finding drugs for the police, and then he had to deal with the results.|3x1
 connie-damico|joe|enemies|He worked out that her murder was a trick and that Lois was innocent.|18x10
@@ -826,7 +809,7 @@ chris|angela|work|She liked his work at the brewery so much that she fired his f
 angela|mort|knows|Peter secretly paid him to take his place with her.|8x14
 angela|carter|work|He bought the brewery, which made him her boss.|15x8
 quagmire|stewie|friends|Stewie hid in his suitcase and ended up in Paris, and they got along very well.|21x7
-quagmire|meg|knows|She adopted a cat army, and he gave up his freedom to save her.|19x19
+quagmire|meg|knows|She was turning into a cat lady, and he gave himself up to the cats to save her.|19x19
 cleveland|stewie|friends|They have talked about fashion together, so he must understand every word.|17x12
 joe|stewie|friends|He and Cleveland chatted with him about clothes as if it were perfectly normal.|17x12
 barbara|chris|family|She is his grandmother, and she asks Lois whether he has diabetes.|21x15
@@ -835,7 +818,7 @@ carter|stewie|family|He is Stewie's grandfather, and Stewie was slow to work tha
 francis|meg|family|He raised her father, and he died at her birthday party.|5x10
 carol-west|patrick-pewterschmidt|family|They are brother and sister, and Lois is the third.|4x17
 carol-west|stewie|family|She is his aunt, and she keeps getting married.|9x15
-marguerite-pewterschmidt|stewie|family|She was his great aunt, and she left the family a mansion.|2x1
+marguerite-pewterschmidt|stewie|family|She was his mother's great-aunt, and she left the family a mansion.|2x1
 `;
 // Episodes each character appears in, mostly from the wiki's cast lists. * means nearly every episode.
 // Plain mentions and scenes only on the DVD are left out, and the lists have gaps.
