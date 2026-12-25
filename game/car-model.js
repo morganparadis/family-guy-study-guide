@@ -334,7 +334,7 @@ export const buildCarModel = (ctx, spec, design = {}) => {
     if (brake !== brakeOn) { brakeOn = brake; M.tail.emissiveIntensity = brake ? 1.15 : 0.12; M.tail.color.set(brake ? '#ff1e1e' : '#a80f16'); }
     if (back !== backOn) { backOn = back; M.back.emissiveIntensity = back ? 2.2 : 0; }
   };
-  lights(false, false);
+  lights(false, false); group.userData.long = LEN * 2;
   // Free everything this car made. Materials borrowed from look.mat are shared and stay.
   const dispose = () => { if (group.parent) group.parent.remove(group); for (const o of trash) o.dispose(); trash.length = 0; };
   return { group, body, wheels, turner, spinner, lights, roofY, length: LEN * 2, height: D.tall || (C ? roofY : D.belt + 1.0), cam: D.cam, dispose };

@@ -1,4 +1,4 @@
-// The working parts behind feel.js: exhaust flames, the sound of the boost, and dents in the player's car.
+// The working parts behind feel.js: exhaust flames, speed streaks, and the sound of the boost.
 
 // Two flames behind the car: one mesh, one draw call, and not drawn at all when the boost is off.
 export const makeFlames = ({ THREE }, group) => {
@@ -40,21 +40,4 @@ export const makeSwell = car => {
   // the air of a car going by
   const whoosh = () => { try { const a = audio(); if (!a) return; const ac = a.context, t = ac.currentTime; if (t - lastWhoosh < .3) return; lastWhoosh = t; const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = buffer(ac); f.type = 'bandpass'; f.Q.value = 1.1; f.frequency.setValueAtTime(1500, t); f.frequency.exponentialRampToValueAtTime(320, t + .32); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.26, t + .06); g.gain.exponentialRampToValueAtTime(.001, t + .36); s.connect(f).connect(g).connect(a.master); s.start(t); s.stop(t + .4); } catch { /* no sound */ } };
   return { start, stop, whoosh, update() { if (live && !car.audio?.on) stop(); } };
-};
-
-// Dents: the points of the car's own shape near a hit are pushed in and creased. The first shape is kept, so putting it right is exact.
-export const makeDents = car => {
-  let model = null, kept = new Map(), damage = 0, last = -1e9, turns = 0; const REACH = .95, DEEP = .24;
-  const watch = () => { if (car.model !== model) { model = car.model; kept = new Map(); damage = 0; car.group.userData.half = (model.length || 4.84) / 2; } }; // another car, or new paint: a fresh shape
-  const add = (e, state) => { watch(); const now = performance.now(); if (now - last < 280) return; last = now; const k = Math.min(1, e.power / 20); damage = Math.min(1, damage + .1 + k * .3);
-    const s = Math.sin(state.heading), c = Math.cos(state.heading), dx = e.x - state.x, dz = e.z - state.z, hx = dx * c - dz * s, hz = dx * s + dz * c, nx = e.nx * c - e.nz * s, nz = e.nx * s + e.nz * c, deep = .06 + .16 * k, seed = ++turns * 1.7;
-    for (const mesh of model.body.children) { const P = mesh.geometry?.attributes.position, N = mesh.geometry?.attributes.normal; if (!P || !N || P.isInterleavedBufferAttribute) continue; const p = P.array, n = N.array, o = kept.get(mesh)?.p; let touched = false;
-      for (let i = 0; i < p.length; i += 3) { const x = p[i], y = p[i + 1], z = p[i + 2], ax = x - hx, az = z - hz, ay = (y - .62) * .55, d2 = ax * ax + az * az + ay * ay; if (d2 > REACH * REACH) continue;
-        if (!touched) { touched = true; if (!o) kept.set(mesh, { p: p.slice(), n: n.slice() }); }
-        const f = 1 - Math.sqrt(d2) / REACH, w = f * f * (3 - 2 * f), a = Math.sin(x * 9 + y * 13 + seed), b = Math.sin(z * 11 - y * 9 + seed * 2), q = kept.get(mesh).p, go = deep * w * (1 + .35 * a);
-        p[i] = q[i] + Math.max(-DEEP, Math.min(DEEP, x + nx * go + b * w * .03 - q[i])); p[i + 1] = q[i + 1] + Math.max(-DEEP, Math.min(DEEP, y - w * deep * .3 + a * w * .025 - q[i + 1])); p[i + 2] = q[i + 2] + Math.max(-DEEP, Math.min(DEEP, z + nz * go + a * w * .03 - q[i + 2]));
-        const mx = n[i] + b * w * .7, my = n[i + 1] + a * w * .7, mz = n[i + 2] + a * b * w * .7, l = Math.hypot(mx, my, mz) || 1; n[i] = mx / l; n[i + 1] = my / l; n[i + 2] = mz / l; }
-      if (touched) P.needsUpdate = N.needsUpdate = true; } };
-  const heal = () => { damage = 0; for (const [mesh, q] of kept) { const g = mesh.geometry; g.attributes.position.array.set(q.p); g.attributes.normal.array.set(q.n); g.attributes.position.needsUpdate = g.attributes.normal.needsUpdate = true; } kept.clear(); };
-  watch(); return { add, heal, watch, get damage() { return damage; } };
 };
