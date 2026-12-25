@@ -829,6 +829,7 @@ const GUESTS_RAW = String.raw`
 24|0b|Lainey Wilson|Street performer|role|Her song opens the story.
 24|5|Alfred Molina|Dr. Snelling|role|
 24|6|Chris Diamantopoulos|Sauron|role|
+24|6|Allison Munn|Nurse|role|She is in a sketch on Quagmire's variety show.
 24|9|Melissa Fumero|Carmen Perez|role|
 24|9|Alfred Molina|Carmen's father|role|
 24|9|Alanna Ubach|Carmen's mother|role|

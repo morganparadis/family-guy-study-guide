@@ -10518,7 +10518,7 @@ const NOTES_RAW = String.raw`
 24|14|L|Behind the scenes|Written by Matt McElaney|The script is by Matt McElaney, with Mike Kim directing. It carries production code RACX08.
 24|14|L|Behind the scenes|The smallest audience of season 24|About 0.62 million people watched on May 10, 2026, fewer than for any other episode that season.
 24|15|R|Brands & games|Starbucks|Chris suggests that Brian is being punished for taking other customers' mobile orders from the coffee chain.
-24|15|R|People|Jenna Ortega|Brian's community service turns out to be for bringing blankets to the actress in person.
+24|15|R|People|Jenna Ortega|Brian's community service turns out to be for bringing bed sheets to the actress in person.
 24|15|R|People|Baz Luhrmann|King Louis XVI bankrupts France with lavish parties in the film director's style.
 24|15|R|People|Maximilien Robespierre|The revolutionary drums up support with scare stories about immigrants who will not come for a few hundred years.
 24|15|R|People|Georges Danton|Danton helps to stir up fear of future immigrants in order to win people over to the revolution.
@@ -10535,7 +10535,7 @@ const NOTES_RAW = String.raw`
 24|15|R|Books & stage|V-J Day in Times Square|The famous photo of a sailor's kiss appears, with a remark that the woman had not consented.
 24|15|L|Small facts|Stewie worries about the warranty|Stewie hints at a romantic evening with Rupert on the time machine and wonders whether it voided the warranty.
 24|15|L|Small facts|Why is Brian reading history|Stewie guesses that Brian must be doing community service, since he sees no other reason for him to read a history book to them.
-24|15|L|Small facts|Peter blames a grocery robot|Peter's explanation for Brian's community service is that he assaulted a robot at the supermarket.
+24|15|L|Small facts|The grocery robot theory|One guess about Brian's community service is that he assaulted a robot at the supermarket.
 24|15|L|Hidden details|The mystery of Brian's sentence|The family offers rival theories about Brian's community service, from stolen coffee to a robot attack, before the ending explains it.
 24|15|L|Small facts|What the king finds exciting|Louis XVI says that nothing appeals to him more than a row of women doing high kicks.
 24|15|L|Small facts|Chris defends his range|Chris keeps breaking in to say that he has more to offer than one type of crude joke, though he concedes that he still enjoys them.
@@ -12959,7 +12959,7 @@ const NOTES_RAW = String.raw`
 23|8|L|Time travel and other universes|Chris's worst day saves Meg's face|Chris's humiliation had an upside that nobody noticed. It distracted Meg at the right moment, so erasing it put her in the path of a lab explosion.
 23|8|L|Time travel and other universes|Too many Chrises|Putting history right means going back again, and this time the travelers have to work around extra versions of Chris.
 23|8|L|Callbacks across seasons|Rush and Tom Sawyer meet again|This is not the first time the show has confused the novel with the band. In "High School English," Tom himself turns up to see Rush in concert.
-24|9|L|Places and things|The Quahog Havana Club|Brian and Carmen's first date is at the Quahog Havana Club. The loud band and the cigar smoke give him a migraine, and he faints.
+24|9|L|Places and things|The Quahog Havana Club|Brian and Carmen's first date is at the Quahog Havana Club. The loud band and the smoke give him a migraine, and he faints.
 24|9|L|Places and things|Dinner at Proietto's|Peter and Lois get along famously with Crystal and Clay Duffy over a double date at Proietto's.
 24|9|L|Small facts|Brian was the backup date|Carmen already had plans with somebody else. Brian gets his chance only because the man is suddenly deported.
 24|9|L|Hidden details|Brian's accent has a medical name|Brian is not doing an impression. He has foreign accent syndrome, and he avoids Carmen because he fears she will think he is making fun of her.
@@ -13053,7 +13053,7 @@ const NOTES_RAW = String.raw`
 24|13|R|Brands & games|People magazine|A celebrity couple in its pages gets Stewie thinking about a wedding of his own.
 24|13|R|History & news|NAACP Image Award|Peter and Lois win one for their tape, but only because viewers took it as a message about body positivity.
 24|13|L|Places and things|A bachelor party at The Dancing Clam|Stewie's bachelor party is held at The Dancing Clam. Brian spends it running errands while the others have fun.
-24|13|L|Small facts|Chris marries the harpist|With a ceremony all set up and nobody to use it, Chris marries Elle, who was only hired to play the harp.
+24|13|L|Small facts|Chris marries the harpist|With a ceremony all set up and a deposit to lose, Chris marries Elle, who was only hired to play the harp.
 24|13|L|Small facts|Elle's wedding ends in handcuffs|Elle has no idea how old Chris is when she marries him, and she is arrested. A later movie about it makes her the villain.
 24|13|L|Small facts|The courthouse says no|Brian finally agrees to marry Stewie to seal their friendship, but the courthouse refuses to perform the wedding.
 6|9|R|Music|Barry Manilow|Peter's trouble starts at this singer's concert, where he loses the wallet that James Woods later uses.
@@ -15510,7 +15510,7 @@ const NOTES_RAW = String.raw`
 25|0|L|Small facts|Peter drops in on Hell|Most of the Griffins sit this one out after the opening, though Peter turns up in Hell for a quick joke.
 25|0|L|Behind the scenes|Announced at Comic-Con|Showrunner Rich Appel revealed the title and the Devil's guest star at the show's San Diego Comic-Con panel in July 2026.
 25|0|L|Behind the scenes|Written by Travis Bowe|Joe Vaux directed from a script by Travis Bowe, under production code RACX16. Bowe also wrote the first Hulu Halloween special, "Peter, Peter, Pumpkin Cheater."
-25|0|L|Behind the scenes|The season starts on Hulu|Season 25 opened with this special on October 5, 2026, months ahead of the regular episodes planned for Fox in 2027.
+25|0|L|Behind the scenes|The season starts on Hulu|Season 25 opened with this special on October 5, 2026. The regular episodes are not due on Fox until February 21, 2027.
 25|0|L|Small facts|Who was driving|The people who run over Stewie and Brian are socialites from reality television.
 25|0|L|Behind the scenes|Three Halloweens in a row|This is Hulu's third straight Halloween special from the show, after "Peter, Peter, Pumpkin Cheater" in 2024 and "A Little Fright Music" in 2025.
 25|0|L|Behind the scenes|An Oscar winner in Hell|Kieran Culkin had won an Academy Award for "A Real Pain" before he took on the Devil.
@@ -15522,7 +15522,7 @@ const NOTES_RAW = String.raw`
 25|0b|R|History & news|Jesus|He tells Brian that risking his health for a good performance is a form of charity.
 25|0b|R|History & news|Santa Claus|Peter and Cleveland both want to play him at the Quahog Christmas Festival, and only one of them can.
 25|0b|L|Hidden details|A clause in the title|The title swaps Santa's last name for the legal word "clause," much like the Tim Allen movie "The Santa Clause."
-25|0b|L|Small facts|Cleveland beats Peter|Peter and Cleveland both try out for Santa, and Cleveland wins. Peter tells himself that the choice was not fair.
+25|0b|L|Small facts|Cleveland beats Peter|Peter and Cleveland both try out for Santa, and Cleveland wins. Peter tells himself that it must have been nepotism.
 25|0b|L|Small facts|Quagmire leaves the line|Quagmire wants to be Santa too, until the mall supervisor mentions background checks. He is out the door right away.
 25|0b|L|Small facts|Two men in one chimney|Peter tries to wreck Cleveland's big moment at the tree lighting, and both of them end up stuck in the chimney.
 25|0b|L|Small facts|Why Cleveland wanted the part|Cleveland tells Peter that Santa gave him hope when he was a boy, and he hoped to do the same for somebody else.
@@ -15801,4 +15801,18 @@ const NOTES_RAW = String.raw`
 16|11|L|Behind the scenes|The writer ranked the movies herself|Stewie's order for the "Fast and the Furious" movies is the real opinion of Cherry Chevapravatdumrong, who wrote the script. The other writers left it alone.
 16|11|L|Behind the scenes|Harmony for one|Seth MacFarlane recorded Brian's half of the duet first and then sang along with himself as Stewie. Nobody had written the harmony down for him.
 16|11|L|Small facts|Stewie chooses to believe|Stewie decides that the bear from the toy store is the same old Rupert, back from the great beyond.
+5|15|L|Small facts|Super Devil|A Texas newscast warns of a new threat called Super Devil. He is at least six inches taller than the regular one, he rides a flying motorcycle, and his jar of marmalade is said to lead people into adultery.
+24|6|L|Small facts|Pioneer Peter's excuse|Peter has a reason ready when he throws a Native family out of their home. They never invented guns, he says.
+24|8|L|Small facts|A ghost with a to-do list|Hamlet's dead father wants more than revenge. He also asks his son to take down some posters.
+24|8|L|Hidden details|Familiar faces in the balcony|Donna, Ollie Williams, Preston Lloyd, and Brick Baker are among the people sitting in the shaky balcony.
+24|14|L|Small facts|The band is gone|Peter's saxophone used to belong to the band at Adam West High, which no longer has one.
+24|15|L|Hidden details|Nazis with familiar faces|Stewie's Hitler argues about the Von Trapps with three of his men. They are played by Ernie the Giant Chicken, Principal Shepherd, and Seamus.
+24|15|L|Small facts|Shepherd has bad news for the king|Principal Shepherd plays the adviser who tells the French royals that they are broke.
+24|15|L|Small facts|Chris runs two countries|Chris starts the episode as King Louis XVI and ends it as President Truman. Neither country is better off for it.
+24|15|L|Small facts|Brian needs a favor|Brian finishes by asking viewers to open an email from the Quahog County Courthouse and fill out a short web form about his community service.
+24|15|L|Small facts|The missing jogging bras|Lois is asking Chris and Meg what happened to her jogging bras when Brian barges in with the Civil War.
+24|15|R|People|Abbott and Costello|General Lee's name leads to a mix-up in the style of this comedy team. The World War II lesson does it again with Stalin's.
+24|15|R|Books & stage|Our American Cousin|Lincoln is shot at this play, as he was in real life, but here it is performed for a live studio audience.
+25|0|L|Callbacks across seasons|The Devil and Peter go way back|The show had a Devil long before this one. In "A Picture Is Worth 1,000 Bucks," Peter offers him his soul, and he finds out that Peter has already sold it.
+25|0b|L|Small facts|Three carolers|Brian, Stewie, and Chris go caroling together, and Chris gets to pick the first song.
 `;

@@ -2182,7 +2182,7 @@ const CHARACTERS_RAW = String.raw`
 - He went to her cousin's wedding with a gadget around his neck to fix his voice.|24x9
 - The gadget failed, her parents started a bread fight, and that was the end of it.|24x9
 - She was selling food at the rally where Brian met her.|24x9
-- The loud band and the cigar smoke at the Havana Club gave Brian a migraine, and he fainted.|24x9
+- The loud band and the smoke at the Havana Club gave Brian a migraine, and he fainted.|24x9
 # amber-carny|Amber|Amber|Carnival worker who dumped Brian|Nicole Sullivan|21x9
 > She lives in a van, bathes at a Taco Bell, and decided that Brian was not good enough for her.
 - Brian could not work out her age and settled on either 27 or 61.|21x9
@@ -2454,6 +2454,7 @@ const CHARACTERS_RAW = String.raw`
 - The letters stand for Bruce Jeffrey, in honor of Bruce's late husband.|25x0b
 - Mike Henry, who also plays Bruce, is his voice.|25x0b
 - He is due to be a main character in the spinoff Stewie, planned for 2027.|25x0b
+- In the spinoff, he is one of the classmates at Stewie's new preschool, and he loves to gossip.|25x0b
 - His arrival gives Liza a little company. She was born three seasons earlier, while Jeffrey was still alive.|22x1,25x0b
 - He has a stepfather named Dennis, since Bruce had married again by that Christmas.|25x0b
 # the-devil|The Devil|The Devil|Tired boss of Hell|Kieran Culkin|25x0

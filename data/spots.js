@@ -927,7 +927,7 @@ const SPOTS_RAW = String.raw`
 # havana-club|Quahog Havana Club|Fun|Quahog, address unknown|24x9
 > A live band, a lot of cigar smoke, and one dog who cannot dance.
 - Brian takes Carmen here on their first date.|24x9
-- The loud band and the cigar smoke give Brian a migraine, and he ends up passed out on the floor.|24x9
+- The loud band and the smoke give Brian a migraine, and he ends up passed out on the floor.|24x9
 - He wakes up from the faint with a Cuban accent, which is a real condition called foreign accent syndrome.|24x9
 - Brian was the backup plan. The man Carmen meant to go out with had been deported.|24x9
 = 24x9|The Quahog Havana Club

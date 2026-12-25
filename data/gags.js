@@ -997,7 +997,7 @@ const GAGS_RAW = String.raw`
 21x8|Peter has a robot dad play catch with Chris for him
 21x16|A failed crosswalk test reveals that Chris is a robot
 22x9|UPS hires Kevin James as its last human worker
-24x15|Peter is said to have attacked a grocery robot
+24x15|Brian is rumored to have attacked a grocery robot
 # The Emmys|theme|Peter wants the big trophy badly, and the show never stops complaining about it.
 3x17|The song "You've Got a Lot to See" wins the show a real Emmy
 4x14|A wardrobe mishap on the live awards show brings down the FCC

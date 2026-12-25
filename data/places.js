@@ -834,7 +834,7 @@ const PLACES = [
       '22x2|The aisle Peter avoids',
       '23x9|Stop N Shop will not admit Brian',
       '23x9|Stewie runs for ripe mangoes',
-      '24x15|Peter blames a grocery robot'
+      '24x15|The grocery robot theory'
     ] } ] },
   { slug: 'mall', name: 'The Quahog Mall', say: 'Santa works here every winter. Meg is not always welcome.', eps: ['4x1|Mel Gibson\'s priests chase through the mall and smash a piano', '4x4|Meg gets a makeover in a giveaway hosted by Tricia Takanawa', '13x6|Peter and Lois run into Jesus here right before Christmas', '14x11|The Griffins come to return a metal detector and find tryouts for a peanut butter ad', '19x11|Brian meets Holly, who works at the shoe store'], videos: [
     ['rNXI8pThfZY', 'Stewie meeting the mall Santa', '18x9'],

@@ -910,7 +910,7 @@ const CUTAWAYS_RAW = String.raw`
 6|7|The Flintstones see a marriage counselor|Peter Griffin|Peter fears Michael Milano might turn out as rotten a husband as Fred Flintstone.|The Flintstones|wilma bedrock therapy couple cartoon
 6|7|Jodie Foster, bad man|Peter Griffin|Peter suspects Michael Milano of being a bad man and names Jodie Foster as another.|Jodie Foster|actress boyfriend gender suspicion
 6|7|72 virgins in Heaven|Peter Griffin|Peter finds Meg and Michael a lovelier sight than the virgins awaiting a suicide bomber.||afterlife paradise terrorist martyr
-6|7|Doggie Hell|Stewie Griffin|Stewie warns Brian that murder will earn him an eternity in Hell for dogs.||afterlife punishment devil vacuum
+6|7|Doggie Hell|Stewie Griffin|Stewie warns Brian that murder will earn him an eternity in Hell for dogs, where Satan scares them with a vacuum cleaner.||afterlife punishment devil vacuum
 6|7|Conway Twitty, part three|Peter Griffin|Peter decides that Meg's wedding guests deserve entertainment and turns things over to Conway Twitty.|Conway Twitty|country singer music clip performance
 6|8|Mr. Monopoly|Peter Griffin|Peter expects a mustache to bring him the Monopoly man's good life, minus the jail time.|Monopoly|board game rich prison top hat
 6|8|Stewie's horse leg|Stewie Griffin|Stewie calls the mustache the ugliest growth in the house since a horse's leg.||mutant experiment limb facial hair
