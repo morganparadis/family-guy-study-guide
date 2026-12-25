@@ -35,7 +35,10 @@
 @media(pointer:coarse) and (max-width:1000px){#v-story .st-name{font-size:14px;letter-spacing:-.01em}}
 /* the footer waits below the screen while a page loads, so it is not shoved down a moment later */
 main{min-height:100vh;min-height:100svh}
-@media(max-width:374px){nav>a,.menu>button{padding-inline:5px}nav>a.drive{padding-inline:7px}nav>a.purse-tab{padding-inline:7px}}
+/* "pts" goes under the number, so a big number does not push the menu off the side of a small phone */
+@media(max-width:400px){nav>a.purse-tab{flex-direction:column;justify-content:center;gap:0;line-height:1.05}.purse-tab span{line-height:1}.purse-tab span::after{font-size:13px}}
+@media(max-width:374px){nav>a,.menu>button{padding-inline:5px}nav>a.drive,nav>a.purse-tab{padding-inline:6px}}
+@media(max-width:340px){header nav>a:not(.drive),header .menu>button{padding-inline:3px}nav>a.drive,nav>a.purse-tab{margin-right:0}.menu>button::after{margin-left:5px}}
 /* a phone on its side is short: pop-ups leave some of the page showing */
 @media(max-height:500px){.event{grid-template-columns:64px minmax(0,1fr) 40px;padding:8px}#eggsay{max-height:calc(100vh - 16px)}}
 /* the map takes every drag, so on a phone held sideways it leaves a strip of page to scroll by */
