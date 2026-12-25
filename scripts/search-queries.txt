@@ -1,6 +1,6 @@
 # What fans really type, and what should come back. Used by scripts/check-search.mjs.
 # query | anything on this list counts as right, separated by " / "
-#   ep 1x2 (that episode)   who slug   gag, arc, spot, canon, cut, ref, lore, song, or guest, then its exact title
+#   ep 1x2 (that episode)   who slug   gag, arc, spot, canon, cut, ref, lore, song, tv, or guest, then its exact title
 #   =pattern (a question: the text of the answer or result has to say this)   ~1x2 pattern (an entry from that episode that says this)
 # misspelled names
 quagmyre | who quagmire
@@ -266,3 +266,11 @@ casting call | game Casting call
 guest star matching game | game Casting call
 whose number is it | game Whose number is it?
 guess the song game | game Whose number is it?
+
+# on TV in Quahog
+class holes | tv Class Holes!
+jetpack lawyer | tv Harold Goldfarb, Jetpack Lawyer
+gumbel 2 gumbel | tv Gumbel 2 Gumbel: Beach Justice
+mustache magazine | tv Mustache Aficionado
+crucify this | tv The Passion of the Christ 2: Crucify This
+edible deodorant | tv Carter's edible deodorant
