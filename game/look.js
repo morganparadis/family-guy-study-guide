@@ -29,7 +29,7 @@ const KIND = {
   glass: { std: 1, color: '#a9d8f0', roughness: .06, metalness: .1, transparent: true, opacity: .5, env: 1.3 },
   chrome: { std: 1, color: '#f4f7fa', roughness: .07, metalness: 1, env: 1.25 },
   metal: { std: 1, roughness: .42, metalness: .75, env: 1 },
-  paint: { phys: 1, color: '#d2161e', roughness: .38, metalness: .25, clearcoat: 1, clearcoatRoughness: .06, env: 1.15 },
+  paint: { phys: 1, color: '#d2161e', roughness: .38, metalness: .25, clearcoat: .45, clearcoatRoughness: .08, env: .8 } /* any shinier and the roof, seen low from behind, washes out to pink */,
   plastic: { std: 1, color: '#ececec', roughness: .55, metalness: 0, env: .5 },
   rubber: { color: '#1e1e24' },
   windowLit: { glow: .85 },
