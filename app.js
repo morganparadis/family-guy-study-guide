@@ -215,7 +215,7 @@ const clockIn = (z, ok) => { if (z.at) z.secs = (z.secs || 0) + Math.min(300, Ma
 const putAway = () => { const z = store.quiz; if (z && z.i >= z.qs.length && Date.now() - (z.over || z.at || 0) > 36e5) { store.quiz = null; save(); } }; // somebody who comes back an hour later wants a new quiz, not the old score
 const start = () => { facing = null; const qs = remember(build()); allDone = !qs.length; store.quiz = allDone ? null : { qs, i: 0, pick: null, right: 0, miss: [], secs: 0, at: Date.now(), key: setKey(qs.length) }; save(); drawTrivia(); if (allDone) $('all-done').focus({ preventScroll: true }); else { if (phone()) $('trivia').scrollIntoView(); atQuestion(); } };
 // a new question puts the keyboard and screen readers at its answers, and the end of a quiz puts them at the score
-const atQuestion = () => { const h = $('trivia').querySelector('h2'), to = $('t-guess') || $('dare-end') || $('trivia').querySelector('.ans button') || h; if (to === h && h) h.tabIndex = -1; to?.focus({ preventScroll: true }); };
+const atQuestion = () => { const h = $('trivia').querySelector('h2'), to = $('next') || $('t-guess') || $('dare-end') || $('trivia').querySelector('.ans button') || h; if (to === h && h) h.tabIndex = -1; to?.focus({ preventScroll: true }); };
 // ---- a quiz on one episode, made from its cutaways and references ----
 const says = (text, name) => norm(name).split(/[^a-z0-9]+/).some(w => w.length > 2 && !['the', 'and', 'for', 'with', 'from'].includes(w) && norm(text).includes(w));
 const epQuiz = ep => {
