@@ -57,7 +57,8 @@ const startPlay = h => {
   const stub = document.createElement('div'); stub.className = 'stub'; stub.setAttribute('role', 'status'); document.body.append(stub); let gone;
   const tell = t => { stub.textContent = t; stub.classList.remove('up'); void stub.offsetWidth; stub.classList.add('up'); clearTimeout(gone); gone = setTimeout(() => stub.classList.remove('up'), 2600); };
   const count = () => document.querySelectorAll('[data-tix]').forEach(x => { x.textContent = F.now.toLocaleString('en-US'); });
-  const win = (n, why = '') => { if (n < 1) return; const was = rank(F.all); F.all += n; F.now += n; save(); count(); const is = rank(F.all); tell(is > was ? `You moved up: ${RANKS[is][1]}!` : `+${plural(n, 'point')}${why ? ' ' + why : ''}`); if (is > was) party(); punches(); };
+  const shown = n => [...document.querySelectorAll('.end-pay')].some(x => x.offsetParent && x.textContent.startsWith(`+${n.toLocaleString('en-US')} `)); // the box at the end of a game says it already
+  const win = (n, why = '') => { if (n < 1) return; const was = rank(F.all); F.all += n; F.now += n; save(); count(); const is = rank(F.all); if (is > was) tell(`You moved up: ${RANKS[is][1]}!`); else setTimeout(() => { if (!shown(n)) tell(`+${plural(n, 'point')}${why ? ' ' + why : ''}`); }); if (is > was) party(); punches(); };
   const party = () => {
     if (calm.matches || document.querySelector('canvas.party')) return; const c = document.createElement('canvas'), g = c.getContext('2d'); c.className = 'party'; c.width = innerWidth; c.height = innerHeight; document.body.append(c);
     const ink = ['#d2161e', '#ffd60a', '#2f7fc1', '#3f9a4a', '#ef7fa6'];
