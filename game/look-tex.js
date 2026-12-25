@@ -13,16 +13,19 @@ export const makePainters = (THREE, random) => {
   const wrap = (g, w, h, x, y, rad, fn) => { for (const dx of x < rad ? [0, w] : x > w - rad ? [0, -w] : [0]) for (const dy of y < rad ? [0, h] : y > h - rad ? [0, -h] : [0]) { g.save(); g.translate(x + dx, y + dy); fn(); g.restore(); } };
   // One pass over the pixels: tiling cloudy tone changes (blots: [cells, strength, warmth]) and fine grain.
   const pass = (g, w, h, r, { grain = 0, blots = [] }) => {
-    const im = g.getImageData(0, 0, w, h), d = im.data, L = blots.map(([n]) => Float32Array.from({ length: n * n }, r));
-    for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i += 4) {
+    const im = g.getImageData(0, 0, w, h), d = im.data, L = blots.map(([n]) => Float32Array.from({ length: n * n }, r)), J = blots.length;
+    // what depends only on the column is worked out one time, and what depends only on the row one time a row
+    const X0 = blots.map(([n]) => Int32Array.from({ length: w }, (_, x) => x / w * n | 0)), SX = blots.map(([n], j) => Float64Array.from({ length: w }, (_, x) => { const t = x / w * n - X0[j][x]; return t * t * (3 - 2 * t); }));
+    const N = blots.map(b => b[0]), A = blots.map(b => b[1]), W = blots.map(b => b[2] || 0), R0 = new Int32Array(J), R1 = new Int32Array(J), SY = new Float64Array(J);
+    for (let y = 0, i = 0; y < h; y++) { for (let j = 0; j < J; j++) { const n = N[j], fy = y / h * n, y0 = fy | 0, ty = fy - y0; SY[j] = ty * ty * (3 - 2 * ty); R0[j] = y0 * n; R1[j] = (y0 + 1) % n * n; } for (let x = 0; x < w; x++, i += 4) {
       let k = 1 + (r() - .5) * grain, warm = 0;
-      for (let j = 0; j < blots.length; j++) {
-        const [n, amt, wm = 0] = blots[j], l = L[j], fx = x / w * n, fy = y / h * n, x0 = fx | 0, y0 = fy | 0, tx = fx - x0, ty = fy - y0, sx = tx * tx * (3 - 2 * tx), sy = ty * ty * (3 - 2 * ty), x1 = (x0 + 1) % n, y1 = (y0 + 1) % n;
-        const v = (l[y0 * n + x0] * (1 - sx) + l[y0 * n + x1] * sx) * (1 - sy) + (l[y1 * n + x0] * (1 - sx) + l[y1 * n + x1] * sx) * sy - .5;
-        k += v * amt; warm += v * wm;
+      for (let j = 0; j < J; j++) {
+        const l = L[j], x0 = X0[j][x], x1 = (x0 + 1) % N[j], sx = SX[j][x], sy = SY[j], a = R0[j], b = R1[j];
+        const v = (l[a + x0] * (1 - sx) + l[a + x1] * sx) * (1 - sy) + (l[b + x0] * (1 - sx) + l[b + x1] * sx) * sy - .5;
+        k += v * A[j]; warm += v * W[j];
       }
       d[i] = d[i] * k + warm * 40; d[i + 1] = d[i + 1] * k + warm * 16; d[i + 2] = d[i + 2] * k - warm * 34;
-    }
+    } }
     g.putImageData(im, 0, 0);
   };
   const walk = (r, w, h, n, step = 12, turn = 1.3) => { let x = r() * w, y = r() * h, a = r() * 6.283; const p = [[x, y]]; for (let i = 0; i < n; i++) { a += (r() - .5) * turn; x += Math.cos(a) * step * (.6 + r()); y += Math.sin(a) * step * (.6 + r()); p.push([x, y]); } return p; };

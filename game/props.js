@@ -140,7 +140,9 @@ export const buildProps = ctx => {
   const GRASS = ['grass'], WALK = ['walk'], ROAD = ['road'];
   // driveways count as sidewalk in the world, so they are found from the lots themselves
   const drives = (world.lots || []).filter(l => l.drive).map(l => ({ x: l.x, z: l.z, c: Math.cos(l.rot || 0), s: Math.sin(l.rot || 0), u: l.drive.u, hw: l.drive.w / 2 + .2, v0: l.d / 2 - l.drive.len - .2, v1: l.d / 2 + 3.3 }));
-  const onDrive = (x, z) => { for (const l of drives) { const px = x - l.x, pz = z - l.z; if (px * px + pz * pz > 1600) continue; const u = px * l.c - pz * l.s - l.u, v = px * l.s + pz * l.c; if (u > -l.hw && u < l.hw && v > l.v0 && v < l.v1) return true; } return false; };
+  const DG = 40, driveCells = new Map(), NONE = []; // each driveway is listed in the squares its circle of 40 m touches
+  for (const l of drives) for (let i = Math.floor(l.x / DG) - 1; i <= Math.floor(l.x / DG) + 1; i++) for (let j = Math.floor(l.z / DG) - 1; j <= Math.floor(l.z / DG) + 1; j++) { const k = i * 4096 + j; driveCells.has(k) ? driveCells.get(k).push(l) : driveCells.set(k, [l]); }
+  const onDrive = (x, z) => { for (const l of driveCells.get(Math.floor(x / DG) * 4096 + Math.floor(z / DG)) || NONE) { const px = x - l.x, pz = z - l.z; if (px * px + pz * pz > 1600) continue; const u = px * l.c - pz * l.s - l.u, v = px * l.s + pz * l.c; if (u > -l.hw && u < l.hw && v > l.v0 && v < l.v1) return true; } return false; };
   const free = (x, z, hx, hz, rot, on, gap = .12) => {
     if (!allow(x, z) || Math.hypot(x - spawn.x, z - spawn.z) < 9) return false;
     const c = Math.cos(rot), s = Math.sin(rot), nu = Math.max(1, Math.ceil(hx / .6)), nv = Math.max(1, Math.ceil(hz / .6));

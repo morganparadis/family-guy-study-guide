@@ -46,6 +46,7 @@ export const makeLook = ctx => {
   // ---- renderer ----
   const software = !!ctx.software, FLOOR = STEPS.length - 1;
   const renderer = new THREE.WebGLRenderer({ antialias: !software, powerPreference: 'high-performance' });
+  renderer.debug.checkShaderErrors = /[?&]shaders\b/.test(location.search); // asking after every shader makes the game stop and wait for the graphics card. ?shaders asks anyway, when a shader is being worked on
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.1; // leaves saturated colors alone, only tames the very brightest
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;

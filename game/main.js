@@ -29,6 +29,7 @@ await stage(.64, 'Building the houses...');
 const town = ctx.town = buildTown(ctx);       // houses and shops
 await stage(.74, 'Putting out the mailboxes...');
 const props = ctx.props = buildProps(ctx);    // things to smash
+await stage(.79, 'Putting up the fences...');
 const scenery = ctx.scenery = buildScenery(ctx); // fences, paving, fields, dock gear, shore plants, skyline
 await stage(.84, 'Warming up the wagon...');
 const car = ctx.car = makeCar(ctx);           // car, controls, chase camera
