@@ -404,7 +404,7 @@ const STORIES_2_RAW = String.raw`
 9|15|end|Carol and Mayor West fall into each other's arms, and the two are married in church. Peter finally has his brother.
 9|16|open|Stewie loses an argument with Brian and uses his time machine to go back for a better comeback. He shows Brian how he has been changing old moments for fun.
 9|16|A|A struggle over the machine leaves them in an empty nothingness outside of time. Stewie overloads his return pad to blast them home, and that explosion turns out to be the Big Bang.
-9|16|A|So Stewie created the universe. His half brother, Bertram, hears this and plans to erase him by killing his ancestor Leonardo da Vinci, not caring that everything else would vanish, too.
+9|16|A|So Stewie created the universe. His half brother, Bertram, hears this and plans to erase him by killing his ancestor Leonardo da Vinci. If that works, everything else will vanish, too.
 9|16|A|Bertram slips into the time machine and heads for Renaissance Italy. Reality begins to fall apart, so Stewie and Brian go after him, arriving a little earlier.
 9|16|A|They warn Leonardo and block the first attack. Bertram flees, and the half brothers battle over the rooftops of Italy in the artist's own flying machines.
 9|16|A|Bertram manages to kill Leonardo, and Stewie shoots him dead with a crossbow. The universe is still in danger unless the family line goes on.
@@ -518,7 +518,7 @@ const STORIES_2_RAW = String.raw`
 10|12|A|The news spreads, and an angry crowd blocks the hospital doors. Lois tells Ben and Hope that medicine may be the very answer to their prayers.
 10|12|A|The parents think it over and let the doctors treat their son. Scotty beats the cancer.
 10|12|end|By then Stewie has moved on to a new best friend, who has leprosy. Peter tests the power of belief by imagining himself as Kate Middleton at the royal wedding.
-10|13|open|Fed up with reading silly stories on the news, Tom Tucker tells Peter that he once hoped to be an actor. Peter names himself his agent and takes him to Hollywood.
+10|13|open|Peter learns that Tom Tucker was once an actor and offers to take him back to Hollywood as his agent. Tom says no, until he has to read one more silly story on the news.
 10|13|B|At home, Chris introduces his new girlfriend, Lindsey, who looks exactly like Lois. Brian and Stewie are stunned that nobody else can see it.
 10|13|A|Peter somehow gets Tom a part on NCIS. Before Tom's comeback can get going, they run into James Woods, who is supposed to be dead.
 10|13|A|Woods explains that celebrities get the very best medical care, good enough to bring him back. Dazzled, Peter drops Tom to represent the bigger star.
@@ -597,7 +597,7 @@ const STORIES_2_RAW = String.raw`
 10|22|C|The third story shows a whole day through Stewie's eyes, from diaper change to playground to a frightening ride in Brian's car.
 10|22|C|After his bath, he pops back to 1994 and saves Kurt Cobain with ice cream. The singer lives and becomes very heavy.
 10|22|end|Lois's bedtime story is cut short when a drunken Peter calls her away. Stewie tries to sleep through the noise, and it turns into a dream about lumberjacks.
-10|23|open|Joe makes a big arrest and gets on the news, but Bonnie shrugs it off. His pretty new partner, Nora, is much more impressed, and she kisses him at the party.
+10|23|open|Joe makes a big arrest and gets on the news, but Bonnie shrugs it off. His pretty new partner, Nora, is much more impressed, and she kisses him at the party he throws to celebrate.
 10|23|A|Joe tells his friends, who say that a fling would only make him even with Bonnie for Paris. He invites Nora to his hideaway, an accessible restroom stall.
 10|23|A|Nothing much can happen there, and the guilt eats at him. Bonnie overhears him confess and says that she never went through with her own affair.
 10|23|A|The marriage falls apart in front of everyone at their son Kevin's birthday party. With divorce in the air, Lois orders Peter to repair the damage.

@@ -33,7 +33,7 @@ const STORIES_1_RAW = String.raw`
 1|4|B|Lois finds Stewie's blueprints and passes them around the bar. Horrified that his secret is out, he hurries to change the machine so that it runs time backward.
 1|4|A|Peter sends the customers' neglected wives downstairs to shut the place down. Once Lois explains that she only wanted to feel appreciated, the wives take her side.
 1|4|A|Fire breaks out while Peter and Lois are talking, and it traps them in the basement. Peter finally sees how badly he has treated her, just as the flames close in.
-1|4|end|Stewie reverses time and erases the brawl, the bar, and the fire. Peter trips over the time machine and breaks it, which leaves Stewie stuck with the same sore tooth.
+1|4|end|Stewie reverses time and erases the brawl, the bar, and the fire. In the repeat of that day, Peter stumbles into the time machine and smashes it, which leaves Stewie stuck with the same sore tooth.
 1|5|open|Mr. Weed is desperate to win the toy factory's softball game, so he hires a muscular ringer named Guillermo and expects Peter to help keep the team on track.
 1|5|A|Peter fills in as pitcher at practice and injures Guillermo with a wild throw. He now has to find a replacement or lose his job.
 1|5|B|The Swansons move in next door, and Lois goes over to meet pregnant Bonnie. Meg falls for their son, Kevin, and struggles to get him to notice her.
@@ -41,12 +41,12 @@ const STORIES_1_RAW = String.raw`
 1|5|A|Joe wins the game anyway and throws a party. He turns out to be a police officer who says he was hurt fighting the Grinch on an orphanage roof, and everybody adores him.
 1|5|A|Sick with envy, Peter barges into a bank robbery to prove that he can be a hero, too. He and Brian become hostages, and Joe has to talk the robbers into giving up.
 1|5|B|While the crowd is busy with the hostages, Meg at last works out a way to catch Kevin's eye.
-1|5|end|The crowd carries Joe off on its shoulders, and Peter goes home feeling small. His family tells him that he is still their hero, even if nobody else cheers.
+1|5|end|The crowd carries Joe off on its shoulders, and Peter goes home feeling small. Back at the house, his family says that nobody has to carry him around for them to see a hero.
 1|6|open|The Youth Scouts hold a soapbox derby, with Speed Racer in the lineup. Chris runs over his scoutmaster and gets thrown out of the troop, which he never liked anyway.
 1|6|A|Chris is too scared to tell Peter that he would rather draw. Peter packs everybody into the car and heads for scout headquarters in Manhattan to get him back in.
 1|6|B|Brian skips the trip to enjoy a science show in peace. PBS replaces it with a marathon of One Day at a Time, and the reruns slowly turn his brain to mush.
 1|6|A|Peter needs a bathroom, so the family stops at a Native American casino. Lois gets hooked on gambling within minutes and loses the car.
-1|6|A|Peter tries to get the car back by claiming to belong to the tribe. The doubtful elders invent a vision quest as a test and send him into the wilderness.
+1|6|A|To win the car back, Peter announces that he belongs to the tribe. The doubtful elders invent a vision quest as a test and send him into the wilderness.
 1|6|A|Chris goes along, hoping to confess about the scouts. Hungry and dazed, Peter chats with trees and then meets his spirit guide, who is the Fonz.
 1|6|A|The Fonz tells him to listen to his son. Peter finally looks at Chris's drawings, sees real talent, and gives up on making a scout out of him.
 1|6|end|Peter and Chris win the car back with their story. The family closes with a lesson about not stereotyping people, and Peter spoils it by insulting Canada.
@@ -57,7 +57,7 @@ const STORIES_1_RAW = String.raw`
 1|7|A|On his own, Brian learns how Quahog treats dogs. Shops, a restaurant, and even the bus station throw him out, and he is chased away from a public drinking fountain.
 1|7|A|Worn down, he attacks a man who insults him and is arrested. The sentence for a dog is death, so Brian studies the law and speaks for himself at the city council.
 1|7|A|The council refuses to listen to an animal. Peter gives a moving speech about his friend, which does nothing, and then hands every member $20, which works perfectly.
-1|7|end|Brian takes a proud drink from the fountain. Alone with Peter, he licks his face like any happy dog, then threatens to kill him if he ever tells anyone.
+1|7|end|Brian takes a proud drink from the fountain. Alone with Peter, he licks his face like any happy dog, then promises to murder him if word gets out.
 2|1|open|Lois's rich great-aunt Marguerite comes to visit and drops dead on the front step. Her glitzy video will, hosted by Robin Leach, leaves Lois a mansion in Newport.
 2|1|A|The family moves into Cherrywood Manor, where the servants greet them with a grand musical number. The song was all that Marguerite had paid for, so they start to leave.
 2|1|A|Peter hires them back and reveals how he can afford it. He has sold the house on Spooner Street without asking Lois.
@@ -238,13 +238,13 @@ const STORIES_1_RAW = String.raw`
 3|4|B|Eliza speaks like royalty at her party and nearly wins the bet for Stewie. Then she wets herself, and the old accent comes roaring back.
 3|4|A|The guys are released just before the killer can strike, and Horace buys back the bar. Nigel is sent home to England and hanged for his crime.
 3|4|end|Eliza writes from an orphanage and promises Stewie that she will kill Lois if she ever gets out. He finds it a lovely letter.
-3|5|open|Peter loves to beat Chris at everything until he discovers that his son is better equipped than he is. His pride never recovers, and he goes looking for ways to feel manly.
+3|5|open|Peter loves to beat Chris at everything until he starts to feel that his son is more of a man than he is. His pride never recovers, and he goes looking for ways to feel tough.
 3|5|A|Peter buys a ridiculously long car, then finds the National Gun Association. A pro-gun history film and a room full of new friends convince him that a weapon is the answer.
 3|5|B|Meg tries out for cheerleading and is put on the flag squad instead. During a performance, Connie D'Amico and her friends blast her with rotten meat in front of the school.
 3|5|A|Over Lois's objections, Peter takes Chris on a hunting trip to prove who is the better man. He acts like a movie cowboy and gets them into deep trouble.
 3|5|B|Connie invites Meg to her birthday party, and Lois talks her into going. It is another cruel trick, and Lois finally sees that kindness will not work on these girls.
 3|5|A|A bear attacks, and Peter is no use at all. Chris keeps his head, drives the animal off, and saves his father's life.
-3|5|end|Peter admits that courage counts for more than size and tells Chris that he is proud. Back in town, Lois gives up on being nice and helps Meg get her revenge.
+3|5|end|Peter admits that being a man is about courage and tells Chris that he is proud. Back in town, Lois gives up on being nice and helps Meg get back at Connie's crowd.
 3|6|open|Peter and Lois have an anniversary, and he sends her on a romantic scavenger hunt. It is really a trick to keep her busy while he plays golf with his friends.
 3|6|A|Lois follows his clues all over town and slowly realizes that he has ditched her. Out on the course, Peter keeps playing in a storm and is struck by lightning.
 3|6|A|Out of his body, Peter meets Death, who says that his time has not come. His marriage is in danger, though, and he has to learn why before it is too late.
@@ -308,7 +308,7 @@ const STORIES_1_RAW = String.raw`
 3|14|A|Peter then finds a picture proving that Nate was enslaved by Lois's own family. He confronts Carter, who pays him $20,000 to stay quiet about it.
 3|14|A|Peter spends the money turning the living room into a copy of the Pee-wee's Playhouse set. Cleveland and his friends are disgusted at how selfish he has been.
 3|14|B|Stewie ties up a cheerleader and takes her place on top of the human pyramid. It collapses under him, along with his hopes of commanding the crowd.
-3|14|end|Nate appears to Peter in a bathroom mirror and tells him to do some good with his windfall. Over the credits, Peter performs a hip-hop version of the theme song.
+3|14|end|Nate appears to Peter in a bathroom mirror and shows him how selfish he has been. Peter throws the rest of the money onto the court at a basketball game to share it, and over the credits he raps the theme song.
 3|15|open|The neighbors hold a car wash for charity, and a masked thief grabs the money. Joe chases him and fails to catch him, which destroys his confidence.
 3|15|A|Joe mopes and gives up, so Peter talks him into entering a decathlon for athletes with disabilities. He trains him hard, and Joe slowly gets excited again.
 3|15|B|Meg, Chris, and Stewie find a money clip with $26 in it. Nobody will share, so they agree to wait for the owner and guard it, and each other, day and night.
