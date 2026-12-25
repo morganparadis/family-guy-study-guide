@@ -31,7 +31,7 @@ const SONGS_RAW = String.raw`
 2|20|The Chumbawumbas' song|parody|The Chumbawumbas|The small brewery workers sing during Pawtucket Pat's tour, just as the workers do in the film it copies.|The Oompa-Loompa songs in "Willy Wonka & the Chocolate Factory"|brewery beer pawtucket pat wonka
 2|21|Honeycomb jingle|cover|Cleveland Jr.|Hyperactive Cleveland Jr. breaks into a breakfast cereal ad.|The Honeycomb cereal commercial|cereal ad golf
 3|1|Hot Hot Hot|cover|Jasper|Brian's cousin Jasper leads the party at Club Med with this 1987 hit.|Buster Poindexter's recording|club med vacation cousin
-3|1|I'm the Greatest Captain|original|Stewie Griffin|Stewie pictures life at sea and leads his crew in a boastful number about himself.|Comic sea songs|sailor ship navy cruise crew
+3|1|I'm the Greatest Captain|parody|Stewie Griffin|Stewie pictures life at sea and leads his crew in a boastful number about himself.|"My Gallant Crew" from "H.M.S. Pinafore"|sailor ship navy cruise crew
 3|2|Looks Like We Made It|played|Barry Manilow|Peter hears the ballad while he is on the phone with the phone company.||on hold phone
 3|3|The Bill on the Capitol steps|parody|A singing bill|A cartoon bill explains itself on the steps of the Capitol. Jack Sheldon, who sang the 1970s original, came in to voice it.|"I'm Just a Bill" from "Schoolhouse Rock!"|congress law cartoon washington jack sheldon
 3|3|Peter's "That Guy" number|parody|Peter Griffin|On the way to Washington, Peter dreams up his own sunny sitcom opening.|The opening of "That Girl"|sitcom opening kite city

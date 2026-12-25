@@ -176,7 +176,7 @@ const GAGS_RAW = String.raw`
 8x20|He is a creature in the asteroid cave
 19x2|He helps Stewie with a photo collage
 19x7|He joins an animal sing-along
-# Greased-Up Deaf Guy|who|A slippery man who can never be caught.
+# Greased-Up Deaf Guy|who|A slippery man whom hardly anybody can catch.
 3x1|He is a contest at the company picnic
 4x1|He is back when the show returns
 4x2|He runs through a school movie parody

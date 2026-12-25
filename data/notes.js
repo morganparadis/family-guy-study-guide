@@ -60,7 +60,7 @@ const NOTES_RAW = String.raw`
 1|1|L|Behind the scenes|Quagmire sounds like old radio ads|Quagmire's patter imitates the rapid-fire pitchmen of 1950s radio commercials, while Brian is simply MacFarlane's everyday voice.
 1|1|L|Behind the scenes|Lois's voice began on a stage|Alex Borstein based Lois on a cousin and had already used the voice for a redheaded mother in a Los Angeles stage show. MacFarlane asked her to speed it up.
 1|1|L|Behind the scenes|Borstein signed on blind|Borstein was working on MADtv when she recorded for the pilot, and she had neither met MacFarlane nor seen a single drawing.
-1|1|L|Behind the scenes|The first Meg went uncredited|Lacey Chabert voiced Meg for the first 15 episodes produced, but a contract arrangement kept her name off the credits.
+1|1|L|Behind the scenes|The first Meg went uncredited|Lacey Chabert voiced Meg in season 1 and most of the episodes made along with it, but a contract arrangement kept her name off the credits.
 1|1|L|Behind the scenes|Why Meg changed voices|Lacey Chabert left because school and her part on Party of Five took up her time. Mila Kunis of That '70s Show took over as Meg.
 1|2|R|TV|Looney Tunes|Peter gives Wile E. Coyote a lift through the desert, and the two of them flatten the Road Runner.
 1|2|R|Brands & games|Raisin Bran|The cereal's sun mascot tips two scoops of enormous raisins onto Quahog.
@@ -267,7 +267,7 @@ const NOTES_RAW = String.raw`
 2|2|R|People|Rosie O'Donnell|Peter points to her role in a 1992 baseball film as an example of bonding with a dad.
 2|2|R|Places|Harvard University|Peter tries to convince the Pope they are in Boston by passing off a barn as the famous college.
 2|2|R|Places|Yale University|When the Pope says he sees only a barn, Peter teases him as a graduate of Harvard's rival.
-2|2|L|Behind the scenes|Pulled off the air after this one|Weak ratings led Fox to take the show off its schedule after this episode. The remaining season 2 episodes started in March.
+2|2|L|Behind the scenes|Pulled off the air after this one|Weak ratings led Fox to take the show off its schedule after this episode. Apart from a one-night return in December, the rest of season 2 waited until March.
 2|2|L|Hidden details|The banquet hall's sales pitch|A sign outside the Quahog Mariners Banquet Hall proudly announces that the place no longer smells of urine.
 2|2|L|Callbacks across seasons|Another church scene from the pilot|The scene of Peter in church was first animated for the show's original pilot.
 2|2|L|Behind the scenes|Joe's voice actor is Superman too|Patrick Warburton voices Superman here. He had already played the hero with Jerry Seinfeld in a commercial for American Express.
@@ -313,7 +313,7 @@ const NOTES_RAW = String.raw`
 2|4|L|Behind the scenes|The first episode on Adult Swim|When Cartoon Network's Adult Swim picked up Family Guy, this was the first episode it showed.
 2|4|L|Hidden details|The dream is about growing old|Brian describes the Logan's Run dream on a psychiatrist's couch, where it reveals how worried he is about dying.
 2|4|L|Places and things|A candy bar called Middlefingers|The candy bar Peter has his eye on is named Middlefingers.
-2|4|L|Quahog history|Brian starts falling for human women|This is noted as the first episode where Brian shows romantic interest in human women.
+2|4|L|Quahog history|Brian's crush takes over the story|Brian had already shown feelings for Lois in "Peter, Peter, Caviar Eater." Here, his crush on a human woman drives a whole episode for the first time.
 2|4|L|Hidden details|Lois wears the unlucky sweater|Lois is later seen in the same light blue sweater that Stewie had an accident on earlier in the episode.
 2|4|L|Hidden details|Who is tending the Clam?|Horace is not behind the bar at The Drunken Clam. The bartender is a bald man with glasses who is a background extra in other episodes.
 2|4|L|Contradictions and retcons|What color was Peter's wedding suit?|The new wedding photo on the wall has Peter in black, but most flashbacks show blue. The photo turns blue in "The Kiss Seen Around the World," then "Peter & Lois' Wedding" returns to black.
@@ -337,7 +337,7 @@ const NOTES_RAW = String.raw`
 2|6|R|Books & stage|Entertainment Weekly|Death asks for a copy of the magazine because his own picture is in it.
 2|6|R|Brands & games|DuMont Television Network|Death says the Griffins' television is old enough to pick up this long-gone network.
 2|6|R|TV|The Simpsons|Its later Halloween segment "Reaper Madness" uses a similar plot, with Homer forced to fill in for Death.
-2|6|R|TV|The Norm Show|Norm Macdonald, the first voice of Death, had this CBS sitcom on the same night as Fox's lineup.
+2|6|R|TV|The Norm Show|Norm Macdonald, the first voice of Death, had this sitcom on ABC at the time.
 2|6|R|Movies|Titanic|With Death out of action, Jack floats in the freezing ocean and simply will not die.
 2|6|R|Music|I Don't Want to Wait|Paula Cole's theme for Dawson's Creek plays as Peter considers the show's cast.
 2|6|R|TV|Dawson's Creek|Peter has to deal with the young cast of the teen drama as part of his duties as Death.
@@ -347,7 +347,7 @@ const NOTES_RAW = String.raw`
 2|6|L|Small facts|Tom Snyder outlived the joke|The talk show host Death was sneaking up on lived another seven years. He died on July 29, 2007, from complications of leukemia.
 2|6|L|Hidden details|Fox has DuMont in its family tree|Fox grew from the Metromedia stations, which themselves came from DuMont. The dead network Death jokes about is a distant ancestor of the one airing the show.
 2|6|L|Small facts|The Simpsons had the same idea later|Homer also kills Death and has to do his job in "Reaper Madness," a 2003 Simpsons Halloween segment. Al Jean said he learned about the Family Guy version only after it aired.
-2|6|L|Behind the scenes|What Fox was showing that Wednesday|When the episode aired, Fox had Beverly Hills, 90210 on against Dawson's Creek, followed by Get Real.
+2|6|L|Behind the scenes|What Fox had against Dawson's Creek|That season, Dawson's Creek was on The WB on Wednesday nights, and Fox had Beverly Hills, 90210 on against it.
 2|6|L|Small facts|Tom goes after Diane with a chainsaw|With nobody able to die, Tom Tucker takes a chainsaw to Diane Simmons on the air. Death switches off the set before viewers see what happens.
 2|6|L|Quahog history|Dr. Hartman and Death debut|Dr. Elmer Hartman, the family's hopeless physician, first appears here, as does Death. Adam Carolla voices Death in every later appearance.
 2|6|L|Hidden details|Stewie's email address|Stewie's Yahoo address announces his plans for his mother: loismustdie@yahoo.com.
@@ -949,7 +949,7 @@ const NOTES_RAW = String.raw`
 3|20|R|People|Ricky Martin|The Latin pop singer is named in Brian and Stewie's musical number.
 3|20|R|People|Marquis de Sade|Brian and Stewie work the French writer's name into their traveling song.
 3|20|R|TV|Late Night with Conan O'Brien|The road song mentions Triumph, the Insult Comic Dog, a puppet made famous on this talk show.
-3|20|R|Movies|Road to Morocco|This 1941 comedy inspired the episode, and Brian and Stewie again sing their own version of its title song.
+3|20|R|Movies|Road to Morocco|This 1942 comedy inspired the episode, and Brian and Stewie again sing their own version of its title song.
 3|20|R|People|Phylicia Rashad|The actress gets a mention in the song Brian and Stewie sing on their trip.
 3|20|L|Small facts|The second Road to trip|This is Brian and Stewie's second road trip episode, following "Road to Rhode Island."
 3|20|L|Behind the scenes|It was almost "European Road Show"|The episode was called "European Road Show" before it became "Road to Europe."
@@ -1075,7 +1075,7 @@ const NOTES_RAW = String.raw`
 4|1|L|Places and things|The Park Barrington Hotel|This made-up Manhattan hotel is where Peter and Lois steal Mel Gibson's film.
 4|1|L|Behind the scenes|The Pinocchio joke came from Mom|The Geppetto and Pinocchio cutaway grew out of an off-color joke Seth MacFarlane heard his mother tell her friends when he was a child.
 4|1|L|Behind the scenes|Why the original Flint was hired|Seth Green explained that the cast did not imitate Flint themselves because having the original actor gives the cameo more weight.
-4|2|R|Books & stage|Nineteen Eighty-Four|Mrs. Lockheart teaches her class about this George Orwell novel.
+4|2|R|Books & stage|Nineteen Eighty-Four|Mrs. Lockhart teaches her class about this George Orwell novel.
 4|2|R|People|Mark Twain|Brian dresses as the author to teach, and complains about the short presidency of James Garfield.
 4|2|R|Brands & games|Cap'n Crunch|Chris sees Brian's Mark Twain costume and takes him for the cereal mascot.
 4|2|R|People|James Garfield|Brian, playing Mark Twain, calls the president's brief time in office corrupt.
@@ -1093,7 +1093,7 @@ const NOTES_RAW = String.raw`
 4|2|R|TV|The View|Stewie describes a dream in which he hatched from an egg belonging to Elisabeth Hasselbeck, a co-host of this talk show.
 4|2|R|TV|MADtv|Guest starring in the sketch show's 12th season, Seth MacFarlane used a scene from this episode in a skit about two failed early versions of Family Guy.
 4|2|L|Hidden details|The opening credits promise too much|The Greased-up Deaf Guy is seen in the opening credits but never turns up in the episode itself.
-4|2|L|Hidden details|"1984" could be a Van Halen clue|Mrs. Lockheart's book shares its name with the Van Halen album that includes "Hot for Teacher." That song's video features a stripping teacher, which suits this plot.
+4|2|L|Hidden details|"1984" could be a Van Halen clue|Mrs. Lockhart's book shares its name with the Van Halen album that includes "Hot for Teacher." That song's video features a stripping teacher, which suits this plot.
 4|2|L|Quahog history|Buddy Cianci Junior High's last bell|This is the final episode in which Buddy Cianci Junior High School appears.
 4|2|L|Contradictions and retcons|Brian gets the rap coasts wrong|Brian says Biggie and Tupac both stood for the West side. Both came from the East, and only Tupac represented the West.
 4|2|L|Hidden details|The police officer understands Stewie|Not everyone can follow what Stewie says, but the police officer in this episode clearly does.
@@ -7312,7 +7312,7 @@ const NOTES_RAW = String.raw`
 18|16|R|Brands & games|Cap'n Crunch|The episode jokes about how the cereal cuts up the roof of your mouth.
 18|16|R|Music|Ode to My Family|Peter cannot bear this song by the Cranberries.
 18|16|R|Music|The Secret of My Success|The Night Ranger song from the film plays briefly over a magazine showing Principal Shepherd and Bruce.
-18|16|L|Callbacks across seasons|Cap'n Crunch and the sore mouth|The joke that the cereal scrapes your mouth goes back to "Wasted Talent," where the Captain put out a hit on Count Chocula for spreading it.
+18|16|L|Callbacks across seasons|Cap'n Crunch and the sore mouth|The joke that the cereal scrapes your mouth goes back to "Wasted Talent," where it was part of a mob feud between the Captain and Count Chocula.
 18|16|L|Hidden details|The poker reflection goof|In the poker gag, Peter's opponent reads things in a reflection with no trouble, though the writing should appear backward.
 18|16|L|Behind the scenes|Written by Daniel Peck|John Holmquist directed from a script by Daniel Peck, under production code JACX16.
 18|16|R|People|Zach Braff|The actor's crowdfunded movie gives Brian, Stewie, and Chris the idea of raising money online for a film of their own.
@@ -10557,8 +10557,8 @@ const NOTES_RAW = String.raw`
 2|21|R|Sports|Pele|Cleveland Jr. kicks a golf ball around with his feet while singing that he is this Brazilian soccer star.
 2|21|R|People|Daniel Boone and Pat Boone|Cleveland Jr. plays the frontiersman with a stick, and when it breaks in two he switches to being the 1950s pop singer.
 2|21|R|Brands & games|Honeycomb|The hyperactive Cleveland Jr. breaks into the jingle for this breakfast cereal, one of the episode's musical numbers.
-2|21|L|Small facts|Cleveland Jr.'s last lines here|This is the last Family Guy episode in which Cleveland Jr. speaks. He returns in The Cleveland Show redesigned as a heavy, calm 14-year-old.
-2|21|L|Callbacks across seasons|The Evil Monkey returns|The monkey living in Chris's world makes his second appearance here, after debuting in "Dammit Janet!"
+2|21|L|Small facts|Cleveland Jr.'s last lines here|This is the last time that the small, hyperactive Cleveland Jr. speaks on Family Guy. In The Cleveland Show, he is redesigned as a heavy, calm 14-year-old.
+2|21|L|Callbacks across seasons|The Evil Monkey returns|The monkey living in Chris's world makes his second appearance here, after debuting in "Dammit Janet."
 2|21|L|Places and things|The Fuzzy Clam|Quagmire takes Chris to a strip club called the Fuzzy Clam, where a dancer persuades Chris to give Peter another chance.
 2|21|L|Hidden details|Quagmire's foot fetish|This episode is where the show reveals that Quagmire has a thing for feet.
 2|21|L|Hidden details|Quagmire's car repairs itself|Quagmire wraps his 1957 Chevrolet around a pole, yet the car looks perfectly fine on the later drive to the beach.
@@ -10598,7 +10598,7 @@ const NOTES_RAW = String.raw`
 3|14|L|Callbacks across seasons|Peter had another Black relative|The news should not have shocked Peter so much: a Black relative, Rufus Griffin, had already appeared in "If I'm Dyin', I'm Lyin'."
 3|14|L|Callbacks across seasons|Nate comes back|Nate Griffin, who appears to Peter in the bathroom here, turns up once more in "Untitled Griffin Family History."
 3|14|L|Banned, cut, and changed|A spoof saved for the movie|According to DVD commentary, the Ferris Bueller parody in Stewie Griffin: The Untold Story was first planned for the cheerleaders' cafeteria scene here.
-3|14|L|Small facts|Reparations in snack form|The descendants who once enslaved Cleveland's ancestors have since become poor, so all they can offer him is a tray of Rice Krispies Treats.
+3|14|L|Small facts|Reparations in snack form|The family that enslaved Cleveland's ancestors has since become poor, so all they can offer him is a tray of Rice Krispies Treats.
 3|14|L|Places and things|Buddy Cianci Junior High|The cheerleaders Stewie studies belong to a junior high named for Buddy Cianci, where the episode's basketball game takes place.
 3|14|L|Hidden details|A see-through museum|In the outside shot of the Museum of Irish Heritage, part of the building is transparent enough to show the tree behind it.
 8|14|R|Movies|Close Encounters of the Third Kind|When Richard Dreyfuss walks into the bathroom, Peter turns the title of the actor's alien film into a toilet joke.
@@ -12647,7 +12647,7 @@ const NOTES_RAW = String.raw`
 2|4|L|Small facts|The car wash clue|Dr. Kaplan cracks the case when Brian mentions that his latest accident came after he saw Lois and Peter splashing each other as they washed the car.
 2|4|L|Small facts|Stewie's blackmail material|Stewie secretly watches Brian try to charm Lois on the couch during the news, and he uses it to blackmail him.
 2|4|L|Hidden details|Peter insults himself|Not knowing that Brian means Lois, Peter guesses that the woman will wind up married to an idiot. The next scene shows Peter being one on the golf course.
-2|4|L|Behind the scenes|Mila Kunis's first recorded Meg|Going by the order in which episodes were made, this is where Mila Kunis begins voicing Meg.
+2|4|L|Behind the scenes|Mila Kunis's first recorded Meg|This is the first episode of the second batch made for the show, and Mila Kunis is Meg from the start of it.
 3|9|R|Brands & games|Hyundai|The Black Knight loses his focus, and the joust, when he hears that his car of this make is being towed.
 3|9|L|Small facts|Mort's revenge by tow truck|Mort runs away from his joust with the Black Knight before the horses even get close. He pays the bully back by having his car towed.
 3|9|L|Deaths and returns|The dinner roll that killed Mr. Weed|Brian chokes on a roll when he hears about Peter's promotion. Peter and Lois squeeze it loose, and it flies straight into Mr. Weed's throat.

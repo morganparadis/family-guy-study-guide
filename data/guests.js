@@ -12,7 +12,6 @@ const GUESTS_RAW = String.raw`
 1|5|Michelle Kwan|Themselves|self|The figure skater was an early sports guest.
 1|6|Bobby Slayton|Leonard Cornfeathers|role|The stand-up comedian runs into the Griffins at the casino.
 1|7|Dick Van Patten|Tom Bradford|role|He is back as the father from "Eight Is Enough."
-2|1|Fairuza Balk|Connie D'Amico|role|Lisa Wilhoit later took over as Connie.
 2|1|Gregory Jbara|Jonathan|role|
 2|1|Robin Leach|Themselves|self|
 2|2|Charles Durning|Francis Griffin|role|His first time as the man who raised Peter.
@@ -40,6 +39,7 @@ const GUESTS_RAW = String.raw`
 2|13|Victoria Principal|Dr. Amanda Rebecca|role|This time she is a cartoon.
 2|13|Brian Doyle-Murray|Luke|role|
 2|14|Gregg Allman|Themselves|self|
+2|14|Fairuza Balk|Connie D'Amico|role|Lisa Wilhoit later took over as Connie.
 2|15|Tara Strong|Janet|role|She was credited as Tara Charendoff.
 2|15|Haley Joel Osment|Leonard|role|
 2|15|Camryn Manheim|Brad|role|

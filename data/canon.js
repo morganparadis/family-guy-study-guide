@@ -29,7 +29,7 @@ Lois has a brother her parents erased|Patrick was sent to a mental hospital as a
 Patrick is the Fat Guy Strangler|Seeing his mother with Jackie Gleason left him with a hatred of large men. He is caught, but he comes back in a later episode.|4x17,10x16|patrick-pewterschmidt,barbara
 Lois's sister Carol marries constantly|Her ninth husband has just walked out when she meets Mayor West, which makes the mayor number ten.|9x15|carol-west,mayor-west,lois
 Peter met Lois as a towel boy|He was working for her rich Aunt Marguerite when he caught her eye. Carter offered him $1 million to go away, and Peter turned it down.|2x14,3x6|peter,lois,carter
-Lois dated Gene Simmons|Peter learns before a KISS concert that his wife once went out with the band's bassist, and he is thrilled.|3x20|lois,peter
+Lois dated Gene Simmons|At a KISS concert, Peter is crushed that his wife does not know the songs. Then it comes out that she once dated the band's bassist, and he is thrilled.|3x20|lois,peter
 Lois made an adult film in college|Joyce Kinney reveals it on the news as payback for a cruel high school prank. Lois answers by owning the story in public.|9x9|lois,joyce-kinney
 Lois has been to prison for stealing|Joe has to arrest his own neighbor after her shoplifting gets out of hand. Peter later breaks her out.|4x9|lois,joe
 Carter lost his fortune once|Peter's romance novels lead to a lawsuit that ruins Carter, who had paid for them. Barbara leaves and marries Ted Turner, then returns with part of his money.|4x24|carter,barbara,peter

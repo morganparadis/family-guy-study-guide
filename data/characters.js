@@ -613,7 +613,7 @@ const CHARACTERS_RAW = String.raw`
 # nate-griffin|Nate Griffin|Nathaniel Griffin|Peter's ancestor||3x14
 > Peter found him in the library records, and nothing about the family tree was simple after that.
 - He was enslaved by the Pewterschmidts, and Peter collected reparations for it from Carter.|3x14
-- Peter spent that money on turning his house into a copy of the Pee-wee's Playhouse set.|3x14
+- Peter spent that money on his own copy of the Pee-wee's Playhouse set at home.|3x14
 - He eloped with a Pewterschmidt daughter, so the two families were joined long before Peter and Lois.|4x27
 - He founded the Department of Motor Vehicles for the specific purpose of annoying white people.|4x27
 - His original name is said to have been Richard Bachman, and he picked Nate Griffin as his American name.|
@@ -886,7 +886,7 @@ const CHARACTERS_RAW = String.raw`
 # jonathan-weed|Mr. Weed|Jonathan Weed|Peter's toy factory boss|Carlos Alazraqui|1x1
 > He built a happy little toy empire, then lost a fight with a dinner roll.
 - He owns and manages the Happy-Go-Lucky Toy Factory, which makes him Peter's boss in the early episodes.|1x1
-- He was born Jonathan Bermudagrass, and the shorter name was handed to his grandfather on arrival in America.|3x9
+- His first name is Jonathan. His grandfather was born a Bermudagrass and got the shorter name on arrival in America.|3x9
 - Peter once threw a broken-off piece of Michelangelo's David through his window, and Weed named it Eduardo and kept it.|1x1
 - He roots against the New York Yankees as a loyal Boston Red Sox fan.|3x3
 - Alongside a sensitivity instructor, he decided that Peter needed women's sensitivity training.|2x8
@@ -1179,7 +1179,7 @@ const CHARACTERS_RAW = String.raw`
 - Peter owed the mob a favor, and the price was spending an evening with Paulie.|2x16
 - He was a man whom absolutely nobody could stand.|2x16
 - He got attached to Peter and wanted to spend all of his time with him.|2x16
-- He misread a complaint from Lois and put a hit out on her.|2x16
+- He misread a complaint about Lois and put a hit out on her.|2x16
 - He was shot dead before he could call the hit off.|2x16
 - His supposed grave is found later, in the family's movie.|
 - He appears on the cruise ship of dead characters that Peter hallucinates.|18x17

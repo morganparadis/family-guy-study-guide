@@ -193,7 +193,7 @@ const LISTS_RAW = String.raw`
 20|18|Jennifaire|She lives in Canada, so nobody believes in her, and Peter drives him up there to check.
 20|20|Heather|She plays Juliet, so he tries out for Romeo. Stewie's directing drives her away.
 # meg-boyfriends|All of Meg's boyfriends|Convicts, an Amish boy, a chicken, and Tom Brady have all had a turn. This is Meg's love life, crushes included.|meg's boyfriends meg griffin boyfriend dating crush husband love|list:meg-treatment,list:meg-jobs,list:chris-girlfriends,arc:meg,arc:meg-love
-1|5|Kevin Swanson|The new boy next door barely sees her, even during a hostage crisis.
+1|5|Kevin Swanson|The new boy next door barely sees her until a hostage crisis.
 3|8|Neil Goldman|She thinks that they are about to die, so she lets him kiss her. It is all on tape.
 3|18|Jeff|He is a nice boy from a family of nudists, and her parents greet him the same way.
 6|7|Michael|She meets the kind medical student in the hospital, and Peter spies on their date.
