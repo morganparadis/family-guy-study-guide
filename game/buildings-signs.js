@@ -98,13 +98,14 @@ export const makeTags = (ctx, group) => {
     document.fonts?.load(`40px ${FONT}`).then(() => { draw(cv, text); tex.needsUpdate = true; }).catch(() => {}); };
   // far away the tag grows a little so it stays readable; inside 34 m it fades, inside 16 m it is gone
   // names never cover each other or the board of a mission: of two in the same part of the picture, the nearer one stays
-  const taken = [], order = [], byD = (a, b) => a.d - b.d;
-  let V = null; const claim = (pos, y, w, h, cam, force) => { V ||= new THREE.Vector3(); V.copy(pos); V.y += y; V.applyMatrix4(cam.matrixWorldInverse); const z = -V.z; if (z < 1) return true; const x = V.x / z, b = V.y / z, hw = w / 2 / z, hh = h / z;
-    if (!force) for (const r of taken) if (Math.abs(x - r[0]) < (hw + r[2]) * .94 && b < r[1] + r[3] && r[1] < b + hh) return false; taken.push([x, b, hw, hh]); return true; };
+  const taken = [], order = [], boards = [], byD = (a, b) => a.d - b.d;
+  let V = null; const claim = (pos, y, w, h, cam) => { V ||= new THREE.Vector3(); V.copy(pos); V.y += y; V.applyMatrix4(cam.matrixWorldInverse); const z = -V.z; if (z < 1) return true; const x = V.x / z, b = V.y / z, hw = w / 2 / z, hh = h / z;
+    for (const r of taken) if (Math.abs(x - r[0]) < (hw + r[2]) * .94 && b < r[1] + r[3] && r[1] < b + hh) return false; taken.push([x, b, hw, hh]); return true; };
   const update = s => { const cam = ctx.car?.camera; order.length = taken.length = 0;
     for (const t of tags) { t.d = Math.hypot(t.x - s.x, t.z - s.z); const a = Math.max(0, Math.min(1, (t.d - 16) / 18)), k = 1 + Math.max(0, Math.min(1.5, (t.d - 40) / 40));
       if (a <= .02 || t.d > 190) { t.sp.visible = false; t.on = 0; continue; } t.a = a; t.sp.scale.set(t.w * k, t.h * k, 1); order.push(t); }
-    if (order.length && cam) for (const b of ctx.missions?.fx?.kept || []) if (b.board?.visible && b.obj.visible) claim(b.obj.position, b.board.position.y - b.board.scale.y / 2, b.board.scale.x, b.board.scale.y, cam, true);
+    boards.length = 0; if (cam) for (const b of ctx.missions?.fx?.kept || []) if (b.board?.visible && b.obj.visible) { b.d = Math.hypot(b.x - s.x, b.z - s.z); boards.push(b); }
+    boards.sort(byD); for (const b of boards) b.board.material.opacity = claim(b.obj.position, b.board.position.y - b.board.scale.y / 2, b.board.scale.x, b.board.scale.y, cam) ? 1 : 0;
     order.sort(byD); for (const t of order) { const free = !cam || claim(t.sp.position, 0, t.sp.scale.x, t.sp.scale.y, cam); t.on = Math.max(0, Math.min(1, (t.on ?? 0) + (free ? .08 : -.12))); t.sp.visible = t.on > .02; t.sp.material.opacity = t.a * t.on; } };
   const lift = (slug, y) => { const t = tags.find(t => t.slug === slug); if (t) t.sp.position.y = y; };
   const hide = () => { for (const t of tags) t.sp.visible = false; };
