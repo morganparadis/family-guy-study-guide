@@ -1801,6 +1801,8 @@ const NOTES_RAW = String.raw`
 4|25|L|Hidden details|Popeye gets bad news|Dr. Hartman tells Popeye that his famous forearms are full of tumors and that a stroke is the reason he talks that way.
 4|25|L|Behind the scenes|Two deep voices on mushrooms|Kevin Michael Richardson voices Chris on mushrooms, and Michael Clarke Duncan voices a boy in the same gag.
 4|25|L|Small facts|What changes Lois's mind|Lois drops her objection after a talk with her own parents. They admit that they do not love each other, and nobody ever tried to ban their marriage.
+4|25|L|Behind the scenes|Duncan was back in three weeks|Michael Clarke Duncan guests here and again as the stork in "Stu and Stewie's Excellent Adventure," which aired on May 21, 2006.
+4|25|L|Behind the scenes|The girl Chris wants to impress|Chad Morgan is the guest voice of Alyssa, the Young Republican.
 4|26|R|People|Carrot Top|The prop comic plays himself when the Griffins track the stolen skull to his mansion.
 4|26|R|Brands & games|McDonald's|The frightening clown at the foot of Chris's bed is Ronald McDonald, who shapes the Golden Arches with his hands.
 4|26|R|TV|The Muppet Show|Peter builds a balcony so that Statler and Waldorf can heckle whatever is on television.
@@ -12866,6 +12868,7 @@ const NOTES_RAW = String.raw`
 16|2|L|Callbacks across seasons|Season 16 has two Peter comas|A coma explains away this whole adventure. Another one lets Peter meet God in the season finale, "Are You There God? It's Me, Peter."
 16|2|L|Small facts|The other half of the necklace|Peter has half of a best friend necklace, and Stryker turns out to own the matching half. That is easier to believe once you know that Peter dreamed him up.
 16|2|L|Behind the scenes|American Dad! went there first|A critic compared this story with "The American Dad After School Special," in which Stan has a personal trainer who exists only in his head.
+16|2|L|Places and things|Nikada's Hibachi|This is the restaurant where the confusing restroom doors send Peter into the ladies' room.
 16|19|R|Places|Florida|Mort lies low at a motel in this state while the police, the mob, and two Griffins look for him.
 16|19|L|Small facts|The price on Mort's head|The reward for Mort is 10,000 dollars, which is enough to turn Brian and Stewie into bounty hunters.
 16|19|L|Small facts|Mort makes a run for it|Brian and Stewie already have Mort in hand when he bolts. That gives the two mobsters behind them the chance to grab him.
@@ -13327,6 +13330,8 @@ const NOTES_RAW = String.raw`
 13|16|L|Small facts|Brian speaks up for Lois|Brian urges Peter to defend his wife, but Peter keeps feeding the group more gossip to stay popular.
 13|16|L|Callbacks across seasons|Peter has fit in with women before|A women's retreat in "I Am Peter, Hear Me Roar" turned Peter gentle and sensitive. This time, the company of women brings out his mean side.
 13|16|L|Behind the scenes|The writer went on to "Big Mouth"|Andrew Goldberg, who wrote this episode, later helped create "Big Mouth" with a childhood friend, Nick Kroll. The show's two main boys are based on them.
+13|16|L|Behind the scenes|DJ Butcher and company|The credits also include Phil LaMarr as D.J. Butcher, H. Jon Benjamin as Carl, Johnny Brennan as Mort Goldman, and Gary Cole as Principal Shepherd.
+13|16|L|Behind the scenes|Jaimee's voice|Rachael MacFarlane plays a character named Jaimee in this episode.
 14|14|R|Places|Sambadrome|The Rio de Janeiro parade venue appears in real footage of samba dancers.
 14|14|R|People|Neil Patrick Harris|He is the last face in the guys' drinking gag, dressed only in underwear.
 14|14|L|Small facts|It began with hot sauce|Quagmire bets that Peter cannot down a shot glass of Cleveland's hot sauce. Peter wins and starts doing stunts for money.
@@ -13627,6 +13632,7 @@ const NOTES_RAW = String.raw`
 19|18|L|Callbacks across seasons|Meg has seen Brown before|Meg visited this same university in "The Story on Page One," back in season 2.
 19|18|L|Behind the scenes|A rock singer in class|Patrick Stump, the lead singer of Fall Out Boy, voices a student.
 19|18|L|Small facts|Peter tries every kind of student|Living on campus, Peter works his way through one college stereotype after another, until Meg calls him a fraud.
+19|18|L|Behind the scenes|Two more names in the cast|Megan Hilty is credited as Grace, and Stephanie Beatriz is credited as Lola.
 16|20|L|Small facts|Peter gripes about the wait|Peter grumbles that the elevator is taking forever. That complaint is what gets God to admit where they are and what is being decided.
 16|20|L|Hidden details|A knowing word for Stewie|Peter's farewell to Stewie hints that he has noticed more about his son than he usually lets on.
 16|20|L|Small facts|God waits until everyone is home|On the night his extra day runs out, Peter first gets the family safely back to the house. Only then does God come to join him.
@@ -14001,6 +14007,7 @@ const NOTES_RAW = String.raw`
 16|8|L|Small facts|One hangover is enough|Meg's drinking days are short. Her first morning after, spent at sea with Peter, makes her give up alcohol.
 16|8|L|Behind the scenes|Ruth is in the cast|Emily Osment is credited as Meg's friend Ruth.
 16|8|L|Callbacks across seasons|Shepherd falls further two seasons later|Here Shepherd is living alone and taking food from the school. By "Movin' In (Principal Shepherd's Song)," he has lost his job and is sleeping in his car.
+16|8|L|Behind the scenes|Gary Cole does double duty|Besides playing Principal Shepherd, Gary Cole is credited with an extra part listed only as a man's voice.
 19|10|L|Small facts|Dr. Hartman shames Peter|Peter does not want the chicken as a patient, but Dr. Hartman makes him feel guilty enough to do the job.
 19|10|L|Small facts|A rough resuscitation|Ernie does die for a moment. Peter storms in and pounds on him so hard that he comes back to life.
 19|10|L|Hidden details|Peter's strange night-light|The story closes with Peter spotting Ernie outside in the dark. He switches the outdoor lights back off and goes to bed content.
@@ -14128,6 +14135,7 @@ const NOTES_RAW = String.raw`
 16|15|R|Movies|The Wolf of Wall Street|The title gives this Martin Scorsese movie about a crooked stockbroker a dog's bark.
 16|15|L|Callbacks across seasons|Rupert forgives a lot|Earlier in the same season, Brian tore Rupert apart in "Dog Bites Bear." Here Rupert shows up to help rescue him anyway.
 16|15|L|Callbacks across seasons|The wood chipper comes later|Stewie saves Brian from being ground up at the plant. Nobody saves him in "La Famiglia Guy," when Lois puts him through a wood chipper.
+16|15|L|Behind the scenes|Esther Ku guest stars|Esther Ku is credited as the secretary.
 19|16|L|Small facts|Joe has to arrest his friend|Peter's raid on the Henderson house wins Brian back, but it is also a crime, and Joe is the officer who takes him in.
 19|16|L|Small facts|A break-in proves Peter's love|The Griffins try to adjust to life without Brian until Peter goes to fetch him by force. Brian is moved that anyone would go to that much trouble.
 21|3|L|Small facts|A wrong turn at the mansion|The trouble starts at Carter and Babs's party, when Joe opens the bathroom door while Lois is getting out of her swimsuit.
@@ -14341,6 +14349,7 @@ const NOTES_RAW = String.raw`
 11|18|L|Small facts|Trying too hard|Peter does get another chance with the guys, but he is so jealous and needy that they shut him out.
 11|18|L|Places and things|The company that made Rupert|The recall comes from the New England Toy & Game Company, which is where Stewie and Brian take their tour.
 11|18|L|Callbacks across seasons|Modern Family comes up again|The sitcom copied in these titles gets a jealous mention in "3 Acts of God," where Peter complains about all the praise it receives.
+11|18|L|Behind the scenes|Carly Simon plays along|The singer voices herself in the gag that reveals whom her famous song was about.
 12|18|L|Small facts|Mort gets a call too|Cleveland is not the only target of the sleepless guys' prank calls. They ring Mort about his late wife as well.
 12|18|L|Small facts|Meg finds the note|It is Meg who discovers that Chris and Pam have run away. She hands their note to the two fathers.
 12|18|L|Small facts|Jerome hears himself in Peter|At the motel, Peter scolds Chris with racist remarks. Jerome recognizes his own attitude in them and lets the couple date.
@@ -14475,6 +14484,7 @@ const NOTES_RAW = String.raw`
 19|4|L|Small facts|The wish goes wrong|Peter and Lois wish to be with their children again. Instead of going home, they find the family stuck with them at Tom Brady's locker.
 19|4|L|Small facts|The bees get the last word|The dream is over, but Lois's day is not. She goes to put litter in a beach trash can, and bees swarm her.
 19|4|L|Small facts|Peter takes the gun|At Charlton Heston's funeral, Peter pries a gun out of the late actor's hands.
+19|4|L|Behind the scenes|Voices from other gags|Liam McIntyre is credited as an Australian man, and John Viener is credited as the "Big Brother" narrator.
 20|1|L|Small facts|Why Lois keeps faking|Lois's sight returns overnight, but she stays quiet because her new brand depends on her being blind.
 20|1|L|Small facts|Meg's idea for a sad Lois|The first video is Meg's suggestion. She wants her mother to talk about her feelings and cheer up.
 20|1|L|Small facts|An offer about some shoes|Doug's father ignores him to go and see his mistress. Chris and Brian each volunteer to use the man's shoes as a toilet.
@@ -15017,6 +15027,7 @@ const NOTES_RAW = String.raw`
 10|17|R|Movies|La Vie en Rose|This film about singer Edith Piaf is the other choice when Joe and Quagmire cannot agree on a movie.
 10|17|R|Brands & games|Laser tag|Peter breaks his promise of a family Sunday to play this with the guys, and he comes home with the top score.
 10|17|R|History & news|Bird flu|Peter says his laser tag win means the Griffins will no longer be known only for bringing this to Quahog.
+10|17|L|Callbacks across seasons|Peter turns off his favorite song|With his memory gone, Peter hears "Surfin' Bird" on the jukebox and finds it so annoying that he pulls the plug.
 11|4|R|History & news|Hindenburg disaster|The burning airship is one of the stops when Brian uses the time machine to impress his dates.
 11|4|R|History & news|Racial segregation in the United States|Brian takes one of his time travel dates to this unjust era of American history.
 11|4|R|Movies|Ferris Bueller's Day Off|Brian tries to roll back the time machine's year counter, much like the friends in this film try with a Ferrari.
@@ -15124,6 +15135,7 @@ const NOTES_RAW = String.raw`
 1|7|R|History & news|Plessy v. Ferguson|Brian tries to bring up this 1896 Supreme Court case on segregation while he speaks to the city council, but he does not get to finish.
 1|7|L|Behind the scenes|The end of a seven-episode season|This finale closed the shortest season of the show. It also ended the Sunday night run, and Fox did not make Sunday the show's regular home again until 2005.
 1|7|L|Behind the scenes|Van Patten plays his old part|Dick Van Patten voices Tom Bradford, the father he played on "Eight Is Enough." Mary Scheer voices Mary Bradford.
+1|7|L|Behind the scenes|The Eight Is Enough dad joins in|Dick Van Patten is in the guest cast of an episode that opens on Eight Is Enough. Mary Scheer and Rachael MacFarlane also have parts.
 2|1|L|Behind the scenes|Three guests among the upper crust|Robin Leach appears as himself and Gregory Jbara plays Jonathan. Fairuza Balk is in the guest cast too.
 2|1|L|Behind the scenes|A season opener left over from season one|The code 1ACX08 shows that this was made in the show's first batch, right after "Brian: Portrait of a Dog." Jeff Myers directed it.
 2|2|L|Behind the scenes|The first voices of Peter's parents|Charles Durning plays Francis and Florence Stanley plays Thelma. Phyllis Diller was the voice of Thelma by the time of "Mother Tucker."
@@ -15248,6 +15260,7 @@ const NOTES_RAW = String.raw`
 4|27|L|Hidden details|The episode with two titles|The episode is known both as "The Griffin Family History" and as "Untitled Griffin Family History."
 4|27|L|Behind the scenes|Viener's second script|John Viener's first script, "Perfect Castaway," had aired the previous September.
 4|27|L|Behind the scenes|Moncrief goes solo|Zac Moncrief had shared the directing on "Peter's Got Woods" and "Brian Sings and Swings." This time the credit was his alone.
+4|27|L|Behind the scenes|Khary Payton lends a hand|Khary Payton is one of the supporting voices, as is Chris Sheridan, one of the show's writers.
 4|28|L|Behind the scenes|A rare movie from Fox|This was 20th Century Fox's first animated feature made just for video since "Bartok the Magnificent" in 1999.
 4|28|L|Behind the scenes|$41 million in two weeks|Fans spent more than $41 million on the movie in its first two weeks on sale, which made it one of 2005's top video premieres.
 4|29|L|Behind the scenes|Lion-O and Cheetara return|Larry Kenney and Lynne Lipton, from the original "ThunderCats," voice their characters again.
@@ -15301,6 +15314,7 @@ const NOTES_RAW = String.raw`
 6|11|R|Brands & games|Count Chocula|Peter's "Count Crotchula" costume is a rude twist on this cereal vampire.
 6|11|L|Behind the scenes|Harvey Fierstein is Tracy|Gravel-voiced Broadway star Harvey Fierstein plays Tracy, Brian's old flame and Dylan's mother.
 6|11|L|Callbacks across seasons|Dylan stays away for years|Brian's son does not show up again until "Brian's a Bad Father," where he is a teenage TV star.
+6|11|L|Behind the scenes|Smaller parts in the family drama|Chace Crawford is Paul, Erinn Hayes is the mother Brian tries to impress, and Max Burkholder is a child at the magic show.
 6|12|L|Behind the scenes|A season cut short|Because of the 2007-2008 writers' strike, this finale closed season 6 after only 12 episodes.
 4|20|L|Behind the scenes|Everybody looked up "Shipoopi"|The Television Academy reports that the song's odd title was the most searched word online the day after this aired.
 4|1|L|Behind the scenes|An album arrived first|"Family Guy: Live in Vegas" went on sale on April 26, 2005, five days before this comeback. Walter Murphy and his orchestra played on it, and it was nominated for a Grammy for comedy.
