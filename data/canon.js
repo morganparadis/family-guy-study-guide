@@ -66,6 +66,9 @@ The judge has a name|He sat on that bench for years before anybody used it. He i
 Patty has two moms|Meg's friend is being raised by a lesbian couple.|12x4|patty
 Bruce's parents are Candy and Phil Straight|The family finally meets them when Bruce is about to be married.|19x6|bruce
 Joe speaks German|He learned it on a high school exchange. He was stuck there because his parents never bought him a ticket home.|21x16|joe
+Beer is the only thing the guys have in common|They work this out twice, and both times they decide that it is enough.|20x13,23x17|peter,joe,quagmire,cleveland
+Joe never found Peter funny|It takes a trip to the hospital and a long list of broken bones to get one laugh out of him.|23x2|joe,peter
+Quagmire says he is in love with Lois|He tells Ida in private, and his phone tells Peter. He has agreed to keep it to himself.|14x7|quagmire,lois,ida-davis,peter
 # jobs|Jobs|Peter's work history in order, and the career changes that stuck for everybody else.
 Peter started at a toy factory|He was a safety inspector at Happy-Go-Lucky Toys. He is fired in the very first episode for sleeping through his shift.|1x1|peter,jonathan-weed
 Peter was briefly the toy company's president|A tobacco company bought the factory and promoted him so that he would help it in Washington. He gave it up when Stewie got hooked.|3x3|peter,stewie
@@ -108,6 +111,14 @@ Evelyn died from a hug|Peter squeezed his mother's old friend too hard at the ce
 Jess is in the bushes|She does not survive the marriage, and Brian finishes the story by pouring out her ashes.|17x2|jess-schlotz,brian
 Ivan was finished by his own phone|Meg uses it to post complaints about Russia in his name. Deadly darts come next.|21x20|ivan-hacker,meg
 Mr. Trampledon was trampled|The old teacher leaves his job a week early and walks straight into the football team.|22x11|
+Derek was killed with a Golden Globe|Jillian's husband went up to a balcony to call for help, and the award was waiting for him.|9x1|derek-wilcox,jillian,diane-simmons
+Franz lost a very slow fight|He and Herbert took breaks for pills. Then Franz slipped off the porch step.|9x11|franz-gutentag,herbert
+Bobby Briggs bled to death in the Rio Grande|Joe only meant to shoot him in the legs, so that he would know how it felt.|11x5|bobby-briggs,joe
+Pearl Burton died happy|Brian gave her a whole married life in virtual reality, and then she was ready to go.|3x17|pearl-burton,brian
+Nigel Pinchley was hanged in England|He burned down the Drunken Clam and let the guys take the blame.|3x4|nigel-pinchley,horace
+Aunt Marguerite dropped dead on the front step|She had come to visit, and she left Lois a mansion instead.|2x1|marguerite-pewterschmidt,lois
+Lois's old nanny is gone too|The Griffins go to Meredith's funeral, which is where Lois learns why she really left.|20x7|meredith-nanny,lois,carter
+Gonzo choked on matzo|The macaw had already lived for 80 years, in spite of the company he kept.|21x16|gonzo-parrot,peter
 # deaths-undone|Deaths that did not stick|How each one was reversed, using only the show's own explanation.
 Brian was brought back by time travel|He was killed by a car, and the family adopted Vinny. Stewie took a return pad from his own past self and pushed Brian out of the way.|12x6,12x8|brian,stewie,vinny
 James Woods was saved by being famous|He was stabbed at his own mansion. When he turns up in Hollywood, he says that celebrities get medical care good enough to undo death.|9x1,10x13|james-woods,tom-tucker
@@ -119,6 +130,14 @@ Connie faked her own murder|The police found a body in her crashed car. It was a
 Meg was declared dead by mistake|A mix-up over identification gave the family a funeral to attend. Meg used the chance to live as somebody else for a while.|18x18|meg,chris
 One Brian and one Stewie died in Las Vegas|A teleporter made two of each. The pair who came home are survivors from different sets, so half of the originals are in Heaven.|11x21|brian,stewie
 Vinny was erased but still turned up|Saving Brian means that the Griffins never adopted him. He appears again a few seasons later with no explanation of how he knows anybody.|12x8,15x1|vinny,brian
+Peter died driving drunk|He hits a tree, and Death shows him two other lives before letting him have his own back.|9x10|peter,death
+Jess sat up at her own funeral|She choked at a restaurant and seemed to be gone. Brian was not as happy as he should have been.|17x1|jess-schlotz,brian
+Herbert grew back|He burst into pieces, and his old dog planted one of them.|17x8|herbert,peter,chris
+Chris went into the lake and came out again|Stewie knocked him out and dumped him from a rowboat. The brothers agreed never to tell anybody.|19x2|chris,stewie
+Ernie was shot for his motorcycle|A robot Peter from the future does it. The chicken is back later, with a mansion.|19x13,21x12|giant-chicken
+Stewie froze solid|He gets into the refrigerator during his own party, and Brian finds him in the morning.|22x5|stewie,brian
+Santa brought Meg back|Stewie's vaporizer turned her into ashes, so he gave up the rest of his list. Her legs came back on backward.|23x0b|meg,stewie,santa-claus
+Stewie and Brian went to Hell and came home|An SUV sends them there on Halloween. They end up cheering up the Devil.|25x0|stewie,brian,the-devil
 # marriages|Marriages, divorces, and children|Who said yes, who left, and which babies came of it.
 Lois was legally Brian's wife|They married after Peter was lost at sea. Brian let her go when he saw that she still loved Peter.|4x12|lois,brian,peter
 Loretta's affair with Quagmire ended the Browns' marriage|Peter and Brian worked out that it was Quagmire from a phone number tattooed on him. Cleveland could not bring himself to take revenge.|4x5|loretta,cleveland,quagmire
@@ -141,6 +160,10 @@ Brian and Jess did get married|She thought that she was dying, and then she was 
 Chris was married very briefly in Italy|A car bomb kills his bride while Peter is on the phone trying to warn him.|19x5|chris,peter
 Ernie the Giant Chicken has a wife|Nicole has dinner with him and Peter between two rounds of their fight.|5x16|giant-chicken,nicole-chicken,peter
 Preston Lloyd's wife was attacked by an owl|A barn owl once pushed her down some stairs. That is most of what we know about her.|22x10|preston-lloyd
+Chris has had three weddings|There was Loka in South America, a bride in Italy, and Elle Hitler, who had only been hired to play the harp.|4x13,19x5,24x13|chris,loka,elle-hitler
+The four guys married one another|They were very drunk, and they did it again the next night.|23x17|peter,joe,quagmire,cleveland
+Stewie sent away for a bride|Her name was Zlata, she came from Ukraine, and he took a job at a car rental counter to support her.|19x14|stewie
+The courthouse would not marry Stewie and Brian|Stewie faked a wedding to Rupert to get Brian to propose. Brian said yes, but the law said no.|24x13|stewie,brian,rupert
 # changes|Moves and big changes|The changes that lasted longer than one episode.
 Cleveland left Quahog for Virginia|He moved away for his own series, "The Cleveland Show." The multiverse episode was his last as a regular for almost five years.|8x1|cleveland,cleveland-jr
 Death canceled Cleveland's spinoff|He delivers the news in person. It was a neat way for one show to report on the end of the other.|12x13|death,cleveland
@@ -156,6 +179,10 @@ The high school got its new name from Brian|He started the petition to honor May
 Quahog has a legal dispensary|Mayor Wild West fought against it and lost the vote.|24x1|wild-west
 The town ball club is now called the Jacks|The stadium sold its name, and the team's name went with it.|23x7|
 The high school teams have no name|Until the paperwork clears, they play as the Name Pending Open Administrative Hearing October 4ths.|21x14|principal-shepherd
+Peter's arms are a loose end|Both were torn off at a swing concert and began to grow back tiny. The episode ran out of time before he got full-size ones back.|19x6|peter,hartman
+Barbara was sent away and came back|Carter put her in an institution to make room for Tricia Takanawa. The Griffins said she would be back when the show needed her, and she was.|15x8,16x3|barbara,carter,tricia-takanawa
+The Quahog Bridge was blown up|The plot had already been stopped. Then Peter phoned the Clam for a table and set off the bomb.|11x15|peter,mahmoud,joe
+The Griffins always get the house back|They have sold it, mortgaged it, and lost it over lottery tickets, and they still live there.|2x1,3x10,10x1|peter,lois
 # quahog|Quahog itself|How the town began, where it is, and the laws that came and went.
 Quahog has two founding stories|The town tale says that Miles "Chatterbox" Musket was thrown out of his colony for talking and was saved by a magic clam. The other names Griffin Peterson.|2x12,7x16|miles-musket,griffin-peterson
 The psychic's version has a king in it|King Stewart sent him away to steal his bride, Lady Redbush, and he started Quahog in exile. Peter hears this from a psychic as the story of his own past life.|7x16|griffin-peterson,king-stewart,lady-redbush,peter
@@ -172,6 +199,9 @@ New Yorkers fill Quahog every fall|They come to see the leaves, and the locals c
 Pawtucket Ale is behind nearly all of Rhode Island's drunk driving arrests|The number is 99 percent.|23x3|
 Somebody was murdered in the Griffins' house|Peter finds out while the guys are comparing what their homes are worth.|17x10|peter
 Quahog has a rival news station|Channel 6 is still out there, competing with Tom Tucker and Channel 5.|10x6|
+The drinking age was 50 for a while|Mayor West raised it because of Peter and lowered it because of a glass of wine and his wife, Carol.|14x14|mayor-west,carol-west,peter,brian
+The ban on gay marriage never became law|Mayor West proposed it to distract the town from an expensive gold statue, then dropped it and performed a wedding.|4x25|mayor-west,jasper,ricardo
+It is legal to misbehave in a theater|The new law saved the town playhouse, and Shakespeare's ghost approved of it.|24x8|peter
 # time-travel|Time travel and the multiverse|The rules the show set for itself, and the trips that left a mark.
 The first time machine was built to skip teething|Stewie's trip undid the whole episode, including the bar in Peter's basement. No one but Stewie knew that it had happened.|1x4|stewie,peter
 The future can be changed|Stewie met his adult self, Stu, who was a lonely clerk. He fixed the one accident that had made Stu so timid.|4x30|stewie
@@ -231,6 +261,9 @@ Wild West used to sing with Tom Selleck|They were a country duo called Cold Hard
 Brian had owners before the Griffins|A microchip leads him to the Hendersons, who are richer, smarter, and no fun at all.|19x16|brian,hendersons
 Shepherd had a romance in 1993|It was with Shellie Barnes, and it did not last.|23x2|principal-shepherd,shellie-barnes
 Carter won a television network at cards|He took CNN from Ted Turner in a poker game.|3x13|carter
+Mayor West was a Soviet sleeper agent|One phrase switched him on. The same phrase works on Meg, and even Moscow told her to shut up.|8x3|mayor-west,meg
+Stewie's accent is an act|He admits to a child psychologist that he has sounded American all along.|16x12|stewie,cecil-pritchfield
+Carter has had a cure for cancer since 1999|He kept it secret because treating the disease pays better. Lois made him promise to share it.|11x3|carter,brian
 `;
 // Where the show contradicts itself: title|what it said first|episode|what it said later|episode|other versions as "text @ episode" split by ;;|where it stands|kind|characters
 const CONFLICTS_RAW = String.raw`
