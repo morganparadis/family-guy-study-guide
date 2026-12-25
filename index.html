@@ -7,6 +7,7 @@
 <meta name="description" content="Find any Family Guy clip, cutaway, or reference by describing it. Plus deep lore, every episode, character files, hard trivia, and a free 3D driving game.">
 <meta name="google-site-verification" content="7C4Qb0bZbmwG2cT_IhZvCfwxsohKvod9zct3UuIVdGQ">
 <link rel="canonical" href="https://familyguystudyguide.com/">
+<link rel="alternate" type="application/rss+xml" title="This week on Family Guy Study Guide" href="week.xml">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Family Guy Study Guide"><meta property="og:title" content="Family Guy Clips, Lore, References, and Cutaways | Family Guy Study Guide"><meta property="og:description" content="Find any Family Guy clip, cutaway, or reference by describing it. Plus deep lore, every episode, character files, hard trivia, and a free 3D driving game."><meta property="og:url" content="https://familyguystudyguide.com/">
 <meta property="og:image" content="https://familyguystudyguide.com/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Family Guy Study Guide logo"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Family Guy Study Guide","url":"https://familyguystudyguide.com/","description":"Find any Family Guy clip, cutaway, or reference by describing it. Plus deep lore, every episode, character files, hard trivia, and a free 3D driving game."}</script>
@@ -34,6 +35,7 @@
 <link rel="late" data-late="play" href="whogame.css?v=9faf1fd489">
 <link rel="late" data-late="gags" href="gagmap.css?v=1e10f801c8">
 <link rel="stylesheet" href="corrections.css?v=f005c83ad4" media="print" onload="this.media='all'">
+<link rel="late" data-late="week" href="thisweek.css">
 <link rel="late" data-late="lists" href="lists.css?v=3bd2434406">
 <link rel="late" data-late="ep guests" href="guests.css?v=25f74856f8">
 <link rel="stylesheet" href="phone.css?v=5640afe96d">
@@ -43,7 +45,7 @@
 <header>
   <a class="brand" href="#explore" aria-label="Family Guy Study Guide, home"><img class="logo" src="header-logo.webp?v=154700613b" srcset="header-logo-small.webp 640w, header-logo.webp 1100w" sizes="(max-width:760px) min(320px,78vw), 340px" width="1100" height="270" alt="" fetchpriority="high"></a>
   <nav aria-label="Main">
-    <a class="drive" href="game/">Drive</a><a class="purse-tab" href="#play" title="Play and win points"><b data-tix>0</b> <span>points</span></a><a href="#explore">Search</a><div class="menu"><button aria-expanded="false" aria-controls="m-browse">Browse</button><div id="m-browse" class="wide" hidden><div class="mg"><b>Watch</b><a href="#cutaways">Cutaways</a><a href="#episodes">Episodes</a><a href="videos/">Videos</a><a href="watch/">What to watch</a></div><div class="mg"><b>Jokes</b><a href="gags/">Running gags</a><a href="#songs">Songs</a><a href="#ontv">On TV in Quahog</a><a href="#catalog">Every reference</a><a href="#refs">References by episode</a></div><div class="mg"><b>Who and where</b><a href="#characters">Characters</a><a href="#guests">Guest stars</a><a href="places/">Places</a></div><div class="mg"><b>Know it all</b><a href="#story">Storylines</a><a href="#lists">The Lists</a><a href="#lore">Lore</a><a href="#canon">Canon</a></div></div></div><div class="menu"><button aria-expanded="false" aria-controls="m-maps">Maps</button><div id="m-maps" hidden><a href="#town">Town map</a><a href="#map">Character map</a><a href="#gags">Gag map</a></div></div><div class="menu"><button aria-expanded="false" aria-controls="m-play">Play</button><div id="m-play" hidden><a href="#play">All the games</a><a href="#play/daily">Daily Quiz</a><a href="#trivia">Trivia</a><a href="#fake">Real or Fake Cutaway</a><a href="#play/owners">Own a character</a><a href="game/">Driving game</a><a href="#play/sort">Sort it out</a><a href="#play/order">What came first?</a><a href="#play/clam">Last Call at the Clam</a><a href="#play/course">Study the whole show</a><a href="#cards">Flashcards</a><a href="#scores">Leaderboard</a><a href="#play/honors">Honor roll</a></div></div>
+    <a class="drive" href="game/">Drive</a><a class="purse-tab" href="#play" title="Play and win points"><b data-tix>0</b> <span>points</span></a><a href="#explore">Search</a><div class="menu"><button aria-expanded="false" aria-controls="m-browse">Browse</button><div id="m-browse" class="wide" hidden><div class="mg"><b>Watch</b><a href="#cutaways">Cutaways</a><a href="#episodes">Episodes</a><a href="videos/">Videos</a><a href="watch/">What to watch</a></div><div class="mg"><b>Jokes</b><a href="gags/">Running gags</a><a href="#songs">Songs</a><a href="#ontv">On TV in Quahog</a><a href="#catalog">Every reference</a><a href="#refs">References by episode</a></div><div class="mg"><b>Who and where</b><a href="#characters">Characters</a><a href="#guests">Guest stars</a><a href="places/">Places</a></div><div class="mg"><b>Know it all</b><a href="#story">Storylines</a><a href="#lists">The Lists</a><a href="#lore">Lore</a><a href="#canon">Canon</a></div></div></div><div class="menu"><button aria-expanded="false" aria-controls="m-maps">Maps</button><div id="m-maps" hidden><a href="#town">Town map</a><a href="#map">Character map</a><a href="#gags">Gag map</a></div></div><div class="menu"><button aria-expanded="false" aria-controls="m-play">Play</button><div id="m-play" hidden><a href="#play">All the games</a><a href="#play/daily">Daily Quiz</a><a href="#week">This week</a><a href="#trivia">Trivia</a><a href="#fake">Real or Fake Cutaway</a><a href="#play/owners">Own a character</a><a href="game/">Driving game</a><a href="#play/sort">Sort it out</a><a href="#play/order">What came first?</a><a href="#play/clam">Last Call at the Clam</a><a href="#play/course">Study the whole show</a><a href="#cards">Flashcards</a><a href="#scores">Leaderboard</a><a href="#play/honors">Honor roll</a></div></div>
   </nav>
   <a class="login" data-account-link data-out="Sign in" data-in="Account" href="#play/account">Sign in</a>
 </header>
@@ -135,6 +137,7 @@
   <section id="v-trivia" hidden><h1 class="sr">Trivia</h1><div class="scene" data-art="bar"></div><div class="stage" id="trivia"></div></section>
   <section id="v-fake" hidden><h1 class="sr">Real or Fake Cutaway</h1><div class="scene" data-art="stage"></div><div class="stage" id="fake"></div></section>
   <section id="v-scores" hidden><h1 class="sr">Leaderboard</h1><div class="scene" data-art="bar"></div><div class="stage" id="scores"></div></section>
+  <section id="v-week" hidden></section>
   <section id="v-cards" hidden><h1 class="sr">Flashcards</h1><div class="scene" data-art="stage"></div><div class="stage" id="cards"></div></section>
 </main>
 <footer>
@@ -202,6 +205,7 @@ Everything here is also fetched ahead of time once the front page is quiet, so o
 <script type="text/plain" data-late="play search" src="whogame.js?v=f754bc26f9"></script>
 <script type="text/plain" data-late="lists search" src="data/lists.js?v=058b13ca97"></script>
 <script type="text/plain" data-late="lists search" src="lists.js?v=817922db49"></script>
+<script type="text/plain" data-late="week" src="thisweek.js"></script>
 <script type="text/plain" data-late="search" src="search.js?v=198cdd2128"></script>
 <script>
 fgLate = (() => {
