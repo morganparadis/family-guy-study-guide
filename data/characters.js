@@ -1043,7 +1043,7 @@ const CHARACTERS_RAW = String.raw`
 - He agreed to help her work through her bucket list.|17x1
 - She accepted his proposal when her outlook took a turn for the worse.|17x1
 - Just as they finished their vows, her doctor arrived with the news that she was cured.|17x1
-- Back in health, she ate with enormous enthusiasm and moved Brian into an apartment with her mother, Helen, and her cats.|17x1
+- Back in health, she ate with enormous enthusiasm and moved into Brian's old apartment with her mother, Helen, and her cats.|17x1
 - She collapsed after choking on nachos, then recovered just as Brian thought he was free.|17x1
 - When caring for an overweight and injured Brian became too much, she dropped him at the pound to be put down.|17x2
 - She dies at the very end of that story, and Brian dumps her ashes in the bushes.|17x2

@@ -6641,7 +6641,7 @@ const NOTES_RAW = String.raw`
 16|17|L|Hidden details|Stewie's inventions always fail|Brian complains that every machine Stewie builds breaks at the very moment they need it.
 16|17|L|Hidden details|Quagmire sees through it|Stewie does his best to act like Peter, but Quagmire realizes right away that everybody has traded bodies.
 16|17|L|Hidden details|Peter notices the car seat|While stuck in Stewie's body, Peter points out that the car seat was never fastened properly.
-16|17|L|Contradictions and retcons|Why was Lois spared?|Lois avoids the body swap because she is off in Weekapaugh when Brian crashes the car. Yet distance does not stop Brian from ending up in Peter's body.
+16|17|L|Contradictions and retcons|Why was Lois spared?|Lois avoids the body swap because she is off in Weekapaug when Brian crashes the car. Yet distance does not stop Brian from ending up in Peter's body.
 16|17|L|Behind the scenes|Written by Kevin Biggins|The script is by Kevin Biggins, with Mike Kim directing. It carries production code FACX14.
 16|17|L|Small facts|It starts as a plan to fix Brian|Stewie first uses his invention to trade places with Brian so that he can straighten out Brian's life. The swapping then spreads around Quahog.
 16|17|L|Small facts|The news team swaps too|Tricia Takanawa and weatherman Ollie Williams trade bodies on the air, and Tricia finds herself giving the forecast as him.
@@ -6891,7 +6891,7 @@ const NOTES_RAW = String.raw`
 17|15|R|Brands & games|Speedboat crash video|The boat ride scene takes its inspiration from a speedboat accident clip that circulated on YouTube.
 17|15|R|Movies|Star Wars|Dead Quahog residents, plus Mayor Adam West, appear as translucent Force ghosts in the style of the saga.
 17|15|R|TV|American Dad!|The show's characters stand in the big crowd scene even though Peter never calls for them.
-17|15|R|Music|Oye Como Va|The music in the cutaway about Pete's headphones is a play on Santana's version of this song.
+17|15|R|Music|Oye Como Va|The music in the cutaway about Petes headphones is a play on Santana's version of this song.
 17|15|R|Music|Apache|Cleveland dances to the Sugarhill Gang's recording of this track.
 17|15|R|Music|One Week|Joe attempts to sing along with the Barenaked Ladies hit but cannot keep pace with its rapid words.
 17|15|R|TV|The Orville|Peter calls for the show to join the crowd, and only the spaceship turns up, with none of its cast.
@@ -7045,7 +7045,7 @@ const NOTES_RAW = String.raw`
 18|1|L|Deaths and returns|Seamus steps into the opening|Seamus takes the late Mayor Adam West's spot in the opening number.
 18|1|L|Small facts|Joe is 40|Quagmire mentions in passing that his friend Joe is 40 years old.
 18|1|L|Small facts|Meg's powdered donut diet|Chad works out that Meg's odd bathroom results come from living on powdered donuts.
-18|1|L|Hidden details|Chad disappears without a word|Meg's potential boyfriend Chad is simply gone once the Griffins get home, and nobody explains it.
+18|1|L|Hidden details|Chad disappears without a word|Meg's potential boyfriend Chad loses his head to the wave, and once the Griffins get home, nobody mentions him.
 18|1|L|Small facts|Nick Viall's birthday episode|Guest star Nick Viall turned 39 on the day this episode first aired.
 18|1|L|Behind the scenes|Written by Travis Bowe|John Holmquist directed from a script by Travis Bowe, under production code HACX18. The HACX prefix belongs to the production run that mostly aired in season 17.
 18|1|R|Movies|The Poseidon Adventure|The second half follows this 1972 disaster film: a rogue wave flips the cruise ship and the survivors climb toward the hull.
@@ -7101,7 +7101,7 @@ const NOTES_RAW = String.raw`
 18|4|L|Contradictions and retcons|The Hollywood sign keeps its D|The BoJack Horseman spoof shows a complete Hollywood sign, although that series is missing the final letter for most of its run.
 18|4|L|Behind the scenes|Written by Kirker Butler|Greg Colton directed from a script by Kirker Butler, under production code JACX02.
 18|4|L|Behind the scenes|The biggest audience of season 18|About 2.64 million people watched on October 20, 2019, more than for any other episode that season.
-18|4|L|Small facts|Three pilots for the focus group|The reboots tested are "Lois!", with Lois after a brewery promotion, "The Q", a teen mystery about Meg's murder, and "Family Guy Again", built on unpopular characters.
+18|4|L|Small facts|Three pilots for the focus group|The reboots tested are "Lois!", with Lois after a big promotion at work, "The Q", a teen mystery about Meg's murder, and "Family Guy Again", built on unpopular characters.
 18|4|L|Small facts|The Q's young detectives|In the teen drama reboot, Chris, Ruth, Patty, and Neil are the leads who have to work out who killed Meg.
 18|4|L|Small facts|A spin-off nobody asked for|"Family Guy Again" is led by Chris, Joe, and Tricia Takanawa, on the idea that they are the show's least popular characters.
 18|4|R|Brands & games|Netflix|After the three pilots, Peter comes in with more ideas, among them a version of the show made for this streaming service.
@@ -7237,7 +7237,7 @@ const NOTES_RAW = String.raw`
 18|11|L|Behind the scenes|Written by Kirker Butler|The script is by Kirker Butler, with Julius Wu directing. It carries production code JACX11.
 18|11|L|Small facts|A rich old friend|Brian thinks about getting neutered after catching up with an old friend who has become wealthy.
 18|11|L|Small facts|The haircut Peter hates|Lois comes home with a new hairstyle, and Peter dislikes it enough to take a stand.
-18|11|L|Behind the scenes|Brian's rich friend has a TV detective's voice|Christopher Meloni of "Law & Order: Special Victims Unit" voices George Townshend.
+18|11|L|Behind the scenes|Brian's rich friend has a TV detective's voice|Christopher Meloni of "Law & Order: Special Victims Unit" voices George Townsend.
 18|12|R|Music|When the Night Comes|The Joe Cocker song swells as Peter, just rescued from the tunnel, runs to Lois.
 18|12|R|Brands & games|Mail Boxes Etc.|Cleveland rents a box at this store and hides it from Donna.
 18|12|R|TV|Seinfeld|Joe says he once appeared on the sitcom. His voice actor, Patrick Warburton, played David Puddy.
@@ -7279,7 +7279,7 @@ const NOTES_RAW = String.raw`
 18|14|R|Music|Camptown Races|The piano tune accompanies the photo booth gag about John Wilkes Griffin.
 18|14|R|Music|The Hampsterdance Song|Peter proposes this Hampton the Hamster novelty tune as a new national anthem.
 18|14|R|Music|The Star-Spangled Banner|Peter wants to replace the national anthem with a novelty song about hamsters.
-18|14|R|Brands & games|Disney|Carter's punch sets cartoon birds circling Peter, and he worries what the company will think when an escalator crushes them.
+18|14|R|Brands & games|Disney|A blow from Carter sets cartoon birds circling Peter, and he worries what the company will think when an escalator crushes them.
 18|14|R|TV|The Cleveland Show|Cleveland says the story introducing Waquahog was meant to open a fifth season of his canceled spinoff.
 18|14|R|People|Salma Hayek|Peter solemnly recalls a love scene between her and Edward Norton.
 18|14|R|People|Edward Norton|Peter treats the actor's love scene with Salma Hayek as a solemn occasion.
@@ -7307,7 +7307,7 @@ const NOTES_RAW = String.raw`
 18|15|L|Small facts|Brian takes the credit|The families go to an escape room because Quagmire is on medication and cannot drink. Brian lets Stewie solve the puzzles and then claims the glory.
 18|15|L|Small facts|The Rubik's Cube video|Brian shows Stewie a clip of baby Chris solving a Rubik's Cube and says puberty wiped out his brains. Run the other way, the tape shows Chris eating the cube.
 18|15|R|Movies|Splice|Brian hopes this film will tell him how to fix Stewie, but Peter has recorded over it.
-18|15|L|Time travel and other universes|Brian drowns his future self|Brian goes back to the moment before the machine is finished and admits the prank. Stewie's price is that Brian must drown his later self to repair the timeline.
+18|15|L|Time travel and other universes|Brian drowns his future self|Brian goes back to the moment before the machine is finished and admits the prank. One of the two Brians has to be drowned to repair the timeline, and by the rule it is the later one.
 18|15|L|Behind the scenes|Judy Greer in two gags|Judy Greer voices the client of Bozo the tax accountant and also the assistant to Sylvester Stallone.
 18|16|R|Brands & games|Cap'n Crunch|The episode jokes about how the cereal cuts up the roof of your mouth.
 18|16|R|Music|Ode to My Family|Peter cannot bear this song by the Cranberries.
@@ -14563,7 +14563,7 @@ const NOTES_RAW = String.raw`
 13|8|L|Callbacks across seasons|Peter is the right teacher|Peter really does have the background to teach Brian about being dumb. In "Petarded," a test meant to prove him a genius proved the opposite.
 14|11|L|Small facts|Lois's ideas are ignored|Lois suggests sensible ways to raise college money. Peter goes with a metal detector.
 14|11|L|Small facts|Still practicing|When Brian comes to talk Stewie out of show business, the baby is busy with the drills his parents assigned him.
-16|12|L|Small facts|Stewie raises the accent himself|Dr. Pritchfield never remarks on how Stewie talks. Stewie is the one who mentions his accent first.
+16|12|L|Small facts|Stewie raises the accent himself|Dr. Pritchfield does not bring up how Stewie talks. Stewie is the one who mentions his accent first.
 16|12|L|Small facts|One word brings tears|Stewie has just picked apart the doctor's private life when Dr. Pritchfield calls him lonely, and he starts to cry.
 16|12|L|Small facts|Tea and a long story|Dr. Pritchfield tells his life story after offering Stewie tea. Stewie finds it too long and cuts him off.
 18|5|L|Small facts|Why Quagmire wanted a cafe|Quagmire tells Brian that he was tired of being famous only for his sex life and hoped to do something good for the town.

@@ -622,7 +622,7 @@ const GAGS_RAW = String.raw`
 11x8|An angel lets him pick from Mary and Joseph's list of names
 12x13|The guys search the world to ask him to stop fixing football games
 12x15|Stewie claims to be a better coach than him
-16x20|He shares a stuck elevator with a comatose Peter
+16x20|He shares a slow elevator with a comatose Peter
 18x19|He throws Adam and Eve out of paradise and into Jacksonville
 22x15|He ends up as a mailman after Brian erases religion
 24x6|He gets a prayer from Peter, and an angel named Jerry clears the snow
@@ -3279,7 +3279,7 @@ const GAGS_RAW = String.raw`
 14x5|"Danger Zone" plays while young Peter swings nunchucks
 16x14|Peter hands out sunglasses that play his songs
 17x10|The guys watch Caddyshack, theme song included
-18x1|Joe tells him that the gopher sang it better
+18x1|Joe tells him that the gopher sang it
 20x4|He says that the show has bought him several hot tubs
 # Jolly Farm Revue|gag|The British children's show that Stewie loves enough to leave the country for.
 3x20|Stewie runs away to London to join the cast

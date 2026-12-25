@@ -618,7 +618,7 @@ const STORIES_3_RAW = String.raw`
 17|7|A|Peter is freed, and the same conductor promptly throws him off the train again, this time between the two countries. Meg grabs her skis and rifle, attacks the soldiers' base, and frees her father.
 17|8|A|Stewie sees Brian in a society photo with a very rich and very old widow named Pip. He guesses that it is a con and insists on joining in.
 17|8|A|They move in close and start waiting for the end, only to meet her elderly husband. It is Quagmire in disguise, running the same scheme.
-17|8|B|Peter teaches Chris how to mow lawns for money. Herbert sees Peter from behind in shorts, takes him for another boy, and offers him $600.
+17|8|B|Peter teaches Chris how to mow lawns for money. Herbert sees Peter from behind in shorts, takes him for another boy, and offers Chris $600 to bring him over.
 17|8|A|Quagmire is tired of waiting and offers Brian and Stewie a share if they hurry things along. The news then reports that Pip has died of a heart attack.
 17|8|B|Chris is jealous of Herbert's new favorite and angry that Peter leaves him all the work. The two end up wrestling on the lawn.
 17|8|A|The heirs gather for the reading of the will and learn that Pip was millions in debt. Now all of it belongs to them.

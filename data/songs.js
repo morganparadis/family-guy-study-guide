@@ -461,7 +461,7 @@ const SONGS_RAW = String.raw`
 17|14|The theme song on the stairs|cover|Peter Griffin|Out of breath, Peter sings the show's opening one step at a time.|The "Family Guy" theme|stairs climb tired
 17|15|Apache|played|The Sugarhill Gang|Cleveland shows off his breakdancing in the middle of a prom.||breakdance prom dance
 17|15|One Week|cover|Joe Swanson|Joe tries to keep up with a very fast song and cannot.|Barenaked Ladies|fast words sing along
-17|15|Oye Como Va|parody|Pete's headphones|A gag about a man named Pete and his headphones gets its own version of a Latin rock hit.|Santana|headphones latin rock
+17|15|Oye Como Va|parody|Petes headphones|The cutaway about Peter's own brand of headphones gets its own version of a Latin rock hit.|Santana|headphones latin rock
 17|16|Halfway Down the Stairs|cover|Uncredited singer|A gentle song about sitting on a step appears in the fake DVD commentary episode.|Robin the Frog on "The Muppet Show," from a poem by A. A. Milne|muppets stairs commentary
 17|17|Thunder Island|played|Jay Ferguson|Stewie hauls an island of garbage home to Quahog.||island garbage sea
 17|18|Theme from "Taft"|parody|Brian Griffin, with Donna and backup singers|Brian hopes to have the next history hit with a funk musical about a large president.|Isaac Hayes's "Theme from Shaft" and "Hamilton"|president funk broadway william howard taft
