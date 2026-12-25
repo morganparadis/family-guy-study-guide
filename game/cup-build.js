@@ -1,5 +1,5 @@
 // Dresses a cup circuit: the start line, themed arches, barriers across the side streets, corner boards, dirt tracks, boost strips, ramps, and item boxes.
-// Every shape is our own. All of it is worked out when a race starts and merged into three meshes, and take() removes the lot.
+// Every shape is our own. All of it is worked out when a race starts and merged into a few meshes, and take() removes the lot.
 import { jump, CUT_W } from './cup-course.js';
 
 const INK = '#15161a', SUN = '#ffd60a', RED = '#d2161e', WHITE = '#fff8e6';
@@ -10,12 +10,12 @@ const THEMES = {
   harbor: { a: '#0f8f8a', b: WHITE, dirt: '#b79a6c', rut: '#957b52', block: [3, 1.3, 1.2] },
   garden: { a: '#2f7d3a', b: '#ff8fbf', dirt: '#d9caa0', rut: '#bba97c', block: [3.4, 1.3, 1.1] },
 };
-let paint = null, light = null; // the two materials, made once and kept
+let paint = null, light = null, earth = null; // the three materials, made once and kept. earth is for tracks and ramps: plowed, so snow hardly settles on it
 
 export const buildDressing = (ctx, c) => {
   const { THREE, scene, solids, play } = ctx, heightAt = (x, z) => ctx.world.heightAt(x, z) || 0, T = THEMES[c.def.theme], K = new THREE.Color(), drops = [];
   // ---- writing boxes and flat shapes straight into arrays: at() says where the next ones stand ----
-  const sheet = () => ({ pos: [], nor: [], col: [] }), solid = sheet(), glow = sheet(); let out = solid, ox = 0, oy = 0, oz = 0, oc = 1, os = 0;
+  const sheet = () => ({ pos: [], nor: [], col: [] }), solid = sheet(), glow = sheet(), track = sheet(); let out = solid, ox = 0, oy = 0, oz = 0, oc = 1, os = 0;
   const at = (x, z, h, y = heightAt(x, z)) => { ox = x; oy = y; oz = z; oc = Math.cos(h); os = Math.sin(h); };
   const vert = (p, n) => { out.pos.push(ox + p[0] * oc + p[2] * os, oy + p[1], oz - p[0] * os + p[2] * oc); out.nor.push(n[0] * oc + n[2] * os, n[1], -n[0] * os + n[2] * oc); out.col.push(K.r, K.g, K.b); };
   const quad = (a, b, d, e, n, color) => { K.set(color); const p = d[0] - a[0], q = d[1] - a[1], r = d[2] - a[2], s = e[0] - b[0], t = e[1] - b[1], u = e[2] - b[2], face = (q * u - r * t) * n[0] + (r * s - p * u) * n[1] + (p * t - q * s) * n[2]; for (const v of face >= 0 ? [a, b, d, a, d, e] : [a, d, b, a, e, d]) vert(v, n); }; // turned to face its normal, whichever way round it was given
@@ -55,26 +55,26 @@ export const buildDressing = (ctx, c) => {
 
   // ---- tracks across open land, with a rut down each side and little posts along the edge ----
   const ribbon = (pts, w, stakes) => { const cols = [-w, -w * .62, -w * .3, w * .3, w * .62, w], tint = [T.dirt, T.rut, T.dirt, T.rut, T.dirt], row = i => { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = (b[1] - a[1]) / l, nz = -(b[0] - a[0]) / l; return cols.map(k => { const x = pts[i][0] + nx * k, z = pts[i][1] + nz * k; return [x, heightAt(x, z) + .07, z]; }); };
-    at(0, 0, 0, 0); let last = row(0); for (let i = 1; i < pts.length; i++) { const r = row(i); if (ctx.world.surfaceAt(pts[i][0], pts[i][1]) !== 'road') for (let k = 0; k < 5; k++) quad(last[k], last[k + 1], r[k + 1], r[k], [0, 1, 0], tint[k]); last = r;
-      if (stakes && i % 7 === 0) for (const k of [0, 5]) { const [x, , z] = r[k]; if (ctx.world.surfaceAt(x, z) === 'grass' && c.clear(x, z, -.4)) { at(x, z, 0); box(.16, .8, .16, 0, 0, 0, WHITE); box(.18, .2, .18, 0, .8, 0, T.a); at(0, 0, 0, 0); } } } };
-  for (const d of c.dirt) ribbon(d.pts, d.w, true); ribbon(c.cut.pts, CUT_W * .7, false);
+    at(0, 0, 0, 0); out = track; let last = row(0); for (let i = 1; i < pts.length; i++) { const r = row(i); if (ctx.world.surfaceAt(pts[i][0], pts[i][1]) !== 'road') for (let k = 0; k < 5; k++) quad(last[k], last[k + 1], r[k + 1], r[k], [0, 1, 0], tint[k]); last = r;
+      if (stakes && i % 7 === 0) for (const k of [0, 5]) { const [x, , z] = r[k]; if (ctx.world.surfaceAt(x, z) === 'grass' && c.clear(x, z, -.4)) { out = solid; at(x, z, 0); box(.16, .8, .16, 0, 0, 0, WHITE); box(.18, .2, .18, 0, .8, 0, T.a); at(0, 0, 0, 0); out = track; } } } };
+  for (const d of c.dirt) ribbon(d.pts, d.w, true); ribbon(c.cut.pts, CUT_W * .7, false); out = solid;
   { const p = c.cut.pts[2], q = c.cut.pts[5]; if (p && q) for (const s of [-1, 1]) { const h = Math.atan2(q[0] - p[0], q[1] - p[1]), x = p[0] - Math.cos(h) * s * (CUT_W + .5), z = p[1] + Math.sin(h) * s * (CUT_W + .5); at(x, z, h); box(.24, 1.1, .24, 0, 0, 0, INK); out = glow; box(.32, .32, .32, 0, 1.1, 0, T.b); out = solid; } } // two small lamps are all that marks the shortcut
   // things in the way of a track are knocked flat now, quietly; the town puts them back later
   { const emit = play.emit; play.emit = () => {}; try { const lap = []; for (let i = 0; i < c.n; i++) lap.push([c.X[i], c.Z[i], c.W[i] - 1]); for (const [pts, w] of [...c.dirt.map(d => [d.pts, d.w]), [c.cut.pts, CUT_W], [lap, 0]]) for (let i = 0; i < pts.length; i += 2) { const [x, z] = pts[i]; if (w && ctx.world.surfaceAt(x, z) === 'road') continue; const r = w || pts[i][2]; for (const b of solids.near(x, z, r)) if (b.onHit && !b.car && !b.mission && Math.hypot(b.x - x, b.z - z) < r + .2) { try { b.onHit(16, 9, 9); } catch { /* it stays */ } } } } finally { play.emit = emit; } }
 
   // ---- ramps, boost strips ----
   for (const r of c.ramps) { const tx = Math.sin(r.h), tz = Math.cos(r.h), base = (x, z) => heightAt(x, z); const H = []; for (let i = 0; i <= 20; i++) { H.push([]); for (let j = 0; j <= 8; j++) { const u = -7 + i / 2, v = (j - 4) * .8, x = r.x + tx * u - tz * v, z = r.z + tz * u + tx * v; H[i].push([x, base(x, z) + jump(u, v) + .06, z]); } }
-    at(0, 0, 0, 0); for (let i = 0; i < 20; i++) for (let j = 0; j < 8; j++) { const a = H[i][j], b = H[i + 1][j], d = H[i + 1][j + 1], e = H[i][j + 1], sl = (b[1] - a[1]) * 1.6, edge = j < 1 || j > 6; quad(a, b, d, e, [-tx * sl, 1, -tz * sl], edge ? INK : i >= 14 ? '#5a5d66' : (i >> 1) % 2 ? T.b : T.a); }
+    out = track; at(0, 0, 0, 0); for (let i = 0; i < 20; i++) for (let j = 0; j < 8; j++) { const a = H[i][j], b = H[i + 1][j], d = H[i + 1][j + 1], e = H[i][j + 1], sl = (b[1] - a[1]) * 1.6, edge = j < 1 || j > 6; quad(a, b, d, e, [-tx * sl, 1, -tz * sl], edge ? INK : i >= 14 ? '#5a5d66' : (i >> 1) % 2 ? T.b : T.a); }
     drops.push(ctx.props.lift({ x: r.x, z: r.z, tx, tz, f: jump, r2: 90, kind: 'cup' })); }
   out = glow; for (const s of c.strips) { const n = 3, l = s.len / n; for (let k = 0; k < n; k++) { const p = c.point(s.s + (k - 1) * l, s.side), th = Math.sin(p.h), tc = Math.cos(p.h), lift = (u, v) => heightAt(p.x + u * tc + v * th, p.z - u * th + v * tc) - heightAt(p.x, p.z) + .06; at(p.x, p.z, p.h); const w = s.half, q = l / 2 - .06; quad([-w, lift(-w, q), q], [w, lift(w, q), q], [w, lift(w, -q), -q], [-w, lift(-w, -q), -q], [0, 1, 0], '#123a8c'); arrow(0, Math.max(lift(0, 0), lift(0, q), lift(w, 0), lift(-w, 0)) + .03, 0, w * .8, l * .6, k % 2 ? '#7be8ff' : SUN, false); } } out = solid;
 
   // ---- meshes ----
-  paint ||= new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }); light ||= new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false, side: THREE.DoubleSide });
+  paint ||= new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }); if (!earth) { earth = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 }); earth.userData = { sky: [.12, .12, 0, 0] }; } light ||= new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false, side: THREE.DoubleSide });
   const mesh = (s, m) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(s.pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(s.nor, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(s.col, 3)); const o = new THREE.Mesh(g, m); o.name = 'cup'; scene.add(o); drops.push(() => { scene.remove(o); g.dispose(); }); return o; };
-  const main = mesh(solid, paint); main.receiveShadow = true; mesh(glow, light);
+  const main = mesh(solid, paint); const ground = mesh(track, earth); main.receiveShadow = ground.receiveShadow = true; mesh(glow, light);
   // the item boxes: the same tackle box the streets have
   const boxes = c.rows.flatMap(r => r.boxes), M = ctx.items?.meshes, spin = []; if (M) for (const src of [M.tackle, M.disc]) { const o = new THREE.InstancedMesh(src.geometry, src.material, boxes.length); o.frustumCulled = false; o.renderOrder = src.renderOrder; scene.add(o); spin.push(o); drops.push(() => { scene.remove(o); o.dispose(); }); }
   for (const b of boxes) b.y = heightAt(b.x, b.z); const O = new THREE.Object3D(); let clock = 0;
   const update = (dt, still, on) => { clock += dt; for (const [k, o] of spin.entries()) { let n = 0; if (on) for (const b of boxes) { if (b.back > 0) { if (!k) b.back -= dt; continue; } O.position.set(b.x, b.y + (k ? .08 : 1.15 + (still ? 0 : Math.sin(clock * 2.4 + b.x) * .13)), b.z); O.rotation.y = k || still ? 0 : clock * 1.3 + b.z; O.updateMatrix(); o.setMatrixAt(n++, O.matrix); } o.count = n; o.visible = n > 0; o.instanceMatrix.needsUpdate = true; } };
-  return { boxes, update, tris: (solid.pos.length + glow.pos.length) / 9, blocks: set.length, take() { for (const f of drops) f(); drops.length = 0; } };
+  return { boxes, update, tris: (solid.pos.length + glow.pos.length + track.pos.length) / 9, blocks: set.length, take() { for (const f of drops) f(); drops.length = 0; } };
 };
