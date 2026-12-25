@@ -201,6 +201,7 @@ const REFERENCES_RAW = String.raw`
 6|4|Books & stage|scene|The Mikado|In the DVD version, Stewie the dictator sings his own take on the list song from this comic opera.
 6|4|Movies|scene|Lethal Weapon 2|Peter shoots Stewie with a one-liner from this cop sequel, and Brian says that it does not fit the moment.
 6|4|People|scene|Rob Schneider|Tied up in the house, Peter invents a wild rumor about this comedian to spread later.
+6|4|Movies|scene|Rambo III|Lois fights Stewie in the combat outfit that Sylvester Stallone wears in this sequel.
 6|8|Movies|scene|The Shawshank Redemption|The Monopoly man does time in a very familiar prison.
 6|8|Brands & games|scene|McDonald's|McBurgertown, the chain Peter takes on, spoofs this company.
 6|8|Music|scene|It's the End of the World as We Know It|The R.E.M. song that Peter sings.
@@ -249,6 +250,7 @@ const REFERENCES_RAW = String.raw`
 8|3|Movies|plot|Telefon|This 1977 thriller supplied the idea of sleeper agents woken by a code phrase.
 8|5|TV|plot|Hannah Montana|Stewie sneaks backstage to meet this show's star, who turns out to be an android.
 8|7|TV|scene|The Muppets|Without Cleveland, Peter says the group is like Statler with no Waldorf.
+8|7|Brands & games|scene|Beltway sniper attacks|Jerome's list of things to do with a nephew recalls this 2002 crime near Washington, D.C.
 8|8|TV|scene|The Family Circus|Brian argues at the bar with the dad from this gentle newspaper comic.
 8|9|Brands & games|scene|Hamburger Helper|Peter gets advice from a four-fingered talking glove.
 8|9|Music|scene|Movin' Out|Carter describes his heart attack in the words of this Billy Joel song.
@@ -284,6 +286,7 @@ const REFERENCES_RAW = String.raw`
 9|4|Movies|scene|Raiders of the Lost Ark|Stewie aims a rocket launcher at candy-stealing bullies and calls out "hello."
 9|5|Movies|plot|Rocky III|Lois takes up boxing and faces an opponent modeled on Clubber Lang.
 9|7|Movies|title|Road to|The title pattern comes from seven Crosby and Hope comedies released from 1940 to 1962.
+9|7|People|scene|Nick Jonas|Herbert wishes for a drummer boy while he looks at this pop singer's picture.
 9|8|Music|scene|Ray of Light|Peter, wired on Red Bull, races through a sped-up version of this Madonna video.
 9|9|TV|scene|The Incredible Hulk|The usual opening is replaced by this 1977 show's, with Stewie as Banner and Peter as the monster.
 9|10|Movies|scene|Robin and the 7 Hoods|Peter's support group performs "Mister Booze" from this 1964 film.
@@ -320,6 +323,7 @@ const REFERENCES_RAW = String.raw`
 10|20|Brands & games|title|Eggo|The episode's name plays on this waffle brand's slogan.
 10|20|Movies|scene|Men in Black|Stewie wipes Meg's memory with a small flashing device.
 10|20|Movies|scene|The Passion of the Christ|Ruth dances to music from "Crucify This," the show's made-up sequel to this Mel Gibson film.
+10|22|People|scene|Charles III|In the British version of the show, Stewie yells at this heir to the throne.
 11|1|Books & stage|title|Into Thin Air|The family climbs Mount Everest in an episode named for this book about a deadly climb there.
 11|2|TV|plot|Nielsen ratings|Peter gets the power to decide what stays on television, and abuses it.
 11|3|Books & stage|title|The Old Man and the Sea|The episode's name turns this Hemingway novel into a story about Carter and a cancer cure.
@@ -592,4 +596,5 @@ const REFERENCES_RAW = String.raw`
 24|15|Movies|scene|Moulin Rouge!|The royal parties borrow their music from this Baz Luhrmann film.
 24|15|People|scene|J. K. Rowling|This author is among those sent to the guillotine during the French Revolution story.
 25|0|People|scene|Mother Teresa|The Devil still remembers how Stewie once left this humanitarian nun to die.
+25|0|Music|scene|Jingle Bells|Chris opens the group's caroling with the schoolyard Batman version of this holiday song.
 `;

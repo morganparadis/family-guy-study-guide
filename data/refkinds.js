@@ -840,4 +840,10 @@ Les Moonves|People
 Andie MacDowell|People
 Chris Christie|People
 Alex Guerrero|People
+Apollonia Vitelli|Movies
+Rambo III|Movies
+Beltway sniper attacks|Brands & games
+Nick Jonas|People
+Jingle Bells|Music
+Charles III|People
 `;
