@@ -895,6 +895,59 @@ james-the-cat|peter|enemies|Peter killed him by accident during a prank and then
 loka|chris|love|They were married by local custom because he danced with her.|4x13
 carrie-dog-lover|quagmire|love|They were engaged until he admitted that he hates dogs.|20x3
 carrie-dog-lover|brian|knows|Brian posed as Quagmire's pet and gave her the ring.|20x3
+dr-snelling|peter|work|He had Peter write a letter to Francis.|24x5
+dr-snelling|lois|work|He was her therapist, and he sent her some very unprofessional texts.|24x5
+commander-bensinger|meg|work|He picked her for a trip to Mars.|23x15
+commander-bensinger|seamus|knows|Seamus lost the Mars seat because of his wooden limbs.|23x15
+widow-lloyd|preston-lloyd|family|She is his mother.|23x0b
+widow-lloyd|peter|enemies|Peter broke in to steal back a brooch that had ended up with her.|23x0b
+widow-lloyd|lois|knows|She wound up with Lois's childhood brooch.|23x0b
+peter-hologram|peter|enemies|It took over his family and shut him in the basement.|21x6
+peter-hologram|lois|knows|It tried to take Peter's place as her husband.|21x6
+terminator-peter|stewie|enemies|Stewie designed it, and it came back to kill him.|19x13
+terminator-peter|brian|knows|An older Brian sent it, so it would not hurt him.|19x13
+terminator-peter|peter|friends|It wears his clothes and sings karaoke with him.|19x13
+terminator-peter|giant-chicken|enemies|It shot him and rode away on his motorcycle.|19x13
+baby-squirrel|chris|family|Chris raised it with Stewie.|19x3
+baby-squirrel|stewie|family|He and Chris were its parents for a little while.|19x3
+baby-squirrel|brian|enemies|Brian killed it.|19x3
+baby-squirrel|peter|enemies|Peter took a chainsaw to its home.|19x3
+zac-sawyer|stewie|family|He is Stewie in disguise.|6x8
+zac-sawyer|connie-damico|knows|She was fooled by the disguise.|6x8
+zac-sawyer|brian|friends|He delivered an apology for Brian, who was banned from the studio.|12x11
+lando-griffin|peter|family|He is Peter in disguise.|2x14
+lando-griffin|meg|friends|He dumped her for Connie and then made it up to her at the dance.|2x14
+lando-griffin|connie-damico|knows|He took her to the dance and embarrassed her there.|2x14
+no-trash-cougar|peter|family|He is Peter in a cougar suit.|4x3
+phil-and-candy-straight|bruce|family|He is their son.|19x6
+phil-and-candy-straight|meg|knows|She almost became their daughter-in-law.|19x6
+phil-and-candy-straight|lois|friends|Dinner with them changed her mind about the wedding.|19x6
+phil-and-candy-straight|jeffrey|family|He married their son at a wedding planned for somebody else.|19x6
+lonely-exterminator|peter|knows|He dreamed of a night out with Peter.|17x4
+lonely-exterminator|lois|knows|She and Peter were stuck with him because he would not leave.|17x4
+vernon-water-bear|stewie|friends|He took Stewie in, and Stewie drowned his village by mistake.|17x4
+vernon-water-bear|brian|friends|He helped Brian while Brian was too small to see.|17x4
+allen-stepfather|wild-west|family|He is Wild West's stepfather and carries his juice box.|21x12
+allen-stepfather|old-west|knows|He offered margaritas, and Old West said no.|21x12
+pope|peter|knows|Peter kidnapped him to win over Francis, and he took Peter's side.|2x2
+pope|francis|work|He gave Francis a job on his security team.|2x2
+santa-claus|stewie|enemies|Stewie went north to settle a score and ended up doing his job.|9x7
+santa-claus|brian|work|Brian helped to deliver his presents for one night.|9x7
+santa-claus|peter|enemies|He came to stop Peter's drunken run as a mall Santa.|15x9
+santa-claus|meg|friends|She searched the malls for him after meeting him once.|18x9
+cult-leader|meg|enemies|She nearly fell victim to his cult.|1x3
+cult-leader|stewie|enemies|Stewie mistook him for the Man in White and defeated him.|1x3
+cult-leader|jennifer-cult|work|She mixed the punch for his group.|1x3
+jennifer-cult|meg|friends|She is the friend who came with a deadly cult.|1x3
+human-brian|brian|knows|They are the same character from two different universes.|8x1
+human-brian|stewie|knows|Stewie met him on a tour of parallel worlds.|8x1
+happy-asking-panda|stewie|enemies|It was his new toy, and it was spying on the house.|20x10
+happy-asking-panda|peter|knows|Peter's tiny savings helped to put it out of business.|20x10
+shauna|brian|love|They dated while he campaigned to rename her school.|4x11
+shauna|peter|enemies|Peter fought the renaming that Brian had taken on for her.|4x11
+rabbi-goldberg|peter|knows|They crossed paths when Peter tried to make Chris Jewish.|3x22
+rabbi-goldberg|max-weinstein|knows|They both appear in the same two episodes about faith.|8x2
+seamus-son-woody|seamus|family|Seamus is his father, right down to the wooden limbs.|18x9
 `;
 // Episodes each character appears in, mostly from the wiki's cast lists. * means nearly every episode.
 // Plain mentions and scenes only on the DVD are left out, and the lists have gaps.
@@ -1162,4 +1215,26 @@ griffin-ancestors|2x8,2x4,2x17,3x14,4x13,4x28,10x7,14x11
 james-the-cat|7x12
 loka|4x13
 carrie-dog-lover|20x3
+dr-snelling|24x5
+commander-bensinger|23x15
+widow-lloyd|23x0b
+peter-hologram|21x6
+terminator-peter|19x13
+baby-squirrel|19x3
+zac-sawyer|6x8,12x11,18x4
+lando-griffin|2x14
+no-trash-cougar|4x3,15x4,17x18
+phil-and-candy-straight|19x6
+lonely-exterminator|17x4
+vernon-water-bear|17x4
+allen-stepfather|21x12
+pope|2x2,3x20
+santa-claus|3x16,9x7,7x13,15x9,18x9,23x0b
+cult-leader|1x3
+jennifer-cult|1x3
+human-brian|8x1
+happy-asking-panda|20x10
+shauna|4x11
+rabbi-goldberg|3x22,8x2
+seamus-son-woody|18x9
 `;

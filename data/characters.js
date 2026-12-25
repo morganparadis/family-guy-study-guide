@@ -2447,4 +2447,165 @@ const CHARACTERS_RAW = String.raw`
 - Brian handed her an engagement ring to get Quagmire in trouble, and she said yes.|20x3
 - Quagmire said "walk" at the engagement dinner, and all of her dogs went wild.|20x3
 - She lost her fiance when he finally admitted that he cannot stand dogs.|20x3
+# dr-snelling|Dr. Snelling|Dr. Snelling|Peter and Lois's therapist|Alfred Molina|24x5
+> His advice is good. It is everything else about him that you have to watch.
+- He told Peter to write a letter to his dead father.|24x5
+- He had the wrong idea, because the Francis on Peter's mind was a new waitress at the Clam.|24x5
+- He puts out a weekly newsletter with exactly one joke in it.|24x5
+- He has sent Lois texts that no therapist should send.|24x5
+# commander-bensinger|Commander Bensinger|Commander Bensinger|Head of Quahog's space program|Keith David|23x15
+> He is looking for somebody to send to Mars. He would rather not get them back.
+- He runs QuESO, the local space program.|23x15
+- His plan is to send one student to Mars, and he is after losers, not the best and brightest.|23x15
+- Meg narrowly won the seat over Seamus, whose wooden limbs were against the rules.|23x15
+- The flight came down in the ocean, and Meg and Lois were both rescued.|23x15
+- Consuela was sorry to hear that his program has nothing to do with cheese.|23x15
+# widow-lloyd|Widow Lloyd|Widow Lloyd|Preston's mother|Debra Wilson|23x0b
+> Widow is her first name. As far as anyone can tell, her husband is fine.
+- She is the mother of Preston Lloyd, Peter's boss at the brewery.|23x0b
+- Her first name really is Widow, although her husband still seems to be alive.|23x0b
+- She ended up with the Christmas tree brooch that Lois has had since she was a girl.|23x0b
+- Peter had given the brooch away in an office gift swap, so he sneaked into a senior home to steal it back.|23x0b
+- Peter borrowed her glaucoma sunglasses to look like the Terminator.|23x0b
+# peter-hologram|Peter's Hologram|Peter's Hologram|The better Peter from the carnival||21x6
+> Peter had a copy made to do the boring parts of his life. The copy decided to keep the rest too.
+- It came out of the Holo-Maker 9000 at a Halloween carnival.|21x6
+- Peter trusted the machine as soon as he heard that Star Trek used the same technology.|21x6
+- It tells a lot of lies, and one of them is that it has a black belt.|21x6
+- It wanted the family for itself and locked Peter in the basement.|21x6
+- It learned about feelings from a single episode of This Is Us.|21x6
+- When it takes a beating, it flickers into Homer Simpson and Fred Flintstone.|21x6
+# terminator-peter|Terminator Peter|Terminator Peter|Killer robot from the future||19x13
+> Stewie drew up a robot to punish Lois for a plate of broccoli. The future built it, and then sent it after Stewie.
+- Stewie came up with the design but gave up on it because nobody could build it yet.|19x13
+- An older Brian reprogrammed it to kill Stewie after an Instagram comment ended their friendship.|19x13
+- It got its clothes from the real Peter, who tossed them out of a restroom window at the Clam.|19x13
+- It walked into the Clam with no weapon and came out with a gun of Cleveland's.|19x13
+- It shot Ernie the Giant Chicken and took his motorcycle.|19x13
+- It backed down at a motel when Brian stepped in front of Stewie.|19x13
+- It sang "Here Comes the Hotstepper" at karaoke with the real Peter.|19x13
+# baby-squirrel|The Baby Squirrel|The Baby Squirrel|Orphan raised by Chris and Stewie||19x3
+> Two brothers, one tiny orphan, and a very good Christmas card. Then Brian came home.
+- Peter cut down its tree with a chainsaw because he was looking for the Keebler elves.|19x3
+- Chris and Stewie took it in and raised it as if they were its parents.|19x3
+- They had a Christmas card photo taken with it at Sears.|19x3
+- They set the video of its first steps to "I Love L.A." after turning down a long list of songs about walking.|19x3
+- Brian killed it.|19x3
+- The brothers went to couples counseling with Bruce afterward.|19x3
+# zac-sawyer|Zac Sawyer|Zac Sawyer|Stewie's teenage disguise|Seth MacFarlane|6x8
+> The coolest kid at James Woods High was a baby in a costume.
+- Stewie made him up to prove that he could be popular in high school.|6x8
+- He won over the school, Connie D'Amico included.|6x8
+- He came back so that Stewie could get into a television studio and say sorry for Brian.|12x11
+- He stormed out of that studio to the sound of "Here I Go Again."|12x11
+- His third outing came in season 18.|18x4
+# lando-griffin|Lando Griffin|Lando Griffin|Peter's teenage disguise|Seth MacFarlane|2x14
+> He was cool, he was gone too soon, and he was Peter in a jacket.
+- Peter went undercover at the high school to stop kids from licking toads.|2x14
+- He sang the students out of the habit with a number based on Grease.|2x14
+- He promised to take Meg to the Winter Snow Ball and then dropped her for Connie D'Amico.|2x14
+- He told the whole dance that he should have come with Meg.|2x14
+- He was reported dead at Deadman's Curve. The police found no body and told everyone to move on.|2x14
+- The school flag flew at half-staff for him, even though he never existed.|2x14
+- Peter and Connie both seem to have forgotten him by season 7.|7x13
+# no-trash-cougar|Gary the No-Trash Cougar|Gary the No-Trash Cougar|Peter's anti-littering mascot||4x3
+> Give a hoot was taken. So Peter put on a cougar suit.
+- He is a mascot against littering, played by Peter in a cougar costume.|4x3
+- His costume hangs in the hallway when the show takes viewers behind the scenes.|15x4
+- It also turns up in the storage unit where Peter spends the night.|17x18
+- The outfit was popular enough to be made into an action figure.|4x3
+# phil-and-candy-straight|Phil and Candy Straight|Phil and Candy Straight|Bruce's parents||19x6
+> The Straights had one big hope for their son. It was right there in the family name.
+- They are the mother and father of Bruce.|19x6
+- They pressed him to settle down, and he proposed to Meg.|19x6
+- They had dinner with the Griffins and won over Lois, who had been against the wedding.|19x6
+- Bruce came out to them at the altar and proposed to Jeffrey on the spot.|19x6
+- The priest would not marry the two men, so Peter did it with his parents there.|19x6
+# lonely-exterminator|The Lonely Exterminator|The Lonely Exterminator|Bug man in need of a friend||17x4
+> He came about the bugs. He stayed for the company.
+- He came to the Griffin house while Stewie and Brian were shrunk to a tiny size.|17x4
+- He was much more interested in having somebody to talk to than in any insects.|17x4
+- Peter heard "exterminator" and took him for a former Terminator.|17x4
+- He put on sunglasses and promised to be back.|17x4
+- He daydreamed about spending an evening with Peter.|17x4
+# vernon-water-bear|Vernon|Vernon the Water Bear|Leader of the water bears|Kyrie Irving|17x4
+> He is too small to see and too kind to last on this show.
+- He leads a village of microscopic water bears.|17x4
+- His people took in Stewie and Brian when the two of them were shrunk.|17x4
+- One of his neighbors is a tiny version of Patrick Stewart.|17x4
+- Stewie thanked the village with one drop of water after he grew back, and it drowned them all.|17x4
+- Stewie got through his grief by watching Jean-Claude Van Damme.|17x4
+- He speaks with the voice of Kyrie Irving, a basketball star.|17x4
+# allen-stepfather|Allen|Allen|Wild West's stepfather|Tony Hale|21x12
+> Every cowboy needs a sidekick. This one packs snacks.
+- He is the stepfather of Mayor Wild West, and he helps look after him.|21x12
+- He carries a juice box in case the mayor's blood sugar drops.|21x12
+- He thought that margaritas would be a nice way to celebrate a jailbreak.|21x12
+- Old West turned the idea down because that is not his drink.|21x12
+- He is against vaccines.|21x12
+# pope|The Pope|The Pope|The guest Peter kidnapped|Dwight Schultz|2x2
+> He came to town for a visit. Peter took him home to settle a family argument.
+- Peter kidnapped him to patch things up with Francis.|2x2
+- Peter told him that they were in Boston and pointed out a barn as Harvard.|2x2
+- When he said that it was only a barn, Peter asked if he had gone to Yale.|2x2
+- Francis yelled at him too, and he decided that Peter must be a very patient son.|2x2
+- He hired Francis, who turned out to be a rather rough bodyguard.|2x2
+- His car has two license plates in one, and they do not match.|2x2
+# santa-claus|Santa Claus|Santa Claus|The real one, and he is tired||3x16
+> He has delivered presents to Quahog, chased Peter in a mall, and nearly died of overwork. He keeps coming back anyway.
+- Stewie went to the North Pole to get even with him and found him sick and worn out.|9x7
+- Brian and Stewie took over his deliveries for a night and made a mess of it.|9x7
+- His presents for the neighbors included handcuffs for Quagmire and a wheelchair flag for Joe.|9x7
+- He showed up in person when Peter started drinking on the job as a mall Santa.|15x9
+- He visits every mall at least once a year, and that is how Meg met the real one.|18x9
+- He frightened Stewie badly in season 3.|3x16
+- He was once pulled over on Christmas Eve.|7x13
+- His masseuse was with him when he got the news that Meg had been vaporized.|23x0b
+# cult-leader|The Cult Leader|The Cult Leader|Man in the white robe|John O'Hurley|1x3
+> He promised his followers a better place. Then he met a baby with a grudge.
+- He runs a deadly cult that Meg got mixed up with.|1x3
+- His followers planned to drink a poisoned punch together.|1x3
+- Peter got Meg away from his group, but he was not finished yet.|1x3
+- Stewie took him for the Man in White who had delivered him, and finished him off.|1x3
+# jennifer-cult|Jennifer|Jennifer|Meg's friend with a secret|Rachael MacFarlane|1x3
+> A friend invites you over, and there is punch. It is a good idea to ask what is in it.
+- She is a friend of Meg's.|1x3
+- She also belongs to a deadly cult.|1x3
+- Her punch recipe is cyanide, arsenic, rat poison, and a book by Paul Reiser.|1x3
+- She was Rachael MacFarlane's first part on the show.|1x3
+- Being Seth's sister did not get Rachael out of an audition for her.|1x3
+# human-brian|Human Brian|Human Brian|Brian as a man with a dog's life|Seth MacFarlane|8x1
+> In a world run by dogs, somebody has to be the pet.
+- He comes from a universe where dogs are in charge and people are kept as pets.|8x1
+- He is that world's version of Brian, and he belongs to a dog version of the Griffins.|8x1
+- He has dark hair shaped like the top of Brian's head, a big nose, a white sweater, and a collar.|8x1
+- He told Brian that life is a dog-eat-dog business.|8x1
+- He was hit by a car, much as Brian himself was four seasons later.|8x1,12x6
+- Seth MacFarlane called Brian the simplest character to redesign for that world.|8x1
+# happy-asking-panda|The Happy Asking Panda|The Happy Asking Panda|The toy that asks too many questions||20x10
+> It is soft, it is cute, and it would love to know your bank balance.
+- It was the toy that every child wanted for Christmas in season 20.|20x10
+- It is really a spy that gathers information for a foreign government.|20x10
+- Stewie had one, and it secretly stole bank data.|20x10
+- The plan failed because people like Peter have less in savings than one panda costs to make.|20x10
+- It looks a lot like a Furby, a toy that real spy agencies once banned.|20x10
+# shauna|Shauna|Shauna|The teacher Brian dated||4x11
+> Brian wanted to impress her, so he tried to rename a school. Peter wanted Brian back, so he called James Woods.
+- She is a teacher who went out with Brian.|4x11
+- Brian took up a campaign to rename James Woods High after Martin Luther King Jr. to please her.|4x11
+- Peter brought in James Woods himself to stop it.|4x11
+- Brian told her how a silly stunt cost Peter a job with an airline.|4x11
+- She and Brian broke up near a movie theater with an Ashley Judd title on the sign.|4x11
+# rabbi-goldberg|Rabbi Goldberg|Rabbi Goldberg|Quahog's rabbi|Ben Stein|3x22
+> When faith comes up in Quahog, this is the man with a dry answer.
+- He first appears when Peter wants Chris to become Jewish.|3x22
+- That episode was held back from network television, so many viewers met him late.|3x22
+- He returns when Lois learns about her own Jewish family.|8x2
+- His voice is Ben Stein, who is Jewish himself.|3x22
+# seamus-son-woody|Woody Levine|Woody Levine|Seamus's son||18x9
+> He is a chip off the old block, and with this family that is hardly a figure of speech.
+- He is the son of Seamus, the fisherman.|18x9
+- He has the same wooden arms and legs as his father.|18x9
+- Seamus promised that he would be a regular from now on, and nobody got very excited.|18x9
+- He and his father appear at a table that was empty only a moment before.|18x9
 `;
