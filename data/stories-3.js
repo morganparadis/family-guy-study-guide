@@ -694,7 +694,7 @@ const STORIES_3_RAW = String.raw`
 17|18|open|On Joyce Kinney's talk show, Tricia Takanawa promotes her new book about getting rid of anything that does not make you happy. Lois is inspired.
 17|18|A|She asks the family to go through their belongings and part with the junk. Peter is especially attached to his, which includes a fortune in old cigarette coupons.
 17|18|A|Lois loves her tidy new home and cannot stop there. She decides that her husband does not bring her joy, either, and Peter has to go.
-17|18|A|Quagmire will not take Peter in. He ends up sleeping in a storage unit surrounded by souvenirs of old episodes, including his glued-together copy of "Surfin' Bird."
+17|18|A|Peter does not last long at Quagmire's house. He ends up sleeping in a storage unit surrounded by souvenirs of old episodes, including his glued-together copy of "Surfin' Bird."
 17|18|A|Lois goes on to throw out the children and everything else she owns. Alone in a perfectly empty house, she is miserable and sees what she has really lost.
 17|18|A|She stumbles into Stewie's time machine and is swept through the 1950s, the 18th century, the future, and the Stone Age before her family catches up with her.
 17|19|open|Peter takes the family to a convention for internet stars and challenges a young man named Corey to make Meg famous. Brian is thrown out for a crude remark.

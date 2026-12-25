@@ -238,13 +238,13 @@ const STORIES_1_RAW = String.raw`
 3|4|B|Eliza speaks like royalty at her party and nearly wins the bet for Stewie. Then she wets herself, and the old accent comes roaring back.
 3|4|A|The guys are released just before the killer can strike, and Horace buys back the bar. Nigel is sent home to England and hanged for his crime.
 3|4|end|Eliza writes from an orphanage and promises Stewie that she will kill Lois if she ever gets out. He finds it a lovely letter.
-3|5|open|Peter loves to beat Chris at everything until he discovers that his son is better equipped than he is. His pride never recovers, and he goes looking for ways to feel manly.
+3|5|open|Peter loves to beat Chris at everything until he starts to feel that his son is more of a man than he is. His pride never recovers, and he goes looking for ways to feel tough.
 3|5|A|Peter buys a ridiculously long car, then finds the National Gun Association. A pro-gun history film and a room full of new friends convince him that a weapon is the answer.
 3|5|B|Meg tries out for cheerleading and is put on the flag squad instead. During a performance, Connie D'Amico and her friends blast her with rotten meat in front of the school.
 3|5|A|Over Lois's objections, Peter takes Chris on a hunting trip to prove who is the better man. He acts like a movie cowboy and gets them into deep trouble.
 3|5|B|Connie invites Meg to her birthday party, and Lois talks her into going. It is another cruel trick, and Lois finally sees that kindness will not work on these girls.
 3|5|A|A bear attacks, and Peter is no use at all. Chris keeps his head, drives the animal off, and saves his father's life.
-3|5|end|Peter admits that courage counts for more than size and tells Chris that he is proud. Back in town, Lois gives up on being nice and helps Meg get her revenge.
+3|5|end|Peter admits that being a man is about courage and tells Chris that he is proud. Back in town, Lois gives up on being nice and helps Meg get back at Connie's crowd.
 3|6|open|Peter and Lois have an anniversary, and he sends her on a romantic scavenger hunt. It is really a trick to keep her busy while he plays golf with his friends.
 3|6|A|Lois follows his clues all over town and slowly realizes that he has ditched her. Out on the course, Peter keeps playing in a storm and is struck by lightning.
 3|6|A|Out of his body, Peter meets Death, who says that his time has not come. His marriage is in danger, though, and he has to learn why before it is too late.
@@ -308,7 +308,7 @@ const STORIES_1_RAW = String.raw`
 3|14|A|Peter then finds a picture proving that Nate was enslaved by Lois's own family. He confronts Carter, who pays him $20,000 to stay quiet about it.
 3|14|A|Peter spends the money turning the living room into a copy of the Pee-wee's Playhouse set. Cleveland and his friends are disgusted at how selfish he has been.
 3|14|B|Stewie ties up a cheerleader and takes her place on top of the human pyramid. It collapses under him, along with his hopes of commanding the crowd.
-3|14|end|Nate appears to Peter in a bathroom mirror and tells him to do some good with his windfall. Over the credits, Peter performs a hip-hop version of the theme song.
+3|14|end|Nate appears to Peter in a bathroom mirror and shows him how selfish he has been. Peter throws the rest of the money onto the court at a basketball game to share it, and over the credits he raps the theme song.
 3|15|open|The neighbors hold a car wash for charity, and a masked thief grabs the money. Joe chases him and fails to catch him, which destroys his confidence.
 3|15|A|Joe mopes and gives up, so Peter talks him into entering a decathlon for athletes with disabilities. He trains him hard, and Joe slowly gets excited again.
 3|15|B|Meg, Chris, and Stewie find a money clip with $26 in it. Nobody will share, so they agree to wait for the owner and guard it, and each other, day and night.
