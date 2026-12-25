@@ -35,6 +35,7 @@ const scenery = ctx.scenery = buildScenery(ctx); // fences, paving, fields, dock
 await stage(.84, 'Warming up the wagon...');
 const car = ctx.car = makeCar(ctx);           // car, controls, chase camera
 if (play.save.options.sound !== false) void car.audio.context; // opening the sound device stops the picture for about a second, so it is done here and not at the first tap. It stays silent until then
+let warm = null; try { warm = makeWarm(ctx); } catch (e) { console.warn('warm:', e.message); }
 await window.questionFiles; // the systems below read the question files (see index.html)
 const systems = [];
 for (const [name, file, build] of [['music', './music.js', 'buildMusic'], ['trivia', './trivia.js', 'buildTrivia'], ['traffic', './traffic.js', 'buildTraffic'], ['cops', './cops.js', 'buildCops'], ['missions', './missions.js', 'buildMissions'], ['collect', './collect.js', 'buildCollect'], ['extras', './extras.js', 'buildExtras'], ['feel', './feel.js', 'buildFeel'], ['races', './races.js', 'buildRaces'], ['items', './items.js', 'buildItems'], ['life', './life.js', 'buildLife'], ['sky', './sky.js', 'buildSky'], ['boats', './boats.js', 'buildBoats'], ['friends', './friends.js', 'buildFriends'], ['chases', './chases.js', 'buildChases'], ['cup', './cup.js', 'buildCup'], ['first', './first.js', 'buildFirst'], ['next', './next.js', 'buildNext'], ['menu', './menu.js', 'buildMenu']]) {
@@ -43,14 +44,14 @@ for (const [name, file, build] of [['music', './music.js', 'buildMusic'], ['triv
 }
 look.hud.coins(play.save.coins);
 window.game = ctx;
-let last = performance.now(), paused = false, frames = 0, warm = makeWarm(ctx);
+let last = performance.now(), paused = false, frames = 0;
 const step = now => {
   requestAnimationFrame(step);
   const dt = Math.min(.05, (now - last) / 1000) * (ctx.feel?.pace(now) ?? 1); last = now; // feel.js holds time for a blink on a big hit
   if (paused) return;
   for (const part of look.hud.paused ? [car, look] : [car, world, town, props, scenery, ...systems, look]) part.update?.(dt, car.state);
   look.render(car.camera);
-  if (warm && ++frames >= 2) { let ready = true; try { ready = warm(car.camera); } catch (e) { console.warn('warm:', e.message); } if (ready) { warm = null; window.loading?.done(); } } // the town is on screen, and so has been one of everything else
+  if (frames < 1e9 && ++frames >= 2) { let ready = true; try { ready = !warm || warm(car.camera); } catch (e) { console.warn('warm:', e.message); } if (ready) { warm = null; frames = 1e9; window.loading?.done(); } } // the town is on screen, and so has been one of everything else
 };
 document.addEventListener('visibilitychange', () => { paused = document.hidden; last = performance.now(); });
 requestAnimationFrame(step);
