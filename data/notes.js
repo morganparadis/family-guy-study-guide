@@ -5396,6 +5396,8 @@ const NOTES_RAW = String.raw`
 7|10|R|Brands & games|FedEx|The shipping company is in a cutaway about a man who talks extremely fast. Speed talker John Moschitta Jr. is in the cast.
 7|10|R|TV|Law & Order|Peter gives a good performance on this crime drama until he has to scratch.
 7|10|L|Behind the scenes|Fleckenstein's return|Matt Fleckenstein had written one earlier episode, "Brian Goes Back to College," in season 4.
+7|10|L|Small facts|The duck with the wrong nose|The "Handi-Quacks" duck whose nose causes all the trouble has a name to match: Poopyface Tomato Nose. The Fox boss wants a plum there instead of the tomato.
+7|10|L|Small facts|A pilot built on one gag|Peter and Chris base their whole first "Handi-Quacks" cartoon on a joke about a wood stove and a house of cards.
 7|12|L|Banned, cut, and changed|Venezuela took the show off the air|Officials in Venezuela objected to this episode's support for legal marijuana. In September 2009, they told channels to drop Family Guy or face fines.
 7|12|L|Behind the scenes|Stoner of the Year|High Times magazine named Brian its Stoner of the Year for 2009, a title that is said to have never gone to a cartoon character before.
 7|13|L|Behind the scenes|Elyse Keaton and Fred Flintstone|Meredith Baxter-Birney plays Elyse Keaton, her Family Ties role, and Jeff Bergman does the voice of Fred Flintstone.
@@ -10657,6 +10659,8 @@ const NOTES_RAW = String.raw`
 10|19|L|Callbacks across seasons|What wins Stewie's heart|Stewie has spent years failing to get rid of Lois. Penelope has already dealt with her own mother, and that is when he falls for her.
 10|19|L|Hidden details|Consuela cleans up after villains|Look for Consuela in the weapons room. Even a collection like that has to be dusted by somebody.
 10|19|L|Callbacks across seasons|Stewie and Dr. Seuss go way back|The awful reading in the cutaway is not Stewie's first bad time with this author. In "Love, Blactually," he found a very dark Horton book.
+10|19|L|Small facts|Brian's night with the student|Stewie meets Penelope at a low point in his friendship with Brian, who has just stayed out all night with a college student and left him feeling ignored.
+10|19|L|Small facts|Two countries dragged in|Stewie and Penelope do more than knock over landmarks. They also set off a nuclear war between India and Pakistan.
 10|23|R|Movies|Back to the Future Part III|Peter and Ernie's time-hopping brawl brings in a DeLorean hitched to a steam locomotive, straight from the third film of this series.
 10|23|R|Movies|Sherlock Holmes|Ernie's apparent death during the chicken fight is modeled on a scene from the 2009 film.
 10|23|R|People|Anna Kendrick|The actress guest voices Nora, Joe's attractive new partner whose kiss sets the plot in motion.
@@ -11005,6 +11009,7 @@ const NOTES_RAW = String.raw`
 9|6|R|People|Christopher Hitchens|Brian is booked to discuss church and state with him on the talk show, but he cannot attend and other panelists fill in.
 9|6|R|People|Renee Zellweger|Brian spots the actress at the front of a restaurant and berates Stewie for not getting them a table up there.
 9|6|L|Small facts|A very bad finish on air|Trying to win back Bill Maher's respect, Brian panics and wets himself, and Maher chases him off the set with a newspaper.
+9|6|L|Behind the scenes|A crowded Sunday|The episode went up against the American Music Awards and Sunday Night Football, and about 6.59 million people still watched it.
 10|16|R|Music|Sheer Heart Attack|The heart attack that kills the villain after Stewie shows him the Queen cover appears to nod to this Queen title.
 10|16|R|Music|Killer Queen|The Queen song that lends the episode its name plays as the credits roll.
 10|16|L|Small facts|Jason drops off his son|When Joe says a camper was murdered, everyone turns to Jason Voorhees, who explains that he is only there to sign up his boy, Justin.
@@ -12190,6 +12195,8 @@ const NOTES_RAW = String.raw`
 13|17|L|Small facts|Losing still earns respect|Neeson easily wins the final brawl. Peter's friends are impressed anyway, because he went through with it and lived.
 13|17|L|Behind the scenes|The milestone moved here|Fox's 250th episode label had been meant for "Stewie Is Enceinte" before it was attached to this one.
 13|17|L|Small facts|Two episodes, one grape|Stewie tries to get rid of his rival Landon by having him swallow a whole grape. In "Stand by Meg," Stewie is the one who chokes on one.
+13|17|L|Small facts|Hundreds of wolves|In Peter's phony confession booth, Neeson owns up to killing hundreds of wolves as well as to shoplifting.
+13|17|L|Behind the scenes|First on Fox, last in its slot|About 3.71 million people watched. That was the best number for any Fox show that night, yet the smallest audience of any show in its time slot.
 14|10|R|Music|Wrecking Ball|In the guys' music video, a naked Peter swings on a wrecking ball shaped like a marshmallow, mocking this Miley Cyrus video.
 14|10|R|Music|Gangnam Style|The K-pop number that the guys film for Quagmire includes visual nods to this worldwide hit by PSY.
 14|10|R|Music|Touch My Body|This Sistar video is the one that keeps playing in Korea and gets Peter hooked on K-pop.
@@ -14268,6 +14275,8 @@ const NOTES_RAW = String.raw`
 13|12|L|Callbacks across seasons|A second chance after Dylan|Stewie sells Brian on fatherhood by calling it a chance to do better than he did with his son Dylan.
 13|12|L|Small facts|A worrying day at the park|An outing with the litter makes it clear that several of the babies have health problems. Stewie and Brian start to fret about the bills.
 13|12|L|Small facts|The news plants the idea|Peter and his friends decide to become internet stars after watching a report about somebody else's hit video.
+13|12|L|Small facts|Peter's photo a day|One of the videos Peter shows the guys is made from pictures that he took of himself every day for a year.
+13|12|L|Small facts|The last word is about cake|The episode ends at Stewie's baby shower, where he lets one of the guests know that she has had enough cake.
 16|3|L|Small facts|Goats instead of a lawn mower|Peter gets a herd of goats so he will not have to cut the grass. They are tearing up the house when Lois's parents drop by.
 16|3|L|Small facts|A getaway booked while drunk|Peter and Lois come home tipsy and learn that they have made plans for a weekend away. They decide to go anyway.
 16|3|L|Small facts|The kids save the marriage|Peter and Lois drive home planning to separate. Seeing their children waiting for them changes their minds.
@@ -14480,6 +14489,7 @@ const NOTES_RAW = String.raw`
 8|4|L|Small facts|The errand Brian never should have run|Brian is supposed to be picking up medicine for Rita's broken hip when he cheats on her.
 8|4|L|Small facts|Too young for her|The Griffins spend the episode calling Rita too old. She leaves Brian because she thinks that he is too young.
 8|4|L|Callbacks across seasons|Rita gets another say|Rita comes back in "Valentine's Day in Quahog," when Stewie gathers the women from Brian's past.
+8|4|L|Behind the scenes|An evening of MacFarlane|Fox filled the night with Seth MacFarlane's work. This episode led into "Seth and Alex's Almost Live Comedy Show," which he hosted with Alex Borstein.
 8|11|L|Small facts|Training for the rodeo|Peter gets ready for the rodeo by practicing on Meg and Chris. The bull turns out to be a different matter.
 8|11|L|Small facts|Consuela visits her son|Consuela has a son in prison named Rodrigo. Before she leaves, she wipes down the glass between them.
 8|11|L|Small facts|Love by mail|Meg and Luke, the prisoner she falls for, first got to know each other as pen pals.
@@ -15070,6 +15080,8 @@ const NOTES_RAW = String.raw`
 12|14|L|Small facts|The wedding has guests who object|Lois and the rest of the family arrive in the middle of the ceremony to tell Peter everything that is wrong with his plan.
 12|14|L|Callbacks across seasons|A season with two secret twins|Peter keeps a hidden brother in the dark here. Earlier the same season, "Vestigial Peter" found another one growing in his neck.
 12|14|L|Callbacks across seasons|Two Vermont trips in one season|Peter drives Chris to Vermont for a wedding. Five episodes later, in "Meg Stinks!," he drives Meg there for a college interview.
+12|14|L|Behind the scenes|The most watched cartoon of the night|About 4.38 million people watched, which put this ahead of The Simpsons, Bob's Burgers, and American Dad! that evening.
+12|14|L|Small facts|Chris plans the details|On the drive to Vermont, Chris goes through everything that a proper wedding needs, from the gift registry to the dance at the reception.
 23|1|R|Places|San Diego|The Top Gun spoof opens in this California city in 1969, with Maverick and Goose hoping to do well at flight school.
 12|7|R|TV|The Muppet Show|In a cutaway, Kermit the Frog tells Miss Piggy that their little one, Kermie Jr., does not seem well.
 12|7|R|Brands & games|Pop-Tarts|Peter and Quagmire put their best harmonies into a song about spreading butter on this toaster pastry.
@@ -15587,6 +15599,8 @@ const NOTES_RAW = String.raw`
 24|0b|L|Small facts|Back to back for a duet|Peter agrees to sing with Lois in the pageant if they stand back to back, so that neither is distracted by the other's rear end.
 24|0b|L|Small facts|Peter gets stuck under the ice|Peter's tour of Townsville's Christmas fun goes wrong when he ends up trapped beneath the skating rink.
 24|0b|L|Small facts|Carter wants the whole town ruined|Stealing one pie recipe is not enough for Carter. He decides that Lois should bankrupt all of Townsville.
+24|0b|L|Small facts|Lois works on any kind of ride|The opening shows how busy Lois is by moving her from subway to horse-drawn carriage to bus to Segway without a pause in her work on her laptop and phone.
+24|0b|L|Small facts|A scene that can be cut|When Cleveland and Joe turn up, Peter remarks that some red states can drop the scene and the story will still make sense.
 24|1|L|Banned, cut, and changed|It was going to be Peter|The first idea for this story had Stewie getting high with Peter. The writers switched to Lois because her history with Stewie gave the scene more weight.
 24|1|L|Behind the scenes|Not written as a milestone|Nobody set out to make this the 450th episode. The producers picked it from several finished stories because they liked it best.
 24|1|L|Behind the scenes|The audience heard it first|The script went over so well with a crowd at a live table read in Los Angeles that Alec Sulkin counts it among his favorites.
