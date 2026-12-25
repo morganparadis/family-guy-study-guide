@@ -36,12 +36,12 @@ const makePics = ({ clips, videos = [], frames = {}, stills, refPics, people, FA
   };
   const moment = (e, used, text, slug) => fresh(e, used, text, slug) || scene(e);
   // for an episode's story, beat by beat: a clip or a video frame only when its caption is about the very thing the beat tells. Most beats get none
-  const PLAIN = /^(griffin|family|scene|old|new|man|guy|get|got|goe|make|take|one)$/;
+  const PLAIN = /^(griffin|family|scene|old|new|man|guy|get|got|goe|make|take|one|out|over|time|top)$/;
   const beats = (e, texts, used) => {
     whoIn(''); const main = Object.entries(SHORT).map(([s, n]) => [s, new RegExp('\\b' + n + '\\b')]), cast = t => [...main, ...named.filter(q => !SHORT[q[0]])].filter(([, r]) => r.test(t)).map(q => q[0]), told = texts.map(t => [new Set(cast(t)), wordsOf(t)]), all = [], out = texts.map(() => null);
     const weigh = (id, say, make) => {
       const who = [...new Set(cast(say))], own = wordsOf(who.map(s => people.find(p => p.slug === s).name + ' ' + (SHORT[s] || '')).join(' ')), w = [...wordsOf(say)].filter(x => !own.has(x) && !PLAIN.test(x)); if (!w.length || used.has(id)) return;
-      told.forEach(([in1, has], i) => { const n = w.filter(x => has.has(x)).length, part = n / w.length; if (who.every(s => in1.has(s)) && (n > 1 && part > .6 || part === 1 && who.length > 1)) all.push({ i, id, make, score: n + part + who.length / 2 }); });
+      told.forEach(([in1, has], i) => { const n = w.filter(x => has.has(x)).length, part = n / w.length; if (who.every(s => in1.has(s)) && (n > 1 && part >= .75 || part === 1 && who.length > 1)) all.push({ i, id, make, score: n + part + who.length / 2 }); });
     };
     for (const c of byEp.get(e.s + 'x' + e.e) || []) if (!c[4]) weigh(c[1], c[2], () => ofClip(c, '', true)); // one that belongs to a cutaway or a note is shown with it
     // the middle frame is often the video's cover, which the page already shows

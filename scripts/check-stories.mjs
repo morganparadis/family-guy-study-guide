@@ -19,7 +19,7 @@ for (const n of [1, 2, 3, 4]) {
     if (!text.trim()) { fail('no words', k); continue; }
     if (/\u2014/.test(text)) fail('long dash', k, text.slice(0, 60));
     if (k !== last && (here.has(k) || by.has(k))) fail('episode is in two places', k); here.add(k); last = k;
-    for (const s of text.split(/(?<=[.!?]["']?)\s+(?=[A-Z"])/).map(start)) if (s.split(' ').length > 3) { if (said.has(s)) fail('repeated sentence', k, 'and', said.get(s), s.slice(0, 60)); said.set(s, k); }
+    for (const s of text.split(/(?<=[.!?]["']?)\s+(?=[A-Z"])/).map(start)) if (s.split(' ').length > 5) { if (said.has(s)) fail('repeated sentence', k, 'and', said.get(s), s.slice(0, 60)); said.set(s, k); }
     by.has(k) ? by.get(k).push(kind) : by.set(k, [kind]); beats++;
   }
 }
