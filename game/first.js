@@ -48,6 +48,7 @@ export const buildFirst = ctx => {
   const start0 = ctx.world.net.nearest(ctx.world.start.x, ctx.world.start.z), dist = o => Math.hypot(o.x - car.x, o.z - car.z);
   const firstStop = () => { const r = start0.road; let best = null, low = 1e9; for (let s = 0; s < r.len; s += 3) { const p = ctx.world.net.at(r, s), d = Math.abs(Math.hypot(p.x - ctx.world.start.x, p.z - ctx.world.start.z) - 62) + (p.x > ctx.world.start.x ? 200 : 0); if (d < low) { low = d; best = { x: p.x, z: p.z }; } } return best; }; // a right turn out of the driveway, past the first coins
   const coinNear = () => { let best = null, low = 1e9; const s = Math.sin(car.heading), c = Math.cos(car.heading); for (const q of ctx.collect.coins) { if (!q.on) continue; const dx = q.x - car.x, dz = q.z - car.z, d = Math.hypot(dx, dz), cost = d + (dx * s + dz * c < 0 ? 45 : 0) + (q.line.n < 5 ? 30 : 0); if (cost < low) { low = cost; best = q; } } return best; };
+  const tapeNear = () => { let best = null, low = 1e9; for (const t of ctx.collect.tapes) if (!t.found) { const d = dist(t); if (d < low) { low = d; best = t; } } return best; }; // also where the map leads during the boost and the drift, so there is always somewhere to go
   const STEPS = [
     { title: 'Take the wheel', text: () => `Hold ${keys('W', 'RT', 'GAS')} to go and ${touch() ? 'slide the ' + k('steering pad') : pad() ? 'use the ' + k('left stick') : k('A') + ' ' + k('D')} to steer. Turn right out of the driveway and drive to the green ring.`,
       enter: r => { r.to = firstStop(); }, tick: r => { r.part = 1 - Math.min(1, dist(r.to) / 62); return dist(r.to) < 6.5; } },
@@ -56,11 +57,11 @@ export const buildFirst = ctx => {
     { title: 'Answer with the car', text: () => 'The question is at the top of the screen. Read it, pick a lane, and drive through the arch with your answer.',
       enter: r => { r.asked = false; r.t = 0; }, tick: r => { if (!r.asked && !T().busy) { r.asked = true; const q = T().question({ level: 2, short: true }); if (!q) return true; T().gates({ question: q, title: 'Your first question' }).then(a => { if (a?.canceled) r.over = true; else { r.over = true; r.right = !!a?.right; } }).catch(() => { r.over = true; }); } return !!r.over && !T().busy; }, praise: r => r.right ? 'Right answers pay the most!' : 'Wrong answers cost nothing here' },
     { title: 'Hit the boost', text: () => `Right answers fill the yellow ring around your speed. Yours is full, so hold ${keys('E', 'X', 'BOOST')} on a straight road.`,
-      enter: r => { r.n = 0; ctx.feel?.addBoost(1); }, tick: (r, dt) => { if (!ctx.feel) return true; if (ctx.feel.boosting) r.n += dt; else if (ctx.feel.boost < .15) ctx.feel.addBoost(.5); r.part = r.n / 1.2; return r.n >= 1.2; } },
+      enter: r => { r.n = 0; r.way = tapeNear(); ctx.feel?.addBoost(1); }, tick: (r, dt) => { if (!ctx.feel) return true; if (ctx.feel.boosting) r.n += dt; else if (ctx.feel.boost < .15) ctx.feel.addBoost(.5); r.part = r.n / 1.2; return r.n >= 1.2; } },
     { title: 'Swing around a corner', text: () => touch() ? `Get some speed, then hold ${k('DRIFT')} while you turn. Try it at the next corner.` : `Get some speed, then hold ${keys('Shift', 'B', 'DRIFT')} while you turn to drift, or ${keys('Space', 'A', 'DRIFT')} to turn tighter. Try it at the next corner.`,
-      enter: r => { r.n = 0; }, tick: (r, dt) => { if (car.drifting && car.speed > 5 && Math.abs(car.steer) > .1) r.n += dt; r.part = r.n / .9; return r.n >= .9; } },
+      enter: r => { r.n = 0; r.way = tapeNear(); }, tick: (r, dt) => { if (car.drifting && car.speed > 5 && Math.abs(car.steer) > .1) r.n += dt; r.part = r.n / .9; return r.n >= .9; } },
     { title: 'Find a hidden tape', text: () => '30 tapes are hidden off the streets. Drive to the one in the green light, then answer its question to unlock a real clip.',
-      enter: r => { const list = ctx.collect.tapes.filter(t => !t.found); let low = 1e9; for (const t of list) { const d = dist(t); if (d < low) { low = d; r.tape = t; } } r.to = r.tape; r.tall = true; }, tick: r => !r.tape || (r.tape.found && !T().busy && (r.wait = (r.wait || 0) + 1) > 100) }, // the shelf opens by itself after a right answer; give it a moment
+      enter: r => { r.to = r.tape = tapeNear(); r.tall = true; }, tick: r => !r.tape || (r.tape.found && !T().busy && (r.wait = (r.wait || 0) + 1) > 30) },
     { title: 'Once around the block', text: () => 'Last one: a race. Drive to the green ring to line up. Go through every gate, and take the right arch for a boost.',
       enter: r => { r.spot = ctx.races?.spots?.find(s => s.id === 'spooner'); r.to = r.spot; }, tick: r => { if (!r.spot) return true; if (dist(r.spot) < 9) race(); return false; } },
   ];
@@ -96,7 +97,7 @@ export const buildFirst = ctx => {
     const to = r.to; if (to) { pin.x = to.x; pin.z = to.z; play.pins.set('first', pin); if (r.bare) unmark(); else mark(to.x, to.z, r.tall);
       const d = dist(to), a = Math.atan2(to.x - car.x, to.z - car.z) - car.heading, w = `${ARROWS[((Math.round(-a / (Math.PI / 4)) % 8) + 8) % 8]} ${Math.round(d / 5) * 5} m`; if (w !== shownFar) { shownFar = w; far.textContent = w; }
       if ((routeT -= dt) <= 0) { routeT = 1.2; play.route = line = r.tape ? wayToTape(ctx, r.tape) : wayTo(ctx, to.x, to.z); } }
-    else { play.pins.delete('first'); unmark(); if (play.route === line) play.route = line = null; }
+    else { play.pins.delete('first'); unmark(); if (!r.way) { if (play.route === line) play.route = line = null; } else if ((routeT -= dt) <= 0) { routeT = 1.2; play.route = line = wayTo(ctx, r.way.x, r.way.z); } }
     const p = Math.round(Math.max(0, Math.min(1, r.part || 0)) * 50) / 50; if (p !== shownPart) { shownPart = p; bar.style.transform = `scaleX(${p})`; }
     // stopped for a while: how to get going again
     if (car.speed < 1 && !T()?.busy && !ctx.menu?.screen) { if ((idle += dt) > 9) { idle = -20; say(touch() ? 'Stuck? The round arrow puts you back on the road' : pad() ? 'Stuck? Select puts you back on the road' : 'Stuck? R puts you back on the road', 3600); } } else if (idle > 0) idle = 0;
