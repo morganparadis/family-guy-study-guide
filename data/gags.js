@@ -70,6 +70,7 @@ const GAGS_RAW = String.raw`
 19x11|A hello from Joe sets Peter off
 19x13|The Peter robot mixes it with "Bad to the Bone"
 20x2|The Trashmen version plays
+20x5|Quagmire plays it for his passengers over the speakers
 # Conway Twitty|gag|When a scene needs a distraction, the show cuts to a real Conway Twitty performance.
 5x13|The first two performances
 6x7|He fills in when Meg is left at the altar
@@ -135,6 +136,7 @@ const GAGS_RAW = String.raw`
 10x23|Heard in the chicken fight
 13x1|Heard in the fight with Homer
 # Barbershop quartet|gag|Four singers in striped vests deliver bad news in cheerful harmony.
+1x7|Meg wants Brian to win a dog show by imitating a whole one
 4x5|They sing a patient's diagnosis
 4x22|They explain a vasectomy to Peter
 8x1|They are singing bees in a Disney-style world
@@ -275,7 +277,10 @@ const GAGS_RAW = String.raw`
 4x3|The award scene copies the first movie's ending
 4x5|The Emperor tries to make Cleveland angry
 4x9|TIE fighters join a sewer chase
+4x14|Stewie duels Osama bin Laden like Yoda
 4x16|Obi-Wan warns Peter about the raiders
+4x22|Bertram senses Stewie's presence with a Darth Vader line
+4x28|Peter tells the news that he cannot find the droids he wants
 5x2|Darth Vader works as a meter maid
 5x7|Luke gets called out for a boast
 6x1|The first movie, retold in full
@@ -322,6 +327,7 @@ const GAGS_RAW = String.raw`
 21x15|Homer eats at Bob's Burgers
 # Time machine|theme|Stewie builds it to skip teething, and it keeps making things worse.
 1x4|Stewie builds the first one
+4x12|Peter offers his own DeLorean as proof that he is smart
 4x30|Stewie meets his adult self
 7x3|Mort mistakes it for a restroom
 9x16|Bertram goes back to kill Stewie's ancestor
@@ -335,10 +341,12 @@ const GAGS_RAW = String.raw`
 13x7|Stewie, Brian, and Chris travel together
 17x18|Lois finds it while decluttering
 18x15|Brian uses it to undo a change to Stewie
+19x19|Meg complains about the noise it makes through the wall
 21x15|Brian and Stewie visit the Titanic
 22x15|Brian tries to stop Christianity
 23x8|Brian and Chris use it without asking
 23x18|Brian meets famous writers
+24x15|Stewie worries that a night with Rupert voided the warranty
 # "Road to" trips|theme|Brian and Stewie travel, sing, and bicker, in the style of the old Bing Crosby and Bob Hope movies.
 2x13|Rhode Island
 3x20|Europe
@@ -383,6 +391,8 @@ const GAGS_RAW = String.raw`
 2x12|Quagmire uses the catchphrase for the first time
 4x3|The word drifts through a ladies' room before Quagmire is spotted on the ceiling
 5x18|In another timeline, Quagmire's kids inherit the catchphrase
+10x19|Peter gets a band in honor of the word
+14x10|Cleveland asks himself whether anybody else may say it
 17x15|A date says it back, and a paternity test proves she is his daughter
 20x13|Quagmire corrects a court stenographer's spelling and insists there is no D
 20x15|Quagmire mistakes a stuttered giggity for a case of the hiccups
@@ -689,9 +699,12 @@ const GAGS_RAW = String.raw`
 24x8|She walks out of the theater during the play
 # Star Trek|spoof|The Enterprise crew keeps beaming in for cutaways, usually with worse manners than Starfleet allows.
 1x2|Captain Kirk briefs a landing party that one of them probably won't survive
+2x1|Stewie makes two servants fight like Kirk and Spock
 3x8|Neil and his teacher argue over whether Kirk or Picard outranks the other
 3x11|Stewie's ship has the same computer voice as the Star Trek shows
 4x11|Picard and Riker crack jokes about Worf's forehead
+4x30|Stewie jumps onto Stu and yells "Surprise!" as in the fourth movie
+5x12|Quagmire remembers serving on the Enterprise
 8x1|Stewie's universe-hopping remote is a toy tricorder held upside down
 8x10|Picard's flute turns up as an answer on Family Feud
 8x12|Spock wins the lottery, curses out the crew, and leaves
@@ -701,19 +714,27 @@ const GAGS_RAW = String.raw`
 # Back to the Future|spoof|Time machines need flux capacitors, and the McFly family never gets a moment's peace.
 1x4|Stewie's time machine runs on a flux capacitor
 4x16|A cutaway turns Doc Brown into a racist
+4x26|The theme plays on the way to Carrot Top's mansion
 5x18|A photo of the kids copies the movie but gets the order wrong
+7x3|Stewie flees on a homemade skateboard, and the Nazis hit manure
+7x4|Peter's stressful morning copies the start of the movie
 8x20|A bit from the second movie interrupts the ending of the Star Wars story
 10x5|Stewie's time machine now runs on ordinary D batteries instead of plutonium
+10x23|Peter and the chicken fight past a DeLorean tied to a train
 12x1|George and Lorraine wonder why Marty looks just like Calvin Klein
+13x14|Lorraine McFly turns up, with her original voice
 14x6|Peter expects his sister's visit to go like the movie's alternate ending
 20x8|Peter borrows Marty's amp for a secret office party and gets caught
 # Indiana Jones|spoof|Peter loves these movies, and the show borrows their temples, traps, and theme music.
 3x22|Peter pictures a Jewish temple as one of Indy's booby-trapped ruins
 6x9|James Woods gets boxed up in another Raiders of the Lost Ark ending
+7x3|The heroes leave a crashing plane on a raft
 8x2|Stewie slips an Indiana Jones chant into the Passover candle blessing
+9x4|Stewie aims a rocket launcher at candy thieves and says hello
 10x2|Peter hums the Last Crusade theme until Meg's soda can interrupts him
 11x16|Peter wants jury duty over so he can finish his Raiders director's cut
 15x8|Peter helps a very elderly Indy on his next adventure
+17x4|Toenail clippings get Brian the way the spikes got the guide
 # Muppets and Sesame Street|spoof|Beloved puppets get dragged into crime dramas, bad jobs, and other grown-up trouble.
 1x4|Peter's TV overload blends Sesame Street with a gritty homicide drama
 2x12|A ventriloquist's dummy act brings up Kermit's song about rainbows
@@ -732,8 +753,12 @@ const GAGS_RAW = String.raw`
 21x14|Kermit is one of Peter's new personalities
 21x16|Peter names his rescued parrot Gonzo
 # The Flintstones|spoof|Bedrock's first family drops by with marriage trouble, legal trouble, and vitamins.
+2x11|New York turns into Bedrock around Peter and Meg
 2x20|The Great Gazoo makes a surprise visit
 3x18|A grown-up Bamm-Bamm now drives a taxi
+4x11|Barney Rubble's toilet is used in a comparison
+5x9|Peter's head goes through the car roof at the drive-in
+6x3|Barney Rubble appears, with whites in his eyes
 6x7|Fred and Wilma see a marriage counselor about him getting locked out
 7x13|Gina insults Chris by saying he smells like Fred
 8x1|Brian and Stewie make a quick stop in a Bedrock universe
@@ -744,9 +769,12 @@ const GAGS_RAW = String.raw`
 22x1|Peter can't bowl without copying Fred's tiptoe style and a legally safe yell
 # Superman|spoof|The Man of Steel is mighty, but cutaways keep finding his less heroic side.
 2x2|Superman plays cards in Hell with some of history's worst villains
+3x9|Peter remembers a bad dinner with Margot Kidder
 4x3|Peter spends an awkward week with the heroes at the Fortress of Solitude
 4x5|Peter asks Cleveland to explain the S on Superman's chest
+4x21|Mayor West gets rid of Alex Trebek with the backward name trick
 4x30|Stewie feels as invincible as Superman, which cues a Wonder Woman gag
+6x4|The police search the Fortress of Solitude and find Consuela cleaning
 11x2|Peter regrets never seeing Clark Kent and Lois Lane get together
 11x16|Carl spots that a land-grab scheme is lifted from the 1978 movie
 14x6|Quagmire compares Karen's strength to Superman on a date
@@ -758,30 +786,38 @@ const GAGS_RAW = String.raw`
 4x2|Peter complains that Lois forgot his Batman drinking glass
 4x3|Peter interrupts Batman and friends as they plot against Lex Luthor
 4x21|Peter asks for the Batman symbol on Wheel of Fortune
+4x29|Peter does Spider-Man to the wrong hero's theme song
 5x1|Robin arrives to help four girls whose car is teetering over a ravine
 7x10|Commissioner Gordon signals Batman with some bathroom news
 13x12|Stewie works the 1989 Batman into his run of impressions
 15x4|Mayor West finally suits up as Batman
 17x20|The end credits add a bit of Batman music to honor Adam West
+19x7|Peter thinks that the next mayor should be another old Batman
 # The Wizard of Oz|spoof|The yellow brick road keeps leading back to Quahog, with ruder wizards and stranger wishes.
 2x2|Peter gives farewell pep talks to the Scarecrow and the Tin Man
 2x19|Peter tells Luke Perry that a Pink Floyd album syncs with the movie
 4x2|Lois mixes up the Emerald City with the prison drama Oz
+4x4|Peter compares his band to the Tin Man
+4x14|Stewie's tricycle rolls through it in the opening
 4x23|The Scarecrow becomes a secret agent and gets pulled apart by drug dealers
 5x4|Stewie recalls how poor the Wizard was at granting wishes
 6x11|Brian compares an awkward meeting to a gassy version of Dorothy's goodbye
 8x6|Peter finds the Wicked Witch's broom and skywrites a message about Cher
+10x6|A clip gives the Cowardly Lion a job in medicine
 11x17|Quagmire praises Canadian strip clubs in a parody of an Oz number
 12x16|Dorothy shows up in the movie's ruby slippers
+13x9|Stewie feels like the Tin Man getting his heart
 22x13|Meg feels like she has landed in Dorothy's fairy tale
 24x8|Joe brings up the old Munchkin urban legend
 # Disney|spoof|The Mouse was an easy target for years, and then he bought the place.
 2x11|Peter cites Walt and Minnie Mouse to explain doing unpleasant things for success
 4x16|Stewie is captured at Disney World and forced into a tiny-world ride
+4x21|Quagmire and Joan waltz as Beauty and the Beast
 4x28|Disneyland is one stop in a montage of Peter's part-time jobs
 4x30|Stewie asks his future self whether Walt was ever unfrozen
 5x17|Brian doubts Lois can connect with people, cueing a gag about Disney cows
 6x2|Peter takes Brian's ticket and goes to Disney on Ice with Jillian
+6x4|A fourth Aladdin movie sends Jafar for an eye exam
 6x5|Stewie bans cheap sequels, including one where Jafar needs glasses
 6x12|Peter remembers Michael J. Fox being miscast as Zorro
 8x1|One universe turns everyone into classic Disney-style animation
@@ -802,12 +838,21 @@ const GAGS_RAW = String.raw`
 3x20|The opening credits are styled like a 1950s Looney Tunes short
 4x14|Wile E. Coyote waits to return a giant slingshot to Peter's mail-order business
 4x28|Elmer Fudd's hunt for Bugs ends in a grisly way that disturbs Brian
+8x0|Peter's mail-order trap works about as well as the coyote's
+10x12|A Methodist reacts like a cartoon and leaves like Daffy Duck
+10x17|Joe imagines that he was the voice of a certain canary
+16x1|Meg bounces through a spy thriller like Daffy Duck
+17x2|Brian sings and dances like the frog in the box
+17x14|A horse kicks Brian's nose around like Daffy's bill
 18x17|Peter runs into a tunnel painted by the Road Runner
 # Rocky|spoof|Training montages, Russian rivals, and slabs of meat keep Peter's favorite boxer in the ring.
+4x5|Mickey admires Cleveland's pull-ups
 4x15|Brian prepares for his final exam with a Rocky IV training montage
 4x26|The guys watch a sequel where Rocky fights a Martian on Mars
 5x16|Chris fires Rocky from the meat plant for punching the product
 6x2|Stewie tries to cheer up Brian with the robot from Rocky IV
+8x20|Real pieces of the fourth movie are cut into the show
+9x5|Lois's toughest opponent is a lot like Clubber Lang
 16x7|A bootleg where Rocky loses leads Peter to box Vladimir Putin
 17x18|Chasing Lois reminds Peter of Rocky and Cliffhanger
 19x3|Chris wonders why death looks so much easier in the Rocky movies
@@ -818,6 +863,7 @@ const GAGS_RAW = String.raw`
 2x20|Pawtucket Pat's brewery tour plays out like a visit to Wonka's factory
 4x13|Peter takes a shipping job at the brewery from the Wonka spoof
 12x19|Meg knows Peter loves Augustus Gloop and can't stand Mike Teavee
+15x1|Lois walks in on a much scarier cut of the movie
 24x5|Timothée Chalamet's Wonka movie becomes a topic of conversation
 # Hitler|theme|The show has mocked history's worst dictator since its very first cutaway.
 1x1|A scrawny Hitler glares at a muscular Jewish man in the gym
@@ -825,9 +871,12 @@ const GAGS_RAW = String.raw`
 2x6|Hitler has his own TV show, complete with a phone number to call
 4x8|Stewie pictures dying beside LaDawn like Hitler and Eva Braun
 5x14|Peter dresses a scarecrow as Hitler, and Lois is furious
+5x17|Lois tells voters that he is in the lake, plotting
 6x3|Peter compares undoing Joe's surgery to taking out Hitler
 7x3|Stewie poses as Hitler to get uranium, then meets the real one
+7x12|Peter's ad blames marijuana for him
 8x15|Stewie asks if Brian feels the way Hitler did after finishing his book
+10x4|Ryan Reynolds is in town to star in a movie called Hotler
 13x7|Stewie hands money to a young Hitler during a history trip
 19x4|The Griffins revisit the first cutaway, and Meg finishes Hitler off
 19x7|A librarian named Elle Hitler runs for mayor with Lois's support
@@ -836,9 +885,12 @@ const GAGS_RAW = String.raw`
 23x5|Nugget says the chicken world's version of Hitler is Kenny Rogers
 24x15|Stewie plays Hitler, who is busy arguing about the Von Trapps
 # Robots|theme|Stewie builds them, Peter fights them, and nearly all of them turn on their makers.
+1x2|The one from Lost in Space joins Peter's TV nightmare
 2x7|Peter's stage show adds a robot ninja who fights with kung fu
 2x21|Peter looks back on defeating his robot twin
+3x10|The terrible fish Daggermouth turns out to be one
 4x21|A robot made of pots and pans attacks Quagmire in a fake video
+5x6|Starscream helps guard Stewie from the Tooth Fairy
 6x1|C-3PO shares a tender goodbye with an old dot matrix printer
 6x2|Stewie brings in robots from 1980s movies to cheer up Brian
 8x5|Stewie tries to reprogram the android Miley Cyrus, and she runs wild
@@ -2894,4 +2946,779 @@ const GAGS_RAW = String.raw`
 7x16|His colonial double loses his head, and it lands correctly
 8x5|The Evil Monkey moves into his closet
 8x13|He tries out for a preschool show at 15
+# The dry martini line|gag|"Whose leg do you have to hump to get a dry martini around here?" Brian asked first, and other dogs keep borrowing it.
+1x2|Brian asks it for the first time
+5x10|O'Brian, the Irish version of Brian, has his own take
+7x5|New Brian wants hugs instead of a martini
+8x7|Brian finally says it again in the original form
+12x8|The line gets one more twist
+15x12|It is mixed into the closing theme
+# "Buttscratcher!"|gag|Somewhere in the cheap seats, a vendor is yelling the name of a product nobody asked for.
+5x16|Peter invents the sales pitch
+9x5|A vendor shouts it during Lois's boxing match
+15x12|It is mixed into the closing theme
+21x14|A vendor yells it at Meg's basketball game
+# Jack's Joke Shop|gag|Quahog's worst source of fine comedy. Stewie is a loyal customer.
+3x7|Stewie brings up the shop for the first time
+5x9|He bought his chattering teeth and one terrible joke there
+24x15|It is to blame when Marie Antoinette's beheading fails
+# Ball in a Cup|gag|A ball. A cup. The commercial is far more exciting than the toy.
+4x17|Stewie argues that the old toys are the best ones
+6x6|Children on Carter's estate play with it, and Stewie remembers the ad
+9x7|Santa brings one to Mayor West
+15x20|The old ad's music returns to sell fruit bouquets
+# Chris's face comes off|gag|Peter pulls, and the face leaves with him. Chris takes it well.
+3x5|Peter tears it off for the first time
+10x9|Peter does it again
+11x19|It comes off a third time
+# The Caldor couple|gag|An elderly pair who came for pants at Caldor and never really left the show.
+5x15|They go shopping at Caldor
+12x16|The husband is having a drink at the Clam
+14x20|They turn up at bingo
+20x9|They sit by a radio in the 1940s
+# "Life Is a Highway"|gag|Joe has one favorite driving song, and he will not be taking requests.
+16x15|It plays all episode long, and Joe says that he likes it
+19x20|Cleveland's dream of America looks just like the video
+20x10|Joe thinks that it is a Christmas song
+24x14|It is still Joe's song for the car
+# Weenie and the Butt|gag|Quahog's morning radio team, whose name is also the whole act.
+5x2|Their show is heard for the first time
+10x4|Stewie tunes them in while he drives
+16x7|Russia turns out to have its own version of them
+18x16|They now go by their real names, Devin and Lawrence
+# The Petercopter and the Hindenpeter|gag|Peter's private air force: one homemade helicopter, one blimp, and no license for either.
+4x5|Peter leaves in the Petercopter and wrecks the Hindenpeter
+15x4|The prop crew says it was borrowed for the bin Laden raid
+18x17|It comes back while Peter is in a coma
+20x16|Peter nearly throws the helicopter out with the garage junk
+21x2|The kids remember the blimp fondly
+# Zac Sawyer|gag|Stewie puts on a teenager's name and is instantly more popular than any real teenager.
+6x8|Stewie goes to high school as Zac and wins over the popular kids
+12x11|He storms out of a television studio as Zac
+18x4|Zac makes a third appearance
+# Lois loves Chris Daughtry|gag|Some people have a type. Lois has one specific singer, and it is her username.
+15x5|Her weakness for him first shows
+17x2|She is DaughtryMom on Instagram
+17x9|She still has the crush
+18x18|The username has not changed
+21x6|Daughtry tickets are a prize on the mom wheel
+22x5|Peter hires the man himself for a date night, and the payment fails
+# Stewie is born, again|gag|The show has filmed the delivery more than once, and he is annoyed every time.
+1x3|A flashback shows him arriving
+11x4|Time runs backward toward the delivery room
+11x13|We see it a third time
+# Peter gets jury duty|gag|The American legal system keeps asking for Peter, and he keeps answering.
+4x19|Lois remembers him faking bigotry to get out of it
+8x16|He sings "Surfin' Bird" until they let him go
+11x16|He serves on the jury in Mayor West's murder trial
+13x17|He fills in for Liam Neeson
+# The banana suit|gag|It is peanut butter jelly time. Somebody has to wear the costume.
+4x16|Brian dances in it to cheer Peter up
+9x16|Stewie goes back in time and steals the bit
+10x5|One pair of time travelers wears matching suits
+15x4|The costume hangs in the production office
+# The ipecac contest|gag|One family, eight cases of ipecac, one living room. The carpet never recovered.
+4x8|Everybody drinks it, and everybody regrets it
+11x4|The scene runs in reverse, which is worse
+12x6|Vinny can still smell it in the carpet
+18x18|Meg looks back on it as a family memory
+# Gary the No-Trash Cougar|gag|Peter once wore a cat suit to fight litter. The suit has outlasted the message.
+4x3|Peter wears the costume
+15x4|It hangs in the show's hallway
+17x18|It is in Peter's storage unit
+# "It insists upon itself"|gag|Peter has strong opinions about art and about four words to express them.
+4x6|He picks up the phrase "shallow and pedantic"
+4x27|He finally admits what is wrong with The Godfather
+18x6|"Shallow and pedantic" gets another outing
+18x17|His Godfather review comes back to him in a coma
+# Stewie's tricycle|gag|Three wheels, no brakes, and more police work than most stolen cars get.
+3x8|It is stolen, and he interrogates a suspect
+4x14|He rides it through a string of famous movies
+8x7|He is back in the saddle
+13x11|It is stolen again, and the guys open a detective agency
+17x17|Peter throws it out, so Stewie sails to Garbage Island
+# Left at the fire station|gag|Peter and Lois know exactly which building takes babies, and they have tried it.
+11x2|They are seen dropping Meg off
+21x10|Peter has tried it with Stewie
+22x8|Chris brings it up to hurt Meg's feelings
+# Brian's one scream|gag|Brian has yelled in terror many times. It is always the same recording.
+8x18|He finds out about Ida and lets it out
+14x15|He screams the very same scream
+17x19|It plays again as he flies over the horizon
+# Carter Pewterschmidt|who|Lois's father, a billionaire who would trade several relatives for a good parking space.
+3x6|He offers Peter a million dollars to leave Lois
+3x13|He wins CNN at the poker table and disowns his greyhound
+4x24|He pays for Peter's erotic novels and loses everything
+7x7|Peter and the guys go after his vault
+8x20|He plays the Emperor, and no acting is required
+9x3|His affair comes out, and Peter blackmails him over it
+10x9|He retires, falls apart, and has to be put back in his office
+11x22|He credits another rich family with the first buckle on a hat
+14x9|He promises to make up a better story for Peter
+15x8|He dates Tricia Takanawa until he works out why
+17x5|He is in a vegetative state, and Dr. Hartman beats him at Mario Kart
+21x15|His reputation needs saving after an oil spill
+# Bertram|who|Stewie's half brother, with the same head and the same plans, and room for only one of them.
+3x11|He and Stewie meet as sperm cells and end up singing a duet
+4x22|He is born at last and fights Stewie for the playground
+9x16|He goes back to kill Leonardo da Vinci, and Stewie kills him
+# Horace|who|The Drunken Clam's original bartender, who had a hard life before it got worse.
+3x4|He sells the bar, moves to Florida, and buys it back
+4x3|Peter pulls him out of a fire
+4x4|His forgotten karaoke machine saves the bar
+5x18|He falls off a ladder, and Death comes to have a look
+8x2|Peter's cardboard girlfriend turns out to be his
+11x15|A phone call to him sets off a bomb
+11x19|Jerome hits a ball straight back at him, and that is that
+# Fouad|who|A brewery worker who has just learned about irony and thinks it is the best thing ever.
+5x7|He teaches Peter about sarcasm
+6x1|He is an Imperial officer in the prison block
+6x6|Peter suspects him of being in the country illegally
+14x15|He sits on a dream bench for forgotten characters
+16x17|He swaps bodies with the studio ostrich
+21x10|He enjoys a pun from off camera, and Brian is surprised that he still lives here
+# Francis Griffin|who|The man who raised Peter. He was hard on everybody, including the Pope.
+2x2|He retires from the mill, moves in, and goes to work for the Pope
+4x18|He fights Peter's Fonz religion, then becomes its last follower
+5x10|A drunken Peter falls on him from a unicycle, and he dies
+8x2|His ghost comes to talk Peter out of being Jewish
+24x5|Peter says his name at a very bad moment
+# Thelma Griffin|who|Peter's mother: smoker, gambler, and keeper of one very large secret.
+2x2|Her trip to Las Vegas is going well enough
+5x2|She leaves Francis and dates Tom Tucker
+5x10|The truth about Peter's father comes out
+6x6|She admits that Peter was born in Mexico
+10x9|She calls from a retirement home, hoping for a visit
+12x12|She dies, and her cat goes with her
+16x9|We see her as a young woman, with Lois's voice
+# Jasper and Ricardo|who|Brian's cousin and his husband, who always seem to be having a better time than Brian.
+2x18|Peter brings Jasper home as a new dog
+3x1|Jasper sings at Club Med
+3x2|Jasper lends Brian a place to stay, and we meet Ricardo
+4x14|They flash by at a parade
+4x25|They get married in the Griffins' backyard
+12x6|They come back for Brian's funeral
+# Vinny|who|The dog who took Brian's place, called his mother a lot, and did not hold a grudge.
+12x6|The family brings him home from the pet shop
+12x7|He takes Brian's spot in the opening titles
+12x8|He helps save the dog whose job he took
+15x1|Olivia hires him as her singing dog
+# Miss Tammy|who|Stewie's preschool teacher, who is holding on until nap time.
+13x9|She moves Stewie up to the purple room
+13x17|She slips out for cigarettes while Lois covers the class
+14x1|She thinks that Stewie needs a professional
+15x6|She breaks the news about the measles
+15x14|She makes a fuss over Stewie's scoliosis
+20x8|She lets him go by Griffin-Suarez, for Rupert
+# Mayor Wild West|who|Adam West's cowboy cousin came for a visit and was somehow elected.
+19x7|He comes to town, saves a librarian, and wins the race
+20x10|Brian drives into the nativity scene he carved
+20x19|His dude ranch comes with a bear
+21x10|He turns out to be a graduate of a kindness camp
+21x12|His outlaw father comes back every Father's Day
+22x3|He used to sing with Tom Selleck in Cold Hard Stash
+22x15|His narration is sped up because the show ran long
+24x12|He teaches cats to play dead, online
+# Carol West|who|Lois's sister, who has had more last names than most families.
+3x11|Husband number eight leaves, so Peter and Lois help with the baby
+5x15|The Griffins hide at her house in Texas during honeymoon number nine
+9x15|She meets Mayor West and marries again
+11x12|She strays with a different mayor
+14x14|She and a glass of wine get the mayor to change a law
+17x20|She thinks that Brian should be the next mayor
+# Muriel Goldman|who|Mort's wife, who kept the pharmacy afloat by overcharging everybody in it.
+3x8|She and Mort are introduced
+3x19|She and Mort play Eagles records along with old movies
+9x1|She does not make it out of the mansion
+10x15|The pharmacy starts losing money without her
+13x1|Peter asks Homer to pass on a hello
+16x4|There is a bench in her memory, and Neil talks to it
+16x17|Her headstone gives her dates
+17x15|She comes back as a ghost
+20x13|She turns up in Peter's imagination, flirting
+# The Salesman|who|Boats, cars, tanks, tattoos, volcano insurance. If you should not buy it, he has one left.
+2x8|Peter turns down his boat for a mystery box
+2x16|He sells Peter a car that is not finished
+3x10|He runs a tattoo parlor and a bank for people who cannot pay
+3x22|Peter buys volcano insurance
+4x10|His pyramid scheme is called Cash$cam
+5x3|Peter goes for a car and comes home with a tank
+5x14|He sells Peter flannel pajamas
+14x15|He is on the bench with the other forgotten characters
+# Santos and Pasquel|who|Peter's fishing crew, who deserved a better captain.
+3x18|Peter pays them in chips
+4x5|They save Joe's life
+4x8|They offer to babysit, and Stewie turns them down
+4x12|Peter cannot afford them anymore, and they have to swim for it
+6x6|They are working at the Clam, and Peter is not happy about it
+# Tomik and Bellgarde|who|Two foreign friends who can almost pass for Americans. Almost.
+6x11|They go over last night at the discotheque
+8x9|They are back
+8x12|They stop by the rescue and mention Gerbitz Day
+9x1|They were invited to the mansion too
+9x7|They try to explain Christmas
+9x10|They come to Peter's 12-step meeting
+12x17|Tomik now writes for a sitcom
+# Preston Lloyd|who|The brewery boss who loves trains and productivity, and does not love birthday cake.
+20x8|He takes over and bans office birthdays
+20x20|He takes Peter to Atlantic City and tastes the beer for the first time
+21x5|He believes that America runs on mediocre people
+21x6|His Halloween costume is one hat
+21x18|He has everybody pay a coworker back for the party snacks
+22x2|He forgives a man who drained the budget, because of his hair
+22x10|The Griffins win a stay at his cabin
+# Paddy Tanniger|who|A short man with a short temper. You want to fight about it?
+2x21|He runs the golf course
+4x12|He sells Hummers alongside Brian
+5x3|Brian and Stewie run him over with a tank
+18x17|He is on the ship of the dead
+# Mr. Weed|who|Peter's first boss, and the first boss that Peter outlived.
+1x1|Peter loses his job at the toy factory
+2x8|He has Peter sent off for sensitivity training
+3x1|Peter wins a week off at his company picnic
+3x3|Peter gets tired of being his doormat
+3x9|He chokes on a dinner roll at the Griffins' table
+6x5|Stewie asks Lois to say hello to him in the afterlife
+# Elle Hitler|who|Quahog's librarian, whose last name is a lot to get past.
+4x26|She is only a librarian in the background, named Joanna
+6x2|Stewie tries to set her up with Brian
+19x7|She runs for mayor, and Peter burns down her library
+20x7|Stewie plays matchmaker for her
+23x9|She is Quagmire's secret girlfriend
+24x12|Brian mauls one of her cats
+# Meg's friends|who|Ruth, Patty, and Esther: the three people who will sit with Meg, most days.
+4x4|They arrive as a set
+5x10|They come to the birthday party that ends badly for Francis
+9x4|Ruth goes with Meg to Connie's costume party
+10x20|Ruth talks Meg into studying in Paris
+12x4|They explain why it makes sense to leave Meg behind
+14x12|Patty enjoys any movie in which a teenager gets sick
+15x13|Meg and Ruth rap at the talent show
+15x16|Ruth's birthday is where Meg finds roller derby
+22x6|Patty's cat gets a funeral
+24x7|Something is wrong at a sleepover, and Patty gets the blame first
+# Loretta Brown|who|Cleveland's first wife, who wanted a little more passion and found it next door.
+1x4|She makes her first appearance
+2x7|She loses the lead in the play to Diane Simmons
+3x4|Lois wants her as a witness, and she misses the whole confession
+4x5|Her affair with Quagmire ends the marriage
+7x1|She is tricked into coming back and says that she still loves Cleveland
+12x18|Peter does her voice for a prank call
+# Cleveland Jr.|who|Cleveland's son, who went away a small ball of energy and came back a large ball of calm.
+2x5|He makes his first appearance
+2x21|Peter thinks he has found the next golf star
+3x15|He is in a cheering crowd for a split second
+8x19|He comes back much bigger
+14x9|Peter shoots him by mistake while he climbs in a window
+14x17|His pants come from a company that makes grill covers
+16x4|He turns up at the drug den
+21x2|He calls Lois "sad lady" to her face
+21x9|He names his father's strangest hobby
+22x10|He is the first guest to get yelled at in the cabin
+23x12|The meat sticks in his socks attract a coyote
+# Rallo and Roberta|who|Cleveland's stepkids, who moved to Quahog when their own show ended.
+8x19|Rallo answers Peter with a fat joke at dinner
+9x18|Rallo is the Millennium Falcon's copilot
+12x20|They come to town with the family
+14x11|Rallo attends the premiere of a peanut butter ad
+14x16|Roberta is a guest at Bonnie's party
+15x9|Roberta goes sledding with the neighbors
+19x5|Peter and Cleveland both get Roberta's last name wrong
+21x6|Roberta wears a costume to the Halloween carnival
+# Stella|who|Peter's deaf coworker, who can tell who did it without hearing a thing.
+10x11|She takes Opie's place at the brewery
+12x15|Her cigarette breaks talk Peter into smoking
+12x17|Peter goes to Chicago in her place
+15x12|Peter asks her for advice when he loses his own hearing
+21x16|She gets six weeks off to mourn a cat
+# Jeffrey|who|Bruce's longtime boyfriend, then husband, then a sad story about a hat.
+12x1|He and Bruce once crossed to Block Island by sailboard
+14x14|Viewers finally get a good look at him
+19x6|Bruce marries him at the end of Meg's wedding
+22x1|Meg has a baby for the two of them
+23x13|He goes into the ocean after his hat
+# Olivia Fuller|who|A child star and Stewie's ex. The breakup involved a cardboard house and a match.
+3x18|She and Stewie are a hit until they are not
+5x7|They marry in a playhouse, and it goes badly
+15x1|She pushes Stewie out of his own band
+# Quagmire's kids|who|Nobody has the full count, least of all Quagmire.
+4x11|One of them lives in Madrid and has the catchphrase
+7x6|Three look-alikes at the same school call him Dad
+8x6|A baby named Anna Lee is left at his door
+10x21|One is a giraffe with his face, and he denies it
+17x15|He meets his grown daughter Courtney at a prom
+# Stacy Tucker|who|Tom Tucker's wife, and then very much not Tom Tucker's wife.
+1x2|Diane brings her up on the air
+2x7|She and Tom argue in a bar with Jake between them
+3x15|Tom calls to say that he will be late and mentions the pool boy
+5x2|Tom reports that the divorce is done
+20x7|Tom celebrates the anniversary of the divorce
+# Cheryl Tiegs|who|The model Quagmire never got over, who was a joke for years before she showed up.
+4x12|Quagmire mentions her
+8x7|He calls her the love of his life
+9x1|He is still angry that James Woods took her
+9x14|She finally appears, and Brian dates her
+# Michael Eisner|who|The man who ran Disney spent several seasons running into the Griffins.
+3x2|Brian washes his car in Hollywood
+3x13|He is at Carter's poker game
+3x21|He is back in the viewer mail stories
+4x7|He hands Brian a goodbye gift that is really a bill
+4x16|He is the villain at the end of the ride chase
+# Gene Shalit|who|A film critic with a large mustache and a pun for every crime.
+3x15|He gets his first mention
+3x21|Peter uses his face to end a kiss
+4x19|He robs Peter in movie titles
+9x14|Peter wears his face again to argue with somebody
+13x2|We see him at home with a wife the show made up
+# Kenny Loggins|theme|He sang half of the movies that Peter likes, and the show keeps paying him for it.
+5x1|His song plays as Peter passes a college exam
+5x18|A song of his plays as young Lois walks past the pool
+14x5|"Danger Zone" plays while young Peter swings nunchucks
+16x14|Peter hands out sunglasses that play his songs
+17x10|The guys watch Caddyshack, theme song included
+18x1|Joe tells him that the gopher sang it better
+20x4|He says that the show has bought him several hot tubs
+# Jolly Farm Revue|gag|The British children's show that Stewie loves enough to leave the country for.
+3x20|Stewie runs away to London to join the cast
+8x13|He gets on the show in disguise
+10x18|Peter would be lost without it
+12x19|Chris and Stewie watch it together
+13x10|It is on at Peter's party
+21x8|Its former child stars are not doing well
+# Cutaways that go wrong|gag|The show's favorite joke is a quick trip somewhere else. Sometimes the trip has problems.
+5x4|Stewie sets one up, and there is no clip
+6x3|Cleveland complains about shows that do this
+6x9|James Woods threatens to do one
+8x3|Vladimir Putin introduces the Russian version
+9x12|Peter steals one from Meg
+10x5|We see what everybody does while a cutaway plays
+10x14|Viewers have to read this one
+10x22|The British version of the show has its own
+12x9|A raise lets Peter afford a fancy lead-in
+12x13|Peter spends his Sundays preparing them
+13x1|Peter teaches Homer how they work
+13x17|Liam Neeson does one, and it is not funny
+13x18|The last one cost too much, so this one is old footage
+17x3|There is no time left for the cast of Parks and Recreation
+17x18|Lois declutters hers down to almost nothing
+19x4|Peter and Lois are trapped inside them
+19x19|Pouncy the cat gets a turn
+# Stewie gets drunk|gag|He is one year old. Somebody should really be checking his bottle.
+3x17|Brian gives him apple juice and tells him it is wine
+4x28|He drinks for real and drives into the Clam
+8x17|He and Brian share a bottle in a bank vault
+13x3|Cough medicine puts him in a top hat
+21x7|He and Quagmire have too much wine in Paris
+# Stewie gains weight|gag|The football head stays the same size. The rest of him does not.
+2x17|He eats until he is enormous
+11x17|Peter and the guys build him a jungle gym
+20x18|He tries to get in shape and goes through a wall
+# Bad disguises|gag|A hat, a mustache, and total confidence. It works more often than it should.
+1x6|Peter goes as a horse
+5x15|Stewie goes as a girl and feels right
+7x3|Three travelers sneak through wartime Germany
+8x13|Stewie gets a job as an actress
+10x20|Stewie ends up for sale at an auction
+16x10|Peter's Valentine disguise mostly involves missing glasses
+18x9|Brian goes as Santa to help Stewie
+20x12|Meg wears a dead man's pizza uniform
+21x8|Brian squashes Stewie's head into a square
+21x10|Peter goes out for drinks as a waffle
+# Communion wine|gag|It is one sip. Nobody in this family has ever stopped at one sip.
+1x1|Peter overdoes it in church
+2x12|Meg shows everybody the clip
+5x15|Stewie has too much and is declared possessed
+9x9|Now it is Lois who gets drunk on it
+# Hit by a car|gag|In Quahog, looking both ways is a matter of opinion.
+1x2|Meg runs over William Shatner
+2x4|Brian hits Dean Koontz while living life to the fullest
+3x17|Pearl goes outside for the first time in decades and meets a truck
+4x28|A boy chases Stewie's ball and becomes Casper
+10x20|The best lead in Paris runs in front of a bus
+12x6|Brian is hit, and for once it counts
+16x18|A hoverboard rider is texting when the bus comes
+18x5|A bus ends the fight between Brian and Quagmire
+20x1|Lois hits Doug
+# Liam Neeson|gag|The show mocked his cowboy accent for years. Then he came over in person.
+5x6|He tries to play an American cowboy
+12x11|The real man shows up
+13x17|He threatens Peter and sets off his own cutaway
+15x4|He is in a photo in Lois's dressing room
+# Thanksgiving|theme|One turkey, one family, and very little to be thankful for by dessert.
+10x6|Kevin Swanson turns out to be alive, right at the table
+12x7|Peter pictures Lois carving the bird
+13x5|Peter eats the turkey the night before
+14x6|Peter's sister comes to dinner
+18x8|Quagmire has dinner with inflatable guests
+24x14|Peter ruins the family football game
+# Diapers|gag|Stewie can build a time machine, but this remains a two-person job.
+1x4|Peter has not recovered from the last one
+2x11|Stewie models a designer line
+2x18|The comics page finds a new use
+4x22|Peter tries the adult kind
+5x13|Brian is the one who ends up wearing them
+7x4|A dropped one sits there, forgotten
+13x3|Stewie goes European
+21x13|Peter changes one to a power ballad
+22x7|There is a rash, and there is a cream
+24x1|The Swansons run out and use a plastic bag
+24x2|Nobody has changed Stewie since October
+# Toilet trouble|gag|The most dangerous room in the house is also the smallest.
+4x11|Barney Rubble's model is brought up for comparison
+5x13|Stewie and Brian watch a training video hosted by Roy Scheider
+6x12|Peter misses
+7x3|Mort takes a time machine for a restroom
+8x20|Han confesses to clogging one in Cloud City
+10x5|Peter makes the same mistake with the time machine that Mort did
+12x20|Peter times the flushes to "Slow Ride"
+16x8|One flushes much too hard
+19x17|One apartment has a Hungry Hungry Hippos model
+21x18|Brian remembers a special plunger from Germany
+22x4|Peter finds the softest seat in the world
+22x10|Lois and her cereal block the one at the cabin
+# Elephants|gag|They never forget, and neither do the people who invite one to stay.
+8x3|Peter hosts an exchange student who is an elephant
+14x12|One pulls up in a pink mustache as Lois's party ends
+19x8|Horton hears a different Who
+24x9|Brian thinks that they live in Cuba
+# Ducks and geese|gag|A steady supply of waterfowl, most of them there for a pun.
+4x22|A duck boat costs Peter the race to Fenway Park
+8x12|One of the founding fathers was a duck
+10x3|Peter hears "Portuguese" and pictures a porch full of geese
+10x16|Peter fears that the campers are sitting ducks
+12x10|Stewie plays the golden goose
+12x21|Peter joins a round of Duck, Duck, Goose
+13x13|Mayor West leaves with ducks on his feet
+19x12|Some ducks are invited to the Boston Tea Party
+23x6|Brian breaks a duck boat so that Quagmire can save it
+# Lobsters and crabs|gag|From the B-52's to a crab that would not leave the house.
+2x12|Stewie goes for a swim in the tank at the Lobster Shanty
+4x5|Peter sings "Rock Lobster" to cheer up Cleveland
+10x1|Peter once took some lobsters up in a helicopter
+10x3|The song comes back as "Iraq Lobster"
+10x6|The giant crab has finally moved out
+12x18|Chris picks out a lobster and gets a kiss
+21x15|A crab is one of two witnesses to an oil spill
+# Squid and octopuses|gag|Eight arms or ten, and none of them helping.
+2x3|Stewie turns into an octopus after Y2K
+2x6|The Griffins have a giant squid, and they ignore it
+7x16|A psychic says that Joe used to be an octopus
+13x13|Peter is feeling as low as a squid on the sea floor
+# Snakes|gag|They hiss, they choke, and one of them is Tony Robbins.
+3x16|The fire extinguisher is full of toy ones
+3x22|Tony Robbins swallows Peter whole
+13x15|One complains about an elderly Indiana Jones
+18x19|Noah would like to leave them behind
+19x9|Lois waits like a cobra for the family to need her
+21x11|Peter's can of snakes trick comes in two sizes
+21x16|The pet shop has one that is not well
+# Raccoons|gag|Small hands, no training, and somehow always employed.
+3x12|One will not stop attacking Peter
+10x15|Peter buys a raccoon translator
+17x20|Peter lets one do his accounting
+18x18|One accepts Lois's egg salad from Peter
+20x16|The vet's office has one as a janitor and one posing as a doctor
+23x7|They taught Peter how to throw
+# Penguins|gag|Always dressed for something nicer than what is happening.
+2x7|Peter gives Anna one as a talking best friend
+3x22|The Batman villain is delighted by a bus full of nuns
+9x6|Penguin Publishing sends a difficult man
+13x1|Lois and Marge discuss a sequel that nobody made
+21x15|Stewie's stuffed one has a troubling past
+# Bicycles|gag|Two wheels are two more than most of this town can handle.
+2x6|Peter looks back on his first one
+9x15|Peter and Mayor West go for a ride as brothers
+12x5|Peter shouts the name of a salad at a man in Italy
+12x21|Stewie remembers one from the Muppets
+13x5|Peter and Brian steal one, and it eats Peter's pants
+13x14|The man who made the penny-farthing is in a great mood
+19x4|A pair of giant Swedish legs teaches spin class
+21x12|There were only three horses, so Cleveland takes one of these
+# Taxis|gag|The meter is running, and something about the driver is wrong.
+2x16|Peter meets some characters from an old sitcom
+3x1|Brian leaves his own party in one
+3x18|Bamm-Bamm grew up to drive one
+4x23|Brian drives one
+15x5|Angry drivers set Peter's car on fire
+15x10|The guys take the one that Lois called
+16x18|The driver looks nearly dead and then suddenly fine
+19x20|Cleveland drives one in Havana
+20x9|The driver seems to have lost his face in the war
+# Elevators|gag|A small room, a long silence, and somebody Peter should not be talking to.
+3x13|Carter would sooner be stuck in one with Nathan Lane
+6x1|The Death Star's plays light jazz
+12x19|"Love in an Elevator" plays while a spider gives away concert tickets
+15x2|Peter shared one with Jay-Z on a bad night
+16x20|Peter makes small talk while God picks a floor
+17x14|Peter takes the stairs to avoid somebody, and it does not go well
+# Skydiving and parachutes|gag|Jumping is easy. Peter keeps forgetting about the other part.
+2x4|Brian jumps as part of living life to the fullest
+2x14|Two men drift down and worry about their boss in bad Spanish
+4x20|Stewie lets Brian pack his
+9x1|Mayor West comes to dinner by parachute
+11x15|Peter takes it up and meets Mahmoud
+16x2|A jump ends Peter's friendship with Stryker Foxx
+16x3|The nanny throws Stewie out of a jet, and he loves it
+22x12|Lap Band gets away under an ad for Ozempic
+23x1|Peter jumps with a very small Tom Cruise
+# Haircuts|gag|Just a little off the top has never once been what happened.
+4x9|Brian loses all of his fur
+11x7|Felicity cuts hers, and Chris needs support
+12x4|Brian gets shaved again
+14x1|Peter has to do something about Javier Bardem
+17x6|Chris learns how to raise the chair, and that is the whole course
+18x15|A manual shows Stewie in several of Chris Hemsworth's
+20x4|Stewie gets ready for his first one
+21x9|Lois has to get a bowl cut to be forgiven
+# Stewie's ray guns|gag|Most babies get a rattle. Most rattles do not need a power source.
+1x1|One is hidden in his tuna fish
+2x19|The death ray is on a shelf he cannot reach
+9x7|He gets a new one for Christmas
+15x4|His old one is a prop in the hallway
+# Ghosts|theme|Dying in Quahog is rarely the end of the conversation.
+2x19|Peter busts the one from the movie Ghost
+4x28|Stewie explains how Casper got started
+5x10|Hayden Christensen joins the ghosts, just like on the DVD
+8x2|Francis has notes about Peter's new religion
+8x6|Peter thinks that he is hearing Ronald Reagan
+16x9|Patrick Swayze shows Peter around at Christmas
+16x11|Peter meets Boo Berry and stops washing his hand
+17x15|Mayor West and others glow like retired Jedi
+18x5|Peter traps the mayor's and suggests keeping him
+20x4|John Hughes gives advice, but not from heaven
+# Soda|gag|Cold, sweet, and usually the wrong brand.
+2x1|Peter regrets dropping the jersey from the famous Coke ad
+4x3|The Fortress of Solitude is out of Mr. Pibb
+4x21|Peter once invented Crystal Pepsi
+4x29|A desert mirage turns out to be RC Cola
+5x11|Stewie sips a Tab very slowly
+8x3|The discovery of Diet Coke is remembered
+8x11|Meg swings a sack of cans
+15x15|A woman out of the past asks Joe for a Tab
+20x16|Joe cannot say no to a cream soda
+20x19|Stewie adds Dr Pepper for medical reasons
+# Milk|gag|It does a body good. It does Peter's body something else.
+4x9|Chris goes out for some and falls into a music video
+4x23|Brian says he needs some so that he can pass up Cleveland's fare
+6x5|Emperor Stewie decrees that it all must come from Hilary Swank
+10x8|Peter drinks some at bedtime, expecting trouble
+10x12|A missing child appears on a high-tech carton
+16x3|Peter tries to milk the wrong goats
+20x2|It ruins Peter's career as Jim Morrison
+21x9|Stewie holds his own intervention
+21x18|Moses cannot eat a Milano without it
+# Cookies|gag|People have ruined friendships, diets, and rehab over them.
+2x15|Janet only wanted Stewie for his
+4x10|Cookie Monster has some hidden at rehab
+5x18|Roger the alien walks in and asks for some
+11x9|Peter learns that fortune cookies can hurt
+13x3|Lois's rank above Connie Britton's hair
+19x1|The church gives up the chewy ones for Lent
+22x8|The kids sell Meg Ahoy! on a very long Shark Tank
+24x1|Stewie tries to steal some, and the whole day goes wrong
+# Cake|gag|A dessert that keeps turning out to be something else.
+3x12|Peter remembers a disappointing one
+6x7|The Iron Giant stands on top of Meg's
+10x7|Peter chokes on a rice cake and wants to know who did this
+22x2|Joe's murder story is mostly about how one was layered
+22x13|Peter, Meg, and Chris play "is it cake?"
+23x13|Stewie's credit card is made of it
+# Pie|gag|It gets thrown, stolen, proposed to, and once in a while eaten.
+2x8|A baker with ten of them walks into a fight
+4x3|Peter nearly married one
+4x17|Peter has seen a movie and knows what a pie wants
+7x1|One lands on Stewie
+8x16|Ants get to Peter's first
+8x20|One floats by in outer space
+16x6|Peter keeps ordering shepherd's pie where they do not have it
+18x3|Jason Biggs is banned from the contest
+18x7|The store is out of apple, so Chris makes do
+20x19|Peter eats a cow pie, which is not dessert
+# Eggs|gag|Nobody in this house can be trusted with one for a full day.
+2x10|The school egg drop uses condor eggs
+4x2|Stewie dreams that he hatched from one
+9x4|Peter empties the refrigerator for a prank
+14x11|Stewie is sunnier than a sunny-side up one
+15x19|Peter once sat on Quagmire's nest for him
+18x18|Peter pretends to like Lois's egg salad
+20x10|Meg hands out hard-boiled ones and gets a nickname
+21x13|Peter taps one on a pan, and the pan breaks
+22x2|Peter had to take care of one for school and forgot
+22x10|A toss lasts about as long as a bad football game
+# Cheese|gag|A food, a restaurant, and sometimes a reason to live.
+4x6|An old cartoon about snacking on it comes back
+5x13|Peter and Bill Clinton go to Chuck E. Cheese
+8x9|Cheeseburger Helper puts it in everything
+9x17|Jeez-It is the snack of the faithful
+11x7|Chris tries to feed bad cheese to squirrels and eats it himself
+12x13|Peter thinks that finding God will be as easy as finding some
+18x12|Peter cannot work his Sunday at the birthday restaurant
+18x18|Stewie and Brian skip a funeral for Chuck E. Cheese
+# Candy|gag|Taking it from a baby is harder than it sounds, and Peter has checked.
+1x2|Peter once failed to give it up
+1x7|Peter tries to take some from a baby
+5x2|Stewie once sold Butterfingers
+8x15|Nobody uses the Reese's Pieces on James Woods
+9x4|Bullies take Stewie's on Halloween
+10x8|Peter sold candy bars to stay out of trouble
+15x15|Stewie is thinking about the Tootsie Roll song
+20x10|A red M&M wants revenge
+23x8|Peter marries a Blow Pop and regrets it
+# Quahog's talent shows|gag|Everybody has a gift. The audience does not get to return it.
+2x20|Peter wins on the piano, as long as he is drunk
+4x23|Lois and Peter think that they were wonderful, but they were high
+7x16|Griffin Peterson wins with rock and roll
+15x13|Peter takes on a George M. Cohan number
+19x19|Meg does a routine with her cat
+# Board games|gag|Family game night, if the family were banned from several games.
+4x6|Two Decades of Dignity is very close to Monopoly
+4x25|Mayor West has swallowed some Stratego pieces
+12x2|Stewie and Brian play Sorry! while Peter is in surgery
+14x16|The batteries are dead, so Peter does the Operation buzzer himself
+15x15|Peter steals the cannon from Joe's Monopoly set
+20x20|Preston tours the four railroads in real life
+# Swimming pools|gag|No running, no diving, and in Quagmire's case, no pool.
+2x18|Joe's becomes part of Peter's new country
+4x28|Peter coaxes Stewie into the water
+4x30|Stu's troubles all go back to one
+15x11|Gronk fills his with soup
+17x20|Brian dives into the one Quagmire does not have
+22x13|Meg counts it as a shower
+23x6|Bonnie throws Joe's phone in
+24x7|Lois tries to reach one from Joe's roof
+# Kidnappings|gag|It happens so often that Quahog should offer punch cards.
+2x2|Peter takes the Pope
+4x10|Peter and Carter take Lois back from a party
+9x8|Stewie holds Brian to protect his kidneys
+10x18|Peter answers an ad that was really a trap
+10x20|Meg is taken in Paris
+12x3|Quagmire is held by the woman he married
+12x15|Chris locks Stewie in a backpack
+19x15|Lois takes the witnesses
+20x7|Lois's mother is missing the visit because somebody has her
+22x7|Lois and Meg are held in a shared office
+24x5|Lois, Donna, and Bonnie leave a waitress in Denver
+# Cowboys|theme|Every few years, somebody in Quahog buys a hat.
+2x3|Twinkie the Kid's family looks back
+3x3|Peter becomes a cigarette ad
+5x6|Liam Neeson gives it a try
+5x15|Peter's new Texas friends turn on him
+5x17|Peter sings a cowboy song
+8x11|Peter thinks he is tougher than Billy the Kid
+17x11|One tries to order at a Starbucks in China
+19x7|Wild West rides in and sings everybody out
+21x12|His outlaw father rides in after him
+24x11|Stewie goes to a party as Woody, and the boots make him tall
+# The mall|gag|Half the stores are closed, and the Griffins are banned from the other half.
+4x1|A car chase goes straight through one
+4x24|Meg says that she has plans there
+5x10|Stewie remembers a Santa who let him down
+8x5|One is on its last legs
+10x21|Peter watches strangers giggle
+12x8|Peter pretends that he might buy something at Tiffany's
+12x14|Carter gets hurt there
+14x2|Quagmire and Ida spend Father's Day there
+14x11|The Griffins find a casting call
+14x18|Peter gets left behind
+15x9|Peter becomes its Santa
+18x9|Meg searches every one she can find for one Santa
+24x1|Lois once fell down an escalator, and the place closed before she could sue
+# Night at the opera|gag|The Griffins do culture, briefly and usually from the wrong seats.
+3x17|Pearl sings Carmen for Brian
+5x8|Meg flicks a lamp on and off to Madama Butterfly
+8x8|A singer closes the episode with Rossini
+12x13|Peter does not trust the cast of one
+13x8|Stewie takes Brian to see Carmen
+18x20|One is performed in Stewie's bedroom
+22x10|Peter needs a repair video and ends up watching a gerbil sing
+# See you in court|gag|Somebody is always suing. It is usually about Peter.
+2x8|One bad joke at work ends with Peter at a women's retreat
+2x19|Luke Perry sues over a story in the school paper
+11x14|Peter loses one, and Lois has to find work
+18x20|Brian sues Stewie over a children's book and loses
+20x1|The Griffins build Doug a treehouse to avoid one
+20x19|One of Joe's sheep takes the farmer to court
+23x3|Peter once fought for his right to hot dog water
+24x1|Lois tried to sue a mall
+# Faking a death|gag|The paperwork is easy. Staying dead is the hard part.
+2x6|Peter puts it on a form to get out of a hospital bill
+4x21|The guys try it to get Quagmire out of a marriage
+8x8|Stewie does it to show Brian that he is loved
+10x6|Kevin Swanson admits that he did it to leave Iraq
+12x18|Peter says that Loretta did it for tax reasons
+13x18|A marriage counselor does it for the program
+15x7|Peter does it as Huck Finn
+17x2|Brian plans to do it to get out of being married
+17x8|An heiress does it, and she turns out to be Meg
+18x10|Connie does it with a wig
+# Pancakes and waffles|gag|Breakfast is served, and so is everything that comes with it.
+2x5|Meg waits tables at a pancake house
+3x6|A man yells about waffles, and the stock market listens
+7x5|New Brian's are better than three restaurants'
+17x5|Shaquille O'Neal's are missing the "S"
+17x20|Stuck on a cliff, Brian admits that all he wants is pancakes
+19x4|Peter watches a hospital drama about them
+20x4|Nobody can say whether heaven serves them
+21x10|Peter becomes one to get out of the house
+24x1|The IHOP waitress is the same girl from the movie theater
+# A trip to the zoo|gag|The animals are behind bars, which is safer for them.
+1x3|Peter stocks a petting zoo by blowing down some houses
+5x8|Officer Peter helps himself to a giraffe
+13x5|Peter and Brian go looking for a turkey
+14x5|Peter throws tater tots at a panda
+18x17|Peter's coma has him eaten at one
+21x15|Lois climbs in with the gorillas
+# Up in flames|gag|Quahog's fire department is one of its busiest employers.
+1x4|The basement bar goes up
+3x4|The British pub burns, and Horace gets his bar back
+3x16|An ember and a turkey wreck Christmas
+4x3|The Clam burns while Peter chats about TV
+8x7|Peter burns down Jerome's house
+10x15|Mort's pharmacy burns, with help
+15x14|Flaming arrows turn out to be flaming
+16x18|A restaurant burns while everybody looks at a phone
+18x3|Stewie burns down the house over a medal
+19x7|Peter burns down the library
+# Refrigerators|gag|The light comes on, and there is somebody in there.
+3x12|Peter finds an old Crunch Berry under it
+5x9|Peter is inside, and he says that his name is Zuul
+6x7|Meg nearly drowns in one
+10x8|Quagmire works hard to keep his this empty
+10x9|Stewie has seen what old people keep in theirs
+22x5|Stewie, Brian, and Danny DeVito all want the same small one
+# The View|spoof|The daytime talk show that Stewie fears and Peter once wanted more of.
+2x8|A sensitive Peter wants it to run three hours
+4x2|Stewie dreams about one of the hosts
+4x18|Brian uses it as a punishment
+22x8|Some cats fill in for a host
+22x10|Its advice ruins the cabin's plumbing
+# The Office|spoof|A show about a boring workplace, enjoyed by people avoiding theirs.
+4x19|Thomas Edison keeps the lights on for it
+7x12|Peter knows one of the actors only by his forehead
+9x2|Brian watches it after a rescue
+20x16|Lois saves it for her day off
+23x6|Jim's faces turn up in a spy story
+# He-Man|spoof|By the power of a very old cartoon.
+4x7|He stops by one last time
+5x6|A figure from it guards Stewie from the Tooth Fairy
+7x13|Stewie lifts a barbell and shouts the line
+7x15|Two of the villains have joined a gang
+8x1|A figure is standing in the toy universe
+12x16|Peter hopes that Quagmire's package has some inside
+# All in the Family|spoof|A bigot, a chair, and a piano. The Griffins owe this show some rent.
+4x14|Peter shows an old clip on his own channel
+5x1|The closing credits are done in its style
+16x16|Peter becomes an Archie Bunker for the 1970s
+# Saved by the Bell|spoof|Peter and Stewie learned everything about high school here.
+2x21|Peter freezes time to talk to us
+8x10|Peter brings home one of its stars
+15x5|Stewie has the caffeine pill breakdown
+20x10|Brian puts Slater in the manger
+21x1|Hannibal Lecter would like a message from Slater
+# An Officer and a Gentleman|spoof|Somebody is getting carried out of this scene.
+3x11|Peter cries at the song
+5x2|A line from it becomes a radio sound effect
+11x13|The ending makes Meg cry
+12x16|Joe is carried away in a naval cap
+22x6|The love song plays at the end
 `;
