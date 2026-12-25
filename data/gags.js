@@ -2894,4 +2894,103 @@ const GAGS_RAW = String.raw`
 7x16|His colonial double loses his head, and it lands correctly
 8x5|The Evil Monkey moves into his closet
 8x13|He tries out for a preschool show at 15
+# The dry martini line|gag|"Whose leg do you have to hump to get a dry martini around here?" Brian asked first, and other dogs keep borrowing it.
+1x2|Brian asks it for the first time
+5x10|O'Brian, the Irish version of Brian, has his own take
+7x5|New Brian wants hugs instead of a martini
+8x7|Brian finally says it again in the original form
+12x8|The line gets one more twist
+15x12|It is mixed into the closing theme
+# "Buttscratcher!"|gag|Somewhere in the cheap seats, a vendor is yelling the name of a product nobody asked for.
+5x16|Peter invents the sales pitch
+9x5|A vendor shouts it during Lois's boxing match
+15x12|It is mixed into the closing theme
+21x14|A vendor yells it at Meg's basketball game
+# Jack's Joke Shop|gag|Quahog's worst source of fine comedy. Stewie is a loyal customer.
+3x7|Stewie brings up the shop for the first time
+5x9|He bought his chattering teeth and one terrible joke there
+24x15|It is to blame when Marie Antoinette's beheading fails
+# Ball in a Cup|gag|A ball. A cup. The commercial is far more exciting than the toy.
+4x17|Stewie argues that the old toys are the best ones
+6x6|Children on Carter's estate play with it, and Stewie remembers the ad
+9x7|Santa brings one to Mayor West
+15x20|The old ad's music returns to sell fruit bouquets
+# Chris's face comes off|gag|Peter pulls, and the face leaves with him. Chris takes it well.
+3x5|Peter tears it off for the first time
+10x9|Peter does it again
+11x19|It comes off a third time
+# The Caldor couple|gag|An elderly pair who came for pants at Caldor and never really left the show.
+5x15|They go shopping at Caldor
+12x16|The husband is having a drink at the Clam
+14x20|They turn up at bingo
+20x9|They sit by a radio in the 1940s
+# "Life Is a Highway"|gag|Joe has one favorite driving song, and he will not be taking requests.
+16x15|It plays all episode long, and Joe says that he likes it
+19x20|Cleveland's dream of America looks just like the video
+20x10|Joe thinks that it is a Christmas song
+24x14|It is still Joe's song for the car
+# Weenie and the Butt|gag|Quahog's morning radio team, whose name is also the whole act.
+5x2|Their show is heard for the first time
+10x4|Stewie tunes them in while he drives
+16x7|Russia turns out to have its own version of them
+18x16|They now go by their real names, Devin and Lawrence
+# The Petercopter and the Hindenpeter|gag|Peter's private air force: one homemade helicopter, one blimp, and no license for either.
+4x5|Peter leaves in the Petercopter and wrecks the Hindenpeter
+15x4|The prop crew says it was borrowed for the bin Laden raid
+18x17|It comes back while Peter is in a coma
+20x16|Peter nearly throws the helicopter out with the garage junk
+21x2|The kids remember the blimp fondly
+# Zac Sawyer|gag|Stewie puts on a teenager's name and is instantly more popular than any real teenager.
+6x8|Stewie goes to high school as Zac and wins over the popular kids
+12x11|He storms out of a television studio as Zac
+18x4|Zac makes a third appearance
+# Lois loves Chris Daughtry|gag|Some people have a type. Lois has one specific singer, and it is her username.
+15x5|Her weakness for him first shows
+17x2|She is DaughtryMom on Instagram
+17x9|She still has the crush
+18x18|The username has not changed
+21x6|Daughtry tickets are a prize on the mom wheel
+22x5|Peter hires the man himself for a date night, and the payment fails
+# Stewie is born, again|gag|The show has filmed the delivery more than once, and he is annoyed every time.
+1x3|A flashback shows him arriving
+11x4|Time runs backward toward the delivery room
+11x13|We see it a third time
+# Peter gets jury duty|gag|The American legal system keeps asking for Peter, and he keeps answering.
+4x19|Lois remembers him faking bigotry to get out of it
+8x16|He sings "Surfin' Bird" until they let him go
+11x16|He serves on the jury in Mayor West's murder trial
+13x17|He fills in for Liam Neeson
+# The banana suit|gag|It is peanut butter jelly time. Somebody has to wear the costume.
+4x16|Brian dances in it to cheer Peter up
+9x16|Stewie goes back in time and steals the bit
+10x5|One pair of time travelers wears matching suits
+15x4|The costume hangs in the production office
+# The ipecac contest|gag|One family, one bottle of ipecac, one slice of pie on the line. The carpet never recovered.
+4x8|Everybody drinks it, and nobody wins
+11x4|The scene runs in reverse, which is worse
+12x6|Vinny can still smell it in the carpet
+18x18|Meg looks back on it as a family memory
+# Gary the No-Trash Cougar|gag|Peter once wore a cat suit to fight litter. The suit has outlasted the message.
+4x3|Peter wears the costume
+15x4|It hangs in the show's hallway
+17x18|It is in Peter's storage unit
+# "It insists upon itself"|gag|Peter has strong opinions about art and about four words to express them.
+4x6|He picks up the phrase "shallow and pedantic"
+4x27|He finally admits what is wrong with The Godfather
+18x6|"Shallow and pedantic" gets another outing
+18x17|His Godfather review comes back to him in a coma
+# Stewie's tricycle|gag|Three wheels, no brakes, and more police work than most stolen cars get.
+3x8|It is stolen, and he interrogates a suspect
+4x14|He rides it through a string of famous movies
+8x7|He is back in the saddle
+13x11|It is stolen again, and the guys open a detective agency
+17x17|Peter throws it out, so Stewie sails to Garbage Island
+# Left at the fire station|gag|Peter and Lois know exactly which building takes babies, and they have tried it.
+11x2|They are seen dropping Meg off
+21x10|Peter has tried it with Stewie
+22x8|Chris brings it up to hurt Meg's feelings
+# Brian's one scream|gag|Brian has yelled in terror many times. It is always the same recording.
+8x18|He finds out about Ida and lets it out
+14x15|He screams the very same scream
+17x19|It plays again as he flies over the horizon
 `;
