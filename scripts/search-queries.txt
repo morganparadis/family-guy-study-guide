@@ -261,3 +261,8 @@ ray liotta | guest Ray Liotta
 tony danza as himself | guest Tony Danza
 valerie bertineli | guest Valerie Bertinelli
 ed asner | guest Ed Asner
+# games
+casting call | game Casting call
+guest star matching game | game Casting call
+whose number is it | game Whose number is it?
+guess the song game | game Whose number is it?
