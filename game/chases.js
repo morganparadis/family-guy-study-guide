@@ -26,7 +26,7 @@ export const buildChases = ctx => {
       own(o) { o.visible = false; things.push(o); k.group.add(o); return o; },
       see(color, opacity, glow) { const m = new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false, side: THREE.DoubleSide, toneMapped: false, fog: !glow, vertexColors: !glow }); mats.push(m); return m; },
       truckMesh(size) { const t = ctx.extras?.truck, m = t ? new THREE.Mesh(t.geometry, t.material) : k.M.mesh('float'); m.scale.setScalar(size); m.castShadow = true; m.rotation.order = 'YXZ'; return m; },
-      say, step: t => H.step(t), meter: (t, f, color) => H.meter(t, f, color), route(l) { play.route = l; }, line(R, a, b) { play.route = R.line(a, b); },
+      say(t, ms) { if (k.titled) run.later = [t, ms]; else say(t, ms); }, later: null, step: t => H.step(t), meter: (t, f, color) => H.meter(t, f, color), route(l) { play.route = l; }, line(R, a, b) { play.route = R.line(a, b); },
       pin(x, z) { const p = run.mark ||= { x, z, color: '#ff8a1f', shape: 'star', edge: true }; p.x = x; p.z = z; play.pins.set('chase', p); }, guideT: 0,
       guide(b, dt) { run.pin(b.x, b.z); if ((run.guideT -= dt) <= 0) { run.guideT = 1.5; play.route = graph.route(car.x, car.z, b.x, b.z, { heading: car.heading }); } },
       beacon: (x, z, size, color, text) => { const b = fx.add(fx.beacon(x, z, size, color, text)); beams.add(b); return b; }, unbeacon(b) { if (b && beams.delete(b)) fx.remove(b); },
@@ -34,7 +34,7 @@ export const buildChases = ctx => {
       solid(b, x, z, h) { b.x === x && b.z === z && boxIn === b || (boxIn === b ? solids.move(b, x, z, h) : (b.x = x, b.z = z, b.rot = h, solids.add(b), boxIn = b)); }, unsolid(b) { if (boxIn === b) { solids.remove(b); boxIn = null; } },
       reading: () => !!T()?.cardOpen,
       get near() { if (!run.asking) return false; const a = T()?.arches?.spot; return !a || Math.hypot(a.x - car.x, a.z - car.z) < 80; },   // the arches are close: let the player read and steer
-      bumper(n) { run.lives = n; }, hurt(why) { if (run.over) return; run.lives--; k.sound.bonk(); if (run.lives <= 0) return run.fail('Your bumper fell off'); say(why, 1300); }, bonk(why, secs = 0) { k.sound.bonk(); run.clock = Math.max(2, run.clock - secs); say(secs ? `${why}. ${secs} seconds lost` : why, 1500); },
+      bumper(n) { run.lives = run.most = n + Math.min(3, run.tough || 0); }, hurt(why) { if (run.over) return; run.lives--; k.sound.bonk(); if (run.lives <= 0) return run.fail('Your bumper fell off'); run.say(why, 1300); }, bonk(why, secs = 0) { k.sound.bonk(); run.clock = Math.max(2, run.clock - secs); say(secs ? `${why}. ${secs} seconds lost` : why, 1500); },
       // one question for a phase. Call the function it returns every frame with how far along the track the car is.
       quiz(R, at, o) { let state = 0, spot = null; const mine = run.token; const ask = q0 => { const t = T(); if (state || run.over || mine !== run.token || t.busy) return; const card = q0 === 'card', q = t.question(card ? {} : { short: true }); if (!q) { state = 2; return; } state = 1; run.asking = true;
           let settled = false; const settle = (right, picked) => { if (settled || mine !== run.token) return; settled = true; state = 2; run.asking = false; run.pips.push(right ? 1 : 2); if (right) run.right++; else { run.wrong++; run.missed.push({ q: q.q, picked: picked >= 0 ? q.options[picked] : '', answer: q.options[q.answer], why: q.why, link: q.link }); } H.pips(run.pips, -1); (right ? o.right : o.wrong)(); };
@@ -50,9 +50,9 @@ export const buildChases = ctx => {
       clean() { for (const f of offs) f(); for (const b of [...beams]) run.unbeacon(b); if (boxIn) { solids.remove(boxIn); boxIn = null; } for (const o of things) { o.visible = false; o.removeFromParent(); } for (const m of mats) m.dispose(); }, token: 0 };
     run.phases = ACTS[c.id](run); return run;
   };
-  const title = i => k.title(`Phase ${i + 1} of ${r.phases.length}`, r.c.phases[i][0], 2.1);
+  const title = (i, fell) => k.title(fell ? 'Back to the checkpoint' : `Phase ${i + 1} of ${r.phases.length}`, r.c.phases[i][0], 2.1);
   const go = (i, fell) => { const p0 = r.phases[r.i]; p0.leave?.(); k.clear(); r.token++; r.asking = false; try { if (T()?.busy) T().cancel(); } catch { /* none up */ } play.pins.delete('chase'); play.route = null;
-    if (i >= r.phases.length) return finish(); r.tough = fell ? (r.tough || 0) + 1 : 0; r.i = i; const p = r.phases[i]; if (fell) { r.put(p.start); k.fade(false); } r.over = false; r.live = true; r.end = null; r.clock = p.secs + Math.min(45, r.tough * 15); r.hold = 1.6; title(i); H.step(r.c.phases[i][1]); p.enter(fell); if (fell) say('Back to the checkpoint', 1600); };
+    if (i >= r.phases.length) return finish(); r.tough = fell ? (r.tough || 0) + 1 : 0; r.i = i; const p = r.phases[i]; if (fell) { r.put(p.start); k.fade(false); } r.over = false; r.live = true; r.end = null; r.clock = p.secs + Math.min(45, r.tough * 15); r.hold = 1.6; title(i, fell); r.later = null; H.step(r.c.phases[i][1]); p.enter(fell); };
 
   const take = () => { play.busy = 'chase'; copsWere = ctx.cops?.enabled ?? null; if (ctx.cops) ctx.cops.enabled = false; try { T()?.cancel?.(); } catch { /* nothing up */ } k.group.visible = true; dress(); };
   const give = () => { if (!r) return; const run = r; run.token++; run.over = true; r = null; try { run.phases[run.i]?.leave?.(); } catch (e) { console.warn('chase cleanup', e); } run.clean(); k.clear(); k.tint(null); k.fade(false); k.lookOff(); k.brief(null); ctx.car.freeze(false); try { T()?.cancel?.(); } catch { /* none up */ } if (play.busy === 'chase') play.busy = null; if (copsWere != null && ctx.cops) ctx.cops.enabled = copsWere; copsWere = null; H.hide(); play.route = null; play.pins.delete('chase'); k.group.visible = false; dress(); };
@@ -84,6 +84,7 @@ export const buildChases = ctx => {
     if (!held) { r.clock -= dt; r.used += dt; } H.clock(Math.max(0, r.clock), held);
     if (r.clock <= 0) r.fail('Out of time'); else p.tick(dt, held);
     if (r) k.update(dt, held);
+    if (r?.later && !k.titled) { const [m, ms] = r.later; r.later = null; say(m, ms); }
   };
   // how far along each one is, for the menu and the map
   const list = () => CHASES.map((c, i) => ({ id: c.id, n: i + 1, title: c.title, brief: c.brief, ep: `\u201c${c.epTitle},\u201d season ${c.ep[0]}, episode ${c.ep[1]}`, link: link(c), medal: medalOf(c.id), medalName: MEDAL[medalOf(c.id)], best: save[c.id]?.best ? clock(save[c.id].best) : '', locked: locked(i), why: i ? `Finish \u201c${CHASES[i - 1].title}\u201d first` : '' }));

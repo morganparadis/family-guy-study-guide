@@ -38,7 +38,7 @@ export const makeModels = THREE => {
     battery() { const k = kit(); k.cyl(1.05, 1.05, 2, 0, 0, -.55, '#2b2d36', 'z', 20); k.cyl(1.06, 1.06, 1.2, 0, 0, 1, '#f0861a', 'z', 20); k.cyl(1.0, 1.0, .1, 0, 0, 1.65, STEEL, 'z', 20); k.cyl(.38, .38, .4, 0, 0, 1.85, STEEL, 'z', 12); for (const a of [0, PI / 2, PI, PI * 1.5]) { const g = new THREE.BoxGeometry(.6, .06, .18).translate(0, 1.06, 1).rotateZ(a); k.put(g, '#fff'); k.put(new THREE.BoxGeometry(.18, .06, .6).translate(0, 1.06, 1).rotateZ(a), '#fff'); } return k.done(); },
     // a plain ghost of a car: what the player left behind
     copy() { const k = kit(); k.box(1.8, .7, 4.3, 0, .72, 0, '#ffe9b0'); k.box(1.56, .62, 2.1, 0, 1.36, -.25, '#ffd60a'); for (const x of [-.86, .86]) for (const z of [-1.3, 1.3]) k.cyl(.36, .36, .26, x, .36, z, '#7a5a1e', 'x', 10); return k.done(); },
-    post() { const k = kit(); k.cyl(.16, .22, 2.4, 0, 1.2, 0, '#eafcff', 'y', 8); for (const y of [.6, 1.2, 1.8]) k.cyl(.3, .3, .16, 0, y, 0, '#ff3df0', 'y', 8); return k.done(); },
+    post() { const k = kit(); k.cyl(.1, .16, 3, 0, 1.5, 0, '#eafcff', 'y', 6); for (const y of [.7, 1.6, 2.5]) k.box(1.04, .26, .14, 0, y, 0, y > 1 && y < 2 ? '#ffffff' : '#ff3df0'); return k.done(); },   // one meter of fence, across the street
     shell() { const k = kit(); k.put(new THREE.SphereGeometry(.45, 10, 8).scale(1, 1, 1.5), INK); k.cyl(.47, .47, .2, 0, 0, -.2, RED, 'z', 10); return k.done(); },
     sack() { const k = kit(); k.put(new THREE.SphereGeometry(.7, 10, 8), '#d8b06a'); k.cyl(.14, .34, .5, 0, .8, 0, '#a87c3a'); return k.done(); },
     egg() { const k = kit(); k.put(new THREE.SphereGeometry(.5, 12, 10).scale(1, 1.32, 1), '#fff7e6'); return k.done(); },

@@ -43,9 +43,9 @@ export const makeKit = ctx => {
     return { pts, len, at, follow, line };
   };
   // the nearest spot to s on the track where answer arches fit
-  const archSpot = (R, s0) => { const T = ctx.trivia; for (const off of [0, 14, -14, 28, -28, 42, -42, 58, 76, -58, 96, 120]) { const s = s0 + off; if (s < 40 || s > R.len - 15) continue; const p = R.at(s, P2), h = net.nearest(p.x, p.z); if (!h || h.d > 0 || h.s < 50 || h.s > h.road.len - 24) continue;
+  const archSpot = (R, s0) => { for (const off of [0, 14, -14, 28, -28, 42, -42, 58, 76, -58, 96, 120]) { const s = s0 + off; if (s < 40 || s > R.len - 15) continue; const p = R.at(s, P2), h = net.nearest(p.x, p.z); if (!h || h.d > 0 || h.s < 50 || h.s > h.road.len - 24) continue;
       const a = net.at(h.road, h.s), b = net.at(h.road, clamp(h.s - Math.sign(a.tx * Math.sin(p.h) + a.tz * Math.cos(p.h)) * 40, 0, h.road.len)); if (a.tx * b.tx + a.tz * b.tz < .97) continue;
-      const o = net.nearest(a.x, a.z, h.road); if (o && o.d < 6) continue; const f = T?.arches?.find?.({ x: b.x, z: b.z, heading: p.h, speed: 10 }, { at: { x: a.x, z: a.z }, n: 4 }); if (f && Math.hypot(f.x - a.x, f.z - a.z) < 14) return { x: f.x, z: f.z, s }; }
+      const o = net.nearest(a.x, a.z, h.road); if (o && o.d < 11) continue; return { x: a.x, z: a.z, s }; }   // trivia.js looks for the exact spot itself, once; that search is too slow to run here
     const p = R.at(s0, P2); return { x: p.x, z: p.z, s: s0 }; };
 
   // ---- instanced pools ----
@@ -76,7 +76,7 @@ export const makeKit = ctx => {
   // a rope between two points
   let cord = null; const rope = (a, b, tight = 0) => { if (!cord) { cord = new THREE.Mesh(new THREE.CylinderGeometry(.09, .09, 1, 6).rotateX(Math.PI / 2).translate(0, 0, .5), new THREE.MeshBasicMaterial({ color: '#ffd60a' })); cord.frustumCulled = false; group.add(cord); } cord.visible = !!a; if (!a) return; cord.position.set(a.x, a.y, a.z); cord.lookAt(b.x, b.y, b.z); const w = 1 + tight; cord.scale.set(w, w, Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z)); cord.material.color.setRGB(1, .84 * (1 - tight), .04); };
   // fence posts: call fence.add for each, once a frame
-  const fence = { n: 0, add(x, z, lit) { const p = pools().post; if (fence.n >= FEN) return; D.position.set(x, heightAt(x, z), z); D.rotation.set(0, 0, 0); D.scale.set(1, lit, 1); D.updateMatrix(); p.setMatrixAt(fence.n++, D.matrix); } };
+  const fence = { n: 0, add(x, z, h) { const p = pools().post; if (fence.n >= FEN) return; D.position.set(x, heightAt(x, z), z); D.rotation.set(0, h, 0); D.scale.set(1, 1, 1); D.updateMatrix(); p.setMatrixAt(fence.n++, D.matrix); } };
 
   // ---- the color wash, the fade, the phase title ----
   const host = ctx.el, el = (cls, to) => { const e = document.createElement('div'); e.className = cls; to.append(e); return e; };
@@ -123,5 +123,5 @@ export const makeKit = ctx => {
     }
     padStart(); moveCamera(dt);
   };
-  return { drops, puds, surface: (x, z) => world.surfaceAt(x, z), M, group, heightAt, calm, body, burst, sound, rail, archSpot, spotOf, drop, ahead, boom, puddle, knock, boost, slow, plow, lane, rope, fence, tint, fade, title, glance, shot, lookOff, brief, press, padStart, clear, update, esc, get slipping() { return slip > 0; }, get briefing() { return !!go; } };
+  return { drops, puds, surface: (x, z) => world.surfaceAt(x, z), M, group, heightAt, calm, body, burst, sound, rail, archSpot, spotOf, drop, ahead, boom, puddle, knock, boost, slow, plow, lane, rope, fence, tint, fade, title, glance, shot, lookOff, brief, press, padStart, clear, update, esc, get slipping() { return slip > 0; }, get titled() { return titleT > 0; }, get briefing() { return !!go; } };
 };
