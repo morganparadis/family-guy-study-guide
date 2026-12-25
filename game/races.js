@@ -106,7 +106,8 @@ export const buildRaces = ctx => {
   const results = () => { const r = run, id = r.id, trial = r.trial; give(); run = null; ending = { id }; ctx.car.freeze(true); const off = fn => () => { H.endOff(); letGo(); fn?.(); };
     H.end({ ...r.card, buttons: [['Keep driving', off()], [trial ? 'Try again' : 'Race again', off(() => start(id, trial))], ...(trial ? [] : [['Time trial', off(() => start(id, true))]])] }); };
   const letGo = () => { if (!ending) return; ending = null; ctx.car.freeze(false); };
-  const quit = () => { if (ending) { H.endOff(); letGo(); } if (!run) return false; const r = run; try { if (r.ask || T()?.busy) T()?.cancel?.(); } catch { /* none up */ } give(); run = null; ctx.car.freeze(false); say(r.trial ? 'Time trial stopped' : 'You left the race', 1600); return true; };
+  // show: a race that is already over still gets its results
+  const quit = show => { if (show && run?.phase === 'over') { results(); return true; } if (ending) { H.endOff(); letGo(); } if (!run) return false; const r = run; try { if (r.ask || T()?.busy) T()?.cancel?.(); } catch { /* none up */ } give(); run = null; ctx.car.freeze(false); say(r.trial ? 'Time trial stopped' : 'You left the race', 1600); return true; };
 
   play.on('answer', e => { const r = run; if (!r || !r.ask || (e?.id !== undefined && e.id !== r.ask.q.id)) return; const q = r.ask.q; r.ask = null; if (e.right) { r.right++; r.boost = BOOST; shout('Boost!', 'Right answer', false, 1.3); tone(220, 880, .5, 0, 'sawtooth', .035); }
     else { r.missed.push({ q: q.q, picked: e.picked >= 0 ? q.options[e.picked] : '', answer: q.options[q.answer], why: q.why, link: q.link }); if (e.picked >= 0) { r.slow = .7; shout('Wrong arch', 'You lose a little speed', true, 1.3); } } });
