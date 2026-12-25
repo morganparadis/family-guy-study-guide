@@ -40,7 +40,7 @@ const startPuzzles = h => {
     };
     const buttons = () => { at('[data-check]').setAttribute('aria-disabled', picked.length !== 4); at('[data-clear]').setAttribute('aria-disabled', !picked.length); };
     if (isDone(z)) { over(z, today); return; }
-    el().innerHTML = `<h2>${today ? 'Sort it out' : `Sort it out, puzzle ${z.n + 1}`}</h2><p>Find four groups of four. Some cards look like they fit in two places, but there is only one way to sort them all.</p>
+    el().innerHTML = `<h2>${today ? 'Sort it out' : `Sort it out, puzzle ${z.n + 1}`}</h2><p>Find four groups of four. Some cards look like they fit in two places, but there is only one way to sort them all.${today ? ' It pays 20 points, minus 3 for each mistake.' : ''}</p>
     <ul class="so-got" data-got hidden></ul><div class="so-cards" data-cards role="group" aria-label="Cards"></div><p class="so-say" data-say role="status"></p><p class="so-left" data-left></p>
     <div class="row so-do"><button class="btn go" data-check>Check these four</button><button class="btn" data-mix>Shuffle</button><button class="btn" data-clear>Clear</button></div><div class="row"><a class="lk" href="#play/sort/more">Older puzzles</a><a class="lk" href="#play">Leave the game</a></div>`; paint();
     el().onclick = e => {
@@ -71,7 +71,7 @@ const startPuzzles = h => {
   const over = (z, today, fresh) => {
     const m = misses(z), cards = cardsOf(z.n), grid = z.tries.map(t => t.map(i => squares[cards[i].g]).join('')).join('\n');
     const text = `Family Guy Sort it out, puzzle ${z.n + 1}: ${z.won ? m ? `solved with ${plural(m, 'mistake')}` : 'solved with no mistakes' : 'not this time'}${today && F.sortStreak > 1 ? `, ${F.sortStreak} days in a row` : ''}\n${grid}\n`;
-    el().innerHTML = `<h2 tabindex="-1">${z.won ? m ? 'Sorted!' : 'Sorted, with no mistakes!' : 'Not this time'}</h2><p>${today ? `${F.sortStreak > 1 ? `That is ${F.sortStreak} days in a row. ` : ''}Everybody gets the same puzzle today, and a new one comes at midnight.` : `This was puzzle ${z.n + 1}.`}</p>
+    el().innerHTML = `<h2 tabindex="-1">${z.won ? m ? 'Sorted!' : 'Sorted, with no mistakes!' : 'Not this time'}</h2><p>${z.won ? '' : `You found ${z.tries.length - m} of the 4 groups. `}${today ? `${F.sortStreak > 1 ? `That is ${F.sortStreak} days in a row. ` : ''}Everybody gets the same puzzle today, and a new one comes at midnight.` : `This was puzzle ${z.n + 1}.`}</p>
     <div class="so-grid" role="img" aria-label="${plural(z.tries.length, 'guess').replace(/guesss$/, 'guesses')}, ${plural(m, 'mistake')}">${grid.split('\n').map(l => `<div>${l}</div>`).join('')}</div>
     <div class="row"><button class="btn go" data-copy>Copy my result</button><a class="btn" href="#play/sort/more">Older puzzles</a>${today ? '' : '<button class="btn" data-over>Play it again</button>'}${back}</div><p role="status" data-said></p>
     <h3 class="so-why">Why they go together</h3>${all[z.n].map((g, i) => `<section class="so-group g${i}"><h4>${esc(g.label)}</h4><ul>${g.cards.map(c => { const f = proof(c), ep = f?.ep && byCode(f.ep); return `<li>${mug(c)}<div><b>${esc(c.full || c.name)}</b> ${f ? esc((c.is.test(f.name) ? '' : f.name + ': ') + f.text) : ''}${ep ? ` <a href="${epHref(ep)}">${esc(ep.title)}</a>` : ''}</div></li>`; }).join('')}</ul></section>`).join('')}`;
