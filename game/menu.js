@@ -80,6 +80,7 @@ export const buildMenu = ctx => {
     const main = extra + big('go', 'Daily run', ctx.collect?.daily ? 'Running now. Choose to stop it' : dailyLine(), '', ctx.collect?.daily ? 'quit-daily' : 'daily')
       + big('open', 'Missions', missions().length ? `${medals()} of ${missions().length} with a medal` : 'Not ready yet', '', 'missions')
       + (ctx.extras ? big('go', 'Odd jobs', save.extras?.shift?.jobs ? `Best shift: ${save.extras.shift.jobs} jobs` : 'Riders, crates, and a clock', '', 'shift') + big('go', 'Poultry feud', save.extras?.feud?.won ? `Won ${save.extras.feud.won}, lost ${save.extras.feud.lost}` : 'A truck holds a grudge', '', 'feud') : '')
+      + (ctx.races ? big('open', 'Races and stunts', ctx.races.line(), '', 'races') : '')
       + big('open', 'Tape shelf', `${ctx.collect?.total?.() ?? 0} of ${tapes().length || 30} clips unlocked`, '', 'shelf')
       + big('open', 'Garage', `Cars, paint, plates, and horns. ${save.cars.length} of ${ctx.car?.cars?.length || 1} cars`, '', 'garage')
       + big('open', 'Map of Quahog', 'Every place, and directions to it', '', 'map')
@@ -97,7 +98,8 @@ ${places(true, 'Drive')}
 <p class="dx-turns">${matchMedia('(pointer: coarse)').matches ? 'Tight corner? Hold <b>DRIFT</b> while you turn.' : 'Tight corner? Hold <b>Space</b> to whip around it, or <b>Shift</b> to drift and keep your speed.'}</p>
 <p class="via">A fan-made study game, not connected to the show or its makers. The town, cars, and missions are original. The show appears only as official clips. Google Analytics counts visits.</p>` }),
     pause: () => ({ title: 'Paused', back: false,
-      html: places(false, 'Keep driving', play.busy && play.busy !== 'daily' && ctx.missions?.quit ? big('go', ctx.extras?.active === 'shift' ? 'End the shift' : ctx.extras?.active ? 'Call off the feud' : 'Quit the mission', 'You keep your coins', '', 'quit-mission') : '') }),
+      html: places(false, 'Keep driving', play.busy && play.busy !== 'daily' && ctx.missions?.quit ? big('go', ctx.extras?.active === 'shift' ? 'End the shift' : ctx.extras?.active ? 'Call off the feud' : ctx.races?.active ? 'Quit the race' : 'Quit the mission', 'You keep your coins', '', 'quit-mission') : '') }),
+    races: () => ctx.races.screen(),
     missions: () => { const list = missions(), groups = new Map(); for (const m of list) groups.has(m.chapter) ? groups.get(m.chapter).push(m) : groups.set(m.chapter, [m]);
       return { title: 'Missions', html: list.length ? `<p>Every mission is a run of questions answered with the car. Medals need right answers, not only speed.</p>` + [...groups].map(([name, ms]) => `<section class="dx-chapter">${name ? `<h2>${esc(name)}</h2>` : ''}<ul class="dx-rows">${ms.map(m => `<li><div><h3>${esc(m.title)}</h3><p>${esc(m.brief)}</p><p class="meta"><span class="medal m${m.medal}"><i aria-hidden="true"></i>${MEDAL[m.medal]}</span>${m.best ? ` &nbsp; Best time ${clock(m.best)}` : ''}${m.type ? ` &nbsp; ${esc(m.type)}${m.questions ? ', ' + m.questions + ' questions' : ''}` : ''}${m.locked && m.why ? ` &nbsp; ${esc(m.why)}` : ''}</p></div>
 <button class="btn ${m.locked ? '' : 'go'}" data-act="mission" data-v="${esc(m.id)}" data-k="m:${esc(m.id)}"${m.locked ? ' aria-disabled="true"' : ''}>${m.locked ? 'Locked' : m.medal ? 'Play again' : 'Start'}<span class="sr">: ${esc(m.title)}</span></button></li>`).join('')}</ul></section>`).join('')
@@ -216,8 +218,9 @@ ${done ? `<p class="note" role="status"><b>${d.picked === q.answer ? 'Right!' : 
   const acts = {
     back, open: v => open(v),
     go: v => { if (v === 'title') return open('title'); close();
-      if (v === 'daily') ctx.collect?.startDaily?.(); else if (v === 'quit-daily') ctx.collect?.quitDaily?.(); else if (v === 'quit-mission') ctx.extras?.quit?.() || ctx.missions?.quit?.(); else if (v === 'shift' || v === 'feud') { ctx.collect?.quitDaily?.(); if (ctx.extras?.active !== v) ctx.extras?.quit?.(); ctx.extras?.[v === 'shift' ? 'startShift' : 'startFeud']?.(); } },
-    mission: v => { close(); try { ctx.collect?.quitDaily?.(); ctx.extras?.quit?.(); ctx.missions?.start?.(v); } catch (e) { console.warn('mission did not start', e); } },
+      if (v === 'daily') ctx.collect?.startDaily?.(); else if (v === 'quit-daily') ctx.collect?.quitDaily?.(); else if (v === 'quit-mission') ctx.races?.quit?.() || ctx.extras?.quit?.() || ctx.missions?.quit?.(); else if (v === 'shift' || v === 'feud') { ctx.collect?.quitDaily?.(); ctx.races?.quit?.(); if (ctx.extras?.active !== v) ctx.extras?.quit?.(); ctx.extras?.[v === 'shift' ? 'startShift' : 'startFeud']?.(); } },
+    race: v => { close(); try { ctx.collect?.quitDaily?.(); ctx.extras?.quit?.(); ctx.missions?.quit?.(); ctx.races.go(v); } catch (e) { console.warn('race did not start', e); } },
+    mission: v => { close(); try { ctx.races?.quit?.(); ctx.collect?.quitDaily?.(); ctx.extras?.quit?.(); ctx.missions?.start?.(v); } catch (e) { console.warn('mission did not start', e); } },
     tape: (v, el) => { if (el.hasAttribute('data-swap')) { stack[stack.length - 1].data = { id: v }; draw(el.dataset.k); } else open('tape', { id: v }); },
     retry: async v => { const r = await aside(() => ctx.collect.retry(v)); if (r?.right && stack.length) open('tape', { id: v }); },
     video: (v, el) => { const vid = panel.querySelector('video'); vid.paused ? vid.play().catch(() => {}) : vid.pause(); },

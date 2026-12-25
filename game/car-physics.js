@@ -218,7 +218,7 @@ export const makePhysics = ({ heightAt, surfaceAt, solids, spawn, spec, lane }) 
     // --- surface ---
     const sf = surf(s.x, s.z), sfGrip = 1 - (1 - sf.grip) * P.offroad, sfPower = 1 - (1 - sf.power) * P.offroad, sfDrag = sf.drag * P.offroad;
     s.surface = surfaceAt ? surfaceAt(s.x, s.z) : 'road';
-    wetT = s.surface === 'water' ? wetT + dt : 0;
+    wetT = s.surface === 'water' && !air ? wetT + dt : 0;   // flying over water is not being in it
 
     // --- steering: quick, and it tightens as the car slows ---
     const speed0 = Math.hypot(vf, vl);
@@ -282,7 +282,7 @@ export const makePhysics = ({ heightAt, surfaceAt, solids, spawn, spec, lane }) 
     s.wheelspin = thr > 0.5 && vf < 5 && vf > -0.5 ? 1 - vf / 5 : lowGripSpin * 0.6;
     aL *= trac;
     // drag: air, rolling, and soft ground
-    const dragK = P.drag + sfDrag;
+    const dragK = P.drag + (air ? 0 : sfDrag);   // grass and water only slow a car that touches them
     aL -= vf * dragK + Math.sign(vf) * Math.min(Math.abs(vf) / dt, 0.35) * trac;
     if (hb && trac) { const d = Math.min(speed0 / dt, 5.5 * sfGrip); if (speed0 > 0.01) { vf -= vf / speed0 * d * dt; vl -= vl / speed0 * d * dt; } }
     // slopes pull the car downhill

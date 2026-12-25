@@ -2,6 +2,7 @@
 // with fixed pools for flying bits, water drops, and coins, so nothing is created while you play.
 // Coins are paid into the shared wallet (ctx.play) as each one reaches the car. Shapes live in props-models.js. Placement reads the roads, lots, surfaces, and solids that are already there.
 import { makeModels } from './props-models.js';
+import { stuntRamps } from './races-spots.js';
 
 const IDLE = 0, FLY = 1, REST = 2, GONE = 3, FALL = 4, WOBBLE = 5;
 const GRAV = 20, RESPAWN = 28, FAR = 55;
@@ -296,6 +297,7 @@ export const buildProps = ctx => {
   const jobs = []; let cap = props.length;
   if (more) {
     rnd = ctx.random(4243); allow = (x, z) => inB(x, z, -3) && !inH(x, z, -3); works(restRoads, inB, 1e9, 5); mounds(BX, 12, 8); rampJob({ x0: spawn.x - 330, x1: spawn.x + 330, z0: spawn.z - 330, z1: spawn.z + 330 }, 5, 40000, 90); rampJob(BX, 32, 60000, 170);
+    for (const r of stuntRamps(world.net)) ramps.push({ ...r, f: launch, kind: 'ramp', r2: 90 }); // the ones made for stunts (races-data.js)
     bumps.push(...ramps); for (const b of ramps) for (const v of [-3.6, 3.6]) put('drum', 'drum', b.x - b.tx * 9 - b.tz * v, b.z - b.tz * 9 + b.tx * v, 0, GRASS);
     const inside = (x, z) => inH(x, z, -25); let km = 0;
     for (const r of restRoads) { r.side ??= r.id & 1 ? 1 : -1; r.parts = [];
