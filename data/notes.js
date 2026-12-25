@@ -6164,7 +6164,7 @@ const NOTES_RAW = String.raw`
 15|4|L|Behind the scenes|A real Doctor|David Tennant, one of the stars of "Doctor Who," guests as the Doctor.
 15|5|R|People|Anne Murray|Stewie brings up the time he broke into the singer's house.
 15|5|R|Music|Self Esteem|The Offspring song plays as Peter pulls up to collect a passenger.
-15|5|R|Brands & games|Lyft|Peter works as a driver for the ride service.
+15|5|R|Brands & games|Lyft|Peter takes up driving for hire, the business that this ride service shares with Uber.
 15|5|R|Music|True|The Spandau Ballet song is played at the homecoming dance.
 15|5|R|Music|Home|An instrumental version of the Daughtry song follows the scene where the family watches Taylor's music video.
 15|5|L|Callbacks across seasons|The Anne Murray break-in|Stewie's comment about breaking into Anne Murray's home refers to what he and Brian got up to in "Chris Cross."
@@ -6256,8 +6256,8 @@ const NOTES_RAW = String.raw`
 15|12|L|Callbacks across seasons|The closing theme is a remix|The usual end music is swapped for a mix of old lines, including "Butt scratcher," Lois's chowder question in "8 Simple Rules for Buying My Teenage Daughter," and Cleveland's cries as his bathtub falls.
 15|12|L|Behind the scenes|Written by Anthony Blasucci|Anthony Blasucci wrote the script and Joe Vaux directed it. The production code is EACX09.
 15|12|L|Behind the scenes|The smallest audience of season 15|About 1.86 million people watched on February 12, 2017, fewer than for any other episode that season.
-15|12|L|Small facts|From podcast to DJ booth|The guys try to start a podcast, which leads to arguments and to Peter becoming a DJ. The loud music costs him his hearing.
-15|12|L|Small facts|Lois develops an allergy|Lois becomes allergic to Brian, and he has to move into Stewie's room.
+15|12|L|Small facts|From podcast to DJ booth|The guys try to start a podcast, which leads to arguments and to Peter becoming a DJ. Then he loses his hearing.
+15|12|L|Small facts|Lois blames Brian for her sneezing|Lois decides that she is allergic to Brian, and he has to move into Stewie's room.
 15|12|L|Small facts|Meg's buzz cut|Meg strolls in with her head shaved, mentions a wild couple of days, and gets no interest at all from Chris.
 15|12|L|Behind the scenes|Marlee Matlin is Stella|Marlee Matlin plays Stella, one of Peter's coworkers at the brewery.
 15|13|R|Music|The Money Song|The Dean Martin song plays over Brian and Carter's montage together.
@@ -6310,7 +6310,7 @@ const NOTES_RAW = String.raw`
 15|16|L|Hidden details|Peter's math turns into celebrities|Peter tries to work out some math in thought bubbles, but the numbers give way to live-action celebrities, each with their own song.
 15|16|L|Behind the scenes|Written by Damien Fahey|Steve Robertson directed from a script by Damien Fahey, under production code EACX13.
 15|16|L|Small facts|Peter's food truck|Peter opens a food truck to rebel against Lois's healthy meals and to earn some money. Eating his own junk food leaves him morbidly obese.
-15|16|L|Small facts|Meg takes up roller derby|Chris warns Meg that roller derby is too dangerous. She joins a team anyway and gets hurt.
+15|16|L|Small facts|Meg takes up roller derby|Chris warns Meg that roller derby is too dangerous. She joins a team anyway, and he is the one who gets hurt.
 15|16|L|Behind the scenes|The rich athlete's voice|Neil Brown Jr. voices the athlete in the gag about having too much money.
 15|17|R|People|Ted Williams|The show jokes about the baseball great, whose head and body were frozen separately after his death.
 15|17|R|Music|Got Your Money|The Ol' Dirty Bastard song with Kelis plays at the party for the ex-wives.
@@ -6407,7 +6407,7 @@ const NOTES_RAW = String.raw`
 16|3|L|Behind the scenes|Alex Borstein's Emmy|Alex Borstein won an Emmy for this episode, in which she plays Lois, Barbara Pewterschmidt, and Natalia.
 16|3|L|Behind the scenes|Written by Tom Devanney|Tom Devanney wrote the script and Steve Robertson directed it. The production code is FACX02.
 16|3|L|Small facts|Babs hires the nanny|Barbara Pewterschmidt dislikes how the Griffin children are being looked after and pays for a nanny. The free time nearly breaks up Peter and Lois.
-16|3|L|Small facts|The nanny is an assassin|Natalya is secretly a killer from Belarus. She protects Stewie when rival spies shoot up the Griffin house.
+16|3|L|Small facts|The nanny is an assassin|Natalia is secretly a killer from Belarus. She protects Stewie when rival spies shoot up the Griffin house.
 16|3|R|Movies|An American Tail|The nanny tells Stewie she was sent to eliminate Fievel Mousekewitz, the mouse hero of this animated film.
 16|3|L|Small facts|An Amber alert with a goat|Peter's phone reports that Stewie was last seen with a goat in a 1998 Toyota Tercel heading north on I-95. Carter only wants to know how to switch the alerts off.
 16|3|L|Behind the scenes|Beating the boss|When Alex Borstein won the Emmy for this episode, one of the other nominees was Seth MacFarlane, up for "Send in Stewie, Please."
@@ -6526,7 +6526,7 @@ const NOTES_RAW = String.raw`
 16|10|L|Banned, cut, and changed|Censors rejected several angles|The book Inside Family Guy says the network kept turning down shots of Max and Ellie mating. The version shown from Ellie's point of view was finally approved.
 16|10|L|Behind the scenes|Written by Steve Callaghan|Brian Iles directed from a script by Steve Callaghan, under production code FACX09.
 16|10|L|Small facts|The prize at the dog show|Brian falls for a show dog named Ellie. He enters a dog show because the winner will be the one chosen to breed with her.
-16|10|L|Small facts|Killing off Arthur Valentine|Peter and Lois cannot convince Chris that "Arthur Valentine" is made up, so they kill the character off. Chris sinks into depression.
+16|10|L|Small facts|Killing off Arthur Valentine|Peter and Lois cannot convince Chris that "Arthur Valentine" is made up, so they kill the character off. The shock leaves Chris unable to move or speak.
 16|10|L|Behind the scenes|Amanda Seyfried is Ellie|Amanda Seyfried voices Ellie, the show dog Brian falls for.
 16|11|R|Music|It's So Hard to Say Goodbye to Yesterday|The Boyz II Men recording plays the episode out.
 16|11|R|TV|The Simpsons|Peter's side story resembles both "New Kid on the Block" and "The Genesis Tub," the tale of Lisa's tiny civilization.
@@ -12049,7 +12049,7 @@ const NOTES_RAW = String.raw`
 15|15|R|People|David Lee Roth|When Peter is finished punching his Dave Matthews bag, he swaps it for one of the Van Halen singer.
 15|15|L|Behind the scenes|Two women for Arnold|In the housekeeper gag, Ana Ortiz voices a maid, and Heléne Yorke voices the date whom Schwarzenegger is after.
 15|15|L|Callbacks across seasons|Joe and Peter have fought over credit before|Peter grumbles about Joe's fame, but he once spiked Joe's drinks to help him win a decathlon, in "Ready, Willing, and Disabled."
-15|15|L|Callbacks across seasons|Three weeks of bad sports ideas|Stewie's football injury starts a run of sports stories. Meg is hurt playing roller derby in "Saturated Fat Guy," and Peter sulks through baseball camp in "Peter's Lost Youth."
+15|15|L|Callbacks across seasons|Three weeks of bad sports ideas|Stewie's football injury starts a run of sports stories. Chris is hurt at Meg's roller derby match in "Saturated Fat Guy," and Peter sulks through baseball camp in "Peter's Lost Youth."
 15|15|L|Deaths and returns|Among Adam West's last episodes|Mayor West praises Joe here in one of the last episodes shown while Adam West was alive. The actor died on June 9, 2017, less than three months later.
 16|4|R|Movies|All the President's Men|The title is a phrase that was popularized by this Watergate film, though here the money being followed is a single dollar.
 16|4|R|Movies|Twenty Bucks|This 1993 film also tracks one bill as it moves from owner to owner, much as Chris's dollar does in Quahog.

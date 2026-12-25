@@ -1031,7 +1031,7 @@ const ARCS = [
       { ep: '9x13', kind: 'turn', name: 'Chris does it better', say: 'A family role swap ends with the son promoted, the father fired, and a heart attack for the winner.' },
       { ep: '12x9', kind: 'turn', name: 'The forklift', say: 'He drives it into a meeting, and the way back involves a coupon good for one rehire.' },
       { ep: '15x8', kind: 'turn', name: 'Carter buys the place', say: 'The new owner sees toxic chemicals as a way to cut costs, so Peter leaks it to the news.' },
-      { ep: '16x5', kind: 'callback', name: 'Fired three ways', say: 'One firing gets told in the styles of Wes Anderson, then Michael Bay, then Tarantino.', pic: '26u4pvUxh1GoQyYRa' },
+      { ep: '16x5', kind: 'callback', name: 'Fired three ways', say: 'One firing gets told in the styles of Tarantino, then Wes Anderson, then Michael Bay.', pic: '26u4pvUxh1GoQyYRa' },
       { ep: '17x9', kind: 'turn', name: 'Goodbye, Angela', say: 'Bert and Sheila take over, make Peter the face of the beer, and then notice that people prefer the dog.' },
       { ep: '20x8', kind: 'turn', name: 'Preston bans birthdays', say: 'The new manager cares about productivity, so Peter\'s office parties go underground.' },
       { ep: '20x20', kind: 'payoff', name: 'The big presentation', say: 'Preston finally tastes the product, hates it, and lets an expert do the talking.', pic: 'e2JZCfypiUDGTFbwH1' },

@@ -2373,7 +2373,7 @@ const CUTAWAYS_RAW = String.raw`
 15|20|Kid Rock|Peter Griffin|Peter says helping others is rewarding, as when he served as Kid Rock's mentor.|Kid Rock|musician detroit teacher big brother
 16|1|Best Cutaway|Peter Griffin|Peter works Downton Abbey's Maggie Smith into a gag about aging eyes, then hands her an Emmy for it.|Downton Abbey|award trophy british dowager old
 16|1|Orange Is the New Black|Lois Griffin|Lois shows a darker side in a send-up of the Netflix women's prison series.|Orange Is the New Black|jail inmate jumpsuit emmy
-16|1|Ryan O'Neal reaction|Peter Griffin|Peter borrows a shot of Ryan O'Neal from a war movie to show his shock at an anti-Family Guy Emmy plot.|A Bridge Too Far|clip actor conspiracy award soldier
+16|1|Ryan O'Neal reaction|Peter Griffin|Peter borrows a shot of Ryan O'Neal from an old movie to show his shock at an anti-Family Guy Emmy plot.|Ryan O'Neal|clip actor conspiracy award
 16|1|Live-action chicken fight|Peter Griffin|Ty Burrell stars in a chicken fight with real people, then declines an Emmy because his house is full.|Ty Burrell|modern family ernie giant costume award
 16|2|Courtside|Brian Griffin|Brian says the Griffins' last family outing was sitting courtside for an NBA game.|NBA|basketball seats celebrities players front row
 16|2|Relaxed by the pool|Peter Griffin|Peter compares his calm in the ladies' room to a woman posing cross-legged poolside in a Facebook photo.|Facebook|women's bathroom selfie vacation social media legs
