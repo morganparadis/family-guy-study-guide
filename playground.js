@@ -7,7 +7,7 @@
 let endCount = 0;
 const endBox = ({ head, say = '', pay = null, row = '', stamp = '', pic = '', more = '', id = '' }) => {
   const n = 'end-say-' + ++endCount;
-  return `<section class="end${stamp ? ' good' : ''}${pic ? ' has-pic' : ''}">${pic ? `<div class="end-pic">${pic}</div>` : ''}${stamp ? `<b class="end-stamp">${stamp}</b>` : ''}<h2${id ? ` id="${id}"` : ''} tabindex="-1" aria-describedby="${n}">${head}</h2>${say ? `<p id="${n}">${say}</p>` : `<span id="${n}" hidden></span>`}${more}${pay == null ? '' : `<p class="end-pay">${typeof pay === 'number' ? pay > 0 ? `+${pay.toLocaleString('en-US')} point${pay === 1 ? '' : 's'}` : 'No points this time' : pay}</p>`}<div class="row">${row}</div></section>`;
+  return `<div class="end${stamp ? ' good' : ''}${pic ? ' has-pic' : ''}">${pic ? `<div class="end-pic">${pic}</div>` : ''}<div class="end-in">${stamp ? `<b class="end-stamp">${stamp}</b>` : ''}<h2${id ? ` id="${id}"` : ''} tabindex="-1" aria-describedby="${n}">${head}</h2>${say ? `<p id="${n}">${say}</p>` : `<span id="${n}" hidden></span>`}${more}${pay == null ? '' : `<p class="end-pay">${typeof pay === 'number' ? pay > 0 ? `+${pay.toLocaleString('en-US')} point${pay === 1 ? '' : 's'}` : 'No points this time' : pay}</p>`}</div><div class="row">${row}</div></div>`;
 };
 const MAIN_WHO = { peter: 'Peter', lois: 'Lois', stewie: 'Stewie', brian: 'Brian', chris: 'Chris', meg: 'Meg', quagmire: 'Quagmire', cleveland: 'Cleveland', joe: 'Joe' };
 const WHO_ENOUGH = 12, WHO_ROUND = 10, WHO_WEEK = 20;
@@ -148,7 +148,7 @@ const startPlay = h => {
   const missed = g => g.miss?.length ? `<div class="card"><h3 style="margin:0">Worth another look</h3><ul class="miss">${g.miss.map(m => `<li>${esc(m.q)}<br><b>${esc(m.a)}</b></li>`).join('')}</ul></div>` : '';
   const back = '<a class="btn" href="#play">More games</a>', games = '<a class="lk" href="#play">More games</a>'; // the quiet one stands after two buttons
   // a new screen puts the keyboard and screen readers at its heading, and brings the heading into view
-  const land = (always) => { const h = el().querySelector('h2'), on = document.activeElement; if (!h || !(always || !on || on === document.body || !on.isConnected || on.disabled)) return; h.tabIndex = -1; h.focus({ preventScroll: true }); if (h.getBoundingClientRect().top < 0 || (h.closest('.end') && matchMedia('(max-width:760px)').matches)) el().scrollIntoView({ block: 'start' }); };
+  const land = (always) => { const h = el().querySelector('h2'), on = document.activeElement; if (!h || !(always || !on || on === document.body || on.id === 'main' || !on.isConnected || on.disabled)) return; h.tabIndex = -1; h.focus({ preventScroll: true }); if (h.getBoundingClientRect().top < 0 || (h.closest('.end') && matchMedia('(max-width:760px)').matches)) el().scrollIntoView({ block: 'start' }); };
 
   // ---- the games ----
   const dailyQs = d => { const lv = { 2: 1, 3: 2, 4: 2 }, out = []; for (const [l, n] of Object.entries(lv)) out.push(...facts.filter(x => x.level === +l && x.wrong.length === 3 && x.q.length < 130 && !/\bwhich (episode|season)\b/i.test(x.q)).map(x => [hash(d + x.q), x]).sort((a, b) => a[0] - b[0]).slice(0, n).map(x => x[1])); return out.map(x => ({ ...factQ(x), opts: [x.a, ...x.wrong].sort((a, b) => hash(d + a) - hash(d + b)) })); };

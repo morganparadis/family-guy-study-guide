@@ -33,17 +33,17 @@ nav>a.purse-tab{padding:7px 12px;margin-right:4px;min-height:0;white-space:nowra
 @media(max-width:560px){.games,.stalls,.badges,.shelf-list{gap:12px}.games li.big,.badges li{grid-column:span 12}.pics{height:110px}.big .pics{height:130px}.games strong{font-size:20px;padding-inline:12px}.games a>span:not(.pics),.games em{padding-inline:12px;font-size:15px}.prize{grid-template-columns:minmax(0,1fr)}.prize .face{max-width:200px}.mem{gap:7px}.mem small{font-size:10px}nav>a.purse-tab{padding:4px 7px;font-size:15px}}
 /* the end of a quiz or game (endBox in playground.js): the score, how it went, what it earned, and what to do next, in one box */
 .end{position:relative;display:grid;gap:12px;align-content:start;background:#fff;color:#111;border:4px solid var(--k);padding:clamp(16px,3vw,30px);max-width:860px;width:100%;margin-inline:auto;box-sizing:border-box}
-.end>*{min-width:0}.end h2{margin:0;font-size:clamp(30px,5vw,50px);line-height:1.05;overflow-wrap:anywhere}.end h2:focus{outline:0}.end p{margin:0}.end [hidden]{display:none}
-.end.good{border-top-width:16px;border-top-color:var(--sun);outline:4px solid var(--k);outline-offset:0;border-color:var(--sun) #fff #fff}
+.end>*,.end-in>*{min-width:0}.end-in{display:grid;gap:12px;align-content:start}.end h2{margin:0;font-size:clamp(30px,5vw,50px);line-height:1.05;overflow-wrap:anywhere}.end h2:focus{outline:0}.end p{margin:0}.end [hidden]{display:none}
+.end.good{box-shadow:inset 0 14px 0 var(--red);padding-top:clamp(30px,4vw,44px)}
 .end-stamp{justify-self:start;font:400 24px/1 "Lilita One","Arial Black",sans-serif;color:#fff;background:var(--red);border:4px solid var(--k);padding:8px 14px;transform:rotate(-3deg);animation:end-stamp .45s cubic-bezier(.2,1.6,.4,1) backwards .15s}
 @keyframes end-stamp{from{transform:rotate(-14deg) scale(1.8);opacity:0}}
 .end-pay{justify-self:start;font-weight:800;font-size:18px;background:var(--sun);border:3px solid var(--k);padding:5px 12px}
-.end .row{margin-top:4px}.end .row .btn{text-align:center}
-.end.has-pic{grid-template-columns:200px minmax(0,1fr);column-gap:24px}.end.has-pic>*{grid-column:2}.end.has-pic>.end-pic{grid-column:1;grid-row:1/span 6;align-self:start}.end.has-pic>.row{grid-column:1/-1}
+.end .row{margin-top:4px;align-items:stretch}.end .row .lk{display:inline-flex;align-items:center}.end .row .btn{text-align:center}
+.end.has-pic{grid-template-columns:200px minmax(0,1fr);column-gap:24px}.end.has-pic>.row{grid-column:1/-1}
 .end-pic .face{width:100%;height:auto;aspect-ratio:1;border:4px solid var(--k);box-sizing:border-box}.end-pic>img{display:block;width:100%;border:4px solid var(--k);box-sizing:border-box}.end-pic .gr{display:grid;place-items:center;width:100%;height:120px;font-size:66px;transform:rotate(-5deg);box-sizing:border-box}
-.placemat .end{background:none;border:0;padding:0;outline:0}#play>#play-post{max-width:860px;width:100%;margin-inline:auto}#fake>.sg{margin:0}
+.placemat .end,.placemat .end.good{background:none;border:0;padding:0;box-shadow:none}#play>#play-post{max-width:860px;width:100%;margin-inline:auto}#fake>.sg{margin:0}
 @media(max-width:760px){.stage.ended{padding-top:12px;gap:16px}
-  .end{padding:14px;gap:10px}.end h2{font-size:30px}.end-stamp{font-size:20px;padding:6px 12px}.end.good{border-top-width:12px}.end .marks{gap:6px}.end .marks i{padding:5px 9px;font-size:16px}
+  .end{padding:14px;gap:10px}.end-in{gap:10px}.end .row .btn{padding-inline:10px;flex-basis:140px}.end h2{font-size:30px}.end-stamp{font-size:20px;padding:6px 12px}.end.good{box-shadow:inset 0 10px 0 var(--red);padding-top:24px}.end .marks{gap:6px}.end .marks i{padding:5px 9px;font-size:16px}
   .end.has-pic{grid-template-columns:92px minmax(0,1fr);column-gap:14px}.end-pic .gr{height:78px;font-size:42px}.end.has-pic h2{font-size:26px}
   .end .duel p{line-height:1.3}.end .duel>div{padding:10px 8px}.end .duel b{font-size:40px}.end .row{gap:8px}.end .row .lk{min-height:44px}}
 @media(prefers-reduced-motion:reduce){.end-stamp{animation:none}.lost{animation:none}.stub,.games a,.stalls a,.lens img{transition:none}}
