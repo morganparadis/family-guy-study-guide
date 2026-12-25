@@ -108,3 +108,8 @@ html[data-account=in] header .login{display:inline-flex;align-items:center;gap:8
 /* a character without a picture still gets a card, the way a yearbook does it */
 .no-photo{display:grid!important;place-items:center;container-type:inline-size;background:#e4e4e4!important;color:#333}.no-photo span{font:800 clamp(14px,13cqw,26px)/1.1 "Libre Franklin",Arial,sans-serif;text-align:center}
 @container (max-width:80px){.no-photo span{font-size:0}.no-photo span::after{content:"?";font-size:24px}}
+/* own a character: where you stand, the search box, and the filters above the cards */
+.own-top{margin-bottom:0}.own-top .btn{flex:0 1 auto}.own-find{display:grid;gap:14px}.own-find p{margin:0;max-width:70ch}.own-find label{display:grid;gap:4px;font-weight:600;max-width:460px}.own-find input{width:100%;min-height:48px;font-size:17px}#play>.count{margin:0;max-width:none}
+.own-by{display:flex;flex-wrap:wrap;gap:8px}.own-by button{min-height:46px;padding:6px 14px;border:3px solid var(--k);background:#fff;color:#111;font-weight:800;font-size:16px;cursor:pointer}.own-by button:hover{background:var(--sun)}.own-by button[aria-pressed=true]{background:var(--red);color:#fff}
+.own-list a>span:not(.face){font-size:16px}.own-list strong,.own-list span b{overflow-wrap:anywhere}.own-list em,.own-list i{display:block;font-style:normal}.own-list em{font-weight:800;color:var(--deep)}.own-list .mine a{background:var(--sun)}
+@media(max-width:560px){.own-top{padding:12px 14px;gap:10px}.own-top .btn{flex:1 1 100%}.own-find{gap:10px}.own-by{gap:6px}.own-by button{flex:1 0 auto;padding-inline:10px}}

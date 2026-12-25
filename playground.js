@@ -181,9 +181,47 @@ const startPlay = h => {
     el().onclick = e => { if (e.target.closest('[data-go]')) { begin(); el().querySelector('[data-pick]').focus({ preventScroll: true }); } };
     const board = el().querySelector('[data-board]'); if (board) fgScores.list(board, 'who-' + s, false); else fillPlates().then(() => { if (owners && el().querySelector('[data-go]') && !el().querySelector('[data-board]')) whoQuiz(s); });
   };
+  // every character, with a search box, a few filters, and a button that finds a good one to go for
+  const isDue = o => o?.fresh === false, flatName = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'\u2019]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  const SHOW = [['all', 'All', () => true], ['open', 'Open', o => !o], ['mine', 'Yours', o => !!o?.mine], ['due', 'Needs defending', isDue], ['theirs', 'Owned by others', o => !!o && !o.mine]], NONE = { open: 'Nobody is open right now. Take one from somebody else.', mine: 'You do not own anybody yet.', due: 'Nobody needs defending right now.', theirs: 'Nobody else owns a character right now.' };
+  const showing = { q: '', by: 'all' };   // stays as you left it when you come back from a quiz
+  const deedOf = s => {
+    const o = owners?.get(s), best = F.who[s]; if (!owners) return plate(s);
+    return `${!o ? '<b>Nobody owns this one</b>' : `<b>${o.mine ? 'You own this one' : `Owned by ${esc(o.name)}`}</b>${isDue(o) || o.mine ? '' : 'Beat '}${o.score} of 10 in ${clock(+o.secs)}${isDue(o) ? `<em>${o.mine ? `Defend it: get ${HOLD} right` : `${HOLD} right takes it`}</em>` : ''}`}${best ? `<i>Your best: ${best} of 10</i>` : ''}`;
+  };
+  // open ones you have not tried, then any open one, then one that has to be defended, then the lowest score to beat
+  const goodOne = () => {
+    const l = shuffle(riders.map(p => ({ s: p.slug, o: owners?.get(p.slug), done: p.slug in F.who }))), from = [x => !x.o && !x.done, x => !x.o, x => isDue(x.o) && x.o.mine, x => isDue(x.o), x => !x.o?.mine, () => true].map(ok => l.filter(ok)).find(x => x.length) || [];
+    return (from[0]?.o && !isDue(from[0].o) ? from.sort((a, b) => a.o.score - b.o.score || b.o.secs - a.o.secs) : from)[0]?.s;
+  };
   const ownersPage = () => {
-    const mine = riders.filter(p => owners?.get(p.slug)?.mine).length;
-    el().innerHTML = `<h2>Own a character</h2><p>${riders.length} characters are up for grabs, and each one gets new questions every Monday. The next ones open ${newIn()}. Get the best score on a character's quiz and your name goes on their page until somebody beats you.${weekly() ? ` Owners hold their spot, but every Monday they have to defend it: ${HOLD} right on the new questions takes one from last week's owner.` : ''}${mine ? ` You own ${mine}.` : ''}</p><ul class="stalls">${riders.map(p => `<li><a href="#play/who/${p.slug}">${mugOf(p.slug)}<strong>${esc(p.name)}</strong><span data-plate="${p.slug}">${plate(p.slug)}</span></a></li>`).join('')}</ul><div class="row">${back}</div>`; el().onclick = null; fillPlates();
+    let asks = fgScores.on;
+    el().innerHTML = `<h2>Own a character</h2><div class="deed own-top"><div data-stand></div><button class="btn go" data-find>Pick one for me</button></div><div class="own-find"><p>Get the best score on a quiz and that character is yours until somebody beats you.</p><label>Find a character<input type="search" value="${esc(showing.q)}" autocomplete="off" spellcheck="false" enterkeyhint="search"></label><div class="own-by" role="group" aria-label="Which characters to show">${SHOW.map(([k, t]) => `<button data-by="${k}">${t} <span></span></button>`).join('')}</div></div><p class="count" role="status"></p><ul class="stalls own-list">${riders.map(p => `<li data-who="${p.slug}"><a href="#play/who/${p.slug}">${mugOf(p.slug)}<strong>${esc(p.name)}</strong><span></span></a></li>`).join('')}</ul><div class="row" data-none hidden><button class="btn" data-all>Show every character</button></div><div class="row">${back}</div>`;
+    const list = el().querySelector('.own-list'), box = el().querySelector('.own-find input'), by = el().querySelector('.own-by'), out = el().querySelector('.count'), cards = [...list.querySelectorAll('li')].map((li, i) => ({ li, p: riders[i], name: flatName(`${riders[i].name} ${riders[i].full || ''}`) }));
+    const known = () => !!owners && !ownersLost, put = (x, t) => { if (x.textContent !== t) x.textContent = t; };
+    const sift = () => {
+      const pick = known() ? SHOW.find(x => x[0] === showing.by) : SHOW[0], words = flatName(showing.q).split(' ').filter(Boolean); let n = 0;
+      for (const c of cards) { c.li.hidden = !(pick[2](owners?.get(c.p.slug)) && words.every(w => c.name.includes(w))); if (!c.li.hidden) n++; }
+      const order = pick[0] === 'due' ? [...cards].sort((a, b) => !!owners.get(b.p.slug)?.mine - !!owners.get(a.p.slug)?.mine) : cards, now = list.querySelectorAll('li'); if (order.some((c, i) => c.li !== now[i])) list.append(...order.map(c => c.li));
+      by.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.by === pick[0])); el().querySelector('[data-none]').hidden = n > 0;
+      put(out, n ? `${plural(n, 'character')}${pick[0] === 'due' ? `. Get ${HOLD} right this week to take one or keep yours.` : ''}` : words.length ? `No match for "${showing.q.trim()}"${pick[0] === 'all' ? '' : ` in "${pick[1]}"`}.` : NONE[pick[0]]);
+    };
+    const paint = () => {
+      const n = Object.fromEntries(SHOW.map(([k, , ok]) => [k, riders.filter(p => ok(owners?.get(p.slug))).length])), ok = known();
+      el().querySelector('[data-stand]').innerHTML = `<b>${ok ? `You own ${n.mine}. ${n.open} ${n.open === 1 ? 'is' : 'are'} open.` : `${riders.length} characters to own`}</b> ${ok || asks || !fgScores.on ? '' : 'We could not check who owns them right now. '}New questions open ${newIn()}.`;
+      by.hidden = !ok && !asks; by.style.visibility = ok ? '' : 'hidden';   // holds its place while the owners load, so the cards do not jump
+      by.querySelectorAll('button').forEach(x => { x.querySelector('span').textContent = ok ? n[x.dataset.by] : ''; x.hidden = x.dataset.by === 'due' && ok && !weekly(); });
+      for (const { li, p } of cards) { const o = owners?.get(p.slug); li.className = o?.mine ? 'mine' : ''; li.querySelector('a').lastElementChild.innerHTML = deedOf(p.slug); }
+      sift();
+    };
+    box.oninput = () => { showing.q = box.value; sift(); };
+    el().onclick = e => {
+      const b = e.target.closest('button'); if (!b) return;
+      if ('find' in b.dataset) { const s = goodOne(); if (s) location.hash = 'play/who/' + s; }
+      else if (b.dataset.by) { showing.by = b.dataset.by; sift(); }
+      else if ('all' in b.dataset) { showing.by = 'all'; showing.q = box.value = ''; sift(); box.focus(); }
+    };
+    paint(); loadOwners().then(() => { asks = false; if (list.isConnected) paint(); });
   };
   const sprint = () => {
     const pool = () => shuffle(facts.filter(x => x.level < 4 && x.wrong.length === 3 && x.q.length < 105 && Math.max(x.a.length, ...x.wrong.map(w => w.length)) < 40));
