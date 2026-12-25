@@ -307,7 +307,7 @@ const about = c => {
 const VIA = '<p class="via">Pictures from <a href="https://giphy.com/family-guy">Family Guy\'s verified GIPHY account</a></p>';
 
 // every entry gets a picture: its own clip, the thing it jokes about, the character it is about, or a scene (pics.js decides)
-const pics = makePics({ clips: CLIPS, videos: VIDEOS, stills: STILLS, refPics: REFPICS, people, FACE, PIC });
+const pics = makePics({ clips: CLIPS, videos: VIDEOS, frames: FRAMES, stills: STILLS, refPics: REFPICS, people, FACE, PIC });
 const showPic = p => !p ? '' : p.x != null ? `<span class="face" style="--x:${p.x}%;--y:${p.y}%;--z:${p.z || 1}"><img src="${p.src}" alt="${esc(p.alt)}" loading="lazy"></span>` : `<img src="${p.src}" alt="${esc(p.alt)}" loading="lazy"${p.fit ? ' class="fit"' : ''}>`;
 const credit = p => p?.credit ? ` <a class="credit" href="${p.credit}">Photo: Wikimedia Commons</a>` : '';
 const pictured = (label, href, p) => tile(label, href, null, showPic(p));

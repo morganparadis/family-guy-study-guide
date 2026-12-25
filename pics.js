@@ -1,7 +1,7 @@
 // Chooses the picture for any entry: the clip of that exact moment, else a photo of the thing being joked about, else the
 // character it is about, else a scene from its episode. Used by app.js in the browser and by scripts/pages.mjs.
 // Every picture says what it shows: { src, alt, tag, credit, film, clip, x, y, z, exact }.
-const makePics = ({ clips, videos = [], stills, refPics, people, FACE, PIC }) => {
+const makePics = ({ clips, videos = [], frames = {}, stills, refPics, people, FACE, PIC }) => {
   const bySlug = new Map(), byEp = new Map(), push = (m, k, v) => m.has(k) ? m.get(k).push(v) : m.set(k, [v]);
   for (const c of clips) { push(bySlug, c[0], c); if (c[3]) push(byEp, c[3], c); }
   const tv = (id, kind) => kind === 'yt' ? `https://i.ytimg.com/vi/${id}.jpg` : `https://static.tvmaze.com/uploads/images/${kind}/${Math.floor(id / 2500)}/${id}.jpg`;
@@ -19,8 +19,10 @@ const makePics = ({ clips, videos = [], stills, refPics, people, FACE, PIC }) =>
     named ||= people.filter(p => p.slug !== 'death' && p.slug !== 'god' && (PIC[p.slug] || FACE[p.slug])).flatMap(p => [p.name, SHORT[p.slug]].filter(Boolean).map(n => [p.slug, new RegExp((p.slug === 'old-west' ? '(?<!the )(?!Old West dancing)' : '') + '(?<!Jimmy |The |St\\. )\\b' + n.replace(/[.*+?()]/g, '\\$&') + '\\b(?! Show)' + (n.includes(' ') ? '' : '(?! (?!Griffin|Swanson|Brown|Pewterschmidt|Goldman)[A-Z])')), home(p)]));
     let best, at = 1e9; for (const [s, r, only] of named) { if (only && !(e && only.has(key(e)))) continue; const i = String(text || '').search(r); if (i >= 0 && i < at) { at = i; best = s; } } return best;
   };
+  // frames of the official videos from an episode; an "n" marks an old, narrow picture that is zoomed past its side bars. All are zoomed a little, since YouTube adds bars above and below
+  const shotsOf = new Map(); for (const v of videos) for (const [, n, narrow] of (v[2] && frames[v[0]] || '').matchAll(/(\d)(n?)/g)) push(shotsOf, v[2], { src: `https://i.ytimg.com/vi/${v[0]}/hq${n}.jpg`, alt: `Scene from the video "${v[1]}"`, tag: 'From this episode', x: 50, y: 50, z: narrow ? 1.34 : 1.12 });
   // another moment from the same episode that this page has not shown yet, else the episode's own photo
-  const moment = (e, used) => { const c = used && e && (byEp.get(e.s + 'x' + e.e) || []).find(c => !used.has(c[1])); if (!c) return scene(e); used.add(c[1]); return ofClip(c, 'From this episode'); };
+  const moment = (e, used) => { const c = used && e && (byEp.get(e.s + 'x' + e.e) || []).find(c => !used.has(c[1])); if (!c) { const f = used && e && (shotsOf.get(key(e)) || []).find(f => !used.has(f.src)); if (f) used.add(f.src); return f || scene(e); } used.add(c[1]); return ofClip(c, 'From this episode'); };
   const names = new Map(people.map(p => [p.name, p.slug])), label = new Map(people.map(p => [p.slug, p.name.split(' ')[0] === 'Glenn' ? 'Quagmire' : p.name.split(' ')[0].length > 3 || SHORT[p.slug] ? SHORT[p.slug] || p.name : p.name]));
   const hash = s => { let h = 7; for (let i = 0; i < s.length; i++) h = h * 31 + s.charCodeAt(i) >>> 0; return h; };
   // the usual portrait, or with a seed, one of the character's clips, so a page of entries does not repeat one face
@@ -40,10 +42,10 @@ const makePics = ({ clips, videos = [], stills, refPics, people, FACE, PIC }) =>
   const someone = (e, title, text, by, used) => { const s = whoIn(title, e) || whoIn(text, e) || (by || []).map(n => names.get(n)).find(s => s && (PIC[s] || FACE[s])); return s ? who(s, title + text, e, used) : null; };
   const any = f => (...a) => f(...a) || who(['peter', 'lois', 'stewie', 'brian', 'chris', 'meg'][hash(JSON.stringify(a.map(x => x?.title || x?.name || (typeof x === 'string' ? x : '')))) % 6], 'x');
   return {
-    any: (seed = '') => any(() => null)(seed), clip: ofClip, scene, ref, who, whoIn, exact,
+    any: (seed = '') => any(() => null)(seed), clip: ofClip, scene, moment, ref, who, whoIn, exact,
     cut: any((c, used) => exact(c.ep, c.title) || once(ref(c.ref), used) || someone(c.ep, c.title, c.text, c.by, used) || moment(c.ep, used)),
     refer: any((e, target, text, used) => exact(e, target) || once(ref(target), used) || someone(e, '', text, [], used) || moment(e, used)),
     lore: any((x, used) => x.eps.map(e => exact(e, x.title)).find(Boolean) || once(refIn(x.title), used) || someone(x.eps[0], x.title, '', [], used) || once(refIn(x.text), used) || someone(x.eps[0], '', x.text, [], used) || x.eps.map(e => moment(e, used)).find(Boolean) || who('peter', x.title)),
-    fact: any((p, f, used) => { const other = whoIn(f.text.replaceAll(p.name, ''), f.eps[0]); return once(refIn(f.text), used) || (other && other !== p.slug ? who(other, f.text, f.eps[0], used) : null) || who(p.slug, f.text, f.eps[0], used) || f.eps.map(e => scene(e)).find(Boolean); }),
+    fact: any((p, f, used) => { const other = whoIn(f.text.replaceAll(p.name, ''), f.eps[0]); return once(refIn(f.text), used) || (other && other !== p.slug ? who(other, f.text, f.eps[0], used) : null) || who(p.slug, f.text, f.eps[0], used) || f.eps.map(e => moment(e, used)).find(Boolean); }),
   };
 };

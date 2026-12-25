@@ -6,8 +6,8 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 
 import vm from 'node:vm';
 
 const root = new URL('../', import.meta.url), SITE = 'https://familyguystudyguide.com/', read = f => readFileSync(new URL(f, root), 'utf8');
-const NAMES = ['EPISODES', 'SUMMARIES_RAW', 'REFERENCES_RAW', 'CUTAWAYS_RAW', 'LORE_RAW', 'NOTES_RAW', 'STILLS', 'CLIPS', 'CHARACTERS_RAW', 'TIES_RAW', 'REFPICS', 'ARCS', 'VIDEOS', 'GAGS_RAW', 'PLACES', 'PLACE_CLIPS', 'SPOTS_RAW', 'GUIDES_RAW'];
-const D = vm.runInNewContext(['episodes', 'summaries', 'references', 'cutaways', 'lore', 'notes', 'stills', 'clips', 'characters', 'ties', 'refpics', 'arcs', 'videos', 'gags', 'places', 'guides', 'spots'].map(f => read(`data/${f}.js`)).join('\n;\n') + '\n;' + read('pics.js') + `\n;({ ${NAMES.join(', ')}, makePics })`);
+const NAMES = ['EPISODES', 'SUMMARIES_RAW', 'REFERENCES_RAW', 'CUTAWAYS_RAW', 'LORE_RAW', 'NOTES_RAW', 'STILLS', 'CLIPS', 'CHARACTERS_RAW', 'TIES_RAW', 'REFPICS', 'ARCS', 'VIDEOS', 'FRAMES', 'GAGS_RAW', 'PLACES', 'PLACE_CLIPS', 'SPOTS_RAW', 'GUIDES_RAW'];
+const D = vm.runInNewContext(['episodes', 'summaries', 'references', 'cutaways', 'lore', 'notes', 'stills', 'clips', 'characters', 'ties', 'refpics', 'arcs', 'videos', 'frames', 'gags', 'places', 'guides', 'spots'].map(f => read(`data/${f}.js`)).join('\n;\n') + '\n;' + read('pics.js') + `\n;({ ${NAMES.join(', ')}, makePics })`);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const lines = s => s.trim().split(/\r?\n/).filter(Boolean), plural = (n, w, many = w + 's') => `${n} ${n === 1 ? w : many}`;
 const slug = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -71,11 +71,11 @@ ${main}
 
 const app = read('app.js'), pick = n => app.match(new RegExp(`^const ${n} = (\\{.*\\});\\r?$`, 'm'))[1]; // the pictures are chosen in app.js
 const { FACE, PIC } = vm.runInNewContext(`({ FACE: ${pick('FACE')}, PIC: ${pick('PIC')} })`, { STILLS: D.STILLS });
-const pics = D.makePics({ clips: D.CLIPS, videos: D.VIDEOS, stills: D.STILLS, refPics: D.REFPICS, people, FACE, PIC });
+const pics = D.makePics({ clips: D.CLIPS, videos: D.VIDEOS, frames: D.FRAMES, stills: D.STILLS, refPics: D.REFPICS, people, FACE, PIC });
 // every entry gets a picture. Only a clip of that exact moment gets a play button.
 const picture = p => !p ? '' : p.film ? tube(p.film) : p.clip && p.exact ? `<div class="clip" data-clip="${p.clip[1]}"><img src="${p.src}" alt="${esc(p.alt)}" loading="lazy"><button aria-label="Play: ${esc(p.alt)}"></button></div>` : (p.x != null ? `<span class="face" style="--x:${p.x}%;--y:${p.y}%;--z:${p.z || 1}"><img src="${p.src}" alt="${esc(p.alt)}" loading="lazy"></span>` : `<img src="${p.src}" alt="${esc(p.alt)}" loading="lazy"${p.fit ? ' class="fit"' : ''}>`) + (p.tag ? `<span class="tag">${esc(p.tag)}</span>` : '');
 const credit = p => p?.credit ? `<a class="credit" href="${p.credit}">Photo: Wikimedia Commons</a>` : '';
-const cards = (l, pic, f) => { const used = new Set(); return `<ul class="cards">${l.map(x => { const p = pic(x, used); return `<li class="pcard"><div class="shot">${picture(p)}</div>${f(x)}${credit(p)}</li>`; }).join('\n')}</ul>`; };
+const cards = (l, pic, f, used = new Set()) => { return `<ul class="cards">${l.map(x => { const p = pic(x, used); return `<li class="pcard"><div class="shot">${picture(p)}</div>${f(x)}${credit(p)}</li>`; }).join('\n')}</ul>`; };
 const cutPic = (c, used) => pics.cut(c, used), refPic = (ep, r, used) => pics.refer(ep, r.title, r.text, used);
 const crumbs = l => ({ '@type': 'BreadcrumbList', itemListElement: l.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) });
 const files = new Map();
@@ -88,7 +88,7 @@ const topics = new Map();
   const top = o => Object.entries(o).sort((a, b) => b[1] - a[1])[0]?.[0]; for (const t of topics.values()) { t.name = top(t.names); t.type = top(t.types); t.page = t.all.length > 3 && t.type && t.type !== 'People'; } }
 const topicLink = (name, up) => topics.get(slug(name || ''))?.page ? `<a href="${up}references/${slug(name)}/">${esc(name)}</a>` : esc(name);
 const KIND = { start: 'Starts here', turn: 'Twist', payoff: 'Payoff', callback: 'Callback', end: 'The end' }, on = b => at.get(b.ep.replace('x', '|')), arcs = new Map(D.ARCS.map(a => [a.id, a])), clipOf = id => D.CLIPS.find(c => c[1] === id);
-const beatPic = b => b.pic ? pics.clip(clipOf(b.pic), '', true) : { ...(pics.scene(on(b)) || pics.who(pics.whoIn(b.say) || 'peter', b.name)), tag: KIND[b.kind] };
+const beatPic = (b, used) => b.pic ? pics.clip(clipOf(b.pic), '', true) : { ...(pics.moment(on(b), used) || pics.who(pics.whoIn(b.say) || 'peter', b.name)), tag: KIND[b.kind] };
 // longer scenes stay a picture until somebody presses play, so nothing loads from YouTube's player before that
 const thumb = v => `https://i.ytimg.com/vi/${v[0]}/hqdefault.jpg`, videosIn = x => D.VIDEOS.filter(v => v[2] === x.key);
 const tube = v => `<div class="yt" data-yt="${v[0]}"${v[4] ? ` data-from="${v[4]}"` : ''}><img src="${thumb(v)}" alt="" loading="lazy"><button aria-label="Play: ${esc(v[1])}"></button></div>`;
@@ -98,13 +98,13 @@ const gags = lines(D.GAGS_RAW).reduce((a, l) => { const p = l.split('|'); if (l[
 
 eps.forEach((x, i) => {
   const path = `episodes/${x.slug}/`, img = still(x, 'original_untouched'), prev = eps[i - 1], next = eps[i + 1], app = `../../#ep/${x.key}`;
-  const parts = D.ARCS.filter(a => a.beats.some(b => b.ep === x.key));
+  const parts = D.ARCS.filter(a => a.beats.some(b => b.ep === x.key)), shown = new Set(); // one list for the page, so its sections do not repeat a picture
   const have = [x.cuts.length && plural(x.cuts.length, 'cutaway'), x.refs.length && plural(x.refs.length, 'reference'), x.lore.length && plural(x.lore.length, 'lore entry', 'lore entries')].filter(Boolean);
   files.set(path + 'index.html', shell({ up: '../../', path, image: img,
     title: `${x.title} (Family Guy ${x.code}): Cutaways and References`, about: short(`${x.where} of Family Guy. ${x.about}`, 158),
     data: [{ '@type': 'TVEpisode', name: x.title, ...(x.e ? { episodeNumber: x.e } : {}), datePublished: x.date, description: x.about, url: SITE + path, ...(img ? { image: img } : {}), partOfSeason: { '@type': 'TVSeason', seasonNumber: x.s }, partOfSeries: { '@type': 'TVSeries', name: 'Family Guy' } }, crumbs([['Family Guy Study Guide', SITE], ['Episodes', SITE + 'episodes/'], [x.title, SITE + path]])],
     main: `<div class="top${img ? ' pic' : ''}"><div><span class="code">${x.where}</span><h1>${esc(x.title)}</h1><p>${esc(x.about)}</p><p class="meta">First aired ${day(x.date)}${x.writer ? `. Written by ${esc(x.writer)}` : ''}.${have.length ? ` ${have.join(', ')}.` : ''}</p><div class="row do"><a class="btn go" href="${app}">Clips and a quiz on this episode</a></div></div>${img ? `<img src="${img}" alt="Scene from ${esc(x.title)}">` : ''}</div>
-<div class="body picks">${[videosIn(x).length && `<h2>Longer scenes from this episode</h2>${tubes(videosIn(x), '../../', true)}${TUBE_NOTE}`, x.cuts.length && `<h2>${plural(x.cuts.length, 'cutaway')}</h2>${cards(x.cuts, cutPic, c => `<h3><a href="../../cutaways/${c.slug}/">${esc(c.title)}</a></h3><p>${esc(c.text)}</p>${c.ref ? `<p class="meta">Spoofs ${esc(c.ref)}</p>` : ''}`)}`, x.refs.length && `<h2>${plural(x.refs.length, 'reference')}</h2>${cards(x.refs, (q, u) => refPic(x, q, u), q => `<h3>${topicLink(q.title, '../../')}</h3><p>${esc(q.text)}</p>`)}`, parts.length && `<h2>Part of a longer story</h2>${cards(parts, a => beatPic(a.beats.find(b => b.ep === x.key)), a => `<h3><a href="../../storylines/${a.id}/">${esc(a.name)}</a></h3><p>${esc(a.beats.find(b => b.ep === x.key).say)}</p>`)}`, x.lore.length && `<h2>Lore from this episode</h2>${cards(x.lore, (q, u) => pics.lore(q, u), q => `<h3>${esc(q.title)}</h3><p>${esc(q.text)}</p>`)}`].filter(Boolean).join('\n')}
+<div class="body picks">${[videosIn(x).length && `<h2>Longer scenes from this episode</h2>${tubes(videosIn(x), '../../', true)}${TUBE_NOTE}`, x.cuts.length && `<h2>${plural(x.cuts.length, 'cutaway')}</h2>${cards(x.cuts, cutPic, c => `<h3><a href="../../cutaways/${c.slug}/">${esc(c.title)}</a></h3><p>${esc(c.text)}</p>${c.ref ? `<p class="meta">Spoofs ${esc(c.ref)}</p>` : ''}`, shown)}`, x.refs.length && `<h2>${plural(x.refs.length, 'reference')}</h2>${cards(x.refs, (q, u) => refPic(x, q, u), q => `<h3>${topicLink(q.title, '../../')}</h3><p>${esc(q.text)}</p>`, shown)}`, parts.length && `<h2>Part of a longer story</h2>${cards(parts, (a, u) => beatPic(a.beats.find(b => b.ep === x.key), u), a => `<h3><a href="../../storylines/${a.id}/">${esc(a.name)}</a></h3><p>${esc(a.beats.find(b => b.ep === x.key).say)}</p>`, shown)}`, x.lore.length && `<h2>Lore from this episode</h2>${cards(x.lore, (q, u) => pics.lore(q, u), q => `<h3>${esc(q.title)}</h3><p>${esc(q.text)}</p>`, shown)}`].filter(Boolean).join('\n')}
 <div class="turn">${prev ? `<a href="../${prev.slug}/">Previous: ${esc(prev.title)}</a>` : '<span></span>'}${next ? `<a href="../${next.slug}/">Next: ${esc(next.title)}</a>` : ''}</div></div>` }));
 });
 const seasons = [...new Set(eps.map(x => x.s))];
