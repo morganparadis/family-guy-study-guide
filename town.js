@@ -1,5 +1,5 @@
 // Every place the site knows, on or off the town map, and how each one ties to episodes and characters.
-// PLACES (data/places.js) are the big ones. SPOTS_RAW (data/spots.js) holds the rest: MORE puts those in Quahog on the map, and AWAY hangs the others on a road sign at its edge.
+// PLACES (data/places.js) are the big ones. SPOTS_RAW (data/spots.js) holds the rest: MORE puts those in Quahog on the map, and AWAY hangs the others on a road sign at its edge, both the ones out of town and the ones in Quahog with no known address.
 const TOWN = (() => {
   // slug: [x, y of the front step, name on the sign, size, street, building, wall, trim, picture on the sign board]. Every spot is our guess.
   const MORE = {
@@ -25,6 +25,7 @@ const TOWN = (() => {
     ['away-newport', 'Newport ▾', 2960, 2030, 'Down the coast in Newport', 'Where the old money keeps its boats, its mansions, and its gorillas.', 'newport-shores newport-zoo cherrywood yacht-club'],
     ['away-new-england', '◂ New England', 118, 1112, 'Around New England', 'Colonial villages, ski slopes, and one doomed attempt to move the whole town.', 'new-quahog sturbridge rupert-factory smugglers-notch prestons-cabin'],
     ['away-far', '◂ Everywhere else', 138, 1912, 'Everywhere else', 'Camps, resorts, a farm that is really a TV studio, and a warehouse nobody will talk about.', 'camp-fresh-start sunrise-woods morningwood green-mountain super-splash-city vista-del-vista park-barrington geronimos grey-sands bumblescum dungarees space-center jolly-farm mcswiggan government-warehouse'],
+    ['away-quahog-shops', 'More of Quahog ▾', 900, 2050, 'More of Quahog', 'The show takes us to these shops, restaurants, and fun spots but never says where they are, so we left them off the map.', 'havana-club steamy-deuce sammys que-pue lobster-shanty tipsy-shrimp laundry-bar food-truck vr-world intimacy-warehouse ikea putthole municipal-golf bingo-hall planetarium opera-house beautiful-peoples-club banquet-hall airport-inn hairy-styles record-goodwill'],
   ].map(([slug, sign, x, y, name, say, list]) => ({ slug, sign, x, y, name, say, list: list.split(' ') }));
   const spots = []; for (const l of SPOTS_RAW.trim().split(/\r?\n/)) {
     const t = l.slice(2), x = spots.at(-1); if (l[0] === '#') { const [slug, name, kind, where, first] = t.split('|'); spots.push({ slug, name, kind, where, first, facts: [], rooms: [{ name: '', clips: '', stills: '', notes: [] }] }); }

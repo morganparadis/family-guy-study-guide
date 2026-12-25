@@ -922,4 +922,139 @@ const SPOTS_RAW = String.raw`
 = 18x17|Dead characters nobody saw die
 = 18x17|Lois is holding the plug
 = 18x17|Peter's second coma
+# havana-club|Quahog Havana Club|Fun|Quahog, address unknown|24x9
+> A live band, a lot of cigar smoke, and one dog who cannot dance.
+- Brian takes Carmen here on their first date.|24x9
+- The loud band and the cigar smoke give Brian a migraine, and he ends up passed out on the floor.|24x9
+- He wakes up from the faint with a Cuban accent, which is a real condition called foreign accent syndrome.|24x9
+- Brian was the backup plan. The man Carmen meant to go out with had been deported.|24x9
+= 24x9|The Quahog Havana Club
+= 24x9|Brian cannot dance
+# steamy-deuce|The Steamy Deuce Club|Fun|Quahog, address unknown|20x9
+> A nightclub with a name nobody thought about long enough. Or somebody did.
+- The club's sign is one more joke on the rude slang term that shares Cleveland's name.|20x9
+= 20x9|Another Cleveland steamer pun
+# sammys|Sammy's Restaurant|Food & drink|Quahog, address unknown|10x13
+> The hamburgers come in whatever size the next shot needs.
+- Peter and Tom Tucker have lunch together here.|10x13
+- Tom's hamburger gets bigger and smaller from one shot to the next.|10x13
+= 10x13|Tom's changing hamburger
+# que-pue|Qu'Est-Ce Que Pue|Food & drink|Quahog, address unknown|4x23
+> A French restaurant. Do not ask a French speaker what the name means.
+- Meg and Mayor West have dinner together here.|4x23
+- The name is bad French that seems to be trying to say "What stinks?" or "That stinks!"|4x23
+= 4x23|The restaurant's stinky French name
+# lobster-shanty|The Lobster Shanty|Food & drink|Quahog, address unknown|2x12
+> Pick your dinner from the tank. Check that it is not a baby first.
+- Stewie jumps into the restaurant's lobster tank and goes for a swim.|2x12
+= 2x12|A swim at the Lobster Shanty
+# tipsy-shrimp|The Tipsy Shrimp|Food & drink|Quahog, address unknown|23x4
+> Where the women go when they have had enough of the Clam.
+- The women pass up the Drunken Clam and have their night out at this bar.|23x4
+- Peter keeps texting Lois because the house is out of mayonnaise.|23x4
+= 23x4|The Tipsy Shrimp
+= 23x4|The mayonnaise emergency
+# laundry-bar|The bar and laundromat|Food & drink|Quahog, address unknown|20x5
+> Drink while your pants dry. What could go wrong with the underwear?
+- The guys are excited to try a new business that is half bar and half laundromat.|20x5
+- The trip leads to a mix-up over whose underwear is whose.|20x5
+= 20x5|A bar where you do laundry
+# food-truck|Peter's food truck|Food & drink|Wherever Peter parks it|15x16
+> He started selling sandwiches out of the window and stopped fitting through the door.
+- It starts when strangers follow the smell of Peter's cooking and pay $10 each for a sandwich made in his car.|15x16
+- The truck's novelty horns can play "La Cucaracha" and "Dixie."|15x16
+- Lois throws Peter out when he will not give up the business, so he moves into the truck.|15x16
+- Peter eats until he cannot get out the door. Rescuers tear off the roof and lift him out with a crane, then wash him with a fire hose.|15x16
+- Customers pay on a tablet, where the smallest tip on offer is 60 percent.|15x16
+= 15x16|Ten dollars a sandwich
+= 15x16|The truck loses its roof
+= 15x16|A roadside bath
+= 15x16|Winnie-the-Pooh
+# vr-world|Virtual Reality World|Fun|Quahog, address unknown|20x15
+> Every sign has a pun on it, until the sign runs out of puns.
+- The guys turn up at RV World first, because Peter gave bad directions.|20x15
+- The sign greets them with "Yes VR open," the first of a string of jokes on the letters VR.|20x15
+- Peter plays a Marvel game and is teamed up with three different movie versions of the Hulk.|20x15
+- When the guys go home, the sign admits that it has no VR puns left.|20x15
+- Seymour, Meg's partner in crime, turns out to be a customer here who was playing a Family Guy game.|20x15
+= 20x15|The wrong kind of world
+= 20x15|First of the VR signs
+= 20x15|The sign gives up
+# intimacy-warehouse|Crazy Uncle Abe's Intimacy Warehouse|Shop|Quahog, address unknown|23x14
+> A store for grown-ups, with a familiar face behind the counter.
+- Principal Shepherd has a second job at this adult store that he never mentions.|23x14
+= 23x14|Shepherd's secret second job
+# ikea|IKEA|Shop|Address unknown|24x4
+> Stewie came in for a bed and stayed for the whole house.
+- Stewie goes to the store because his bed is so old, and moves in because he cannot choose just one new one.|24x4
+- Brian agrees to live there once he sees the raised dog bowls.|24x4
+- Stewie throws a dinner party and tells the guests that the showroom is his mansion. Nothing in it has water or gas.|24x4
+- Guests who work out the truth end up tied up in storage.|24x4
+= 24x4|The mansion with no plumbing
+= 24x4|Stewie cannot pick a bed
+= 24x4|An IKEA worker needs help
+= 24x4|The dinner party ends the IKEA era
+# putthole|The Putthole|Fun|Quahog, address unknown|23x8
+> Golf with friends, on the last quiet night before the lottery trouble.
+- Peter and his friends spend an evening golfing here before the trouble over the lottery begins.|23x8
+= 23x8|A night at The Putthole
+# municipal-golf|Quahog's public golf courses|Fun|Quahog, address unknown|2x4
+> For everyone who is not on the list at Barrington.
+- Peter hears about the woman Brian loves and guesses that she will marry an idiot. The next scene shows Peter at the Municipal Golf Course, being one.|2x4
+- Chris works at the local golf course under Paddy Tanniger, the caddy manager.|2x21
+- Paddy has a secret tunnel on the course, like the one in "Hogan's Heroes."|2x21
+- Peter gives up on Chris and starts training Cleveland Jr. as a golfer.|2x21
+- Peter's friends hide a microphone on him so that he can get a confession out of O.J. Simpson during a round.|7x9
+- Joe drops his leftover sleeping pills into the last hole, and the groundhog that lives below helps itself.|24x14
+= 2x4|The Municipal Golf Course
+= 7x9|Peter wears a wire on the golf course
+= 24x14|What happened to the pills
+# bingo-hall|The bingo hall|Fun|Quahog, address unknown|14x20
+> There can be only one Big Cheese.
+- Joe is a star here, and the players call him "The Big Cheese."|14x20
+- Joe asks Peter along because Bonnie is out of town. Peter hates it until he wins a game and the room claps.|14x20
+- Peter takes over as the favorite and will not give Joe his spot back.|14x20
+- Lois sends in Meg and Chris to bother Peter until he gives up and goes home.|14x20
+- The old couple who once shopped at Caldor are among the players.|14x20
+= 14x20|Joe is the Big Cheese
+= 14x20|Peter, king of bingo night
+= 14x20|Lois's secret weapon at bingo
+= 14x20|The Caldor couple at bingo
+# planetarium|Quahog Planetarium|Fun|Quahog, address unknown|23x15
+> The stars are out. So is everybody Meg asked.
+- The planetarium puts on a show of Dua Lipa's music.|23x15
+- Meg has a spare ticket and cannot find anyone who will go with her.|23x15
+= 23x15|The Quahog Planetarium
+# opera-house|Quahog Opera House|Fun|Quahog, address unknown|5x16
+> The Griffins get dressed up and see some ballet.
+- The Griffins see "Swan Lake" here.|5x16
+- Stewie tells Meg how the dancers stay so thin.|5x16
+- Meg's voice, Mila Kunis, later played a dancer in "Black Swan," a movie about the same ballet.|5x16
+= 5x16|Mila Kunis and Swan Lake
+# beautiful-peoples-club|The Beautiful People's Club|Fun|Quahog, address unknown|2x17
+> Private, exclusive, and very picky about chins.
+- This private club only lets in people who are good-looking.|2x17
+- Peter gets in after his surgery, and he is not bothered when Chris is turned away.|2x17
+= 2x17|The Beautiful People's Club
+# banquet-hall|Quahog Mariners Banquet Hall|Fun|Quahog, address unknown|2x2
+> Book now. It has been cleaned.
+- The sign outside is proud to say that the place no longer smells of urine.|2x2
+= 2x2|The banquet hall's sales pitch
+# airport-inn|Quahog Airport Inn|Stay|Near the airport, spot unknown|2x8
+> Come for the free boat. Leave with two tickets to a comedy club.
+- Peter comes here for a timeshare talk because he was promised a free boat.|2x8
+- He could have the boat, but he trades it for a mystery box. The box holds comedy club tickets.|2x8
+- Fat Albert is also here for a free boat.|2x8
+= 2x8|Quahog Airport Inn
+= 2x8|The boat Peter gave away
+= 2x8|Peter's instant flashback
+# hairy-styles|Hairy Styles|Shop|Quahog, address unknown|17x13
+> Wigs, haircuts, and the late Jerry.
+- Peter shops here while a David Bowie song plays.|17x13
+- Later the shop is Peter's barber. When his regular barber, Jerry, dies, Peter refuses to let anybody else cut his hair.|19x16
+= 19x16|Hairy Styles returns
+= 19x16|Peter's barber dies
+# record-goodwill|The Goodwill dumpster|Shop|Quahog, address unknown|19x1
+> One person's trash is the guys' evening out.
+- When the guys have nothing better to do, they dig through the dumpster at this thrift store.|19x1
 `;
