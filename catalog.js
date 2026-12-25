@@ -14,10 +14,11 @@ const makeCatalog = (allRefs, cuts, norm) => {
   return { all, by, perEp, total: all.reduce((n, t) => n + t.at.length, 0), kinds: [...new Set(all.map(t => t.type))].sort() };
 };
 const drawCatalog = (slug, h) => {
-  const { CAT, esc, num, plural, pics, showPic, epHref, cutHref, store, save, eps, play } = h, el = document.getElementById('v-catalog'), got = store.caught ||= {}, f = drawCatalog.f ||= { text: '', kind: '', how: 'most', left: '' };
+  const { CAT, esc, num, plural, pics, showPic, epHref, cutHref, store, save, eps, play } = h, el = document.getElementById('v-catalog'), f = drawCatalog.f ||= { text: '', kind: '', how: 'most', left: '' };
+  store.caught ||= {}; // always looked up fresh: an account or another tab can replace it
   const pic = t => { const p = pics.ref(t.name); return p ? showPic(p) : ''; };
-  const caught = t => `<button class="btn catch" data-catch="${t.slug}" aria-pressed="${!!got[t.slug]}">${got[t.slug] ? 'Caught it' : 'I caught this one'}</button>`;
-  const tally = () => `<b>${num(Object.keys(got).filter(k => CAT.by.has(k)).length)}</b> of ${num(CAT.all.length)} caught`;
+  const caught = t => `<button class="btn catch" data-catch="${t.slug}" aria-pressed="${!!store.caught[t.slug]}">${store.caught[t.slug] ? 'Caught it' : 'I caught this one'}</button>`;
+  const tally = () => `<b>${num(Object.keys(store.caught).filter(k => CAT.by.has(k)).length)}</b> of ${num(CAT.all.length)} caught`;
   const t = slug && CAT.by.get(slug);
   if (t) {
     const like = CAT.all.filter(x => x !== t && x.type === t.type).sort((a, b) => b.at.length - a.at.length).slice(0, 40).sort(() => Math.random() - .5).slice(0, 6);
@@ -25,12 +26,12 @@ const drawCatalog = (slug, h) => {
     <ol class="cat-at">${t.at.map(x => `<li><a class="cat-ep" href="${x.cut ? cutHref(x.cut) : epHref(x.ep)}">${pics.moment ? showPic(pics.moment(x.ep) || pics.any('')) : ''}<b>${esc(x.ep.title)}</b> <small>${x.ep.code}</small></a><p>${esc(x.text)}</p></li>`).join('')}</ol>${like.length ? `<h2 class="sec">More ${esc(t.type)}</h2><ul class="tm-chips">${like.map(x => `<li><a href="#catalog/${x.slug}">${esc(x.name)} (${x.at.length})</a></li>`).join('')}</ul>` : ''}</div>`;
     el.oninput = null; el.onclick = e => { const b = e.target.closest('[data-catch]'); if (b) { flip(b); } }; return;
   }
-  function flip(b) { const k = b.dataset.catch; if (got[k]) delete got[k]; else got[k] = 1; save(); const on = !!got[k]; b.setAttribute('aria-pressed', on); b.textContent = on ? 'Caught it' : b.dataset.short ? 'Caught it?' : 'I caught this one'; const c = el.querySelector('[data-tally]'); if (c) c.innerHTML = tally(); }
+  function flip(b) { const k = b.dataset.catch; if (store.caught[k]) delete store.caught[k]; else store.caught[k] = 1; save(); const on = !!store.caught[k]; b.setAttribute('aria-pressed', on); b.textContent = on ? 'Caught it' : b.dataset.short ? 'Caught it?' : 'I caught this one'; const c = el.querySelector('[data-tally]'); if (c) c.innerHTML = tally(); }
   let shown = 60; const top = [...CAT.all].sort((a, b) => b.at.length - a.at.length), pictured = top.filter(x => pics.ref(x.name)).slice(0, 8), thin = eps.filter(e => e.e).sort((a, b) => (CAT.perEp.get(a) || 0) - (CAT.perEp.get(b) || 0)), most = Math.max(...CAT.perEp.values());
   const list = () => {
-    const w = norm2(f.text), hit = CAT.all.filter(x => (!f.kind || x.type === f.kind) && (!f.left || !got[x.slug]) && w.every(q => x.hay.includes(q))).sort(f.how === 'az' ? (a, b) => a.sort < b.sort ? -1 : 1 : (a, b) => b.at.length - a.at.length || (a.sort < b.sort ? -1 : 1));
+    const w = norm2(f.text), hit = CAT.all.filter(x => (!f.kind || x.type === f.kind) && (!f.left || !store.caught[x.slug]) && w.every(q => x.hay.includes(q))).sort(f.how === 'az' ? (a, b) => a.sort < b.sort ? -1 : 1 : (a, b) => b.at.length - a.at.length || (a.sort < b.sort ? -1 : 1));
     el.querySelector('.count').textContent = hit.length ? plural(hit.length, 'thing') + ' the show has referenced' : 'Nothing matches. Try a shorter word.';
-    el.querySelector('.cat-list').innerHTML = hit.slice(0, shown).map(x => `<li><a href="#catalog/${x.slug}"><strong>${esc(x.name)}</strong><small>${esc(x.type)}</small></a><b title="${plural(x.at.length, 'reference')}">${x.at.length}</b><button data-catch="${x.slug}" data-short="1" aria-pressed="${!!got[x.slug]}" aria-label="${esc(x.name)}: caught it">${got[x.slug] ? 'Caught it' : 'Caught it?'}</button></li>`).join(''); el.querySelector('.more').hidden = hit.length <= shown;
+    el.querySelector('.cat-list').innerHTML = hit.slice(0, shown).map(x => `<li><a href="#catalog/${x.slug}"><strong>${esc(x.name)}</strong><small>${esc(x.type)}</small></a><b title="${plural(x.at.length, 'reference')}">${x.at.length}</b><button data-catch="${x.slug}" data-short="1" aria-pressed="${!!store.caught[x.slug]}" aria-label="${esc(x.name)}: caught it">${store.caught[x.slug] ? 'Caught it' : 'Caught it?'}</button></li>`).join(''); el.querySelector('.more').hidden = hit.length <= shown;
   };
   const norm2 = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/\s+/).filter(Boolean), opt = (v, t, on) => `<option value="${v}"${v === on ? ' selected' : ''}>${t}</option>`;
   el.innerHTML = `<div class="top"><h1>Every reference, ever</h1><p>A running catalog of every movie, show, song, brand, and famous face Family Guy has joked about: ${num(CAT.total)} references to ${num(CAT.all.length)} things so far, and still growing.</p><p class="cat-tally" data-tally>${tally()}</p></div>

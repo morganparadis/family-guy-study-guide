@@ -14,6 +14,9 @@ const startTables = h => {
   // the same four answers in the same order on every screen, worked out from the question itself
   const deal = x => [x.a, ...x.wrong].map((t, i) => [hash(t + x.q), i, t]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(r => r[2]);
 
+  // somebody who walked off while a seat was still being found must not hold it
+  const drop = r => { if (r?.ok && location.hash !== '#play/clam/' + r.code) { keep(SEAT); gone = scores.rpc('clam_do', { p_code: r.code, p_player: scores.player(), p_act: 'leave' }).catch(() => {}); } };
+
   // ---- finding a table ----
   const lobby = (code = '', say = '') => {
     const me = seated({}); let list = null, timer = 0;
@@ -23,7 +26,7 @@ const startTables = h => {
       ${code ? '' : '<section><h2>Start a table</h2><label class="ct-check"><input type="checkbox" id="ct-open"> Let anyone join</label><button type="button" class="btn go" data-new>Start a table</button></section>'}</div>
       <p role="status" data-say${say ? '' : ' hidden'}>${esc(say)}</p></form>${code ? '' : '<section><h2>Open tables</h2><div data-list><p>Looking for tables.</p></div></section>'}<div class="row"><button class="btn" data-home>Play on one screen instead</button></div>`);
     const tell = t => { const p = el().querySelector('[data-say]'); if (p) { p.hidden = false; p.textContent = t; } }, name = () => { const n = scores.clean(el().querySelector('#ct-name').value); if (!n) { tell('Type a nickname first.'); el().querySelector('#ct-name').focus(); } return n; };
-    let busy = false; const go = async (fn, args) => { const n = name(); if (!n || busy) return; busy = true; tell('One second.'); await gone; let r; try { r = await scores.rpc(fn, { ...args, p_player: scores.player(), p_name: n }); } catch { r = null; } busy = false; if (!seated.is(me)) return;
+    let busy = false; const go = async (fn, args) => { const n = name(); if (!n || busy) return; busy = true; tell('One second.'); await gone; let r; try { r = await scores.rpc(fn, { ...args, p_player: scores.player(), p_name: n }); } catch { r = null; } busy = false; if (!seated.is(me)) { drop(r); return; }
       if (!r?.ok) { tell(r ? WHY[r.why] || WHY.busy : 'That did not go through. Try again in a moment.'); return; } scores.named(n); clearInterval(timer); table(r); };
     el().onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.matches('[data-home]')) { clearInterval(timer); history.replaceState(null, '', '#play/clam'); home(); } else if (b.matches('[data-new]')) go('clam_open', { p_open: el().querySelector('#ct-open').checked }); else if (b.dataset.sit) go('clam_join', { p_code: b.dataset.sit }); };
     el().querySelector('form').onsubmit = e => { e.preventDefault(); const c = el().querySelector('#ct-code').value.trim().toUpperCase(); if (c.length !== 4) { tell('A table code is four letters.'); el().querySelector('#ct-code').focus(); return; } go('clam_join', { p_code: c }); };
@@ -34,12 +37,15 @@ const startTables = h => {
 
   // ---- at a table ----
   const table = first => {
-    const code = first.code, me = seated({ bar: 1 }), id = scores.player(); let s = first, shown = '', mugs = '', picked = null, sent = '', left = 0, at = 0, bad = 0, paid = first.phase === 'done' ? 'done' : '', judged = ''; keep(SEAT, code); history.replaceState(null, '', '#play/clam/' + code);
-    const you = x => x.seat === s.me, nameOf = n => { const x = s.seats.find(x => x.seat === n); return x ? you(x) ? 'you' : esc(x.name) : 'somebody'; }, cap = t => t[0].toUpperCase() + t.slice(1), link = `${location.origin}${location.pathname}#play/clam/${code}`, key = () => s.phase + s.round;
+    const code = first.code, me = seated({ bar: 1 }), id = scores.player(); let s = first, shown = '', mugs = '', picked = null, sent = '', left = 0, at = 0, bad = 0, paid = first.phase === 'done' ? 'done' : '', judged = '', asks = 0, heard = 0; keep(SEAT, code); history.replaceState(null, '', '#play/clam/' + code);
+    const you = x => x.seat === s.me, nameOf = n => { const x = s.seats.find(x => x.seat === n); return x ? you(x) ? 'you' : esc(x.name) : 'somebody'; }, cap = t => t[0].toUpperCase() + t.slice(1), link = `${location.origin}${location.pathname}#play/clam/${code}`, key = () => s.phase + s.round + '/' + s.q;
     const leave = () => { clearInterval(poll); clearInterval(tick); if (now !== here) return; now = null; keep(SEAT); gone = scores.rpc('clam_do', { p_code: code, p_player: id, p_act: 'leave' }).catch(() => {}); }, here = now = { code, leave };
-    const act = async (what, n = 0, more = {}) => { let r; try { r = await scores.rpc('clam_do', { p_code: code, p_player: id, p_act: what, p_n: n, ...more }); } catch { r = null; } if (seated.is(me)) take(r, true); };
+    // answers can come back out of order; one that was asked for before the newest one on screen is dropped
+    const call = async (fn, args, mine) => { const n = ++asks; let r; try { r = await scores.rpc(fn, { p_code: code, p_player: id, ...args }); } catch { r = null; } if (!seated.is(me)) return r; if (r?.ok) { if (n < heard) return r; heard = n; } take(r, mine); return r; };
+    const act = async (what, n = 0, more = {}) => { const k = key(); if (await call('clam_do', { p_act: what, p_n: n, ...more }, true) || !seated.is(me) || what === 'cheer') return;
+      shown = ''; if (what === 'answer' && n < 0) { sent = ''; return; } if (what === 'answer' && picked?.k === k) picked = null; paint(); }; // it did not go through, so the buttons come back
     const take = (r, mine) => {
-      if (!r) { if (++bad === 3 || mine) note('Trouble reaching the table. Trying again.'); return; } if (bad >= 3 || mine) note(''); bad = 0;
+      if (!r) { if (++bad === 3 || mine) note('Trouble reaching the table. Trying again.'); return; } if (bad || mine) note(''); bad = 0;
       if (!r.ok) { clearInterval(poll); clearInterval(tick); now = null; keep(SEAT); history.replaceState(null, '', '#play/clam'); lobby('', r.why === 'out' ? WHY.out : 'That table has closed.'); return; }
       s = r; left = +s.left || 0; at = performance.now(); paint();
     };
@@ -65,7 +71,7 @@ const startTables = h => {
       const x = byNum.get(String(s.q)), self = s.seats.find(you);
       if (s.phase === 'ask' && !x && self && !self.in && sent !== key()) { sent = key(); act('answer', -1); }
       if (s.phase === 'ask' && self?.in && picked?.k !== key()) picked = { k: key(), n: -9 };
-      if ((s.phase === 'give' || s.phase === 'show') && x && self?.pick != null && self.pick >= 0 && judged !== key()) { judged = key(); mark(x.q, !!self.right); }
+      if ((s.phase === 'give' || s.phase === 'show') && x && self?.pick != null && self.pick >= 0 && judged !== s.round + '/' + s.q) { judged = s.round + '/' + s.q; mark(x.q, !!self.right); }
       if (s.phase === 'done' && self && paid !== 'done') { paid = 'done'; const low = Math.min(...s.seats.map(p => p.sips)), ok = self.sips === low; done(); win(self.rights + (ok ? 10 : 0), 'at the Clam'); if (ok) party(); } else if (s.phase !== 'done') paid = '';
       const html = sheet(), row = tabRow();
       if (!el().querySelector('[data-table]')) { sit(`<div data-table>${row}</div>`, html, `${cheers()}<p class="fine"><span data-round></span> <span data-note role="status"></span></p>`); shown = html; mugs = row; }
@@ -81,10 +87,10 @@ const startTables = h => {
       else if (d.pour) { const n = +d.pour, l = pool.filter(x => n > 1 ? x.level > 3 : x.level < 4), fresh = l.filter(x => !used.has(x)), x = (fresh.length ? fresh : l)[Math.floor(Math.random() * (fresh.length || l.length))]; used.add(x); el().querySelectorAll('[data-pour]').forEach(y => { y.disabled = true; }); act('pour', n, { p_q: numOf(x) }); }
       else if (d.pick) { const x = byNum.get(String(s.q)), n = +d.pick; used.add(x); picked = { k: key(), n }; act('answer', n, { p_ok: deal(x)[n] === x.a }); paint(); }
     };
-    let asking = false; const poll = setInterval(async () => { if (!seated.is(me)) { leave(); return; } if (asking) return; asking = true; let r; try { r = await scores.rpc('clam_look', { p_code: code, p_player: id }); } catch { r = null; } asking = false; if (seated.is(me)) take(r); }, 1600), tick = setInterval(time, 250);
+    let asking = false; const poll = setInterval(async () => { if (!seated.is(me)) { leave(); return; } if (asking) return; asking = true; await call('clam_look', {}); asking = false; }, 1600), tick = setInterval(time, 250);
     el().innerHTML = ''; take(first);
   };
   // back to the same table after a reload
-  const arrive = async code => { code = code.toUpperCase(); if (kept(SEAT) === code && scores.nick()) { const me = seated({}); let r; try { r = await scores.rpc('clam_join', { p_code: code, p_player: scores.player(), p_name: scores.nick() }); } catch { r = null; } if (!seated.is(me)) return; if (r?.ok) { table(r); return; } } lobby(code); };
+  const arrive = async code => { code = code.toUpperCase(); if (kept(SEAT) === code && scores.nick()) { const me = seated({}); sit('', '<p role="status">One second.</p>'); let r; try { r = await scores.rpc('clam_join', { p_code: code, p_player: scores.player(), p_name: scores.nick() }); } catch { r = null; } if (!seated.is(me)) { drop(r); return; } if (r?.ok) { table(r); return; } } lobby(code); };
   return { open, lobby, arrive };
 };

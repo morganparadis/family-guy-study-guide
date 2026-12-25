@@ -104,8 +104,8 @@ const startPlay = h => {
     if (!done) g.from = performance.now();
     el().onclick = e => {
       const p = e.target.closest('[data-pick]'), n = e.target.closest('[data-next]');
-      if (p && g.pick == null) { g.pick = +p.dataset.pick; g.secs += (performance.now() - g.from) / 1000; mark(q.q, q.opts[g.pick] === q.a); if (q.opts[g.pick] === q.a) g.right++; else (g.miss ||= []).push(q); g.marks = (g.marks || '') + (q.opts[g.pick] === q.a ? '1' : '0'); ask(g, over); el().querySelector('[data-next]').focus({ preventScroll: true }); }
-      else if (n) { g.i++; g.pick = null; if (g.i >= g.qs.length) over(g); else { ask(g, over); el().querySelector('[data-pick]').focus({ preventScroll: true }); } }
+      if (p && g.pick == null) { g.pick = +p.dataset.pick; g.secs += (performance.now() - g.from) / 1000; mark(q.q, q.opts[g.pick] === q.a); if (q.opts[g.pick] === q.a) g.right++; else (g.miss ||= []).push(q); g.marks = (g.marks || '') + (q.opts[g.pick] === q.a ? '1' : '0'); g.keep?.(); ask(g, over); el().querySelector('[data-next]').focus({ preventScroll: true }); }
+      else if (n) { g.i++; g.pick = null; if (g.i >= g.qs.length) { el().onclick = null; n.disabled = true; over(g); } else { ask(g, over); el().querySelector('[data-pick]').focus({ preventScroll: true }); } }
     };
   };
   const missed = g => g.miss?.length ? `<div class="card"><h3 style="margin:0">Worth another look</h3><ul class="miss">${g.miss.map(m => `<li>${esc(m.q)}<br><b>${esc(m.a)}</b></li>`).join('')}</ul></div>` : '';
@@ -122,14 +122,15 @@ const startPlay = h => {
       el().onclick = e => { if (e.target.closest('[data-copy]')) navigator.clipboard.writeText(text + ' https://familyguystudyguide.com/#play/daily').then(() => { el().querySelector('[data-said]').textContent = 'Copied. Paste it anywhere.'; }, () => { el().querySelector('[data-said]').textContent = text; }); };
     };
     if (had) { show(had); return; }
-    game = { name: 'Daily Quiz', qs: dailyQs(d), i: 0, right: 0, secs: 0, pick: null };
-    ask(game, g => { const y = new Date(); y.setDate(y.getDate() - 1); F.streak = F.last === day(y) ? F.streak + 1 : 1; F.last = d; F.topStreak = Math.max(F.topStreak || 0, F.streak); F.best.daily = Math.max(F.best.daily || 0, g.right); F.daily = { day: d, right: g.right, secs: Math.max(3, Math.round(g.secs * 10) / 10), marks: g.marks, miss: (g.miss || []).map(m => ({ q: m.q, a: m.a })) }; save(); win(g.right * 5 + Math.min(F.streak, 7) * 2, F.streak > 1 ? 'with your streak' : ''); if (g.right === 5) party(); show(F.daily); });
+    const so = F.dailyAt?.day === d ? F.dailyAt.so : {}, me = game = { name: 'Daily Quiz', qs: dailyQs(d), i: 0, right: 0, secs: 0, pick: null, ...so, miss: [...so.miss || []] }; // answers already given today stay given
+    me.keep = () => { F.dailyAt = { day: d, so: { i: me.i + 1, right: me.right, secs: me.secs, marks: me.marks, miss: me.miss.map(m => ({ q: m.q, a: m.a })) } }; save(); };
+    const over = g => { if (F.daily.day === d) { show(F.daily); return; } delete F.dailyAt; const y = new Date(d + 'T12:00'); y.setDate(y.getDate() - 1); F.streak = F.last === day(y) ? F.streak + 1 : 1; F.last = d; F.topStreak = Math.max(F.topStreak || 0, F.streak); F.best.daily = Math.max(F.best.daily || 0, g.right); F.daily = { day: d, right: g.right, secs: Math.min(3600, Math.max(3, Math.round(g.secs * 10) / 10)), marks: g.marks, miss: (g.miss || []).map(m => ({ q: m.q, a: m.a })) }; save(); win(g.right * 5 + Math.min(F.streak, 7) * 2, F.streak > 1 ? 'with your streak' : ''); if (g.right === 5) party(); show(F.daily); }; if (me.i < me.qs.length) ask(me, over); else over(me);
   };
   const whoQuiz = s => {
     if (!rides.has(s)) { location.hash = 'play/owners'; return; } const p = person.get(s), pool = about.get(s);
     const begin = () => { const asked = F.asked ||= {}; const qs = ((k, l) => shuffle(l).sort((a, b) => (asked[k(a)] || 0) - (asked[k(b)] || 0)).slice(0, WHO_ROUND).map(x => { asked[k(x)] = (asked[k(x)] || 0) + 1; return x; }))(x => hash(x.q).toString(36), pool);
       game = { name: p.name, qs: qs.map(factQ), i: 0, right: 0, secs: 0, pick: null };
-      ask(game, async g => { F.whoDay = day(); const was = F.who[s] || 0; F.who[s] = Math.max(was, g.right); save(); const secs = Math.max(8, Math.round(g.secs * 10) / 10); win(g.right * 2 + (g.right === 10 && was < 10 ? 20 : 0)); if (g.right >= 9) party();
+      ask(game, async g => { F.whoDay = day(); const was = F.who[s] || 0; F.who[s] = Math.max(was, g.right); save(); const secs = Math.min(3600, Math.max(8, Math.round(g.secs * 10) / 10)); win(g.right * 2 + (g.right === 10 && was < 10 ? 20 : 0)); if (g.right >= 9) party();
         await loadOwners(true); const o = owners?.get(s), beats = g.right > 0 && (!o || g.right > o.score || (g.right === o.score && secs < +o.secs)); if (game !== g) return;
         el().innerHTML = `<div class="prize">${faceOf(s)}<div><h2>${g.right} of 10 in ${clock(secs)}</h2><p>${!owners ? (g.right > was ? `That is your best on ${esc(p.name)}.` : `Your best on ${esc(p.name)} is ${F.who[s]}.`) : o?.mine ? (beats ? 'You beat your own record.' : `You still own ${esc(p.name)}.`) : beats ? `${o ? `That beats ${esc(o.name)}. ` : ''}Sign your name and ${esc(p.name)} is yours.` : `${esc(o.name)} still owns ${esc(p.name)} with ${o.score} of 10 in ${clock(+o.secs)}.`}</p></div></div>${owners && g.right > 0 ? '<div id="play-post"></div>' : ''}<div class="row"><button class="btn go" data-again>Try again</button><a class="btn" href="#who/${s}">Study the file on ${esc(p.name)}</a><a class="btn" href="#play/owners">All the characters</a></div>${missed(g)}`;
         el().onclick = e => { if (e.target.closest('[data-again]')) begin(); }; const post = document.getElementById('play-post');
@@ -149,7 +150,7 @@ const startPlay = h => {
     const go = () => {
       const qs = pool(), me = game = { sprint: 1 }; let i = 0, n = 0, top = 0, hot = 0, end = Date.now() + 60000;
       el().innerHTML = '<div class="row spread"><b data-left>60</b><b data-n>0</b></div><div class="bar"><i data-fuse style="width:100%"></i></div><div class="card quick"><p class="q"></p><div class="ans"></div></div><p data-hot role="status"></p>';
-      const draw = () => { const q = me.q = factQ(qs[i++ % qs.length]); el().querySelector('.q').textContent = q.q; el().querySelector('.ans').innerHTML = q.opts.map((o, k) => `<button data-pick="${k}">${esc(o)}</button>`).join(''); };
+      const draw = () => { const q = me.q = factQ(qs[i++ % qs.length]), held = !document.activeElement || document.activeElement === document.body || el().contains(document.activeElement); el().querySelector('.q').textContent = q.q; el().querySelector('.ans').innerHTML = q.opts.map((o, k) => `<button data-pick="${k}">${esc(o)}</button>`).join(''); if (held) el().querySelector('[data-pick]').focus({ preventScroll: true }); };
       el().onclick = e => {
         const b = e.target.closest('[data-pick]'); if (!b || me.wait || me !== game) return; const ok = me.q.opts[+b.dataset.pick] === me.q.a; me.wait = true; mark(me.q.q, ok); if (!ok) (me.miss ||= []).push(me.q); b.className = ok ? 'yes' : 'no'; if (!ok) el().querySelectorAll('.ans button')[me.q.opts.indexOf(me.q.a)].className = 'yes';
         n = Math.max(0, n + (ok ? 1 : -1)); top = Math.max(top, n); hot = ok ? hot + 1 : 0; if (hot && hot % 5 === 0) end += 5000; el().querySelector('[data-n]').textContent = n; el().querySelector('[data-hot]').textContent = hot > 1 ? `${hot} in a row${hot % 5 ? '' : '. Five more seconds!'}` : '';
@@ -290,7 +291,7 @@ const startPlay = h => {
   // ---- one question on a page people came to read ----
   const inEp = new Map(); for (const x of facts) if (x.wrong.length === 3) for (const [, t] of (x.q + ' ' + x.extra).matchAll(/"([^"]+)"/g)) { const k = t.replace(/[,.]$/, ''); if (!inEp.has(k)) inEp.set(k, []); inEp.get(k).push(x); }
   const anyQ = facts.filter(x => x.wrong.length === 3 && (x.level === 3 || x.level === 4) && !/\bwhich (episode|season)\b/i.test(x.q));
-  const popQuiz = (kind, id) => { const own = (kind === 'ep' ? inEp.get(byCode(id)?.title) : kind === 'who' ? about.get(id) : 0) || [], again = own.length ? own.filter(x => F.redo?.[x.q]) : owed(), l = again.length && Math.random() < .6 ? again : own.length ? own : anyQ, left = l.filter(x => !(F.popped ||= {})[hash(x.q).toString(36)]); return l.length ? `<section class="pop" data-pop="${kind}/${id}">${popAsk(shuffle(left.length ? left : l)[0])}</section>` : ''; };
+  const popQuiz = (kind, id) => { const own = (kind === 'ep' ? inEp.get(byCode(id)?.title)?.filter(x => x.a !== byCode(id).title) : kind === 'who' ? about.get(id) : 0) || [], again = own.length ? own.filter(x => F.redo?.[x.q]) : owed(), l = again.length && Math.random() < .6 ? again : own.length ? own : anyQ, left = l.filter(x => !(F.popped ||= {})[hash(x.q).toString(36)]); return l.length ? `<section class="pop" data-pop="${kind}/${id}">${popAsk(shuffle(left.length ? left : l)[0])}</section>` : ''; };
   const asks = new Map(), popAsk = x => { const popQ = factQ(x), n = asks.size; asks.set(n, popQ); return `<h2>${F.redo?.[x.q] ? 'You missed this one before' : 'Answer this first'}</h2><p class="q">${esc(popQ.q)}</p><div class="ans" data-n="${n}">${popQ.opts.map((o, i) => `<button data-popped="${i}">${esc(o)}</button>`).join('')}</div>`; };
   document.addEventListener('click', e => {
     const box = e.target.closest('[data-pop]'); if (!box) return; const [kind, id] = box.dataset.pop.split('/'), b = e.target.closest('[data-popped]');
@@ -327,6 +328,6 @@ const startPlay = h => {
   };
   const band = () => { const open = shuffle(riders).slice(0, 4), d = F.daily.day === day(); setTimeout(fillPlates); return `<div class="band owned"><h2>Who knows them best?</h2>${lostBox()}<ul class="stalls">${open.map(p => `<li><a href="#play/who/${p.slug}">${faceOf(p.slug)}<strong>${esc(p.name)}</strong><span data-plate="${p.slug}">${plate(p.slug)}</span></a></li>`).join('')}</ul><div class="row"><a class="btn go" href="#play/${d ? 'sprint' : 'daily'}">${d ? 'Play Sixty Seconds' : 'Play today\'s five questions'}</a><a class="btn" href="#play">Everything to play</a></div></div>`; };
   dress(); count(); if (Object.keys(F.mine || {}).length) loadOwners();
-  const adopt = p => { for (const k in F) delete F[k]; Object.assign(F, blank(), JSON.parse(JSON.stringify(p))); if (F.now == null) F.now = F.all; store.play = F; count(); dress(); };
-  return { adopt, busy: () => !!game || /^#play\/(zoom|match|clam|daily|redo)/.test(location.hash), mark, owed, topBar, draw, win, visit, band, ownerBox, popQuiz, riders };
+  const adopt = p => { for (const k in F) delete F[k]; Object.assign(F, blank(), JSON.parse(JSON.stringify(p))); if (F.now == null) F.now = F.all; store.play = F; ownersAt = 0; count(); dress(); };
+  return { adopt, busy: () => !!game || /^#play\/(zoom|match|clam|daily|redo|sprint)/.test(location.hash), mark, owed, topBar, draw, win, visit, band, ownerBox, popQuiz, riders };
 };
