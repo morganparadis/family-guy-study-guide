@@ -41,7 +41,7 @@ export const makeRivals = (ctx, roster = RIVALS) => {
   const update = (dt, run, live, onBump, onDone) => { const def = course.def; if (live) tools(dt, run);
     for (const r of list) { if (!r.on) continue; r.cool -= dt; const p = course.point(r.s, 0, pt), w = Math.max(1.4, p.w - 1.7), here = p.i;
       let vmax = 0;
-      if (live && r.wait > 0) r.wait -= dt; else if (live && !r.done) { const gap = run.prog - r.s, band = 1 + clamp(gap / 240, -.18, .2) * (run.prog > course.goal * .85 ? .4 : 1); vmax = Math.min(course.V[course.index(r.s + r.speed * .25)] * (.97 + .03 * r.def.skill) * (1 + clamp((gap - 40) / 500, 0, .16)), def.pace * r.def.skill * r.form * band); }
+      if (live && r.wait > 0) r.wait -= dt; else if (live && !r.done) { const gap = run.prog - r.s, band = 1 + clamp(gap / 240, -.26, .2) * (run.prog > course.goal * .85 ? .4 : 1); vmax = Math.min(course.V[course.index(r.s + r.speed * .25)] * (.97 + .03 * r.def.skill) * (1 + clamp((gap - 40) / 500, 0, .16)), def.pace * r.def.skill * r.form * band); }
       else if (r.done) { const left = course.goal + r.rest - r.s; vmax = left > 0 ? Math.sqrt(2 * 6 * left) : 0; vmax = Math.min(vmax, def.pace); }
       if (r.safe > 0) r.safe -= dt; if (r.turbo > 0) { r.turbo -= dt; vmax = Math.min(vmax * 1.24, course.V[here] * 1.05); } if (r.soapT > 0) { r.soapT -= dt; vmax *= .6; r.twist = ctx.look?.reducedMotion ? 0 : Math.sin(r.soapT * 7) * .3 * Math.min(1, r.soapT); }
       if (r.spinT > 0) { r.spinT -= dt; vmax = Math.min(vmax, 4); const f = 1 - Math.max(0, r.spinT) / r.spinOf; r.twist = r.spinT > 0 && !ctx.look?.reducedMotion ? r.turn * Math.PI * 2 * f * f * (3 - 2 * f) : 0; }

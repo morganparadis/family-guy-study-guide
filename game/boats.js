@@ -9,7 +9,7 @@ import { makeSea, GAP } from './boats-sea.js';
 import { WATER } from './water.js';
 
 const TAU = Math.PI * 2, clamp = (v, a, b) => v < a ? a : v > b ? b : v, MEDAL = ['No medal yet', 'Bronze', 'Silver', 'Gold'];
-const SLALOM = { gold: 62, silver: 74, miss: 3 }, RUN = { questions: 6, medals: [3, 5, 6] }, SEAT = { x1: 2680, x0: 1240, zs: 850, z1: 1030, hx: 2100, hz: 200 };
+const SLALOM = { gold: 66, silver: 82, miss: 3 }, RUN = { questions: 6, medals: [3, 5, 6] }, SEAT = { x1: 2680, x0: 1240, zs: 850, z1: 1030, hx: 2100, hz: 200 };
 const CSS = `.boat-card{position:absolute;left:50%;bottom:27%;transform:translateX(-50%);z-index:9;display:flex;align-items:center;gap:12px;max-width:min(92%,30rem);padding:9px 10px 9px 16px;background:#fff;color:#111;border:4px solid #111;border-radius:14px;box-shadow:0 5px 0 #111;font:17px/1.2 "Lilita One","Arial Black",Impact,system-ui,sans-serif;pointer-events:auto}
 .boat-card[hidden]{display:none}.boat-card small{display:block;font:600 14px/1.3 "Libre Franklin",system-ui,sans-serif}.boat-card button{flex:none;min-height:46px;padding:8px 16px;font:inherit;font-size:18px;color:#111;background:#ffd60a;border:3px solid #111;border-radius:10px;box-shadow:0 3px 0 #111;cursor:pointer;touch-action:manipulation}
 .boat-card button:active{transform:translateY(3px);box-shadow:none}.boat-card button:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}.boat-card kbd{font:inherit;margin-left:6px;padding:0 6px;border:2px solid #111;border-radius:5px;background:#fff}
