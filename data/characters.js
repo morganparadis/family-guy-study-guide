@@ -23,7 +23,7 @@ const CHARACTERS_RAW = String.raw`
 - His age never settles: 43, 42, 58, and 45 have all been given at different points in the show.|5x11,14x14,15x17,20x20
 # lois|Lois Griffin|Lois Patrice Griffin (née Pewterschmidt)|Griffin mom, heiress, piano teacher|Alex Borstein|1x1
 > She gave up a fortune to marry a towel boy. The respectable housewife act covers a rap sheet, a ring record, and a very busy past.
-- She met Peter while he was working as a towel boy for her aunt, Marguerite Pewterschmidt.|
+- She met Peter while he was working as a towel boy for her great-aunt, Marguerite Pewterschmidt.|
 - Her older brother Patrick was hidden in an asylum, and she went about 30 years without knowing he existed.|4x17
 - She made an Olympic diving team, but being pregnant with Meg ended that plan.|4x28
 - She earned a black belt in the martial art of Tae-Jitsu, then used her skills on the out-of-towners bothering Quahog.|3x7
@@ -96,7 +96,7 @@ const CHARACTERS_RAW = String.raw`
 - His first public word was a curse picked up from Lois and shouted in church. The second was Mommy.|19x1
 - He concludes that people understand him only when he truly wants them to, after two decades of inconsistent evidence.|19x1
 - His first time machine existed for a petty reason: he wanted to skip the pain of teething.|1x4
-- He built robot doubles of himself and Brian as cover for a trip, and they have been reused on later adventures.|4x28,5x9,9x7
+- He built robot doubles of himself and Brian as cover for a trip, and they have been reused on later adventures.|4x29,5x9,9x7
 - He created a ray to keep his intelligence from fading after puberty and named it after actor Josh Gad.|18x15
 - One future shows him at 35 as an unremarkable electronics store clerk with no conquests of any kind.|4x30
 - He still enjoys talking about killing Lois and ruling the world, but admits those goals have slipped down his list.|16x12
@@ -975,7 +975,7 @@ const CHARACTERS_RAW = String.raw`
 - After becoming single again, he advertised for a date as a short but handsome salesman.|13x2
 - He ran the auction when a castle-themed restaurant closed down.|15x14
 - Peter and the guys came to him to collect protection money.|19x5
-# marguerite-pewterschmidt|Aunt Marguerite|Marguerite Pewterschmidt|Lois's wealthy Newport aunt|Alex Borstein|2x1
+# marguerite-pewterschmidt|Aunt Marguerite|Marguerite Pewterschmidt|Lois's wealthy Newport great-aunt|Alex Borstein|2x1
 > Her visit was brief, and her will was the generous part.
 - She was a very rich aristocrat from Newport, Rhode Island.|2x1
 - She was Carter's aunt, which makes her Lois's great-aunt, though the family usually just calls her an aunt.|2x1

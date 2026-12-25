@@ -1,7 +1,7 @@
 // Who knows whom, reworded from the Family Guy Wiki and Wikipedia (CC BY-SA).
 // slug|slug|kind (family, love, friends, work, enemies, knows)|how they know each other|episode, or blank
 const TIES_RAW = String.raw`
-peter|lois|love|They met while Peter was a towel boy working for Lois's aunt Marguerite. Carter offered him a million dollars not to marry her.|3x6
+peter|lois|love|They met while Peter was a towel boy working for Lois's great-aunt, Marguerite. Carter offered him a million dollars not to marry her.|3x6
 peter|chris|family|Father and son.|1x1
 peter|meg|family|Father and daughter. He picks on her the way his own sister once picked on him.|14x6
 peter|stewie|family|Father and son, although one old film hints that somebody else could be the father.|9x9

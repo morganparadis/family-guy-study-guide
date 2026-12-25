@@ -406,7 +406,7 @@ const LISTS_RAW = String.raw`
 11|20|To a farm|Peter sells the house online after a robbery.
 12|5|To Italy|They stay until the money runs out, then stow away on a cargo ship.
 17|11|To Washington|Peter works for the president, and Meg gets a makeover.
-18|3|To Carter's mansion|Peter burns the house down while he is angry about awards.
+18|3|To Carter's mansion|Stewie burns the house down while he is angry about awards.
 19|17|To a trendy apartment|Peter and Lois pretend to be young and leave Meg and Chris behind.
 20|7|To Carter's, after a flood|Peter tries to unclog a toilet with a pitching machine.
 22|3|Nearly lost to a loan|Peter believes a Tom Selleck commercial and has to go and find the man.
