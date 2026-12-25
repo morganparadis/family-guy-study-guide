@@ -923,7 +923,7 @@ const SPOTS_RAW = String.raw`
 = 18x17|No Wi-Fi in the afterlife
 = 18x17|Dead characters nobody saw die
 = 18x17|Lois is holding the plug
-= 18x17|Peter's second coma
+= 18x17|Another coma for Peter
 # havana-club|Quahog Havana Club|Fun|Quahog, address unknown|24x9
 > A live band, a lot of cigar smoke, and one dog who cannot dance.
 - Brian takes Carmen here on their first date.|24x9

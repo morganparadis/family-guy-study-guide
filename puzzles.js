@@ -47,6 +47,8 @@ const startPuzzles = h => {
       if (e.target.closest('[data-clear]')) { picked = []; el().querySelectorAll('[data-card]').forEach(x => x.setAttribute('aria-pressed', false)); say(''); buttons(); return; }
       if (!e.target.closest('[data-check]')) return; if (picked.length !== 4) { say('Pick four cards first.'); return; }
       const t = [...picked].sort((a, b) => a - b); if (z.tries.some(x => x.join() === t.join())) { say('You tried those four already.'); return; }
+      const now = today ? F.sortNow : F.sort[z.n]; // a sync may have put another copy in place of this one
+      if (now !== z) { if (now?.n === z.n && now.day === z.day && isDone(now)) { over(now, today, true); return; } if (!today) F.sort[z.n] = z; else if ((now?.day || '') <= z.day) F.sortNow = z; }
       z.tries.push(t); const hit = right(z.n, t), most = Math.max(...[0, 1, 2, 3].map(g => t.filter(i => cards[i].g === g).length));
       if (hit) picked = []; z.won = solved().length === 4; save();
       if (isDone(z)) { finish(z, today); return; }
@@ -56,7 +58,7 @@ const startPuzzles = h => {
   };
   const finish = (z, today) => {
     const found = z.tries.filter(t => right(z.n, t)).length, m = misses(z), before = F.sort[z.n]?.paid;
-    if (today) { const y = new Date(); y.setDate(y.getDate() - 1); if (F.sortLast !== z.day) { F.sortStreak = F.sortLast === day(y) ? (F.sortStreak || 0) + 1 : 1; F.sortLast = z.day; } F.best.sortStreak = Math.max(F.best.sortStreak || 0, F.sortStreak); F.sort[z.n] = { n: z.n, tries: z.tries, won: z.won }; }
+    if (today) { const y = new Date(z.day + 'T12:00'); y.setDate(y.getDate() - 1); if ((F.sortLast || '') < z.day) { F.sortStreak = F.sortLast === day(y) ? (F.sortStreak || 0) + 1 : 1; F.sortLast = z.day; } F.best.sortStreak = Math.max(F.best.sortStreak || 0, F.sortStreak); F.sort[z.n] = { n: z.n, tries: z.tries, won: z.won }; }
     const kept = F.sort[z.n]; if (z.won && !before) F.sorted = (F.sorted || 0) + 1; if (z.won || before) kept.paid = 1; save();
     if (today) win(z.won ? 20 - m * 3 + Math.min(10, F.sortStreak) : found * 2); else if (!before) win(z.won ? 8 - m : found); if (z.won) party(); over(z, today, true);
   };
