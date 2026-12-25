@@ -554,7 +554,7 @@ const drawPeople = () => {
   if ($('v-characters').innerHTML) return;
   const seen = p => FACE[p.slug] || PIC[p.slug], [a, b] = [people.filter(seen), people.filter(p => !seen(p))];
   $('v-characters').innerHTML = `<div class="top"><h1>Characters</h1><p>${people.length} files on the people, pets, and talking dogs of Quahog. Open one for the details most viewers miss.</p></div>
-  <div class="body"><ul class="faces">${a.map(p => `<li><a class="clip" href="#who/${p.slug}" tabindex="-1">${FACE[p.slug] && !FACE[p.slug][4] ? still(faceClip(p.slug)) : faceOf(p.slug)}</a><h2><a href="#who/${p.slug}">${esc(p.name)}</a></h2><p>${esc(p.role)}</p></li>`).join('')}</ul>
+  <div class="body"><ul class="faces">${a.map(p => `<li><a class="clip" href="#who/${p.slug}" tabindex="-1" aria-hidden="true">${FACE[p.slug] && !FACE[p.slug][4] ? still(faceClip(p.slug)) : faceOf(p.slug)}</a><h2><a href="#who/${p.slug}">${esc(p.name)}</a></h2><p>${esc(p.role)}</p></li>`).join('')}</ul>
   ${VIA}<h2 class="sec">Everyone else</h2>${cardGrid(b.map(p => card(sceneFor(p), `<a href="#who/${p.slug}">${esc(p.name)}</a>`, esc(p.role))))}<p class="after"><a href="#cast">Meet the people who voice them</a></p></div>`;
 };
 const drawWho = slug => {
@@ -739,7 +739,7 @@ const route = () => {
   $('wait').hidden = full || view === 'explore';
   shut(); document.querySelectorAll('video').forEach(v => v.pause()); document.querySelectorAll('iframe').forEach(f => f.remove());
   if (!full && view !== 'explore') { scrollTo(0, 0); if (!waiting) { waiting = true; need().then(() => { waiting = false; if (view !== 'explore') route(); }, () => { waiting = false; $('wait').innerHTML = SORRY; }); } return; }
-  views[view](rest, sub);
+  $('play-h').hidden = !rest || rest === 'clam'; views[view](rest, sub);
   if (view === 'explore') run($('screen').querySelector('.vid'));
   const name = view === 'ep' ? byCode(rest || '')?.title : view === 'cut' ? byCode(rest || '')?.cuts.find(c => cutSlug(c.title) === sub)?.title : view === 'who' ? person.get(rest)?.name : (view === 'story' && ARCS.find(a => a.id === rest)?.name) || (view === 'town' && (TOWN.by.get(rest) || TOWN.AWAY.find(a => a.slug === rest))?.name) || (view === 'catalog' && CAT().by.get(rest)?.name) || NAMES[view];
   document.title = name ? name + ' - Family Guy Study Guide' : 'Family Guy Clips, Lore, References, and Cutaways | Family Guy Study Guide'; scrollTo(0, 0); PLAY.visit(view, rest, sub);

@@ -25,6 +25,7 @@
 <link rel="stylesheet" href="eggs.css?v=3c33e11fd1">
 <link rel="stylesheet" href="playground.css?v=227f6225ed">
 <link rel="stylesheet" href="corrections.css?v=f005c83ad4">
+<link rel="stylesheet" href="phone.css?v=90d3ff9924">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
@@ -87,6 +88,7 @@
       <div id="seen"></div>
       <div class="filters"><label class="wide">Search<input id="eq" type="search" placeholder="Title or writer" autocomplete="off"></label><label>Season<select id="es"></select></label><label>Show<select id="eseen"><option value="">All of them</option><option value="no">Not watched yet</option><option value="yes">Watched</option></select></label></div>
       <p class="count" id="ecount" role="status"></p>
+      <h2 class="sr">The list</h2>
       <ul class="list" id="eps"></ul>
     </div>
   </section>
@@ -101,6 +103,7 @@
   <section id="v-gags" hidden>
     <div class="cork">
       <div class="gtop"><h1>The running gag map</h1><div id="gsum" aria-live="polite"></div></div>
+      <h2 class="sr">The map</h2>
       <div class="web" id="web">
         <svg id="strings" aria-hidden="true"></svg>
         <div id="tip" role="status" hidden></div>
@@ -116,11 +119,11 @@
     </div>
   </section>
   <section id="v-cast" hidden><div class="body"><h1>The people behind the voices</h1><ul class="wall" id="cast"></ul></div></section>
-  <section id="v-play" hidden><div id="clam-bar" hidden></div><div id="play-top"></div><div class="stage" id="play"></div></section>
-  <section id="v-trivia" hidden><div class="scene" data-art="bar"></div><div class="stage" id="trivia"></div></section>
-  <section id="v-fake" hidden><div class="scene" data-art="stage"></div><div class="stage" id="fake"></div></section>
-  <section id="v-scores" hidden><div class="scene" data-art="bar"></div><div class="stage" id="scores"></div></section>
-  <section id="v-cards" hidden><div class="scene" data-art="stage"></div><div class="stage" id="cards"></div></section>
+  <section id="v-play" hidden><h1 class="sr" id="play-h">Play</h1><div id="clam-bar" hidden></div><div id="play-top"></div><div class="stage" id="play"></div></section>
+  <section id="v-trivia" hidden><h1 class="sr">Trivia</h1><div class="scene" data-art="bar"></div><div class="stage" id="trivia"></div></section>
+  <section id="v-fake" hidden><h1 class="sr">Real or Fake Cutaway</h1><div class="scene" data-art="stage"></div><div class="stage" id="fake"></div></section>
+  <section id="v-scores" hidden><h1 class="sr">Leaderboard</h1><div class="scene" data-art="bar"></div><div class="stage" id="scores"></div></section>
+  <section id="v-cards" hidden><h1 class="sr">Flashcards</h1><div class="scene" data-art="stage"></div><div class="stage" id="cards"></div></section>
 </main>
 <footer>
   <a class="flogo" href="#explore" aria-label="Back to the home page"><img src="logo.webp?v=8a166db4e3" width="620" height="755" alt="" loading="lazy"></a>
