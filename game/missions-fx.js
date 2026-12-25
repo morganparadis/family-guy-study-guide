@@ -73,6 +73,10 @@ const CSS = `
 .hud.touch .mis-meter span,.hud.touch .docked .mis-step{font-size:max(var(--min,13px),calc(var(--u)*1.05))}.mis-top.touch .mis-from small{font-size:14px}.mis-top.touch .mis-stats{font-size:max(14px,calc(var(--u)*1.4))}
 @media (orientation:landscape) and (min-width:640px){.mis-top.touch .mis-card{width:min(44%,36rem)}}
 @media (orientation:landscape) and (max-height:520px){.mis-top.touch .mis-card{max-height:calc(100% - var(--u)*2);overflow:auto;overscroll-behavior:contain;padding-block:calc(var(--u)*.5)}.mis-top.touch .mis-brief small{display:none}.mis-top.touch .mis-card .mis-btns{position:sticky;bottom:0;margin-top:calc(var(--u)*.4);padding-block:2px 4px;background:#fff}}
+/* a small phone held sideways: the start card is a band between the coins and the map, above the pedals, with its button beside the title so it never scrolls away */
+@media (orientation:landscape) and (max-height:520px) and (max-width:843px){.mis-top.touch .mis-brief:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:calc(var(--u)*.8);left:calc(max(env(safe-area-inset-left),var(--u)*.8) + 182px);right:calc(max(env(safe-area-inset-right),var(--u)*.8) + var(--u)*10.4);width:auto;max-width:36rem;transform:none;max-height:calc(100% - var(--u) - max(env(safe-area-inset-bottom),var(--u)*.8) - 172px);padding-block:0}
+.mis-top.touch .mis-brief>*{grid-column:1/-1}.mis-top.touch .mis-brief h3{grid-area:1/1;position:sticky;top:0;z-index:1;display:flex;align-items:center;background:#fff;text-align:left}.mis-top.touch .mis-brief .mis-btns{grid-area:1/2;top:0;bottom:auto;z-index:1;flex-wrap:nowrap;margin:0;padding-block:5px 8px}.mis-top.touch .mis-brief .mis-btns button{padding-inline:calc(var(--u)*.9)}.mis-top.touch .mis-brief p{margin-top:0;text-align:left}.mis-top.touch .mis-brief ol{margin-block:calc(var(--u)*.4)}
+.mis-top.touch .mis-brief::after{content:"";grid-column:1/-1;position:sticky;bottom:0;height:14px;background:linear-gradient(rgba(255,255,255,0),#fff);pointer-events:none}}
 `;
 
 export const makeFx = ctx => {
