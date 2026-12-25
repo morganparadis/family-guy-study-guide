@@ -9,6 +9,7 @@ const REFERENCES_RAW = String.raw`
 1|2|TV|scene|Road Runner|Peter hits a desert bird with his car while giving a coyote a lift, then worries he has run over an ostrich.
 1|2|TV|scene|The Wonder Years|Meg's thoughtful inner narration at school, as she nearly confesses who crashed the car.
 1|2|Movies|scene|The Wizard of Oz|Peter's TV-withdrawal nightmare is built like this film, with sitcom characters filling the roles.
+1|2|TV|scene|Sesame Street|Stewie blasts a toy telephone from this children's show three times when it asks him to count to three.
 1|3|Movies|scene|Star Wars|Stewie remembers his own conception as a dogfight between tiny ships.
 1|3|Brands & games|scene|Chuck E. Cheese|Cheesie Charlie's, the restaurant where Lois plans Stewie's birthday party, spoofs this chain.
 1|3|Movies|scene|Home Alone|Peter gets hit in the head by a paint can swinging on a string.
@@ -33,6 +34,7 @@ const REFERENCES_RAW = String.raw`
 2|3|History & news|plot|Y2K|The whole plot plays on the real-world panic about what computers would do at midnight, January 1.
 2|3|Movies|scene|Aliens|Stewie shouts "Game over, man!"
 2|3|Brands & games|scene|Trix|Peter ambushes a cartoon rabbit and takes the cereal for himself.
+2|3|Brands & games|scene|Carvel|After the snack cake factory is lost, the Griffins set off for one belonging to this ice cream company.
 2|11|People|scene|Art Garfunkel|While Peter and Meg collect tips in Washington Square Park, this folk singer can be spotted playing guitar.
 2|16|Brands & games|scene|Volkswagen Beetle|The family's new car looks like this little German classic when everyone comes out to see it, then turns into a blue sedan.
 2|18|Music|scene|U Can't Touch This|Peter celebrates his new diplomatic immunity with a music video that rewrites this MC Hammer hit.
@@ -49,8 +51,10 @@ const REFERENCES_RAW = String.raw`
 4|3|Movies|scene|Speed 2: Cruise Control|A ship plows straight through the buildings of Quahog.
 4|3|TV|scene|Scrubs|Peter chats with Horace about this hospital comedy, which two Family Guy writers had worked on.
 4|3|TV|scene|Lex Luthor|Peter barges in on a superhero meeting about how to stop this villain.
+4|3|History & news|scene|world records|Peter goes blind from eating a huge pile of nickels in a bid to set one of these.
 4|6|Movies|plot|Mask|The episode is based on this 1985 film about Roy L. Dennis.
 4|6|Music|scene|Rock Me Amadeus|Lois's stress tumor performs its own version of this Falco hit.
+4|6|History & news|scene|MacArthur Fellows Program|Sure that he is a genius, Peter takes the test for this famous grant and gets a very different result.
 4|7|TV|plot|The Bachelorette|Brian becomes a contestant on this dating show and falls for the star.
 4|7|Books & stage|scene|Little Shop of Horrors|Chris's demanding, talking pimple is modeled on this musical's plant.
 4|7|Movies|scene|Fast Times at Ridgemont High|Peter and Lois at the vandalized pharmacy, interrupted by a surfer type coming out of the restroom.
@@ -68,6 +72,9 @@ const REFERENCES_RAW = String.raw`
 4|14|Brands & games|scene|Doom|Stewie's tricycle rolls through real footage of this video game.
 4|14|TV|scene|The Honeymooners|The FCC censors Ralph Kramden's threats in this classic sitcom.
 4|14|TV|scene|Interludes After Midnight|Quagmire hosts a late show in nothing but a gold medallion, the same outfit as the host of this New York cable access program.
+4|14|Books & stage|scene|Godspell|Meg's school play, which Peter has to sit through instead of the Emmys, resembles this musical.
+4|14|People|scene|Steven Wright|The censors who follow Peter around cover his bodily noises with this deadpan comedian's jokes.
+4|14|Places|scene|The Pentagon|Peter beats the censors by pointing out that Washington landmarks, this one included, look like body parts.
 4|15|TV|scene|The A-Team|Peter and his friends drive around solving problems as this 1980s squad.
 4|15|Movies|scene|Rocky IV|Stewie trains Brian in the snow until Brian shouts from a mountaintop.
 4|15|History & news|scene|Brown v. Board of Education|The names of the two football teams add up to this 1954 court case.
@@ -83,6 +90,9 @@ const REFERENCES_RAW = String.raw`
 4|18|Music|scene|Opposites Attract|Peter, dressed as a cat, dances with Paula Abdul.
 4|18|TV|scene|Quantum Leap|Peter's description of Jesus sounds a lot like the premise of this show.
 4|18|People|scene|Marcia Cross|Stewie sends viewers to another channel for five seconds so that they can check on this Desperate Housewives star's face.
+4|18|TV|scene|The Jeffersons|Sherman Hemsley steals part of Peter's congregation by starting a church for the hero of this sitcom.
+4|18|TV|scene|The Love Boat|Gavin MacLeod draws worshippers away with a church devoted to Captain Stubing from this cruise ship series.
+4|18|History & news|scene|Jehovah's Witnesses|Peter tries out their door-to-door preaching, then finds a willing listener and has nothing to teach.
 4|19|Music|scene|Elvira|The Oak Ridge Boys song that Meg's new friends sing to welcome her.
 4|19|Movies|scene|Panic Room|Gene Shalit works this Jodie Foster thriller's title into a threat while robbing Peter.
 4|19|Movies|scene|Pay It Forward|This drama about passing along good deeds is one of the titles that a punning film critic uses to mug Peter.
@@ -114,6 +124,13 @@ const REFERENCES_RAW = String.raw`
 4|27|Movies|scene|Swingers|Brian tells Peter's caveman ancestor that he is "so money."
 4|27|TV|scene|Roots|The story of Nate Griffin borrows from this 1977 miniseries.
 4|27|Music|scene|1999|A caveman suggests partying "like it's 9," after this Prince song.
+4|28|People|scene|David Bowie|The singer is one of the celebrities at the movie premiere that opens this three-part story.
+4|28|People|scene|Vince Vaughn|A fake trailer pairs this actor with Susan Sarandon in a film about people who look as if they never sleep.
+4|28|People|scene|Randy Newman|A made-up Disney film about a very small rabbit boasts songs by this composer.
+4|30|People|scene|Vincent van Gogh|Stewie learns that Brian is now in Heaven with this painter, Ernest Hemingway, and Kurt Cobain.
+4|30|Music|scene|If I Could Turn Back Time|Meg says that she entertained the Navy with this Cher number, and the crew sank their own ship to escape.
+4|30|Sports|scene|Iditarod Trail Sled Dog Race|Brian tells of entering this Alaskan event, only to get tired and lose.
+4|30|TV|scene|The West Wing|Chris talks about the guest spot he landed on this White House drama.
 5|1|TV|scene|Batman|Robin turns up to save people in a teetering car and is told he will not be much use.
 5|1|Movies|scene|The Accused|Peter's courtroom flashback about Dr. Hartman, shot in grainy black and white.
 5|2|Movies|scene|The Ring|Peter plays the cursed videotape, but it is the 1987 comedy Mannequin.
@@ -142,6 +159,7 @@ const REFERENCES_RAW = String.raw`
 5|9|TV|scene|Who's the Boss?|Part of the "My Black Son" opening comes from this sitcom in which Tony Danza keeps house.
 5|9|TV|scene|Three's Company|The "My Black Son" titles also lift from this sitcom about a man sharing an apartment with two women.
 5|9|TV|scene|Bosom Buddies|This early Tom Hanks sitcom is one of eight old shows stitched into the opening of "My Black Son."
+5|9|People|scene|Evel Knievel|Peter buys gloves linked to this daredevil at his own yard sale, then fails to jump the family car over a row of others.
 5|10|Movies|scene|Pet Sematary|Peter buries Francis in a cursed plot, then thinks better of it.
 5|10|Movies|scene|Babe|Meg says she loves her father and he answers, "That'll do, pig."
 5|10|TV|scene|Wonder Woman|Peter spins into this superhero after learning who his father isn't.
@@ -168,8 +186,11 @@ const REFERENCES_RAW = String.raw`
 5|18|Movies|scene|Hellraiser|Pinhead pranks a diner by loosening the top of a salt shaker.
 5|18|Movies|scene|Caddyshack|Young Lois's entrance at the swimming pool.
 5|18|People|scene|George Clooney|In the changed present, this movie star heads the guest list on Chevy Chase's talk show.
+5|18|People|scene|Judd Nelson|In the timeline where Peter married Molly Ringwald, this Brat Pack star sleeps at their house a couple of nights a week.
 6|1|Movies|plot|Star Wars|During a power outage Peter tells the family this story, casting them all in it.
 6|1|Movies|title|Return of the Jedi|"Blue Harvest" was the fake working title used while making this film.
+6|1|People|scene|Red Buttons|This comedian joins the Rebel pilots because every call sign has to include a color.
+6|1|Brands & games|scene|Big Red|A talking pack of this cinnamon gum flies with the Rebel squadron.
 6|3|TV|title|The Greatest American Hero|The episode's name comes from this superhero show's theme song.
 6|3|Movies|scene|Singin' in the Rain|Joe gets the guys to perform "Good Morning."
 6|3|TV|scene|Scrubs|Peter snaps out of a daydream and blames a fantasy moment from this show.
@@ -177,6 +198,9 @@ const REFERENCES_RAW = String.raw`
 6|4|Movies|scene|Titanic|Watching the sunset at sea, Lois compares herself to Kate Winslet's character.
 6|4|Music|scene|Lost in Your Eyes|Stewie sings this Debbie Gibson ballad for the "American Idol" judges, and all three turn him down.
 6|4|TV|scene|Green Acres|After he and Lois trade bodies, Peter hums the theme from this city-folks-on-a-farm sitcom.
+6|4|Books & stage|scene|The Mikado|In the DVD version, Stewie the dictator sings his own take on the list song from this comic opera.
+6|4|Movies|scene|Lethal Weapon 2|Peter shoots Stewie with a one-liner from this cop sequel, and Brian says that it does not fit the moment.
+6|4|People|scene|Rob Schneider|Tied up in the house, Peter invents a wild rumor about this comedian to spread later.
 6|8|Movies|scene|The Shawshank Redemption|The Monopoly man does time in a very familiar prison.
 6|8|Brands & games|scene|McDonald's|McBurgertown, the chain Peter takes on, spoofs this company.
 6|8|Music|scene|It's the End of the World as We Know It|The R.E.M. song that Peter sings.
@@ -191,6 +215,9 @@ const REFERENCES_RAW = String.raw`
 7|1|TV|scene|Peanuts|Brian and Stewie both arrive at the costume party dressed as the same beagle.
 7|2|TV|title|I Dream of Jeannie|The episode's name swaps a genie for the son of God.
 7|2|Movies|scene|Office Space|Brian and Stewie destroy Peter's "Surfin' Bird" record in a field, gangsta rap and all.
+7|2|People|scene|James Dean|A waiter at the 1950s restaurant is dressed as this rebel movie star.
+7|2|People|scene|Marilyn Monroe|One of the servers at the 1950s diner is made up as this blonde film star.
+7|2|People|scene|Mary-Kate Olsen|After too much fame, a confused Jesus is found in this former child star's apartment.
 7|3|Movies|scene|Back to the Future|Chased through Warsaw, Stewie escapes on a makeshift skateboard and the Nazis hit a manure truck.
 7|3|Movies|scene|Duck Soup|Stewie, in uniform, meets Hitler and mimics him like a mirror.
 7|3|Movies|scene|U-571|Stewie empties the submarine's trash to fool the U-boat chasing them.
@@ -237,11 +264,13 @@ const REFERENCES_RAW = String.raw`
 8|16|Brands & games|scene|Xbox 360|After a heartfelt apology fails, Peter wins back his children by buying this game console, then keeps it to himself.
 8|17|TV|plot|All in the Family|Two characters locked in a room, drinking and confessing: inspired by an episode of this sitcom.
 8|17|TV|scene|The Twilight Zone|The bank vault setup nods to "Time Enough at Last."
+8|17|TV|scene|Dog Whisperer|Brian and Stewie discuss Cesar Millan, whose ideas about how dogs live in the moment inspire Brian.
 8|18|Music|scene|These Boots Are Made for Walkin'|Quagmire's father dances down the stairs to this song.
 8|19|Movies|scene|A Nightmare on Elm Street|Quagmire hires a dream-stalking killer to tell Peter a joke.
 8|19|TV|scene|Futurama|The hunt for a dirty joke's author leads the gang to a robot named Bender.
 8|20|Movies|plot|The Empire Strikes Back|The second chapter of the family's space trilogy retells this film.
 8|20|Movies|scene|Wilhelm scream|Listen for this well-worn stock sound effect when a Rebel soldier is hit during the snow battle.
+8|20|Brands & games|scene|Zima|Yoda's soup is made from this clear malt drink of the 1990s.
 8|0|People|scene|Shelley Duvall|Dr. Hartman shows Lois a photo of the baby this actress might have had with singer James Blunt.
 8|0|People|scene|Tina Fey|One of Dr. Hartman's imaginary celebrity babies belongs to this comedian and Joaquin Phoenix.
 9|1|Books & stage|plot|And Then There Were None|Guests at James Woods's mansion are killed one by one, as in this Agatha Christie novel.
@@ -250,6 +279,7 @@ const REFERENCES_RAW = String.raw`
 9|2|Movies|scene|The Karate Kid|Rush Limbaugh rescues Brian almost shot for shot like Mr. Miyagi.
 9|2|TV|scene|American Dad!|Stan Smith, from Seth MacFarlane's second show, makes a quick appearance.
 9|2|People|scene|Jimmy Carter|This peanut-farming president is one of five or six former and current leaders who appear on screen.
+9|2|Movies|scene|The Grapes of Wrath|Rush Limbaugh leaves with a promise to be around wherever conservatives need help, borrowing Tom Joad's farewell.
 9|4|TV|scene|The Pink Panther|A fellow animal asks Brian if it is his first day being pink, then says, "Welcome to hell."
 9|4|Movies|scene|Raiders of the Lost Ark|Stewie aims a rocket launcher at candy-stealing bullies and calls out "hello."
 9|5|Movies|plot|Rocky III|Lois takes up boxing and faces an opponent modeled on Clubber Lang.
@@ -269,7 +299,10 @@ const REFERENCES_RAW = String.raw`
 9|15|Movies|scene|Beetlejuice|Mayor West comes close to saying one name three times at dinner.
 9|18|Movies|plot|Return of the Jedi|Peter finishes the family's space trilogy by retelling this film.
 9|18|Movies|scene|Jabba the Hutt|Joe plays this crime lord, who catches Lois's Leia when she sneaks into the palace to free Han.
+9|18|Movies|scene|Star Wars prequels|Meg asks who will spoof these films, and Peter suggests leaving them to "The Cleveland Show."
 10|1|TV|scene|DuckTales|Peter dives into a room full of gold coins.
+10|1|People|scene|Anna Paquin|Joe brings over a "True Blood" season to show Peter this star, and Peter is not impressed.
+10|1|Brands & games|scene|Popsicle|Peter makes Quagmire take one huge, painful bite of this frozen treat, one of the humiliating tasks he sets for his friends.
 10|2|TV|scene|G.I. Joe|"G.I. José" spoofs this cartoon's closing safety lessons.
 10|4|TV|scene|Glee|After singing along to Carrie Underwood, Stewie decides he belongs on this Fox series.
 10|4|People|scene|Adolf Hitler|Ryan Reynolds has come to town to star in "Hotler," an invented movie about a good-looking version of this dictator.
@@ -280,6 +313,8 @@ const REFERENCES_RAW = String.raw`
 10|8|TV|scene|The Simpsons|The jury in Peter's trial is made up of characters from this show.
 10|9|Movies|title|Grumpy Old Men|Carter is sent to a retirement home in an episode whose name makes this comedy singular.
 10|9|Music|scene|Baker Street|The tune Peter plays when he and Lois have "phone sax."
+10|12|People|scene|Catherine, Princess of Wales|Peter tests the power of thought by picturing himself as this bride at the 2011 royal wedding.
+10|12|People|scene|Elizabeth II|Imagining himself at a royal wedding, Peter asks the groom when this grandmother is going to die.
 10|19|Movies|title|Mr. & Mrs. Smith|The episode's name puts Stewie into this 2005 spy film.
 10|20|Movies|plot|Taken|Meg is kidnapped in Europe, and Brian and Stewie go after her.
 10|20|Brands & games|title|Eggo|The episode's name plays on this waffle brand's slogan.
@@ -295,25 +330,45 @@ const REFERENCES_RAW = String.raw`
 11|9|Music|scene|Hooked on a Feeling|Peter and Lois sing this Blue Swede hit while mounted on a wall like novelty fish.
 11|9|TV|scene|Breaking Bad|One of two acclaimed dramas that Peter's television hypnotizes him into talking about nonstop.
 11|10|Books & stage|scene|Little Shop of Horrors|The musical that "Suddenly Seymour," sung in this episode, comes from.
+11|12|Movies|scene|Gremlins|Gizmo from this film sits among Brian's ex-girlfriends at Stewie's gathering.
+11|12|People|scene|Madonna|Meg's twin's kidney thief boyfriend gives hers back because he has stolen another one for this pop star.
 11|15|Movies|title|Urban Cowboy|Drop one letter from this episode's name and you get this John Travolta film.
 11|15|Movies|scene|Star Wars|Peter's life flashes before his eyes, and he decides that the show has done far too much with this saga.
 11|16|Movies|plot|12 Angry Men|Brian holds out against the rest of the jury at Mayor West's murder trial.
 11|16|Brands & games|scene|Marriott|Stationery from this hotel chain turns into the clue that helps clear Mayor West.
 11|17|TV|scene|King of the Hill|A dream brings in Hank Hill along with a family from another Seth MacFarlane show.
+11|17|TV|scene|South Park|Peter has always wanted to see Montreal, but he says this cartoon already did a Canada trip.
+11|17|Movies|scene|Predator|This alien hunter has been watching the lost men in the woods and confirms that Peter has run off.
+11|17|Movies|scene|Star Trek III: The Search for Spock|Peter gets his speech back and tells Lois that her name is Jim, copying the end of this film.
+11|17|Music|scene|War|Stewie sings this Edwin Starr protest hit while the wild Peter supplies the grunts.
+11|17|Music|scene|Baby Got Back|Peter grunts along with Stewie to this Sir Mix-A-Lot hit.
+11|17|People|scene|Charlotte Rae|Peter is shocked to find the woman who played Mrs. Garrett working at a Montreal strip club.
 11|18|TV|scene|Modern Family|The opening credits copy this ABC sitcom's.
 11|18|Movies|scene|Toy Story 3|Stewie saves Rupert from an incinerator.
+11|18|People|scene|Scarlett Johansson|Joining the guys' talk at the bar, Lois names this actress as somebody she would sleep with.
 11|22|Movies|title|No Country for Old Men|One extra word turns this Coen brothers film into an episode about Carter's social set.
 11|22|TV|scene|America's Got Talent|Peter performs the Sanford and Son theme on this contest.
+11|22|TV|scene|Looney Tunes|Carter tries to buddy up to Mr. Barrington the way little Chester bounces around Spike the bulldog in these cartoons.
 12|2|TV|scene|The Middle|Peter's twin, Chip, floats away on a balloon and becomes the kid on this ABC sitcom.
 12|4|Movies|title|A Fistful of Dollars|Meg faces a school bully in an episode named like this Clint Eastwood western.
+12|5|Music|scene|Volare|Dean Martin leaves Peter's side on a flying piece of rigatoni while singing this Italian standard.
 12|6|Movies|title|Monty Python's Life of Brian|The episode where the family dog dies shares its name with this 1979 comedy.
 12|7|Music|plot|Simon & Garfunkel|Peter and Quagmire become a harmonizing folk duo, then start feuding.
 12|10|Books & stage|plot|Jack and the Beanstalk|One of the three fairy tales Peter tells Stewie at bedtime. This one involves magic beans.
 12|10|Books & stage|plot|Cinderella|One of the three fairy tales Peter tells Stewie at bedtime. This one involves a ball.
 12|10|Books & stage|plot|Little Red Riding Hood|One of the three fairy tales Peter tells Stewie at bedtime. This one involves a wolf.
+12|10|Music|scene|These Dreams|Jack brings in the band Heart to explain the magic beans to his wife with a reworded version of this ballad.
+12|10|Books & stage|scene|The Goose That Laid the Golden Eggs|Stewie plays this valuable bird, which Jack finds in the giant's castle.
+12|10|Books & stage|scene|There Was an Old Woman Who Lived in a Shoe|Consuela plays this nursery rhyme tenant, whose landlord wants the place tidied up.
+12|10|Books & stage|scene|Goldilocks and the Three Bears|The old woman is warned to tidy up her shoe or lose it to this fairy tale girl and her trio of housemates.
+12|10|Brands & games|scene|Coors|Red Riding Hood wonders why Grandma needs a party ball from this beer company in the basket.
+12|13|Places|scene|Mount Olympus|The guys look for God among the Greek ones here, and Chronos hands them a gift basket and the current time.
+12|13|People|scene|Aziz Ansari|In India, a theater where this comedian is performing helps convince the guys that God would not live there.
+12|13|People|scene|Conway Twitty|God tells Peter that this country singer wants him to do a joke instead of a cutaway.
 12|17|People|scene|Honoré de Balzac|Newly cultured, Peter tests whether the kids can hear this French novelist's last name without laughing.
 12|18|Music|title|Baby Got Back|This Sir Mix-a-Lot hit loses its last word in the name of an episode about Chris and Jerome's daughter.
 12|18|Brands & games|scene|Halo|The guys hear about a kid who stayed awake for 51 hours playing this video game.
+12|19|People|scene|Bethenny Frankel|Stewie and Chris watch a makeover show devoted to this reality star, driving Brian outside to read.
 12|20|TV|plot|The Cleveland Show|This spin-off's cancellation brings an old neighbor home.
 12|21|TV|plot|Downton Abbey|Stewie changes history and is born into a grand British household.
 13|1|TV|plot|The Simpsons|The Griffins end up in Springfield in this full crossover.
@@ -321,10 +376,18 @@ const REFERENCES_RAW = String.raw`
 13|3|TV|title|Breaking Bad|Peter and Lois open a cookie shop in an episode named like this drug drama.
 13|4|Books & stage|scene|The Lord of the Rings|Craving a rope toy, Peter shrivels into Gollum.
 13|4|Movies|scene|Friday the 13th|Brian sells Jason Voorhees a house overlooking a camp.
+13|5|History & news|scene|Macy's Thanksgiving Day Parade|The show opens with a cheaper version of this holiday event, put on by J. C. Penney.
 13|6|Movies|title|The 40-Year-Old Virgin|This comedy's name gets a much bigger number for an episode about Jesus.
 13|7|Movies|title|Bill & Ted's Excellent Adventure|Stewie and Brian take Chris through time so he can pass history, as in this film.
 13|7|History & news|scene|Titanic|The time travelers get stuck in 1912, aboard this ship.
+13|7|History & news|scene|Washington's crossing of the Delaware River|The boys see the general make this 1776 trip in inflatable arm floats.
+13|7|Books & stage|scene|Pride and Prejudice|The boys pass gas in Jane Austen's room, and the smell inspires this novel.
+13|7|People|scene|Charlie Chaplin|Stewie gives money to a boy he takes for this silent film star, but it is the young Hitler.
+13|7|People|scene|Edward Smith|Stewie dines at the captain's table with the man in command of the Titanic.
+13|7|Brands & games|scene|Wikipedia|A closing note says that the episode's history came from quick glances at this website.
+13|7|Brands & games|scene|Yahoo! Answers|A closing card sends viewers who want to learn more history to this unreliable question site.
 13|8|Movies|title|Our Idiot Brother|Brian does badly on the SAT in an episode one word away from this comedy.
+13|8|People|scene|Kenny Chesney|Stewie lures the dumber Brian to the opera and yoga by promising a concert by this country star.
 13|11|Books & stage|title|Encyclopedia Brown|The guys start a detective agency in an episode named for this boy sleuth.
 13|16|TV|plot|Dean Martin|Peter wants friends to insult him the way this entertainer's celebrity roasts did.
 13|17|Movies|plot|Liam Neeson|Peter brags that he could beat this action star in a fight, and then he shows up.
@@ -340,6 +403,7 @@ const REFERENCES_RAW = String.raw`
 14|14|People|scene|Kate Winslet|As the guys keep drinking, a picture of Rebel Wilson turns into this "Titanic" star.
 14|14|People|scene|Jennifer Lawrence|The third face in the drinking gag belongs to this star of "The Hunger Games."
 14|18|TV|title|The New Adventures of Old Christine|The episode's name swaps a news anchor into this Julia Louis-Dreyfus sitcom.
+14|19|Brands & games|scene|Tecmo Super Bowl|The guys give up on winning Cleveland back and play this old football video game at Peter's house.
 14|20|Movies|scene|The Darjeeling Limited|A local asks why Wes Anderson came to India to make this film.
 15|1|Books & stage|title|The Boys in the Band|The season 15 opener shares its name with this 1968 play.
 15|3|Movies|title|American Gigolo|An extra pair of letters turns this Richard Gere film into a Quagmire joke.
@@ -357,6 +421,9 @@ const REFERENCES_RAW = String.raw`
 16|1|TV|scene|The Big Bang Theory|Chasing an Emmy, the show has Chris stand in for Sheldon.
 16|1|TV|scene|Modern Family|Chasing an Emmy, Brian and Stewie imitate this mockumentary sitcom.
 16|1|TV|scene|Cheers|Chasing an Emmy, the guys riff on this bar sitcom.
+16|1|TV|scene|How I Met Your Mother|Dr. Hartman's surprise surgery on Peter ends with narration that puns on this sitcom's title.
+16|1|TV|scene|House of Cards|This Washington drama is one of the prestige series that Peter copies to win a drama Emmy.
+16|1|People|scene|Aaron Sorkin|The writer of "The West Wing" joins the Emmy winners who list this show's faults for Peter.
 16|2|TV|scene|House of Cards|Peter watches this political drama on the toilet until his legs fall asleep.
 16|3|Brands & games|scene|Toyota Tercel|A phone alert says that Stewie was last seen with a goat in one of these small cars, heading north on I-95.
 16|5|Movies|plot|Quentin Tarantino|One of three directors whose style retells how Peter got fired. This one made Pulp Fiction.
@@ -370,6 +437,7 @@ const REFERENCES_RAW = String.raw`
 16|9|Movies|scene|zombie movies|A mob of Christmas carolers swarms the Drunken Clam like the monsters in these films.
 16|11|Movies|scene|The Fast and the Furious|Stewie settles in for a marathon of these car movies and will not stop talking.
 16|12|Books & stage|scene|Hamilton|Stewie sings a number from this Broadway hit while fighting hiccups.
+16|12|Books & stage|scene|Romeo and Juliet|Dr. Pritchfield recites lines from this tragedy to a photo of Michael as he dies.
 16|13|Books & stage|plot|Sherlock Holmes|Stewie plays a brilliant detective with Brian as his doctor friend.
 16|13|History & news|scene|British Empire|Holmes proudly names country after country, each of which will soon break away.
 16|14|TV|scene|The Last Ship|Eric Dane notices that the guys' caps show the made-up ship from this series.
@@ -418,7 +486,7 @@ const REFERENCES_RAW = String.raw`
 19|1|TV|scene|Caillou|Lois suspects television of teaching Stewie to swear, but this is all he watches.
 19|5|Movies|plot|The Godfather|Asked to do an honor for Joe's daughter, Peter starts acting like a mob boss.
 19|5|Movies|scene|Fargo|Lois puts Brian into a wood chipper.
-19|5|Movies|scene|The Godfather|Chris's bride has a name and a fate that echo Michael's doomed first wife in this film.
+19|5|Movies|scene|Apollonia Vitelli|Chris's bride has a name and a fate that echo those of Michael's doomed first wife in "The Godfather."
 19|8|Movies|scene|Metropolis|A spooky clerk pops up behind the couch to recommend this Fritz Lang film.
 19|9|Books & stage|scene|How the Grinch Stole Christmas|A jealous Lois sneaks home on Christmas Eve to steal the presents and the tree.
 19|11|Movies|scene|Fast Times at Ridgemont High|The guys finish wrecking a borrowed sports car the way this film did.
@@ -452,35 +520,45 @@ const REFERENCES_RAW = String.raw`
 20|15|TV|scene|Bob's Burgers|The virtual reality customer enjoys the Family Guy game so much that he picks this Fox cartoon next.
 20|15|Movies|scene|Captain America|A shadowy figure in the virtual reality scene is drawn to suggest this Marvel hero without showing him.
 20|15|Movies|scene|Captain Marvel|This hero from space is one of several Marvel silhouettes in the background of the virtual reality scene.
+20|17|Books & stage|scene|Juilliard School|Alana cleans for the Griffins to earn her tuition for this performing arts school.
 20|20|TV|title|Jersey Shore|The episode's name swaps the coast for someone dull in this reality show.
 20|20|Books & stage|scene|Romeo and Juliet|Chris takes over the lead in this play to get close to the new girl.
 21|1|Movies|plot|The Silence of the Lambs|Lois is the FBI trainee and Stewie is her imprisoned adviser.
 21|1|Movies|plot|American Beauty|One of three Oscar winners retold: Peter becomes infatuated with his daughter's cheerleader friend.
 21|1|Movies|plot|Forrest Gump|One of three Oscar winners retold: Peter goes from football to Vietnam to the squid business.
 21|2|People|scene|Jeff Bezos|This Amazon founder listens in through the family's speaker while Lois sets off to buy an old VCR cable.
+21|2|Places|plot|Bend, Oregon|The family drives here because it has the last Blockbuster store in existence.
 21|3|Brands & games|scene|Big Wheel|Stewie is so busy envying a boy on this plastic tricycle that he crashes his car into a pole.
 21|4|Movies|title|The Manchurian Candidate|Lois tries hypnosis on Peter in an episode named like this brainwashing thriller.
 21|4|TV|scene|Extra|Peter's hypnotic trigger turns out to be this entertainment show's theme.
+21|4|Brands & games|scene|Costco|Stewie force-feeds Brian and Chris dry quiches from this warehouse store.
 21|8|Brands & games|scene|Big Wheel|Angry music fans hide a bomb on Stewie's plastic tricycle, and Rupert is blown to pieces.
 21|9|Brands & games|scene|Taco Bell|Amber does her bathing in the restroom of one of these fast food restaurants.
 21|11|Movies|plot|Cast Away|Quagmire plays a stranded FedEx man with a volleyball for company.
 21|11|Movies|plot|When Harry Met Sally|Peter falls for Meg Ryan while watching this in 1989.
+21|11|Movies|scene|Captain Phillips|Pirates from this film attack Quagmire's raft as he tries to leave the island.
+21|12|TV|scene|America's Got Talent|Old West tried to go straight, but a failed audition for this show sent him back to crime.
 21|13|Brands & games|scene|Donkey Kong|Chris and Peter build this game's levels on the front of the house.
 21|13|Movies|title|Single White Female|Peter is mistaken for a lone parent in an episode named like this thriller.
 21|13|Brands & games|scene|Chick-fil-A|With Peter in charge of meals, Stewie has eaten nothing but this chain's food.
 21|14|Brands & games|scene|Xanax|Principal Shepherd leans on this anxiety drug while he coaches the basketball team.
 21|16|People|scene|Adolf Hitler|Joe digs into the history of Peter's new bird and learns who its first owner was.
 21|17|Brands & games|scene|iPad|Lois leaves the flashlight on this tablet running for the whole story, and Stewie keeps bringing it up.
+22|2|People|scene|Sarah Koenig|This "Serial" host is one of the reporters who ambush the amateur detectives at a storage unit.
+22|2|People|scene|Keith Morrison|This "Dateline" reporter jumps out at a storage unit, hoping to take credit for solving the case.
+22|2|People|scene|Chris Hansen|The "To Catch a Predator" host is among the journalists fighting over the case at the storage unit.
 22|3|TV|scene|Blue Bloods|Extras on this police drama get close to Tom Selleck.
 22|4|History & news|scene|Moon landing|A retiree who missed this 1969 event refuses to miss Lois biting an apple with real teeth.
 22|5|Movies|scene|The Shining|The closing shot of Stewie frozen solid copies the last image of Jack Torrance in this horror film.
 22|5|Brands & games|scene|Venmo|Peter's payment to Chris Daughtry through this app fails, so they talk over other ways to settle up.
 22|6|People|scene|Mark Wahlberg|This Boston actor's seven sisters adopt the Stewie with the thick local accent.
+22|6|Brands & games|scene|OnlyFans|Chris and Meg earn money on a website that flips this one's name, with videos of him sitting on food.
 22|7|Brands & games|plot|Snapple|Lois wins $10,000 from this drink, and kidnappers mistake her and Meg for heiresses to its fortune.
 22|8|TV|title|Breaking Bad|The second Family Guy episode name to put an oven into this drama.
 22|9|TV|title|The King of Queens|The Christmas episode joins this Kevin James sitcom to a Tolkien book.
 22|9|TV|scene|Frosty the Snowman|Peter sits down for this holiday special and finds the TV missing.
 22|9|History & news|scene|The Nativity|Peter puts a fading Kevin in the town's Christmas play, with Meg as Mary.
+22|9|People|scene|Les Moonves|This network boss walks out of a cornfield with other executives and offers Kevin James new work.
 22|12|Movies|plot|James Bond|Peter becomes Agent 555, Lap Band, and faces Stewie as Blofella.
 22|12|Movies|scene|Miss Moneypenny|Meg's character in the spy spoof has a punning name taken from this loyal secretary.
 23|1|Movies|plot|Top Gun|Peter is Maverick and Joe is Goose.
@@ -498,6 +576,7 @@ const REFERENCES_RAW = String.raw`
 23|18|People|scene|Charles Dickens|The time travelers drop in on this English novelist before they meet Mark Twain.
 23|18|People|scene|Ernest Hemingway|This American novelist is another stop on Brian and Stewie's tour of great writers.
 23|18|People|scene|Luke the Evangelist|A Gospel author is the earliest writer that Brian and Stewie visit in the time machine.
+24|0|People|scene|Andie MacDowell|This romantic comedy star tells Lois that her career matters less than she thinks.
 24|3|History & news|scene|Fleet Week|The Clam fills up with sailors because the town is holding its own version of this Navy event.
 24|4|People|scene|Matt Lauer|When the missing dinner guests turn up locked in storage, suspicion falls on this former morning show host.
 24|6|Books & stage|plot|The Lord of the Rings|A quest to destroy Chris's old earring in the fires of a volcano.
@@ -507,7 +586,10 @@ const REFERENCES_RAW = String.raw`
 24|10|Movies|title|A Million Ways to Die in the West|This western spoof's name nods to Seth MacFarlane's own 2014 comedy.
 24|10|Movies|plot|Western films|Peter leads a band of gunslingers guarding a rich man's train journey in an episode-long spoof of this genre.
 24|12|Brands & games|scene|G.I. Joe|Dr. Hartman finds a childhood action figure somewhere surprising.
+24|12|People|scene|Chris Christie|Peter takes his unusual find to an auction house owned by this former New Jersey governor.
+24|14|People|scene|Alex Guerrero|Tom Brady's health guru explains why Joe's sleep medicine gives him a second personality.
 24|15|History & news|plot|French Revolution|Chris is the king and Meg is his queen in one of Brian's history lessons.
 24|15|Movies|scene|Moulin Rouge!|The royal parties borrow their music from this Baz Luhrmann film.
+24|15|People|scene|J. K. Rowling|This author is among those sent to the guillotine during the French Revolution story.
 25|0|People|scene|Mother Teresa|The Devil still remembers how Stewie once left this humanitarian nun to die.
 `;

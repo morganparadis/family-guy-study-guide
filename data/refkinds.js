@@ -765,4 +765,79 @@ Ernest Hemingway|People
 Luke the Evangelist|People
 Fleet Week|History & news
 Matt Lauer|People
+Sesame Street|TV
+Carvel|Brands & games
+world records|History & news
+MacArthur Fellows Program|History & news
+Godspell|Books & stage
+The Pentagon|Places
+The Jeffersons|TV
+The Love Boat|TV
+David Bowie|People
+Vince Vaughn|People
+Randy Newman|People
+Vincent van Gogh|People
+If I Could Turn Back Time|Music
+Iditarod Trail Sled Dog Race|Sports
+Evel Knievel|People
+Judd Nelson|People
+Red Buttons|People
+Big Red|Brands & games
+The Mikado|Books & stage
+Lethal Weapon 2|Movies
+Rob Schneider|People
+James Dean|People
+Marilyn Monroe|People
+Mary-Kate Olsen|People
+Dog Whisperer|TV
+Zima|Brands & games
+The Grapes of Wrath|Movies
+Star Wars prequels|Movies
+Anna Paquin|People
+Popsicle|Brands & games
+Catherine, Princess of Wales|People
+Elizabeth II|People
+Gremlins|Movies
+Madonna|People
+Predator|Movies
+Star Trek III: The Search for Spock|Movies
+War|Music
+Baby Got Back|Music
+Charlotte Rae|People
+Volare|Music
+These Dreams|Music
+The Goose That Laid the Golden Eggs|Books & stage
+There Was an Old Woman Who Lived in a Shoe|Books & stage
+Goldilocks and the Three Bears|Books & stage
+Coors|Brands & games
+Mount Olympus|Places
+Aziz Ansari|People
+Conway Twitty|People
+Bethenny Frankel|People
+Macy's Thanksgiving Day Parade|History & news
+Washington's crossing of the Delaware River|History & news
+Pride and Prejudice|Books & stage
+Charlie Chaplin|People
+Edward Smith|People
+Wikipedia|Brands & games
+Yahoo! Answers|Brands & games
+Kenny Chesney|People
+Tecmo Super Bowl|Brands & games
+How I Met Your Mother|TV
+House of Cards|TV
+Aaron Sorkin|People
+Romeo and Juliet|Books & stage
+Juilliard School|Books & stage
+Bend, Oregon|Places
+Costco|Brands & games
+Captain Phillips|Movies
+America's Got Talent|TV
+Sarah Koenig|People
+Keith Morrison|People
+Chris Hansen|People
+OnlyFans|Brands & games
+Les Moonves|People
+Andie MacDowell|People
+Chris Christie|People
+Alex Guerrero|People
 `;
