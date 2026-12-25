@@ -441,7 +441,7 @@ page('writers/', { title: `Family Guy Writers: Who Wrote Every Episode`, about: 
 <h2 class="sec">One or two episodes</h2><ul class="names">${pens.filter(q => q[1].length < 3).map(([n, l]) => `<li>${esc(n)} <span class="meta">${l.map(x => `<a href="../episodes/${x.slug}/">${x.code}</a>`).join(', ')}</span></li>`).join('')}</ul></div>` });
 
 // ---- the Lists ---- what fans look up, one list to a page, with a picture from each row's own episode
-{ const all = D.readTopLists(k => at.get(k.replace('x', '|'))), shot = p => `<span class="tl-pic">${picture({ ...away(p), film: null, exact: false })}</span>`, used = new Set(), covers = new Map(all.map(l => [l, D.listCover(l, pics, used)]));
+{ const all = D.readTopLists(k => at.get(k.replace('x', '|'))), shot = p => `<span class="tl-pic">${picture({ ...p, film: null, exact: false })}</span>`, used = new Set(), covers = new Map(all.map(l => [l, D.listCover(l, pics, used)]));
   const also = ({ kind, id }) => { const to = (p, name) => `<li><a href="../../${p}/">${esc(name)}</a></li>`;
     if (kind === 'list') return to('lists/' + id, all.find(l => l.id === id).title); if (kind === 'gag') return to('gags/' + id, gags.find(g => g.slug === id).name + ', a running gag'); if (kind === 'arc') return to('storylines/' + id, arcs.get(id).name + ', the storyline');
     return kind === 'canon' ? to('canon/' + id, D.LISTS_CANON[id]) : to(id, 'Every song'); };
