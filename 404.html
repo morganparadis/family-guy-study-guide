@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Page not found | Family Guy Study Guide</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Libre+Franklin:wght@400;600;800&display=swap">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<meta name="theme-color" content="#d2161e">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to the page</a>
+<header>
+  <a class="brand" href="/" aria-label="Family Guy Study Guide, home"><img class="logo" src="/header-logo.webp" width="1100" height="270" alt=""></a>
+  <nav aria-label="Main"><a class="drive" href="/game/">Drive</a><a href="/clips/">Clips</a><a href="/videos/">Videos</a><a href="/cutaways/">Cutaways</a><a href="/references/">References</a><a href="/lore/">Lore</a><a href="/canon/">Canon</a><a href="/characters/">Characters</a><a href="/episodes/">Episodes</a><a href="/#trivia">Trivia</a></nav>
+</header>
+<main id="main" tabindex="-1">
+<div class="top"><div><h1>That page is not here</h1><p>It may have a new name, or the link may be mistyped.</p><p><a class="btn" id="near" href="/">Search the study guide</a></p></div></div>
+<div class="body prose"><h2>Try one of these</h2><ul><li><a href="/episodes/">Every episode</a></li><li><a href="/cutaways/">Cutaways</a></li><li><a href="/characters/">Characters</a></li><li><a href="/songs/">Songs</a></li><li><a href="/#trivia">Trivia</a></li></ul></div>
+</main>
+<script>
+// an old link still says which part of the site it was for
+const part = { episodes: 'See every episode', cutaways: 'See every cutaway', characters: 'See every character', songs: 'See every song', references: 'See every reference', lore: 'See all the lore', clips: 'See every clip', videos: 'See every video', places: 'See every place', guests: 'See every guest star', gags: 'See every running gag', storylines: 'See every storyline', writers: 'See every writer', canon: 'See what is canon', lists: 'See every list' }, first = location.pathname.split('/')[1];
+if (part[first]) { const a = document.getElementById('near'); a.href = `/${first}/`; a.textContent = part[first]; }
+</script>
+</body>
+</html>
