@@ -151,6 +151,7 @@ const drawTown = (() => {
   let pane, svg, move = 0, due = 0;
   const limits = () => { const a = pane.clientWidth / pane.clientHeight; return { a, max: Math.min(city.W, city.H * a), min: 330 * Math.min(1, pane.clientWidth / 700) }; };
   const look = c => {
+    if (!pane?.clientWidth) return; // left the map while it was still moving
     const { a, max, min } = limits(), w = Math.max(min, Math.min(max, c.w)), h = w / a, mx = Math.min(300, w * .12), my = mx / a, x = Math.max(-mx, Math.min(city.W - w + mx, c.cx - w / 2)), y = Math.max(-my, Math.min(city.H - h + my, c.cy - h / 2)); // a little room past the edge, so even the whole town can be pulled around
     cam = { cx: x + w / 2, cy: y + h / 2, w }; const k = pane.clientWidth / w, s = (pane.clientWidth < 700 ? 13 : 15) / 21 / k;
     svg.setAttribute('viewBox', `${x} ${y} ${w} ${h}`); svg.style.setProperty('--s', s); svg.style.setProperty('--px', 1 / k); pane.classList.toggle('close', k > .85);

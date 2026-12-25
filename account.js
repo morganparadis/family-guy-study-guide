@@ -11,7 +11,7 @@ const makeAccount = ({ db, box, temp, net, crypt, now = () => Date.now(), wait =
   const merge = (base, mine, theirs, key = '') => {
     if (eq(mine, theirs) || eq(theirs, base)) return mine; if (eq(mine, base)) return theirs;
     if (mine == null) return theirs; if (theirs == null) return mine;
-    if (key === 'daily') return (theirs.day || '') > (mine.day || '') ? theirs : mine;             // one day's quiz, never half of each
+    if (key === 'daily' || key === 'dailyAt') return (theirs.day || '') > (mine.day || '') ? theirs : mine;             // one day's quiz, never half of each
     if (plain(mine) && plain(theirs)) { const out = {}; for (const k of new Set([...Object.keys(theirs), ...Object.keys(mine)])) { const v = merge(plain(base) ? base[k] : undefined, mine[k], theirs[k], k); if (v !== undefined) out[k] = v; } return out; }
     if (Array.isArray(mine) && Array.isArray(theirs)) { const had = new Set(); return [...theirs, ...mine].filter(x => { const k = flat(x); return !had.has(k) && had.add(k); }); }
     if (typeof mine === 'number' && typeof theirs === 'number') return key === 'all' || key === 'now' ? Math.max(0, theirs + mine - (base || 0)) : key === 'match' ? Math.min(mine, theirs) : Math.max(mine, theirs);
@@ -65,7 +65,7 @@ const makeAccount = ({ db, box, temp, net, crypt, now = () => Date.now(), wait =
     // back from Google or Discord. Returns the page to go back to; the caller has already taken the code out of the address.
     async finish(code) { const p = read(PKCE, temp); temp.removeItem(PKCE); if (!p) return false; try { const r = await ask('/auth/v1/token?grant_type=pkce', { auth_code: code, code_verifier: p.v }); if (!r.ok || !r.j?.access_token) return false; keep(r.j); opened = false; await sync(); return true; } catch { return false; } },
     pending: () => read(PKCE, temp)?.hash,
-    async signOut(force) { if (!force && !await sync()) return false; const s = read(SESSION); if (s) try { await ask('/auth/v1/logout?scope=local', {}, s.a); } catch { /* signed out here either way */ } wipe(); return true; },
+    async signOut(force) { if (busy) await busy; if (!force && !await sync()) return false; const s = read(SESSION); if (s) try { await ask('/auth/v1/logout?scope=local', {}, s.a); } catch { /* signed out here either way */ } wipe(); return true; },
     async erase() { try { const { j } = await rpc('erase_account', {}); if (j !== true) return false; } catch { return false; } wipe(); return true; }
   };
   return api;

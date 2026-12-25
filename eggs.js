@@ -1,7 +1,7 @@
 // ---- secrets: things to poke in the living room, and words that do something when you type them ----
 const EGG_KEY = 'fg-secrets';
 const startEggs = ({ $, esc, calm, tube, cutHref, epHref, byCode, gags, people, niche, lore, pickSome, cuts, videos }) => {
-  let found; try { found = new Set(JSON.parse(localStorage.getItem(EGG_KEY)) || []); } catch { found = new Set(); }
+  const found = new Set(), recall = () => { try { for (const x of JSON.parse(localStorage.getItem(EGG_KEY)) || []) found.add(x); } catch { /* nothing saved */ } }; recall(); // read again later, since secrets can arrive from an account or another tab
   const one = l => pickSome(l, 1)[0], gag = name => { const g = gags.find(g => g.name.includes(name)); return g ? { href: '#gags/' + g.i, link: 'Every time it happens' } : {}; };
   const at = (c, link) => { const x = byCode(c); return x ? { href: epHref(x), link: link || `From "${x.title}"` } : {}; };
   const vid = id => videos.find(v => v[0] === id), page = document.documentElement;
@@ -53,9 +53,9 @@ const startEggs = ({ $, esc, calm, tube, cutHref, epHref, byCode, gags, people, 
   const say = document.createElement('aside'); say.id = 'eggsay'; say.hidden = true; say.setAttribute('role', 'status'); document.body.append(say);
   const list = document.createElement('dialog'); list.id = 'egglist'; list.setAttribute('aria-labelledby', 'eggh'); document.body.append(list);
   const count = () => { $('eggs').textContent = `Secrets found: ${ids.filter(i => found.has(i)).length} of ${ids.length}`; };
-  const show = () => { list.innerHTML = `<h2 id="eggh" tabindex="-1" autofocus>Secrets</h2><p>${ids.filter(i => found.has(i)).length} of ${ids.length} found. Some are in the living room on the home page. For the rest, type the right words in the search box or anywhere on a page.</p><ul>${ids.map(i => `<li${found.has(i) ? ' class="got"' : ''}><b>${found.has(i) ? esc(EGGS[i].name) : 'Not found yet'}</b> ${esc(EGGS[i].hint)}</li>`).join('')}</ul><div class="row"><button class="btn go" data-egg="shut">Close</button>${found.size ? '<button class="lk" data-egg="reset">Hide them all again</button>' : ''}</div>`; if (!list.open) list.showModal(); list.scrollTop = 0; };
+  const show = () => { recall(); count(); list.innerHTML = `<h2 id="eggh" tabindex="-1" autofocus>Secrets</h2><p>${ids.filter(i => found.has(i)).length} of ${ids.length} found. Some are in the living room on the home page. For the rest, type the right words in the search box or anywhere on a page.</p><ul>${ids.map(i => `<li${found.has(i) ? ' class="got"' : ''}><b>${found.has(i) ? esc(EGGS[i].name) : 'Not found yet'}</b> ${esc(EGGS[i].hint)}</li>`).join('')}</ul><div class="row"><button class="btn go" data-egg="shut">Close</button>${found.size ? '<button class="lk" data-egg="reset">Hide them all again</button>' : ''}</div>`; if (!list.open) list.showModal(); list.scrollTop = 0; };
   const hatch = id => {
-    const first = !found.has(id), e = EGGS[id]; if (id !== 'window') page.classList.remove('egg-night'); const r = e.run() || {}; found.add(id); try { localStorage.setItem(EGG_KEY, JSON.stringify([...found])); } catch { /* the secrets still work */ }
+    recall(); const first = !found.has(id), e = EGGS[id]; if (id !== 'window') page.classList.remove('egg-night'); const r = e.run() || {}; found.add(id); try { localStorage.setItem(EGG_KEY, JSON.stringify([...found])); } catch { /* the secrets still work */ }
     count(); const n = ids.filter(i => found.has(i)).length;
     say.innerHTML = `<p class="code">${first ? `Secret ${n} of ${ids.length}` : 'Secret'}</p><h2>${esc(e.name)}</h2><p>${esc(r.text)}</p>${r.film ? tube(r.film) : ''}<div class="row">${r.href ? `<a class="btn" href="${r.href}">${esc(r.link)}</a>` : ''}<button class="lk" data-egg="hush">Close</button></div>${first && n === ids.length ? '<p><b>That is all of them. Go outside.</b></p>' : ''}`;
     say.hidden = false;
