@@ -4,7 +4,7 @@ export const PX = 1, NX = 2, PY = 4, NY = 8, PZ = 16, NZ = 32, SIDES = PY | NY;
 
 export const makeKit = (THREE, chunked = new Set(), TS = .25) => {
   const buckets = new Map(), colors = new Map(), WHITE = [1, 1, 1];
-  let T = { a: 1, b: 0, c: 0, d: 1, x: 0, y: 0, z: 0, s: 1, f: false }, chunk = 0, part = 0, tris = 0;
+  let T = { a: 1, b: 0, c: 0, d: 1, x: 0, y: 0, z: 0, s: 1, f: false }, chunk = 0, part = 0, tris = 0, peak = -1e9; // peak: the highest point drawn since it was last reset
   const col = h => { if (!h) return WHITE; if (typeof h !== 'string') return h; let c = colors.get(h); if (!c) { const k = new THREE.Color(h); colors.set(h, c = [k.r, k.g, k.b]); } return c; };
   const tint = (h, f) => { const c = col(h); return [c[0] * f, c[1] * f, c[2] * f]; };
   // Everything is kept apart per map chunk. The materials in `chunked` (the big ones) are split again by the part of the chunk they are in.
@@ -27,7 +27,7 @@ export const makeKit = (THREE, chunked = new Set(), TS = .25) => {
     let tx = 1, tz = 0; const h = Math.hypot(nx, nz); if (h > .02) { tx = nz / h; tz = -nx / h; }
     const bx = ny * tz, by = nz * tx - nx * tz, bz = -ny * tx;
     const b = get(m); if (!b) return; const c = col(color), base = b.count, wnx = (T.a * nx + T.b * nz) / T.s, wnz = (T.c * nx + T.d * nz) / T.s;
-    for (let i = 0; i < n; i++) { const p = P[i];
+    for (let i = 0; i < n; i++) { const p = P[i], wy = T.s * p[1] + T.y; if (wy > peak) peak = wy;
       b.p.push(T.a * p[0] + T.b * p[2] + T.x, T.s * p[1] + T.y, T.c * p[0] + T.d * p[2] + T.z); b.n.push(wnx, ny, wnz); b.c.push(c[0] * f0, c[1] * f1, c[2] * f2);
       if (uv) b.u.push(uv[i][0], uv[i][1]); else b.u.push((p[0] * tx + p[2] * tz) * TS, (p[0] * bx + p[1] * by + p[2] * bz) * TS); }
     for (let i = 1; i < n - 1; i++) T.f ? b.i.push(base, base + i + 1, base + i) : b.i.push(base, base + i, base + i + 1);
@@ -100,7 +100,7 @@ export const makeKit = (THREE, chunked = new Set(), TS = .25) => {
 
   // Smooth shapes for sign figures. raw() takes corners, their normals, colors (one, or one per corner), and triangles; it turns each triangle to match its normals.
   const raw = (m, V, N, C, F) => { if (far && thinP(V)) return; const b = get(m); if (!b) return; const base = b.count, each = Array.isArray(C[0]);
-    for (let i = 0; i < V.length; i++) { const p = V[i], n = N[i], c = each ? C[i] : C, wx = T.a * n[0] + T.b * n[2], wy = T.s * n[1], wz = T.c * n[0] + T.d * n[2], l = Math.hypot(wx, wy, wz) || 1;
+    for (let i = 0; i < V.length; i++) { const p = V[i], n = N[i], c = each ? C[i] : C, wx = T.a * n[0] + T.b * n[2], wy = T.s * n[1], wz = T.c * n[0] + T.d * n[2], l = Math.hypot(wx, wy, wz) || 1, top = T.s * p[1] + T.y; if (top > peak) peak = top;
       b.p.push(T.a * p[0] + T.b * p[2] + T.x, T.s * p[1] + T.y, T.c * p[0] + T.d * p[2] + T.z); b.n.push(wx / l, wy / l, wz / l); b.c.push(c[0] * f0, c[1] * f1, c[2] * f2); b.u.push((p[0] + p[2]) * TS, p[1] * TS); }
     for (const [i, j, q] of F) { const p = V[i], e = V[j], r = V[q], ux = e[0] - p[0], uy = e[1] - p[1], uz = e[2] - p[2], vx = r[0] - p[0], vy = r[1] - p[1], vz = r[2] - p[2];
       const out = (uy * vz - uz * vy) * (N[i][0] + N[j][0] + N[q][0]) + (uz * vx - ux * vz) * (N[i][1] + N[j][1] + N[q][1]) + (ux * vy - uy * vx) * (N[i][2] + N[j][2] + N[q][2]) > 0;
@@ -150,5 +150,5 @@ export const makeKit = (THREE, chunked = new Set(), TS = .25) => {
       (typeof group === 'function' ? group(b.k) : group).add(mesh); out.push(mesh); }
     buckets.clear(); return out;
   };
-  return { poly, polyO, up, box, panel, beam, blob, ball, raw, orb, tube, torus, at, toWorld, localY, heading, col, tint, meshes, setChunk: (c, p = 0) => { chunk = c; part = p; }, setFar: (on, tint) => { far = !!on; if (tint) farTint = tint; }, flipped: () => T.f, scale: () => T.s, tris: () => tris };
+  return { peak: reset => { const h = peak; if (reset) peak = -1e9; return h; }, poly, polyO, up, box, panel, beam, blob, ball, raw, orb, tube, torus, at, toWorld, localY, heading, col, tint, meshes, setChunk: (c, p = 0) => { chunk = c; part = p; }, setFar: (on, tint) => { far = !!on; if (tint) farTint = tint; }, flipped: () => T.f, scale: () => T.s, tris: () => tris };
 };

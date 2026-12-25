@@ -134,13 +134,14 @@ export const buildTown = ctx => {
   const form = () => ({ next: 0, group: null, tris: 0, done: false });
   lots.forEach((l, i) => { const bi = Math.floor(l.x / CH), bj = Math.floor(l.z / CH), key = bkey(bi, bj); let b = blocks.get(key); if (!b) blocks.set(key, b = { i: bi, j: bj, key, lots: [], walls: [], solid: false, lv: [form(), form()] }); b.lots.push(i); l.block = b; });
   const groupOf = name => { const full = name.endsWith('n') ? 1 : 0, L = blocks.get(+name.slice(0, -1)).lv[full]; if (!L.group) { L.group = new THREE.Group(); L.group.matrixAutoUpdate = false; group.add(L.group); } return L.group; };
+  let lift = null; // moves a named place's tag above its roof and sign once the place is built
   const one = (i, full) => { // the building on lot i, in its far or full form
     const l = lots[i], r = random(hash(l) + 17), side = l.drive?.side ?? (r() < .5 ? -1 : 1), b = l.block, L = b.lv[full], before = k.tris();
     k.setChunk(b.key + (full ? 'n' : 'f'), full ? (l.x - b.i * CH > CH / 2 ? 1 : 0) + (l.z - b.j * CH > CH / 2 ? 2 : 0) : 0); // the full form's biggest mesh is cut in four, so less of it is drawn when only part is in view
-    k.setFar(!full, farTint); walls = b.solid ? null : b.walls; again = !!l.built; turn = 0;
+    k.setFar(!full, farTint); k.peak(true); walls = b.solid ? null : b.walls; again = !!l.built; turn = 0;
     try { k.at(l.x, 0, l.z, l.rot || 0, () => { if (l.slug && !HOME[l.slug] && l.kind !== 'house') landmark(l, r, side, i); else if (l.kind === 'shop') shop(l, r, side, i); else house(l, r, side, i); }); }
     catch (e) { console.warn('buildings: lot', i, l.slug || l.kind, e); }
-    const n = k.tris() - before; if (full) l.tris = n; l.built = true; L.tris += n; stats.triangles += n; stats.built[full]++; walls = null;
+    const n = k.tris() - before; if (full) { l.tris = n; l.top = k.peak(); if (l.slug) lift?.(l); } l.built = true; L.tris += n; stats.triangles += n; stats.built[full]++; walls = null;
   };
   const away = (b, x, z) => Math.hypot(Math.max(b.i * CH - x, x - (b.i + 1) * CH, 0), Math.max(b.j * CH - z, z - (b.j + 1) * CH, 0));
   const flush = () => { stats.drawCalls += k.meshes(mats, groupOf).length; for (const b of blocks.values()) for (const L of b.lv) if (!L.done && L.next >= b.lots.length) { L.done = true; b.solid = true; } }; // what has been built so far becomes meshes
@@ -179,9 +180,11 @@ export const buildTown = ctx => {
 
   // ---- named places: a floating name tag, a dot on the map, and the name on screen the first time the car comes near on each visit ----
   const spots = typeof SPOTS === 'object' && SPOTS ? SPOTS : {}, tags = makeTags(ctx, group), near = new Map(), pins = ctx.play?.pins;
+  const tagY = l => { const y = heightAt(l.x, l.z); return Math.max(y + 7, Math.min(y + 17, (l.top ?? y + 9) + .7)); };
+  lift = l => tags.lift(l.slug, tagY(l));
   const title = t => t.charAt(0).toUpperCase() + t.slice(1);
   lots.forEach(l => { if (!l.slug || near.has(l.slug)) return; const name = NAMES[l.slug] || l.label || spots[l.slug]?.[2] || title(l.slug), c = Math.cos(l.rot || 0), s = Math.sin(l.rot || 0), v = l.d / 2 - 2.5, x = l.x + s * v, z = l.z + c * v;
-    tags.add(l.slug, name, x, heightAt(x, z) + (HOME[l.slug] ? 9 : 7), z); near.set(l.slug, { slug: l.slug, name, x, z, inside: false });
+    tags.add(l.slug, name, x, tagY(l), z); near.set(l.slug, { slug: l.slug, name, x, z, inside: false });
     if (pins && !pins.has('place:' + l.slug)) pins.set('place:' + l.slug, { x: l.x, z: l.z, color: '#fffdf2', shape: 'dot', place: l.slug, label: name }); });
   const busy = () => { const t = ctx.trivia; return !!(t && (t.cardOpen || t.open || t.asking)); };
   let cool = 0; // one name at a time: the nearest place first, the next a moment later if the car is still near it

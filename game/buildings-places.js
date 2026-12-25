@@ -113,23 +113,29 @@ export const makePlaces = (k, p, atlas, sheet, figure) => {
     S.P = Q; return { z: .4, x: 0 };
   };
 
-  // Preschool: low, bright, wide eaves, colored posts, a bell cupola. Front wall at z = 0; the play yard is drawn by the town beside it.
+  // Preschool: mustard-yellow walls under blue-green shingles, red window frames, a square tower with a red flag, a front gable painted with flowers and butterflies,
+  // and a white sign with toy blocks. Front wall at z = 0; the play yard is drawn by the town beside it.
   const TOY = ['#e53935', '#1e88e5', '#43a047', '#fdd835', '#fb8c00', '#8e24aa'];
-  const preschool = W => { const hw = W / 2, D = 10, h = 3.1, P = S.P;
-    body(-hw, hw, -D, 0, h, { mat: 'siding', col: '#a8453c', boards: false }); box('stucco', -hw - .05, -.02, -D - .05, hw + .05, .95, .05, '#74302b', NY); ring(-hw, hw, -D, 0, .95, 1.05, .08, '#ffffff');
-    const g = hip({ x0: -hw, x1: hw, z0: -D, z1: 0, y: h, rise: 1.9, ov: 1, col: '#d6453d' });
-    front(0, () => { [-hw + 1.6, -hw + 3.9, 2.6 + 1.3, hw - 1.6].forEach((x, i) => win(x, 1.05, 1.7, 1.45, { n: 2, trim: TOY[i % 6], c: .15 }));
-      for (const s of [-.6, .6]) panel('door' + (s < 0 ? 0 : 3), s - .6, 0, s + .6, 2.2, .03); for (const x of [-1.38, -.06, 1.2]) box('trim', x, 0, 0, x + .18, 2.38, .12, '#ffffff', NZ | SIDES); box('trim', -1.42, 2.2, 0, 1.42, 2.42, .14, '#ffffff', NZ);
-      panel('signs', -1.5, 2.48, 1.5, 3.23, 2.63, null, sheet.cell(23)); });
-    const end = porch({ x0: -2.6, x1: 2.6, z0: 0, z1: 2.5, xs: [-2.35, 2.35], gap: [-1.6, 1.6], roof: 'gable', rise: 1.15, beam: 2.5, rail: false, post: { w: .34, col: TOY[0] }, roofCol: '#d6453d', stepMat: 'concrete', deckCol: '#d9d2c2', pierMat: 'concrete' });
-    box('trim', -2.35 - .17, -.1, 2.3 - .17, -2.35 + .17, 2.5, 2.3 + .17, TOY[1], SIDES); box('trim', -1.58, 2.4, 2.4, 1.58, 3.31, 2.62, '#16161d', NZ);
-    [[-4.4, .45, 0], [-3.6, .45, 1], [-4.0, 1.25, 2]].forEach(([x, y, i]) => { const gy = S.ground(x, 1.5) - .1, a = .4; for (let f = 0; f < 4; f++) at(x, gy + y - .45, 1.5, f * Math.PI / 2 + i * .35, () => { panel('decal', -a, 0, a, a * 2, a, null, atlas.block(i)); }); polyO('trim', [[x - a, gy + y - .45 + a * 2, 1.5 - a], [x + a, gy + y - .45 + a * 2, 1.5 - a], [x + a, gy + y - .45 + a * 2, 1.5 + a], [x - a, gy + y - .45 + a * 2, 1.5 + a]], TOY[i], [x, 0, 1.5]); });
-    const cx = 0, cz = -D / 2, cy = g.yr - .1; box('stucco', cx - .7, cy - .3, cz - .7, cx + .7, cy + .5, cz + .7, '#ffffff', NY); for (const [a, b] of [[-.62, -.62], [.62, -.62], [-.62, .62], [.62, .62]]) box('trim', cx + a - .08, cy + .5, cz + b - .08, cx + a + .08, cy + 1.3, cz + b + .08, '#ffffff', SIDES);
-    spire(cx - .7, cx + .7, cz - .7, cz + .7, cy + 1.42, 1.1, .25, '#4aa3df'); blob('trim', cx, cy + .95, cz, .28, .3, .28, '#e0b23a', 6, 2); beam('trim', [cx, cy + 2.4, cz], [cx, cy + 3.1, cz], .05, '#3a3632');
-    right(hw, () => { wins([2.4, 5, 7.6], 1.05, 1.5, 1.45, { n: 2, trim: TOY[3], c: .15 }); }); left(-hw, () => { wins([-2.2, -7.6], 1.05, 1.5, 1.45, { n: 2, trim: TOY[2], c: .15 }); door(-4.9, { m: 'door1', trim: '#ffffff' }); stoop(-4.9, 0, 1.8, 1, {}); });
-    back(-D, () => { wins([-5, -1.7, 1.7, 5], 1.05, 1.6, 1.45, { n: 2, trim: TOY[4], c: .15 }); });
-    [-hw + .8, -hw + 2.8, -hw + 5, 3.4, 5.2, hw - .8].forEach((x, i) => bush(x, .8, .55, ['#ffffff', '#d9f0c0'][i % 2], .9)); acUnit(hw - 2, -D - 1);
-    return end;
+  const preschool = W => { const hw = W / 2, D = 10, h = 3.1, Q = S.P, YEL = '#e6b93c', TEAL = '#4c8a90', RED = '#b3262b', P = S.P = { ...Q, wallMat: 'siding', wall: YEL, alt: YEL, trim: '#f3ead0', soffit: '#d9cfae', roof: TEAL, gutter: '#f3ead0', foundMat: 'concrete', found: '#aeaaa0', gable: null, gableMat: null }, rw = { trim: RED, c: .15 };
+    body(-hw, hw, -D, 0, h, { boards: false }); gable({ x0: -hw, x1: hw, z0: -D, z1: 0, y: h, rise: 2.7, ov: .7, rake: .5 });
+    const a0 = 1.9, a1 = hw - .3, am = (a0 + a1) / 2, zf = 2, ar = 2.3; body(a0, a1, 0, zf, h, { boards: false, skip: NZ }); gableZ({ x0: a0, x1: a1, z0: -3.4, z1: zf, y: h, rise: ar, ov: .5, rake0: 0, rake1: .45, end0: 0, down: false });
+    const petals = (x, y, r, c, c2) => { for (let i = 0; i < 5; i++) { const t = i * 1.257 + .3, p = x + Math.cos(t) * r * .62, q = y + Math.sin(t) * r * .62, e = r * .5; polyO('trim', Array.from({ length: 6 }, (_, j) => [p + Math.cos(j * 1.047) * e, q + Math.sin(j * 1.047) * e, .05 + i * .004]), c, [p, q, -9]); } polyO('trim', Array.from({ length: 6 }, (_, j) => [x + Math.cos(j * 1.047) * r * .34, y + Math.sin(j * 1.047) * r * .34, .1]), c2, [x, y, -9]); };
+    const fly = (x, y, r, c, c2) => { for (const s of [-1, 1]) { polyO('trim', [[x, y, .05], [x + s * r, y + r * .85, .05], [x + s * r * 1.15, y + r * .3, .05], [x + s * r * .5, y - .02, .05]], c, [x, y, -9]); polyO('trim', [[x, y, .05], [x + s * r * .5, y - .02, .05], [x + s * r * .8, y - r * .55, .05], [x + s * r * .25, y - r * .6, .05]], c2, [x, y, -9]); } box('trim', x - .035, y - r * .5, .05, x + .035, y + r * .5, .1, '#3a2a3a', NZ); };
+    front(zf, () => { win(am, 1, 2.6, 1.5, { n: 3, ...rw }); for (const [x, y, c] of [[a0 + .5, 1.9, '#b57edc'], [a0 + .5, 1, '#f27fb2'], [a1 - .5, 1.9, '#f27fb2'], [a1 - .5, 1, '#b57edc']]) petals(x, y, .3, c, '#fdd835');
+      petals(am, h + .55, .42, '#d6336c', '#fdd835'); fly(am - 1.25, h + .55, .42, '#8e4fc0', '#5b7fe0'); fly(am + 1.25, h + .55, .42, '#e0569a', '#8e4fc0'); fly(am, h + 1.35, .36, '#5b7fe0', '#e0569a'); });
+    // the tower over the front door
+    const tw = 1.55, th = 6.7, tz = .7; body(-tw, tw, -2.6, tz, th, { boards: false }); gable({ x0: -tw, x1: tw, z0: -2.6, z1: tz, y: th, rise: 1, ov: .35, rake: .35, down: false, gut: false }); beam('trim', [tw - .4, th + .9, -.95], [tw - .4, th + 2.7, -.95], .07, '#5a5550');
+    for (const s of [-9, 9]) polyO('trim', [[tw - .4, th + 2.7, -.95], [tw - .4, th + 1.95, -.95], [tw + .4, th + 2.05, -.95], [tw + 1, th + 2.35, -.95]], '#e2472f', [tw, th, -.95 - s]);
+    front(tz, () => { for (const s of [-.6, .6]) panel('door' + (s < 0 ? 0 : 3), s - .6, 0, s + .6, 2.2, .03); for (const x of [-1.38, -.06, 1.2]) box('trim', x, 0, 0, x + .18, 2.38, .12, RED, NZ | SIDES); box('trim', -1.42, 2.2, 0, 1.42, 2.42, .14, RED, NZ);
+      box('trim', -1.5, 2.62, 0, 1.5, 3.4, .1, '#2f63c0', NZ); panel('signs', -1.42, 2.67, 1.42, 3.35, .13, null, sheet.cell(23)); win(0, 4.4, 1.5, 1.4, { n: 2, ...rw }); });
+    right(tw, () => win(1, 4.7, 1, 1, { n: 1, ...rw })); left(-tw, () => win(-1, 4.7, 1, 1, { n: 1, ...rw }));
+    front(0, () => wins([-hw + 1.6, -hw + 4.4], 1.05, 1.7, 1.45, { n: 2, ...rw }));
+    // the lawn sign: a white board in a blue frame, with toy blocks under the name
+    { const x = -hw + 2.4, z = 4.6, y = S.ground(x, z), w = 1.75; for (const s of [-1, 1]) box('trim', x + s * (w - .2) - .1, y - .2, z - .1, x + s * (w - .2) + .1, y + .5, z + .1, '#8a5a34', NY); box('trim', x - w, y + .4, z - .12, x + w, y + 2.55, z + .12, '#2f63c0'); for (const r of [0, Math.PI]) at(x, y, z, r, () => { box('trim', -w + .12, .52, .12, w - .12, 2.43, .15, '#fbf9f2', NZ); panel('signs', -1.5, 1.6, 1.5, 2.35, .18, null, sheet.cell(23)); [-.85, 0, .85].forEach((q, i) => panel('decal', q - .33, .72, q + .33, 1.38, .18, null, atlas.block(k.flipped() ? 2 - i : i))); }); S.sol(x - w, x + w, z - .15, z + .15, 2.5); }
+    right(hw, () => { wins([2.4, 5, 7.6], 1.05, 1.5, 1.45, { n: 2, ...rw }); }); left(-hw, () => { wins([-2.2, -7.6], 1.05, 1.5, 1.45, { n: 2, ...rw }); door(-4.9, { m: 'door1', trim: RED }); stoop(-4.9, 0, 1.8, 1, {}); });
+    back(-D, () => { wins([-5, -1.7, 1.7, 5], 1.05, 1.6, 1.45, { n: 2, ...rw }); });
+    [-hw + .8, -hw + 3, -hw + 5.2].forEach((x, i) => bush(x, .8, .55, ['#ffffff', '#d9f0c0'][i % 2], .9)); [a0 + .9, am, a1 - .9].forEach((x, i) => bush(x, zf + .7, .5, ['#d9f0c0', '#ffffff'][i % 2], .9)); acUnit(hw - 2, -D - 1);
+    const end = stoop(0, tz, 3, 1.3, {}); S.P = Q; return end;
   };
   // The play yard: picket fence, sandbox, swings, slide, and a playhouse. Corners in the frame it is called in.
   const playYard = (x0, x1, z0, z1, gateZ) => {
@@ -171,35 +177,30 @@ export const makePlaces = (k, p, atlas, sheet, figure) => {
     [-hw + .8, -hw + 2.4, hw - 2.4, hw - .8].forEach(x => bush(x, 3.3, .6));
     return end;
   };
-  // Window with a half-round top, for the church. x is its center, y its sill.
-  const archTop = (x, yt, r, tc, c = .13) => { const N = 7, arc = (rad, z) => Array.from({ length: N + 1 }, (_, i) => { const a = Math.PI * i / N; return [x + Math.cos(a) * rad, yt + Math.sin(a) * rad, z]; }), O = arc(r + c, .1), W0 = arc(r + c, 0);
-    poly('trim', O, tc); poly('trim', arc(r, .12), '#4f86bd'); box('trim', x - .03, yt, .1, x + .03, yt + r, .145, tc, NZ | NY); box('trim', x - r, yt - .03, .1, x + r, yt + .04, .16, tc, NZ);
-    for (let i = 0; i < N; i++) polyO('trim', [W0[i], W0[i + 1], O[i + 1], O[i]], tc, [x, yt, .05]); };
-  const arched = (x, y, w, h, tc = '#ffffff') => { const c = .13, x0 = x - w / 2, x1 = x + w / 2, yt = y + h;
-    panel('window' + S.win, x0, y, x1, yt, .03); box('trim', x0 - c, y, 0, x0, yt, .1, tc, NZ | SIDES); box('trim', x1, y, 0, x1 + c, yt, .1, tc, NZ | SIDES); box('trim', x0 - c - .05, y - .12, 0, x1 + c + .05, y, .18, tc, NZ); archTop(x, yt, w / 2, tc); };
-  // Church: an original white clapboard meeting house with a square tower, louvered belfry, and a plain spire. Nave front at z = 0.
-  const church = () => { const Q = S.P, P = S.P = { ...Q, wallMat: 'siding', wall: '#f7f5ee', trim: '#ffffff', soffit: '#d9d9d4', roof: '#4b4b50', gutter: '#ffffff', foundMat: 'concrete', found: '#aeaaa0', gable: null, gableMat: null };
-    const hw = 5, D = 16, h = 5.2, tw = 1.7, tz = 2, tb = -1.4, th = 10.6, bw = 1.35, zc = (tz + tb) / 2, by = th + .25, bh = 2.5;
-    body(-hw, hw, -D, 0, h, { frieze: true }); const g = gableZ({ x0: -hw, x1: hw, z0: -D, z1: 0, y: h, rise: 4.3, ov: .45, rake: .45 });
-    body(-tw, tw, tb, tz, th, { frieze: true }); ring(-tw, tw, tb, tz, 5.9, 6.1, .05, P.trim); ring(-tw, tw, tb, tz, th, by, .22, P.trim);
-    box('siding', -bw, by, zc - bw, bw, by + bh, zc + bw, P.wall, SIDES); ring(-bw, bw, zc - bw, zc + bw, by + bh - .2, by + bh + .1, .18, P.trim);
-    for (const [x, z] of [[-bw, zc - bw], [bw, zc - bw], [-bw, zc + bw], [bw, zc + bw]]) box('trim', x - .1, by, z - .1, x + .1, by + bh - .2, z + .1, P.trim, SIDES);
-    const louver = () => { box('trim', -.62, by + .4, 0, .62, by + 2.05, .05, P.trim, NZ); panel('decal', -.5, by + .52, .5, by + 1.93, .075, null, atlas.vent); };
-    front(zc + bw, louver); back(zc - bw, louver); right(bw, louver, zc); left(-bw, louver, zc);
-    spire(-bw, bw, zc - bw, zc + bw, by + bh + .1, 6.2, .2, P.roof); beam('trim', [0, by + bh + 6.1, zc], [0, by + bh + 7, zc], .07, '#3a3632'); blob('trim', 0, by + bh + 7.05, zc, .16, .16, .16, '#d7b23c', 5, 4);
-    front(tz, () => { for (const s of [-1, 1]) panel('door' + (s < 0 ? 0 : 0), s < 0 ? -.82 : 0, 0, s < 0 ? 0 : .82, 2.4, .03); for (const x of [-.98, .82]) box('trim', x, 0, 0, x + .16, 2.4, .11, P.trim, NZ | SIDES); box('trim', -.03, 0, .03, .03, 2.4, .06, P.trim, NZ);
-      archTop(0, 2.4, .82, P.trim, .16); lamp(-1.3, 1.75); lamp(1.3, 1.75); box('concrete', -1, -.06, 0, 1, 0, .2, '#b9b4aa', NZ | NY);
-      const disc = (r, z) => Array.from({ length: 10 }, (_, i) => [Math.cos(i * Math.PI / 5) * r, 7.6 + Math.sin(i * Math.PI / 5) * r, z]); poly('trim', disc(.72, .05), P.trim); poly('trim', disc(.54, .07), '#4f86bd'); box('trim', -.03, 7.06, .055, .03, 8.14, .095, P.trim, NZ); box('trim', -.54, 7.57, .055, .54, 7.63, .11, P.trim, NZ);
-      const d2 = disc(.72, 0), d1 = disc(.72, .05); for (let i = 0; i < 10; i++) polyO('trim', [d2[i], d2[(i + 1) % 10], d1[(i + 1) % 10], d1[i]], P.trim, [0, 7.6, .02]); arched(0, 3.9, .8, 1.5); });
-    right(tw, () => arched(0, 3.9, .7, 1.5), zc + .5); left(-tw, () => arched(0, 3.9, .7, 1.5), zc + .5);
-    front(0, () => { arched(-3.4, 1.3, .95, 2.4); arched(3.4, 1.3, .95, 2.4); });
-    right(hw, () => [2.3, 5.7, 9.1, 12.5].forEach(x => arched(x, 1.3, 1, 2.6))); left(-hw, () => [-2.3, -5.7, -9.1, -12.5].forEach(x => arched(x, 1.3, 1, 2.6)));
-    back(-D, () => { door(2.6, { trim: P.trim }); stoop(2.6, 0, 1.8, 1, {}); vent(0, h + 2.2, .6, .7); });
+  // Pointed church window in amber, green, and orange glass with a pale stone surround. x is its center, y its sill, h the height up to where the curve starts.
+  const lancet = (x, y, w, h, STN = '#d8ccb2', dark) => { const r = w / 2, shape = (e, z) => { const R = r + e, arc = Array.from({ length: 5 }, (_, i) => { const t = i / 4 * Math.PI / 3; return [R - 2 * R * (1 - Math.cos(t)), 2 * R * Math.sin(t)]; }); return [[x - R, y - e, z], [x + R, y - e, z], ...arc.map(q => [x + q[0], y + h + q[1], z]), ...arc.slice(0, 4).reverse().map(q => [x - q[0], y + h + q[1], z])]; }, ref = [x, y + h / 2, -9];
+    poly('trim', shape(.2, .06), STN); poly('trim', shape(0, .1), dark || '#e9bf4c'); box('concrete', x - r - .3, y - .34, 0, x + r + .3, y - .14, .24, STN, NZ); if (dark) { for (let i = 0; i < 5; i++) box('trim', x - r, y + .15 + i * h / 5, .1, x + r, y + .25 + i * h / 5, .18, '#8d8474', NZ); return; }
+    const n = Math.max(2, Math.round(h / .62)), C = ['#7fb08a', '#e08a3a', '#f3dc8a', '#5fa39a', '#d9a23a']; for (let i = 0; i < n; i++) { const cy = y + h * (i + .5) / n, b = h / n / 2; for (const s of [-1, 1]) polyO('trim', [[x + s * r * .96, cy - b * .9, .13], [x + s * r * .96, cy + b * .9, .13], [x + s * .06, cy, .13]], C[(i * 2 + (s > 0 ? 1 : 0)) % 5], ref); }
+    polyO('trim', [[x - r * .5, y + h + .05, .13], [x + r * .5, y + h + .05, .13], [x, y + h + r * 1.4, .13]], C[1], ref); box('trim', x - .03, y, .1, x + .03, y + h + r * 1.6, .17, '#5a4630', NZ | NY); box('trim', x - r, y + h - .03, .1, x + r, y + h + .03, .17, '#5a4630', NZ); };
+  // Church: tan stone with a steep dark roof, pointed amber windows between buttresses, and a square bell tower with a spire and a cross. Nave front at z = 0.
+  const church = () => { const Q = S.P, ST0 = '#c9ba98', LT = '#ddd1b6', DK = '#ab9b7a', P = S.P = { ...Q, wallMat: 'stucco', wall: ST0, trim: LT, soffit: '#8d8068', roof: '#4a4048', gutter: '#6b5a48', foundMat: 'concrete', found: '#a39a86', gable: null, gableMat: null };
+    const hw = 5, D = 16, h = 4.9, tw = 1.9, tz = 2, tb = -1.8, th = 10.8, zc = (tz + tb) / 2;
+    const stones = (x0, x1, y0, y1, n, s) => { for (let i = 0; i < n; i++) { const u = Math.abs(Math.sin((i + 1) * 12.99 * s) * 43758.5) % 1, v = Math.abs(Math.sin((i + 1) * 78.23 * s) * 12543.1) % 1, w = .45 + u * .4, x = x0 + u * (x1 - x0 - w), y = y0 + v * (y1 - y0 - .3); box('trim', x, y, 0, x + w, y + .3, .03, i % 2 ? DK : LT, NZ | SIDES | PX | NX); } };
+    body(-hw, hw, -D, 0, h); ring(-hw, hw, -D, 0, -.02, .7, .1, DK); gableZ({ x0: -hw, x1: hw, z0: -D, z1: 0, y: h, rise: 6, ov: .4, rake: .35 });
+    body(-tw, tw, tb, tz, th); ring(-tw, tw, tb, tz, -.02, .7, .1, DK); ring(-tw, tw, tb, tz, 6.5, 6.75, .1, LT); ring(-tw, tw, tb, tz, th - .1, th + .25, .2, LT);
+    for (const sx of [-1, 1]) for (const [z, y] of [[tz, 9.4], [tb, 9.4]]) { const x = sx * tw, dz = z === tz ? 1 : -1; if (dz > 0) { box('stucco', x - .3, -.4, z - .3, x + .3, y, z + .3, DK, NY); box('trim', x - .36, y, z - .36, x + .36, y + .16, z + .36, LT); } spire(x - .22, x + .22, z - .22, z + .22, th + 1, 1.1, .06, P.roof); box('stucco', x - .22, th + .25, z - .22, x + .22, th + 1, z + .22, ST0, SIDES); }
+    spire(-tw + .15, tw - .15, tb + .15, tz - .15, th + .4, 6.6, .02, P.roof); { const y = th + 6.9, z = zc; beam('trim', [0, y - .2, z], [0, y + 1.5, z], .13, '#d7b23c', .13); box('trim', -.45, y + .85, z - .065, .45, y + 1, z + .065, '#d7b23c'); }
+    front(tz, () => { lancet(0, 7.4, 1.3, 1.6, LT, '#3a332c'); lancet(0, 4.2, 1.1, 1.1, LT); stones(-1.4, 1.4, 1, 10.4, 12, 1);
+      const w = 1.1, y = 2.3, arc = (R, z) => { const a = Array.from({ length: 5 }, (_, i) => { const t = i / 4 * Math.PI / 3; return [R - 2 * R * (1 - Math.cos(t)), 1.5 * R * Math.sin(t)]; }); return [[-R, 0, z], [R, 0, z], ...a.map(q => [q[0], y + q[1], z]), ...a.slice(0, 4).reverse().map(q => [-q[0], y + q[1], z])]; }; poly('trim', arc(w + .32, .06), LT); poly('wood', arc(w, .1), '#7a4a2c'); box('trim', -.03, 0, .1, .03, y + w * 1.25, .15, '#3a2416', NZ | NY); for (const s of [-1, 1]) { for (const q of [.6, 1.9]) box('trim', Math.min(s * .15, s * 1.02), q, .1, Math.max(s * .15, s * 1.02), q + .1, .14, '#2b2b2f', NZ); box('trim', s * .17 - .05, 1.1, .1, s * .17 + .05, 1.35, .2, '#d7b23c', NZ); } lamp(-1.62, 1.75); lamp(1.62, 1.75); });
+    for (const f of [right, left]) f(f === right ? tw : -tw, () => { lancet(0, 7.4, 1.3, 1.6, LT, '#3a332c'); }, zc); back(tb, () => lancet(0, 8.6, 1.1, .9, LT, '#3a332c'), 0);
+    front(0, () => { for (const s of [-1, 1]) lancet(s * 3.45, 1.3, 1.1, 2.2, LT); stones(-4.7, -2.3, .9, 4.6, 5, 2); stones(2.4, 4.7, .9, 4.6, 5, 3); });
+    const zs = [2.2, 5.6, 9, 12.4], bz = [.3, 3.9, 7.3, 10.7, 14.1, 15.7]; for (const s of [-1, 1]) { (s > 0 ? right : left)(s * hw, () => { zs.forEach(z => lancet(s * z, 1.3, 1.2, 1.9, LT)); stones(s > 0 ? .5 : -15.5, s > 0 ? 15.5 : -.5, .9, 4.4, 14, 4 + s); });
+      for (const z of bz) { const a = Math.min(s * hw, s * (hw + .6)), b = Math.max(s * hw, s * (hw + .6)); box('stucco', a, -.5, -z - .25, b, 2.9, -z + .25, DK, NY | PY); polyO('trim', [[s * hw, 3.7, -z - .25], [s * hw, 3.7, -z + .25], [s * (hw + .6), 2.9, -z + .25], [s * (hw + .6), 2.9, -z - .25]], LT, [0, 0, -z]); for (const q of [-.25, .25]) polyO('trim', [[s * hw, 2.9, -z + q], [s * hw, 3.7, -z + q], [s * (hw + .6), 2.9, -z + q]], DK, [s * hw, 3, -z]); } S.sol(Math.min(s * hw, s * (hw + .6)), Math.max(s * hw, s * (hw + .6)), -D, 0, 2.9); }
+    back(-D, () => { door(2.6, { trim: LT }); stoop(2.6, 0, 1.8, 1, {}); lancet(-1, 2, 1.9, 2.8, LT); });
     const end = stoop(0, tz, 3.4, 1.4, { rails: true });
-    chimney(hw - 1.6, hw - .9, -D + 1.2, -D + 1.9, h + 1, h + 3.4);
-    [-4.4, -2.6, 2.6, 4.4].forEach((x, i) => bush(x, .75, .6, ['#ffffff', '#d9f0c0'][i % 2])); [-3, -6.4, -9.8, -13.2].forEach(z => { bush(hw + .7, z - .9, .55); bush(-hw - .7, z - .9, .55); });
-    { const x = -7.4, z = 7, y = S.ground(x, z); for (const s of [-1, 1]) { box('trim', x + s * 1.35 - .09, y - .2, z - .09, x + s * 1.35 + .09, y + 1.95, z + .09, P.trim, NY); blob('trim', x + s * 1.35, y + 2.02, z, .13, .13, .13, P.trim, 5, s + 2); }
-      box('trim', x - 1.3, y + .95, z - .05, x + 1.3, y + 1.75, z + .05, '#22252b'); at(x, y, z, 0, () => panel('signs', -1.2, 1.05, 1.2, 1.65, .055, null, sheet.cell(22))); at(x, y, z, Math.PI, () => panel('signs', -1.2, 1.05, 1.2, 1.65, .055, null, sheet.cell(22))); S.sol(x - 1.45, x + 1.45, z - .1, z + .1, 2); }
+    [-4.4, -2.9, 2.9, 4.4].forEach((x, i) => bush(x, .85, .55, ['#ffffff', '#d9f0c0'][i % 2]));
+    { const x = -7.4, z = 7, y = S.ground(x, z); for (const s of [-1, 1]) { box('stucco', x + s * 1.5 - .2, y - .2, z - .2, x + s * 1.5 + .2, y + 1.95, z + .2, ST0, NY); box('trim', x + s * 1.5 - .26, y + 1.95, z - .26, x + s * 1.5 + .26, y + 2.1, z + .26, LT); }
+      box('trim', x - 1.3, y + .95, z - .05, x + 1.3, y + 1.75, z + .05, '#22252b'); at(x, y, z, 0, () => panel('signs', -1.2, 1.05, 1.2, 1.65, .055, null, sheet.cell(22))); at(x, y, z, Math.PI, () => panel('signs', -1.2, 1.05, 1.2, 1.65, .055, null, sheet.cell(22))); S.sol(x - 1.7, x + 1.7, z - .2, z + .2, 2); }
     S.P = Q; return end; };
   return { shop, preschool, playYard, hall, church };
 };

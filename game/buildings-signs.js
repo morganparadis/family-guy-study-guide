@@ -83,5 +83,6 @@ export const makeTags = (ctx, group) => {
   // far away the tag grows a little so it stays readable; inside 34 m it fades, inside 16 m it is gone
   const update = s => { for (const t of tags) { const d = Math.hypot(t.x - s.x, t.z - s.z), a = Math.max(0, Math.min(1, (d - 16) / 18)), far = d > 190, k = 1 + Math.max(0, Math.min(1.5, (d - 40) / 40));
     t.sp.visible = a > .02 && !far; if (t.sp.visible) { t.sp.material.opacity = a; t.sp.scale.set(t.w * k, t.h * k, 1); } } };
-  return { add, update, tags };
+  const lift = (slug, y) => { const t = tags.find(t => t.slug === slug); if (t) t.sp.position.y = y; };
+  return { add, lift, update, tags };
 };
