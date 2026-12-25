@@ -12,6 +12,7 @@ const CSS = `.hud .hs-offer{display:block;padding:calc(var(--u)*.5) calc(var(--u
 @media (orientation:portrait) and (max-width:700px){.hud:has(.hs-offer:not([hidden])) .goals{visibility:hidden}}
 .mis-panel .hs-take{display:block;width:100%;margin-top:calc(var(--u)*.45);min-height:44px;padding:calc(var(--u)*.3) calc(var(--u)*.6);font-size:max(15px,calc(var(--u)*1.3));line-height:1.1}.mis-panel .hs-take[hidden]{display:none}
 .mis-panel.docked .hs-take{flex:none;width:auto;margin:0}.mis-panel.docked:has(.hs-take) .mis-pips{display:none}.mis-panel.docked:has(.hs-take) .mis-meter{height:max(24px,calc(var(--u)*1.7))}
+body:has(.drive.touch:not(.off)) .hud:has(.hs-take:not([hidden]),.hs-offer:not([hidden])){z-index:7}
 .mis-panel:has(.hs-take) .mis-clock{display:none}.mis-panel:has(.hs-take) .mis-pips{flex-wrap:nowrap;gap:calc(var(--u)*.12)}`;
 
 export const buildHotseat = ctx => {
