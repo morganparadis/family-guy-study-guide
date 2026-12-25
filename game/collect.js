@@ -17,7 +17,7 @@ export const buildCollect = ctx => {
   const ground = (x, z) => { const h = world.heightAt(x, z); return h === h ? h : 0; };   // looked up each time: jumps are added on top of the world's ground
   const say = (t, ms) => hud.message(t, ms);
   const pop = (hz, len = .09) => { // a short blip when you pick something up, only if the car's sound is on
-    try { if (!ctx.car?.fx?.soundOn) return; const A = pop.a ||= ctx.car.audio?.context || new (window.AudioContext || window.webkitAudioContext)() /* the car's own: opening another one can freeze the game for a second */, o = A.createOscillator(), g = A.createGain(); o.type = 'square'; o.frequency.value = hz; g.gain.value = .022; g.gain.setTargetAtTime(0, A.currentTime + len, .03); o.connect(g).connect(A.destination); o.start(); o.stop(A.currentTime + len + .2); } catch { /* no sound */ }
+    try { if (!ctx.car?.fx?.soundOn) return; const A = pop.a ||= ctx.car.audio?.context || new (window.AudioContext || window.webkitAudioContext)() /* the car's own */, o = A.createOscillator(), g = A.createGain(); o.type = 'square'; o.frequency.value = hz; g.gain.value = .022; g.gain.setTargetAtTime(0, A.currentTime + len, .03); o.connect(g).connect(A.destination); o.start(); o.stop(A.currentTime + len + .2); } catch { /* no sound */ }
   };
 
   // ---- where the car can get to ----
