@@ -6006,7 +6006,7 @@ const NOTES_RAW = String.raw`
 14|14|L|Contradictions and retcons|Quagmire could have bought the beer|Quagmire is 61, the same age given in "FOX-y Lady." That makes him old enough to buy alcohol legally under the town's new limit.
 14|14|L|Behind the scenes|Written by Shawn Ries|The script is by Shawn Ries, with Joseph Lee directing. It carries production code DACX13.
 14|14|L|Small facts|The drinking age goes to 50|Mayor West raises the legal drinking age to 50 after one more of Peter's drunken incidents. Counted in dog years, Brian is the only friend old enough to buy beer.
-14|14|L|Small facts|Community service for two|Peter has Brian buy his beer for him. Both are caught breaking the new law and sentenced to community service.
+14|14|L|Small facts|Community service for two|Peter has Brian buy his beer for him. Brian is caught buying it, Peter is caught littering, and both are sentenced to community service.
 14|14|L|Small facts|Do not whistle without a car|Peter whistles for Brian, who arrives wagging his tail and expecting a car ride. Told it is only a question, Brian says never to do that again.
 14|14|L|Behind the scenes|Mayor Jay Leno|Jay Leno guest stars as a mayor who is also named Jay Leno.
 14|14|L|Behind the scenes|Oliver Platt is an impression|The out-of-breath Oliver Platt on the stairs is really comedian Jon Daly.
@@ -6077,7 +6077,7 @@ const NOTES_RAW = String.raw`
 14|19|L|Hidden details|Peter's social media is real|The Twitter handle on Peter's feed belongs to an actual account, though it had been quiet since 2012. His Instagram page was still active.
 14|19|L|Contradictions and retcons|The disappearing book|Brian's book is on the arm of the couch before a commercial break and is gone when the scene picks up again.
 14|19|L|Behind the scenes|Written by Damien Fahey|Julius Wu directed from a script by Damien Fahey, under production code DACX17.
-14|19|L|Small facts|A homecoming prank|Chris is voted homecoming king, and Meg finds out that the popular kids chose him as a joke.
+14|19|L|Small facts|A homecoming prank|Chris is voted homecoming king, and Meg suspects a prank. The truth is that his classmates felt sorry for him.
 14|19|L|Small facts|Losing Cleveland to Jerome|Cleveland starts spending his time with Jerome. Peter and the others are jealous and scheme to win him back.
 14|19|R|People|George W. Bush|Stewie says Chris was elected out of pity, and Brian compares it to the election of this president. Stewie is too tired to argue.
 14|19|L|Behind the scenes|Half of One Direction shows up|Liam Payne and Louis Tomlinson voice themselves in the camping gag. Simon Cowell, who put the band together, is a guest too.
@@ -6148,7 +6148,7 @@ const NOTES_RAW = String.raw`
 15|4|R|TV|American Dad!|Stan had already walked off his own set in the episode "Bar Mitzvah Hustle."
 15|4|R|TV|Batman|Mayor West turns up in his Batman costume, a nod to the actor's 1960s role.
 15|4|R|Movies|Old Yeller|Lois claims that Brian's death was arranged so he would be free to make a new version of this dog movie.
-15|4|R|People|David Spade|The comedian takes over the part of Peter when Peter is let go.
+15|4|R|People|David Spade|The comedian takes over Peter's place in the family when Peter is let go.
 15|4|L|Hidden details|Lois's famous friends|The photos in Lois's dressing room show her hugging past guests such as Gene Simmons, Ryan Reynolds, and Liam Neeson.
 15|4|L|Hidden details|More props in the halls|Among the relics backstage are Gary the No-Trash Cougar, the Petoria flag, the banana suit, Meg's "Megatron" birth certificate, and Stewie's ray gun and "Die Lois" needlework.
 15|4|L|Time travel and other universes|Sister shows went backstage too|The Cleveland Show also presented itself as a production in "Cleveland Live!" American Dad! did so in "Bar Mitzvah Hustle," when Stan storms off over a badly written scene.
@@ -6156,7 +6156,7 @@ const NOTES_RAW = String.raw`
 15|4|L|Hidden details|The writers drew themselves in|The people around the table in the writers' room are cartoons of the show's real writing staff, with one main woman among them.
 15|4|L|Callbacks across seasons|The real reason Brian died|Lois explains away the events of "Life of Brian" by saying that Brian needed time off to make a movie.
 15|4|L|Callbacks across seasons|The nickels hit familiar scenes|Some shots of Peter being hit with a bag of nickels look like outtakes from "Save the Clam," "Peter Problems," and "Long John Peter."
-15|4|L|Contradictions and retcons|James Woods works with David Spade|In "Back to the Woods," James Woods swore he would never work with David Spade. Here he hosts the episode in which Spade is the new Peter.
+15|4|L|Contradictions and retcons|James Woods works with David Spade|In "Back to the Woods," James Woods swore he would never work with David Spade. Here he hosts the episode in which Spade takes Peter's place.
 15|4|L|Behind the scenes|Written by Andrew Goldberg|Joe Vaux directed from a script by Andrew Goldberg, under production code DACX20. The DACX prefix belongs to the production run that mostly aired in season 14.
 15|4|R|TV|8 Simple Rules|Peter's replacement by David Spade echoes this sitcom, which Spade joined after its father character left the series.
 15|4|L|Small facts|Peter pitches his own show|After he is replaced on the series, Peter goes to Fox with an idea for a show of his own.
@@ -11387,7 +11387,7 @@ const NOTES_RAW = String.raw`
 13|14|R|Places|Niagara Falls Aero Car|Joe tricks Peter into opening the door of the aerial tram so he can jump, and the struggle sends the guys into the water.
 13|14|L|Places and things|The pudding billboard|The whole adventure begins at the Clam, where the guys argue about whether a new billboard advertising pudding contains the real thing.
 13|14|L|Small facts|Joe saves all three|After the others fall into the river, Joe races along the shore in his wheelchair and dangles his legs so they can climb to safety.
-13|14|L|Hidden details|Mourners who should be missing|Quagmire and Cleveland attend Peter's imagined funeral, even though both went into the falls along with him.
+13|14|L|Hidden details|Mourners who should be missing|Quagmire and Cleveland attend Peter's imagined funeral, even though both went into the river along with him.
 13|14|L|Hidden details|An enclosed aero car|The episode draws the Niagara aero car as a closed gondola, but the real attraction is open-air and not wheelchair accessible.
 13|14|L|Contradictions and retcons|Quagmire's first touch|Quagmire says grabbing Joe's legs is the first time he has touched him, although "Halloween on Spooner Street" showed otherwise.
 13|14|L|Callbacks across seasons|Donna's aunt|Cleveland mentions a visit from Donna's aunt. The only aunt seen on "The Cleveland Show" was Auntie Momma, really Donna's uncle in disguise.
@@ -12398,12 +12398,12 @@ const NOTES_RAW = String.raw`
 12|5|L|Small facts|Smuggled home as sex dolls|Replacing the passports would be slow and costly, so the Griffins hide on a cargo ship and pretend to be sex dolls.
 12|5|L|Small facts|A scooter ride wakes Peter up|Peter would rather sit in the hotel room than see Italy, until he looks out the window and sees Lois leaving on a local man's scooter.
 12|5|L|Small facts|Cheap flights start it all|A price war among airlines gives Lois the idea for the family's trip to Europe.
-13|4|L|Small facts|How Brian loses his teeth|Peter finds an old rope toy and pulls so hard to get it away from Brian that the dog's teeth come out.
+13|4|L|Small facts|How Brian loses his teeth|Peter finds an old rope toy and will do anything to get it away from Brian. He ties it to his car and drives off, and the dog's teeth come out.
 13|4|L|Small facts|Quagmire pays for Brian's smile|Lois will not cover a dentist for Brian. Quagmire takes pity on him at the bar and lets him use his own dental account.
 13|4|L|Small facts|Brian is hired by mistake|Brian's dazzling new teeth cause a stranger to take him for a real estate agent, and the actual agent then offers him a job.
 13|4|L|Small facts|The rival pilot trick|Brian closes the sale of an awful condo by telling Quagmire that a pilot he hates wants to buy it.
 13|4|L|Small facts|Brian's fake friendship speech|Cornered in a motel, Brian says that Quagmire might be his only friend. He is just stalling until the 72-hour cancellation window shuts.
-13|4|L|Small facts|Quagmire takes the teeth back|The condo swindle ends with Quagmire punching out the bright new teeth that he had helped Brian get.
+13|4|L|Small facts|Quagmire takes the teeth back|The condo swindle ends with Quagmire knocking out the bright new teeth that he had helped Brian get.
 13|4|L|Small facts|Peter's nosebleed escape|When Meg begins describing her day, Peter gives himself a nosebleed on purpose to get out of listening.
 14|11|L|Small facts|Peter's finds belong to others|Peter's treasure hunt with a metal detector goes wrong because he keeps taking things that people already own.
 14|11|L|Small facts|Auditions at the mall|The Griffins are at the mall to return Peter's metal detector when they come across tryouts for a peanut butter ad.
@@ -13057,7 +13057,7 @@ const NOTES_RAW = String.raw`
 6|9|L|Small facts|Scooter takes off his hat|Peter sneaks home posing as Scooter, a friend of Chris's. James Woods tricks him into removing his hat, and the act is over.
 6|9|L|Small facts|A college dog on a leash|James Woods declares Brian an outside dog and ties him up in the yard. Brian protests by bringing up his time at Brown.
 6|9|L|Small facts|A crate without air holes|James Woods has a fair complaint about his time in the government warehouse. Nobody had put any air holes in his crate.
-6|9|L|Callbacks across seasons|Woods swears off David Spade|James Woods vows never to work with David Spade. In season 15 he hosts "Inside Family Guy," the episode where Spade is hired as the new Peter.
+6|9|L|Callbacks across seasons|Woods swears off David Spade|James Woods vows never to work with David Spade. In season 15 he hosts "Inside Family Guy," the episode where Spade is hired to take Peter's place.
 9|13|L|Callbacks across seasons|Meg's cooking is forgotten|The family likes the food Meg makes during the swap. By "The Simpsons Guy," in season 13, cooking is on the list of things she cannot do.
 9|13|L|Callbacks across seasons|Cigarettes to the face|Peter shoves cigarettes into someone's face here. He does it again to Brenda at the intervention in "Screams of Silence: The Story of Brenda Q."
 9|13|L|Callbacks across seasons|Chris's first term as head of the house|This is the first of two times that Chris takes charge of the family. The second is in season 13.

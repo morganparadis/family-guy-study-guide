@@ -792,7 +792,7 @@ const GAGS_RAW = String.raw`
 4x29|Peter does Spider-Man to the wrong hero's theme song
 5x1|Robin arrives to help four girls whose car is teetering over a ravine
 7x10|Commissioner Gordon signals Batman with some bathroom news
-13x12|Stewie works the 1989 Batman into his run of impressions
+13x12|Joe works the 1989 Batman into his run of impressions
 15x4|Mayor West finally suits up as Batman
 17x20|The end credits add a bit of Batman music to honor Adam West
 19x7|Peter thinks that the next mayor should be another old Batman
@@ -2903,7 +2903,7 @@ const GAGS_RAW = String.raw`
 2x14|Peter, as the cool teen Lando, goes with Connie and then says that he wanted to take Meg
 5x8|Meg has no date for the junior prom, so Brian takes her
 13x13|Meg tries to pay for prom with Beanie Babies
-14x19|Chris is voted homecoming king as a cruel joke
+14x19|Chris is voted homecoming king out of pity
 15x5|Chris brings Taylor Swift
 17x15|Quagmire is a chaperone and meets a daughter he did not know about
 19x6|Meg has no date, and then there is Bruce

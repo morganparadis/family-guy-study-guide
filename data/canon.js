@@ -365,7 +365,7 @@ Has Stewie had a nightmare before?|He has a bad dream about being taken by Santa
 Does Peter like Canada?|He cannot stand the place.|1x6|He says that he has always hoped to visit.|11x17||He came around in time to get lost there for two months.|changed|peter
 Does Connie D'Amico wear makeup?|She says that she never uses it.|7x13|She is powdering her face.|9x13||She does. She was fibbing the first time.|mistake|connie-damico
 Does Brian sweat?|He says that he has no sweat glands.|1x5|He drips with sweat in a blackout.|5x3|He sweats at boot camp in the very next episode @ 5x4|He sweats when it helps the joke.|mistake|brian
-Would James Woods work with David Spade?|He swears that he never will.|6x9|He hosts an episode that has Spade playing Peter.|15x4||A job is a job.|joke|james-woods,peter
+Would James Woods work with David Spade?|He swears that he never will.|6x9|He hosts an episode that has Spade filling in for Peter.|15x4||A job is a job.|joke|james-woods,peter
 Can Meg cook?|She takes over the house, and the family loves her food.|9x13|A list of skills is tested, and cooking is crossed off with all the others.|13x1||She could cook in season 9. The test in Springfield was not fair to her.|mistake|meg
 Is Meg too young to get married?|Peter rushes her to the altar as fast as he can.|6x7|She is 18, and he thinks that it is far too young.|19x6||He changed his mind, and he did not mention the first time.|changed|peter,meg
 Does Lois like The Godfather?|She names it as a movie that she loves.|4x27|She says that she stays away from mob movies.|19x5||Living with Peter's version of it could put anybody off.|mistake|lois

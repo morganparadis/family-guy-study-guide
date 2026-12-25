@@ -465,7 +465,7 @@ const ARCS = [
       { ep: '8x11', kind: 'payoff', name: 'A sack of soda cans', say: 'Meg is home from prison, and the whole clique goes down.' },
       { ep: '12x4', kind: 'turn', name: 'Mike Pulaski', say: 'Meg annoys the school psycho and gets a date and time.' },
       { ep: '13x15', kind: 'callback', name: 'Neil finally gets a date', say: 'He leaves halfway because he feels bad about using Chris.' },
-      { ep: '14x19', kind: 'turn', name: 'Homecoming king', say: 'Chris wins, and Meg finds out why.' },
+      { ep: '14x19', kind: 'turn', name: 'Homecoming king', say: 'Chris wins, and the reason is not a kind one.' },
       { ep: '15x18', kind: 'payoff', name: 'Principal Peter', say: 'Meg borrows his power and goes through her enemies in order.' },
       { ep: '18x10', kind: 'payoff', name: 'Connie "dies"', say: 'Lois gets her expelled, so Connie fakes a murder with a pig in a wig.' },
       { ep: '18x20', kind: 'turn', name: 'Shepherd on the couch', say: 'He is fired over the loudspeaker and moves in with the student he insulted.', pic: 'YOvHmUX74zwySM4GSh' },
