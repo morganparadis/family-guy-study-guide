@@ -237,14 +237,15 @@ ${done ? `<p class="note" role="status"><b>${d.picked === q.answer ? 'Right!' : 
   const aside = async job => { hidden = true; root.hidden = true; shut(false); let r; try { r = await job(); } finally { if (stack.length) { hidden = false; root.hidden = false; shut(true); hud.setPaused(true, true); draw(); if (!raf) { lastT = performance.now(); raf = requestAnimationFrame(tick); } } } return r; };
   const ask = ({ question, title }) => new Promise(done => { const t0 = performance.now(); open('ask', { question, title, done: picked => done({ right: picked === question.answer, picked, time: (performance.now() - t0) / 1000 }) }); });
 
+  // starting one thing ends whatever else is going on. Only one of them can be running, so the order does not matter
+  const stopAll = () => { ctx.collect?.quitDaily?.(); for (const k of ['friends', 'chases', 'races', 'boats', 'extras', 'missions']) ctx[k]?.quit?.(); };
   const acts = {
     back, open: v => open(v),
-    go: v => { if (v === 'title') return open('title'); close(); if (v === 'daily' || v === 'shift' || v === 'feud') ctx.boats?.quit?.();
-      if (v === 'daily' || v === 'shift' || v === 'feud') ctx.chases?.quit?.(); if (v === 'daily') ctx.collect?.startDaily?.(); else if (v === 'quit-daily') ctx.collect?.quitDaily?.(); else if (v === 'quit-mission') ctx.races?.quit?.() || ctx.boats?.quit?.() || ctx.extras?.quit?.() || ctx.missions?.quit?.(); else if (v === 'shift' || v === 'feud') { ctx.collect?.quitDaily?.(); ctx.races?.quit?.(); if (ctx.extras?.active !== v) ctx.extras?.quit?.(); ctx.extras?.[v === 'shift' ? 'startShift' : 'startFeud']?.(); } },
-    race: v => { close(); try { ctx.collect?.quitDaily?.(); ctx.friends?.quit?.() || ctx.chases?.quit?.() || ctx.extras?.quit?.(); ctx.missions?.quit?.(); ctx.races.go(v); } catch (e) { console.warn('race did not start', e); } },
+    go: v => { if (v === 'title') return open('title'); close(); if (v === 'daily') { stopAll(); ctx.collect?.startDaily?.(); } else if (v === 'quit-daily') ctx.collect?.quitDaily?.(); else if (v === 'quit-mission') ctx.friends?.quit?.() || ctx.chases?.quit?.() || ctx.races?.quit?.(true) || ctx.boats?.quit?.() || ctx.extras?.quit?.() || ctx.missions?.quit?.(); else if (v === 'shift' || v === 'feud') { if (ctx.extras?.active !== v) stopAll(); ctx.extras?.[v === 'shift' ? 'startShift' : 'startFeud']?.(); } },
+    race: v => { close(); try { stopAll(); ctx.races.go(v); } catch (e) { console.warn('race did not start', e); } },
     boats: v => { close(); if (v === 'land') ctx.boats?.quit?.(); else if (v === 'stop') ctx.boats?.stop?.(); else map.go('harbor'); },
-    chase: v => { close(); try { ctx.collect?.quitDaily?.(); ctx.extras?.quit?.(); if (play.busy === 'mission') ctx.missions?.quit?.(); ctx.chases?.start?.(v); } catch (e) { console.warn('chase did not start', e); } },
-    mission: v => { close(); try { ctx.races?.quit?.(); ctx.boats?.quit?.(); ctx.collect?.quitDaily?.(); ctx.chases?.quit?.(); ctx.extras?.quit?.(); ctx.missions?.start?.(v); } catch (e) { console.warn('mission did not start', e); } },
+    chase: v => { close(); try { stopAll(); ctx.chases?.start?.(v); } catch (e) { console.warn('chase did not start', e); } },
+    mission: v => { close(); try { stopAll(); ctx.missions?.start?.(v); } catch (e) { console.warn('mission did not start', e); } },
     tape: (v, el) => { if (el.hasAttribute('data-swap')) { stack[stack.length - 1].data = { id: v }; draw(el.dataset.k); } else open('tape', { id: v }); },
     retry: async v => { const r = await aside(() => ctx.collect.retry(v)); if (r?.right && stack.length) open('tape', { id: v }); },
     video: (v, el) => { const vid = panel.querySelector('video'); vid.paused ? vid.play().catch(() => {}) : vid.pause(); },

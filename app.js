@@ -139,7 +139,7 @@ const build = () => {
   const left = store.only === 'left', mine = facts.filter(x => (!left || !PLAY.got(x)) && (!store.range || x.seasons.some(ok)) && (left || lv === 5 || !all || openEnded(x))), at = l => fresh(mine.filter(x => x.level === l && !WHICH_EP.test(x.q)));
   const refQ = fresh(refs.filter(r => ok(r.s) && r.how !== 'title' && !related(r.target, r.ep.title))).map(makers.target);
   const used = new Set(), out = [], add = q => { if (out.length < n && !used.has(q.a) && !used.has(q.q) && (q.typed || q.opts.length === 4)) { used.add(q.a).add(q.q); out.push(q); } }, some = (list, k) => { const to = Math.min(n, out.length + k); for (const q of list) { if (out.length >= to) break; add(q); } };
-  if (left) { some(fresh(mine.filter(x => x.level === lv)).map(x => lv === 5 || x.wrong.length !== 3 || (all && openEnded(x)) ? open({ ...x, k: keyOf(x) }) : all ? factQ(x) : show(x)), n); if (out.length) return out; } // only the ones still to get right, at this level
+  if (left) { some(fresh(mine.filter(x => x.level === lv)).map(x => lv === 5 || x.wrong.length !== 3 || (all && openEnded(x)) ? open({ ...x, k: keyOf(x) }) : all ? factQ(x) : show(x)), n); return out; } // only the ones still to get right, at this level
   if (!store.range && lv < 4 && !all) some(fresh(cast.filter(x => x.name !== x.roles[0])).map(keyed(castQ)), tenth);
   if (lv > 2) { // the one in ten
     const notes = fresh(gags.filter(g => g.at.length > 3).flatMap(g => g.at.filter(x => ok(x.ep.s) && x.note.length > 24 && !VAGUE.test(x.note) && !norm(x.note).includes(norm(x.ep.title))).map(x => ({ g, x }))));
@@ -166,8 +166,10 @@ const drawBoard = mark => {
 const SITE = 'https://familyguystudyguide.com/';
 const brag = z => `I got ${z.right} out of ${z.qs.length} on ${LEVELS[z.key.split('/')[0]]} level Family Guy trivia. Beat that.`;
 const shareRow = (z, text = brag(z), url = SITE, head = 'Share your score') => { const t = encodeURIComponent(text), u = encodeURIComponent(url); return `<div class="share"><h3>${head}</h3><div class="row">${navigator.share ? '<button class="btn go" id="share">Share</button>' : ''}<button class="btn" id="copy">Copy</button><a class="btn" target="_blank" rel="noopener" href="https://x.com/intent/post?text=${t}&url=${u}">X</a><a class="btn" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${u}">Facebook</a><a class="btn" target="_blank" rel="noopener" href="https://www.reddit.com/submit?title=${t}&url=${u}">Reddit</a></div><p id="shared" role="status"></p></div>`; };
-const setKey = () => [store.level, store.len, store.range, ...(store.answers === 'type' && store.level !== '5' ? ['type'] : []), ...(store.only ? ['left'] : [])].join('/');
-const start = () => { store.quiz = { qs: remember(build()), i: 0, pick: null, right: 0, miss: [], key: setKey() }; save(); drawTrivia(); };
+const setKey = (len = store.len) => [store.level, len, store.range, ...(store.answers === 'type' && store.level !== '5' ? ['type'] : []), ...(store.only ? ['left'] : [])].join('/');
+// A quiz with fewer questions than asked for is scored, and kept, by the number it really has.
+let allDone = false; // nothing is left to ask at these settings
+const start = () => { const qs = remember(build()); allDone = !qs.length; store.quiz = allDone ? null : { qs, i: 0, pick: null, right: 0, miss: [], key: setKey(qs.length) }; save(); drawTrivia(); if (allDone) $('all-done').focus({ preventScroll: true }); };
 // ---- a quiz on one episode, made from its cutaways and references ----
 const says = (text, name) => norm(name).split(/[^a-z0-9]+/).some(w => w.length > 2 && !['the', 'and', 'for', 'with', 'from'].includes(w) && norm(text).includes(w));
 const epQuiz = ep => {
@@ -183,15 +185,21 @@ const epQuiz = ep => {
   return shuffle([...asked, ...made.filter(x => !x.which), ...made.filter(x => x.which)].filter((x, i, l) => new Set(x.opts).size === 4 && l.findIndex(y => y.a === x.a) === i).slice(0, 10));
 };
 const canQuiz = ep => ep.cuts.length + ep.refs.length > 4;
-const startEp = code => { const ep = byCode(code); store.quiz = { ep: code, qs: epQuiz(ep), i: 0, pick: null, right: 0, miss: [], key: 'ep/' + code }; save(); if (location.hash === '#trivia') drawTrivia(); else location.hash = 'trivia'; };
+const makeEpQuiz = code => { store.quiz = { ep: code, qs: epQuiz(byCode(code)), i: 0, pick: null, right: 0, miss: [], key: 'ep/' + code }; save(); };
+const startEp = code => { makeEpQuiz(code); if (location.hash === '#trivia') drawTrivia(); else location.hash = 'trivia'; };
 // The shared board takes full rounds only, and leaves out answers the player waved through as right.
 const canPost = z => fgScores.on && !z.posted && [10, 20, 40].includes(z.qs.length) && z.right - (z.waved || 0) > 0;
 const nameIt = nick => { store.nick = nick; const x = store.board.find(x => x.id === store.quiz?.id); if (x) x.name = nick; save(); };
+const leftAt = (lv, range) => { const [lo, hi] = RANGES[range]; return facts.filter(x => x.level === lv && !PLAY.got(x) && (!range || x.seasons.some(s => s >= lo && s <= hi))).length; };
+const doneBox = () => {
+  const lv = +store.level, next = [lv, ...[2, 3, 4, 5].filter(l => l !== lv).sort((a, b) => (a < lv) - (b < lv) || a - b)].map(l => [l, l === lv && store.range ? leftAt(l, '') : l === lv ? 0 : leftAt(l, store.range)]).filter(x => x[1]);
+  return `<div class="card"><h3 id="all-done" tabindex="-1" style="margin:0">You got them all</h3><p>You have answered every ${LEVELS[lv]} question${store.range ? ` from ${RANGE(store.range).replace('S', 's')}` : ''} right, so nothing is left to ask.</p><div class="row">${next.slice(0, 2).map(([l, n], i) => `<button class="btn${i ? '' : ' go'}" data-go="${l}" data-in="${l === lv ? '' : store.range}">${l === lv ? 'All seasons' : LEVELS[l]}: ${n.toLocaleString('en-US')} left</button>`).join('')}<button class="btn${next.length ? '' : ' go'}" data-go="any">Play them again</button></div></div>`;
+};
 const drawTrivia = () => {
   const z = store.quiz, el = $('trivia');
   if (!z) {
-    const best = store.best[setKey()];
-    el.innerHTML = `<h2>Trivia</h2><div class="opts">
+    const best = store.best[setKey()], done = allDone && store.only === 'left' ? doneBox() : '';
+    el.innerHTML = `<h2>Trivia</h2>${done}<div class="opts">
     <label>Difficulty<select id="t-level">${Object.entries(LEVELS).map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></label>
     <label>Questions<select id="t-len"><option>10</option><option>20</option><option>40</option></select></label>
     ${store.level === '5' ? '' : `<label>Answers<select id="t-ans">${Object.entries(ANSWERS).map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></label>`}
@@ -225,10 +233,10 @@ const countIt = () => { const z = store.quiz; z.pick.ok = true; PLAY.mark(z.qs[z
 const advance = () => { const z = store.quiz; z.i++; z.pick = null; if (z.i >= z.qs.length) setTimeout(() => PLAY.win(z.right - (z.waved || 0), 'for that quiz')); if (z.i >= z.qs.length && !z.ep) { const b = store.best[z.key]; z.record = b == null || z.right > b; if (z.record) store.best[z.key] = z.right; const [level, , range, how] = z.key.split('/'); z.id = Date.now(); store.boardLevel = level; store.board.push({ id: z.id, name: store.nick || '', right: z.right, of: z.qs.length, level, range, how, day: new Date().toLocaleDateString('en-US') }); store.board = ['1', ...Object.keys(LEVELS)].flatMap(l => ranked(l)); } save(); drawTrivia(); $('v-trivia').scrollIntoView(); $('t-guess')?.focus({ preventScroll: true }); };
 $('trivia').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.span) { store.boardSpan = b.dataset.span; save(); drawTrivia(); document.querySelector(`[data-span="${b.dataset.span}"]`)?.focus({ preventScroll: true }); } else if (b.dataset.board) { store.boardLevel = b.dataset.board; save(); drawTrivia(); document.querySelector(`[data-board="${b.dataset.board}"]`)?.focus({ preventScroll: true }); } else if (b.id === 'share') navigator.share({ text: brag(store.quiz), url: SITE }).catch(() => {}); else if (b.id === 'copy') navigator.clipboard.writeText(brag(store.quiz) + ' ' + SITE).then(() => { $('shared').textContent = 'Copied. Paste it anywhere.'; }, () => { $('shared').textContent = brag(store.quiz) + ' ' + SITE; }); else if (b.dataset.i) answer(+b.dataset.i); else if (b.id === 'start') start(); else if (b.id === 'next') advance(); else if (b.id === 'skip') guess(''); else if (b.id === 'choices') { const z = store.quiz, q = z.qs[z.i]; q.typed = false; q.opts = shuffle([q.a, ...q.wrong]); save(); drawTrivia(); document.querySelector('#trivia .ans button')?.focus({ preventScroll: true }); } else if (b.id === 'countit') countIt(); else if (b.id === 'setup') { store.quiz = null; save(); drawTrivia(); }
+  if (b.dataset.span) { store.boardSpan = b.dataset.span; save(); drawTrivia(); document.querySelector(`[data-span="${b.dataset.span}"]`)?.focus({ preventScroll: true }); } else if (b.dataset.board) { store.boardLevel = b.dataset.board; save(); drawTrivia(); document.querySelector(`[data-board="${b.dataset.board}"]`)?.focus({ preventScroll: true }); } else if (b.id === 'share') navigator.share({ text: brag(store.quiz), url: SITE }).catch(() => {}); else if (b.id === 'copy') navigator.clipboard.writeText(brag(store.quiz) + ' ' + SITE).then(() => { $('shared').textContent = 'Copied. Paste it anywhere.'; }, () => { $('shared').textContent = brag(store.quiz) + ' ' + SITE; }); else if (b.dataset.i) answer(+b.dataset.i); else if (b.dataset.go) { if (b.dataset.go === 'any') store.only = ''; else { store.level = b.dataset.go; store.range = b.dataset.in; } start(); } else if (b.id === 'start') start(); else if (b.id === 'next') advance(); else if (b.id === 'skip') guess(''); else if (b.id === 'choices') { const z = store.quiz, q = z.qs[z.i]; q.typed = false; q.opts = shuffle([q.a, ...q.wrong]); save(); drawTrivia(); document.querySelector('#trivia .ans button')?.focus({ preventScroll: true }); } else if (b.id === 'countit') countIt(); else if (b.id === 'setup') { store.quiz = null; save(); drawTrivia(); }
 });
 $('trivia').addEventListener('submit', e => { e.preventDefault(); if (e.target.id === 'sign') { nameIt($('nick').value.trim().slice(0, 20)); drawTrivia(); return; } const t = $('t-guess').value.trim(); if (t) guess(t); else $('t-guess').focus(); });
-$('trivia').addEventListener('change', e => { const k = { 't-level': 'level', 't-len': 'len', 't-range': 'range', 't-ans': 'answers', 't-only': 'only' }[e.target.id]; if (k) { store[k] = e.target.value; save(); drawTrivia(); $(e.target.id).focus(); } });
+$('trivia').addEventListener('change', e => { const k = { 't-level': 'level', 't-len': 'len', 't-range': 'range', 't-ans': 'answers', 't-only': 'only' }[e.target.id]; if (k) { store[k] = e.target.value; allDone = false; save(); drawTrivia(); $(e.target.id).focus(); } });
 
 // ---- cutaways, lore, and characters ----
 const plural = (n, w) => `${n.toLocaleString('en-US')} ${w}${n === 1 ? '' : 's'}`;
@@ -493,8 +501,9 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-rest
 // places on the town map, for the episode, character, and storyline pages
 const spotCards = l => `<ul class="tm-spots">${l.map(({ x, say, k }) => `<li><a href="#town/${x.slug}">${drawTown.art(x.slug) || (e => e ? scene(e) : '')([k, x.first, ...(x.facts || []).flatMap(f => f.eps)].map(c => c && byCode(c)).find(e => e && scene(e)))}${esc(x.name)}</a><p>${esc(say)}</p></li>`).join('')}</ul>`;
 const placeChips = codes => { const n = new Map(); for (const k of new Set(codes)) for (const { x } of TOWN.inEp(k)) n.set(x, (n.get(x) || 0) + 1); const l = [...n].sort((a, b) => b[1] - a[1]).slice(0, 10); return l.length ? `<h3 class="toon sub">Places these episodes visit</h3><ul class="tm-chips">${l.map(([x, k]) => `<li><a href="#town/${x.slug}">${esc(x.name)}${k > 1 ? ` <span>${k}</span>` : ''}</a></li>`).join('')}</ul>` : ''; };
-const drawEp = c => {
+const drawEp = (c, sub) => {
   const ep = byCode(c || ''), el = $('v-ep'); if (!ep) { location.replace('#episodes'); return; }
+  if (sub === 'quiz') { if (!canQuiz(ep)) { location.replace(epHref(ep)); return; } makeEpQuiz(epId(ep)); location.replace('#trivia'); return; } // #ep/4x1/quiz starts it. Going back skips this address, so it cannot start over by itself
   const i = eps.indexOf(ep), prev = eps[i - 1], next = eps[i + 1], g = gagsIn.get(ep) || [], notes = x => x.eps.length && x.eps.includes(ep);
   const files = people.flatMap(p => p.facts.filter(notes).map(f => ({ p, f })));
   const pic = scene(ep, 'original_untouched'), used = new Set();
