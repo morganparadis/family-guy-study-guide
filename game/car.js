@@ -84,6 +84,7 @@ export const makeCar = (ctx) => {
   };
 
   const tmp = new THREE.Vector3(), view = { dist: 6.6, height: 2.55, look: 1.15 };
+  const mood = { push: 0, air: 0, dip: 0, dipV: 0, squash: 0, squashV: 0, lean: 1 };          // boost, time in the air, and the bounce of a landing
   const placeCamera = (dt, pose, inp) => {
     const v0 = VIEWS[cam.view], cs = model.cam || 1, v = view; v.dist = v0.dist * cs; v.height = v0.height * (0.6 + 0.4 * cs) + (model.height - 1.52) * 0.35; v.look = v0.look + (model.height - 1.52) * 0.3;
     const still = calm(), k = clamp(p.speed / 36, 0, 1);
@@ -95,7 +96,8 @@ export const makeCar = (ctx) => {
     const stiff = 34 + 30 * k, damp = 2 * Math.sqrt(stiff) * 0.92;
     cam.yawV += (wrap(goal - cam.yaw) * stiff - cam.yawV * damp) * dt; cam.yaw = wrap(cam.yaw + cam.yawV * dt);
     const ease = 1 - Math.exp(-dt * 6);
-    cam.dist += (v.dist + (still ? 0 : 1.5 * k) - cam.dist) * ease; cam.height += (v.height + 0.25 * k - cam.height) * ease;
+    const rush = still ? 0 : clamp((p.speed - 26) / 18, 0, 1), up = still ? 0 : mood.air;
+    cam.dist += (v.dist + (still ? 0 : 1.5 * k + 0.5 * rush + 0.9 * mood.push + 1.3 * up) - cam.dist) * ease; cam.height += (v.height + 0.25 * k - 0.2 * mood.push - 0.75 * up - cam.height) * ease;
     cam.y += (pose.y - cam.y) * (1 - Math.exp(-dt * 9));
     // look into the turn: slide the aim point toward the inside of the corner
     const into = clamp(-p.yawRate * 1.5 - p.steer * 0.5 * Math.min(1, p.speed / 8), -2.6, 2.6);
@@ -110,7 +112,7 @@ export const makeCar = (ctx) => {
     if (room < cam.limit || cam.snap || back !== cam.back) cam.limit = Math.min(room, want); else cam.limit += (Math.min(room, want) - cam.limit) * (1 - Math.exp(-dt * 2.5));
     cam.back = back;
     const d = Math.min(cam.limit, want), squeeze = 1 - d / want;
-    let x = px - fx_ * d, z = pz - fz_ * d, y = cam.y + cam.height + squeeze * 1.5;
+    let x = px - fx_ * d, z = pz - fz_ * d, y = cam.y + cam.height + squeeze * 1.5 - (still ? 0 : mood.dip);
     if (!still && cam.shake > 0.002) { x += (Math.random() - 0.5) * cam.shake; y += (Math.random() - 0.5) * cam.shake; z += (Math.random() - 0.5) * cam.shake; }
     cam.shake *= Math.exp(-dt * 9);
     y = Math.max(y, heightAt(x, z) + 0.75, heightAt((x + px) / 2, (z + pz) / 2) + 0.9);
@@ -120,9 +122,9 @@ export const makeCar = (ctx) => {
     camera.lookAt(tmp);
     // wider at speed, and wide enough on a tall phone screen to see the street
     const el = ctx.el, asp = el && el.clientHeight ? el.clientWidth / el.clientHeight : camera.aspect;
-    let fov = still ? 62 : 58 + 13 * Math.pow(k, 1.4);
+    let fov = still ? 62 : 58 + 13 * Math.pow(k, 1.4) + 3 * rush + 10 * mood.push + 5 * up;
     if (asp < 1.25) fov = Math.min(96, 2 * Math.atan(Math.tan(fov * Math.PI / 360) * Math.min(1.9, 1.25 / asp)) * 180 / Math.PI);
-    cam.fov += (fov - cam.fov) * (cam.snap ? 1 : 1 - Math.exp(-dt * 4));
+    cam.fov += (fov - cam.fov) * (cam.snap ? 1 : 1 - Math.exp(-dt * (mood.push > 0.05 ? 7 : 4)));
     if (Math.abs(camera.fov - cam.fov) > 0.01 || Math.abs(camera.aspect - asp) > 1e-4) { camera.fov = cam.fov; camera.aspect = asp; camera.updateProjectionMatrix(); }
     cam.snap = false;
   };
@@ -134,6 +136,7 @@ export const makeCar = (ctx) => {
     const card = !!(ctx.trivia && ctx.trivia.cardOpen);
     input.block(paused || card || frozen);
     const inp = paused || frozen || card ? NONE : input.read();
+    ctx.feel?.drive(dt, inp === NONE ? null : inp, p);                 // decides whether the boost key does anything, and empties the meter
     if (frozen && !paused) { p.vx = p.vz = 0; p.yawRate = 0; }
     if (!paused) {
       acc += dt; let n = 0;
@@ -142,8 +145,8 @@ export const makeCar = (ctx) => {
     }
     // things that happened during those steps
     for (const e of phys.events) {
-      if (e.type === 'hit') { fx.sparks(e.x, heightAt(e.x, e.z), e.z, e.nx, e.nz, e.power); audio.thump(e.power); cam.shake = Math.min(0.45, cam.shake + e.power * 0.028); }
-      else if (e.type === 'land') { cam.shake = Math.min(0.3, cam.shake + e.power * 0.03); audio.thump(e.power * 0.6); for (let i = 0; i < 4; i++) fx.dust(e.x + (Math.random() - 0.5) * 1.6, heightAt(e.x, e.z), e.z + (Math.random() - 0.5) * 1.6, 0, 0, 0.7); }
+      if (e.type === 'hit') { fx.sparks(e.x, heightAt(e.x, e.z), e.z, e.nx, e.nz, e.power); ctx.feel?.hit(e); audio.thump(e.power); cam.shake = Math.min(0.45, cam.shake + e.power * 0.028); }
+      else if (e.type === 'land') { cam.shake = Math.min(0.3, cam.shake + e.power * 0.03); audio.thump(e.power * 0.6); const j = Math.min(1, e.power / 11); mood.dipV += 1.2 + 3.2 * j; mood.squashV -= 1.2 + 2.6 * j; fx.ring(e.x, heightAt(e.x, e.z), e.z, 6 + Math.round(8 * j), 0.5 + 0.6 * j); }
       else if (e.type === 'smash') { audio.smash(1); cam.shake = Math.min(0.2, cam.shake + 0.06); }
       else if (e.type === 'reset') { keep(); cam.snap = true; fx.clearTrails(); if (p.resets > 0) message = 'Back on the road'; }
     }
@@ -156,7 +159,10 @@ export const makeCar = (ctx) => {
     pose.heading = wrap(prev.heading + wrap(p.heading - prev.heading) * a);
     pose.pitch = prev.pitch + (p.pitch - prev.pitch) * a; pose.roll = prev.roll + (p.roll - prev.roll) * a;
     group.position.set(pose.x, pose.y, pose.z); group.rotation.set(0, pose.heading, 0);
-    model.body.rotation.set(-pose.pitch, 0, pose.roll);
+    // looks only: the body leans and dives a little more than the springs say, squashes on a landing, and stretches in the air
+    if (!paused && dt > 0) { const c = calm(), e = Math.min(dt, 0.033); mood.push += ((ctx.feel?.push || 0) - mood.push) * (1 - Math.exp(-dt * 8)); mood.air += ((p.airborne ? 1 : 0) - mood.air) * (1 - Math.exp(-dt * (p.airborne ? 3 : 7)));
+      mood.dipV += (-90 * mood.dip - 13 * mood.dipV) * e; mood.dip += mood.dipV * e; mood.squashV += (-260 * mood.squash - 17 * mood.squashV) * e; mood.squash = c ? 0 : clamp(mood.squash + mood.squashV * e, -0.12, 0.08); mood.lean += ((c ? 1 : 1.4) - mood.lean) * e * 4; }
+    model.body.rotation.set(-pose.pitch * (1 + (mood.lean - 1) * 0.5) - (calm() ? 0 : mood.push * 0.018), 0, pose.roll * mood.lean); model.body.scale.set(1 - mood.squash * 0.35, 1 + mood.squash, 1);
     spinAngle = (spinAngle + p.spinRate * (paused ? 0 : dt)) % (Math.PI * 2);
     const fxh = Math.sin(pose.heading), fzh = Math.cos(pose.heading), rxh = -fzh, rzh = fxh;
     const slideK = clamp((Math.abs(p.side) - 1.6) / 5, 0, 1), road = p.surface === 'road' || p.surface === 'walk', soft = p.surface === 'grass' || p.surface === 'dirt';
@@ -174,9 +180,9 @@ export const makeCar = (ctx) => {
       else if (onGround && soft && p.speed > 2.5) strength = rear || slideK > 0.2 ? 0.3 + 0.5 * slideK : 0;
       fx.mark(i, wx, wz, pose.heading, strength, soft);
       if (road) slideSound = Math.max(slideSound, strength);
-      const rate = !onGround ? 0 : road ? (strength > 0.25 && rear ? strength * 34 : 0) : soft && rear ? Math.min(26, p.speed * 1.1) + slideK * 16 : 0;
+      const rate = !onGround ? 0 : road ? (strength > 0.25 && rear ? strength * (calm() ? 12 : 26) : 0) : soft && rear ? Math.min(20, p.speed * 0.9) + slideK * 12 : 0;
       puffT[i] += rate * dt;
-      while (puffT[i] >= 1) { puffT[i] -= 1; (road ? fx.smoke : fx.dust)(wx, p.wheelGround[i], wz, p.vx, p.vz, road ? 0.6 + 0.4 * strength : 1); }
+      while (puffT[i] >= 1) { puffT[i] -= 1; (road ? fx.smoke : fx.dust)(wx, p.wheelGround[i], wz, p.vx, p.vz, road ? 0.6 + 0.4 * strength : 1); if (p.surface === 'grass' && p.speed > 7 && Math.random() < (calm() ? 0.15 : 0.55)) fx.leaf(wx, p.wheelGround[i], wz, p.vx, p.vz); }
     }
     model.lights(p.braking, p.reversing);
     audio.update(dt, p, slideSound, paused);

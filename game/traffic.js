@@ -45,7 +45,8 @@ export const buildTraffic = ctx => {
   const pick = () => { let r = rnd() * 20; for (let i = 0; i < KINDS.length; i++) if ((r -= WEIGHT[i]) < 0) return i; return 0; };
   const P = { x: 0, z: 0, dx: 0, dz: 1, i: 1, e: null }, Q = { x: 0, z: 0, dx: 0, dz: 1, i: 1, e: null };
   const mk = id => { const c = { id, on: false, parked: false, kind: 'sedan', k: 0, paint: 0, x: 0, y: 0, z: 0, heading: 0, speed: 0, pitch: 0, roll: 0, dive: 0, hx: .9, hz: 2.2, mode: DRIVE,
-    edge: null, t: 0, i: 1, turn: null, node: null, nodeTurn: null, prev: null, prevTurn: null, noRoom: false, why: 0, lat: 0, latGoal: 0, latV: 0, vx: 0, vz: 0, spin: 0, rest: 0, waited: 0, still: 0, blocked: 0, honked: 0, brake: 0, signal: 0, temper: 1, tries: 0, rev: 0, wait: 0, think: 0, passT: 0, loose: 0, inS: false, sx: 0, sz: 0, sr: 0, moved: false, hidden: false, home: null,
+    edge: null, t: 0, i: 1, turn: null, node: null, nodeTurn: null, prev: null, prevTurn: null, noRoom: false, why: 0, lat: 0, latGoal: 0, latV: 0, vx: 0, vz: 0, spin: 0, rest: 0, waited: 0, still: 0, blocked: 0, honked: 0, brake: 0, signal: 0, temper: 1, tries: 0, rev: 0, wait: 0, think: 0, passT: 0, loose: 0, inS: false, sx: 0, sz: 0, sr: 0, moved: false, hidden: false, home: null, dentX: 0, dentZ: 1, dent: 0, lost: 0, hop: 0, hopV: 0, tip: 0, // dents and the bounce of a hit: feel.js
+   
     box: { x: 0, z: 0, hx: .9, hz: 2.2, rot: 0, h: 1.05, car: true, onHit: null } };
     c.box.onHit = (speed, vx, vz) => struck(c, vx, vz); c.box.owner = c; return c; };
   const pool = Array.from({ length: MOVING + 6 }, (_, i) => mk(i)), cars = [], parked = [];
@@ -250,7 +251,7 @@ export const buildTraffic = ctx => {
   const roomAt = (x, z, r) => { for (const o of cars) if ((o.x - x) * (o.x - x) + (o.z - z) * (o.z - z) < r * r) return false; for (let j = 0; j < nOb; j++) if ((obX[j] - x) * (obX[j] - x) + (obZ[j] - z) * (obZ[j] - z) < r * r) return false; return true; };
   const place = (e, t) => { const c = pool.find(q => !q.on); if (!c) return null; graph.at(e, t, P); P.e = null;
     c.on = true; c.parked = false; c.mode = DRIVE; c.edge = e; c.t = t; c.i = P.i; c.x = P.x; c.z = P.z; c.heading = Math.atan2(P.dx, P.dz); c.lat = c.latGoal = 0; c.temper = .86 + rnd() * .22; c.speed = e.lim[P.i] * c.temper * .9;
-    c.node = c.prev = null; c.noRoom = false; c.waited = c.still = c.blocked = c.rest = c.dive = c.spin = c.vx = c.vz = 0; c.honked = -9; c.loose = 0; c.signal = 0; c.brake = 0; c.tries = 0; c.moved = true; dress(c, pick()); c.turn = pickTurn(c); settle(c); cars.push(c); stats.spawned++; return c; };
+    c.node = c.prev = null; c.noRoom = false; c.waited = c.still = c.blocked = c.rest = c.dive = c.spin = c.vx = c.vz = 0; c.honked = -9; c.loose = 0; c.signal = 0; c.brake = 0; c.tries = 0; c.moved = true; c.dent = c.lost = c.hop = c.hopV = c.tip = 0; dress(c, pick()); c.turn = pickTurn(c); settle(c); cars.push(c); stats.spawned++; return c; };
   const remove = c => { release(c); c.on = false; if (c.inS) { solids.remove(c.box); c.inS = false; } const i = cars.indexOf(c); if (i >= 0) { cars[i] = cars[cars.length - 1]; cars.pop(); } stats.removed++; };
   const trySpawn = (ps, anywhere) => {
     // mostly ahead of where the player is going, and farther ahead the faster they go, so the road is never empty when they get there
@@ -271,7 +272,7 @@ export const buildTraffic = ctx => {
     for (const c of parked) { // a parked car that was knocked away goes home once nobody is looking; none stand in a trivia zone
       const hide = inZone(c.home.x, c.home.z, 2.5) || (c.mode === PARKED && inZone(c.x, c.z, 2.5));
       if (hide !== c.hidden) { c.hidden = hide; if (hide && c.inS) { solids.remove(c.box); c.inS = false; } else if (!hide) c.moved = true; }
-      if (c.mode === PARKED && (c.x !== c.home.x || c.z !== c.home.z) && Math.hypot(c.x - ps.x, c.z - ps.z) > 110 && unseen(c.x, c.z) && unseen(c.home.x, c.home.z)) { c.x = c.home.x; c.z = c.home.z; c.heading = c.home.heading; c.moved = true; settle(c); } }
+      if (c.mode === PARKED && (c.x !== c.home.x || c.z !== c.home.z) && Math.hypot(c.x - ps.x, c.z - ps.z) > 110 && unseen(c.x, c.z) && unseen(c.home.x, c.home.z)) { c.x = c.home.x; c.z = c.home.z; c.heading = c.home.heading; c.dent = c.lost = 0; c.moved = true; settle(c); } }
   };
 
   // ---- parked cars: at the curb on the small streets, clear of corners and driveways ----
@@ -290,13 +291,15 @@ export const buildTraffic = ctx => {
   // far off, every style is the same few boxes stretched to size: about 60 triangles in place of 1,000
   const farM = models.mesh('far', MOVING + 6 + parked.length), FK = KINDS.length, fk = models.kinds.far, DETAIL = 115; farM.mesh.castShadow = false; group.add(farM.mesh); meshes.push(farM);
   const stretch = KINDS.map(n => { const d = models.kinds[n]; return [d.hx / fk.hx, d.h / fk.h, d.hz / fk.hz]; });
+  let dents = 0, dentsWere = 0;
   const draw = (c, brake, left, right, far) => { const mk = far ? FK : c.k, M = meshes[mk], n = used[mk]++; if (n >= M.max) { used[mk]--; return; }
-    const a = M.mesh.instanceMatrix.array, o = n * 16, sh = Math.sin(c.heading), ch = Math.cos(c.heading), p = -(c.pitch + c.dive), sp = Math.sin(p), cp = Math.cos(p), sr = Math.sin(c.roll), cr = Math.cos(c.roll);
+    const a = M.mesh.instanceMatrix.array, o = n * 16, sh = Math.sin(c.heading), ch = Math.cos(c.heading), p = -(c.pitch + c.dive), sp = Math.sin(p), cp = Math.cos(p), sr = Math.sin(c.roll + c.tip), cr = Math.cos(c.roll + c.tip);
     a[o] = cr * ch + sr * sp * sh; a[o + 1] = sr * cp; a[o + 2] = -cr * sh + sr * sp * ch; a[o + 3] = 0;
     a[o + 4] = -sr * ch + cr * sp * sh; a[o + 5] = cr * cp; a[o + 6] = sr * sh + cr * sp * ch; a[o + 7] = 0;
-    a[o + 8] = cp * sh; a[o + 9] = -sp; a[o + 10] = cp * ch; a[o + 11] = 0; a[o + 12] = c.x; a[o + 13] = c.y; a[o + 14] = c.z; a[o + 15] = 1;
+    a[o + 8] = cp * sh; a[o + 9] = -sp; a[o + 10] = cp * ch; a[o + 11] = 0; a[o + 12] = c.x; a[o + 13] = c.y + c.hop; a[o + 14] = c.z; a[o + 15] = 1;
     if (far) { const st = stretch[c.k]; a[o] *= st[0]; a[o + 1] *= st[0]; a[o + 2] *= st[0]; a[o + 4] *= st[1]; a[o + 5] *= st[1]; a[o + 6] *= st[1]; a[o + 8] *= st[2]; a[o + 9] *= st[2]; a[o + 10] *= st[2]; }
-    const q = models.paints[c.paint], pa = M.paint.array, la = M.lamp.array; pa[n * 3] = q[0]; pa[n * 3 + 1] = q[1]; pa[n * 3 + 2] = q[2]; la[n * 3] = brake; la[n * 3 + 1] = left; la[n * 3 + 2] = right; };
+    const q = models.paints[c.paint], pa = M.paint.array, la = M.lamp.array; pa[n * 3] = q[0]; pa[n * 3 + 1] = q[1]; pa[n * 3 + 2] = q[2]; la[n * 3] = brake; la[n * 3 + 1] = left; la[n * 3 + 2] = right;
+    const de = M.dent.array; de[n * 4 + 2] = far ? 0 : c.dent; if (c.dent && !far) { de[n * 4] = c.dentX; de[n * 4 + 1] = c.dentZ; de[n * 4 + 3] = c.lost; dents++; } };
 
   const usedEdges = [], usedNodes = [], lists = [cars, parked];
   const update = (dt, ps) => {
@@ -328,7 +331,7 @@ export const buildTraffic = ctx => {
       else { if (c.inS) { solids.remove(b); c.inS = false; } b.x = c.x; b.z = c.z; b.rot = c.heading; }
       if (c.hidden) continue; const cd2 = (c.x - cam.x) * (c.x - cam.x) + (c.z - cam.z) * (c.z - cam.z); if (cd2 > show2 || (cd2 > 1600 && !inView(c.x, c.z, 14))) continue; // out of the picture (a car close behind still casts its shadow)
       const haz = c.mode === STRANDED; draw(c, c.brake, haz || c.signal < 0 ? blink : 0, haz || c.signal > 0 ? blink : 0, cd2 > (fwd ? detailA * detailA : DETAIL * DETAIL)); };
-    for (let k = 0; k < meshes.length; k++) { const M = meshes[k]; M.mesh.count = used[k]; if (used[k]) { M.mesh.instanceMatrix.needsUpdate = M.paint.needsUpdate = M.lamp.needsUpdate = true; } }
+    for (let k = 0; k < meshes.length; k++) { const M = meshes[k]; M.mesh.count = used[k]; if (used[k]) { M.mesh.instanceMatrix.needsUpdate = M.paint.needsUpdate = M.lamp.needsUpdate = true; if (dents || dentsWere) M.dent.needsUpdate = true; } } dentsWere = dents; dents = 0;
   };
 
   // fill the streets before the first frame; the title screen covers it
@@ -337,7 +340,7 @@ export const buildTraffic = ctx => {
   // The corners are worked out a few at a time once the game is up, nearest the start first, so none is left to do on the frame a car first needs it.
   if (typeof setTimeout === 'function') { const sp = ctx.world?.spawn || { x: 0, z: 0 }, todo = graph.nodes.slice().sort((a, b) => Math.hypot(b.x - sp.x, b.z - sp.z) - Math.hypot(a.x - sp.x, a.z - sp.z));
     const tick = () => { if (!group.parent) return; let n = 0; while (todo.length && n < 1) { const N = todo.pop(); if (!N.clash) { graph.prep(N); n++; } } if (todo.length) setTimeout(tick, 30); }; setTimeout(tick, 400); }
-  const api = { group, cars, parked, graph, models, obstacles, update, shove, sight, unseen, audio, stats, motion, modes: { DRIVE, FREE, RECOVER, PARKED, STRANDED },
+  const api = { group, cars, parked, graph, models, obstacles, update, shove, sight, unseen, audio, honk, stats, motion, modes: { DRIVE, FREE, RECOVER, PARKED, STRANDED },
     setDensity(n) { target = Math.round(clamp(+n || 0, 0, 1) * MOVING); }, get density() { return target / MOVING; },
     keepClear(a, on) { const drop = z => { const i = keep.indexOf(z); if (i >= 0) { keep.splice(i, 1); keepVer++; } };
       if (a == null) { if (keep.length) { keep.length = 0; keepVer++; } return; }

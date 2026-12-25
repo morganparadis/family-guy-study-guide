@@ -22,12 +22,16 @@ const CSS = `
 .drive.touch .gas{right:var(--r);bottom:calc(var(--b) + var(--u)*10.6);width:88px;height:88px;background:#d2161e;color:#fff!important;font-size:19px!important}
 .drive.touch .brake{right:calc(var(--r) + 96px);bottom:calc(var(--b) + var(--u)*10.6 - 22px);width:70px;height:70px;background:#ffd60a}
 .drive.touch .slide{right:calc(var(--r) + 74px);bottom:calc(var(--b) + var(--u)*10.6 + 60px);width:62px;height:62px;background:#fff}
+.drive.touch .boost{right:calc(var(--r) + 4px);bottom:calc(var(--b) + var(--u)*10.6 + 98px);width:64px;height:64px;font-size:12px!important;background:linear-gradient(#ffd60a,#ffd60a) bottom/100% calc(var(--fill,0)*100%) no-repeat #fff}
+.drive.touch .boost.low{color:#777}
 .drive.touch .pedals button.on{transform:translateY(3px);box-shadow:0 0 0 #111;filter:brightness(.86)}
 @media (orientation:landscape) and (max-height:520px){
   .drive.touch .steer,.drive.touch .pedals{height:72%}
+  .drive.touch .tools{gap:3px}.drive.touch .tools button{width:36px;height:36px}
   .drive.touch .gas{right:calc(var(--r) + var(--u)*10.8);bottom:calc(var(--b) + 6px)}
   .drive.touch .brake{right:calc(var(--r) + var(--u)*10.8 + 96px);bottom:calc(var(--b) + 6px)}
   .drive.touch .slide{right:calc(var(--r) + var(--u)*10.8 + 60px);bottom:calc(var(--b) + 96px)}
+  .drive.touch .boost{right:calc(var(--r) + var(--u)*10.8 - 14px);bottom:calc(var(--b) + 102px)}
 }
 `;
 const ICON = {
@@ -40,11 +44,11 @@ const ICON = {
 
 export const makeInput = (ctx, on = {}) => {
   const host = ctx.el || document.body, cardOpen = () => !!(ctx.trivia && ctx.trivia.cardOpen);
-  const doc = document, keys = new Set(), out = { throttle: 0, brake: 0, steer: 0, handbrake: false, drift: false, lookBack: false };
+  const doc = document, keys = new Set(), out = { throttle: 0, brake: 0, steer: 0, handbrake: false, drift: false, boost: false, lookBack: false };
   if (!doc.getElementById('drive-css')) { const s = doc.createElement('style'); s.id = 'drive-css'; s.textContent = CSS; doc.head.append(s); }
   const el = doc.createElement('div'); el.className = 'drive';
   el.innerHTML = `<div class="steer" aria-hidden="true"><div class="pad"><div class="knob"></div></div></div>
-<div class="pedals"><button class="slide" type="button" tabindex="-1" aria-label="Drift">DRIFT</button><button class="brake" type="button" tabindex="-1" aria-label="Brake and reverse">BRAKE</button><button class="gas" type="button" tabindex="-1" aria-label="Gas">GAS</button></div>
+<div class="pedals"><button class="boost low" type="button" tabindex="-1" aria-label="Boost">BOOST</button><button class="slide" type="button" tabindex="-1" aria-label="Drift">DRIFT</button><button class="brake" type="button" tabindex="-1" aria-label="Brake and reverse">BRAKE</button><button class="gas" type="button" tabindex="-1" aria-label="Gas">GAS</button></div>
 <div class="tools"><button class="cam" type="button" aria-label="Change camera" title="Camera (C)">${ICON.cam}</button><button class="reset" type="button" aria-label="Put the car back on the road" title="Reset (R)">${ICON.reset}</button><button class="horn" type="button" aria-label="Honk" title="Horn (H)">${ICON.horn}</button><button class="snd" type="button" aria-label="Sound" aria-pressed="false" title="Sound (V)">${ICON.off}</button></div>`;
   host.append(el);
   const $ = q => el.querySelector(q), knob = $('.knob'), sndBtn = $('.snd');
@@ -57,7 +61,7 @@ export const makeInput = (ctx, on = {}) => {
   const setSound = v => { sndBtn.setAttribute('aria-pressed', v ? 'true' : 'false'); sndBtn.innerHTML = v ? ICON.on : ICON.off; sndBtn.setAttribute('aria-label', v ? 'Sound on' : 'Sound off'); };
 
   // ---- keyboard ----
-  const DRIVE = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'ShiftLeft', 'ShiftRight', 'KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyC', 'KeyR', 'KeyB', 'KeyQ', 'KeyV', 'KeyH']);
+  const DRIVE = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'ShiftLeft', 'ShiftRight', 'KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyC', 'KeyR', 'KeyB', 'KeyQ', 'KeyV', 'KeyH', 'KeyE']);
   const typing = e => { const t = e.target; return t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable); };
   addEventListener('keydown', e => {
     if (typing(e)) { keys.clear(); return; }                                          // typing in a form field is never driving
@@ -71,7 +75,7 @@ export const makeInput = (ctx, on = {}) => {
   doc.addEventListener('visibilitychange', () => keys.clear());
 
   // ---- touch ----
-  const touch = { steer: 0, id: null, x0: 0, gas: false, brake: false, slide: false, pts: new Map() };
+  const touch = { steer: 0, id: null, x0: 0, gas: false, brake: false, slide: false, boost: false, pts: new Map() };
   const showTouch = () => el.classList.add('touch');
   try { if (matchMedia('(pointer: coarse)').matches || /[?&]touch=1/.test(location.search)) showTouch(); } catch (e) { /* no matchMedia */ }
   addEventListener('pointerdown', e => { if (e.pointerType === 'touch') showTouch(); }, { passive: true });
@@ -87,7 +91,7 @@ export const makeInput = (ctx, on = {}) => {
   const endSteer = e => { if (e.pointerId !== touch.id) return; touch.id = null; touch.steer = 0; setKnob(); };
   steerEl.addEventListener('pointerup', endSteer); steerEl.addEventListener('pointercancel', endSteer);
   // pedals: whichever button is under each thumb is held, so a thumb can roll from gas to brake
-  const btns = [['gas', $('.gas')], ['brake', $('.brake')], ['slide', $('.slide')]];
+  const btns = [['gas', $('.gas')], ['brake', $('.brake')], ['slide', $('.slide')], ['boost', $('.boost')]];
   const under = (x, y) => { let best = null, bd = 1e9; for (const [name, b] of btns) { const r = b.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, d = Math.hypot(x - cx, y - cy) - r.width / 2; if (d < 14 && d < bd) { bd = d; best = name; } } return best; };
   const refresh = () => { for (const [name, b] of btns) { let held = false; for (const v of touch.pts.values()) if (v === name) held = true; touch[name] = held; b.classList.toggle('on', held); } };
   const press = e => { e.preventDefault(); touch.pts.set(e.pointerId, under(e.clientX, e.clientY)); try { pedals.setPointerCapture(e.pointerId); } catch (x) { /* fine */ } refresh(); };
@@ -111,7 +115,7 @@ export const makeInput = (ctx, on = {}) => {
       if (b(14) > 0.5) x = -1; if (b(15) > 0.5) x = 1;
       if (cardOpen() || blocked) { for (const i of [3, 4, 8, 9]) padPrev[i] = b(i) > 0.5; return null; }     // face buttons belong to the question card
       edge(3, 'camera'); edge(8, 'reset'); edge(9, 'sound'); edge(4, 'horn');
-      return { steer: x, throttle: Math.max(b(7), b(12) > 0.5 ? 1 : 0), brake: Math.max(b(6), b(13) > 0.5 ? 1 : 0), handbrake: b(0) > 0.5, drift: b(1) > 0.5 || b(2) > 0.5, lookBack: b(5) > 0.5 };
+      return { steer: x, throttle: Math.max(b(7), b(12) > 0.5 ? 1 : 0), brake: Math.max(b(6), b(13) > 0.5 ? 1 : 0), handbrake: b(0) > 0.5, drift: b(1) > 0.5, boost: b(2) > 0.5, lookBack: b(5) > 0.5 };
     }
     return null;
   };
@@ -119,10 +123,10 @@ export const makeInput = (ctx, on = {}) => {
   const read = () => {
     const k = c => keys.has(c), g = pad();
     let steer = (k('ArrowRight') || k('KeyD') ? 1 : 0) - (k('ArrowLeft') || k('KeyA') ? 1 : 0);
-    let throttle = k('ArrowUp') || k('KeyW') ? 1 : 0, brake = k('ArrowDown') || k('KeyS') ? 1 : 0, handbrake = k('Space'), drift = k('ShiftLeft') || k('ShiftRight'), lookBack = k('KeyB') || k('KeyQ');
+    let throttle = k('ArrowUp') || k('KeyW') ? 1 : 0, brake = k('ArrowDown') || k('KeyS') ? 1 : 0, handbrake = k('Space'), drift = k('ShiftLeft') || k('ShiftRight'), lookBack = k('KeyB') || k('KeyQ'), boost = k('KeyE') || touch.boost;
     if (touch.steer) steer = touch.steer; if (touch.gas) throttle = 1; if (touch.brake) brake = 1; if (touch.slide) drift = true;
-    if (g) { if (Math.abs(g.steer) > Math.abs(steer)) steer = g.steer; throttle = Math.max(throttle, g.throttle); brake = Math.max(brake, g.brake); handbrake = handbrake || g.handbrake; drift = drift || g.drift; lookBack = lookBack || g.lookBack; }
-    out.steer = steer; out.throttle = throttle; out.brake = brake; out.handbrake = handbrake; out.drift = drift; out.lookBack = lookBack;
+    if (g) { if (Math.abs(g.steer) > Math.abs(steer)) steer = g.steer; throttle = Math.max(throttle, g.throttle); brake = Math.max(brake, g.brake); handbrake = handbrake || g.handbrake; drift = drift || g.drift; boost = boost || g.boost; lookBack = lookBack || g.lookBack; }
+    out.steer = steer; out.throttle = throttle; out.brake = brake; out.handbrake = handbrake; out.drift = drift; out.boost = boost; out.lookBack = lookBack;
     return out;
   };
   // Hide the driving controls and drop held input while a menu or question card is up.

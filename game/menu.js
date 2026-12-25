@@ -14,7 +14,8 @@ const CONTROLS = [
   ['Gas', 'W or up arrow', 'Right trigger', 'Gas pedal, bottom right'],
   ['Brake and reverse', 'S or down arrow', 'Left trigger', 'Brake pedal, bottom right'],
   ['Tight turn', 'Hold Space while turning', 'Hold A while turning', 'Hold DRIFT while turning'],
-  ['Drift and keep your speed', 'Hold Shift while turning', 'Hold B or X while turning', 'Hold DRIFT while turning'],
+  ['Drift and keep your speed', 'Hold Shift while turning', 'Hold B while turning', 'Hold DRIFT while turning'],
+  ['Boost', 'Hold E', 'Hold X', 'Hold BOOST'],
   ['Answer a question', 'Drive through an arch, or press 1 to 4 on a card', 'Drive through an arch, or pick on a card', 'Drive through an arch, or tap an answer'],
   ['Look back', 'B or Q', 'Right bumper', ''],
   ['Honk', 'H', 'Left bumper', 'Horn button'],
@@ -113,7 +114,7 @@ ${places(true, 'Drive')}
 ${(t.about || []).map(x => `<p class="about">${esc(x)}</p>`).join('')}
 <div class="row">${open.length > 1 ? `<button class="btn" data-act="tape" data-v="${open[(i + open.length - 1) % open.length].id}" data-k="prev" data-swap>Previous tape</button><button class="btn" data-act="tape" data-v="${open[(i + 1) % open.length].id}" data-k="next" data-swap>Next tape</button>` : ''}</div>${VIA}</div>`,
         bind: body => { const v = body.querySelector('video'), b = body.querySelector('[data-act=video]'), show = () => { b.textContent = v.paused ? 'Play' : 'Pause'; }; v.onplay = v.onpause = show; if (!calm()) v.play().catch(show); } }; },
-    garage: ({ id, trying = null } = {}) => { const cars = [...(ctx.car?.cars || [])].sort((a, b) => (GARAGE[a.id]?.price || 0) - (GARAGE[b.id]?.price || 0)), c = cars.find(c => c.id === (id || save.car)) || cars[0]; if (!c) return { title: 'Garage', html: '<p class="note">No cars to show yet.</p>' };
+    garage: ({ id, trying = null } = {}) => { play.emit('garage'); const cars = [...(ctx.car?.cars || [])].sort((a, b) => (GARAGE[a.id]?.price || 0) - (GARAGE[b.id]?.price || 0)), c = cars.find(c => c.id === (id || save.car)) || cars[0]; if (!c) return { title: 'Garage', html: '<p class="note">No cars to show yet.</p>' };
       const rule = c.id in GARAGE ? GARAGE[c.id] : { level: 3, right: 20, price: 700 }, owned = save.cars.includes(c.id), have = rule ? rightAt(rule.level) : 0, ready = !rule || have >= rule.right, now = save.car === c.id;
       const state = owned ? (now ? '<p class="note">You are driving this one.</p>' : `<button class="btn go" data-act="car-use" data-v="${c.id}" data-k="car-do">Drive the ${esc(c.name)}</button>`)
         : !ready ? `<p class="note">Locked. It takes ${rule.right} right answers${rule.level < 2 ? '' : ` at level ${rule.level}${rule.level < 5 ? ' or harder' : ''}`}. You have ${have}.</p><p class="meta">Then it costs ${num(rule.price)} coins.</p>`

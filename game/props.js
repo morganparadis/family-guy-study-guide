@@ -2,6 +2,7 @@
 // with fixed pools for flying bits, water drops, and coins, so nothing is created while you play.
 // Coins are paid into the shared wallet (ctx.play) as each one reaches the car. Shapes live in props-models.js. Placement reads the roads, lots, surfaces, and solids that are already there.
 import { makeModels } from './props-models.js';
+import { MORE_FX, MORE_POOL, MORE_TYPES, moreLot, moreShapes } from './props-more.js';
 
 const IDLE = 0, FLY = 1, REST = 2, GONE = 3, FALL = 4, WOBBLE = 5;
 const GRAV = 20, RESPAWN = 28, FAR = 55;
@@ -14,11 +15,11 @@ const TYPES = {
   mailbox: { hx: .14, hz: .3, h: 1.3, cy: .75, r: .16, mode: 'fly', fx: 'post', coins: 2 },
   mailboxBrick: { hx: .27, hz: .27, h: 1.3, cy: .6, r: .3, mode: 'burst', min: 7, fx: 'brick', coins: 3 },
   mailDrop: { hx: .3, hz: .27, h: 1.2, cy: .6, r: .3, mode: 'fly', k: .65, fx: 'mail', coins: 4 },
-  trashCan: { hx: .31, hz: .31, h: .9, cy: .4, r: .3, mode: 'fly', fx: 'trash', coins: 2 },
+  trashCan: { hx: .31, hz: .31, h: .9, cy: .4, r: .3, mode: 'fly', roll: 1, fx: 'trash', coins: 2 },
   wheelBin: { hx: .3, hz: .34, h: 1, cy: .5, r: .3, mode: 'fly', k: .85, fx: 'trash', coins: 2 },
   crate: { hx: .32, hz: .23, h: .5, cy: .2, r: .2, mode: 'fly', fx: 'cans', coins: 1 },
   bag: { hx: .3, hz: .28, h: .45, cy: .2, r: .2, mode: 'burst', fx: 'litter', coins: 1 },
-  litterBin: { hx: .31, hz: .31, h: 1, cy: .45, r: .3, mode: 'fly', k: .75, fx: 'trash', coins: 2 },
+  litterBin: { hx: .31, hz: .31, h: 1, cy: .45, r: .3, mode: 'fly', k: .75, roll: 1, fx: 'trash', coins: 2 },
   hydrant: { hx: .2, hz: .2, h: .8, cy: .38, r: .15, mode: 'fly', k: .7, fx: 'metal', coins: 3, water: 1 },
   fence: { hx: 1.18, hz: .07, h: 1.05, cy: .5, r: .05, mode: 'burst', fx: 'fence', coins: .45 },
   hedge: { hx: 1.18, hz: .4, h: 1.15, cy: .5, r: .4, mode: 'burst', fx: 'hedge', coins: .35 },
@@ -39,9 +40,10 @@ const TYPES = {
   bikeLying: { hx: .62, hz: .45, h: .3, cy: .12, r: .1, mode: 'fly', fx: 'metal', coins: 2 },
   cone: { hx: .2, hz: .2, h: .72, cy: .3, r: .13, mode: 'fly', k: 1.2, fx: 'none', coins: .5 },
   barrier: { hx: 1, hz: .34, h: 1.3, cy: .6, r: .2, mode: 'fly', k: .8, fx: 'barrier', coins: 2 },
-  drum: { hx: .34, hz: .34, h: 1.1, cy: .55, r: .3, mode: 'fly', fx: 'none', coins: 1 },
+  drum: { hx: .34, hz: .34, h: 1.1, cy: .55, r: .3, mode: 'fly', roll: 1, fx: 'none', coins: 1 },
   workSign: { hx: .45, hz: .45, h: 2.1, cy: 1.2, r: .1, mode: 'fly', k: .85, fx: 'metal', coins: 2 },
   pipes: { hx: 1.32, hz: .95, h: 1.7, cy: .8, r: .5, mode: 'fixed' },
+  ...MORE_TYPES,
 };
 // what flies off: [kind, count, colors]
 const WOODS = [0x9a7147, 0x7b5d3c, 0xb98a55], PAPERS = [0xffffff, 0xf2ead8, 0xdfe6ee], SPARKS = [0xffe27a, 0xfff6c8, 0xffb53a];
@@ -63,8 +65,9 @@ const FX = {
   gnome: [['shard', 9, [0xd8362b, 0x3566c9, 0xf2c29b, 0xf7f7f2]], ['puff', 2, [0xf0ece2]]],
   pink: [['shard', 4, [0xff6fa8, 0xf0508f]], ['puff', 1, [0xffc0d8]]],
   barrier: [['plank', 4, [0xff7a1a, 0xffffff]], ['puff', 2, [0xe8e0d0]]],
+  ...MORE_FX,
 };
-const POOL = { plank: 56, shard: 96, puff: 64, drop: 300, leaf: 64, paper: 48, lid: 6 }, COINS = 120;
+const POOL = { plank: 64, shard: 110, puff: 72, drop: 300, leaf: 64, paper: 84, lid: 6, ...MORE_POOL }, COINS = 120;
 const NAMES = ['Maple Avenue', 'Elm Street', 'Oak Street', 'Birch Lane', 'Cedar Court', 'Willow Way', 'Harbor Road', 'Mill Street', 'Pine Street', 'Juniper Drive', 'Chestnut Street', 'Orchard Road', 'Quarry Road', 'Lantern Lane', 'Foundry Street', 'Clover Court', 'Bayview Avenue', 'Granite Street', 'Heron Way', 'Tannery Road', 'Poplar Street', 'Linden Avenue', 'Sycamore Street', 'Ferry Road', 'Cobble Lane', 'Meadow Drive', 'Larch Street', 'Hawthorn Road', 'Alder Street', 'Summit Avenue', 'Canal Street', 'Depot Road', 'Aspen Court', 'Hickory Lane', 'Walnut Street', 'Spruce Street', 'Laurel Way', 'Beacon Road', 'Garden Street', 'Park Avenue'];
 
 export const buildProps = ctx => {
@@ -290,7 +293,7 @@ export const buildProps = ctx => {
         const b = { x, z, tx, tz, f: launch, kind: 'ramp', r2: 90 }; ramps.push(b); made++; break; } }
     return made; };
   // the first neighborhood, all at once
-  for (const r of homeRoads) roadJob(r); for (const r of homeRoads) stopJob(r); works(homeRoads, inH, 170, 1); for (const l of lots) lotJob(l); mounds(HB, 3, 1);
+  for (const r of homeRoads) roadJob(r); for (const r of homeRoads) stopJob(r); works(homeRoads, inH, 170, 1); for (const l of lots) lotJob(l); mounds(HB, 3, 1); const extra = l => moreLot(l, { put, surf, random: ctx.random }); for (const l of lots) if (inH(l.x, l.z, 40)) extra(l);
   // The rest of the town: its street works and jumps now (traffic and the coins need to know about them), everything else a little each frame,
   // nearest the car first and always well out of sight. Each piece of work has its own run of random numbers, so the town comes out the same whatever the order.
   const jobs = []; let cap = props.length;
@@ -317,7 +320,7 @@ export const buildProps = ctx => {
     gnomeRed: () => M.gnome(), gnomeBlue: () => M.gnome('#2e6fd0', '#d8862b'), gnomeGreen: () => M.gnome('#3a9a4a', '#8a4a9a'), flamingo: M.flamingo, sprinkler: M.sprinkler, hoop: M.hoop,
     bikePink: () => M.bike('#e23b6d'), bikeBlue: () => M.bike('#2e8fd0'), bikeGreen: () => M.bike('#4aa83a'), bikeLyingPink: () => M.bike('#e23b6d', true), bikeLyingBlue: () => M.bike('#2e8fd0', true),
     cone: M.cone, barrier: M.barrier, drum: M.drum, workSign: M.workSign, pipes: M.pipes,
-    coin: M.coin, plank: M.plank, shard: M.shard, puff: M.puff, drop: M.drop, leaf: M.leaf, paper: M.paper, lid: M.lid,
+    coin: M.coin, ...moreShapes(THREE, models), plank: M.plank, shard: M.shard, puff: M.puff, drop: M.drop, leaf: M.leaf, paper: M.paper, lid: M.lid,
   };
   // the ground of a jump, drawn from the same height function the car drives on
   const bumpShape = b => {
@@ -381,11 +384,11 @@ export const buildProps = ctx => {
   };
   // a burst of bits from one of the FX recipes
   const burst = (name, x, y, z, vx, vz, h) => {
-    for (const [kind, n, cols, sc = 1] of FX[name] || FX.none) { const m = Math.max(1, Math.round(n * few));
+    for (const [kind, n, cols, sc = 1, last = 0] of FX[name] || FX.none) { const m = Math.max(1, Math.round(n * few));
       for (let i = 0; i < m; i++) { const hex = cols[Math.floor(fr() * cols.length)], a = fr() * 6.28, out = 1 + fr() * 3;
         if (kind === 'puff') for (let j = 0; j < 2; j++) { const a2 = a + j * 2.4; bit(kind, x + Math.cos(a2) * .45, y + .15 + fr() * h * .5, z + Math.sin(a2) * .45, vx * .1 + Math.cos(a2) * (1.2 + fr() * 1.6), .8 + fr() * 1.6, vz * .1 + Math.sin(a2) * (1.2 + fr() * 1.6), hex, .28 + fr() * .34, .4 + fr() * .35); }
-        else if (kind === 'leaf' || kind === 'paper') bit(kind, x + Math.cos(a) * .3, y + fr() * h, z + Math.sin(a) * .3, vx * (.3 + fr() * .5) + Math.cos(a) * out, 2.5 + fr() * 5, vz * (.3 + fr() * .5) + Math.sin(a) * out, hex, .8 + fr() * .6, 1.6 + fr() * 1.4);
-        else bit(kind, x + Math.cos(a) * .2, y + fr() * h, z + Math.sin(a) * .2, vx * (.5 + fr() * .6) + Math.cos(a) * out * 1.4, 3 + fr() * 6, vz * (.5 + fr() * .6) + Math.sin(a) * out * 1.4, hex, sc * (.75 + fr() * .6), sc < 1 ? .35 + fr() * .3 : 1.6 + fr() * 1.2); } }
+        else if (kind === 'leaf' || kind === 'paper') bit(kind, x + Math.cos(a) * .3, y + fr() * h, z + Math.sin(a) * .3, vx * (.3 + fr() * .5) + Math.cos(a) * out, 2.5 + fr() * 5, vz * (.3 + fr() * .5) + Math.sin(a) * out, hex, sc * (.8 + fr() * .6), 1.6 + fr() * 1.4);
+        else bit(kind, x + Math.cos(a) * .2, y + fr() * h, z + Math.sin(a) * .2, vx * (.5 + fr() * .6) + Math.cos(a) * out * 1.4, 3 + fr() * 6, vz * (.5 + fr() * .6) + Math.sin(a) * out * 1.4, hex, kind === 'hub' || kind === 'bumper' ? 1 : sc * (.75 + fr() * .6), last ? last * (.8 + fr() * .4) : sc < 1 ? .35 + fr() * .3 : 1.6 + fr() * 1.2); } }
   };
   // water: hydrants gush for a while after they go
   const jets = Array.from({ length: 6 }, () => ({ on: false, x: 0, y: 0, z: 0, t: 0, life: 0, power: 1, acc: 0 }));
@@ -445,8 +448,11 @@ export const buildProps = ctx => {
         p.wx = p.wx * .45 + p.vz / rr * .5 + (fr() - .5) * 2; p.wz = p.wz * .45 - p.vx / rr * .5 + (fr() - .5) * 2; p.wy *= .6;
         if (p.hits++ < 2 && hard > 4) bit('puff', p.px, g - reach + .12, p.pz, (fr() - .5) * 2, .8, (fr() - .5) * 2, 0xe8e0d0, .25 + fr() * .2, .4);
       } else {
-        p.vy = 0; const f = Math.max(0, 1 - 5 * dt); p.vx *= f; p.vz *= f; p.wy *= f;
-        const flat = Math.abs(up) < .22 || Math.abs(up) > .97;
+        p.vy = 0; const flat = Math.abs(up) < .22 || Math.abs(up) > .97;
+        if (T.roll && Math.abs(up) < .3 && p.t < 6 && p.vx * p.vx + p.vz * p.vz > .5) { // on its side: it slides to a stop along its length but rolls freely across it
+          let ax = 2 * (p.qx * p.qy - p.qw * p.qz), az = 2 * (p.qy * p.qz + p.qw * p.qx); const l = Math.hypot(ax, az) || 1; ax /= l; az /= l; const along = p.vx * ax + p.vz * az, cut = along * Math.min(1, 5 * dt), f = Math.max(0, 1 - .55 * dt), rr = Math.max(.2, reach);
+          p.vx = (p.vx - ax * cut) * f; p.vz = (p.vz - az * cut) * f; p.wx = p.vz / rr; p.wz = -p.vx / rr; p.wy *= f; drawFlying(p); return true; }
+        const f = Math.max(0, 1 - 5 * dt); p.vx *= f; p.vz *= f; p.wy *= f;
         if (flat) { p.wx *= Math.max(0, 1 - 9 * dt); p.wz *= Math.max(0, 1 - 9 * dt); }
         else { // keep tipping over until it lies flat
           const yx = 2 * (p.qx * p.qy - p.qw * p.qz), yz = 2 * (p.qy * p.qz + p.qw * p.qx), l = Math.hypot(yx, yz) || 1, sg = up > 0 ? 1 : -1, k = 4.5;
@@ -468,7 +474,7 @@ export const buildProps = ctx => {
   const anyStop = () => { for (const [k, v] of shapes) if (k.startsWith('stop|') && v.id >= 0) return v.id; return shape('limit').id; };
   const runJob = j => {
     rnd = ctx.random(j.seed);
-    if (j.l) lotJob(j.l); else if (j.stop) stopJob(j.r, j.s0, j.s1); else { const ends = roadJob(j.r, j.s0, j.s1); j.r.parts[j.k] = ends;
+    if (j.l) { lotJob(j.l); extra(j.l); } else if (j.stop) stopJob(j.r, j.s0, j.s1); else { const ends = roadJob(j.r, j.s0, j.s1); j.r.parts[j.k] = ends;
       for (const [a, b] of [[j.r.parts[j.k - 1]?.[1], ends[0]], [ends[1], j.r.parts[j.k + 1]?.[0]]]) if (a && b && Math.hypot(a.x - b.x, a.z - b.z) < 64) wires.push({ a, b, id: -1 }); }
     for (; propsIn < props.length; propsIn++) { const p = props[propsIn], sh = shape(p.geo);
       if (sh.id < 0) { try { sh.id = mesh.addGeometry(sh.g); } catch (e) { sh.id = anyStop(); } } // out of room: a sign that is already there
@@ -488,7 +494,7 @@ export const buildProps = ctx => {
   // while the game is paused or a menu is up, nothing calls update: the rest of the town is then laid out on a timer instead
   let lastX = spawn.x, lastZ = spawn.z, lastT = -1e9;
   if (jobs.length && typeof setTimeout === 'function') { const idle = () => { if (!jobs.length || !group.parent) return; if (clock() - lastT > 200) moreTown(lastX, lastZ, 12); setTimeout(idle, 40); }; setTimeout(idle, 300); }
-  let air = null; api.burst = burst;
+  let air = null; api.burst = burst; api.jets = jets;
   api.update = (dt, state) => {
     // time in the air pays, by how far the car flew
     if (state?.airborne) { if (!air) air = { x: state.x, z: state.z, t: 0 }; air.t += dt; } else if (air) { const far = Math.hypot(state.x - air.x, state.z - air.z), t = air.t; air = null;
@@ -502,7 +508,7 @@ export const buildProps = ctx => {
       if (b.kind === 'puff') { b.vx *= 1 - 2.5 * dt; b.vz *= 1 - 2.5 * dt; s *= k < .2 ? .35 + k * 3.25 : Math.max(0, 1 - (k - .2) / .8) ** .7; }
       else { const light = b.kind === 'leaf' || b.kind === 'paper'; b.vy -= (light ? 7 : GRAV) * dt; if (light) { const f = 1 - 1.6 * dt; b.vx *= f; b.vz *= f; b.vy *= f; b.vx += Math.sin(b.t * 9 + b.id) * 2.2 * dt; }
         if (k > .8) s *= (1 - k) / .2;
-        if (b.vy < 0) { const g = heightAt(b.x, b.z) + .04; if (b.y < g) { if (b.kind === 'drop') dead = true; else { b.y = g; b.vy *= -.35; b.vx *= .6; b.vz *= .6; b.wx *= .5; b.wy *= .5; b.wz *= .5; if (b.vy < 1) { b.vy = 0; b.wx = b.wy = b.wz = 0; } } } }
+        if (b.vy < 0) { const g = heightAt(b.x, b.z) + .04; if (b.y < g) { if (b.kind === 'drop') dead = true; else { const ball = b.kind === 'ball' || b.kind === 'hub', f = ball ? .9 : .6; b.y = g; b.vy *= ball ? -.5 : -.35; b.vx *= f; b.vz *= f; b.wx *= .5; b.wy *= .5; b.wz *= .5; if (b.kind === 'hub' || b.kind === 'bumper') { b.qx *= .5; b.qz *= .5; b.y += .06; } if (b.vy < 1) { b.vy = 0; b.wx = b.wy = b.wz = 0; } } } }
         const hx = b.wx * dt * .5, hy = b.wy * dt * .5, hz = b.wz * dt * .5, qx = b.qx, qy = b.qy, qz = b.qz, qw = b.qw;
         b.qx = qx + hx * qw + hy * qz - hz * qy; b.qy = qy + hy * qw + hz * qx - hx * qz; b.qz = qz + hz * qw + hx * qy - hy * qx; b.qw = qw - hx * qx - hy * qy - hz * qz;
         const n = 1 / Math.hypot(b.qx, b.qy, b.qz, b.qw); b.qx *= n; b.qy *= n; b.qz *= n; b.qw *= n; }
