@@ -7,7 +7,6 @@ import { buildProps } from './props.js';
 import { buildScenery } from './scenery.js';
 import { makeCar } from './car.js';
 import { makePlay } from './play.js';
-import { makeWarm } from './warm.js';
 
 if (core.software || new URLSearchParams(location.search).has('nocard')) { // stop before building anything, so a slow computer never locks up
   window.loading?.done();
@@ -34,7 +33,6 @@ await stage(.79, 'Putting up the fences...');
 const scenery = ctx.scenery = buildScenery(ctx); // fences, paving, fields, dock gear, shore plants, skyline
 await stage(.84, 'Warming up the wagon...');
 const car = ctx.car = makeCar(ctx);           // car, controls, chase camera
-let warm = null; try { warm = makeWarm(ctx); } catch (e) { console.warn('warm:', e.message); }
 await window.questionFiles; // the systems below read the question files (see index.html)
 const systems = [];
 for (const [name, file, build] of [['music', './music.js', 'buildMusic'], ['trivia', './trivia.js', 'buildTrivia'], ['traffic', './traffic.js', 'buildTraffic'], ['cops', './cops.js', 'buildCops'], ['missions', './missions.js', 'buildMissions'], ['collect', './collect.js', 'buildCollect'], ['extras', './extras.js', 'buildExtras'], ['feel', './feel.js', 'buildFeel'], ['races', './races.js', 'buildRaces'], ['items', './items.js', 'buildItems'], ['life', './life.js', 'buildLife'], ['sky', './sky.js', 'buildSky'], ['boats', './boats.js', 'buildBoats'], ['friends', './friends.js', 'buildFriends'], ['chases', './chases.js', 'buildChases'], ['cup', './cup.js', 'buildCup'], ['first', './first.js', 'buildFirst'], ['next', './next.js', 'buildNext'], ['menu', './menu.js', 'buildMenu']]) {
@@ -50,7 +48,7 @@ const step = now => {
   if (paused) return;
   for (const part of look.hud.paused ? [car, look] : [car, world, town, props, scenery, ...systems, look]) part.update?.(dt, car.state);
   look.render(car.camera);
-  if (frames < 1e9 && ++frames >= 2) { let ready = true; try { ready = !warm || warm(car.camera); } catch (e) { console.warn('warm:', e.message); } if (ready) { warm = null; frames = 1e9; window.loading?.done(); } } // the town is on screen, and so has been one of everything else
+  if (frames < 3 && ++frames === 2) window.loading?.done(); // the town is on screen
 };
 document.addEventListener('visibilitychange', () => { paused = document.hidden; last = performance.now(); });
 requestAnimationFrame(step);
