@@ -48,7 +48,7 @@ const drawStory = (() => {
 
   const overview = (root, h) => {
     const { esc } = h, kit = storyKit(h), { at, lane, hue } = STORY, NS = 24;
-    root.innerHTML = `<div class="st-wall st-head"><div><h1>One show, ${ARCS.length} strings</h1><p>Every string is a story. Every knot is an episode where something happens to it, and the best episodes tie several together.</p></div>
+    root.innerHTML = `<div class="st-wall st-head"><div><h1>Storylines</h1><p>${ARCS.length} stories that run through the show. Each string is one story, and each knot is an episode where something happens in it. Pull one to follow it.</p></div>
       <label>Pull a string<select class="st-pick"><option value="">Pick a storyline</option>${[...ARCS].sort((a, b) => a.name.replace(/^The /, '').localeCompare(b.name.replace(/^The /, ''))).map(a => `<option value="${a.id}">${esc(a.name)}</option>`).join('')}</select></label></div>
       <div class="st-loom"><div class="st-beam" aria-hidden="true"></div><div class="st-weave" tabindex="0" role="group" aria-label="The whole show, woven" aria-describedby="st-how"></div><div class="st-beam low" aria-hidden="true"></div><div class="st-card" hidden></div></div>
       <p class="st-how" id="st-how"><span class="st-mouse">Point at a knot to see the moment. Click a string to follow it.</span><span class="st-touch">Tap any knot to see the moment.</span><span class="st-keys"> With a keyboard, left and right move along a string, up and down change strings, and Enter opens the links.</span></p>
