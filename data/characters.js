@@ -644,6 +644,8 @@ const CHARACTERS_RAW = String.raw`
 - Peter hunted him down for revenge as an adult and found that he has multiple sclerosis.|5x11
 - Chris knocked Peter down to protect him, which taught Peter that he had become the bully.|5x11
 - Peter planned to push him around the way Dick Cheney once treated shoppers as a Walmart greeter.|5x11
+- Peter turned into a bully himself first. Lois told him that he had become Randy Fulcher, and that is what sent him looking.|5x11
+- Peter meant to beat him up even after learning how sick he was.|5x11
 # quagmires-kids|Quagmire's Kids|Anna Lee, the Madrid son, and others|Quagmire's far-flung children|Seth MacFarlane (Madrid son)|4x11
 > Nobody has a complete count, but the chin is a reliable clue.
 - One grown son lives in Madrid, with a ponytail, a mustache, and his father's catchphrase.|4x11
@@ -659,6 +661,8 @@ const CHARACTERS_RAW = String.raw`
 - It took him six months to build, and then he discovered that nobody in town could read.|11x7
 - Stewie brings up her story while thinking about Meg's fixation on a classmate.|11x7
 - Stewie thought that Meg was as fixated on her crush, Kent, as Sheila's husband was on his machine.|11x7
+- Her husband built a machine that changed the world just to spread gossip about her.|11x7
+- She is a cautionary tale about obsession, told in the same episode where Meg nearly drugs her brother to please a boy.|11x7
 # mayor-west|Mayor West|Adam West|Longtime mayor of Quahog|Adam West|2x12
 > The show's fictional mayor governed by instinct, and his instincts were mostly about taffy, zombies, and missing water.
 - He spent $100,000 of public money hunting for whoever was stealing his water, which was simply going down the drain.|2x19
@@ -1903,6 +1907,8 @@ const CHARACTERS_RAW = String.raw`
 - He spied on her from up a ladder with a pair of binoculars out of Star Wars.|2x15
 - Playing Duck, Duck, Goose once left her in tears.|2x15
 - It ended when Stewie understood that his cookies were the only thing she liked.|2x15
+- Stewie had planned to hate every minute of daycare until he saw her.|2x15
+- She dropped him for another boy as soon as that boy had a better snack.|2x15
 # kent-lastname|Kent Lastname|Kent Lastname|The boy Meg adored|Chris Cox|11x7
 > The writers never got around to his last name, so they used that. Meg was too much in love to ask.
 - Meg was so busy dreaming about him that she stepped in front of Mayor West's car.|11x7
@@ -2304,6 +2310,8 @@ const CHARACTERS_RAW = String.raw`
 - He borrowed his romantic lines from Meat Loaf's "I'd Do Anything for Love."|9x17
 - He admitted that Paris has its problems too, chiefly mimes attacking other mimes.|9x17
 - Lois came back from shopping and found him in Bonnie's room.|9x17
+- His bad luck was that Lois called Joe, who flew to Paris even though he hates to fly.|9x17
+- He lost Bonnie to a trick. Joe seemed to be standing on his own legs, but Quagmire was behind him and moving them.|9x17
 # daggermouth|Daggermouth|Daggermouth|The most feared fish in Quahog||3x10
 > A monster of the deep with a price on its head. It was also a machine with a merchandise line.
 - It was a legendary killer fish, and there was a reward for anybody who caught it.|3x10
@@ -2318,12 +2326,16 @@ const CHARACTERS_RAW = String.raw`
 - He had really built the fish himself, as a robot, to sell merchandise.|3x10
 - He pitched Daggermouth to Nickelodeon as a series.|3x10
 - He gave Peter $50,000 to keep the secret.|3x10
+- His plan worked. By the end of the episode, his robot fish has a television show of its own.|3x10
+- The money he paid Peter saved the Griffins' house, which the bank had already sold out from under them.|3x10
 # hennessey|Hennessey|Hennessey|Rival fisherman|Michael Chiklis|3x10
 > Peter took up fishing for a living. This man took up making him regret it.
 - He was a fellow fisherman who picked on Peter from the start.|3x10
 - He sent Peter to a "great fishing spot" that turned out to be Sharon, Massachusetts.|3x10
 - Following his directions, Peter's boat crashed into a bar mitzvah.|3x10
 - His voice belongs to Michael Chiklis.|3x10
+- He was not the only one who was rude. The other fishermen at the docks laughed at Peter, too.|3x10
+- Peter had borrowed $50,000 for the boat that this man sent to a town with no sea.|3x10
 # black-knight|The Black Knight|The Black Knight|Star of the Renaissance fair|Will Ferrell|3x9
 > He was Peter's boyhood hero. Then Peter met him as a grown man, and the armor came off.
 - Peter remembers him as a hero who once rescued him, but Peter had been given LSD that day and told it was a cheeseburger.|3x9
@@ -2338,6 +2350,8 @@ const CHARACTERS_RAW = String.raw`
 - The wives in the neighborhood got together just to watch him read the news.|14x18
 - He came out to cover Tom's threat to jump.|14x18
 - Peter pretended to be the desperate one, which gave Tom the chance to look like a hero on camera.|14x18
+- The station had been grooming him for the desk while Tom was still on the billboards.|14x18
+- He lost the job as fast as he got it. Tom's rooftop rescue drew such good ratings that the station took Tom back.|14x18
 # shelby-jeweler|Shelby|Shelby|The jeweler Brian lied to||14x18
 > She could spot a real diamond. Spotting a fake millionaire took a little longer.
 - She works at a store called Jason Jewelry, where Brian met her.|14x18
@@ -2345,6 +2359,7 @@ const CHARACTERS_RAW = String.raw`
 - He bought a $10,000 ring to keep the act going.|14x18
 - Chris swallowed the ring because he took it for a lug nut.|14x18
 - She minded the lying more than she minded his empty wallet.|14x18
+- Brian had planned to take the ring back and get his money after he impressed her.|14x18
 # gloria-ironbachs|Gloria Ironbachs|Gloria Ironbachs|Lawyer who tried to fix Peter|Candice Bergen|2x8
 > She set out to teach Peter some respect. It worked too well, and then Lois had to undo it.
 - She is a feminist lawyer who took the case when Peter's joke got him sued.|2x8
@@ -2352,12 +2367,16 @@ const CHARACTERS_RAW = String.raw`
 - The class did nothing for him, so he was sent on a women's retreat.|2x8
 - She insulted Lois's family at a charity dinner, and the two of them got into a fight.|2x8
 - Her suit was torn before that fight was over.|2x8
+- She looked down on Lois for staying home with her children, and Lois answered that feminism is about having a choice.|2x8
+- Her fight with Lois woke up the old Peter and undid all of her work.|2x8
 # sarah-bennett|Sarah Bennett|Sarah Bennett|The co-worker who sued over a joke|Faith Ford|2x8
 > Peter told her a joke. She told a lawyer.
 - She heard one of Peter's jokes at the factory and did not find it funny.|2x8
 - She sued, with Gloria Ironbachs as her lawyer.|2x8
 - The case is the reason that Peter went to sensitivity training and then to a women's retreat.|2x8
 - Faith Ford is her voice. She and Candice Bergen, the voice of the lawyer, are also together in the show's Murphy Brown gag.|2x8,2x11
+- Her lawsuit really did change Peter. He came back from the retreat so sensitive that he took a pregnancy test and hogged the mirror.|2x8
+- Peter told her the joke because he had just decided that he was a brilliant comedian.|2x8
 # boothbishop|Boothbishop|Boothbishop|The British driver Peter robbed||6x12
 > He was out for a drive in a classic green Mini. Then a pirate ship on wheels pulled up beside him.
 - He was attacked on the road while Peter was living as a pirate.|6x12
@@ -2373,6 +2392,8 @@ const CHARACTERS_RAW = String.raw`
 - Peter told Chris to be mean to her, and she broke up with him for it.|6x12
 - Her hair is red in the publicity art and blonde in the episode.|6x12
 - She is counted among Chris's past girlfriends in a later story.|20x18
+- Chris hit Brian with a chair so that he would have a reason to go back to the vet and tell her that he was sorry.|6x12
+- She forgave him and took him back.|6x12
 # adrien-beaky|Adrien Beaky|Adrien Beaky|The parrot who made Peter a pirate||6x12
 > One stolen bird, one eye patch, and Peter had a whole new career.
 - Peter stole him from the vet's office.|6x12
@@ -2395,6 +2416,8 @@ const CHARACTERS_RAW = String.raw`
 - He calls every one of his dogs Rover, and Brian was Rover IV.|21x18
 - The number is there because his stunts keep killing the dogs.|21x18
 - Stewie and Brian had been trying to cheat him out of a reward.|21x18
+- He offered $1,000 for his lost dog, who looked exactly like Brian.|21x18
+- He hung Brian from a drone over the ocean to sell a slippery product, until Chris tackled him at the controls.|21x18
 # dennis-boyfriend|Dennis|Dennis|Bruce's second husband||23x13
 > He met Bruce on a trip that went very badly for somebody else. By Christmas they were married.
 - He met Bruce, Jeffrey, and Stewie on vacation and told them there would be a "sacrifice" on the volcano. It was a group selfie.|23x13
@@ -2409,6 +2432,8 @@ const CHARACTERS_RAW = String.raw`
 - The letters stand for Bruce Jeffrey, in honor of Bruce's late husband.|25x0b
 - Mike Henry, who also plays Bruce, is his voice.|25x0b
 - He is due to be a main character in the spinoff Stewie, planned for 2027.|25x0b
+- His arrival gives Liza a little company. She was born three seasons earlier, while Jeffrey was still alive.|22x1,25x0b
+- He has a stepfather named Dennis, since Bruce had married again by that Christmas.|25x0b
 # the-devil|The Devil|The Devil|Tired boss of Hell|Kieran Culkin|25x0
 > He never asked for this job. One day with Stewie and Brian was enough to make him quit it.
 - Stewie and Brian met him after they were killed by an SUV.|25x0
@@ -2416,12 +2441,16 @@ const CHARACTERS_RAW = String.raw`
 - Their constant complaints made him walk out and leave the two of them in charge.|25x0
 - A pep talk got him to come back to work.|25x0
 - He keeps a list of sins, and it includes things that Stewie and Brian did many seasons ago.|25x0
+- He gave Stewie and Brian a tour, and they responded by organizing the dead into a union.|25x0
+- What brought him back was hearing that the fear of Hell keeps the whole world from falling apart.|25x0
 # steve-bellows|Steve Bellows|Steve Bellows|Criminal out to get Joe|Ed Asner|3x4
 > Joe put him away. He spent his time in prison planning a visit.
 - He is one of the toughest criminals Joe ever sent to jail.|3x4
 - He was locked up in the same prison as Joe and the guys after the fire at the bar.|3x4
 - He planned to kill Joe and all of his friends at midnight on Saturday.|3x4
 - Ed Asner is the actor who gives him his gruff voice.|3x4
+- Joe and the guys were in his prison only because they were blamed for a fire that they did not set.|3x4
+- His plan fell apart because Lois got the real arsonist to confess, and the guys were let out just in time.|3x4
 # eliza-pinchley|Eliza Pinchley|Eliza Pinchley|The neighbor girl Stewie tried to refine||3x4
 > Stewie bet that he could teach her to speak like a lady. He won for almost a whole party.
 - She is the daughter of Nigel Pinchley, the Englishman who took over the Drunken Clam.|3x4
@@ -2445,6 +2474,8 @@ const CHARACTERS_RAW = String.raw`
 - He broke out and went straight to her.|8x11
 - Peter told Joe about him, and Meg was locked up for hiding him.|8x11
 - Stewie compared him and Meg to a wild woman who meets an even wilder man.|8x11
+- He got out during a prison riot and hid in Meg's bedroom.|8x11
+- Peter figured out who he was by looking up the episode in TV Guide.|8x11
 # martha-hotline|Martha|Martha|Brian's co-worker at the hotline|Kristen Bell|16x7
 > She was about to say she was sorry. The police showed up first.
 - She worked with Brian at a suicide hotline, a job he took because he owed Lou Spinazola rent.|16x7
@@ -2452,6 +2483,7 @@ const CHARACTERS_RAW = String.raw`
 - Lou planted drugs in her desk, and Brian went along with it.|16x7
 - She apologized to Brian just as the police came for her.|16x7
 - Then she attacked him, and he broke a leg on the stairs.|16x7
+- She is voiced by Kristen Bell. When the show made fun of the actress a season later, somebody else did the voice.|16x7,17x7
 # toby-kidney|Toby|Toby|Meg's Valentine's Day date|Keir Gilchrist|11x12
 > Other boys take a girl's heart. He was more practical about it.
 - He went out with Meg on Valentine's Day and stole one of her kidneys.|11x12
@@ -2459,12 +2491,17 @@ const CHARACTERS_RAW = String.raw`
 - He gave the kidney back in the end, and Meg keeps it in her bedroom.|11x12
 - He also removed a conjoined twin that Meg never knew she had, and used it as a bookmark.|11x12
 - Their day together is set to Frank Sinatra singing "Let's Fall in Love."|11x12
+- He met Meg online, and he stole the kidney for his boss, not for himself.|11x12
+- He really did like her, and by the end of the day he had fallen for her.|11x12
 # mr-cow|Mr. Cow|Mr. Cow|Talking cow and star witness|Ricardo Montalban|6x8
 > Every whistleblower takes a risk. This one was also on the menu.
 - He is a talking cow created by genetic engineering.|6x8
 - Peter found him after sneaking into the plant that supplies McBurgertown.|6x8
 - The two of them escaped together so that he could tell the world about the company.|6x8
 - He was one of the last roles of Ricardo Montalban, who died a year and a day after the episode aired.|6x8
+- He offered Peter and Brian a deal: get him out, and he would tell the public everything.|6x8
+- Guards chased the three of them down a hallway full of doors, like something out of an old cartoon.|6x8
+- His story did what Peter's lawsuit could not, and it hurt the burger company badly.|6x8
 # mother-maggie|Mother Maggie|Mother Maggie|Host of the Jolly Farm Revue|Anne Hathaway; Katharine McPhee|8x13
 > She keeps a farm full of puppets in line. Peter thinks that she is speaking right to him.
 - She is the host of the American version of Stewie's favorite show, Jolly Farm.|8x13
@@ -2479,6 +2516,8 @@ const CHARACTERS_RAW = String.raw`
 - Stewie could not stand him, even before finding out that he was Julie's boyfriend.|8x13
 - He was no better as a boyfriend than he was as a co-star.|8x13
 - Julie went back to him after Stewie gave up his disguise.|8x13
+- He did not care for Stewie either, whom he knew as a new girl named Karina.|8x13
+- Julie liked Karina so much more than him that she wished Karina were a boy.|8x13
 # prince-faisal|Prince Faisal|Prince Faisal|The prince Meg almost married||10x20
 > He asked politely, and he offered her a plane ticket home. Nobody told Stewie that part.
 - His father bought Meg from kidnappers because he wanted a bride for his son.|10x20
@@ -2486,12 +2525,16 @@ const CHARACTERS_RAW = String.raw`
 - She liked him and said yes.|10x20
 - Stewie shot him a moment later, thinking that this was a rescue.|10x20
 - Stewie wiped Meg's memory, because she remembered that he had died but not who did it.|10x20
+- He and his father were on a yacht on the Seine when Meg was brought to him.|10x20
+- Meg went home remembering nothing about him or the wedding they almost had.|10x20
 # mr-stone|Mr. Stone|Mr. Stone|Head of an anti-smoking campaign|John Viener|12x15
 > He needed the sickest smoker in town. Then he needed him to stay that way.
 - He made Peter the face of a campaign against cigarettes.|12x15
 - Peter had to look terrible for the ads, so he had to keep on smoking.|12x15
 - He dropped Peter after a NASCAR event, when he saw that his spokesman was nothing special.|12x15
 - Peter Dinklage was announced for the part, but John Viener is the one who voices him.|12x15
+- He spotted Peter at a clinic, while Lois was trying to get Peter to quit.|12x15
+- His campaign made Peter famous and much sicker, and Lois had to watch it happen.|12x15
 # mrs-wilson|Mrs. Wilson|Mrs. Wilson|Peter's third grade teacher|Debbie Reynolds|7x6
 > She taught Peter in third grade when he was a boy. Then she had to do it all over again.
 - She teaches at Martin Mull Elementary.|7x6
@@ -2507,6 +2550,8 @@ const CHARACTERS_RAW = String.raw`
 - He was the one to beat at the spelling bee.|7x6
 - The word that knocked him out was "coagulate."|7x6
 - Peter won the bee once he was gone, and that let him pass third grade.|7x6
+- Peter teased him in class, even though Peter was the only grown man in the third grade.|7x6
+- He lost to a man who knew one winning word by heart.|7x6
 # flappy|Flappy|Flappy|Owner of the pancake house||2x5
 > He runs a pancake house with a big heart. Meg took full advantage of it.
 - He owns Flappy Jack's House of Pancakes.|2x5
@@ -2514,18 +2559,24 @@ const CHARACTERS_RAW = String.raw`
 - He believed that she was a single mom and that Stewie was her baby.|2x5
 - Meg added that the baby had a drug problem, and the tips got better.|2x5
 - A kind redheaded server helped Meg get the job. The script calls her Delores.|2x7,2x5
+- Meg's story worked too well. A worried customer called child services, and Stewie was sent to a foster family.|2x5
+- Stewie played along at his restaurant because he got pancakes out of it.|2x5
 # leonard-cornfeathers|Leonard Cornfeathers|Leonard Cornfeathers|Casino boss|Bobby Slayton|1x6
 > Peter told him a tall tale. He came back with a taller one.
 - He is in charge of the casino where Lois gambled away the family car.|1x6
 - Peter claimed to be part of the tribe so that he could get the car back.|1x6
 - He made up a vision quest to see if Peter meant it.|1x6
 - The joke was on him, because Peter really did have a vision. It was the Fonz.|1x6
+- Peter and Chris talked their way through his test and got the car back.|1x6
+- The quest that he invented did some good. It got Peter to look at Chris's drawings and give up on making him a scout.|1x6
 # snuffles|Snuffles|Snuffles|The Griffins' other dog||19x2
 > Brian found a photo of himself with the family. It was not him.
 - Snuffles was a dog who lived with the Griffins.|19x2
 - Brian came across an old picture of Snuffles and thought that he was looking at himself.|19x2
 - Stewie told Brian who was really in the photo.|19x2
 - Snuffles was hit by a car, according to Stewie.|19x2
+- Snuffles comes up in an episode about replacing old friends, on the day Stewie goes through the family photos for a collage.|19x2
+- So far, that photo is the only time the show has brought Snuffles up.|19x2
 # rufus-griffin|Rufus Griffin|Rufus Griffin|Peter's movie-making cousin||2x9
 > He took Hollywood's biggest hits and made them his own, one title at a time.
 - He is Peter's cousin, and he made blaxploitation takeoffs of Hollywood hits, including one on Back to the Future.|2x9
@@ -2533,12 +2584,15 @@ const CHARACTERS_RAW = String.raw`
 - His firefighter movie was Blackdraft.|2x9
 - For his version of Kramer vs. Kramer, he just put the word "Black" in front.|2x9
 - Peter was amazed a season later to find a Black ancestor, and seemed to forget all about him.|3x14
+- He came up in the same episode in which Peter begged the networks to save a show about the Gumbel brothers.|2x9
 # ulysses-griffin|Ulysses S. Griffin|Ulysses S. Griffin|The Griffin who ended the Civil War||2x18
 > Some generals win with strategy. This one won with a strong stomach.
 - He is a Griffin ancestor from the time of the Civil War.|2x18
 - He beat Robert E. Lee in a drinking contest, and that settled the war.|2x18
 - He is modeled on General Ulysses S. Grant.|2x18
 - The real Lee was known for not drinking at all, so it was hardly a fair fight.|2x18
+- He is one of several ancestors whom Peter credits with a big moment in history. Another is said to have invented golf.|2x18,2x4
+- He comes up in the same episode in which Peter starts a country of his own.|2x18
 # griffin-ancestors|The Griffin Ancestors|The Griffin Ancestors|Peter's very odd family tree||2x8
 > Whatever Peter is about to do, somebody in his family did it first. Most of them did it badly.
 - Huck Griffin rode a raft down the river, which Peter took as proof that he could handle a boat.|2x8
@@ -2563,6 +2617,8 @@ const CHARACTERS_RAW = String.raw`
 - Chris got the whole village dancing, and by local custom that made her his wife.|4x13
 - Chris's trouble in Mexico years later is a lot like his time with her.|15x19
 - She still counts, which means that his later wedding was not his first.|19x5
+- Her village liked Chris until he said that he was a freshman. Then everybody grabbed a spear, just like the students back home.|4x13
+- Chris left her behind when his family fled by seaplane.|4x13
 # carrie-dog-lover|Carrie|Carrie|Quagmire's dog-loving fiancee||20x3
 > She had a pack of rescue dogs. He had a secret and a borrowed pet named Brian.
 - She met Quagmire on Halloween while she was out with her niece. She told him that she was the Purge.|20x3
@@ -2577,6 +2633,9 @@ const CHARACTERS_RAW = String.raw`
 - He had the wrong idea, because the Francis on Peter's mind was a new waitress at the Clam.|24x5
 - He puts out a weekly newsletter with exactly one joke in it.|24x5
 - He has sent Lois texts that no therapist should send.|24x5
+- Lois was the one who brought Peter to him, because she thought that Peter was grieving.|24x5
+- His homework worked by accident. Peter's letter won Lois back, although he had been thinking about a waitress all along.|24x5
+- He also told Peter to spend more time with his kids.|24x5
 # commander-bensinger|Commander Bensinger|Commander Bensinger|Head of Quahog's space program|Keith David|23x15
 > He is looking for somebody to send to Mars. He would rather not get them back.
 - He runs QuESO, the local space program.|23x15
@@ -2584,6 +2643,8 @@ const CHARACTERS_RAW = String.raw`
 - Meg narrowly won the seat over Seamus, whose wooden limbs were against the rules.|23x15
 - The flight came down in the ocean, and Meg and Lois were both rescued.|23x15
 - Consuela was sorry to hear that his program has nothing to do with cheese.|23x15
+- He blamed the crash on Lois's extra weight, and she was still arguing with him about the number while they were being rescued.|23x15
+- Lois climbed onto his rocket to stop the launch, and it took off anyway.|23x15
 # widow-lloyd|Widow Lloyd|Widow Lloyd|Preston's mother|Debra Wilson|23x0b
 > Widow is her first name. As far as anyone can tell, her husband is fine.
 - She is the mother of Preston Lloyd, Peter's boss at the brewery.|23x0b
@@ -2696,6 +2757,9 @@ const CHARACTERS_RAW = String.raw`
 - His followers planned to drink a poisoned punch together.|1x3
 - Peter got Meg away from his group, but he was not finished yet.|1x3
 - Stewie took him for the Man in White who had delivered him, and finished him off.|1x3
+- He chased Meg all the way home, and that is how he ended up at Stewie's birthday party.|1x3
+- Peter walked right into his meeting to fetch Meg and never noticed that anything was wrong with the punch.|1x3
+- Beating him put Stewie in such a good mood that he enjoyed his first birthday after all.|1x3
 # jennifer-cult|Jennifer|Jennifer|Meg's friend with a secret|Rachael MacFarlane|1x3
 > A friend invites you over, and there is punch. It is a good idea to ask what is in it.
 - She is a friend of Meg's.|1x3
@@ -2739,4 +2803,6 @@ const CHARACTERS_RAW = String.raw`
 - He has the same wooden arms and legs as his father.|18x9
 - Seamus promised that he would be a regular from now on, and nobody got very excited.|18x9
 - He and his father appear at a table that was empty only a moment before.|18x9
+- His first name is a joke about what he and his father are made of.|18x9
+- For all his father's big promises, he made his debut in the middle of Meg's search for a mall Santa.|18x9
 `;
