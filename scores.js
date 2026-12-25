@@ -1,5 +1,5 @@
 // The shared leaderboard. It stays off until both values below are filled in; the steps are in leaderboard/README.md.
-// The key is the publishable one, which is made to be public. The database only lets it call three functions.
+// The key is the publishable one, which is made to be public. The database only lets it call four functions.
 const SCORE_DB = { url: 'https://vyqwzoqwlqpibvowhvxu.supabase.co', key: 'sb_publishable_LWXSyp1cWtEpNjigCq7Dgg_zKnh7Uio' };
 const fgScores = (() => {
   const on = !!(SCORE_DB.url && SCORE_DB.key), ID = 'fg-player', NAME = 'fg-name', kept = {};
@@ -16,10 +16,10 @@ const fgScores = (() => {
       if (!r.ok) throw new Error('scores ' + r.status); return await r.json();
     } finally { clearTimeout(t); }
   };
-  const BOARDS = { 'trivia-2': 'Regular', 'trivia-3': 'Superfan', 'trivia-4': 'Obsessed', 'trivia-5': 'Freakin\' impossible', drive: 'Daily drive', fake: 'Real or Fake' };
+  const BOARDS = { 'trivia-2': 'Regular', 'trivia-3': 'Superfan', 'trivia-4': 'Obsessed', 'trivia-5': 'Freakin\' impossible', drive: 'Daily drive', fake: 'Real or Fake', sprint: 'Sixty Seconds' };
   const WHY = { name: 'Pick another name. Use up to 20 letters, numbers, and spaces, and keep it clean.', busy: 'That is a lot of scores at once. Try again in an hour.', score: 'That score could not be saved.' };
   const clean = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u2018\u2019]/g, "'").replace(/\s+/g, ' ').trim().slice(0, 20);
-  const line = (b, x) => b === 'fake' ? `${x.score} in a row` : `${x.score} of ${x.total}${x.secs == null ? '' : ' in ' + clock(+x.secs)}`;
+  const line = (b, x) => b === 'fake' ? `${x.score} in a row` : b === 'sprint' ? `${x.score} right` : `${x.score} of ${x.total}${x.secs == null ? '' : ' in ' + clock(+x.secs)}`;
   const seasons = s => s ? 'Seasons ' + s.replace('-', ' to ') : '';
   const day = d => new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
   // fills el with one board
@@ -45,11 +45,15 @@ const fgScores = (() => {
     });
   };
   // the page with every board
-  let at = 'trivia-2', week = true;
+  let at = 'trivia-2', week = true, more = false, asked = false;
+  const top = (board, wk) => call('top_scores', { p_board: board, p_week: wk, p_player: read(ID) || null });
+  // who owns each character: [{ who, name, score, secs, mine }]. Until setup.sql has been run again this fails, and the site keeps to scores on this device.
+  const owners = async () => { const l = await call('character_owners', { p_player: read(ID) || null }); more = Array.isArray(l); return l; };
   const page = el => {
+    if (!more && !asked) { asked = true; owners().then(() => { if (el.offsetParent) page(el); }, () => {}); }
     const tab = (k, v, on, t) => `<button data-${k}="${v}" aria-pressed="${on}">${t}</button>`;
-    el.innerHTML = `<h2>Leaderboard</h2><section class="card board"><div class="tabs">${Object.entries(BOARDS).map(([b, t]) => tab('b', b, b === at, t)).join('')}</div><div class="tabs">${tab('w', 1, week, 'This week')}${tab('w', '', !week, 'All time')}</div><p>${at === 'fake' ? 'The longest streak of right calls in Real or Fake Cutaway.' : at === 'drive' ? 'Ten questions answered by car. Right answers count first, then time.' : 'Best trivia rounds at this level. Longer rounds win ties.'}${week ? ' A new week starts Monday.' : ''}</p><div data-list></div></section>
-    <div class="row"><a class="btn go" href="${at === 'fake' ? '#fake' : at === 'drive' ? 'game/' : '#trivia'}">Play this one</a>${read(ID) ? '<button class="lk" data-drop>Remove my scores</button>' : ''}</div><p role="status" data-said></p><p><small>Kept in our score database: the nickname you type, your score, the date, and a random number for this browser. A scrambled internet address is held for about a day to stop spam.</small></p>`;
+    el.innerHTML = `<h2>Leaderboard</h2><section class="card board"><div class="tabs">${Object.entries(BOARDS).filter(([b]) => more || b !== 'sprint').map(([b, t]) => tab('b', b, b === at, t)).join('')}</div><div class="tabs">${tab('w', 1, week, 'This week')}${tab('w', '', !week, 'All time')}</div><p>${at === 'fake' ? 'The longest streak of right calls in Real or Fake Cutaway.' : at === 'sprint' ? 'Right answers minus wrong ones, in about a minute.' : at === 'drive' ? 'Ten questions answered by car. Right answers count first, then time.' : 'Best trivia rounds at this level. Longer rounds win ties.'}${week ? ' A new week starts Monday.' : ''}</p><div data-list></div></section>
+    <div class="row"><a class="btn go" href="${at === 'fake' ? '#fake' : at === 'drive' ? 'game/' : at === 'sprint' ? '#play/sprint' : '#trivia'}">Play this one</a>${read(ID) ? '<button class="lk" data-drop>Remove my scores</button>' : ''}</div><p role="status" data-said></p><p><small>Kept in our score database: the nickname you type, your score, the date, and a random number for this browser. A scrambled internet address is held for about a day to stop spam.</small></p>`;
     list(el.querySelector('[data-list]'), at, week);
     el.onclick = async e => {
       const b = e.target.closest('button'); if (!b) return; const { b: board, w } = b.dataset;
@@ -61,6 +65,6 @@ const fgScores = (() => {
       }
     };
   };
-  return { on, list, sign, page };
+  return { on, list, sign, page, owners, top };
 })();
 if (typeof window !== 'undefined' && fgScores.on) window.fgScoresOn = fgScores; // the driving game's modules look for it here

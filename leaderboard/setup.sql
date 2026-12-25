@@ -1,6 +1,6 @@
 -- The shared leaderboard for familyguystudyguide.com.
 -- Paste all of this into Supabase's SQL Editor and press Run. It is safe to run again.
--- Visitors never touch the tables. They can only call the three functions at the bottom.
+-- Visitors never touch the tables. They can only call the four functions at the bottom.
 
 create schema if not exists private;
 revoke all on schema private from public;
@@ -42,6 +42,11 @@ insert into private.blocked (word, whole) values
   ('k+k+k+', true), ('r+a+p+(e+|e+d|i+s+t)', true), ('s+p+i+c+s?', true), ('c+o+c+k+s?', true), ('c+u+m+', true)
 on conflict do nothing;
 
+-- The characters somebody can own, so that nobody can make up boards. Rerun this file after adding a character to the site.
+create table if not exists private.characters (slug text primary key);
+alter table private.characters enable row level security;
+insert into private.characters (slug) select unnest(string_to_array('peter lois chris meg stewie brian quagmire cleveland joe bonnie mort carter barbara herbert tom-tucker diane-simmons joyce-kinney tricia-takanawa ollie-williams hartman seamus bruce loretta jerome francis thelma mickey-mcfinnigan karen-griffin carol-west patrick-pewterschmidt neil-goldman connie-damico kevin-swanson susie-swanson jillian rupert principal-shepherd angela horace opie fouad carl jake-tucker jasper ricardo bertram vinny new-brian nate-griffin buzz-killington pearl-burton randy-fulcher quagmires-kids sheila mayor-west evil-monkey consuela death giant-chicken james-woods jesus god greased-up-deaf-guy ida-davis brenda-quagmire muriel-goldman cleveland-jr dylan-flannigan kool-aid-man wild-west doug vern-and-johnny penelope conway-twitty jonathan-weed paddy-tanniger donna-tubbs-brown rallo-tubbs roberta-tubbs olivia-fuller stacy-tucker judge-blackman al-harrington marguerite-pewterschmidt ruth-cochamer patty gina miss-tammy jeff-fecalman jess-schlotz nicole-chicken james-bottomtooth santos-and-pasquel bert-and-sheila preston-lloyd jim-kaplan tomik-and-bellgarde stella mr-washee-washee lana-lockhart derek-wilcox phineas-and-barnaby chip-griffin big-fat-paulie principessa nigel-pinchley jeffrey elle-hitler fjurg-van-der-ploeg holden-caulfield eddie-the-ostrich barbershop-quartet pawtucket-pat mr-berler esther beth lou-spinazola crystal-quagmire anna-lee-quagmire joan-quagmire bud-swanson boston-stewie evil-stewie doug-the-pimple brooke-roberts carolyn rita kate tracy-flannigan miss-emily ellie seabreeze alana-fitzgerald old-west nugget brick-baker billy-finn cecil-pritchfield franz-gutentag bobby-briggs griffin-peterson gretchen-mercer evelyn max-weinstein priscilla stryker-foxx mr-fargus charmese sonja mahmoud eli-amish deirdre-jackson ross-fishman muddy-drawers george-townsend miss-tiggywinkles kitt-and-dog-holloway hudson pouncy isabella courtney sujin kimi lindsey charles-yamamoto chadley mac-bookpro georgie-pizza-man ivan-hacker joey-goodtimes natalia-nanny antonio-monatti arthur-valentine robot-brian tatum-orphan hammer-millennial heather-mannequin sheldon-turtle lyle-robot scotty-jennings janet-daycare kent-lastname oscar-bear stephanie-bully pam-jerome mike-pulaski julie-jolly-farm anthony-boyfriend kyle-paperboy michael-milano scott-boyfriend sam-southern nora-police amanda-barrington reginald-barrington liza-baby seymour-crook gonzo-parrot dottie-airbnb becky-widow holly-and-kyle brad-swimmer lady-redbush king-stewart shellie-barnes heddy-toothbrace frances-waitress blofella carmen-perez amber-carny ladawn-babysitter naomi-and-dale tori-and-vic hendersons emma-vet-nurse padma-tech-support miles-musket quiet-burp lucy-stools vivienne-tycoon guillermo-softball dr-kaplan meredith-nanny', ' ')) on conflict do nothing;
+
 create or replace function private.name_ok(p text) returns bool language sql stable set search_path = '' as $$
   with f as (select translate(lower(p), '013457', 'oieast') as t)
   select p ~ '^[A-Za-z0-9 ._''!-]{1,20}$' and p ~ '[A-Za-z0-9]' and not exists (
@@ -61,6 +66,11 @@ begin
     when p_board ~ '^trivia-[1-5]$' then p_total in (10, 20, 40) and p_score between 1 and p_total and p_secs is null and p_seasons in ('', '1-5', '6-10', '11-24')
     when p_board = 'fake' then p_total = 1 and p_score between 2 and 1000 and p_secs is null and p_seasons = ''
     when p_board = 'drive' then p_total = 10 and p_score between 1 and 10 and p_secs between 30 and 3600 and p_seasons = ''
+    when p_board = 'sprint' then p_total = 1 and p_score between 1 and 90 and p_secs is null and p_seasons = ''
+    when p_board in ('daily-' || (now() at time zone 'utc')::date, 'daily-' || ((now() at time zone 'utc')::date - 1), 'daily-' || ((now() at time zone 'utc')::date + 1))
+      then p_total = 5 and p_score between 1 and 5 and p_secs between 3 and 3600 and p_seasons = ''
+    when p_board ~ '^who-' then p_total = 10 and p_score between 1 and 10 and p_secs between 8 and 3600 and p_seasons = ''
+      and exists (select 1 from private.characters c where c.slug = substr(p_board, 5))
     else false end, false) then return json_build_object('ok', false, 'why', 'score'); end if;
   if not private.name_ok(nm) then return json_build_object('ok', false, 'why', 'name'); end if;
 
@@ -90,10 +100,22 @@ language sql stable security definer set search_path = '' as $$
   from r where r.n <= 20 or r.player = p_player order by r.n
 $$;
 
+-- Who owns each character: the best score of all time on its board, and the faster one if two are tied.
+-- "owner" is a small number that only tells two people with the same nickname apart. It is not the browser's id.
+create or replace function public.character_owners(p_player uuid default null)
+returns table (who text, name text, score int, secs numeric, mine bool, owner bigint)
+language sql stable security definer set search_path = '' as $$
+  with best as (
+    select distinct on (s.board) s.* from private.scores s where s.board like 'who-%'
+    order by s.board, s.score desc, s.secs asc nulls last, s.at, s.id
+  )
+  select substr(b.board, 5), b.name, b.score, b.secs, coalesce(b.player = p_player, false), dense_rank() over (order by b.player) from best b
+$$;
+
 create or replace function public.remove_my_scores(p_player uuid) returns int language plpgsql security definer set search_path = '' as $$
 declare n int; begin delete from private.scores where player = p_player; get diagnostics n = row_count; return n; end $$;
 
 revoke all on function private.name_ok(text) from public;
-revoke all on function public.post_score(text, uuid, text, int, int, numeric, text), public.top_scores(text, bool, uuid), public.remove_my_scores(uuid) from public;
-grant execute on function public.post_score(text, uuid, text, int, int, numeric, text), public.top_scores(text, bool, uuid), public.remove_my_scores(uuid) to anon, authenticated;
+revoke all on function public.post_score(text, uuid, text, int, int, numeric, text), public.top_scores(text, bool, uuid), public.remove_my_scores(uuid), public.character_owners(uuid) from public;
+grant execute on function public.post_score(text, uuid, text, int, int, numeric, text), public.top_scores(text, bool, uuid), public.remove_my_scores(uuid), public.character_owners(uuid) to anon, authenticated;
 notify pgrst, 'reload schema';

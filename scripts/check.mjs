@@ -18,7 +18,8 @@ for (const r of refs) {
   if (seen.has(id)) fail('duplicate', id); seen.add(id);
   if (clue && norm(clue).includes(norm(target))) fail('clue gives away the answer', id);
 }
-for (const f of facts) if (f.length < 5 || f.length > 6 || (f[5] && f[5].split(';;').length !== 3) || f[2].split(';').length !== 3 || f[2].split(';').some(w => f[1].split('~').includes(w.trim()))) fail('fact', f[0]);
+const about = new Set(load('characters.js', 'CHARACTERS_RAW').split(/\r?\n/).filter(l => l.startsWith('# ')).map(l => l.slice(2).split('|')[0]));
+for (const f of facts) if (f.length < 5 || f.length > 7 || (f[6] && !about.has(f[6].trim())) || (f[5] && f[5].split(';;').length !== 3) || f[2].split(';').length !== 3 || f[2].split(';').some(w => f[1].split('~').includes(w.trim()))) fail('fact', f[0]);
 for (const f of facts) if (!/^[2-5]$/.test(f[3])) fail('question level (the easy level 1 is gone)', f[0]);
 if (new Set(facts.map(f => f[0])).size !== facts.length) fail('duplicate fact question');
 // a wrong answer's note has to be about its own question, so a stock line cannot be shared between two

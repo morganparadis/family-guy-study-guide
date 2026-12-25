@@ -1,0 +1,299 @@
+// Things to play and win: points (the points), small games, trophies, questions on the pages people read, and a quiz for each character that somebody can own.
+// Everything here is kept in this browser (store.play). Only owners and the Sixty Seconds board use the shared scores in scores.js.
+
+// Which questions are about whom. A question belongs to the first of the main characters it names, and to any smaller character it names or whose name is the answer.
+const MAIN_WHO = { peter: 'Peter', lois: 'Lois', stewie: 'Stewie', brian: 'Brian', chris: 'Chris', meg: 'Meg', quagmire: 'Quagmire', cleveland: 'Cleveland', joe: 'Joe' };
+const WHO_ENOUGH = 12, WHO_ROUND = 10;
+const askedAbout = (facts, people) => {
+  const by = new Map(), put = (s, x) => { if (!by.has(s)) by.set(s, []); by.get(s).push(x); }, clean = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), first = { carter: 'Carter', barbara: 'Barbara', bonnie: 'Bonnie', loretta: 'Loretta', jillian: 'Jillian', herbert: 'Herbert', bruce: 'Bruce', mort: 'Mort', jerome: 'Jerome', donna: 'Donna' };
+  const main = Object.entries(MAIN_WHO).map(([s, n]) => [s, new RegExp(`\\b${n}\\b(?!'s (Two|Got|Daughter|Def|Sister))`)]);
+  const rest = people.filter(p => !MAIN_WHO[p.slug]).map(p => [p.slug, new RegExp(`(^|[^A-Za-z])(${[p.name, p.full, first[p.slug]].filter(Boolean).map(n => clean(n.replace(/ \(.*/, '').replace(/^The /, ''))).join('|')})(?![A-Za-z])`)]);
+  for (const x of facts) {
+    if (x.wrong.length !== 3) continue; if (x.who) { put(x.who, x); continue; }
+    const q = x.q.replace(/"[^"]*"/g, ' ').replace(/Cleveland Jr/g, 'Junior').replace(/New Brian/g, 'the new dog'); let at = 1e9, one = null;
+    for (const [s, re] of main) { const m = q.search(re); if (m >= 0 && m < at) { at = m; one = s; } if (x.a === MAIN_WHO[s] || x.a.startsWith(MAIN_WHO[s] + ' ' + (s === 'joe' ? 'Swanson' : 'Griffin'))) { one = s; at = -1; } }
+    if (one) put(one, x); for (const [s, re] of rest) if (re.test(q) || re.test(x.a)) put(s, x);
+  }
+  return by;
+};
+
+const startPlay = h => {
+  const { esc, plural, shuffle, faceOf, person, people, facts, store, save, calm, clips, playClip, epHref, byCode, pickNote, factQ, eps } = h;
+  const F = store.play = Object.assign({ all: 0, now: null, book: {},  streak: 0, last: '', daily: {}, punch: {}, wear: {}, who: {}, seen: {}, best: {}}, store.play), el = () => document.getElementById('play');
+  const day = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, hash = s => { let n = 2166136261; for (let i = 0; i < s.length; i++) n = Math.imul(n ^ s.charCodeAt(i), 16777619); return n >>> 0; };
+  const about = askedAbout(facts, people), riders = people.filter(p => (about.get(p.slug) || []).length >= WHO_ENOUGH && faceOf(p.slug)).sort((a, b) => about.get(b.slug).length - about.get(a.slug).length), rides = new Set(riders.map(p => p.slug));
+  const RANKS = [[0, 'Freshman'], [75, 'Sophomore'], [250, 'Junior'], [600, 'Senior'], [1200, 'Honor student'], [2500, 'Class president'], [5000, 'Valedictorian']], rank = n => RANKS.filter(r => r[0] <= n).length - 1;
+
+  // ---- points, and the little note that pops up when you win some ----
+  const stub = document.createElement('div'); stub.className = 'stub'; stub.setAttribute('role', 'status'); document.body.append(stub); let gone;
+  const tell = t => { stub.textContent = t; stub.classList.remove('up'); void stub.offsetWidth; stub.classList.add('up'); clearTimeout(gone); gone = setTimeout(() => stub.classList.remove('up'), 2600); };
+  const count = () => document.querySelectorAll('[data-tix]').forEach(x => { x.textContent = F.now.toLocaleString('en-US'); });
+  const win = (n, why = '') => { if (n < 1) return; const was = rank(F.all); F.all += n; F.now += n; save(); count(); const is = rank(F.all); tell(is > was ? `You moved up: ${RANKS[is][1]}!` : `+${plural(n, 'point')}${why ? ' ' + why : ''}`); if (is > was) party(); punches(); };
+  const party = () => {
+    if (calm.matches) return; const c = document.createElement('canvas'), g = c.getContext('2d'); c.className = 'party'; c.width = innerWidth; c.height = innerHeight; document.body.append(c);
+    const ink = ['#d2161e', '#ffd60a', '#2f7fc1', '#3f9a4a', '#ef7fa6'];
+    const l = Array.from({ length: 90 }, () => ({ x: innerWidth / 2, y: innerHeight * .75, a: (Math.random() - .5) * 13, b: -8 - Math.random() * 13, r: Math.random() * 6, t: (Math.random() - .5) * .3, c: ink[Math.floor(Math.random() * ink.length)] })), t0 = performance.now();
+    const step = t => { g.clearRect(0, 0, c.width, c.height); for (const p of l) { p.x += p.a; p.y += p.b; p.b += .38; p.a *= .985; p.r += p.t; g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.fillStyle = p.c; g.strokeStyle = '#111'; g.lineWidth = 1.5; g.beginPath(); g.rect(-6, -4, 12, 8); g.fill(); g.stroke(); g.restore(); } if (t - t0 < 2600) requestAnimationFrame(step); else c.remove(); };
+    requestAnimationFrame(step);
+  };
+
+  if (F.now == null) F.now = F.all;
+
+  // ---- the yearbook: a photo of everybody we have a picture of ----
+  const album = people.filter(p => faceOf(p.slug)), PACK = 30;
+  const give = (s = shuffle(album)[0].slug) => { const old = !!F.book[s]; F.book[s] = (F.book[s] || 0) + 1; if (old) { F.now += 4; F.all += 4; } save(); count(); return { s, old }; };
+  const gotPhotos = () => album.filter(p => F.book[p.slug]).length;
+  const book = (fresh = []) => {
+    const free = F.freeDay !== day(), n = gotPhotos();
+    el().innerHTML = `<h2>Your yearbook</h2><p>${n} of ${album.length} photos so far. You get a free one every day, three for ${PACK} points, and now and then somebody hands you one. A photo you already have turns into 4 points.</p>${fresh.length ? `<ul class="new">${fresh.map(({ s, old }) => `<li>${faceOf(s)}<strong>${esc(person.get(s).name)}</strong><small>${old ? 'You have this one: +4 points' : 'New!'}</small></li>`).join('')}</ul>` : ''}
+    <div class="row">${free ? '<button class="btn go" data-free>Get today\'s free photo</button>' : ''}<button class="btn${free ? '' : ' go'}" data-pack${F.now < PACK ? ' disabled' : ''}>Three photos for ${PACK} points</button>${back}</div><p><small>You have <b data-tix>${F.now.toLocaleString('en-US')}</b> points to spend. Spending never lowers your class.</small></p>
+    <ul class="album">${album.map(p => F.book[p.slug] ? `<li><a href="#who/${p.slug}">${faceOf(p.slug)}<span>${esc(p.name)}</span></a></li>` : `<li class="blank"><b aria-hidden="true">?</b><span>${esc(p.name)}</span></li>`).join('')}</ul>`;
+    el().onclick = e => { let got; if (e.target.closest('[data-free]') && F.freeDay !== day()) { F.freeDay = day(); got = [give()]; } else if (e.target.closest('[data-pack]') && F.now >= PACK) { F.now -= PACK; got = [give(), give(), give()]; } if (!got) return; save(); count(); if (got.some(x => !x.old)) party(); punches(); book(got); el().scrollIntoView({ block: 'start' }); el().querySelector('.row .btn:not(:disabled)')?.focus({ preventScroll: true }); };
+  };
+
+  // ---- things that happen while you look around. Jokes of our own, not things from the show ----
+  const EVENTS = [['peter', 'Peter naps on your couch all afternoon and leaves some points in the cushions.', 8], ['stewie', 'Stewie needed parts for a machine. He took some points and will not discuss it.', -5], ['brian', 'Brian asks you to read forty pages of his new novel. You earn every one of these points.', 10], ['mayor-west', 'Mayor West names a holiday after you, then forgets which day it is.', 10], ['evil-monkey', 'Something is breathing in your closet. It is pointing at you. You drop a few points on the way out.', -4],
+    ['giant-chicken', 'A fight crashes straight through this page. When the feathers settle, there are points on the floor.', 12], ['tom-tucker', 'Tom Tucker reads your score on the evening news. He gets it wrong in your favor.', 7], ['carter', 'Carter heard you had points. Now he has some of them.', -6], ['meg', 'Meg saved you a seat at lunch. You sit in it. She is so happy she gives you a photo.', 'photo'], ['death', 'Death had the wrong address. He leaves some points for the trouble.', 9], ['cleveland', 'A bathtub lands on this page. Cleveland is fine. There are points in the tub.', 8],
+    ['bruce', 'Bruce is calling the raffle tonight, and oh, it is your number.', 11], ['seamus', 'Seamus pays you back the points he owed you. You never lent him any.', 6], ['joe', 'Joe runs your license plate. You are clean, and he is a little let down.', 7], ['greased-up-deaf-guy', 'The Greased-up Deaf Guy slides past with some of your points. Nobody could hold on to him.', -5], ['angela', 'Angela signs your brewery time sheet without looking at it.', 9], ['principal-shepherd', 'Principal Shepherd lost the grades, so everybody gets extra credit.', 10], ['rupert', 'Rupert saw the whole thing and says nothing. He slips you a photo.', 'photo'],
+    ['jerome', 'Jerome slides one down the bar to you. There are points under the coaster.', 6], ['kool-aid-man', 'The Kool-Aid Man comes through the wall, sees your face, and pays for the wall.', 12], ['chris', 'Chris found a photo in his laundry pile and thinks it might be yours.', 'photo'], ['lois', 'Lois is giving piano lessons for points today. You are very bad. She pays you to stop.', 9]].filter(x => faceOf(x[0]));
+  const note = document.createElement('div'); note.className = 'event'; note.hidden = true; note.setAttribute('role', 'status'); document.body.append(note); note.onclick = e => { if (e.target.closest('button,a')) note.hidden = true; };
+  const happen = () => {
+    if (!note.hidden) return; F.evN = (F.evN || 0) + 1; const [s, say, pay] = shuffle(EVENTS.filter(x => x[0] !== F.evLast))[0]; F.evLast = s; let end;
+    if (pay === 'photo') { const g = give(); end = g.old ? `It is ${person.get(g.s).name}, and you had that one: +4 points` : `New yearbook photo: ${person.get(g.s).name}`; } else { const n = pay < 0 ? -Math.min(-pay, F.now) : pay; F.now += n; if (n > 0) F.all += n; end = n < 0 ? `You lost ${plural(-n, 'point')}` : n ? `+${n} points` : 'You had no points to lose'; }
+    save(); count(); note.innerHTML = `${faceOf(s)}<div><strong>Something happened!</strong><p>${esc(say)}</p><b>${esc(end)}</b></div><button aria-label="Close">\u00d7</button>`; note.hidden = false; punches();
+  };
+
+  // ---- trophies ----
+  const eggs = () => { try { return JSON.parse(localStorage.getItem('fg-secrets')).length || 0; } catch { return 0; } }, tapes = () => { try { const t = JSON.parse(localStorage.getItem('fg-drive-v1')).tapes; return (Array.isArray(t) ? t : Object.keys(t || {})).length; } catch { return 0; } }, seen = k => Object.keys(F.seen).filter(x => x.startsWith(k + '/')).length, tops = () => Object.values(F.who).filter(n => n >= 9).length;
+  const PUNCH = [
+    ['ep10', 'Channel surfer', 'Open 10 episode pages', () => [seen('ep'), 10]], ['ep100', 'Never leaves the couch', 'Open 100 episode pages', () => [seen('ep'), 100]], ['who25', 'Knows everybody', 'Read 25 character files', () => [seen('who'), 25]],
+    ['cut25', 'This is like that time', 'Open 25 cutaways', () => [seen('cut'), 25]], ['canon', 'Continuity police', 'Read every canon section', () => [seen('canon'), 13]], ['story5', 'Follows the thread', 'Open 5 storylines', () => [seen('story'), 5]],
+    ['day3', 'Back again', 'Play the Daily Quiz 3 days in a row', () => [F.topStreak || 0, 3]], ['day7', 'Season pass', 'Play the Daily Quiz 7 days in a row', () => [F.topStreak || 0, 7]], ['five', 'Clean sweep', 'Get all of a Daily Quiz right', () => [F.best.daily || 0, 5]],
+    ['fast', 'Quick on the draw', 'Score 12 in Sixty Seconds', () => [F.best.sprint || 0, 12]], ['zoom', 'Eagle eye', 'Name 10 in a row in Zoomed In', () => [F.best.zoom || 0, 10]], ['match', 'Steel trap', 'Finish Memory Match in 14 turns or fewer', () => [F.best.match && F.best.match <= 14 ? 1 : 0, 1]],
+    ['who1', 'Biggest fan', 'Get 9 or more on a character quiz', () => [tops(), 1]], ['who10', 'Fan club president', 'Get 9 or more on 10 character quizzes', () => [tops(), 10]], ['book', 'Class photographer', 'Collect 25 yearbook photos', () => [gotPhotos(), 25]], ['book2', 'Yearbook editor', 'Collect 100 yearbook photos', () => [gotPhotos(), 100]], ['fake', 'Lie detector', 'Get a streak of 10 in Real or Fake', () => { try { return [JSON.parse(localStorage.getItem('fg-real-or-fake')).top || 0, 10]; } catch { return [0, 10]; } }],
+    ['clam', 'Closing time', 'Finish a game at the Clam', () => [F.clamDone || 0, 1]], ['redo', 'Learned something', 'Make up 20 questions you missed', () => [F.fixed || 0, 20]], ['found', 'Finders keepers', 'Find 10 A+ stamps on pictures', () => [F.got || 0, 10]], ['eggs', 'Snoop', 'Find 5 of the site\'s secrets', () => [eggs(), 5]], ['tapes', 'Tape collector', 'Unlock 10 tapes in the driving game', () => [tapes(), 10]]
+  ];
+  const punches = () => { for (const [id, name, , at] of PUNCH) { const [n, of] = at(); if (n >= of && !F.punch[id]) { F.punch[id] = day(); F.all += 25; F.now += 25; save(); count(); setTimeout(() => { tell(`Trophy: ${name}! +25 points`); party(); }, 900); } } };
+
+  // ---- site colors, one for each class you move up ----
+  const PAINTS = [['', 'Griffin red', 0], ['brewery', 'Brewery brown', 1], ['clam', 'Clam green', 2], ['meg', 'Meg pink', 3], ['petoria', 'Petoria purple', 5]];
+  const dress = () => { if (F.wear.paint) document.documentElement.dataset.paint = F.wear.paint; else delete document.documentElement.dataset.paint; };
+
+  // ---- owners ----
+  let owners = null, ownersAt = 0, asking = null;
+  const loadOwners = async (now) => {
+    if (!fgScores.on) return null; if (!now && Date.now() - ownersAt < 60000) return asking || owners; if (asking) return asking;
+    ownersAt = Date.now(); asking = fgScores.owners().then(l => {
+      if (!Array.isArray(l)) return owners; owners = new Map(l.map(x => [x.who, x]));
+      for (const s of Object.keys(F.mine || {})) if (!owners.get(s)?.mine) { delete F.mine[s]; const o = owners.get(s); if (o) { (F.lost ||= {})[s] = o.name; tell(`${o.name} took ${person.get(s)?.name || s} from you!`); } }
+      for (const x of l) if (x.mine && F.lost) delete F.lost[x.who]; F.mine = Object.fromEntries(l.filter(x => x.mine).map(x => [x.who, 1])); save(); return owners;
+    }).catch(() => owners).finally(() => { asking = null; }); return asking;
+  };
+  const clock = s => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, '0')}`;
+  const plate = s => { const o = owners?.get(s); return o ? `<b>${o.mine ? 'You own this one' : `Owned by ${esc(o.name)}`}</b> ${o.score} of 10 in ${clock(+o.secs)}` : owners ? '<b>Nobody owns this one</b> Be the first' : F.who[s] ? `<b>Your best</b> ${F.who[s]} of 10` : '<b>Not played yet</b>'; };
+  const fillPlates = () => loadOwners().then(() => document.querySelectorAll('[data-plate]').forEach(x => { x.innerHTML = plate(x.dataset.plate); }));
+  const ownerBox = s => rides.has(s) ? (setTimeout(fillPlates), `<div class="deed"><div data-plate="${s}">${plate(s)}</div><a class="btn go" href="#play/who/${s}">Take the ${esc(person.get(s).name)} quiz</a></div>`) : '';
+
+  // ---- one quiz for all the games ----
+  let game = null, tick = 0; const stop = () => { clearInterval(tick); game = null; };
+  const ask = (g, over) => { // g: { name, qs, i, right, secs, pick }
+    const q = g.qs[g.i], done = g.pick != null, ok = done && q.opts[g.pick] === q.a;
+    el().innerHTML = `<div class="row spread"><b>${esc(g.name)}: ${g.i + 1} of ${g.qs.length}</b><b>${g.right} right</b></div><div class="bar"><i style="width:${(g.i + done) / g.qs.length * 100}%"></i></div>
+    <div class="card"><p class="q">${esc(q.q)}</p><div class="ans">${q.opts.map((o, i) => `<button data-pick="${i}"${done ? ' disabled' : ''} class="${done ? o === q.a ? 'yes' : i === g.pick ? 'no' : '' : ''}">${esc(o)}${done && o === q.a ? ' (correct)' : done && i === g.pick ? ' (your answer)' : ''}</button>`).join('')}</div>${done ? `<div role="status"><p><b>${ok ? 'Right.' : 'Not quite.'}</b> ${esc(q.extra || '')}</p>${ok ? '' : (n => n && `<p class="whynot">${n}</p>`)(pickNote(q, q.opts[g.pick])) || ''}</div>` : ''}</div>
+    <div class="row">${done ? `<button class="btn go" data-next>${g.i + 1 < g.qs.length ? 'Next question' : 'See how you did'}</button>` : ''}<a class="lk" href="#play">Leave the game</a></div>`;
+    if (!done) g.from = performance.now();
+    el().onclick = e => {
+      const p = e.target.closest('[data-pick]'), n = e.target.closest('[data-next]');
+      if (p && g.pick == null) { g.pick = +p.dataset.pick; g.secs += (performance.now() - g.from) / 1000; mark(q.q, q.opts[g.pick] === q.a); if (q.opts[g.pick] === q.a) g.right++; else (g.miss ||= []).push(q); g.marks = (g.marks || '') + (q.opts[g.pick] === q.a ? '1' : '0'); ask(g, over); el().querySelector('[data-next]').focus({ preventScroll: true }); }
+      else if (n) { g.i++; g.pick = null; if (g.i >= g.qs.length) over(g); else { ask(g, over); el().querySelector('[data-pick]').focus({ preventScroll: true }); } }
+    };
+  };
+  const missed = g => g.miss?.length ? `<div class="card"><h3 style="margin:0">Worth another look</h3><ul class="miss">${g.miss.map(m => `<li>${esc(m.q)}<br><b>${esc(m.a)}</b></li>`).join('')}</ul></div>` : '';
+  const back = '<a class="btn" href="#play">More games</a>';
+
+  // ---- the games ----
+  const dailyQs = d => { const lv = { 2: 1, 3: 2, 4: 2 }, out = []; for (const [l, n] of Object.entries(lv)) out.push(...facts.filter(x => x.level === +l && x.wrong.length === 3 && x.q.length < 130 && !/\bwhich (episode|season)\b/i.test(x.q)).sort((a, b) => hash(d + a.q) - hash(d + b.q)).slice(0, n)); return out.map(x => ({ ...factQ(x), opts: [x.a, ...x.wrong].sort((a, b) => hash(d + a) - hash(d + b)) })); };
+  const daily = () => {
+    const d = day(), had = F.daily.day === d && F.daily, show = z => {
+      const row = [...z.marks].map(m => `<i class="${m === '1' ? 'y' : 'n'}">${m === '1' ? 'Right' : 'Wrong'}</i>`).join(''), text = `Family Guy Daily Quiz, ${new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric' })}: ${[...z.marks].map(m => m === '1' ? '\u{1F7E9}' : '\u{1F7E5}').join('')} ${z.right} of 5${F.streak > 1 ? `, ${F.streak} days in a row` : ''}`;
+      el().innerHTML = `<h2>${z.right === 5 ? 'All five!' : `You got ${z.right} of 5`}</h2><p class="marks">${row}</p><p>${F.streak > 1 ? `That is ${F.streak} days in a row.` : 'Come back tomorrow to start a streak.'} Everybody gets the same five questions today, and new ones come at midnight.</p><div class="row"><button class="btn go" data-copy>Copy my result</button>${back}</div><p role="status" data-said></p>${owners ? `${z.right && !z.sent ? '<div id="play-post"></div>' : ''}<section class="card board"><h3>Today\'s board</h3><div data-board></div></section>` : ''}${missed(z)}`;
+      const board = el().querySelector('[data-board]'), post = document.getElementById('play-post'); if (board) fgScores.list(board, 'daily-' + z.day, false); if (post) fgScores.sign(post, { board: 'daily-' + z.day, score: z.right, total: 5, secs: z.secs }, { name: store.nick, onName: n => { store.nick = n; save(); }, onDone: () => { z.sent = true; save(); show(z); } });
+      if (!owners) loadOwners().then(() => { if (owners && F.daily === z && location.hash === '#play/daily') show(z); });
+      el().onclick = e => { if (e.target.closest('[data-copy]')) navigator.clipboard.writeText(text + ' https://familyguystudyguide.com/#play/daily').then(() => { el().querySelector('[data-said]').textContent = 'Copied. Paste it anywhere.'; }, () => { el().querySelector('[data-said]').textContent = text; }); };
+    };
+    if (had) { show(had); return; }
+    game = { name: 'Daily Quiz', qs: dailyQs(d), i: 0, right: 0, secs: 0, pick: null };
+    ask(game, g => { const y = new Date(); y.setDate(y.getDate() - 1); F.streak = F.last === day(y) ? F.streak + 1 : 1; F.last = d; F.topStreak = Math.max(F.topStreak || 0, F.streak); F.best.daily = Math.max(F.best.daily || 0, g.right); F.daily = { day: d, right: g.right, secs: Math.max(3, Math.round(g.secs * 10) / 10), marks: g.marks, miss: (g.miss || []).map(m => ({ q: m.q, a: m.a })) }; save(); win(g.right * 5 + Math.min(F.streak, 7) * 2, F.streak > 1 ? 'with your streak' : ''); if (g.right === 5) party(); show(F.daily); });
+  };
+  const whoQuiz = s => {
+    if (!rides.has(s)) { location.hash = 'play/owners'; return; } const p = person.get(s), pool = about.get(s);
+    const begin = () => { const asked = F.asked ||= {}; const qs = ((k, l) => shuffle(l).sort((a, b) => (asked[k(a)] || 0) - (asked[k(b)] || 0)).slice(0, WHO_ROUND).map(x => { asked[k(x)] = (asked[k(x)] || 0) + 1; return x; }))(x => hash(x.q).toString(36), pool);
+      game = { name: p.name, qs: qs.map(factQ), i: 0, right: 0, secs: 0, pick: null };
+      ask(game, async g => { F.whoDay = day(); const was = F.who[s] || 0; F.who[s] = Math.max(was, g.right); save(); const secs = Math.max(8, Math.round(g.secs * 10) / 10); win(g.right * 2 + (g.right === 10 && was < 10 ? 20 : 0)); if (g.right >= 9) party();
+        await loadOwners(true); const o = owners?.get(s), beats = g.right > 0 && (!o || g.right > o.score || (g.right === o.score && secs < +o.secs)); if (game !== g) return;
+        el().innerHTML = `<div class="prize">${faceOf(s)}<div><h2>${g.right} of 10 in ${clock(secs)}</h2><p>${!owners ? (g.right > was ? `That is your best on ${esc(p.name)}.` : `Your best on ${esc(p.name)} is ${F.who[s]}.`) : o?.mine ? (beats ? 'You beat your own record.' : `You still own ${esc(p.name)}.`) : beats ? `${o ? `That beats ${esc(o.name)}. ` : ''}Sign your name and ${esc(p.name)} is yours.` : `${esc(o.name)} still owns ${esc(p.name)} with ${o.score} of 10 in ${clock(+o.secs)}.`}</p></div></div>${owners && g.right > 0 ? '<div id="play-post"></div>' : ''}<div class="row"><button class="btn go" data-again>Try again</button><a class="btn" href="#who/${s}">Study the file on ${esc(p.name)}</a><a class="btn" href="#play/owners">All the characters</a></div>${missed(g)}`;
+        el().onclick = e => { if (e.target.closest('[data-again]')) begin(); }; const post = document.getElementById('play-post');
+        if (post) fgScores.sign(post, { board: 'who-' + s, score: g.right, total: 10, secs }, { name: store.nick, onName: n => { store.nick = n; save(); }, onDone: () => loadOwners(true).then(() => { const x = owners?.get(s); if (x?.mine) { party(); tell(`You own ${p.name}!`); } post.innerHTML = `<p role="status"><b>${x?.mine ? `${esc(p.name)} is yours until somebody beats you.` : 'Saved, but the owner is still ahead.'}</b></p>`; }) });
+      }); };
+    el().innerHTML = `<div class="prize">${faceOf(s)}<div><h2>Who knows ${esc(p.name)} best?</h2><p>Ten questions about ${esc(p.name)}. The most right answers wins, and the clock breaks ties. It only runs while a question is waiting for you.</p><div class="deed-line" data-plate="${s}">${plate(s)}</div><div class="row"><button class="btn go" data-go>Start the clock</button>${back}</div></div></div>${owners ? `<section class="card board"><h3>Best on ${esc(p.name)}</h3><div data-board></div></section>` : ''}`;
+    el().onclick = e => { if (e.target.closest('[data-go]')) { begin(); el().querySelector('[data-pick]').focus({ preventScroll: true }); } };
+    const board = el().querySelector('[data-board]'); if (board) fgScores.list(board, 'who-' + s, false); else fillPlates().then(() => { if (owners && el().querySelector('[data-go]') && !el().querySelector('[data-board]')) whoQuiz(s); });
+  };
+  const ownersPage = () => {
+    const mine = riders.filter(p => owners?.get(p.slug)?.mine).length;
+    el().innerHTML = `<h2>Own a character</h2><p>${riders.length} characters are up for grabs. Get the best score on a character's quiz and your name goes on their page until somebody beats you.${mine ? ` You own ${mine}.` : ''}</p><ul class="stalls">${riders.map(p => `<li><a href="#play/who/${p.slug}">${faceOf(p.slug)}<strong>${esc(p.name)}</strong><span data-plate="${p.slug}">${plate(p.slug)}</span></a></li>`).join('')}</ul><div class="row">${back}</div>`; el().onclick = null; fillPlates();
+  };
+  const sprint = () => {
+    const pool = () => shuffle(facts.filter(x => x.level < 4 && x.wrong.length === 3 && x.q.length < 105 && Math.max(x.a.length, ...x.wrong.map(w => w.length)) < 40));
+    const intro = () => { el().innerHTML = `<h2>Sixty Seconds</h2><p>Answer as many as you can in a minute. A right answer adds one, a wrong one takes one away, and five in a row buys five more seconds.</p><p>${F.best.sprint ? `Your best is ${F.best.sprint}.` : 'No score yet.'}</p><div class="row"><button class="btn go" data-go>Start the clock</button>${back}</div>`; el().onclick = e => { if (e.target.closest('[data-go]')) go(); }; };
+    const go = () => {
+      const qs = pool(), me = game = { sprint: 1 }; let i = 0, n = 0, top = 0, hot = 0, end = Date.now() + 60000;
+      el().innerHTML = '<div class="row spread"><b data-left>60</b><b data-n>0</b></div><div class="bar"><i data-fuse style="width:100%"></i></div><div class="card quick"><p class="q"></p><div class="ans"></div></div><p data-hot role="status"></p>';
+      const draw = () => { const q = me.q = factQ(qs[i++ % qs.length]); el().querySelector('.q').textContent = q.q; el().querySelector('.ans').innerHTML = q.opts.map((o, k) => `<button data-pick="${k}">${esc(o)}</button>`).join(''); };
+      el().onclick = e => {
+        const b = e.target.closest('[data-pick]'); if (!b || me.wait || me !== game) return; const ok = me.q.opts[+b.dataset.pick] === me.q.a; me.wait = true; mark(me.q.q, ok); if (!ok) (me.miss ||= []).push(me.q); b.className = ok ? 'yes' : 'no'; if (!ok) el().querySelectorAll('.ans button')[me.q.opts.indexOf(me.q.a)].className = 'yes';
+        n = Math.max(0, n + (ok ? 1 : -1)); top = Math.max(top, n); hot = ok ? hot + 1 : 0; if (hot && hot % 5 === 0) end += 5000; el().querySelector('[data-n]').textContent = n; el().querySelector('[data-hot]').textContent = hot > 1 ? `${hot} in a row${hot % 5 ? '' : '. Five more seconds!'}` : '';
+        setTimeout(() => { me.wait = false; if (game === me) draw(); }, ok ? 220 : 900);
+      };
+      draw(); clearInterval(tick); tick = setInterval(() => {
+        if (game !== me) { clearInterval(tick); return; } const ms = Math.max(0, end - Date.now()), left = el().querySelector('[data-left]'); if (left) { left.textContent = plural(Math.ceil(ms / 1000), 'second'); el().querySelector('[data-fuse]').style.width = Math.min(100, ms / 600) + '%'; } if (ms) return; clearInterval(tick); game = null;
+        F.sprintDay = day(); const best = n > (F.best.sprint || 0); if (best) F.best.sprint = n; save(); if (n > 11) party(); win(n);
+        el().innerHTML = `<h2>You scored ${n}</h2><p>${best ? 'That is your best yet.' : `Your best is ${F.best.sprint || 0}.`}</p>${owners && n ? '<div id="play-post"></div>' : ''}<div class="row"><button class="btn go" data-go>Go again</button>${back}</div>${missed(me)}`; el().onclick = e => { if (e.target.closest('[data-go]')) go(); };
+        const post = document.getElementById('play-post'); if (post) fgScores.sign(post, { board: 'sprint', score: Math.min(n, 90), total: 1 }, { name: store.nick, onName: x => { store.nick = x; save(); }, onDone: () => { post.insertAdjacentHTML('beforeend', '<p><a href="#scores">See the leaderboard</a></p>'); } });
+      }, 200);
+    }; loadOwners(); intro();
+  };
+  const faced = people.filter(p => faceOf(p.slug));
+  const zoom = () => {
+    let run = 0; const deck = shuffle(faced); let i = 0;
+    const next = () => {
+      const p = deck[i++ % deck.length], opts = shuffle([p, ...shuffle(faced.filter(x => x !== p)).slice(0, 3)]); let worth = 5, done = false; const face = faceOf(p.slug), z = +(face.match(/--z:([\d.]+)/) || [0, 1])[1];
+      el().innerHTML = `<div class="row spread"><b>Zoomed In</b><b>${run ? `${run} in a row` : 'Who is this?'}</b></div><div class="lens">${face}</div><p data-worth>Worth ${worth} points. Zooming out costs one.</p><div class="ans">${opts.map((o, k) => `<button data-pick="${k}">${esc(o.name)}</button>`).join('')}</div><div class="row" data-foot><button class="btn" data-out>Zoom out</button><a class="lk" href="#play">Leave the game</a></div>`;
+      const f = el().querySelector('.lens .face'), set = () => f.style.setProperty('--z', (z * (1 + (worth - 1) * .75)).toFixed(2)); set();
+      el().onclick = e => {
+        if (e.target.closest('[data-out]') && !done && worth > 1) { worth--; set(); el().querySelector('[data-worth]').textContent = `Worth ${plural(worth, 'point')}.${worth > 1 ? '' : ' That is as far as it goes.'}`; e.target.disabled = worth < 2; return; }
+        const b = e.target.closest('[data-pick]'); if (e.target.closest('[data-more]')) { next(); el().querySelector('[data-pick]').focus({ preventScroll: true }); return; } if (!b || done) return; done = true; const ok = opts[+b.dataset.pick] === p; f.style.setProperty('--z', z);
+        el().querySelectorAll('.ans button').forEach((x, k) => { x.disabled = true; x.className = opts[k] === p ? 'yes' : x === b ? 'no' : ''; }); run = ok ? run + 1 : 0; F.best.zoom = Math.max(F.best.zoom || 0, run); save(); if (ok) win(worth);
+        el().querySelector('[data-worth]').innerHTML = `<b>${ok ? 'Right.' : 'Nope.'}</b> <a href="#who/${p.slug}">${esc(p.name)}</a>. ${esc(p.role)}.`; el().querySelector('[data-foot]').innerHTML = `<button class="btn go" data-more>Next face</button>${back}`; el().querySelector('[data-more]').focus({ preventScroll: true });
+      };
+    }; next();
+  };
+  const match = () => {
+    const cards = shuffle(shuffle(faced).slice(0, 8).flatMap(p => [p, p])); let open = [], turns = 0, left = 8, wait = false;
+    el().innerHTML = `<div class="row spread"><b>Memory Match</b><b data-n>0 turns</b></div><div class="mem">${cards.map((p, i) => `<button data-c="${i}" aria-label="Card ${i + 1}, face down"><span class="flap"></span></button>`).join('')}</div><div class="row" data-foot><a class="lk" href="#play">Leave the game</a></div>`;
+    el().onclick = e => {
+      if (e.target.closest('[data-more]')) { match(); return; } const b = e.target.closest('[data-c]'); if (!b || wait || b.classList.contains('up')) return; const p = cards[+b.dataset.c]; b.classList.add('up'); b.innerHTML = `${faceOf(p.slug)}<small>${esc(p.name)}</small>`; b.setAttribute('aria-label', p.name); open.push(b);
+      if (open.length < 2) return; turns++; el().querySelector('[data-n]').textContent = plural(turns, 'turn'); const [a, c] = open; open = [];
+      if (cards[+a.dataset.c] === p) { a.classList.add('won'); c.classList.add('won'); if (!--left) { const best = !F.best.match || turns < F.best.match; if (best) F.best.match = turns; save(); win(Math.max(4, 26 - turns)); party(); el().querySelector('[data-foot]').innerHTML = `<p><b>All matched in ${turns} turns.</b> ${best ? 'That is your best.' : `Your best is ${F.best.match}.`}</p><button class="btn go" data-more>Deal again</button>${back}`; } return; }
+      wait = true; setTimeout(() => { for (const x of [a, c]) { x.classList.remove('up'); x.innerHTML = '<span class="flap"></span>'; x.setAttribute('aria-label', `Card ${+x.dataset.c + 1}, face down`); } wait = false; }, 950);
+    };
+  };
+  const colors = () => {
+    el().innerHTML = `<h2>Site colors</h2><p>Move up a class and you get a new color for the whole site.</p><ul class="shelf-list">${PAINTS.map(([v, name, at]) => { const on = (F.wear.paint || '') === v, own = rank(F.all) >= at; return `<li><span class="sample ${v}" aria-hidden="true"></span><strong>${name}</strong><small>${own ? 'Yours' : `Comes with ${RANKS[at][1]}, at ${RANKS[at][0].toLocaleString('en-US')} points`}</small><button class="btn${on ? '' : ' go'}" data-paint-it="${v}"${on || !own ? ' disabled' : ''}>${on ? 'In use' : own ? 'Use it' : 'Locked'}</button></li>`; }).join('')}</ul><div class="row">${back}</div>`;
+    el().onclick = e => { const b = e.target.closest('[data-paint-it]'); if (!b) return; F.wear.paint = b.dataset.paintIt; save(); dress(); colors(); };
+  };
+  // who owns the most characters, counted from the owners list
+  const honors = async () => {
+    el().onclick = null; el().innerHTML = '<h2>The honor roll</h2><p role="status">Loading.</p>'; const at = location.hash; await loadOwners(true); if (location.hash !== at) return;
+    const by = new Map(); for (const [who, o] of owners || []) if (rides.has(who)) { const x = by.get(o.owner) || by.set(o.owner, { name: o.name, mine: o.mine, who: [] }).get(o.owner); x.who.push(who); } const l = [...by.values()].sort((a, b) => b.who.length - a.who.length).slice(0, 20);
+    el().innerHTML = `<h2>The honor roll</h2><p>Who owns the most characters right now. There are ${riders.length} to take.</p>${l.length ? `<ol class="honor">${l.map((x, i) => `<li class="${x.mine ? 'now' : ''}"><b>${i + 1}</b><div><strong>${esc(x.name)}${x.mine ? ' (you)' : ''}</strong><span>${plural(x.who.length, 'character')}</span></div><div class="mugs">${x.who.slice(0, 8).map(w => `<a href="#play/who/${w}" title="Take ${esc(person.get(w).name)}">${faceOf(w)}</a>`).join('')}</div></li>`).join('')}</ol>` : `<p><b>${owners ? 'Nobody owns a character yet.' : 'The honor roll is not open yet.'}</b> ${owners ? 'Take one and you are at the top.' : 'Your scores are kept on this device until it is.'}</p>`}<div class="row"><a class="btn go" href="#play/owners">Take a character</a><a class="btn" href="#scores">All the leaderboards</a>${back}</div>`;
+  };
+  const lostBox = () => { const l = Object.entries(F.lost || {}).filter(([s]) => rides.has(s)).slice(0, 3); return l.length ? `<div class="deed lostbox"><div>${l.map(([s, n]) => `<b>${esc(n)} took ${esc(person.get(s).name)} from you</b>`).join('')}</div><a class="btn go" href="#play/who/${l[0][0]}">Take ${esc(person.get(l[0][0]).name)} back</a></div>` : ''; };
+  const trophies = () => { const got = Object.keys(F.punch).length; return `<h2 class="sec">Trophy case</h2><p>${got} of ${PUNCH.length} so far. Each one pays 25 points.</p><ul class="badges">${PUNCH.map(([id, name, say, at]) => { const [n, of] = at(); return `<li class="${F.punch[id] ? 'got' : ''}"><strong>${name}</strong><span>${say}</span><div class="bar"><i style="width:${F.punch[id] ? 100 : Math.min(100, n / of * 100)}%"></i></div><small>${F.punch[id] ? 'Got it' : `${Math.min(n, of)} of ${of}`}</small></li>`; }).join('')}</ul>`; };
+  const home = () => {
+    const r = rank(F.all), up = RANKS[r + 1], d = F.daily.day === day(), y = new Date(); y.setDate(y.getDate() - 1); const live = F.last === day() || F.last === day(y) ? F.streak : 0, look = shuffle(faced), mug = () => faceOf(look.pop().slug);
+    const tile = (href, pic, name, say, go, big = '') => `<li class="${big}"><a href="${href}"><span class="pics">${pic}</span><strong>${name}</strong><span>${say}</span><em>${go}</em></a></li>`;
+    document.getElementById('play-top').innerHTML = `<div class="top"><h1>Play</h1><p>Win points here, and anywhere else on the site: answer the questions tucked into the pages, open new things, and grab the A+ stamps that turn up on pictures.</p><div class="purse"><span class="points"><b data-tix>${F.now.toLocaleString('en-US')}</b> points</span><div><b>${RANKS[r][1]}</b><div class="bar"><i style="width:${up ? (F.all - RANKS[r][0]) / (up[0] - RANKS[r][0]) * 100 : 100}%"></i></div><small>${up ? `${plural(up[0] - F.all, 'more point')} to reach "${up[1]}"` : 'Top rank'}${live > 1 ? `. ${live} days in a row` : ''}</small></div></div></div>`;
+    el().innerHTML = `${lostBox()}<h2>Do these every day</h2><ul class="daily">${[['#play/daily', 'Take the Daily Quiz', d], ['#play/yearbook', 'Get your free yearbook photo', F.freeDay === day()], ['#play/owners', 'Try for a character', F.whoDay === day()], owed().length ? ['#play/redo', `Make up ${plural(owed().length, 'missed question')}`, false] : ['#play/sprint', 'Beat your Sixty Seconds score', F.sprintDay === day()]].map(([h, t, ok]) => `<li class="${ok ? 'done' : ''}"><a href="${h}">${t}</a><b>${ok ? 'Done' : 'Not yet'}</b></li>`).join('')}</ul><h2 class="sec">Games</h2><ul class="games">${tile('#play/daily', mug() + mug() + mug(), 'Daily Quiz', 'Five questions, the same ones for everybody, with a new board every day.', d ? `Done: ${F.daily.right} of 5` : 'Play today\'s', 'big')}${tile('#play/owners', mug() + mug() + mug(), 'Own a character', `${riders.length} of them are up for grabs. The best score puts your name on their page.`, 'Pick one', 'big')}${tile('#play/sprint', mug(), 'Sixty Seconds', 'As many as you can before the clock runs out.', F.best.sprint ? `Best: ${F.best.sprint}` : 'Start')}${tile('#play/zoom', `<span class="near">${mug()}</span>`, 'Zoomed In', 'Who is that? You are standing much too close.', F.best.zoom ? `Best run: ${F.best.zoom}` : 'Look')}${tile('#play/match', mug() + mug(), 'Memory Match', 'Turn over faces and find the pairs.', F.best.match ? `Best: ${F.best.match} turns` : 'Deal')}${tile('#fake', mug(), 'Real or Fake', 'Did the show do this cutaway, or did we make it up?', 'Decide')}${tile('game/', '<img src="game/preview.webp" alt="" loading="lazy">', 'Drive around Quahog', 'The whole town in 3D, with questions to get through.', 'Get in')}${tile('#play/clam', ['peter', 'quagmire', 'joe'].map(faceOf).join(''), 'Last Call at the Clam', 'Pass the phone around the bar. Miss a question, take a sip.', 'Open a tab')}${tile('#trivia', mug(), 'Trivia', `${facts.length.toLocaleString('en-US')} questions we wrote ourselves.`, 'Quiz me')}</ul>
+    <div class="row"><a class="btn go" href="#play/honors">The honor roll</a><a class="btn" href="#play/locker">Your locker</a><a class="btn" href="#play/yearbook">Your yearbook</a></div>`;
+    el().onclick = null;
+  };
+
+  // ---- Last Call at the Clam: pass one phone around, and a miss costs you a sip of whatever you have ----
+  const HOUSE = ['Go around the table naming cutaways. The first one to repeat or freeze takes a sip.', 'Everybody points at whoever does the best Stewie voice. That person hands out two sips.', 'First one to hum the theme song hands out a sip.', 'Nobody may say the name "Peter" until the next house rule. Slip up and take a sip.', 'Go around the table naming people who work in Quahog. The first one stuck takes a sip.', 'Everybody who has rewatched an episode this week hands out a sip.', 'Describe a cutaway without naming anybody in it. Whoever guesses it hands out a sip. If nobody does, you take one.', 'Name an episode by its title. The next person names another. Keep going until somebody blanks and sips.', 'Last one to touch the table takes a sip.', 'Quote any character except the Griffins. If the table knows who it is, everybody else sips.'];
+  const clam = () => {
+    const names = F.bar ||= ['', '']; el().innerHTML = `<h2>Last Call at the Clam</h2><p>Pass one phone around the table. On your turn, order a question. Get a house pour wrong and you take a sip. Get a top shelf one right and you hand out two, but miss it and they are yours. Fewest sips after five rounds wins.</p><form class="card tab-sheet"><h3>Who is at the table?</h3><div class="seats">${names.map((n, i) => `<input aria-label="Player ${i + 1}" maxlength="14" placeholder="Player ${i + 1}" value="${esc(n)}" autocomplete="off">`).join('')}</div><div class="row"><button class="btn" type="button" data-seat${names.length > 7 ? ' disabled' : ''}>Pull up a stool</button><button class="btn go">Open the tab</button></div></form><p><small>A sip of anything counts, water too. If it is alcohol, be old enough, go slow, and do not drive.</small></p><div class="row">${back}</div>`;
+    const read = () => [...el().querySelectorAll('.seats input')].map(x => x.value.trim());
+    el().onclick = e => { if (e.target.closest('[data-seat]')) { F.bar = [...read(), '']; clam(); [...el().querySelectorAll('.seats input')].at(-1).focus(); } };
+    el().querySelector('form').onsubmit = e => { e.preventDefault(); F.bar = read(); save(); bar(F.bar.map((n, i) => ({ name: n || `Player ${i + 1}`, sips: 0, right: 0 }))); };
+  };
+  const bar = seats => {
+    const easy = shuffle(facts.filter(x => x.level < 4 && x.wrong.length === 3)), hard = shuffle(facts.filter(x => x.level > 3 && x.wrong.length === 3)), rules = shuffle(HOUSE); let turn = 0, dealt = 0; const last = seats.length * 5, me = game = { bar: 1 };
+    const tab = () => `<ul class="bar-tab">${seats.map((s, i) => `<li class="${i === turn % seats.length && turn < last ? 'up' : ''}"><strong>${esc(s.name)}</strong><span class="mug" style="--full:${Math.max(0, 1 - s.sips / 12)}" aria-hidden="true"></span><small>${plural(s.sips, 'sip')}</small></li>`).join('')}</ul>`, show = html => { el().innerHTML = `${tab()}<div class="card">${html}</div><div class="row"><a class="lk" href="#play">Close the tab</a></div>`; };
+    const next = () => {
+      if (game !== me) return; if (turn >= last) { const low = Math.min(...seats.map(s => s.sips)), won = seats.filter(s => s.sips === low); win(10); party(); F.clamDone = 1; save(); punches(); show(`<h2>${won.map(s => esc(s.name)).join(' and ')} ${won.length > 1 ? 'are' : 'is'} still standing</h2><p>${plural(low, 'sip')}, the fewest at the table.</p><div class="row"><button class="btn go" data-again>Another round</button></div>`); el().onclick = e => { if (e.target.closest('[data-again]')) bar(seats.map(s => ({ name: s.name, sips: 0, right: 0 }))); }; return; }
+      const s = seats[turn % seats.length];
+      if (turn && turn % 5 === 0 && dealt < turn) { dealt = turn; show(`<h3>House rule, for everybody</h3><p class="q">${esc(rules[(turn / 5) % rules.length])}</p><p>Who has to sip?</p><div class="row">${seats.map((x, i) => `<button class="btn" data-sip="${i}">${esc(x.name)}</button>`).join('')}<button class="btn go" data-on>Done</button></div>`); el().onclick = e => { const b = e.target.closest('[data-sip]'); if (b) { seats[+b.dataset.sip].sips++; b.classList.add('sipped'); el().querySelector('.bar-tab').outerHTML = tab(); } else if (e.target.closest('[data-on]')) next(); }; return; }
+      show(`<h2>${esc(s.name)}, what are you having?</h2><div class="row"><button class="btn go" data-pour="1">House pour</button><button class="btn" data-pour="2">Top shelf</button></div><p>House pour: miss it, one sip. Top shelf: harder, for two.</p>`);
+      el().onclick = e => {
+        const o = e.target.closest('[data-pour]'); if (!o) return; const n = +o.dataset.pour, q = factQ((n > 1 ? hard : easy)[turn % 200]);
+        show(`<p class="meta">${esc(s.name)}, for ${plural(n, 'sip')}</p><p class="q">${esc(q.q)}</p><div class="ans">${q.opts.map((x, i) => `<button data-pick="${i}">${esc(x)}</button>`).join('')}</div>`); el().querySelector('[data-pick]').focus({ preventScroll: true });
+        el().onclick = e => {
+          const b = e.target.closest('[data-pick]'); if (!b) return; const ok = q.opts[+b.dataset.pick] === q.a; mark(q.q, ok); if (ok) s.right++; else s.sips += n; turn++;
+          show(`<p class="q">${ok ? 'Right.' : `Nope. It is ${esc(q.a)}.`}</p><p>${esc(q.extra || '')}</p>${ok && n > 1 ? `<p><b>Hand out two sips.</b></p><div class="row">${seats.map((x, i) => x === s ? '' : `<button class="btn" data-sip="${i}">${esc(x.name)}</button>`).join('')}</div>` : `<p><b>${ok ? 'You are safe.' : `${esc(s.name)} takes ${plural(n, 'sip')}.`}</b></p>`}${ok && n > 1 && seats.length > 1 ? '' : '<button class="btn go" data-on>Pass it on</button>'}`); let left = 2; el().querySelector('[data-on]')?.focus({ preventScroll: true });
+          el().onclick = e => { const g = e.target.closest('[data-sip]'); if (g) { seats[+g.dataset.sip].sips++; if (!--left) next(); else el().querySelector('.bar-tab').outerHTML = tab(); } else if (e.target.closest('[data-on]')) next(); };
+        };
+      };
+    }; next();
+  };
+
+  // ---- your own page ----
+  const locker = () => {
+    const mine = riders.filter(p => owners?.get(p.slug)?.mine), had = album.filter(p => F.book[p.slug]), me = F.book[F.pic] ? F.pic : '', r = rank(F.all), name = (() => { try { return localStorage.getItem('fg-name'); } catch { return ''; } })() || store.nick || 'You';
+    el().innerHTML = `<div class="prize">${me ? faceOf(me) : '<span class="face blank-me">?</span>'}<div><h2>${esc(name)}</h2><p><b>${RANKS[r][1]}</b>. ${F.all.toLocaleString('en-US')} points earned, ${F.now.toLocaleString('en-US')} to spend.</p>${had.length ? `<label class="pickme">Your photo<select id="me">${me ? '' : '<option value="">Pick one from your yearbook</option>'}${had.map(p => `<option value="${p.slug}"${p.slug === me ? ' selected' : ''}>${esc(p.name)}</option>`).join('')}</select></label>` : '<p>Get a yearbook photo and you can use it as your picture.</p>'}</div></div>
+    ${lostBox()}<h2 class="sec">Characters you own</h2>${mine.length ? `<div class="mugs big">${mine.map(p => `<a href="#who/${p.slug}" title="${esc(p.name)}">${faceOf(p.slug)}</a>`).join('')}</div>` : '<p>None yet. <a href="#play/owners">Go take one.</a></p>'}
+    <h2 class="sec">Yearbook</h2><p>${had.length} of ${album.length} photos. <a href="#play/yearbook">Open it</a></p>${trophies()}<div class="row"><a class="btn" href="#play/colors">Site colors you have earned</a>${back}</div>`;
+    el().onclick = null; const m = document.getElementById('me'); if (m) m.onchange = () => { F.pic = m.value; save(); locker(); }; if (!owners) loadOwners().then(() => { if (owners && location.hash === '#play/locker') locker(); });
+  };
+
+  // ---- what you got wrong comes back until you get it right twice ----
+  const byQ = new Map(facts.map(x => [x.q, x]));
+  const mark = (q, ok) => { if (!byQ.has(q)) return; const r = F.redo ||= {}; if (!ok) r[q] = 2; else if (r[q] && !--r[q]) { delete r[q]; F.fixed = (F.fixed || 0) + 1; } save(); };
+  const owed = () => Object.keys(F.redo || {}).map(q => byQ.get(q)).filter(x => x && x.wrong.length === 3);
+  const redo = () => {
+    const l = shuffle(owed()).slice(0, 10); if (!l.length) { el().onclick = null; el().innerHTML = `<h2>Nothing to make up</h2><p>Questions you miss anywhere on the site land here, with the right answer and why, until you get them right twice.</p><div class="row"><a class="btn go" href="#play/sprint">Play Sixty Seconds</a>${back}</div>`; return; }
+    game = { name: 'Makeup test', qs: l.map(factQ), i: 0, right: 0, secs: 0, pick: null };
+    ask(game, g => { win(g.right * 2); const n = owed().length; el().innerHTML = `<h2>${g.right} of ${g.qs.length}</h2><p>${n ? `${plural(n, 'question')} still to make up. Each one goes away after you get it right twice.` : 'All made up. Nothing left to fix.'}</p><div class="row">${n ? '<button class="btn go" data-again>Keep going</button>' : ''}${back}</div>${missed(g)}`; el().onclick = e => { if (e.target.closest('[data-again]')) redo(); }; });
+  };
+
+  // ---- one question on a page people came to read ----
+  const inEp = new Map(); for (const x of facts) if (x.wrong.length === 3) for (const [, t] of (x.q + ' ' + x.extra).matchAll(/"([^"]+)"/g)) { const k = t.replace(/[,.]$/, ''); if (!inEp.has(k)) inEp.set(k, []); inEp.get(k).push(x); }
+  const anyQ = facts.filter(x => x.wrong.length === 3 && (x.level === 3 || x.level === 4) && !/\bwhich (episode|season)\b/i.test(x.q));
+  const popQuiz = (kind, id) => { const own = (kind === 'ep' ? inEp.get(byCode(id)?.title) : kind === 'who' ? about.get(id) : 0) || [], again = own.length ? own.filter(x => F.redo?.[x.q]) : owed(), l = again.length && Math.random() < .6 ? again : own.length ? own : anyQ, left = l.filter(x => !(F.popped ||= {})[hash(x.q).toString(36)]); return l.length ? `<section class="pop" data-pop="${kind}/${id}">${popAsk(shuffle(left.length ? left : l)[0])}</section>` : ''; };
+  const asks = new Map(), popAsk = x => { const popQ = factQ(x), n = asks.size; asks.set(n, popQ); return `<h2>${F.redo?.[x.q] ? 'You missed this one before' : 'Answer this first'}</h2><p class="q">${esc(popQ.q)}</p><div class="ans" data-n="${n}">${popQ.opts.map((o, i) => `<button data-popped="${i}">${esc(o)}</button>`).join('')}</div>`; };
+  document.addEventListener('click', e => {
+    const box = e.target.closest('[data-pop]'); if (!box) return; const [kind, id] = box.dataset.pop.split('/'), b = e.target.closest('[data-popped]');
+    if (e.target.closest('[data-another]')) { const t = document.createElement('div'); t.innerHTML = popQuiz(kind, id); box.innerHTML = t.firstChild.innerHTML; box.querySelector('[data-popped]').focus({ preventScroll: true }); return; } if (!b) return;
+    const q = asks.get(+box.querySelector('[data-n]').dataset.n), pick = q.opts[+b.dataset.popped], ok = pick === q.a, k = hash(q.q).toString(36), first = !(F.popped ||= {})[k]; F.popped[k] = 1; mark(q.q, ok);
+    box.querySelectorAll('.ans button').forEach((x, i) => { x.disabled = true; x.className = q.opts[i] === q.a ? 'yes' : x === b ? 'no' : ''; }); const n = pickNote(q, pick);
+    box.insertAdjacentHTML('beforeend', `<div role="status"><p><b>${ok ? 'Right.' : 'Not quite.'}</b> ${esc(q.extra || '')}</p>${!ok && n ? `<p class="whynot">${n}</p>` : ''}</div><button class="btn" data-another>Another one</button>`); if (ok && first) win(2); box.querySelector('[data-another]').focus({ preventScroll: true });
+  });
+
+  const draw = (at, sub) => { stop(); document.getElementById('clam-bar').hidden = at !== 'clam'; document.getElementById('play-top').innerHTML = ''; punches(); ({ daily, owners: ownersPage, who: () => whoQuiz(sub), sprint, zoom, match, colors, honors, yearbook: () => book(), locker, redo, clam }[at] || home)(); };
+
+  // ---- around the rest of the site ----
+  const PAYS = { ep: 1, who: 1, cut: 1, story: 1, canon: 1, town: 1 };
+  let pages = 0; const visit = (v, a, b) => {
+    if (v !== 'play') stop(); if (v === 'explore') topBar();
+    if (v !== 'play' && v !== 'explore' && v !== 'trivia' && v !== 'fake' && v !== 'scores' && v !== 'cards') { const box = document.getElementById('v-' + v), at = box?.querySelector('.body') || box; if (at && !box.querySelector('[data-pop]')) { const t = document.createElement('div'); t.innerHTML = v === 'cut' ? popQuiz('ep', a) : popQuiz('any', v); if (t.firstChild) at.prepend(t.firstChild); } }
+    if (PAYS[v] && a) { if (v === 'canon') a = a.split('-')[0] === 'conflicts' ? 'conflicts' : a; const k = v + '/' + a + (b ? '/' + b : ''); if (!F.seen[k]) { F.seen[k] = 1; save(); setTimeout(() => win(1), 500); } }
+    if (F.foundDay !== day()) { F.foundDay = day(); F.foundN = 0; F.evN = 0; } pages++; if (pages > 2 && v !== 'play' && v !== 'trivia' && v !== 'fake' && F.evN < 8 && Math.random() < .14) { setTimeout(happen, 900); return; } if (F.foundN >= 8 || v === 'play' || Math.random() > .3) return;
+    setTimeout(() => { const l = [...document.querySelectorAll(`#v-${v} .shot`)].filter(x => x.offsetParent && !x.querySelector('.lost')); if (!l.length) return; const at = l[Math.floor(Math.random() * Math.min(l.length, 12))], t = document.createElement('button'); t.className = 'lost'; t.setAttribute('aria-label', 'An A plus stamp. Pick it up for 5 points'); t.textContent = 'A+'; t.onclick = e => { e.preventDefault(); e.stopPropagation(); t.remove(); F.foundN++; F.got = (F.got || 0) + 1; win(5, 'found'); }; at.append(t); }, 700);
+  };
+  // ---- the leaderboard at the very top of the front page ----
+  const LEVEL = { 2: 'Regular', 3: 'Superfan', 4: 'Obsessed', 5: 'Freakin\' impossible' };
+  const topBar = async () => {
+    const at = document.getElementById('ranks'); if (!at) return; const paint = (rows, lv, week) => {
+      const me = rows.find(x => x.mine), top = rows.slice(0, 3), n = owed().length;
+      at.innerHTML = `<div class="rk"><div class="rk-say"><h2>Think you know Family Guy?</h2><p>${!rows.length ? 'Ten questions. The best score goes right here.' : me && +me.place === 1 ? 'You are at the top. Somebody is coming for it.' : me ? `You are number ${me.place}. ${esc(top[0].name)} has the score to beat.` : `${esc(top[0].name)} has the score to beat. Ten questions, and your name goes here.`}</p><div class="row"><button class="btn go" data-level="${lv}">${me && +me.place === 1 ? 'Defend it' : rows.length ? `Beat ${esc(top[0].name)}` : 'Take the quiz'}</button><a class="btn" href="#play/owners">Own a character</a></div></div>
+      <div class="rk-list"><h3>${LEVEL[lv]} trivia, ${week ? 'this week' : 'all time'}</h3><ol>${[0, 1, 2].map(i => top[i] ? `<li class="${top[i].mine ? 'now' : ''}"><b>${i + 1}</b><span>${esc(top[i].name)}${top[i].mine ? ' (you)' : ''}</span><em>${top[i].score} of ${top[i].total}</em></li>` : `<li class="open"><b>${i + 1}</b><span>${i ? 'Open' : 'Nobody yet'}</span><em>${i ? '' : 'Yours?'}</em></li>`).join('')}</ol><p><a href="#scores">All leaderboards</a> <a href="#play/honors">Honor roll</a>${n ? ` <a href="#play/redo">${plural(n, 'missed question')} to make up</a>` : ''}</p></div></div>`;
+      at.onclick = e => { const b = e.target.closest('[data-level]'); if (b) h.startQuiz(b.dataset.level); };
+    };
+    if (!at.innerHTML) paint([], 2, true); if (!fgScores.on) return;
+    const look = async week => (await Promise.all([2, 3, 4, 5].map(async l => [l, await fgScores.top('trivia-' + l, week)]))).filter(x => x[1]?.length).sort((a, b) => b[1].length - a[1].length)[0];
+    try { let hit = await look(true), week = true; if (!hit) { hit = await look(false); week = false; } if (hit) paint(hit[1], hit[0], week); } catch { /* the bar keeps its open spots */ }
+  };
+  const band = () => { const open = shuffle(riders).slice(0, 4), d = F.daily.day === day(); setTimeout(fillPlates); return `<div class="band owned"><h2>Who knows them best?</h2>${lostBox()}<ul class="stalls">${open.map(p => `<li><a href="#play/who/${p.slug}">${faceOf(p.slug)}<strong>${esc(p.name)}</strong><span data-plate="${p.slug}">${plate(p.slug)}</span></a></li>`).join('')}</ul><div class="row"><a class="btn go" href="#play/${d ? 'sprint' : 'daily'}">${d ? 'Play Sixty Seconds' : 'Play today\'s five questions'}</a><a class="btn" href="#play">Everything to play</a></div></div>`; };
+  dress(); count(); if (Object.keys(F.mine || {}).length) loadOwners();
+  return { mark, owed, topBar, draw, win, visit, band, ownerBox, popQuiz, riders };
+};
