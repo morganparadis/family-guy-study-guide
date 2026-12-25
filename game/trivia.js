@@ -39,8 +39,8 @@ export const buildTrivia = ctx => {
     NOTES_RAW: typeof NOTES_RAW === 'undefined' ? '' : NOTES_RAW, LORE_RAW: typeof LORE_RAW === 'undefined' ? '' : LORE_RAW, CUTAWAYS_RAW: typeof CUTAWAYS_RAW === 'undefined' ? '' : CUTAWAYS_RAW, PLACES: typeof PLACES === 'undefined' ? [] : PLACES });
   let steps = null; const work = ms => { steps ||= bankSteps(data()); for (const t = performance.now(); performance.now() - t < ms;) { const r = steps.next(); if (r.done) return r.value; } }; // the bank, once it is done
   const open = (made = null) => { if (!bank) { bank = made || work(Infinity); session = makeSession(bank, Math.random, rec.seen ||= {}, () => safely('saving', () => play.keep()), Object.keys(rec.missed)); } return bank; }; // what has been seen is saved, so the whole set goes round before anything repeats
-  const quiet = () => { if (bank) return; try { const made = work(5); if (made) open(made); else setTimeout(quiet, 30); } catch (e) { console.warn('trivia bank failed to build', e); } }; // a little between frames, so the car never stutters
-  setTimeout(quiet, 900); // or all at once, at the first question
+  const quiet = () => { if (bank) return; try { const early = !!document.getElementById('load'), made = work(early ? 20 : 5); if (made) open(made); else setTimeout(quiet, early ? 0 : 30); } catch (e) { console.warn('trivia bank failed to build', e); } }; // a little at a time: most of it behind the loading screen, and any that is left between frames, so the car never stutters
+  setTimeout(quiet, 0); // or all at once, at the first question
   let level = Math.max(2, Math.min(5, Math.round(rec.level))), streak = 0, ups = 0, downs = 0;
   const question = (o = {}) => { open(); if (!bank.size) return null; return session.next({ level: o.level ?? level, about: o.about, kind: o.kind, avoid: o.avoid, stay: o.stay, short: !!(o.short || o.fit === 'gate') }); };
 
