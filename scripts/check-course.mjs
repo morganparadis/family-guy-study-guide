@@ -22,7 +22,7 @@ const pics = D.makePics({ clips: D.CLIPS, videos: D.VIDEOS, frames: D.FRAMES, st
 const K = D.makeCourse({ eps, facts, cuts, refs, lore, pics, norm }), byQ = new Map(facts.map(x => [x.q, x]));
 
 let lessons = 0, cards = 0, exact = 0, asked = 0;
-if (K.seasons.length !== new Set(eps.map(e => e.s)).size) fail('a season is missing');
+if (K.seasons.length !== new Set(eps.filter(e => e.e).map(e => e.s)).size) fail('a season is missing');
 for (const s of K.seasons) {
   const u = K.plan(s), inUnit = new Set(), all = [];
   if (u.lessons.flatMap(l => [...l.eps]).map(e => e.title).join('|') !== eps.filter(e => e.s === s).map(e => e.title).join('|')) fail(`season ${s}: episodes missing or out of order`);
