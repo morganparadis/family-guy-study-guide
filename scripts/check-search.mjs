@@ -17,7 +17,7 @@ const lines = fs.readFileSync(new URL(file, import.meta.url), 'utf8').split(/\r?
 const all = S.docs ? S.docs() : null;
 for (const l of lines) {
   if (l[0] === '#') { group = l.slice(2); continue; } if (!l.includes('|')) continue;
-  const i = l.indexOf(' | '), q = l.slice(0, i), tests = l.slice(i + 3).split(' / ').map(fits), t = performance.now(), hit = S.lookup(q), card = S.answer?.(q, hit); times.push(performance.now() - t);
+  const i = l.indexOf(' | '), q = l.slice(0, i), tests = l.slice(i + 3).split(' / ').map(fits), t = performance.now(), hit = S.lookup(q), card = S.answer?.(q, hit); times.push(performance.now() - t); if (arg('slow') && times.at(-1) > 12) console.log('slow', q, times.at(-1).toFixed(1));
   if (all && !l.includes(' | =') && !all.some(o => tests.some(f => f(o)))) { console.error('Nothing in the data fits this query\'s answer:', l); bad++; }
   const list = [...(card ? [{ card: 1, text: flat(S.answerCard ? S.answerCard(card) : card.text), eps: card.eps?.map(code) }] : []), ...hit], at = list.findIndex(o => tests.some(f => f(o))), g = groups[group] ||= { n: 0, one: 0, five: 0 };
   for (const o of hit.slice(0, 5)) if (!/<img|<video|<svg/.test(S.rows[o.kind](o.x, new Set()))) { console.error('No picture:', q, '->', name(o)); bare++; }

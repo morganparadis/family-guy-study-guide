@@ -142,7 +142,7 @@ shipoopi | ~4x20 shipoopi
 fcc song | ep 4x14 / ~4x14 FCC / ~4x14 song
 bag of weed song | ep 7x12 / ~7x12 Bag of Weed
 you have aids song | ~4x\d+ AIDS
-rick astley song | ref Never Gonna Give You Up / canon Brian taught the world a Rick Astley song / ~\d+x\d+ Rick Astley
+rick astley song | ep 5x18 / ref Never Gonna Give You Up / canon Brian taught the world a Rick Astley song / ~\d+x\d+ Rick Astley
 # celebrities
 liam neeson | ep 13x17 / ref Liam Neeson / ~\d+x\d+ Liam Neeson
 arnold shwarzenegger | gag Terminators and Arnold / ~\d+x\d+ Schwarzenegger
