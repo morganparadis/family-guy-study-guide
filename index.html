@@ -16,7 +16,7 @@
 <link rel="icon" href="favicon-192.png?v=7e857ce50f" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=09bb73f740">
 <meta name="theme-color" content="#d2161e">
-<link rel="stylesheet" href="style.css?v=66dc834963">
+<link rel="stylesheet" href="style.css?v=c94f70d496">
 <link rel="stylesheet" href="home.css?v=8947c5ca86">
 <link rel="stylesheet" href="story.css?v=d568b9880c">
 <link rel="stylesheet" href="people-map.css?v=9f5283122a">
@@ -28,7 +28,7 @@
 <header>
   <a class="brand" href="#explore" aria-label="Family Guy Study Guide, home"><img class="logo" src="header-logo.webp?v=154700613b" width="1100" height="270" alt=""></a>
   <nav aria-label="Main">
-    <a class="drive" href="game/">Drive</a><a href="#explore">Search</a><div class="menu"><button aria-expanded="false" aria-controls="m-browse">Browse</button><div id="m-browse" hidden><a href="#story">Storylines</a><a href="#cutaways">Cutaways</a><a href="#refs">References</a><a href="#episodes">Episodes</a><a href="#characters">Characters</a><a href="#lore">Lore</a><a href="videos/">Videos</a><a href="gags/">Running gags</a><a href="places/">Places</a><a href="watch/">What to watch</a></div></div><div class="menu"><button aria-expanded="false" aria-controls="m-maps">Maps</button><div id="m-maps" hidden><a href="#town">Town map</a><a href="#map">Character map</a><a href="#gags">Gag map</a></div></div><div class="menu"><button aria-expanded="false" aria-controls="m-play">Play</button><div id="m-play" hidden><a href="#trivia">Trivia</a><a href="#fake">Real or Fake Cutaway</a><a href="game/">Driving game</a><a href="#cards">Flashcards</a><a href="#scores">Leaderboard</a></div></div>
+    <a class="drive" href="game/">Drive</a><a href="#explore">Search</a><div class="menu"><button aria-expanded="false" aria-controls="m-browse">Browse</button><div id="m-browse" hidden><a href="#story">Storylines</a><a href="#cutaways">Cutaways</a><a href="#refs">References</a><a href="#episodes">Episodes</a><a href="#characters">Characters</a><a href="#lore">Lore</a><a href="#canon">Canon</a><a href="videos/">Videos</a><a href="gags/">Running gags</a><a href="places/">Places</a><a href="watch/">What to watch</a></div></div><div class="menu"><button aria-expanded="false" aria-controls="m-maps">Maps</button><div id="m-maps" hidden><a href="#town">Town map</a><a href="#map">Character map</a><a href="#gags">Gag map</a></div></div><div class="menu"><button aria-expanded="false" aria-controls="m-play">Play</button><div id="m-play" hidden><a href="#trivia">Trivia</a><a href="#fake">Real or Fake Cutaway</a><a href="game/">Driving game</a><a href="#cards">Flashcards</a><a href="#scores">Leaderboard</a></div></div>
   </nav>
 </header>
 <main>
@@ -85,6 +85,7 @@
   <section id="v-map" hidden></section>
   <section id="v-town" hidden></section>
   <section id="v-lore" hidden></section>
+  <section id="v-canon" hidden></section>
   <section id="v-story" hidden></section>
   <section id="v-gags" hidden>
     <div class="cork">
@@ -111,11 +112,11 @@
 </main>
 <footer>
   <a class="flogo" href="#explore" aria-label="Back to the home page"><img src="logo.webp?v=8a166db4e3" width="620" height="755" alt="" loading="lazy"></a>
-  <p class="wrong">Browse Family Guy <a href="storylines/">storylines</a>, <a href="clips/">clips</a>, <a href="videos/">videos</a>, <a href="gags/">running gags</a>, <a href="places/">places</a>, <a href="watch/">episode lists</a>, <a href="writers/">writers</a>, <a href="lore/">lore</a>, <a href="references/">references</a>, <a href="cutaways/">cutaways</a>, <a href="characters/">characters</a>, and <a href="episodes/">episodes</a></p>
+  <p class="wrong">Browse Family Guy <a href="storylines/">storylines</a>, <a href="canon/">canon and conflicts</a>, <a href="clips/">clips</a>, <a href="videos/">videos</a>, <a href="gags/">running gags</a>, <a href="places/">places</a>, <a href="watch/">episode lists</a>, <a href="writers/">writers</a>, <a href="lore/">lore</a>, <a href="references/">references</a>, <a href="cutaways/">cutaways</a>, <a href="characters/">characters</a>, and <a href="episodes/">episodes</a></p>
   <p class="wrong">See something wrong? <button type="button" class="lk" data-correct>Submit a correction</button></p>
   <p class="wrong"><button type="button" class="lk" id="eggs">Secrets found</button></p>
   <p>An unofficial fan project, not affiliated with Fox, Disney, or the show's creators. Family Guy and its characters belong to their owners. Real people appear here only as the show jokes about them, so none of it is fact about them.</p>
-  <p>Pictures and clips load from the show's <a href="https://giphy.com/family-guy">verified GIPHY account</a> and Fox's, longer scenes play from its official YouTube channels, and episode stills load from <a href="https://www.tvmaze.com/shows/84/family-guy">TVmaze</a>, and photos of what the show references load from <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>, so those sites can see that you visited. Google Analytics counts visits here, with no ads, and skips anyone whose browser asks not to be tracked. Leaderboard nicknames and scores are kept with <a href="https://supabase.com/">Supabase</a>, and only if you add yours. The rooms and streets are original drawings. Cast photos are credited on the <a href="#cast">voice cast page</a>.</p>
+  <p>Pictures and clips load from the show's <a href="https://giphy.com/family-guy">verified GIPHY account</a> and Fox's, longer scenes play from official YouTube channels (the show's own, TBS, and Hulu), and episode stills load from <a href="https://www.tvmaze.com/shows/84/family-guy">TVmaze</a>, and photos of what the show references load from <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>, so those sites can see that you visited. Google Analytics counts visits here, with no ads, and skips anyone whose browser asks not to be tracked. Leaderboard nicknames and scores are kept with <a href="https://supabase.com/">Supabase</a>, and only if you add yours. The rooms and streets are original drawings. Cast photos are credited on the <a href="#cast">voice cast page</a>.</p>
   <p>Cutaways, lore, and character notes are adapted and reworded from the fan-written <a href="https://familyguy.fandom.com/wiki/Cutaway_gags">Family Guy Wiki</a>, and episode data and notes from Wikipedia and <a href="https://en.wikiquote.org/wiki/Family_Guy">Wikiquote</a>, as of December 2026. All are shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA</a>, and so is that text here. Some details come from episode reviews and recaps. The entries have not been checked against the episodes themselves.</p>
 </footer>
 <script src="data/episodes.js?v=5f806f33e1"></script>
@@ -128,7 +129,7 @@
 <script src="data/cast.js?v=1a51d46dc7"></script>
 <script src="data/gags.js?v=e4a79c124b"></script>
 <script src="data/stills.js?v=9f60c15a40"></script>
-<script src="data/videos.js?v=7b828bb970"></script>
+<script src="data/videos.js?v=6c840d2034"></script>
 <script src="data/frames.js?v=b59d4ce3b4"></script>
 <script src="data/clips.js?v=44b5925b3a"></script>
 <script src="data/summaries.js?v=6970a571b2"></script>
@@ -146,6 +147,8 @@
 <script src="people-map.js?v=3c9c644770"></script>
 <script src="why.js?v=3bdb988325"></script>
 <script src="data/refpics.js?v=9c3f75cc67"></script>
+<script src="data/canon.js?v=72ab6d6fec"></script>
+<script src="canon.js?v=58e60ad6c6"></script>
 <script src="data/arcs.js?v=5d2076efd7"></script>
 <script src="story.js?v=f55f664e1c"></script>
 <script src="pics.js?v=8aa7ef521a"></script>
@@ -153,7 +156,7 @@
 <script src="eggs.js?v=4e03203045"></script>
 <script src="scores.js?v=7ab9c25d66"></script>
 <script src="fake.js?v=7f4718e7a9"></script>
-<script src="app.js?v=687d83d165"></script>
+<script src="app.js?v=89e413d34b"></script>
 <script src="corrections.js?v=59ebacc097"></script>
 <script src="analytics.js?v=5971e1540c"></script>
 </body>

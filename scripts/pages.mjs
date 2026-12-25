@@ -6,8 +6,8 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 
 import vm from 'node:vm';
 
 const root = new URL('../', import.meta.url), SITE = 'https://familyguystudyguide.com/', read = f => readFileSync(new URL(f, root), 'utf8');
-const NAMES = ['EPISODES', 'SUMMARIES_RAW', 'REFERENCES_RAW', 'CUTAWAYS_RAW', 'LORE_RAW', 'NOTES_RAW', 'STILLS', 'CLIPS', 'CHARACTERS_RAW', 'TIES_RAW', 'REFPICS', 'ARCS', 'VIDEOS', 'FRAMES', 'GAGS_RAW', 'PLACES', 'PLACE_CLIPS', 'SPOTS_RAW', 'GUIDES_RAW'];
-const D = vm.runInNewContext(['episodes', 'summaries', 'references', 'cutaways', 'lore', 'notes', 'stills', 'clips', 'characters', 'ties', 'refpics', 'arcs', 'videos', 'frames', 'gags', 'places', 'guides', 'spots'].map(f => read(`data/${f}.js`)).join('\n;\n') + '\n;' + read('pics.js') + `\n;({ ${NAMES.join(', ')}, makePics })`);
+const NAMES = ['EPISODES', 'SUMMARIES_RAW', 'REFERENCES_RAW', 'CUTAWAYS_RAW', 'LORE_RAW', 'NOTES_RAW', 'STILLS', 'CLIPS', 'CHARACTERS_RAW', 'TIES_RAW', 'REFPICS', 'ARCS', 'VIDEOS', 'FRAMES', 'GAGS_RAW', 'PLACES', 'PLACE_CLIPS', 'SPOTS_RAW', 'GUIDES_RAW', 'CANON_KIND', 'readCanon'];
+const D = vm.runInNewContext(['episodes', 'summaries', 'references', 'cutaways', 'lore', 'notes', 'stills', 'clips', 'characters', 'ties', 'refpics', 'arcs', 'videos', 'frames', 'gags', 'places', 'guides', 'spots', 'canon'].map(f => read(`data/${f}.js`)).join('\n;\n') + '\n;' + read('pics.js') + `\n;({ ${NAMES.join(', ')}, makePics })`);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const lines = s => s.trim().split(/\r?\n/).filter(Boolean), plural = (n, w, many = w + 's') => `${n} ${n === 1 ? w : many}`;
 const slug = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -53,14 +53,14 @@ const shell = ({ up, path, title, about, image, data, main, thin }) => `<!DOCTYP
 <body class="page">
 <header>
   <a class="brand" href="${up}" aria-label="Family Guy Study Guide, home"><img class="logo" src="${up}header-logo.webp" width="1100" height="270" alt=""></a>
-  <nav aria-label="Main"><a class="drive" href="${up}game/">Drive</a><a href="${up}clips/">Clips</a><a href="${up}videos/">Videos</a><a href="${up}cutaways/">Cutaways</a><a href="${up}references/">References</a><a href="${up}lore/">Lore</a><a href="${up}characters/">Characters</a><a href="${up}episodes/">Episodes</a><a href="${up}#trivia">Trivia</a></nav>
+  <nav aria-label="Main"><a class="drive" href="${up}game/">Drive</a><a href="${up}clips/">Clips</a><a href="${up}videos/">Videos</a><a href="${up}cutaways/">Cutaways</a><a href="${up}references/">References</a><a href="${up}lore/">Lore</a><a href="${up}canon/">Canon</a><a href="${up}characters/">Characters</a><a href="${up}episodes/">Episodes</a><a href="${up}#trivia">Trivia</a></nav>
 </header>
 <main>
 ${main}
 </main>
 <footer>
   <a class="flogo" href="${up}" aria-label="Back to the home page"><img src="${up}logo.webp" width="620" height="755" alt="" loading="lazy"></a>
-  <p class="wrong">More to browse: <a href="${up}storylines/">storylines</a>, <a href="${up}gags/">running gags</a>, <a href="${up}places/">places in Quahog</a>, <a href="${up}watch/">what to watch</a>, <a href="${up}writers/">writers</a>, and <a href="${up}videos/">videos</a></p>
+  <p class="wrong">More to browse: <a href="${up}storylines/">storylines</a>, <a href="${up}canon/">canon and conflicts</a>, <a href="${up}gags/">running gags</a>, <a href="${up}places/">places in Quahog</a>, <a href="${up}watch/">what to watch</a>, <a href="${up}writers/">writers</a>, and <a href="${up}videos/">videos</a></p>
   <p>An unofficial fan project, not affiliated with Fox, Disney, or the show's creators. Family Guy and its characters belong to their owners. Real people appear here only as the show jokes about them, so none of it is fact about them.</p>
   <p>Cutaways, references, and lore are adapted and reworded from the fan-written <a href="https://familyguy.fandom.com/wiki/Cutaway_gags">Family Guy Wiki</a>, Wikipedia, and <a href="https://en.wikiquote.org/wiki/Family_Guy">Wikiquote</a>, and shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA</a>. Episode stills load from <a href="https://www.tvmaze.com/shows/84/family-guy">TVmaze</a> and clips from the <a href="https://giphy.com/family-guy">verified GIPHY accounts</a> of the show and FOX TV. Longer scenes play from the show's official YouTube channels. Photos of what it references load from Wikimedia Commons, each linked to its credit. Google Analytics counts visits here, with no ads.</p>
 </footer>
@@ -93,7 +93,7 @@ const beatPic = (b, used) => b.pic ? pics.clip(clipOf(b.pic), '', true) : { ...(
 const thumb = v => `https://i.ytimg.com/vi/${v[0]}/hqdefault.jpg`, videosIn = x => D.VIDEOS.filter(v => v[2] === x.key);
 const tube = v => `<div class="yt" data-yt="${v[0]}"${v[4] ? ` data-from="${v[4]}"` : ''}><img src="${thumb(v)}" alt="" loading="lazy"><button aria-label="Play: ${esc(v[1])}"></button></div>`;
 const tubes = (l, up, plain) => `<ul class="shots tubes">${l.map(v => { const x = v[2] && eps.find(x => x.key === v[2]), cut = x && x.cuts.find(c => c.title === v[3]); return `<li>${tube(v)}<p>${cut ? `<a href="${up}cutaways/${cut.slug}/">${esc(v[1])}</a>` : esc(v[1])}</p>${x && !plain ? `<p class="meta"><a href="${up}episodes/${x.slug}/">${x.code}, ${esc(x.title)}</a></p>` : ''}</li>`; }).join('\n')}</ul>`;
-const TUBE_NOTE = '<p class="via">These play in YouTube\'s player, from the show\'s official channels, <a href="https://www.youtube.com/@FamilyGuyFOX">Family Guy</a> and <a href="https://www.youtube.com/@AniDom">Animation Domination</a>. Nothing loads from the player until you press play.</p>';
+const TUBE_NOTE = '<p class="via">These play in YouTube\'s player, from the show\'s official channels, <a href="https://www.youtube.com/@FamilyGuyFOX">Family Guy</a> and <a href="https://www.youtube.com/@AniDom">Animation Domination</a>, and from <a href="https://www.youtube.com/@TBS">TBS</a> and <a href="https://www.youtube.com/@hulu">Hulu</a>. Nothing loads from the player until you press play.</p>';
 const gags = lines(D.GAGS_RAW).reduce((a, l) => { const p = l.split('|'); if (l[0] === '#') a.push({ name: p[0].slice(2), slug: slug(p[0]), kind: p[1], about: p[2], at: [] }); else a.at(-1).at.push({ ep: at.get(p[0].replace('x', '|')), note: p[1].replace(/\.$/, '') }); return a; }, []);
 
 eps.forEach((x, i) => {
@@ -297,6 +297,23 @@ for (const [n, l] of pens.filter(q => q[1].length > 2)) { const path = `writers/
   page(path, { title: `Family Guy Episodes Written by ${n}: All ${l.length}`, about: short(`The ${l.length} Family Guy episodes credited to ${n}, in order, from "${l[0].title}" to "${l.at(-1).title}," with the plot of each.`, 158), image: still(l[0], 'original_untouched'), trail: [['Writers', 'writers/'], [n, path]],
     main: `<div class="top"><div><span class="code">Family Guy writers</span><h1>Episodes written by ${esc(n)}</h1><p>${l.length} credited episodes, from season ${l[0].s} to season ${l.at(-1).s}, with ${count(c)} cutaways in our catalog.${most.cuts.length > 5 ? ` The most are in ${epLink(most, '../../')}, with ${most.cuts.length}.` : ''}</p></div></div>
 <div class="body">${epCard(l, '../../')}<div class="turn"><a href="../">All writers</a></div></div>` }); }
+// ---- canon ----
+const canon = D.readCanon(c => at.get(c.replace('x', '|'))), CKIND = D.CANON_KIND, facts = canon.sections.reduce((n, s) => n + s.items.length, 0);
+const factItem = (x, up) => `<h3>${esc(x.title)}</h3><p>${esc(x.text)}</p><p class="meta">${x.eps.map(e => epLink(e, up)).join('; ')}</p>`;
+const clash = (c, up, used) => { const side = (label, s) => `<div class="said"><div class="shot">${picture({ ...(pics.moment(s.ep, used) || pics.any(s.text)), exact: false, tag: label })}</div><p>${esc(s.text)}</p><p class="meta">${epLink(s.ep, up)}</p></div>`;
+  return `<article class="clash" id="${c.slug}"><h2>${esc(c.title)} <span class="ck">${CKIND[c.kind]}</span></h2><div class="sides">${side('First', c.first)}${side('Later', c.later)}</div>${c.more.length ? `<ul class="also">${c.more.map(m => `<li>${esc(m.text)} <span class="meta">${epLink(m.ep, up)}</span></li>`).join('')}</ul>` : ''}<p class="now"><b>Where it stands</b> ${esc(c.now)}</p></article>`; };
+page('canon/conflicts/', { title: `Family Guy Continuity Errors and Retcons: ${canon.clashes.length} Canon Conflicts`, about: short(`${canon.clashes.length} times Family Guy contradicted itself: what it said first, what it said later, and which version stuck, with the episode for each.`, 158), trail: [['Canon', 'canon/'], ['Conflicts', 'canon/conflicts/']],
+  main: `<div class="top"><div><span class="code">Family Guy canon</span><h1>Conflicts in the canon</h1><p>${canon.clashes.length} times the show changed its story: what it said first, what it said later, and which one stuck.</p></div></div>
+<div class="body"><div class="clashes">${(u => canon.clashes.map(c => clash(c, '../../', u)).join('\n'))(new Set())}</div><div class="turn"><a href="../">All the canon</a><a href="../${canon.sections[0].id}/">Next: ${esc(canon.sections[0].name)}</a></div></div>` });
+canon.sections.forEach((s, i) => { const path = `canon/${s.id}/`, next = canon.sections[i + 1];
+  page(path, { title: `${s.name}: Family Guy Canon`, about: short(`${s.say} ${s.items.length} facts from the show, with the episode that proves each one.`, 158), trail: [['Canon', 'canon/'], [s.name, path]],
+    main: `<div class="top"><div><span class="code">Family Guy canon</span><h1>${esc(s.name)}</h1><p>${esc(s.say)}</p></div></div>
+<div class="body"><h2>${plural(s.items.length, 'fact')}</h2>${cards(s.items, (x, u) => pics.lore({ ...x, text: '' }, u), x => factItem(x, '../../'))}<div class="turn"><a href="../">All the canon</a><a href="../${next ? next.id : 'conflicts'}/">Next: ${esc(next ? next.name : 'Conflicts')}</a></div></div>` }); });
+page('canon/', { title: `Family Guy Canon: What Is True, and Where the Show Contradicts Itself`, about: `${facts} canon facts about the Griffins, their neighbors, and Quahog, each with its episode, plus ${canon.clashes.length} conflicts in the canon over the years.`, trail: [['Canon', 'canon/']],
+  main: `<div class="top"><div><h1>Family Guy canon</h1><p>What is officially true in the show, with the episode that proves it, and the ${canon.clashes.length} places where the show contradicts itself.</p></div></div>
+<div class="body"><h2><a href="conflicts/">Conflicts in the canon</a></h2><div class="clashes">${(u => canon.clashes.slice(0, 4).map(c => clash(c, '../', u).replaceAll('h2>', 'h3>')).join('\n'))(new Set())}</div><p><a href="conflicts/">All ${canon.clashes.length} conflicts</a></p>
+${canon.sections.map(s => `<h2 class="sec"><a href="${s.id}/">${esc(s.name)}</a></h2><p>${esc(s.say)}</p>${cards(s.items.slice(0, 4), (x, u) => pics.lore({ ...x, text: '' }, u), x => factItem(x, '../'))}<p><a href="${s.id}/">All ${s.items.length}</a></p>`).join('\n')}</div>` });
+
 page('writers/', { title: `Family Guy Writers: Who Wrote Every Episode`, about: `${pens.length} credited Family Guy writers and the episodes each one wrote, starting with ${pens[0][0]}, ${pens[1][0]}, and ${pens[2][0]}.`, trail: [['Writers', 'writers/']],
   main: `<div class="top"><div><h1>Who wrote Family Guy</h1><p>${pens.length} credited writers, and the episodes behind each name.</p></div></div>
 <div class="body">${cards(pens.filter(q => q[1].length > 2), ([, l], u) => { const x = l.find(x => pics.scene(x) && !u.has(x)) || l[0]; u.add(x); return { ...(pics.scene(x) || pics.any(x.title)), tag: x.title }; }, ([n, l]) => `<h3><a href="${slug(n)}/">${esc(n)}</a></h3><p>${l.length} episodes, seasons ${l[0].s} to ${l.at(-1).s}</p>`)}
@@ -319,7 +336,7 @@ for (const [kind, l] of [['episodes', eps], ['cutaways', cuts], ['characters', p
   if (new Set(l.map(x => x.slug)).size !== l.length) throw new Error(`two ${kind} share an address`);
 }
 const walk = d => readdirSync(new URL(d, root), { withFileTypes: true }).flatMap(f => f.isDirectory() ? walk(d + f.name + '/') : f.name.endsWith('.html') ? [d + f.name] : []);
-for (const kind of ['episodes', 'cutaways', 'characters', 'references', 'lore', 'clips', 'storylines', 'videos', 'gags', 'places', 'writers', 'watch']) if (existsSync(new URL(kind + '/', root))) for (const q of walk(kind + '/')) if (!files.has(q)) extra.push(q);
+for (const kind of ['episodes', 'cutaways', 'characters', 'references', 'lore', 'clips', 'storylines', 'canon', 'videos', 'gags', 'places', 'writers', 'watch']) if (existsSync(new URL(kind + '/', root))) for (const q of walk(kind + '/')) if (!files.has(q)) extra.push(q);
 if (extra.length) console.log('No longer used:', extra.join(', '));
 if (process.argv.includes('--check')) { if (old.length || extra.length) { console.error(`${old.length} pages are out of date. Run: node scripts/pages.mjs`); process.exit(1); } console.log(`${files.size} generated files, all current`); }
 else { for (const [f, t] of old) { mkdirSync(new URL('./', new URL(f, root)), { recursive: true }); writeFileSync(new URL(f, root), t); } console.log(`${old.length} written, ${files.size} in all`); }

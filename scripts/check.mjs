@@ -94,6 +94,12 @@ console.log(spotN, 'more places');
 console.log(places.length, 'places,', places.flatMap(x => x.rooms.flatMap(m => words(m.clips))).length, 'clips on the map');
 console.log(Object.keys(stills).length, 'episode stills, none for:', [...keys].filter(k => !stills[k]).join(', '));
 console.log(notes.filter(x => x[2] === 'R').length, 'more references,', notes.filter(x => x[2] === 'L').length, 'more lore entries');
+// canon: every line whole, every episode and character real, no two conflicts with one address
+{ const src = fs.readFileSync(new URL('../data/canon.js', import.meta.url), 'utf8'), known = new Set(people.filter(l => l[0] === '#').map(l => l.slice(2).split('|')[0].trim())), { CANON_KIND, canon, raw, fights } = new Function('byCode', src + '; return { CANON_KIND, canon: readCanon(byCode), raw: CANON_RAW, fights: CONFLICTS_RAW };')(c => keys.has(c) ? { c } : null);
+  for (const l of raw.trim().split('\n')) if (l.split('|').length !== (l[0] === '#' ? 3 : 4)) fail('canon fields', l.slice(0, 60)); for (const l of fights.trim().split('\n')) if (l.split('|').length !== 9) fail('conflict fields', l.slice(0, 60));
+  const items = canon.sections.flatMap(s => s.items), seen = new Set(); for (const x of [...items, ...canon.clashes]) { const k = x.slug || x.title; if (seen.has(k)) fail('canon twice', k); seen.add(k); for (const w of x.who) if (!known.has(w)) fail('canon character', w, x.title); }
+  for (const x of items) if (!x.text || !x.eps.length) fail('canon entry', x.title); for (const c of canon.clashes) if (!CANON_KIND[c.kind] || !c.first.text || !c.later.text || !c.now) fail('conflict', c.title);
+  console.log(items.length, 'canon facts,', canon.clashes.length, 'canon conflicts'); }
 console.log(cuts.length, 'cutaways,', lore.length, 'lore entries,', slugs.size, 'characters');
 console.log(refs.length, 'references,', facts.length, 'facts,', EP.length, 'episodes,', bad, 'failures');
 process.exit(bad ? 1 : 0);
