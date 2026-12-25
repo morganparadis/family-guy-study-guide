@@ -1527,4 +1527,370 @@ const SPOTS_RAW = String.raw`
 = 20x19|Bear bait
 = 20x19|Peter's ranch dressing question
 = 20x19|Cleveland forgets he has met a horse
+# london|London|Out of town|England|3x20
+> Silly Nannies, warm gin, and a very large bus.
+- Stewie runs away to join "Jolly Farm Revue" at the BBC, and Brian goes after him.|3x20
+- Peter is cut from the Patriots and sent to the London Silly Nannies, a hopeless team that would rather dance around a maypole.|4x20
+- Steroids do not help. The toughest thing the Silly Nannies do is have a pillow fight in nightshirts.|4x20
+- Brian uses his one free shot at Stewie here, with the help of a London bus.|4x20
+- Chris picks up the local accent and slang, and nobody else in the family does.|4x20
+- Stewie, Brian, and Mort get here during World War II and find the city bombed.|7x3
+- As Sherlock Holmes and Dr. Watson, Stewie and Brian hunt a killer who swaps people's insides for bagpipes.|16x13
+= 4x20|Steroids do not help
+= 4x20|Brian's free shot
+= 7x3|The trip to London takes a year
+= 16x13|The bagpipe murders
+# paris|Paris|Out of town|France|9x17
+> The city of love, kidnappers, and police on strike.
+- Bonnie brings Lois here because she plans to have an affair. Lois calls Joe, and he comes to win Bonnie back.|9x17
+- Meg and Ruth come to study and are kidnapped. Brian and Stewie follow the trail to an auction and a yacht on the Seine.|10x20
+- Stewie hides in Quagmire's suitcase and ends up here. They get along well until they drink too much wine and lose each other.|21x7
+- Quagmire calls the police about the missing Stewie and learns that they are on strike.|21x7
+- A street musician plays the show's own theme song on the accordion.|21x7
+= 9x17|François has something in common with Joe
+= 10x20|Stewie costs half a million
+= 21x7|Paris police are on strike
+= 21x7|The theme song on accordion
+# amsterdam|Amsterdam|Out of town|The Netherlands|3x20
+> Coffee houses that are not really about the coffee.
+- Brian and Stewie pass through the red-light district, where people smoke marijuana out in the open.|3x20
+= 3x20|De Wallen
+# munich|Munich|Out of town|Germany|3x20
+> The tour is very thorough, apart from six missing years.
+- Brian and Stewie take a tour here. The guide says that all of Germany was on vacation from 1939 to 1945.|3x20
+- Brian will not let it go, and the guide starts yelling at him in German.|3x20
+= 3x20|What the Munich guide shouts
+= 3x20|World War II
+# warsaw|Warsaw, 1939|Out of town|Poland|7x3
+> Mort was looking for a restroom.
+- Mort takes Stewie's time machine for a restroom and comes out at his grandparents' wedding.|7x3
+- The Germans invade the same day, and the time machine has no fuel to get anyone home.|7x3
+- Stewie gets away from the soldiers on a homemade skateboard.|7x3
+= 7x3|The Nazis reach Warsaw too early
+= 7x3|Stewie's skateboard chase
+# berlin|Berlin, 1939|Out of town|Germany|7x3
+> In, uranium, out.
+- Stewie, Brian, and Mort come here to steal uranium for the trip home.|7x3
+- Stewie dresses up as Hitler to get the uranium, then runs into the real one.|7x3
+- The German uniform that Stewie takes has a McCain-Palin button on it.|7x3
+= 7x3|Berlin is missing some landmarks
+= 7x3|A campaign button in 1939
+# italy|Italy|Out of town|Italy|12x5
+> Peter hated it until he saw the scooters.
+- Lois gets Peter on the plane by telling him that they are going to a water park.|12x5
+- Peter loves it so much that he burns the family's passports so that nobody can leave.|12x5
+- After about a month, the Griffins fit right in.|12x5
+- Peter sends Chris here while he is acting like a mob boss. Chris gets married, and a car bomb kills his bride.|19x5
+- Stewie and Brian go back to the Renaissance to stop Bertram from killing Leonardo da Vinci. They get there first, but he still dies.|9x16
+= 12x5|Peter burns the passports
+= 12x5|A scooter ride wakes Peter up
+= 19x5|A car bomb in Italy
+= 9x16|Saved by an artist's palette
+# russia|Russia|Out of town|Russia|8x3
+> Cold, full of spies, and Meg is a great beauty here.
+- Stewie and Brian come with the spies Chevy Chase and Dan Aykroyd to chase Mayor West, who is a sleeper agent, and stop a missile.|8x3
+- Vladimir Putin introduces a cutaway in the Russian style, with a hedgehog.|8x3
+- Brian, Stewie, and Meg come to find the hacker who took Brian's account. Meg is admired here, so she stays with him.|21x19
+- Meg marries the hacker, Ivan. Then she hears that he only wanted a green card.|21x20
+- She posts complaints about Russia from his phone, and darts finish him off.|21x20
+= 8x3|Russian cutaway gag
+= 21x19|Meg is a beauty in Russia
+= 21x20|Tundra or leaking reactor
+= 21x20|Ivan is undone by a phone
+# toy-co|The Toy Co. factory|Work|Beijing, China|23x11
+> Rupert has a very big family.
+- Stewie finds a label on Rupert and comes here to meet the bear's parents.|23x11
+- The factory is making a whole line of Ruperts.|23x11
+- Stewie picks out two workers as Rupert's parents, because one has his mouth and the other has his eyes.|23x11
+- The two of them do not much care, but they do ask everyone to dinner.|23x11
+- The spying toy panda is made here too.|23x11
+= 23x11|Toy Co.
+= 23x11|How Stewie recognizes Rupert's parents
+= 23x11|Happy Asking Panda in the factory
+# china-prison|The prison camp in China|Work|China|23x11
+> Stewie had a scientific escape plan. Brian had paws.
+- Stewie is arrested as an American spy before he can ask for a blessing on his marriage to Rupert.|23x11
+- Brian gets them out by digging under the fence, but they are caught again soon after.|23x11
+- Chris plays Richard Gere so well that the whole prison believes him.|23x11
+= 23x11|Brian's escape plan is simpler
+= 23x11|Chris is a natural as Richard Gere
+= 23x11|The great escape does not last
+# india|India|Out of town|India|14x20
+> Your call is important to Brian.
+- Brian falls in love with Padma, a voice on a tech support line, and comes here with Stewie to find her.|14x20
+- He learns that she is engaged at a party with her whole family.|14x20
+- Padma ends the engagement in front of everyone, but Brian loses on a game show and she turns him down too.|14x20
+= 14x20|Love while on hold
+= 14x20|Losing helps Padma decide
+= 14x20|The groom gets a sister
+# busan|Busan|Out of town|South Korea|14x10
+> American Johnny is still famous here.
+- Quagmire was stationed here with the Navy and acted in a soap opera called "Winter Summer."|14x10
+- The guys fly here because they cannot find the last episode at home.|14x10
+- Quagmire falls for his old co-star, Sujin, all over again.|14x10
+- Peter, Joe, and Cleveland sing a K-pop song to get Quagmire to come home.|14x10
+- Sujin still has Quagmire's old cat, Buttercup, who has had kittens.|14x10
+= 14x10|Quagmire was a star in Korea
+= 14x10|Why Quagmire leaves Sujin
+= 14x10|Quagmire becomes a grandfather
+# north-korea|North Korea|Out of town|North Korea|17x7
+> Peter got off at the wrong stop.
+- Peter ends up here by accident during the Winter Olympics, where Meg is competing.|17x7
+- The same annoyed train conductor throws him off on the wrong side of the border twice.|17x7
+= 17x7|The same conductor, twice
+# african-village|The village that Carter saved|Out of town|Africa|14x12
+> Carter came to get his money back. He got a parade.
+- Peter and Carter lose money to an email from a fake prince and fly to Africa to get it back.|14x12
+- Gunmen capture Carter, and then the village thanks him because his money saved it.|14x12
+- Carter wants everything torn down. When Peter objects, Carter pays to have him locked up.|14x12
+- Peter writes a book in jail. It makes the news, and Lois comes in time to save his life.|14x12
+- Carter says that he is sorry and promises the village the money.|14x12
+= 14x12|An email scam sends them to Africa
+= 14x12|Carter the village hero
+= 14x12|Peter's memoir brings rescue
+# lokas-village|Loka's village|Out of town|South America|4x13
+> Mind how you dance.
+- Chris joins the Peace Corps to get away from high school and comes here.|4x13
+- He gets the whole village dancing, which is how people get married here. His bride is Loka, the chief's daughter.|4x13
+- Peter visits and lives like a rich man on $37.|4x13
+- When the villagers find out that Chris is a freshman, they chase him with spears.|4x13
+= 4x13|A dance counts as a wedding
+= 4x13|Freshmen are hunted everywhere
+# isabellas-village|Isabella's village|Home|Mexico|15x19
+> Chris came to bring back his girlfriend.
+- Chris brings Isabella's baby twins here after she is sent back to Mexico.|15x19
+- Lois sees how dangerous the village is and offers to bring the whole family home with her.|15x19
+- Corrupt police take Quagmire's plane and the Griffins' car, which leaves everyone stuck in the desert.|15x19
+- Consuela finds them, because she put trackers in the babies.|15x19
+= 15x19|Quagmire's plane is stolen
+= 15x19|Chris versus the coyotes
+= 15x19|Consuela's tracking beacons
+# iraq-base|The army in Iraq|Work|Iraq|5x4
+> Brian and Stewie would like to go home now.
+- Stewie signs himself and Brian up for the army, and they are shipped out here.|5x4
+- They try everything they can think of to be sent home.|5x4
+- A soldier says that democracy has just kicked in, and everything changes at once.|5x4
+= 5x4|Democracy kicks in
+# bahamas|The Bahamas couples retreat|Stay|The Bahamas|13x18
+> Lois called it a vacation. It was counseling.
+- Peter does not learn until he gets here that the trip is really marriage counseling.|13x18
+- Quagmire needs a partner to come along, so he brings Kimi, whom he met online.|13x18
+- The counselor swaps the couples: Peter with Kimi, Lois with Cleveland, Joe with Donna, and Bonnie with Quagmire.|13x18
+- Rebels attack and take everyone captive. The counselor, Noel, staged all of it, including his own death.|13x18
+- Peter tries to signal a passing plane and brings it down.|13x18
+= 13x18|The new couples
+= 13x18|How the friends get caught
+= 13x18|Peter shoots down his rescue
+= 13x18|Last couple standing
+# bermuda|The Bermuda resort|Stay|Bermuda|23x13
+> Somebody is going home in a casket. Two small ones, in fact.
+- Brian is the resort's manager here, newly sober and doing well.|23x13
+- Peter thinks that Lois and Quagmire are having an affair. They are only hiding that they each tasted his cheesecake and threw the rest away.|23x13
+- The cheesecake draws sharks, and the sharks kill Jeffrey when he jumps in after his hat.|23x13
+- Meg steals two license plates, "Mel" and "Greg," to make one that says "Meg."|23x13
+- The Foreshadows Art Gallery has paintings that make Peter nervous.|23x13
+- Stewie travels under the name Desmond Voyage.|23x13
+= 23x13|Foreshadows Art Gallery
+= 23x13|How Meg gets her name on a plate
+= 23x13|Cheesecake sets up a death
+= 23x13|Stewie's vacation alter ego
+# bull-run|The running of the bulls|Fun|Location unknown|14x8
+> They told Joe it was a look-alike contest.
+- The guys sign up after they see an ad and try to keep it from Joe.|14x8
+- Joe finds out, so they have to bring him.|14x8
+- A tossed bottle cap knocks Joe out of his wheelchair and in front of the bulls.|14x8
+- He cannot move his arms afterward. The real cause is a cell phone that Dr. Hartman left inside him.|14x8
+= 14x8|Joe calls their bluff
+= 14x8|Felled by a beer cap
+= 14x8|A phone caused Joe's paralysis
+# canada-woods|The woods in Canada|Out of town|Canada|11x17
+> Help was one backyard away.
+- Quagmire borrows a private jet for a trip to Canada's strip clubs, and Peter makes it crash by playing with the door.|11x17
+- Peter walks off to get help and is lost for two months.|11x17
+- The others find out that they crashed behind somebody's house.|11x17
+- Peter comes home wild, and only the wish to tell Meg to shut up gets him talking again.|11x17
+= 11x17|Peter crashes the plane
+= 11x17|Lost in somebody's yard
+= 11x17|Meg's goodbye cures Peter
+# canadian-girlfriend|Chris's girlfriend's house|Home|Canada|20x18
+> She is real. Chris just told his father that she was not.
+- Peter does not believe that Chris has a girlfriend in Canada, so he drives him here to prove it.|20x18
+- She comes out of the house, and Chris waves her away. He does not want Peter to feel worse about a girlfriend that Peter once made up.|20x18
+= 20x18|The girlfriend was real
+= 20x18|Canadian game show
+# everest|Mount Everest|Out of town|Nepal|11x1
+> The Griffins got to the top. The Fishmans were already there.
+- Peter says that the family will climb Everest because he is tired of Ross Fishman's bragging, and Lois holds him to it.|11x1
+- They go hungry because Peter packed a mix tape when he should have packed trail mix.|11x1
+- They live through a storm by eating the Fishmans' frozen son.|11x1
+- Peter tells the Fishmans about it during the rescue.|11x1
+= 11x1|Second to the summit
+= 11x1|Trail mix, not a mix tape
+= 11x1|A rescue with bad news
+= 11x1|Top of the world
+# north-pole|Santa's workshop|Work|The North Pole|9x7
+> It is not a jolly place this year.
+- Stewie comes here to get even with Santa, and Brian comes along.|9x7
+- Santa is sick and worn out by how much everybody wants for Christmas.|9x7
+- Brian and Stewie try to deliver the presents for him, and it goes badly.|9x7
+- Brian compares the place to Bridgeport, Connecticut.|9x7
+= 9x7|Santa's surprising last words
+= 9x7|Letters from Bridgeport, Connecticut
+# garbage-island|Garbage Island|Out of town|Out at sea|17x17
+> The party never stopped. Nobody could find the way home.
+- Stewie sets sail for this floating heap of trash to get his Big Wheel back.|17x17
+- The people who live here fell off party cruises and kept on partying.|17x17
+- Brian likes it so much that he decides to stay.|17x17
+- Brian tries to bring home an old VCR, and it goes straight through the bottom of the boat.|17x17
+- Stewie tows the island to Quahog.|17x17
+= 17x17|Who lives on the garbage island
+= 17x17|Brian wants to stay
+= 17x17|A VCR sinks the boat
+# desert-island|The desert island|Out of town|Out at sea|4x12
+> Months alone with your best friends. Joe was delicious.
+- Hurricane RuPaul sinks Peter's fishing boat, and the guys wash up here.|4x12
+- They also spend time adrift on a raft made out of Quagmire's inflatable companions.|4x12
+- On the raft, Peter admits that he has been eating Joe's legs.|4x12
+- When Peter gets home, Lois is married to Brian.|4x12
+= 4x12|Peter has been snacking on Joe
+= 4x12|Seamus gives a fishing tip
+# joke-writers-castle|The joke writers' secret castle|Work|A secret island|8x19
+> Every dirty joke you ever heard came from here.
+- Peter, Joe, Quagmire, and Cleveland trace one dirty joke all the way back to this island.|8x19
+- The greatest minds in the world meet here in secret to write dirty jokes.|8x19
+- The guys escape by pencil: Peter jabs Cleveland with one so that the guard will open the cell.|8x19
+- Peter throws a candle at a curtain, and the castle goes up in a fireball.|8x19
+= 8x19|A candle destroys the headquarters
+= 8x19|Escape by pencil
+= 8x19|The greatest joke ever written
+# heaven|Heaven|Out of town|Above|11x21
+> Pretty good for a place that let Peter in.
+- One dead Stewie and one dead Brian find each other here after Las Vegas.|11x21
+- Brian does not believe in God, and still tries to get in.|11x21
+- Peter and the guys come here to ask God to stop making the Patriots lose.|12x13
+- God says that he does it because Coach Belichick would not smile, even after three Super Bowl wins.|12x13
+- Peter makes small talk in an elevator that is waiting for God to choose between Heaven and Hell.|16x20
+= 11x21|A reunion in Heaven
+= 12x13|What makes Belichick smile
+= 12x13|Little league umpire
+= 4x30|Brian in Heaven
+= 16x20|An elevator with God
+# hell|Hell|Out of town|Below|2x2
+> Hot, crowded, and very badly run once Stewie took over.
+- Stewie and Brian are run down on the way to a masquerade ball and wake up here.|25x0
+- They organize the dead into a union, and complain so much that the Devil quits and leaves them in charge.|25x0
+- The Devil says that he never asked for the job.|25x0
+- Peter pictures himself here with Hitler, Al Capone, John Wilkes Booth, and Superman at the card table.|2x2
+- The vaudeville player Johnny is playing piano here.|6x9
+= 25x0|The Devil quits
+= 25x0|The dead form a union
+= 25x0|The Devil keeps a list
+= 2x2|Peter goes to Hell
+= 23x12|Hell freezes over
+# cutawayland|Cutawayland|Out of town|Between one joke and the next|19x4
+> This is like the time you went to the place where all the cutaways live.
+- Peter and Lois start a cutaway at the same moment and are pulled into the world where cutaways live.|19x4
+- They can move around by setting up a new gag or naming an old one.|19x4
+- They pass through Tom Brady's shower, Charlton Heston's funeral, and a spin class led by a huge pair of legs.|19x4
+- Joe finds a way out for them in a fan's theory.|19x4
+- It was all a dream. Peter had eaten bad oysters at the beach.|19x4
+= 19x4|The rules of Cutawayland
+= 19x4|A fan theory to the rescue
+= 19x4|Blame the oysters
+= 19x4|Pancake ER
+# das-gym|Das Gym|Fun|Inside a cutaway|1x1
+> Where the whole habit started.
+- The first cutaway in the show has a scrawny Hitler at the gym, looking daggers at a man with big muscles.|1x1
+- More than 20 years later, Peter and Lois have to go through this gym to get home from Cutawayland.|19x4
+- Meg walks in with Hitler's head.|19x4
+= 1x1|Hitler works out
+= 19x4|Return to Das Gym
+# advanced-universe|The universe without Christianity|Out of town|Another universe|8x1
+> Centuries ahead of us, and there is a pill for everything.
+- Brian and Stewie's first stop is a Quahog where Christianity never existed, and science is far ahead of ours.|8x1
+- Cars fly, and Quagmire is cured of AIDS with one pill.|8x1
+- There is somehow still a chapel.|8x1
+= 8x1|A world centuries ahead
+= 8x1|A pill for everything
+= 8x1|Chapels without Christianity
+# dog-universe|The universe run by dogs|Out of town|Another universe|8x1
+> Here, the people have to go outside.
+- Dogs keep people as pets in this universe, and Brian is in no hurry to leave.|8x1
+- Lois is a cocker spaniel, Stewie is a poodle, Chris is a sheepdog, Meg is a bulldog, and Joe is a Doberman.|8x1
+- The Brian of this world is a human, and he is the family pet.|8x1
+= 8x1|Which breed is everyone?
+= 8x1|How human Brian was designed
+= 8x1|A dog-eat-dog world
+# disney-universe|The Disney universe|Out of town|Another universe|8x1
+> Everybody sings. Do not bring Mort.
+- Everyone here is drawn like an old Disney movie, and Mayor West is a talking mouse.|8x1
+- The singing stops when Mort walks in, because the cheerful neighbors attack him. Brian and Stewie leave.|8x1
+= 8x1|Mayor West as a mouse
+= 8x1|Mort's Disney welcome
+# multiverse-stops|The other universes|Out of town|All over the multiverse|8x1
+> A quick look out of the window, and on to the next one.
+- In one universe, everybody has two heads, one happy and one sad.|8x1
+- Another is stuck in an ice age, and another has nothing in it but fire hydrants.|8x1
+- In one, everyone needs a bathroom at the same time.|8x1
+- One is almost empty, apart from a man far away who shouts compliments.|8x1
+- One is drawn like a political cartoon, and in one Brian and Stewie are blocky pixels.|8x1
+- In a world where Frank Sinatra was never born, Quahog is in ruins after World War III.|8x1
+= 8x1|The world of two heads
+= 8x1|The universe of fire hydrants
+= 8x1|One distant man with kind words
+= 8x1|What happens without Frank Sinatra
+= 8x1|The low-resolution universe
+# void|Outside space and time|Out of town|Nowhere, and before there was a when|9x16
+> There is nothing here. Stewie fixed that.
+- A fight over the time machine strands Stewie and Brian in a blank nothing.|9x16
+- The return pad cannot get them home, because there is no place for it to start from.|9x16
+- Stewie blows up the pad to escape, and the blast is the Big Bang.|9x16
+= 9x16|Outside the space-time continuum
+= 9x16|Overloading the return pad
+# stus-future|Stu's future|Out of town|30 years from now|4x30
+> Stewie grew up. He was not impressed.
+- Stewie goes home with his adult self, Stu, a lonely 35-year-old who works in an electronics store.|4x30
+- Stewie costs Stu his job.|4x30
+- Chris is a police officer, Meg goes by Ron, and Lois and Peter are on their way to a retirement home.|4x30
+- Brian is dead, because he ate chocolate out of the trash.|4x30
+- Elderly Lois sees through Stewie's fake name, Pablo, right away.|4x30
+= 4x30|The Griffins 30 years on
+= 4x30|Lois saw through Pablo
+= 4x30|Working returns
+# english-manor|Stewie's English manor|Home|England, in another life|12x21
+> Money, servants, and nobody to tuck you in.
+- Stewie breaks up his parents before he is born, so he is born to a rich British family.|12x21
+- His older brothers pick on him, and they are too smart to trick.|12x21
+- His parents leave him with the servants, and he starts to miss the Griffins.|12x21
+- He builds a rough time machine out of what he finds and goes back to put things right.|12x21
+= 12x21|Raised by the help
+= 12x21|Smarter brothers are worse
+= 12x21|A rough second draft
+# titanic|The Titanic|Out of town|The North Atlantic, 1912|13x7
+> Chris picked the wrong boat to sulk on.
+- Stewie and Brian take Chris back in time to help him pass history, but he storms off and ends up on this ship.|13x7
+- The three of them dress as women to get into a lifeboat.|13x7
+- They are still too late, until Chris makes some room in the last one.|13x7
+- An officer helping people into the boats is an ancestor of Mr. Harpington.|13x7
+= 13x7|Disguised for the lifeboats
+= 13x7|Chris is the one who runs off
+= 13x7|A lucky change to history
+# yacht-rock-cruise|The Yacht Rock Cruise|Fun|At sea|18x1
+> Smooth music, rough water.
+- Dr. Hartman tells Peter to listen to yacht rock for his stress, and all of the guys get hooked.|18x1
+- Kenny Loggins and Alan Parsons are on board.|18x1
+- Brian has to travel in a dog crate below deck.|18x1
+- A giant wave hits while the captain is off talking to Peter, and the ship turns over.|18x1
+- The show never explains how anyone got off.|18x1
+= 18x1|Escape by going down
+= 18x1|An ending that skips the escape
+= 18x1|Brian travels as cargo
+# mount-doom|Mount Doom|Out of town|Another fan request|24x6
+> One earring to rule them all.
+- As Frodo, Chris carries his old earring here to destroy it.|24x6
+- Herbert is the wizard, Peter is Aragorn, Quagmire is the elf, and Joe is the dwarf. Everyone drops out before the end.|24x6
+- Stewie is Gollum, and he gives his life to get rid of the earring.|24x6
+= 24x6|Gollum finishes the job
+= 24x6|Who plays the fellowship
+= 24x6|Frodo never read his earring
 `;
