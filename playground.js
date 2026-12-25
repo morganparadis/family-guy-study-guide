@@ -209,8 +209,9 @@ const startPlay = h => {
     const paint = () => {
       const n = Object.fromEntries(SHOW.map(([k, , ok]) => [k, riders.filter(p => ok(owners?.get(p.slug))).length])), ok = known();
       el().querySelector('[data-stand]').innerHTML = `<b>${ok ? `You own ${n.mine}. ${n.open} ${n.open === 1 ? 'is' : 'are'} open.` : `${riders.length} characters to own`}</b> ${ok || asks || !fgScores.on ? '' : 'We could not check who owns them right now. '}New questions open ${newIn()}.`;
-      by.hidden = !ok && !asks; by.style.visibility = ok ? '' : 'hidden';   // holds its place while the owners load, so the cards do not jump
-      by.querySelectorAll('button').forEach(x => { x.querySelector('span').textContent = ok ? n[x.dataset.by] : ''; x.hidden = x.dataset.by === 'due' && ok && !weekly(); });
+      by.hidden = !ok;
+      by.querySelectorAll('button').forEach(x => { x.querySelector('span').textContent = ok ? n[x.dataset.by] : ''; x.hidden = ok && x.dataset.by !== 'all' && x.dataset.by !== showing.by && (!n[x.dataset.by] || n[x.dataset.by] === riders.length); });
+      if (ok && !by.querySelector('button:not([hidden]):not([data-by=all])')) by.hidden = true;   // nothing to narrow down yet
       for (const { li, p } of cards) { const o = owners?.get(p.slug); li.className = o?.mine ? 'mine' : ''; li.querySelector('a').lastElementChild.innerHTML = deedOf(p.slug); }
       sift();
     };
