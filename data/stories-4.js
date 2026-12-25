@@ -210,7 +210,7 @@ const STORIES_4_RAW = String.raw`
 20|8|B|Lois runs Stewie a bubble bath, and the tough guy melts away in seconds. Brian is still surprised to see the ink on his back.
 20|8|end|Chris points out that nobody needs a birthday to put on a show. Peter and the family close with a rousing number about June.
 20|9|open|In a black-and-white 1940s Quahog, Peter is private eye Mac Bookpro. He has just finished a case about Seamus's cheating wife when a glamorous stranger, played by Lois, walks in.
-20|9|A|Her name is Heddy, and she wants him to find her missing daughter, a nun called Sister Megan. His questions around town lead him to a shady cardinal, played by Carter, and a pair of thugs who nearly beat him up.
+20|9|A|Her name is Heddy, and she wants him to find her missing daughter, a nun called Sister Megan. The trail leads to a shady cardinal, played by Carter, and a pair of thugs who nearly beat him up.
 20|9|A|Sister Megan turns up shot dead, and a roll of film is found with her. The pictures show both Heddy and the cardinal keeping company with gangsters.
 20|9|A|A small-time crook, played by Chris, spills the rest: the cardinal is part of a scheme to corner the illegal liquor trade. Mac goes to the church and finds the man stabbed.
 20|9|A|Joe's policeman arrives and points out that the bullet that killed Megan matches Mac's gun. The detective has been framed, and a newspaperman, played by Brian, has to bail him out.
@@ -387,4 +387,190 @@ const STORIES_4_RAW = String.raw`
 21|11|C|Peter falls for Meg Ryan at the movies in 1989, and one day she pulls him into the screen. He follows her from film to film, playing her leading men, until they say that they love each other.
 21|11|C|Then he wakes up, still in his theater seat, because he dozed off during the movie. His great romance was only a dream.
 21|11|end|Donna wants Cleveland to tell one about her, and Peter will not give him a turn. The guys pretend that he is telling it, but she notices that there are no flashback effects.
+21|12|open|On Father's Day, the Griffins treat Peter's most annoying habits as charming. Then he joins Joe, Cleveland, and Quagmire for a scavenger hunt led by Principal Shepherd on his pedal bus.
+21|12|A|The clues take the guys to Goodwill and to the mansion of Ernie the Giant Chicken, whose family got rich in telecommunications. The last stop is Mayor Wild West's ranch, where he is loading his gun.
+21|12|A|He does this every year, because his father, Old West, walked out on him as a boy and shows up on this day to say sorry. The mayor will not listen, and the old man leaves alone.
+21|12|A|Camping in the Griffins' yard, Old West explains that he tried to give up being an outlaw for his son. A failed talent show audition sent him right back to crime.
+21|12|A|Peter coaches him on being a modern father, with new clothes and some practice advice for Chris. The mayor is not impressed and has his father arrested on warrants from several states.
+21|12|A|The guys and the mayor's stepfather, Allen, break Old West out of jail. They distract Joe with a Trojan horse shaped like the TV detective Bosch and race back to the ranch on horses and one bicycle.
+21|12|A|Old West finally tells the truth: he left so that his boy would not grow up to be like him. The mayor forgives him and asks him never to come back.
+21|12|end|Old West rides off into the distance, but not to retire. He has another son in Utah, who is planning to shoot him on Independence Day.
+21|13|open|Peter digs out his old video game console, but Chris thinks that Donkey Kong is boring. They act it out on the front of the house instead, and a rolling water jug breaks Lois's foot.
+21|13|A|With Lois in bed for a week, Peter has to look after the kids. He sends Meg to school with a grenade for lunch and uses a shop vac to suck up everybody's food.
+21|13|A|Strangers see him out with Stewie, assume that he is a widower, and praise him as a hero. Peter starts to correct them, is interrupted, and decides that he likes the free stuff too much to try again.
+21|13|A|A single mother named Becky invites him and Stewie over for play dates. He reminds her of her late husband, Scott, a subject so dull that nobody can stay awake for it, and one day she kisses him.
+21|13|A|The guys tell Peter either to end it or to go all the way as a cheater. Before he can break the news, Becky invites herself to dinner at his house.
+21|13|A|Peter spends the evening racing between Becky downstairs and Lois upstairs, tripping over the same rug every time. Bonnie, a prowler, and the mouse from Dumbo all make things worse, and the two women finally meet.
+21|13|A|Both are angry at him. Peter confesses that he loved the attention, but that he is lucky to have a wife who helps raise his kids, and Lois tells Becky that she can do much better.
+21|13|end|Becky agrees and is almost over it. Then she starts to tell Scott's story one more time, the whole family yawns together, and she storms out.
+21|14|open|Meg shoves her way through the lunch line to grab the pizza slice with two pepperonis. Principal Shepherd, who coaches girls' basketball to impress a divorce judge, asks her to try out for the team.
+21|14|A|She is unstoppable at tryouts and hopeless in practice. Quagmire figures out the difference: Peter was insulting her at tryouts, and nothing makes her play harder.
+21|14|A|Peter agrees to sit in the stands and yell cruel things at every game. Lois objects until Meg starts to win, and then she is delighted to be the mother of a star.
+21|14|B|A video about the true purpose of naps pulls Stewie into the world of baby conspiracies, and that one checks out. Next he learns that the floor is not really lava, and he walks in on his parents.
+21|14|B|The shock splits him into a crowd of personalities, including a proper lady, a country boy, Kermit the Frog, a bully named Rick, and Gilbert Gottfried. Brian cannot cope and takes him to Bruce for help.
+21|14|A|Peter shouts himself hoarse, and without his insults, Meg falls apart on the court. Her team reaches the championship only because the other side is disqualified for playing Gilbert Gottfried.
+21|14|B|Brian finally calms Stewie by telling him that he did not see what he thinks he saw. He adds that parents tell small lies for their children's own good.
+21|14|end|Dr. Hartman warns Peter not to strain his voice, but Meg eggs him on until he gives her one last insult. She wins the championship, and her reward is a picture on the wall at Applebee's.
+21|15|open|Lois insists on telling the family about a dream she had. Meg and Chris knock themselves out with emergency pills, and Stewie escapes with Brian to the sinking Titanic.
+21|15|A|One of Carter's ships spills oil into the Gulf of Mexico, and he needs good press. Lois will not let him pin it on Peter, so he poses for pictures with an orphan named Tatum.
+21|15|A|To his own surprise, Carter enjoys the girl's company and adopts her. Lois remembers how he ignored her as a child, when he took eight years to learn her name, and she burns with jealousy.
+21|15|A|He takes everyone to the zoo, the very trip that he always refused to make with Lois. She is so wrapped up in her feelings that she loses track of Tatum.
+21|15|A|The family splits up to search, which Chris takes literally by dividing in two. They find the girl in the gorilla exhibit, where a zookeeper has just been killed trying to reach her.
+21|15|A|Lois climbs in to save her. She starts describing one of her strange dreams, and even the gorillas cannot bear it, so they back away and Tatum is safe.
+21|15|A|Lois says that she is sorry, and Carter admits that he was a bad father to her and wants to make up for it. For a moment, everybody is a happy family.
+21|15|end|Dinner at Carter's mansion takes place at a table so long that he cannot hear a word Tatum says. He decides that she has to go, while Peter watches from outside on a giraffe.
+21|16|open|A coworker gets six weeks off to mourn her cat, and Peter wants the same deal. He cuts the brakes on Brian's car, but Brian survives, so he goes shopping for a pet that is about to die.
+21|16|A|The pet store sells him an 80-year-old macaw that speaks German, and Peter names it Gonzo. The bird refuses to die, and the whole family grows fond of it.
+21|16|B|Brian publishes a book himself and gives Stewie a signed copy. He then finds that same copy in a free library down the street, and he is so hurt that he gives up writing forever.
+21|16|A|Joe looks into the bird's past and finds out that it used to belong to Hitler. The neighbors turn on Peter for keeping it, and Lois calls Animal Control.
+21|16|B|Brian falls into a slump, so Stewie and Chris secretly buy up his book online to make it look like a hit. Lois lets the secret slip, and Brian is crushed all over again.
+21|16|B|Stewie admits that he gave the book away because he was jealous that Brian had finished something. They make up, and Brian promises never to try anything big again.
+21|16|A|Peter flees with Gonzo to Rabbi Goldstein, where the bird starts reciting scripture. It turns out that Gonzo is Jewish and only pretended to be a Nazi in order to survive.
+21|16|end|They celebrate with matzo, and Gonzo chokes to death on it. Chris plays the bagpipes at a bathroom funeral, and the toilet overflows when Peter tries to flush the body.
+21|17|open|The Griffins take an off-season vacation on Nantucket, where James Taylor seems to have a song ready for everything. They leave feeling closer than ever.
+21|17|A|Back home, Lois learns that she has been banned from the rental app for stealing. She questions everyone, but it turns out that she took a fancy shampoo bottle herself, and it is nowhere near empty.
+21|17|A|The family will not stop teasing her, and Joe and Bonnie lock up everything they own. Lois goes back to return the bottle in person, but the owner, Dottie, will not change the review.
+21|17|B|Stewie and Brian loved the saltwater taffy so much that they bought a mountain of it to resell. They go door to door in Quahog, and the only person who wants any is Bruce.
+21|17|A|Lois stakes out Dottie's house and spots her weakness: she lives on food deliveries. Lois signs up as one of the island's two drivers so she can hold a bad review over Dottie's head.
+21|17|A|Dottie gives in and clears Lois's name. Lois then tells her everything that she did in the house, including eating yogurt in her wedding dress, as a warning about renting to strangers.
+21|17|end|Stewie and Brian give the taffy a new name, ChewAnon, and get Joe Rogan to hear that it cures COVID-19. It sells like crazy at Donald Trump's rallies.
+21|18|open|The brewery's longtime night watchman, Moses, retires, and Peter volunteers to take over. What sells him is the news that another worker keeps dirty magazines in his desk.
+21|18|A|On his first night, he catches a drunk Principal Shepherd and two fellow principals trying to get in after the bars have closed. They pay him for beer, which gives him an idea.
+21|18|A|Peter and the guys turn the brewery into a secret bar every night after hours. Joe picks the music, money rolls in, and before they know it, the vats are empty.
+21|18|B|Stewie and Brian see a poster offering $1,000 for a lost dog that looks just like Brian. They disguise him and turn him in, planning to grab the cash and run.
+21|18|B|The owner is Chase, a stunt influencer whose dogs all end up dead for the sake of a video. He locks Brian in a crate and then hangs him from a drone over the ocean to sell a slippery product.
+21|18|A|Moses reappears and suggests robbing a rival's beer truck to refill the vats. The guys use a police helicopter, and the plan ends with the helicopter in the water and Joe still strapped in.
+21|18|B|Chris tackles Chase at the controls, and the drone goes wild. Brian and Stewie drop from the sky and land safely in a kiddie pool full of the product.
+21|18|end|Peter goes to Preston to confess, blames Cleveland, and finds that nothing is missing. Moses filled the vats with the beer that he had been sneaking home, one bottle a week, for thirty years.
+21|19|open|Brian applies for a check mark on Instagram, but the one he gets is the wrong color. Stewie realizes that his account has been hacked, and Brian panics about his private messages.
+21|19|A|Meg traces the hacker to Chelyabinsk, Russia, and flies there with Brian and Stewie. They find Ivan, a poor man who only wanted to enjoy an American life through Brian's posts.
+21|19|B|Quagmire has a new girlfriend, Stephanie, and invites Peter and Lois on a double date. Lois recognizes her as the middle school bully who once pushed her into a pool.
+21|19|B|The bad memories hit Lois so hard that her body slips back to its awkward teenage shape, crooked spine and all. Dr. Hartman diagnoses Severe Nerd Damage.
+21|19|A|Ivan agrees to give the account back, and he has eyes only for Meg. She discovers that Russians consider her a great beauty, so she decides to stay with him.
+21|19|B|At Joe's pool party, Stephanie runs into Lois while playing catch and sends her into the water again. Lois explodes, but Stephanie swears that both splashes were accidents.
+21|19|B|Stephanie says that she always looked up to Lois. She has even started a charity for children with scoliosis and named it after her, and Lois sees that she had the story wrong all along.
+21|19|end|Feeling brave, Lois wants to clear up some other old problems, starting with her marriage. Peter would rather die than have that talk.
+21|20|open|Meg is happy in Russia with Ivan, although she misses some comforts from home. A harmless post about cheeseburgers counts as an insult to Putin, and agents shoot her with a dart.
+21|20|A|She pulls through, and Ivan is so shaken that he proposes with a ring dug up from his mother's grave. They marry, but Meg is sad that her family is not there.
+21|20|B|Chris brings home a yearbook without a single picture of himself in it. Lois tells him to join a club, but nothing suits him, not even Peter's old Peter Club.
+21|20|B|Chris learns that Principal Shepherd secretly makes adult videos to add to his tiny salary, using the school as a set. He joins the crew in exchange for activity credit and tells Lois that he is on the debate team.
+21|20|A|Ivan suggests visiting America and lends Meg his phone to call home. Then she hears him bragging at the bar that he only married her for a green card.
+21|20|A|Meg uses the phone to post insults about Russia and Putin in Ivan's name. She strolls out as the agents arrive with their darts, tosses the phone in the snow, and heads back to Quahog.
+21|20|B|Lois uncovers the video business and reports it to the school board. Chris explains that it was paying for budget cuts and that he finally found something he was good at.
+21|20|end|Chris still agrees to give it up because he wants his mother to be happy.
+22|1|open|Lois is stuck at home with a half-bleached mustache, so she sends Peter to take Stewie to a birthday party. He passes the job to Meg, and she finds him at the same bowling alley with his friends.
+22|1|A|Meg stays late to help Bruce clean up, and he tells her that he and Jeffrey dream of having a child but cannot afford it. Moved, she offers to carry a baby for them.
+22|1|A|Her parents hate the idea, but Dr. Hartman does the job with an old circus cannon. Meg's moods and cravings, like buffalo sauce through a hollow pickle, soon wear everyone out.
+22|1|A|The months race by in a montage, in which Peter picks up a drug habit and gets over it. Meg then gives birth to a girl named Liza Judy Barbra.
+22|1|A|Bruce and Jeffrey need more time to get their home ready, so Meg takes care of Liza. To Lois's amazement, she is wonderful at it, and she loves being needed for once.
+22|1|A|Meg invents one excuse after another to keep the fathers from taking the baby. They miss the early milestones, and she grows more attached every day.
+22|1|end|Then Liza starts to babble the names of gay icons. Meg takes it as proof of where the girl belongs and brings her home to Bruce and Jeffrey.
+22|2|open|The brewery is getting an open floor plan designed by a guru called the WeWork Lunatic. Peter is sent home without pay for two months, and Lois tells him to find another job.
+22|2|A|He picks the Stop 'N Shop, the grocery store where she goes to get away from her family. He sends shoppers to the wrong aisles and chats with her nonstop until she blows up and is banned.
+22|2|B|Joe wants to talk about murder cases, but the guys are bored by them. Brian is fascinated, and the two team up to write a true crime book about one of Joe's unsolved cases.
+22|2|A|Bonnie suggests giving Peter a taste of his own medicine, so Lois takes a job at the Clam. He is thrilled to see her there, which ruins the whole point.
+22|2|B|The victim's parents tell them nothing, but they come away with the key to a storage unit. Inside, a gang of famous crime reporters is waiting, and a fight breaks out over who gets the story.
+22|2|B|In the middle of the brawl, Brian and Joe see how ugly it is to chase fame through somebody's death. They drop the book.
+22|2|A|Lois explains that the store was her one escape. Peter learns that the manager hired him by mistake, thinking that he had an intellectual disability, and he tells the truth and quits so that she can shop again.
+22|2|end|Peter gets his old job back because the remodeling is off. The WeWork Lunatic gave himself the whole budget as a bonus, and Preston likes his hair too much to stay mad.
+22|3|open|At the flea market, Stewie buys a teapot from Bruce. Peter falls in love with Dr. Hartman's old Mr. Potato Head, but Lois refuses to let him spend hundreds of dollars on it.
+22|3|A|A Tom Selleck commercial convinces Peter to take out a reverse mortgage. He gets the toy and a jet ski, and then he learns that the family is about to lose the house.
+22|3|B|Stewie resells his teapot for a big profit and starts a business in antiques. Brian joins in, and Bruce accuses them of moving in on his territory.
+22|3|A|Mayor Wild West goes with Peter to New York to find Selleck, because the two mustached men once had a country band. They are arrested at Selleck's door, where his living mustache stands guard.
+22|3|B|Bruce demands a contest: whoever sells more stays, and the loser leaves the market for good. Bruce takes an early lead, but a trash can by his booth draws a swarm of bees, and his customers run.
+22|3|A|Peter and West break out of jail and get hired as extras on Blue Bloods to reach the star. West plays their old single, and he and Selleck are friends again.
+22|3|A|Selleck agrees to save the house, and Peter pushes his luck by asking for a line on the show. He decides that celebrities will do the right thing if you embarrass them in public.
+22|3|end|Stewie and Brian win the contest and discover that running a booth is exhausting. Stewie quits on the spot, spilling the other sellers' criminal secrets on his way out.
+22|4|open|Lois has saved up for a romantic trip, but Peter spends the money on a homemade jetpack that flies him into a spy balloon. Joe offers them his mother's condo in Florida instead.
+22|4|A|The condo is in a retirement village. Peter and Lois are disappointed until they see that they are the youngest people around, and the residents gather to admire their arms and their real teeth.
+22|4|B|An old magazine tells Stewie how Whitney Houston died, and he swears off baths. He decides to try the shower and asks Brian to come along, even though Brian has been scared of washing since he was a puppy.
+22|4|B|The spray knocks both of them flat, and the tub begins to fill because years of Meg's hair have blocked the drain. Stewie dives to the bottom, clears it, and saves them.
+22|4|A|Lois goes looking for a bathroom and finds out what the kindness is about. The residents have a chart showing who will get which of the couple's organs, although nobody wants Peter's brain.
+22|4|A|The old folks corner them, but they planned to be done by 4 p.m. and are running late for dinner. They give up and shuffle away, and Lois calls it the best vacation that she has ever had.
+22|4|end|Joe set up the whole thing because he wanted a new pair of legs. He sends Cleveland on the same trip next and is soon standing on Cleveland's legs, asking how the vacation was.
+22|5|open|Peter has forgotten his wedding anniversary. Seamus rescues him by lending him a boat for a dinner at sea, and the evening is going so well that he and Lois jump in for a swim.
+22|5|A|Something moves in the water, and Peter paddles away in terror, leaving Lois behind. It is only a dolphin, and it brings her safely back to shore.
+22|5|A|Lois says that she forgives him, but she wishes that her husband could be the strong one for once. His gifts do not help, so Quagmire suggests faking a danger so that he can play the hero.
+22|5|B|Stewie beats Danny DeVito to a mini-fridge that somebody threw out. He turns his bedroom into a college dorm around it, complete with a roommate named Guy.
+22|5|A|The guys' plan collapses when a real shark shows up, and it is Lois who saves Peter. She sees through the trick but does not mind, because she has learned that she is the strong one.
+22|5|B|Brian keeps fussing that the fridge is dangerous for a toddler, and Stewie calls him a killjoy at his big party. Brian agrees to relax, and nobody notices that the fridge door is open.
+22|5|end|The next morning, Brian opens the bedroom door and finds that Stewie has frozen solid. He weeps over his little friend, in a spoof of the end of The Shining.
+22|6|open|Meg bakes cupcakes for herself, and Chris sits on them. Stewie, meanwhile, is laughing his way through Lois's mail when he learns that she once donated eggs to a fertility clinic.
+22|6|A|One of the eggs became a child, and Stewie dreams of a brilliant sibling at Harvard. He finds a foul-mouthed Boston orphan with his own face, who lives under the seats at Fenway Park.
+22|6|B|Meg posts the squashed cupcakes to embarrass Chris, but strangers love the picture. They go into business online, with Chris sitting on whatever food the customers pay for.
+22|6|A|Stewie takes his brother home and uses him to scare the adults into a later bedtime. Then the boy sees Lois kiss Stewie good night, and he admits that he wants a family too.
+22|6|B|Mean comments and strange requests get to Chris, and he quits. Peter fills in as the star, and his demands drive Meg up the wall.
+22|6|A|Stewie spends a week teaching Boston Stewie some manners for an adoption fair. A nice couple is interested until they say that they root for the Jets, but then Mark Wahlberg's seven sisters take him in.
+22|6|B|Chris tries working on his own and feels cheap. Meg tells him that he is worth more than that, and the two make up by sitting on a batch of cupcakes together.
+22|6|end|Meg closes down the business in a big musical montage, as sentimental as the end of a movie.
+22|7|open|Peter is off to climb a greasy pole, so he orders Meg to fill in as Lois's errand partner. She has to watch his training video first.
+22|7|A|Lois opens a random bottle of Snapple and wins $10,000. She wants a water filter, but Meg tells her that Peter is the fun parent, so she decides to blow it on a secret trip to the tropics.
+22|7|B|Stewie thought that he and Brian were trying a new ramen place, but Brian forgot and had a sandwich. After a tearful fight, they try a friendship therapist, Dr. Wagner.
+22|7|B|Her exercises, including writing songs for each other, only make things worse. She finally snaps that they are bad for each other and should end the friendship.
+22|7|A|Calling themselves the Snapple Babes, Lois and Meg show off at the resort. A father and son who kidnap for a living decide that they must be heiresses to the Snapple fortune and grab them.
+22|7|A|The crooks learn that they are wrong but will not let go. Lois fights her way out with the contents of her purse, shooting earrings through a straw and swinging a brick.
+22|7|A|Back home, Lois tells Meg that every family needs one parent who is not cool. Meg has just seen how useful a boring, prepared mother can be.
+22|7|end|Stewie and Brian end up at the same wedding, fail to ignore each other, and make up in a photo booth. Cleveland's narration adds that they soon broke up again and patched it up at another wedding.
+22|8|open|Meg has a terrible day of dead pets and disappointment and bakes cookies to cheer herself up. The mail brings a rejection from the University of Rhode Island, and she sobs into the batter.
+22|8|A|The cookies are the best that anyone has ever tasted. Stewie, Brian, and Chris turn her misery into a company called Meg Ahoy!, and they work hard to keep her crying.
+22|8|B|Peter is fed up with Lois's talk shows, since they are all for women. Joe calls in a favor from Tom Tucker, and the guys get a show of their own, set around a bar table.
+22|8|B|The show is a hit, and fame goes straight to their heads. After one insulting comment too many, Lois, Donna, and Bonnie sit in the audience, ready to destroy it.
+22|8|B|On the air, Peter runs out of things to say and admits that he was wrong. Lois cannot bring herself to humiliate him after that, and they make up.
+22|8|A|Carter orders cookies for a big party, but Meg cannot squeeze out a single tear. A therapist explains that she is happy because her brothers and Brian are finally spending time with her.
+22|8|A|The others decide that her happiness is worth more than the money, and they close the company. They have no idea that the therapist is a rival cookie boss, Mr. Fields, in disguise.
+22|8|end|Mr. Fields throws back his head and laughs at how well his trick worked. There is a gas leak in the building, and everybody inside laughs until they die.
+22|9|open|Lois sells the family television to pay for Christmas presents. Peter loves old-fashioned network shows, and he refuses to believe that streaming could ever replace them.
+22|9|A|His friends talk him into trying Netflix, but the doorbell rings first. It is Kevin James, who lost his last viewer when Peter lost his TV and has nowhere to go.
+22|9|A|Kevin is stuck in sitcom mode, waiting for applause and reading his side of every chat from cards. Peter takes him in and teaches him to act like an ordinary man.
+22|9|A|It works, and then parts of Kevin's body start to fade away. Dr. Hartman says that he is losing his relevance, and that only the love of a live audience can cure him.
+22|9|B|The family pitches new sitcoms for him. Stewie and Brian come up with a show called Baker's Dozen, decide that it is too good to waste on Kevin James, and sneak off to write it.
+22|9|A|Peter puts Kevin in the town's Nativity play, with Meg as Mary. The crowd is cold until Peter gives a speech about the simple joy of network television, and Kevin becomes solid again.
+22|9|A|Forgotten sitcom stars walk out of a cornfield, and executives rush up with offers. Kevin rises into the sky in a burst of stars, and Lois lets Peter have his TV back.
+22|9|end|Stewie and Brian finally pitch their show at a studio, but the executives have already bought an idea from Chris. Stewie tries another producer and gets a computer thrown at him.
+22|10|open|At the brewery picnic, Preston offers a five-night stay at his cabin in Maine to whoever wins the egg toss. Peter and Lois win by using a hard-boiled egg.
+22|10|A|Peter invites Quagmire, the Swansons, and Cleveland's family to come along. Lois agrees once she realizes that she will be able to yell at other people's children.
+22|10|A|A high-fiber cereal leads Lois to ruin the main toilet, and Peter takes the blame. Quagmire's strict schedule also makes him miss the trained bear show that he has wanted to see since he was a boy.
+22|10|A|He finally reaches the bear show and learns that it has closed for good. Peter comes back and screams at everyone, burns the schedule, and wrecks part of the cabin in the process.
+22|10|A|Hurt, the others drive away, although Joe's slow van holds up the big exit. Peter has to fix the place alone before Preston arrives, and he loses his time to a video of a gerbil singing opera.
+22|10|A|Lois tells the group that inviting them was Peter's idea, and they come back to help. They also left their phone chargers behind.
+22|10|A|The cabin is still a ruin when Preston walks in, and Peter takes all of the blame. Preston is thrilled, because he only owned it for a tax scheme, and he spends the rest of the week with them.
+22|10|end|None of this ever happened. Peter had a heart attack during the egg toss, and he dreamed the entire trip.
+22|11|open|At the Homecoming game, Chris is crowned Homecoming Dunce for the fourth time. Lois feels so sorry for him that she decides to watch over him at school.
+22|11|A|The oldest teacher at Adam West High retires and is trampled by the football team. Lois takes his place under her maiden name, with a disguise and no teaching degree at all.
+22|11|A|Two popular boys start talking about how attractive the new substitute is. Chris is horrified, but he plays along to fit in, and they invite him to sit at their lunch table.
+22|11|A|They see her drive him home and jump to the wrong conclusion. Chris lets the rumor grow, and overnight he is the most admired boy in school, which disgusts Meg.
+22|11|A|The boys demand proof, so he secretly takes a private photo of Lois. It spreads through the whole school and lands on Principal Shepherd's desk.
+22|11|A|Furious, Lois orders Chris to tell everybody the truth. When she hears how lonely he was before, she changes her mind and backs up his lie, which saves his reputation and destroys hers.
+22|11|end|Chris wraps up the story himself. Lois went to prison for six years, one of the popular boys died on an e-bike, and he married Elizabeth Hurley's son and took his name.
+22|12|open|At the Clam, Peter moans that the brewery was never his dream. Joe suggests that they all describe the job that they really wanted.
+22|12|A|Peter is a hefty secret agent named Lap Band. His boss, played by Donna, sends him to Belgium to meet Agent Alice, played by Lois, and stop a villain named Blofella, played by Stewie.
+22|12|A|Blofella wants to blow up Las Vegas to get out of a bad timeshare. The two chase each other in circles around a casino, stop for a Santana concert, and end up on the roof.
+22|12|A|Lap Band borrows a lightsaber, knocks the villain off the building, and rescues Alice. She throws herself at him, and he lets her know that he is gay.
+22|12|B|Quagmire is an overweight bachelor of the 1980s who invents aerobics and becomes a sensation. On The Tonight Show, he meets Jane Fonda, who steals his leg warmers, and his legs get too cold to exercise.
+22|12|B|His career dies while Fonda gets rich from his idea. She drops by his failed gym to gloat, and Peter fast-forwards through the angry speech that follows.
+22|12|C|Cleveland is a Los Angeles cop on his last day, teamed with Joe as the wild Sergeant Maniac. Their hunt for a drug gang leads to the docks, where the boss turns out to be their chief, played by Carter.
+22|12|end|The chief claims diplomatic immunity, and Cleveland takes him down anyway. A judge lets him go, and Quagmire's logo appears at the end because he says that he produced it.
+22|13|open|The Griffins visit a marine park, where Stewie falls in with the dolphins and manatees and nearly drowns. Meg dives in and saves him, and the park offers her a lifeguard job.
+22|13|A|Meg loves it there. It is quiet, nobody insults her, and one of the manatees even has a crush on her.
+22|13|B|The owner of a local coffee shop is canceled over a tweet, and Stewie and Brian win the place with a clever name. They are so proud of the name that they forget to buy any coffee.
+22|13|B|Brian pours cheap Folgers from the store next door and passes it off as something special. Principal Shepherd exposes him, but the young customers think that it is cool.
+22|13|A|Peter gets a cut-rate season pass and brings all of his friends to Meg's peaceful pool. She throws them out for breaking rules, and then he passes out in the kiddie pool and she has to give him CPR.
+22|13|B|Somebody reveals that Brian has been pestering a congresswoman with messages. Now he and Stewie are canceled too, and they hand the shop over to Principal Shepherd.
+22|13|A|People take the rescue for a kiss, and the family is a laughingstock. Lois is upset with Meg until Peter collapses on the stairs and she sees why the skill matters, though it is Stewie who steps in.
+22|13|end|Peter tells Meg that he is sorry, while his narration says that nobody really revived him and he is in bad shape. Meg quits when it gets two degrees cooler, and Shepherd's shop is a hit.
+22|14|open|Tom Tucker reports that a movie about Chris Christie will be filmed in Quahog, with Brad Pitt in the lead. Peter is outraged that the part did not go to a big man.
+22|14|A|He and Brian organize a protest with other heavyset citizens. Peter's speech about honest casting uses three examples, and all three prove him wrong.
+22|14|A|The producer hires Peter to keep him quiet, and his job is to teach Pitt how to live as a large person. First he shows his new friend off at home, where the family fights to greet him.
+22|14|A|The lessons work too well. Pitt gains the weight and throws out his back, so he cannot do the movie, and Peter gets the part.
+22|14|A|Filming goes smoothly, and Peter is sure that he is a star. At the premiere, the audience barely reacts, and even he can see that he is a terrible actor.
+22|14|A|Brian is proud of him for standing up for fairness. Peter has decided that acting should be left to actors, since they can bring more to a part than a matching body.
+22|14|end|Stewie tells Brian that he has caught the acting bug himself. He ends the episode with his own take on A Streetcar Named Desire.
+22|15|open|Brian goes to the vet for a new tracking chip and falls for Emma, the nurse. She smells like dogs, her car is filthy, and she cannot keep a tennis ball on the court, so she is perfect.
+22|15|A|The catch is that Emma is a devout Christian, so Brian pretends that he is too. At a Christian rock concert, she says that she is waiting for marriage, and he wishes that her religion had never existed.
+22|15|A|He takes the time machine to ancient Israel to make it so, and Stewie tracks him there by his chip. Brian learns that Jesus only does miracles because God makes him, and that he really wants to do comedy.
+22|15|A|Brian talks God into it with a song on his phone, and Jesus becomes a stand-up star. A joke that offends the wrong crowd gets him crucified anyway.
+22|15|A|The present is now a mostly Jewish world, where medicine is so good that Joe can walk. Brian loves it until somebody explains the rules of the Sabbath, and he wants another change.
+22|15|A|Stewie goes back once more and pays Moses to walk away. That leaves a world with no religion at all, and God has been reduced to delivering the mail.
+22|15|A|God is not happy about his new job and beats both of them up. Stewie wants to undo everything, Brian stubbornly refuses, and God comes at them again.
+22|15|end|Bruised and bandaged, Stewie and Brian sit in church and sing hymns with everyone else. The world is back to the way it was.
 `;
