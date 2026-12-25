@@ -12,7 +12,8 @@ import { makeHouses } from './buildings-houses.js';
 import { makeHomes } from './buildings-homes.js';
 import { planTown, PAINT, TILES } from './buildings-plan.js';
 import { makePlaces, makeAtlas } from './buildings-places.js';
-import { december, xmasMaterial } from './sky-xmas.js';
+import { xmasMaterial } from './sky-xmas.js';
+import { december, event } from './holidays.js';
 import { makeSheet, makeFigures, makeTags, AWNINGS, YARD, yardCell, shopStyle } from './buildings-signs.js';
 import { NAMES } from './buildings-names.js';
 import { makeLandmarks, makeBoards, landmarkSize, landmarkSlugs } from './buildings-landmarks.js';
@@ -64,7 +65,7 @@ export const buildTown = ctx => {
   AWNINGS.forEach((c, i) => { mats['awning' + i] = look.mat('awning', { color: c }); });
   DOORS.forEach((c, i) => { mats['door' + i] = look.mat('door', { color: c }); });
   mats.decal = plain.clone(); mats.decal.vertexColors = false; mats.decal.map = atlas.tex; mats.decal.name = 'town-decal';
-  if (december && look.air) mats.xmas = xmasMaterial(THREE, look.air.U);
+  if ((december || event?.lights) && look.air) mats.xmas = xmasMaterial(THREE, look.air.U, december ? null : event.lights);
   mats.signs = plain.clone(); mats.signs.vertexColors = false; mats.signs.map = sheet.tex; mats.signs.name = 'town-signs';
   for (const m of [mats.decal, mats.signs]) { m.polygonOffset = true; m.polygonOffsetFactor = -1; m.polygonOffsetUnits = -6; } // pictures laid on a wall always win against the wall
   mats.rail = plain.clone(); Object.assign(mats.rail, { map: atlas.railTex, alphaTest: .5, side: THREE.DoubleSide, shadowSide: THREE.DoubleSide, name: 'town-rail' });
@@ -132,7 +133,7 @@ export const buildTown = ctx => {
   const one = (i, full) => { // the building on lot i, in its far or full form
     const l = lots[i], r = random(hash(l) + 17), side = l.drive?.side ?? (r() < .5 ? -1 : 1), b = l.block, L = b.lv[full], before = k.tris();
     k.setChunk(b.key + (full ? 'n' : 'f'), full ? (l.x - b.i * CH > CH / 2 ? 1 : 0) + (l.z - b.j * CH > CH / 2 ? 2 : 0) : 0); // the full form's biggest mesh is cut in four, so less of it is drawn when only part is in view
-    k.setFar(!full, farTint, farSign); k.peak(true); walls = b.solid ? null : b.walls; S.xmas = mats.xmas && full ? [1, 2, 3, 4, 1, 2, 0][(hash(l) >>> 0) % 7] : 0;
+    k.setFar(!full, farTint, farSign); k.peak(true); walls = b.solid ? null : b.walls; S.xmas = mats.xmas && full ? [1, 2, 3, 4, 1, 2, 0][(hash(l) >>> 0) % 7] : 0; S.wreath = december;
     try { k.at(l.x, 0, l.z, l.rot || 0, () => { if (l.slug && !HOME[l.slug] && l.kind !== 'house') landmark(l, r, side, i); else if (l.kind === 'shop') shop(l, r, side, i); else house(l, r, side, i); }); }
     catch (e) { console.warn('buildings: lot', i, l.slug || l.kind, e); }
     const n = k.tris() - before; if (full) { l.tris = n; l.top = k.peak(); if (l.slug) lift?.(l); } l.built = true; L.tris += n; stats.triangles += n; stats.built[full]++; walls = null;

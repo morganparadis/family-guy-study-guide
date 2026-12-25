@@ -3,7 +3,7 @@
 // buildSky(ctx) returns { choice, choose(name), set(time, weather), now, update }. The player's choice is kept in play.save.sky.
 import { makeLights } from './sky-lights.js';
 import { makeFall } from './sky-fall.js';
-import { december } from './sky-xmas.js';
+import { december, event, winter } from './holidays.js';
 
 const DAY = 720, MORNING = .075; // seconds in a day; where in it a new game starts
 const CHOICES = ['auto', 'day', 'sunset', 'night', 'rain', 'snow'];
@@ -29,8 +29,7 @@ export const buildSky = ctx => {
   const C = v => { const c = new THREE.Color(v); return [c.r, c.g, c.b]; }, keys = KEYS.map(k => k.map(v => typeof v === 'string' ? C(v) : v)); keys.push([1, ...keys[0].slice(1)]);
   const now = keys[0].map(v => Array.isArray(v) ? [...v] : v), L = (a, b, k) => a + (b - a) * k, clamp = (v, a, b) => v < a ? a : v > b ? b : v, ease = (v, a, b) => { v = clamp((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); };
   const phys = ctx.car.physics?.s, state = ctx.car.state, say = (t, ms) => look.hud.message(t, ms), w = [...WEATHER.clear], sunAt = new THREE.Vector3(), moonAt = new THREE.Vector3(), lit = new THREE.Vector3(), light = [1, 1, 1];
-  let choice = CHOICES.includes(play.save.sky) ? play.save.sky : 'auto', time = MORNING, kind = 'clear', left = 100, wet = 0, white = 0, clock = 0, turnT = 0, flash = 0, boltT = 9, bow = 0, bowT = 0, tell = null, tellT = 0, tipped = false, mistT = 0, eased = 0;
-  const winter = [11, 0, 1].includes(new Date().getMonth()) || december;
+  let choice = CHOICES.includes(play.save.sky) ? play.save.sky : 'auto', time = event?.evening ? .5 : MORNING, kind = 'clear', left = 100, wet = 0, white = 0, clock = 0, turnT = 0, flash = 0, boltT = 9, bow = 0, bowT = 0, tell = null, tellT = 0, tipped = false, mistT = 0, eased = 0;
   const roll = first => { const r = Math.random(); if (first) return december && r < .65 ? 'snow' : 'clear'; if (kind !== 'clear' && kind !== 'cloudy') return r < .7 ? 'clear' : 'cloudy';
     if (december) return r < .62 ? 'snow' : r < .74 ? 'cloudy' : r < .82 ? 'fog' : r < .9 ? 'rain' : 'clear'; if (winter && r < .3) return 'snow'; return r < .4 ? 'rain' : r < .55 ? 'storm' : r < .68 ? 'fog' : r < .9 ? 'cloudy' : 'clear'; };
   const begin = (k, secs) => { kind = k; left = secs ?? (k === 'clear' ? 100 + Math.random() * 90 : k === 'snow' ? 150 + Math.random() * 90 : 60 + Math.random() * 45); };

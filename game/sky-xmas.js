@@ -1,8 +1,8 @@
 // December only: strings of lights along the eaves and a wreath on the door. Flat strips merged with the rest of each building; the bulbs are drawn by the shader.
 // The second texture number says what a strip is: its whole part is the kind (0 to 3 a string, 5 a wreath), the rest is the place across the strip.
-export const december = new Date().getMonth() === 11 || new URLSearchParams(location.search).has('december');
+// On other holidays the same strings go up in that holiday's colors, without the wreaths. The dates are in holidays.js.
 export const SPACING = .42; // meters between bulbs
-export const xmasMaterial = (THREE, U) => new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, fog: true, name: 'town-xmas',
+export const xmasMaterial = (THREE, U, colors = null) => new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, fog: true, name: 'town-xmas',
   uniforms: { ...THREE.UniformsUtils.clone(THREE.UniformsLib.fog), skA: U.skA },
   vertexShader: `varying vec2 vU; varying vec3 vW;
     #include <fog_pars_vertex>
@@ -11,7 +11,7 @@ export const xmasMaterial = (THREE, U) => new THREE.ShaderMaterial({ transparent
     }`,
   fragmentShader: `uniform vec4 skA; varying vec2 vU; varying vec3 vW;
     #include <fog_pars_fragment>
-    vec3 paint(float kind, float id){ float n = mod(id, 5.); if (kind < .5) return n < .5 ? vec3(1., .1, .08) : n < 1.5 ? vec3(1., .72, .1) : n < 2.5 ? vec3(.12, .9, .25) : n < 3.5 ? vec3(.15, .4, 1.) : vec3(1., .3, .75);
+    vec3 paint(float kind, float id){ ${colors ? `int i = int(mod(id + kind, ${colors.length}.)); ` + colors.map((c, i) => { const v = new THREE.Color(c); return `if (i == ${i}) return vec3(${[v.r, v.g, v.b].map(x => x.toFixed(3)).join()});`; }).join(' ') : ''} float n = mod(id, 5.); if (kind < .5) return n < .5 ? vec3(1., .1, .08) : n < 1.5 ? vec3(1., .72, .1) : n < 2.5 ? vec3(.12, .9, .25) : n < 3.5 ? vec3(.15, .4, 1.) : vec3(1., .3, .75);
       if (kind < 1.5) return vec3(1., .78, .4); if (kind < 2.5) return mod(id, 2.) < .5 ? vec3(.35, .65, 1.) : vec3(.85, .93, 1.); return mod(id, 2.) < .5 ? vec3(1., .1, .08) : vec3(.15, .9, .25); }
     void main(){ float kind = floor(vU.y), v = fract(vU.y), night = skA.x; vec4 o;
       if (kind > 4.5) { vec2 p = vec2(vU.x - .5, v - .5) * 2.04; float r = length(p), a = atan(p.y, p.x), ring = smoothstep(.3, .24, abs(r - .62) - .05 * sin(a * 13.)); vec3 c = mix(vec3(.02, .16, .05), vec3(.06, .36, .1), .5 + .5 * sin(a * 21. + r * 30.));

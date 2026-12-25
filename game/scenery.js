@@ -5,6 +5,7 @@
 // made a tile at a time near the car: one mesh a tile for things, one for paving. Street trees are baked in with the trees of world-green.js.
 import { WALK, EDGE, WATER } from './world-net.js';
 import { makeWriter, makeTypes } from './scenery-models.js';
+import { event } from './holidays.js';
 
 const T = 128;         // a tile of land is a square this wide
 const SHOW = 210;      // things are drawn this near the car
@@ -118,7 +119,7 @@ export const buildScenery = ctx => {
   for (const r of net.roads) if (r.w < 30) for (const side of [1, -1]) for (let s = 30; s < r.len - 30; s += 17) {
     const m = beside(r, s, side, WALK + 16), crops = CROPS[district(m.x, m.z)]; if (!crops || outside(m.x, m.z) > 0 || fields.length > 46 || fields.some(f => Math.hypot(f.x - m.x, f.z - m.z) < 135)) continue;
     let ok = true; for (let u = -17; u <= 17 && ok; u += 8.5) for (let v = -11; v <= 11 && ok; v += 5.5) { const x = m.x + u * Math.cos(m.rot) + v * Math.sin(m.rot), z = m.z - u * Math.sin(m.rot) + v * Math.cos(m.rot); if (dist(x, z) < WALK + 2 || inLot(x, z, 2) || wet(x, z) > 0 || runway(x, z, 2)) ok = false; }
-    if (!ok) continue; const type = crops[fields.length % crops.length], beds = type === 'beds', hay = type === 'hay', du = beds ? 4 : hay ? 9 : 2.8, dv = beds ? 3.2 : hay ? 8 : 2.8; fields.push({ x: m.x, z: m.z, type });
+    if (!ok) continue; const type = event?.field && crops[0] !== 'beds' && fields.length % 3 ? event.field : crops[fields.length % crops.length], beds = type === 'beds', hay = type === 'hay', du = beds ? 4 : hay ? 9 : 2.8, dv = beds ? 3.2 : hay ? 8 : 2.8; fields.push({ x: m.x, z: m.z, type });
     for (let u = -16.8; u <= 16.9; u += du) for (let v = -11.2; v <= 11.3; v += dv) { const j = hay ? rnd() * 4 : 0, x = m.x + (u + j) * Math.cos(m.rot) + v * Math.sin(m.rot), z = m.z - (u + j) * Math.sin(m.rot) + v * Math.cos(m.rot); put(type, x, z, m.rot + (hay ? rnd() * 3 : 0), { lo: WALK + 2, open: true, gap: 0 }); } }
 
   // ---- 4. street names on the corners of the bigger crossings: one mesh for the whole town. The names are the ones the stop signs carry. ----
