@@ -1,0 +1,185 @@
+# What fans really type, and what should come back. Used by scripts/check-search.mjs.
+# query | anything on this list counts as right, separated by " / "
+#   ep 1x2 (that episode)   who slug   gag, arc, spot, canon, cut, ref, or lore, then its exact title
+#   =pattern (a question: the text of the answer or result has to say this)   ~1x2 pattern (an entry from that episode that says this)
+# misspelled names
+quagmyre | who quagmire
+giant chiken | who giant-chicken / gag Giant chicken fights / arc Peter versus the giant chicken
+stewy | who stewie
+stewey griffin | who stewie
+lowis | who lois
+clevland brown | who cleveland
+conseula | who consuela
+consuella maid | who consuela
+mayor adam wesst | who mayor-west
+herbet the old man | who herbert
+dr hartmen | who hartman
+trisha takanawa | who tricia-takanawa
+ollie wiliams weather | who ollie-williams
+bonny swanson | who bonnie
+carter pewtershmidt | who carter
+pewterschmit | who carter / who barbara / who patrick-pewterschmidt / who marguerite-pewterschmidt
+evil monky | who evil-monkey / gag Evil Monkey / arc The Evil Monkey in the closet
+greesed up deaf guy | who greased-up-deaf-guy / gag Greased-Up Deaf Guy
+buz killington | who buzz-killington / gag Buzz Killington
+coolaid man | who kool-aid-man / gag Kool-Aid Man
+kool aid man | who kool-aid-man / gag Kool-Aid Man
+conway twity | who conway-twitty / gag Conway Twitty
+james wood | who james-woods / gag James Woods / arc The James Woods problem
+connie damico | who connie-damico / gag Connie D'Amico
+neal goldman | who neil-goldman / gag Neil Goldman
+seemus | who seamus / gag Seamus
+diane simons | who diane-simmons / gag Diane Simmons
+drunken calm | spot clam / arc The Drunken Clam, rebuilt again
+pawtuckit brewery | spot brewery
+surfin brd | gag Surfin' Bird / ref Surfin' Bird / ep 7x2 / cut Surfin' Bird
+giggety | gag "Giggity" / who quagmire
+bertrum | who bertram
+# half-remembered scenes
+the one where peter gets a parrot | ep 6x12 / who gonzo
+episode where they lose the tv signal | ep 1x2
+the one where brian dies | ep 12x6 / arc Brian dies, briefly / canon Brian was brought back by time travel
+episode where stewie kills lois | ep 6x4 / ep 6x5
+the one where they go to las vegas | ep 11x21
+episode where peter becomes a pirate | ep 6x12
+the one where joe can walk again | ep 6x3
+peter fights liam neeson | ep 13x17
+the one with the hurricane | ep 10x2
+episode where meg goes to prison | ep 8x11
+lois goes to jail for stealing | ep 4x9 / canon Lois has been to prison for stealing
+lois shoplifting | ep 4x9 / canon Lois has been to prison for stealing
+the one where they meet the simpsons | ep 13x1
+peter buys lottery tickets | ep 10x1
+the one where they win the lottery | ep 10x1
+the one where peter thinks hes dumb | ep 4x6
+the one where peter finds out hes mentally challenged | ep 4x6
+peter makes his own country | ep 2x18 / spot petoria
+peter starts his own tv station | ep 4x14
+stewie meets his adult self | ep 4x30
+the one where stewie goes to the future | ep 4x30
+brian and stewie stuck in bank | ep 8x17
+trapped in the vault | ep 8x17
+the murder mystery at the mansion | ep 9x1
+james woods candy trail | ep 4x11 / ~9x1 candy / ~4x11 candy
+chris finds the evil monkey | ep 8x5
+peter gets a vasectomy | ep 4x22
+the one where stewie gets a tan | ep 5x11
+stewie on steroids | ep 7x13
+baby susie beats up stewie | ep 7x13
+peter goes back to third grade | ep 7x6
+stewie loses his teddy bear | ep 5x9 / ep 11x18
+the one where rupert gets sold | ep 5x9
+peter stranded on an island | ep 4x12
+lois marries brian | ep 4x12 / canon Lois was legally Brian's wife / ~4x12 marr
+peter finds out his dad is irish | ep 5x10 / canon Peter's real father is Mickey McFinnigan
+the one where they go to north pole | ep 9x7
+santa is sick | ep 9x7
+stewie gets pregnant | ep 13x12 / canon Has Stewie ever been pregnant?
+the one where brian does cocaine | ep 3x1
+brian becomes a police dog | ep 3x1
+weed is legalized | ep 7x12 / canon Marijuana was legal in Quahog for a while
+the backwards episode | ep 11x4
+peter forgets everything | ep 8x10
+peter kidnaps the pope | ep 2x2
+peter gets sued by lois for harassment | ep 8x14
+toad licking | ep 2x14
+the one where peter is a teenager undercover at school | ep 2x14
+meg becomes popular after a makeover | ep 4x4
+quagmires dad gets a sex change | ep 8x18 / who ida-davis
+quagmire marries a maid | ep 4x21 / who joan-quagmire
+peter joins the patriots | ep 4x20
+lois becomes a boxer | ep 9x5
+lois runs for mayor | ep 5x17
+new dog replaces brian | ep 7x5 / who new-brian
+the new dog after brian died | who vinny / ep 12x6
+peter turns into a redneck | ep 5x12
+quagmire loses his pilot job | ep 5x12
+taylor swift goes to homecoming with chris | ep 15x5
+chris joins the peace corps | ep 4x13
+peter gets a stroke from eating burgers | ep 6x8
+stewie has a robot friend | ep 14x3
+twelve angry men jury episode | ep 11x16
+gronkowski moves next door | ep 15x11
+peter owns a dolphin | ep 10x14 / who billy-finn
+amish | ep 10x7
+# plain questions
+what is joe's wife called | =Bonnie
+how did brian die | =hit by a car|run over|car hit
+who voices meg | =Mila Kunis
+who does the voice of joe | =Patrick Warburton
+voice of lois | =Alex Borstein
+who plays chris | =Seth Green
+who is the voice of cleveland now | =Arif Zahir
+who is stewie's half brother | =Bertram
+who is peters real dad | =Mickey McFinnigan
+who is brian's son | =Dylan
+what is quagmires first name | =Glenn
+what is meg's birthday | =March 23
+where do the griffins live | =31 Spooner
+what is the griffins address | =31 Spooner
+why is joe in a wheelchair | =Bobby Briggs|drug dealer
+what is peter's middle name | =L.wenbr.u|Justin
+what is peters sister called | =Karen
+where does peter work | =Pawtucket|brewery
+who is lois's dad | =Carter
+who is lois's sister | =Carol
+is brian dead | =brought back|Stewie.*(sav|past|back)|undid
+how old is meg | =(turn|is|aged?)[^.]{0,30}\b1[78]\b
+what is stewies teddy bear called | =Rupert
+who is the mayor of quahog | =Adam West|Wild West
+who owns the drunken clam | =Jerome|Horace
+who killed horace | =softball
+who is cleveland's second wife | =Donna
+what is quagmires cat called | =Principessa
+who wrote road to the multiverse | =Wellesley Wild
+when did the first episode air | =January 31, 1999|Jan 31, 1999
+where is family guy set | =Quahog|Rhode Island
+who is mort's wife | =Muriel
+# songs
+surfin bird | gag Surfin' Bird / ref Surfin' Bird / ep 7x2 / cut Surfin' Bird
+bird is the word | gag Surfin' Bird / ref Surfin' Bird / ep 7x2 / ~7x2 bird
+shipoopi | ~4x20 shipoopi
+fcc song | ep 4x14 / ~4x14 FCC / ~4x14 song
+bag of weed song | ep 7x12 / ~7x12 Bag of Weed
+you have aids song | ~4x\d+ AIDS
+rick astley song | ref Never Gonna Give You Up / canon Brian taught the world a Rick Astley song / ~\d+x\d+ Rick Astley
+# celebrities
+liam neeson | ep 13x17 / ref Liam Neeson / ~\d+x\d+ Liam Neeson
+arnold shwarzenegger | gag Terminators and Arnold / ~\d+x\d+ Schwarzenegger
+rush limbaugh | ep 9x2 / ref Rush Limbaugh
+jennifer love hewit | ep 3x19 / ref Jennifer Love Hewitt / ~\d+x\d+ Jennifer Love Hewitt
+oj simpson | ep 7x9 / ref O. J. Simpson / ~\d+x\d+ O\.? ?J\.? Simpson
+michael jackson | gag Michael Jackson / ref Michael Jackson
+tom brady | ep 4x20 / ref Tom Brady / canon Has Peter met Tom Brady?
+bill clinton | ep 5x13 / ref Bill Clinton
+micheal bay | ref Michael Bay / ~\d+x\d+ Michael Bay
+# things and places
+time machine | gag Time machine / arc Stewie's time machine
+cool whip | gag Cool Whip / ref Cool Whip
+petercopter | ~\d+x\d+ Petercopter / canon Did the Petercopter only fly once?
+prius | gag Brian's Prius / ~\d+x\d+ Prius
+inflatable tube man | gag Wacky inflatable tube man / who al-harrington
+red bull | ep 9x8 / ~\d+x\d+ Red Bull|energy drink
+ipecac | ~4x8 ipecac
+grocery store | spot market / ~\d+x\d+ grocery|supermarket
+the high school | spot school / ~\d+x\d+ James Woods High
+hospital | spot hospital
+# bits of quotes
+shut up meg | gag "Shut up, Meg" / arc Everybody versus Meg
+big fat phoney | gag "Big fat phony!" / who holden-caulfield
+peter hurts his knee | gag Peter hurts his knee
+roadhouse | gag Road House / ref Road House
+how about that novel youve been working on | ~\d+x\d+ novel / arc Brian's great unfinished novel
+no no no clean later | who consuela / gag Consuela
+wheres my money | ~\d+x\d+ money
+# numbers and shapes
+season 4 episode 11 | ep 4x11
+s7e2 | ep 7x2
+7x2 | ep 7x2
+road to germany | ep 7x3
+road to | gag "Road to" trips / arc Brian and Stewie hit the road / ep 2x13 / ep 3x20 / ep 7x3 / ep 5x9 / ep 8x1 / ep 9x7
+halloween episode | gag Halloween / ep 9x4 / ep 21x6
+christmas special | gag Christmas / ep 3x16 / ep 9x7 / ep 11x8 / ep 12x8
+star wars episodes | gag Star Wars / arc The Star Wars habit / ep 6x1 / ep 8x20 / ep 9x18
+first episode | ep 1x1 / ~1x1 .
+pilot | ep 1x1 / ep 10x5 / ~1x1 .

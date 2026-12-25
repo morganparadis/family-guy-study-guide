@@ -1,0 +1,74 @@
+# A second set, written before the search was tuned and not used for tuning. Same format as search-queries.txt.
+# misspelled names
+brain griffin | who brian
+petter griffin | who peter
+quagmier | who quagmire
+loretta browne | who loretta
+jillan | who jillian / gag Jillian
+bruse | who bruce / gag Bruce
+principle shepard | who principal-shepherd / gag Principal Shepherd
+burtram | who bertram
+pawtucket patt | who pawtucket-pat
+tom tuker | who tom-tucker / gag Tom Tucker
+angella peters boss | who angela / gag Angela
+mckinley the kool aide man | who kool-aid-man / gag Kool-Aid Man
+wackey inflatible tube man | gag Wacky inflatable tube man / who al-harrington
+barber shop quartet | gag Barbershop quartet / who barbershop-quartet
+# half-remembered scenes
+the one where quagmire has a baby | ep 8x6 / who anna-lee-quagmire
+peter gets fired from the toy factory | ep 3x9
+episode where they own a restaurant | ep 5x14
+brian dates a blind girl | ep 10x11 / who kate
+brian dates an older woman | ep 8x4 / who rita
+the one where they shrink and go inside peter | ep 3x11
+peter loses his bones | ep 3x21 / ~3x21 bone
+the one where stewie gets married | ep 5x7
+the one where chris is the heir | ep 12x14
+peter and the guys go to new orleans | ep 10x8
+meg gets kidnapped in paris | ep 10x20
+the one with rush limbaugh | ep 9x2
+stewie drives brians car | ep 10x4
+peter buys a tank | ep 5x3 / ~5x3 tank
+the kidney transplant one | ep 9x8
+mort goes back in time to nazi germany | ep 7x3
+peter works at the brewery for the first time | ep 3x20 / ep 4x\d+ / ~\d+x\d+ brewery
+the one where they go to italy | ep 12x5
+lois and bonnie go to paris | ep 9x17
+peter grows a tiny twin on his neck | ep 12x2 / who chip-griffin
+carter hides the cure for cancer | ep 11x3
+the one with the russian rocky movie | ep 16x7 / cut Russian Rocky IV
+peter and lois climb mount everest | ep 11x1
+quagmire gets trapped by a crazy girl | ep 12x3 / who sonja
+stewie and brian swap bodies | ep 16x17
+stewie sees a therapist | ep 16x12
+peter becomes a fisherman | ep 3x10 / canon Peter became a fisherman
+the one where lois is a surrogate | ep 8x0 / ~8x0 surrogate
+# plain questions
+whos the voice of quagmire | =Seth MacFarlane
+who does mila kunis play | =Meg
+who voices the giant chicken | =Danny Smith
+who is susie's mom | =Bonnie
+who is neil goldman's dad | =Mort
+what is the evil monkey | =closet
+how did peter meet lois | =towel boy
+who shot joe | =Bobby Briggs
+who is quagmire's sister | =Brenda
+who is jasper married to | =Ricardo
+what is lois's maiden name | =Pewterschmidt
+who is stewies girlfriend | =Olivia|Penelope|Janet
+who killed diane simmons | =Stewie
+what is meg's full name | =Megatron
+who directed or wrote death has a shadow | =Seth MacFarlane
+when did road to germany air | =Oct(ober)? 19, 2008
+who is peter's boss | =Angela|Preston|Weed|Bert
+# songs, celebrities, and things
+wheel of fortune | ~\d+x\d+ Wheel of Fortune
+frank sinatra junior | ~\d+x\d+ Sinatra
+robert downy jr | ~\d+x\d+ Robert Downey|Patrick / who patrick-pewterschmidt
+patrick swayzee | gag Patrick Swayze / ref Patrick Swayze
+gary coleman | ref Gary Coleman / ~\d+x\d+ Gary Coleman
+never gonna give you up | ref Never Gonna Give You Up / ~\d+x\d+ Never Gonna Give You Up
+willy wonka parody | gag Willy Wonka / ep 2x20
+mcdonalds | gag McDonald's / ref McDonald's
+multiverse | ep 8x1
+season 10 episode 5 | ep 10x5
