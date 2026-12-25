@@ -143,7 +143,7 @@
 </main>
 <p id="aloud" class="sr" role="status"></p><!-- what screen readers hear: see aloud in playground.js -->
 <footer>
-  <a class="flogo" href="#explore" aria-label="Back to the home page"><img src="logo.webp?v=8a166db4e3" width="620" height="755" alt="" loading="lazy"></a>
+  <a class="flogo" href="#explore" aria-label="Back to the home page"><img src="logo-small.webp" width="380" height="463" alt="" loading="lazy"></a>
   <p class="wrong">Browse Family Guy <a href="storylines/">storylines</a>, <a href="lists/">the Lists</a>, <a href="canon/">canon and conflicts</a>, <a href="clips/">clips</a>, <a href="videos/">videos</a>, <a href="gags/">running gags</a>, <a href="places/">places</a>, <a href="guests/">guest stars</a>, <a href="watch/">episode lists</a>, <a href="writers/">writers</a>, <a href="lore/">lore</a>, <a href="references/">references</a>, <a href="cutaways/">cutaways</a>, <a href="songs/">songs</a>, <a href="ontv/">shows, ads, and products on TV in Quahog</a>, <a href="characters/">characters</a>, and <a href="episodes/">episodes</a></p>
   <p class="wrong">See something wrong? <button type="button" class="lk" data-correct>Submit a correction</button></p>
   <p class="wrong"><button type="button" class="lk" id="eggs">Secrets found</button></p>
@@ -233,6 +233,7 @@ document.addEventListener('click', e => {
   if (b || !e.target.closest('.menu')) for (const o of document.querySelectorAll('.menu > button')) { const on = o === b && o.nextElementSibling.hidden; o.nextElementSibling.hidden = !on; o.setAttribute('aria-expanded', on); }
   if (e.target.closest('[data-look]')) document.getElementById('q').focus();
 });
+document.getElementById('q').addEventListener('focus', () => fgLate.fetch('find'), { once: true });
 addEventListener('hashchange', () => {
   const page = location.hash.slice(1), front = !page || page === 'explore'; if (fgLate.live || !(front || document.getElementById('v-' + page.split('/')[0]))) return;
   document.getElementById('v-explore').hidden = !front; document.getElementById('wait').hidden = front; for (const o of document.querySelectorAll('.menu > button')) { o.nextElementSibling.hidden = true; o.setAttribute('aria-expanded', false); }

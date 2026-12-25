@@ -378,7 +378,7 @@ let finder; const search = () => { if (!finder) { finder = makeSearch(() => ({ e
 // the full search needs over a megabyte of late files. Until they are here, this one looks through what the front page already has, and needs only search.js
 let quick; const quickSearch = () => { if (!quick) { quick = makeSearch(() => ({ eps, cuts, allRefs, lore, people, gags, facts: [], cast, CANON: { clashes: [], sections: [] }, arcs: [], spots: [], names, byCode, stories: new Map(), lists: '', videos: VIDEOS, clips: CLIPS, songs: [], ontv: [], guests: [], ties: [] }), { norm, esc, day, extra: ALSO }); Object.assign(rows, quick.row({ pictured, showPic, pics, epHref, play, tube })); } return quick; };
 const lookup = q => (ready('search') ? search() : quickSearch()).lookup(q), findAnswer = (q, all) => search().answer(q, all), answerCard = a => search().card(a, { showPic, pics, credit, epHref });
-const wake = () => { fgLate('find').then(() => ready('search') || quickSearch().warm(), () => {}); need('search').then(() => search().warm(), () => {}); };
+const wake = () => fgLate('find').then(() => { ready('search') || quickSearch().warm(); return need('search'); }).then(() => search().warm()).catch(() => {}); // the search itself comes before the rest of what it looks through
 $('q').addEventListener('focus', wake); if (document.activeElement === $('q')) setTimeout(wake); // somebody was quicker than this file
 const TABS = { '': 'Everything', cut: 'Cutaways', clip: 'Clips and videos', ref: 'References', ep: 'Episodes', who: 'Characters', song: 'Songs', tv: 'On TV in Quahog', guest: 'Guest stars', game: 'Games', top: 'The Lists', arc: 'Storylines', spot: 'Places', lore: 'Lore', canon: 'Canon', gag: 'Running gags', cast: 'Voice cast', writer: 'Writers', list: 'Watch lists', tie: 'Connections' };
 let query = '', tab = '', shown = 25, finding = false;
@@ -423,8 +423,8 @@ const drawResults = () => {
   }
   const full = ready('search'), again = () => { if (view === 'explore' && query.trim()) drawResults(); };
   if (!full) {
-    if (!finding) { finding = true; need('search').then(() => { finding = false; if (el.contains(document.activeElement) || el.querySelector('iframe')) { const b = $('rest'); if (b) b.innerHTML = '<button class="lk" id="all-in">Songs, places, and more are ready. Show them</button>'; } else again(); }, () => { finding = false; if (view === 'explore' && query.trim()) { if ($('rest')) $('rest').textContent = 'Songs, places, and a few more did not load. Check your connection and search again.'; else el.innerHTML = SORRY; } }); }
-    if (!fgLate.has('find')) { el.innerHTML = '<h2 role="status">Looking...</h2>'; fgLate('find').then(() => { if (!ready('search')) again(); }, () => {}); return; }
+    if (!finding) { finding = true; fgLate('find').then(() => { if (!ready('search')) again(); return need('search'); }).then(() => { finding = false; if (el.contains(document.activeElement) || el.querySelector('iframe')) { const b = $('rest'); if (b) b.innerHTML = '<button class="lk" id="all-in">Songs, places, and more are ready. Show them</button>'; } else again(); }, () => { finding = false; if (view === 'explore' && query.trim()) { if ($('rest')) $('rest').textContent = 'Songs, places, and a few more did not load. Check your connection and search again.'; else el.innerHTML = SORRY; } }); }
+    if (!fgLate.has('find')) { el.innerHTML = '<h2 role="status">Looking...</h2>'; return; }
   }
   const all = lookup(query), n = k => all.filter(o => !k || o.kind === k).length; if (tab && !n(tab)) tab = '';
   const hit = all.filter(o => !tab || o.kind === tab), said = full && !tab && findAnswer(query, all);
