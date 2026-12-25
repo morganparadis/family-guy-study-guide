@@ -2762,14 +2762,6 @@ const NOTES_RAW = String.raw`
 6|4|R|Music|Afternoon Delight|This Starland Vocal Band song is heard only in the uncensored version of the episode.
 6|4|R|History & news|2007-2008 Writers Guild of America strike|Seth MacFarlane joined the walkout, which held up the show until it ended on February 12, 2008.
 6|4|R|People|Leonardo DiCaprio|The Titanic star comes up as Peter and Lois watch the sunset from the cruise ship.
-6|4|R|Books & stage|Superman|Police hunting Stewie search the Fortress of Solitude, where Consuela works as Superman's maid.
-6|4|R|Music|Lost in Your Eyes|Stewie sings this song at his American Idol audition, and all three judges reject him.
-6|4|R|TV|The Sopranos|The story ends with the screen going black while Stewie complains about this show's finale.
-6|4|R|TV|Saturday Night Live|Tom Tucker signs off with Dennis Miller's closing line from Weekend Update and scribbles on his papers like him.
-6|4|R|Movies|Rambo III|Lois wears John Rambo's battle outfit from this film for her final fight with Stewie.
-6|4|R|TV|Green Acres|After he and Lois trade bodies, Peter hums this sitcom's theme song.
-6|4|R|Movies|Lethal Weapon 2|After shooting Stewie, Peter uses this film's line about something being revoked, and Brian says it does not fit.
-6|4|R|Movies|When Harry Met Sally...|When Brian objects to his first one-liner, Peter tries the deli scene quip from this film instead.
 6|4|L|Small facts|The 100th episode party|The show celebrated this story as its 100th episode.
 6|4|L|Behind the scenes|A look back aired first|A half-hour special about the show's first 100 episodes ran right before this one on its first night.
 6|4|L|Small facts|Stewie gives Brian the wrong idea|Stewie's description of tying someone up excites Brian, which Stewie never notices.
@@ -2790,6 +2782,12 @@ const NOTES_RAW = String.raw`
 6|4|L|Banned, cut, and changed|A longer American Dad! crossover on DVD|On the Volume 6 DVD, Brian and Stewie first run into Stan Smith and Avery Bullock in a CIA restroom before the big confrontation.
 6|4|L|Callbacks across seasons|The judge has had enough|The judge begs the courtroom to stop saying "Oh no!" because it keeps bringing in the Kool-Aid Man, who backs out in shame.
 6|4|L|Hidden details|A dig at Disney sequels|The gag about a fourth Aladdin movie, in which Jafar gets an eye exam, mocks the uneven quality of Disney's direct-to-video follow-ups.
+6|5|R|Books & stage|Superman|Police hunting Stewie search the Fortress of Solitude, where Consuela works as Superman's maid.
+6|5|R|TV|Saturday Night Live|Tom Tucker signs off with Dennis Miller's closing line from Weekend Update and scribbles on his papers like him.
+6|5|R|Movies|Rambo III|Lois wears John Rambo's battle outfit from this film for her final fight with Stewie.
+6|5|R|TV|Green Acres|After he and Lois trade bodies, Peter hums this sitcom's theme song.
+6|5|R|Movies|Lethal Weapon 2|After shooting Stewie, Peter uses this film's line about something being revoked, and Brian says it does not fit.
+6|5|R|Movies|When Harry Met Sally...|When Brian objects to his first one-liner, Peter tries the deli scene quip from this film instead.
 6|5|R|People|Rob Schneider|Peter starts a silly rumor about the comedian while the family is tied up, and the show jokes later that it was true.
 6|5|R|Brands & games|Home Depot|The hardware store is the setting of the rumor Peter makes up about Rob Schneider.
 6|5|R|TV|American Dad!|Stan Smith and Deputy Director Avery Bullock are at CIA headquarters when Stewie breaks in.
