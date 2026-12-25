@@ -21,7 +21,7 @@ export const readGhost = (text, ox, oz) => { const n = Math.floor((text || '').l
 const CSS = `
 .rc-pos{font:400 calc(var(--u)*2.2)/1 ${FONT};color:#d2161e;white-space:nowrap}.rc-pos small{font-size:.5em;color:#111}
 .docked .rc-pos{font-size:calc(var(--u)*1.7)}
-.rc-count{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);font:400 calc(var(--u)*11)/1 ${FONT};color:#ffd60a;-webkit-text-stroke:calc(var(--u)*.7) #111;paint-order:stroke fill;pointer-events:none;z-index:7}
+.rc-count{position:absolute;left:50%;top:23%;transform:translate(-50%,-50%);font:400 calc(var(--u)*11)/1 ${FONT};color:#ffd60a;-webkit-text-stroke:calc(var(--u)*.7) #111;paint-order:stroke fill;pointer-events:none;z-index:7}
 .rc-count.go{color:#58c93f}.rc-count[hidden],.rc-rush[hidden],.rc-pop[hidden]{display:none}
 .rc-count:not(.calm){animation:rc-in .3s ease-out}@keyframes rc-in{from{transform:translate(-50%,-50%) scale(1.7)}}
 .rc-rush{position:absolute;inset:0;pointer-events:none;background:repeating-conic-gradient(from 0deg at 50% 46%,rgba(255,255,255,.5) 0 .7deg,transparent .7deg 7deg,rgba(255,214,10,.45) 7deg 7.6deg,transparent 7.6deg 13deg);-webkit-mask-image:radial-gradient(ellipse at 50% 46%,transparent 42%,#000 85%);mask-image:radial-gradient(ellipse at 50% 46%,transparent 42%,#000 85%)}
