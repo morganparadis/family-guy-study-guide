@@ -1071,7 +1071,7 @@ const ARCS = [
       { ep: '16x4', kind: 'turn', name: 'One misprinted dollar', say: 'It is worth a fortune, it gets away from Chris, and the family chases it all over town.' },
       { ep: '18x16', kind: 'callback', name: 'A movie nobody planned to make', say: 'Brian, Stewie, and Chris ask strangers for money, and $1.5 million arrives.' },
       { ep: '22x7', kind: 'turn', name: 'A bottle cap', say: 'Lois and Meg win $10,000 and run off to the tropics with it.' },
-      { ep: '23x16', kind: 'callback', name: 'A fortune on his face', say: 'Somebody famous paints on Peter, and suddenly he is worth more than the house.' },
+      { ep: '23x16', kind: 'callback', name: 'A fortune on his face', say: 'Somebody famous paints on Peter, and the bids for him reach three million dollars.' },
       { ep: '24x12', kind: 'end', name: 'The toy inside him', say: 'A doctor finds a rare G.I. Joe in Peter, and his friends all want a share.' }
     ] },
   { id: 'guys-business', name: 'The guys go into business',
@@ -1109,7 +1109,7 @@ const ARCS = [
       { ep: '22x3', kind: 'end', name: 'The reverse mortgage', say: 'A famous mustache talks Peter into risking the whole place.' }
     ] },
   { id: 'politics', name: 'A Griffin runs for something',
-    hook: 'They have held nearly every office there is, and none of them for long.',
+    hook: 'They have held more offices than anybody should give them, and none of them for long.',
     who: ['peter', 'lois', 'brian', 'stewie', 'mayor-west', 'wild-west', 'elle-hitler'],
     threads: [{ id: 'west', why: 'The job they all want is usually his' }, { id: 'brian-causes', why: 'He mostly runs on being right' }, { id: 'quagmire-brian', why: 'One of them runs only to stop the other' }],
     beats: [
@@ -1123,7 +1123,7 @@ const ARCS = [
       { ep: '17x11', kind: 'turn', name: 'Press secretary', say: 'Making up news turns out to be great training for Washington.' },
       { ep: '17x20', kind: 'turn', name: 'Brian versus Quagmire', say: 'One wants to be mayor, and the other wants him not to be.', pic: 'Zdlptb7xcz21HT3Sjp' },
       { ep: '19x7', kind: 'payoff', name: 'Quahog picks a cowboy', say: 'Lois backs the librarian, Peter backs a West, and the West wins.', pic: 'LdwkbANSo1pLNJST7z' },
-      { ep: '21x10', kind: 'callback', name: 'Snap captain', say: 'A preschool race against Doug gets as dirty as any grown-up one.', pic: 'GlzMk92SsiBvX91gSV' },
+      { ep: '21x10', kind: 'callback', name: 'Snack captain', say: 'A preschool race against Doug gets as dirty as any grown-up one.', pic: 'GlzMk92SsiBvX91gSV' },
       { ep: '23x3', kind: 'turn', name: 'Justice Peter', say: 'He trades places with a Supreme Court judge and saves a marriage law by accident.' },
       { ep: '23x17', kind: 'end', name: 'Brian\'s strange new fans', say: 'He objects to rewritten children\'s books and is cheered by exactly the wrong crowd.' }
     ] },
