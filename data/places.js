@@ -472,7 +472,7 @@ const PLACES = [
       '24x0|Quagmire\'s Halloween lawn'
     ] } ] },
   { slug: 'swanson', name: 'The Swansons\' house', say: 'Joe and Bonnie\'s place, next door to the Griffins. It has had a zeppelin land on it.', eps: ['13x2|The neighbors come over to swim, and Peter learns that Joe writes books for children', '21x19|Stephanie knocks Lois into the pool by accident while she and Peter play catch', '24x1|Joe and Bonnie take Stewie in after Lois loses custody of him for a while', '24x14|Peter gets bored of Joe\'s pool parties, where the snack is a vegetable tray warming in the sun'], rooms: [
-    { clips: 'XxVdavDBznK3t5HcFg 7AHfFGctz9sRE8yqRU nmVAzag4ffti4jHlZ3 QOzxzp3c8TAGLEPjIl QvFj2WbaxsS6RawgDL', stills: '9x12 14x2', notes: [
+    { clips: 'nmVAzag4ffti4jHlZ3 XxVdavDBznK3t5HcFg 7AHfFGctz9sRE8yqRU QOzxzp3c8TAGLEPjIl QvFj2WbaxsS6RawgDL', stills: '9x12 14x2', notes: [
       '4x19|Joe\'s wheelchair ramp',
       '4x26|Rocky versus a Martian',
       '4x5|Hindenburg disaster',

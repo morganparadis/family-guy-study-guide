@@ -20,12 +20,13 @@ const drawFake = kit => {
   const begin = () => { fakeGame = { qs: fakeDeal(kit), i: 0, right: 0, top: 0, pick: null }; drawFake(kit); };
   const focus = q => el.querySelector(q)?.focus({ preventScroll: true });
   if (!g) {
-    el.innerHTML = `<h2>Real or Fake Cutaway</h2><p>Read what happens and decide: did the show really do this, or did we make it up? Ten at a time.</p>
+    el.innerHTML = `<h2>Real or Fake Cutaway</h2><p>Read what happens and decide: did the show really do this, or did we make it up? Ten at a time, and each one you get right pays 2 points.</p>
     <p>${fakeRec.best ? `Your best round is ${fakeRec.best} out of ${ROUND}. Your longest streak is ${fakeRec.top}.` : 'No score yet.'}</p><div class="row"><button class="btn go" data-fake="begin">Start</button></div>`;
   } else if (g.i >= g.qs.length) {
     el.innerHTML = `<h2 tabindex="-1">You got ${g.right} out of ${g.qs.length}</h2><p>${g.record ? 'That is your best round so far.' : `Your best round is ${fakeRec.best}.`} Your longest streak is ${fakeRec.top}.</p>
     <div class="card"><h3 style="margin:0">The real ones in this round</h3><ul class="miss">${g.qs.filter(q => q.real).map(q => `<li><a href="${kit.cutHref(q.real)}">${esc(q.real.title)}</a>, from "${esc(q.real.ep.title)}"</li>`).join('')}</ul></div>
-    <div class="row"><button class="btn go" data-fake="begin">Play again</button><a class="btn" href="#trivia">Try the trivia</a></div>${fgScores.on && g.top > 1 && !g.posted ? '<div id="fake-post"></div>' : ''}`;
+    <div class="card"><h3 style="margin:0">The ones we made up</h3><ul class="miss">${g.qs.filter(q => !q.real).map(q => `<li>${esc(q.title)}</li>`).join('')}</ul></div>
+    <div class="row"><button class="btn go" data-fake="begin">Play again</button><a class="btn" href="#trivia">Try the trivia</a><a class="btn" href="#play">More games</a></div>${fgScores.on && g.top > 1 && !g.posted ? '<div id="fake-post"></div>' : ''}`;
     const post = document.getElementById('fake-post'); if (post) fgScores.sign(post, { board: 'fake', score: Math.min(g.top, 1000), total: 1 }, { onDone: () => { g.posted = true; post.insertAdjacentHTML('beforeend', '<p><a href="#scores">See the leaderboard</a></p>'); } });
   } else {
     const q = g.qs[g.i], done = g.pick !== null, c = q.real, ok = done && g.pick === !!c;
@@ -40,11 +41,11 @@ const drawFake = kit => {
     if (does === 'begin') { begin(); focus('[data-fake="real"]'); }
     else if (does === 'quit') { fakeGame = null; drawFake(kit); focus('[data-fake]'); }
     else if (does === 'next') {
-      g.i++; g.pick = null; if (g.i >= g.qs.length) { g.record = g.right > fakeRec.best; if (g.record) fakeRec.best = g.right; fakeSave(); }
+      g.i++; g.pick = null; if (g.i >= g.qs.length) { g.record = g.right > fakeRec.best; if (g.record) fakeRec.best = g.right; fakeSave(); if (g.right > 7) kit.party(); }
       drawFake(kit); focus(g.i >= g.qs.length ? 'h2' : '[data-fake]');
     } else if (g.pick === null) {
       const q = g.qs[g.i]; g.pick = does === 'real'; fakeRec.seen.push(q.id);
-      if (g.pick === !!q.real) { g.right++; fakeRec.streak++; fakeRec.top = Math.max(fakeRec.top, fakeRec.streak); g.top = Math.max(g.top, fakeRec.streak); } else fakeRec.streak = 0;
+      if (g.pick === !!q.real) { g.right++; kit.win(2); fakeRec.streak++; fakeRec.top = Math.max(fakeRec.top, fakeRec.streak); g.top = Math.max(g.top, fakeRec.streak); } else fakeRec.streak = 0;
       fakeSave(); drawFake(kit); focus('[data-fake="next"]');
     }
   };

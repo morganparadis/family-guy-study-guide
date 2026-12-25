@@ -40,7 +40,7 @@ const startPuzzles = h => {
     };
     const buttons = () => { at('[data-check]').setAttribute('aria-disabled', picked.length !== 4); at('[data-clear]').setAttribute('aria-disabled', !picked.length); };
     if (isDone(z)) { over(z, today); return; }
-    el().innerHTML = `<h2>${today ? 'Sort it out' : `Sort it out, puzzle ${z.n + 1}`}</h2><p>Find four groups of four. Some cards look like they fit in two places, but there is only one way to sort them all.</p>
+    el().innerHTML = `<h2>${today ? 'Sort it out' : `Sort it out, puzzle ${z.n + 1}`}</h2><p>Find four groups of four. Some cards look like they fit in two places, but there is only one way to sort them all.${today ? ' It pays 20 points, minus 3 for each mistake.' : ''}</p>
     <ul class="so-got" data-got hidden></ul><div class="so-cards" data-cards role="group" aria-label="Cards"></div><p class="so-say" data-say role="status"></p><p class="so-left" data-left></p>
     <div class="row so-do"><button class="btn go" data-check>Check these four</button><button class="btn" data-mix>Shuffle</button><button class="btn" data-clear>Clear</button></div><div class="row"><a class="lk" href="#play/sort/more">Older puzzles</a><a class="lk" href="#play">Leave the game</a></div>`; paint();
     el().onclick = e => {
@@ -71,7 +71,7 @@ const startPuzzles = h => {
   const over = (z, today, fresh) => {
     const m = misses(z), cards = cardsOf(z.n), grid = z.tries.map(t => t.map(i => squares[cards[i].g]).join('')).join('\n');
     const text = `Family Guy Sort it out, puzzle ${z.n + 1}: ${z.won ? m ? `solved with ${plural(m, 'mistake')}` : 'solved with no mistakes' : 'not this time'}${today && F.sortStreak > 1 ? `, ${F.sortStreak} days in a row` : ''}\n${grid}\n`;
-    el().innerHTML = `<h2 tabindex="-1">${z.won ? m ? 'Sorted!' : 'Sorted, with no mistakes!' : 'Not this time'}</h2><p>${today ? `${F.sortStreak > 1 ? `That is ${F.sortStreak} days in a row. ` : ''}Everybody gets the same puzzle today, and a new one comes at midnight.` : `This was puzzle ${z.n + 1}.`}</p>
+    el().innerHTML = `<h2 tabindex="-1">${z.won ? m ? 'Sorted!' : 'Sorted, with no mistakes!' : 'Not this time'}</h2><p>${z.won ? '' : `You found ${z.tries.length - m} of the 4 groups. `}${today ? `${F.sortStreak > 1 ? `That is ${F.sortStreak} days in a row. ` : ''}Everybody gets the same puzzle today, and a new one comes at midnight.` : `This was puzzle ${z.n + 1}.`}</p>
     <div class="so-grid" role="img" aria-label="${plural(z.tries.length, 'guess').replace(/guesss$/, 'guesses')}, ${plural(m, 'mistake')}">${grid.split('\n').map(l => `<div>${l}</div>`).join('')}</div>
     <div class="row"><button class="btn go" data-copy>Copy my result</button><a class="btn" href="#play/sort/more">Older puzzles</a>${today ? '' : '<button class="btn" data-over>Play it again</button>'}${back}</div><p role="status" data-said></p>
     <h3 class="so-why">Why they go together</h3>${all[z.n].map((g, i) => `<section class="so-group g${i}"><h4>${esc(g.label)}</h4><ul>${g.cards.map(c => { const f = proof(c), ep = f?.ep && byCode(f.ep); return `<li>${mug(c)}<div><b>${esc(c.full || c.name)}</b> ${f ? esc((c.is.test(f.name) ? '' : f.name + ': ') + f.text) : ''}${ep ? ` <a href="${epHref(ep)}">${esc(ep.title)}</a>` : ''}</div></li>`; }).join('')}</ul></section>`).join('')}`;
@@ -103,7 +103,7 @@ const startPuzzles = h => {
     const next = () => {
       const { want, top, pic, note, after = '' } = o.deal(run), N = want.length; let l = shuffle(want); if (l.every((x, i) => x === want[i])) l = [l[1], l[0], ...l.slice(2)];
       el().innerHTML = `${top(run)}
-      <ol class="or-list">${l.map((x, i) => `<li data-i="${i}"><span class="or-grip" aria-hidden="true"></span><p>${esc(x.text)}</p><span class="or-move"><button data-up aria-label="Move up: ${esc(x.text)}">\u25B2</button><button data-down aria-label="Move down: ${esc(x.text)}">\u25BC</button></span></li>`).join('')}</ol>
+      <ol class="or-list">${l.map((x, i) => `<li data-i="${i}"><span class="or-grip" aria-hidden="true"></span><p>${esc(x.brief || x.text)}</p><span class="or-move"><button data-up aria-label="Move up: ${esc(x.brief || x.text)}">\u25B2</button><button data-down aria-label="Move down: ${esc(x.brief || x.text)}">\u25BC</button></span></li>`).join('')}</ol>
       <p class="so-say" role="status" data-say></p><div class="row" data-foot><button class="btn go" data-check>Check the order</button><a class="lk" href="#play">Leave the game</a></div>`;
       const list = el().querySelector('.or-list'), say = t => { el().querySelector('[data-say]').textContent = t; }, rows = () => [...list.children];
       const ends = () => rows().forEach((x, i, a) => { x.querySelector('[data-up]').setAttribute('aria-disabled', i === 0); x.querySelector('[data-down]').setAttribute('aria-disabled', i === a.length - 1); }); ends();
@@ -134,7 +134,7 @@ const startPuzzles = h => {
   };
   const order = () => rack({ key: 'order', more: ['Next four', 'Try four more'], deal: run => ({
     want: deal(run).sort((a, b) => place.get(a.ep) - place.get(b.ep)),
-    top: run => `<div class="row spread"><b>What came first?</b><b>${run ? `${run} in a row` : F.best.order ? `Best run: ${F.best.order}` : 'Oldest at the top'}</b></div><p>Put these in the order the episodes aired, with the oldest at the top. Drag them, or use the arrows.</p>`,
+    top: run => `<div class="row spread"><b>What came first?</b><b>${run ? `${run} in a row` : F.best.order ? `Best run: ${F.best.order}` : 'Oldest at the top'}</b></div><p>Put these in the order the episodes aired, with the oldest at the top. Drag them, or use the arrows. Getting it right pays 4 points, and more when you do it several times in a row.</p>`,
     pic: x => `<a class="or-pic" href="${epHref(x.ep)}" tabindex="-1" aria-hidden="true">${scene(x.ep) || faceOf(x.who)}</a>`,
     note: x => `<a href="${epHref(x.ep)}">${esc(x.ep.title)}</a>, ${x.ep.code}, ${new Date(x.ep.date + 'T12:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}` }) });
   return { sort, order, plot: () => plotGame({ ...h, rack }), done: () => F.sortNow?.day === day() && F.sortNow.n === todays() && isDone(F.sortNow) };

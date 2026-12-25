@@ -9,7 +9,7 @@ const startSpotIt = h => {
   const still = ep => { const e = byCode(ep), n = e && STILLS[e.s + 'x' + e.n]; return n ? `<img src="https://static.tvmaze.com/uploads/images/medium_landscape/${Math.floor(n / 2500)}/${n}.jpg" alt="Scene from ${esc(e.title)}">` : ''; };
   const here = (game, sub) => { const at = '#play/' + game; return sub ? location.hash === at + '/' + sub : location.hash === at; };
   // the same share row for both: the phone's own share sheet if there is one, and copying
-  const shareRow = () => `<div class="row">${navigator.share ? '<button class="btn go" data-send>Share my result</button>' : ''}<button class="btn${navigator.share ? '' : ' go'}" data-copy>Copy my result</button></div><p role="status" data-said></p>`;
+  const shareRow = () => `<div class="row">${navigator.share ? '<button class="btn" data-send>Share my result</button>' : ''}<button class="btn" data-copy>Copy my result</button></div><p role="status" data-said></p>`;
   const share = (e, text, game) => {
     const said = t => { const p = el().querySelector('[data-said]'); if (p) p.textContent = t; };
     if (e.target.closest('[data-send]')) navigator.share({ text, url: SITE + game }).catch(() => {});
@@ -110,8 +110,8 @@ const startSpotIt = h => {
     };
   };
   const lieEnd = (g, more) => {
-    const right = [...g.marks].filter(m => m === '1').length, text = `Family Guy Two truths and a lie${more ? '' : ', ' + today(g.day)}: ${[...g.marks].map(m => m === '1' ? '\u{1F7E9}' : '\u{1F7E5}').join('')} ${right} of ${g.qs.length} lies caught.`;
-    el().innerHTML = `<h2 tabindex="-1">You caught ${right} of ${plural(g.qs.length, 'lie')}</h2><p class="marks">${[...g.marks].map(m => `<i class="${m === '1' ? 'y' : 'n'}">${m === '1' ? 'Caught' : 'Fooled'}</i>`).join('')}</p><p>${more ? 'Each set pays points once, the first time you see it.' : 'Everybody gets the same five today, and new ones come at midnight.'}</p><div class="row"><button class="btn go" data-more>${more ? 'Five more' : 'Keep playing'}</button>${back}</div>${more ? '' : shareRow()}`;
+    const fooled = g.qs.map(k => trioOf.get(k)).filter((t, i) => g.marks[i] !== '1'), right = [...g.marks].filter(m => m === '1').length, text = `Family Guy Two truths and a lie${more ? '' : ', ' + today(g.day)}: ${[...g.marks].map(m => m === '1' ? '\u{1F7E9}' : '\u{1F7E5}').join('')} ${right} of ${g.qs.length} lies caught.`;
+    el().innerHTML = `<h2 tabindex="-1">You caught ${right} of ${plural(g.qs.length, 'lie')}</h2><p class="marks">${[...g.marks].map(m => `<i class="${m === '1' ? 'y' : 'n'}">${m === '1' ? 'Caught' : 'Fooled'}</i>`).join('')}</p><p>${more ? 'Each set pays points once, the first time you see it.' : 'Everybody gets the same five today, and new ones come at midnight.'}</p>${fooled.length ? `<div class="card"><h3 style="margin:0">${fooled.length === 1 ? 'The lie that fooled you' : 'The lies that fooled you'}</h3><ul class="miss">${fooled.map(t => `<li>About ${esc(nameOf(t))}: ${esc(t.all.find(x => x.lie).say)}<br><b>That is ${t.kind === 'who' ? 'true of' : 'from'} ${esc(nameOf({ kind: t.kind, id: t.from }))}</b></li>`).join('')}</ul></div>` : ''}<div class="row"><button class="btn go" data-more>${more ? 'Five more' : 'Keep playing'}</button>${back}</div>${more ? '' : shareRow()}`;
     el().onclick = e => { if (e.target.closest('[data-more]')) { if (here('lie', 'more')) { lie('more'); el().querySelector('h2').focus({ preventScroll: true }); } else location.hash = 'play/lie/more'; } else share(e, text, 'lie'); };
   };
   return { clues, lie };
