@@ -13,6 +13,19 @@ export const makeFlames = ({ THREE }, group) => {
     mesh.position.set(0, .34, -((group.userData.half || 2.42) + .06)); mesh.scale.set(1, w, push * f * 1.25); }, half(v) { group.userData.half = v; } };
 };
 
+// Thin streaks of air rushing back past the car while it boosts. One mesh that moves in its own shader; not drawn at all when the boost is off.
+export const makeStreaks = ({ THREE }, group) => {
+  const N = 46, pos = [], seed = [], idx = []; let s = 7; const r = () => (s = s * 16807 % 2147483647) / 2147483647;
+  for (let i = 0; i < N; i++) { const a = r() * 6.283, out = 2.6 + r() * 4.2, x = Math.cos(a) * out, y = .35 + Math.abs(Math.sin(a)) * out * .75, tx = -Math.sin(a) * .022, ty = Math.cos(a) * .022, len = 1.6 + r() * 2.6, at = r(), fast = .8 + r() * .7;
+    for (const [side, end] of [[-1, 0], [1, 0], [1, 1], [-1, 1]]) { pos.push(x + tx * side, y + ty * side, end * len); seed.push(at, fast, end); } idx.push(i * 4, i * 4 + 1, i * 4 + 2, i * 4, i * 4 + 2, i * 4 + 3); }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('seed', new THREE.Float32BufferAttribute(seed, 3)); geo.setIndex(idx);
+  const u = { t: { value: 0 }, k: { value: 0 } }, mesh = new THREE.Mesh(geo, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: u,
+    vertexShader: 'attribute vec3 seed; uniform float t; varying float a; void main(){ float f = fract(seed.x + t * seed.y); vec3 p = position; p.z += mix(20., -9., f); a = (1. - seed.z) * .25 + .75 * smoothstep(0., .25, f) * smoothstep(1., .8, f) * seed.z; gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.); }',
+    fragmentShader: 'uniform float k; varying float a; void main(){ gl_FragColor = vec4(1., 1., 1., a * k); }' }));
+  mesh.frustumCulled = false; mesh.renderOrder = 4; mesh.userData.noShadow = true; group.add(mesh); let warm = 4; // drawn clear for its first frames, so its shader is ready
+  return { mesh, update(push, dt, calm) { if (warm > 0) { warm--; return; } const on = push > .08 && !calm; if (mesh.visible !== on) mesh.visible = on; if (!on) return; u.t.value = (u.t.value + dt * 1.7) % 1000; u.k.value = push * .6; } };
+};
+
 // A rising rush of air over a low growl, made here and played through the car's own sound switch. Nothing runs while the boost is off.
 export const makeSwell = car => {
   let noise = null, live = null, lastWhoosh = -9;

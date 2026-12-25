@@ -64,6 +64,9 @@ export const makeFx = (ctx) => {
   // gray smoke from a knocked-about hood (dark 0..1), and a sparkle for a car that has just been put right
   const steam = (x, y, z, vx, vz, dark) => { const c = 0.82 - 0.5 * dark; spawn(PUFF, x + rnd() * 0.4, y, z + rnd() * 0.3, 0.8 + Math.random() * 0.6, vx * 0.45 + rnd() * 0.5, 1.4 + Math.random(), vz * 0.45 + rnd() * 0.5, 0.24 + Math.random() * 0.15, 1.1, -0.4, 1.1, c, c, c + 0.02, 0.38); };
   const twinkle = (x, y, z) => { for (let i = 0; i < 16; i++) { const a = i / 16 * 6.283; spawn(SPARK, x + Math.cos(a) * 1.3, y + 0.5 + Math.random() * 0.8, z + Math.sin(a) * 1.3, 0.5 + Math.random() * 0.3, Math.cos(a) * 1.2, 1.5 + Math.random() * 1.5, Math.sin(a) * 1.2, 0.17, -0.1, 0.5, 1, 1, 0.86, 0.25, 1); } };
+  // one bright chip off a sliding wheel, and the star of light where something has just been smashed
+  const spit = (x, y, z, vx, vz, c) => spawn(SPARK, x, y, z, 0.22 + Math.random() * 0.25, vx * 0.35 + rnd() * 4, 1.4 + Math.random() * 2.6, vz * 0.35 + rnd() * 4, 0.1 + Math.random() * 0.08, -0.06, 12, 0.8, c[0], c[1], c[2], 1);
+  const pop = (x, y, z) => { const turn = Math.random() * 6.28, rx = Math.random() - 0.5; for (let i = 0; i < 9; i++) { const a = turn + i / 9 * 6.283; spawn(SPARK, x, y, z, 0.24 + Math.random() * 0.1, Math.cos(a) * 9, Math.sin(a) * 7 + 1.5, Math.sin(a + rx) * 5, 0.2, -0.12, 2, 4, 1, 0.92, 0.55, 1); } spawn(SPARK, x, y, z, 0.13, 0, 0, 0, 0.9, 0.8, 0, 1, 1, 0.98, 0.86, 0.85); };
   const ring = (x, y, z, n, k = 1) => { for (let i = 0; i < n; i++) { const a = i / n * 6.283; spawn(PUFF, x + Math.cos(a) * 0.9, y + 0.12, z + Math.sin(a) * 0.9, 0.5 + Math.random() * 0.35, Math.cos(a) * 5 * k, 0.5 + Math.random() * 0.5, Math.sin(a) * 5 * k, 0.4, 1.3, 0, 3.2, 0.86, 0.81, 0.7, 0.45); } };
 
   const update = (dt, camera) => {
@@ -82,5 +85,5 @@ export const makeFx = (ctx) => {
   };
   const clearTrails = () => { for (const t of trail) t.on = false; };
 
-  return { mark, smoke, dust, leaf, sparks, steam, twinkle, ring, update, clearTrails, marks, cloud, get live() { return live; } };
+  return { mark, smoke, dust, leaf, sparks, steam, twinkle, spit, pop, ring, update, clearTrails, marks, cloud, get live() { return live; } };
 };

@@ -5,7 +5,7 @@
 //   say(words, small)  a short callout over the road; it keeps quiet while a question is up
 //   damage, heal()     how knocked about the player's car looks (0 to 1; looks only), and putting it right
 // car.js calls drive() before it moves the car and hit() when it runs into something; main.js asks pace() how fast time runs.
-import { makeDents, makeFlames, makeSwell } from './feel-parts.js';
+import { makeDents, makeFlames, makeStreaks, makeSwell } from './feel-parts.js';
 
 const BURN = 3.4;                                                         // seconds of boost in a full meter
 const FILL = { answer: .5, drift: .08, near: .12, jump: .14, smash: .035, crash: .03, row: .1 };
@@ -34,7 +34,7 @@ export const buildFeel = ctx => {
   const { play } = ctx, car = ctx.car, state = car.state, body = car.physics.s, fx = car.fx, hud = ctx.look.hud, traffic = ctx.traffic, doc = document;
   const calm = () => !!ctx.look?.reducedMotion, T = () => ctx.trivia, asking = () => !!(T()?.busy || T()?.cardOpen), heightAt = (x, z) => { const h = ctx.world.heightAt(x, z); return h === h ? h : 0; };
   const mine = play.save.feel ||= {}; mine.row ||= 0;
-  const flames = makeFlames(ctx, car.group), swell = makeSwell(car), dents = makeDents(car);
+  const flames = makeFlames(ctx, car.group), streaks = makeStreaks(ctx, car.group), swell = makeSwell(car), dents = makeDents(car);
 
   // ---- the screen: a yellow ring round the speedometer, the key that burns it, and one line of words ----
   { const s = doc.createElement('style'); s.textContent = CSS; doc.head.append(s); }
@@ -66,7 +66,7 @@ export const buildFeel = ctx => {
   let budget = .2, lastRow = 0;
   play.on('answer', a => { if (!a?.right) return; addBoost(FILL.answer); if (dents.damage > 0) heal(); });
   play.on('jump', j => addBoost(FILL.jump + Math.min(.2, (j?.far || 0) * .004)));
-  play.on('smash', () => { if (state.speed < 4) return; const n = Math.min(budget, FILL.smash); budget -= n; addBoost(n);
+  play.on('smash', e => { if (state.speed < 4) return; if (e?.x === e?.x && e?.x !== undefined && !calm()) fx.pop(e.x, state.y + .9, e.z); const n = Math.min(budget, FILL.smash); budget -= n; addBoost(n);
     const row = ctx.extras?.row || 0; if (row !== lastRow && (row === 5 || row === 10 || (row > 10 && row % 10 === 0))) { addBoost(FILL.row); say(row > mine.row && mine.row >= 5 ? `${row} smashes, your best` : `${row} smashes`); } lastRow = row; if (row > mine.row) { mine.row = row; play.keep(); } });
 
   // ---- a hit on another car: it hops, spins, and shows it. ----
@@ -106,12 +106,17 @@ export const buildFeel = ctx => {
   let goals = null, slim = false, slimT = 0;
   const tidy = dt => { goals ||= hud.el.querySelector('.goals'); if (!goals) return; const v = Math.abs(state.speed), want = slim ? v > 8 : v > 15; if (want === slim) { slimT = 0; return; } if ((slimT += dt) < (slim ? .7 : .5)) return; slim = want; slimT = 0; goals.classList.toggle('slim', slim); };
 
+  // ---- a long slide throws sparks off the back wheels: white at first, then gold, then orange, so holding it feels like something ----
+  let slideT = 0, spitT = 0; const HEAT = [[1, .97, .85], [1, .8, .2], [1, .45, .12]];
+  const slide = dt => { if (!state.drifting || state.speed < 8 || state.airborne || state.surface !== 'road') { slideT = 0; return; } slideT += dt; if (slideT < .35 || calm() || (spitT -= dt) > 0) return; spitT = .035;
+    const s = Math.sin(state.heading), k = Math.cos(state.heading), c = HEAT[slideT < 1 ? 0 : slideT < 2 ? 1 : 2]; for (const side of [-.8, .8]) fx.spit(state.x - s * 1.5 + k * side, state.y + .12, state.z - k * 1.5 - s * side, body.vx, body.vz, c); };
+
   let step = 0, driven = 0, smokeT = 0, padT = 0, keyName = 'E';
   const update = dt => {
     step = dt; budget = Math.min(.2, budget + dt * .15); wreckT -= dt; if (lastRow && !ctx.extras?.row) lastRow = 0;
     if (state.drifting && state.speed > 7 && !state.airborne) m = Math.min(1, m + FILL.drift * dt * (.6 + Math.min(1, state.speed / 25)));
     if (gotT > 0 && (gotT -= dt) <= 0) dial.classList.remove('got');
-    drawMeter(); flames.update(push, dt, calm()); swell.update(push, state.speed); passing(dt); jets(); tidy(dt);
+    drawMeter(); flames.update(push, dt, calm()); streaks.update(push, dt, calm()); slide(dt); swell.update(push, state.speed); passing(dt); jets(); tidy(dt);
     if (hurt.length) shaken(dt); if (honkT > -9) { const was = honkT; honkT -= dt; if (was > 0 && honkT <= 0 && honker?.on) { traffic.honk?.(honker); honker = null; } }
     dents.watch(); if (dents.damage > .5 && (smokeT -= dt) <= 0) { smokeT = .32 - .2 * dents.damage; const s = Math.sin(state.heading), k = Math.cos(state.heading), z = (car.model.length || 4.4) * .34; fx.steam(state.x + s * z, state.y + 1, state.z + k * z, body.vx, body.vz, dents.damage); }
     if (sayT > 0) { sayT -= dt; if (sayT <= 0 || asking()) { sayT = 0; words.classList.remove('on'); } }
