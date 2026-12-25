@@ -51,14 +51,16 @@ for (const l of people) { const x = l.slice(2).split('|'); if (l[0] === '#') { i
 for (const [who, id] of load('clips.js', 'CLIPS')) if (who && !slugs.has(who)) fail('clip has no character file', who, id);
 const clips = load('clips.js', 'CLIPS'), stills = load('stills.js', 'STILLS'), count = {}, keys = new Set();
 const gagAt = new Set(); let gagName; for (const l of load('gags.js', 'GAGS_RAW').trim().split('\n')) if (l[0] === '#') gagName = l.slice(2).split('|')[0]; else gagAt.add(l.split('|')[0].replace(/[a-z]$/, '') + '|' + gagName);
-for (const c of clips) { codes(c[3], c[1]); for (const n of (c[4] || '').split(';')) if (n && !cuts.some(x => x[0] + 'x' + x[1] === c[3] && x[2] === n) && !refs.some(x => x[0] + 'x' + x[1] === c[3] && x[4] === n) && !gagAt.has(c[3] + '|' + n) && !notes.some(x => x[0] + 'x' + x[1] === c[3] && x[4] === n) && !lore.some(x => x[3].split(',').includes(c[3]) && x[1] === n)) fail('clip entry', c[3], n); }
+// canon facts and storyline beats can have their own clip or video, too
+const told = new Set(load('arcs.js', 'ARCS').flatMap(a => a.beats.map(b => b.ep + '|' + b.name))); for (const l of load('canon.js', 'CANON_RAW').trim().split(/\r?\n/)) if (l[0] !== '#') for (const k of (l.split('|')[2] || '').split(',')) told.add(k.trim() + '|' + l.split('|')[0]);
+for (const c of clips) { codes(c[3], c[1]); for (const n of (c[4] || '').split(';')) if (n && !cuts.some(x => x[0] + 'x' + x[1] === c[3] && x[2] === n) && !refs.some(x => x[0] + 'x' + x[1] === c[3] && x[4] === n) && !gagAt.has(c[3] + '|' + n) && !notes.some(x => x[0] + 'x' + x[1] === c[3] && x[4] === n) && !lore.some(x => x[3].split(',').includes(c[3]) && x[1] === n) && !told.has(c[3] + '|' + n)) fail('clip entry', c[3], n); }
 for (const x of EP) { const k = x[0] + 'x' + x[1]; count[k] = (count[k] || 0) + 1; keys.add(k + (count[k] > 1 ? 'b' : '')); }
 for (const k in stills) if (!keys.has(k) || !(stills[k] > 0)) fail('still', k);
 if (new Set(Object.values(stills)).size !== Object.keys(stills).length) fail('two episodes share a still');
 const videos = load('videos.js', 'VIDEOS');
 if (new Set(videos.map(v => v[0])).size !== videos.length) fail('a video is listed twice');
 for (const [id, f] of Object.entries(load('frames.js', 'FRAMES'))) if (!videos.some(v => v[0] === id && v[2]) || !/^([1-3]n?){1,3}$/.test(f)) fail('video frames', id, f);
-for (const [id, say, code, name] of videos) { if (!/^[\w-]{11}$/.test(id) || !say || (code && !keys.has(code))) fail('video', id, code); if (name && ![...cuts, ...refs, ...notes].some(x => x[0] + 'x' + x[1] === code && (x[2] === name || x[4] === name)) && !lore.some(x => x[1] === name && x[3].split(',').includes(code))) fail('video entry', code, name); }
+for (const [id, say, code, name] of videos) { if (!/^[\w-]{11}$/.test(id) || !say || (code && !keys.has(code))) fail('video', id, code); for (const n of (name || '').split(';')) if (n && ![...cuts, ...refs, ...notes].some(x => x[0] + 'x' + x[1] === code && (x[2] === n || x[4] === n)) && !lore.some(x => x[1] === n && x[3].split(',').includes(code)) && !gagAt.has(code + '|' + n) && !told.has(code + '|' + n)) fail('video entry', code, n); }
 for (const l of load('guides.js', 'GUIDES_RAW').trim().split(/\r?\n/)) if (l[0] === '#' ? l.split('|').length !== 3 : !l.split(',').every(c => keys.has(c))) fail('watch list', l);
 const fakes = load('fakes.js', 'FAKES_RAW').trim().split(/\r?\n/).map(l => l.split('|'));
 for (const f of fakes) if (f.length !== 2 || f[1].length < 60 || f[1].length > 175 || cuts.some(x => x[2] === f[0])) fail('made-up cutaway', f.join('|'));
