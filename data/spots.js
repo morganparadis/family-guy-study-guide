@@ -1057,4 +1057,189 @@ const SPOTS_RAW = String.raw`
 # record-goodwill|The Goodwill dumpster|Shop|Quahog, address unknown|19x1
 > One person's trash is the guys' evening out.
 - When the guys have nothing better to do, they dig through the dumpster at this thrift store.|19x1
+# quahog-bank|The bank|Work|Quahog, address unknown|1x5
+> Robbers, cookies, a locked vault, and a man named Justin.
+- Peter gets caught up in a robbery at the bank, and one of the robbers has a false arm.|1x5
+- Brian and Stewie are locked in the vault together. Brian keeps a bottle of whisky in his safe deposit box.|8x17
+- Cookies win over the bank, and Lois's bakery gets its loan.|13x3
+- Peter's birth certificate shows that his real first name is Justin.|13x10
+= 1x5|A robber with an artificial arm
+= 8x17|A bank vault from The Twilight Zone
+= 13x10|Peter's legal name is Justin
+= 12x19|Peter goes to the bank
+# car-wash|The car wash|Work|Quahog, address unknown|14x8
+> Clean car, dirty secrets.
+- Brian meets Tori here before he finds out that she is married to a Navy SEAL.|14x8
+- Meg imagines thrilling getaways with Seymour. They really happened inside a car wash.|20x15
+= 14x8|Romance at the car wash
+= 20x15|Where the car chases happened
+# animal-shelter|The animal shelter|Health|Quahog, address unknown|13x12
+> Forty dogs, one bowl of water, and too many familiar faces.
+- Brian and Stewie decide that raising puppies is bad for both of them and drop the babies off here.|13x12
+- Jess tells Brian that he is getting a new hip, then leaves him at the pound to be put down.|17x2
+- Peter rushes to save Brian and finds Jess in the lobby. She and Brian make up right there.|17x2
+- Brian sobers up at a shelter, where a scan of his microchip brings up his old owners, the Hendersons.|19x16
+- One shelter gives its 40 dogs a single bowl of water to share.|24x12
+= 17x2|Dropped off at the pound
+= 17x2|A reunion in the pound's lobby
+= 19x16|The shelter calls the wrong family
+= 24x12|Forty dogs and one bowl
+# bus-station|Quahog's bus station|Work|Quahog, address unknown|1x7
+> No dogs allowed. Doubles are fine.
+- When Brian leaves the Griffins and lives as a stray, he is thrown out of the bus station.|1x7
+- The lucky Brian and the unlucky Stewie find each other here. They are what is left of two pairs who went to Las Vegas.|11x21
+= 1x7|No room at the bus station
+= 11x21|One survivor from each pair
+# child-psychology|Quahog Child Psychology Center|Health|Quahog, address unknown|3x7
+> Please leave your bat at the front desk.
+- Lois brings Stewie here after he hits Peter with a bat.|3x7
+- Stewie goes after the psychiatrist, Dr. Morin.|3x7
+= 3x7|Quahog Child Psychology Center
+# community-college|Quahog Community College|School|Quahog, address unknown|16x17
+> Established yesterday, according to the sign.
+- The school had been seen years before its sign said that it was established yesterday.|16x17,23x18
+- Professor O'Callaghan throws Brian out of a writing class because he has no fresh ideas.|23x18
+- That sends Brian and Stewie off in the time machine to meet some great authors.|23x18
+= 23x18|The college's founding date is false
+= 23x18|Why Brian wants a muse
+# corridors-preschool|Corridors Preschool|School|Address unknown|14x17
+> Relativity in the morning, snack at ten.
+- Lois wants something better than day care for Stewie, and takes a job at the post office to pay for this school.|14x17
+- The children learn about pi and Einstein's theory of relativity.|14x17
+- Stewie makes friends with a rich boy named Chadley and lies about how much money the Griffins have.|14x17
+- Stewie borrows a mansion to have Chadley over, then leaves the school after the truth comes out.|14x17
+= 14x17|Day care is not good enough
+= 14x17|Stewie's new friend Chadley
+= 14x17|Poor and a liar
+# william-windsor|William Windsor Elementary|School|Address unknown|14x2
+> Where a small Joe Swanson learned to read.
+- This is the elementary school that Joe went to.|14x2
+= 14x2|Joe's school and favorite pie
+# luckys-orphanage|Lucky's Orphanage|Home|Address unknown|1x5
+> Shh. Nobody knows the children are here.
+- Joe says that he lost the use of his legs here, fighting the Grinch at Christmas.|1x5
+- One side of the sign says only "Orphanage." The other gives the full name, and small print adds that nobody knows the children are there.|1x5
+- Years later, Joe admits that he made up the whole story.|11x5
+= 1x5|The two signs at the orphanage
+= 1x5|Lucky's orphanage
+= 1x5|Joe and the Grinch
+# st-agnes|St. Agnes Orphanage|Home|Address unknown|21x15
+> Some of these orphans shave.
+- Carter visits after an oil spill to make himself look kinder, and he comes away with an orphan named Tatum.|21x15
+- Bruce volunteers here. He first signed up because he misread the name.|21x15
+- Tatum says that many of the children are small adults hiding from the police. Their bonnets and cigars give them away.|21x15
+= 21x15|How Bruce came to the orphanage
+= 21x15|Fugitives among the orphans
+= 21x15|Ways to rescue Carter's reputation
+# brookfield-asylum|Brookfield Insane Asylum|Health|Address unknown|14x3
+> They came for a mattress and were asked to stay.
+- Peter and his friends come here while they are looking for his old mattress, and the staff lock them up as patients.|14x3
+- Quagmire is the only one of them who is not judged insane.|14x3
+= 14x3|Brookfield Insane Asylum
+# abandoned-asylum|The abandoned asylum|Work|Address unknown|14x4
+> Four men wanted to write a horror movie. They ended up in one.
+- The guys break into an empty asylum to get ideas for a horror movie.|14x4
+- They beat a man with a hook for a hand to death in the basement, then learn that he only wanted to help.|14x4
+- They bury him, notice his car, and have to bury that as well.|14x4
+- A terrible scream in the dark turns out to be a video of a noisy sheep on Peter's phone.|14x4
+- At the very end, a hook and a car door push up through the dirt.|14x4
+= 14x4|Research at an abandoned asylum
+= 14x4|Peter's phone does the screaming
+= 14x4|Out through the vent
+= 14x4|Something stirs at the asylum
+# west-mansion|Mayor West's mansion|Home|Quahog, address unknown|4x5
+> A safe place to hide, if you can stand the host.
+- Peter hides Quagmire here to keep him safe from Cleveland.|4x5
+- Living with the mayor is so strange that Quagmire goes home and faces Cleveland instead.|4x5
+- In the uncensored cut of another episode, Joe is called out to the mansion.|11x16
+= 4x5|Quagmire hides with Mayor West
+# consuelas-home|Consuela's home|Home|Address unknown|10x4
+> She cleans houses. She also tried to keep a baby.
+- Consuela takes Stewie home and wants to raise him as her own, with the name Ernesto.|10x4
+- Stewie gets away by shooting her in the foot.|10x4
+# goldman-house|The Goldmans' house|Home|Quahog, address unknown|4x8
+> One tab, paid in full with one daughter.
+- Peter pays off his $34,000 pharmacy tab by handing Meg over to the Goldmans.|4x8
+- The Goldmans put Meg to work pulling a plow across their front yard.|4x8
+= 4x8|Meg pulls a plow
+= 4x8|The price of a daughter
+# jillians-apartment|Brian and Jillian's apartment|Home|Quahog, address unknown|6x2
+> Half the rent came from a paper route.
+- Brian moves in with Jillian but cannot afford his share, so Stewie quietly pays with his newspaper money.|6x2
+- Peter is the one who told Jillian to make Brian choose between moving in and breaking up.|6x2
+- After Brian and Jillian split up, she dates Mayor West, and he moves in.|6x2
+= 6x2|A baby covers half the rent
+= 6x2|Who Jillian almost moved in with
+# fixer-upper|Brian and Stewie's fixer-upper|Home|Quahog, address unknown|6x7
+> It had good bones. Then it had no bones.
+- After a flood, Stewie talks Brian into buying a wrecked house to repair and sell.|6x7
+- They hear amorous mice in the wall, and one of them sounds a lot like Mickey Mouse.|6x7
+- The money runs out and the upstairs caves in, so Stewie reaches for the gasoline.|6x7
+- After they blow up the house, Brian remembers that an electrician was working inside.|6x7
+= 6x7|The flood makes a bargain
+= 6x7|The top floor comes down
+= 6x7|The electrician was inside
+# dump-condo|The condo nobody could sell|Home|Address unknown|13x4
+> Watch the video. Do not visit the building.
+- Brian's boss at the real estate office gives him a condo that has been almost impossible to sell.|13x4
+- Brian sells it to Quagmire by saying that a pilot he hates wants it.|13x4
+- The sales video looks lovely. The real place is a run-down dump.|13x4
+- Quagmire gets even by punching out the new teeth that he had helped Brian get.|13x4
+= 13x4|The rival pilot trick
+= 13x4|The video lied
+= 13x4|Quagmire takes the teeth back
+# bed-and-breakfast|Brian and Stewie's bed and breakfast|Stay|Quahog, address unknown|15x18
+> The guests are lively, the marmalade is on its way, and so are the police.
+- Brian wants a quiet place to write, and Stewie points out that he is describing an inn.|15x18
+- Stewie wants the hot and cold marks rubbed off the faucets so that every guest starts the day confused.|15x18
+- Most of the guests are prostitutes, and they lock Brian and Stewie out and take over.|15x18
+- Stewie gets his raisin bread back through the mail slot.|15x18
+- Stewie calls the police on his own inn and watches the raid with Brian from a bench across the street.|15x18
+= 15x18|The bed and breakfast problem
+= 15x18|Unlabeled shower knobs
+= 15x18|A hostile takeover
+= 15x18|Raid with a side of raisin bread
+# detective-agency|Peter's detective agency|Work|Quahog, address unknown|13x11
+> Their first case was a tricycle. It was also nearly their last.
+- Peter and the guys become detectives after somebody steals Stewie's tricycle.|13x11
+- Solving that case brings in more clients than they expected.|13x11
+- The thief is a neighborhood kid who claims to have been selling lemonade the whole time.|13x11
+= 13x11|The agency's first case
+= 13x11|The lemonade stand thief
+= 13x11|Vanity plate
+# storage-unit|Peter's storage unit|Work|Quahog, address unknown|17x18
+> Nothing gets thrown away. It just moves in here.
+- Peter sleeps here, surrounded by souvenirs of his old adventures.|17x18
+- He has glued his smashed "Surfin' Bird" record back together.|17x18
+- His suit of armor, his pirate hat, one of his racy novels, and a cougar costume are all in the pile.|17x18
+- The cardboard Kathy Ireland that he once fell for is here too.|17x18
+= 17x18|Peter's knight armor in storage
+= 17x18|Gary the No-Trash Cougar in storage
+= 17x18|Chief Diamond Phillips in storage
+= 17x18|Arthur Valentine's motorcycle in storage
+# quahog-dump|The Quahog dump|Work|Quahog, address unknown|17x17
+> The seagulls here have a drinking problem.
+- Brian and Stewie come here first to look for Stewie's Big Wheel, but the wind has already blown it out to sea.|17x17
+- Peter cuts back on drinking by throwing out half of every six-pack, which leaves the dump full of drunk seagulls.|9x10
+= 17x17|The dump could not hold it
+= 9x10|Half a six-pack
+# asiantown|The Asiantown apartment|Home|Asiantown|4x9
+> A quiet place to hide, right up to the moment Joe kicks in the door.
+- The Griffins hide out in an apartment here while Joe is after them.|4x9
+- Their television picks up "CBS Asiantown," but the TV version of the episode could not show the logo.|4x9
+- They escape in a scene copied from "Butch Cassidy and the Sundance Kid."|4x9
+- Asiantown has an Evil Monkey of its own.|4x9
+= 4x9|The Asiantown station logo was hidden
+# james-woods-forest|The James Woods woods|Fun|Near Quahog|4x17
+> A forest named after a man you do not want to meet in one.
+- Peter's group of large men hunts for Lois's brother Patrick in this forest, which is named James Woods.|4x17
+- The high school had the same name.|4x17,17x20
+# radio-station|WQHG 97.1|Work|Quahog, address unknown|5x2
+> Weenie and the Butt in the morning, unless Brian and the baby are on.
+- Brian gets his own radio show here. Stewie joins him, and it turns into a rude morning program.|5x2
+- Gore Vidal comes in to be interviewed and walks out when he hears how lowbrow the show is.|5x2
+- Channel 5 uses the same call letters.|5x2
+- Peter listens to the drive-time hosts Weenie and the Butt, who now go by Devin and Lawrence.|18x16
+= 5x2|Two stations share call letters
+= 18x16|WQHG 97.1
 `;
