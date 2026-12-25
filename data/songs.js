@@ -165,9 +165,9 @@ const SONGS_RAW = String.raw`
 6|3|Good Morning|cover|Joe, Peter, Quagmire, and Stewie|Joe has new legs and leads everyone in a dance number.|"Singin' in the Rain"|legs transplant tap dance walking
 6|3|Y.M.C.A.|cover|Herbert|Herbert sings a little of it at his club stand.|The Village People|club stand
 6|3|I Will Survive|played|Gloria Gaynor|The women put it on the jukebox at the Clam.||jukebox ladies night
-6|4|Lost in Your Eyes|cover|Stewie Griffin|Stewie sings a teen ballad for the "American Idol" judges, and all three turn him down.|Debbie Gibson|american idol audition judges
 6|4|Ringo's song|original|Ringo Starr|A cutaway imagines the drummer proudly showing the other Beatles a song of his own.|The Beatles|songwriting cruise tickets
-6|4|Green Acres theme|cover|Peter Griffin|Peter hums the tune after he and Lois trade bodies.|"Green Acres"|hum sitcom body swap
+6|5|Lost in Your Eyes|cover|Stewie Griffin|Stewie sings a teen ballad for the "American Idol" judges, and all three turn him down.|Debbie Gibson|american idol audition judges
+6|5|Green Acres theme|cover|Peter Griffin|Peter hums the tune after he and Lois trade bodies.|"Green Acres"|hum sitcom body swap
 6|5|Stewie's speech in song|original|Stewie Griffin|Stewie's address as ruler of the world was going to be a full musical number. It was cut for time and is only on the DVD.||deleted world domination president dvd
 6|6|God Bless the USA|cover|Herbert|Herbert performs at the Veterans Day event, and Peter's patriotic phase begins.|Lee Greenwood|veterans day army flag children
 6|6|I Love a Rainy Night|played|Eddie Rabbitt|This is what plays inside Quagmire's head.||thoughts country

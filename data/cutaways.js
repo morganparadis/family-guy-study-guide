@@ -918,7 +918,7 @@ const CUTAWAYS_RAW = String.raw`
 6|8|Will Smith's nice clean rap|Stewie Griffin|Stewie thinks he's more popular at the high school than Will Smith's family-friendly hip-hop.|Will Smith|fresh prince music lyrics no cursing
 6|8|Helen Hunt's offer|Peter Griffin|Peter prefers free McBurgertown burgers to an advance he once got from Helen Hunt.|Helen Hunt|actress mad about you fast food
 6|8|Old married couple|Stewie Griffin|Stewie tells Connie they'll soon be bickering like longtime spouses.||elderly husband wife arguing relationship
-6|8|Robin Williams' jumping-off point|Stewie Griffin|Peter says suing a burger chain is easier than feeding Robin Williams ideas to riff on.|Robin Williams|improv comedian impressions props stand-up
+6|8|Robin Williams' jumping-off point|Peter Griffin|Peter says suing a burger chain is easier than feeding Robin Williams ideas to riff on.|Robin Williams|improv comedian impressions props stand-up
 6|9|Foghorn Leghorn at KFC|Cleveland Brown|Cleveland swore off KFC because of how Colonel Sanders treated Foghorn Leghorn.|Looney Tunes / KFC|chicken rooster fried bucket
 6|9|Peter's other family|Peter Griffin|Peter says there's a second family that values him just as he is.||secret wife kids double life
 6|9|Peter loses his wallet|Peter Griffin|With his wallet gone, Peter can't pay for a haircut, a traffic ticket, or a movie rental.||montage money barber cop video store

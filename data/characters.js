@@ -13,7 +13,7 @@ const CHARACTERS_RAW = String.raw`
 - He studied trombone at junior college and still had the chops to play at Chris's school open house.|4x2
 - Violin lessons from Mr. Washee Washee made him brilliant and so traumatized that he smashed the instrument and quit for good.|15x13
 - He once hid balloons, confetti, and a victory banner in the ceiling and waited 15 years to win an argument with Lois.|4x14
-- An IQ test placed him below the threshold for intellectual disability, and he took the news badly behind the wheel.|4x6
+- An IQ test placed him below the threshold for intellectual disability, and he took the news badly.|4x6
 - His bulk gives him his own gravity: Brian tossed household objects at him and they settled into orbit.|4x17
 - Thirty burgers in one sitting gave him a stroke. Three months of symptoms vanished after five minutes at a stem cell lab.|6x8
 - The years of picking on Meg trace back to his own childhood, when his sister Karen did the same things to him.|14x6
@@ -96,7 +96,7 @@ const CHARACTERS_RAW = String.raw`
 - His first public word was a curse picked up from Lois and shouted in church. The second was Mommy.|19x1
 - He concludes that people understand him only when he truly wants them to, after two decades of inconsistent evidence.|19x1
 - His first time machine existed for a petty reason: he wanted to skip the pain of teething.|1x4
-- He built robot doubles of himself and Brian as cover for a trip, and they have been reused on later adventures.|4x28,5x9,9x7
+- He built robot doubles of himself and Brian as cover for a trip, and they have been reused on later adventures.|4x29,5x9,9x7
 - He created a ray to keep his intelligence from fading after puberty and named it after actor Josh Gad.|18x15
 - One future shows him at 35 as an unremarkable electronics store clerk with no conquests of any kind.|4x30
 - He still enjoys talking about killing Lois and ruling the world, but admits those goals have slipped down his list.|16x12
@@ -1145,7 +1145,7 @@ const CHARACTERS_RAW = String.raw`
 - Chris suggested that divorce would be simpler, and she turned the idea down.|4x2
 - She killed her husband herself by hiding a bear in his oatmeal.|4x2
 - She was last seen at a motel with the bear and remains a fugitive.|4x2
-- She makes a cameo during the song about how slow Peter is.|4x6
+- She was in a song about how slow Peter is, but it was cut from the episode.|4x6
 # derek-wilcox|Derek Wilcox|Derek Wilcox|Jillian's annoyingly perfect husband|John Viener|7x14
 > Brian looked very hard for a flaw and only made himself feel worse.
 - He married Brian's former girlfriend Jillian.|7x14

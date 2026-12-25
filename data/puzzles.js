@@ -485,7 +485,7 @@ You would find it at the Griffins'|.|A panic room~Trapped in the panic room; A t
 Mayor West's business|.|A life raft in his stomach~a life raft, and a magazine; A gold cereal frog~gold cereal frog; A hunt for a water thief~stealing his water; Graves sealed with cement~graves sealed
 
 Meg fell for him|.|Eli~falls in love with a local boy named Eli; Kent~Kent, the boy she adores; Seymour~charming crook, Seymour; Tom Brady~Tom Brady hires Meg
-Chris fell for her, or she fell for him|.|Mrs. Lockhart~Chris has a crush on new teacher Mrs; Lindsey~Chris dates Lindsey; Isabella~girlfriend Isabella; Ana~named Ana takes a liking to Chris
+Chris fell for her, or she fell for him|.|Mrs. Lockhart~Chris has a crush on new teacher Mrs; Lindsey~Chris dates Lindsey; Isabella~girlfriend Isabella; Anna~named Anna takes a liking to Chris
 Brian fell for her|.|Jess~Brian falls for Jess; Carmen~food vendor Carmen; Ellie~show dog named Ellie; Rita~older woman, Rita
 Stewie fell for her|.|Janet~girl named Janet; Liddane?3~babysitter Liddane; Olivia~child star Olivia; Penelope~Stewie meets Penelope
 

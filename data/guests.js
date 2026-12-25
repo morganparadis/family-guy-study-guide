@@ -246,7 +246,7 @@ const GUESTS_RAW = String.raw`
 6|6|Phyllis Diller|Thelma Griffin|role|Her last time as Peter's mother.
 6|6|Carrie Fisher|Angela|role|
 6|6|Gabriel Iglesias|Mexican man|role|
-6|8|Ricardo Montalbán|Mr. Cow|role|
+6|8|Ricardo Montalban|Mr. Cow|role|
 6|8|Ted McGinley|Guest voice|role|
 6|9|James Woods|Themselves|self|He steals Peter's identity.
 6|9|Barry Manilow|Themselves|self|

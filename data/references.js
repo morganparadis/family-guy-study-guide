@@ -52,7 +52,7 @@ const REFERENCES_RAW = String.raw`
 4|3|TV|scene|Scrubs|Peter chats with Horace about this hospital comedy, which two Family Guy writers had worked on.
 4|3|TV|scene|Lex Luthor|Peter barges in on a superhero meeting about how to stop this villain.
 4|3|History & news|scene|world records|Peter goes blind from eating a huge pile of nickels in a bid to set one of these.
-4|6|Movies|plot|Mask|The episode is based on this 1985 film about Roy L. Dennis.
+4|6|Movies|plot|Mask|Peter compares himself to Rocky Dennis, the young man at the center of this 1985 film.
 4|6|Music|scene|Rock Me Amadeus|Lois's stress tumor performs its own version of this Falco hit.
 4|6|History & news|scene|MacArthur Fellows Program|Sure that he is a genius, Peter takes the test for this famous grant and gets a very different result.
 4|7|TV|plot|The Bachelorette|Brian becomes a contestant on this dating show and falls for the star.
@@ -196,12 +196,12 @@ const REFERENCES_RAW = String.raw`
 6|3|TV|scene|Scrubs|Peter snaps out of a daydream and blames a fantasy moment from this show.
 6|4|TV|scene|Star Trek: The Next Generation|The cliffhanger ending pays tribute to "The Best of Both Worlds."
 6|4|Movies|scene|Titanic|Watching the sunset at sea, Lois compares herself to Kate Winslet's character.
-6|4|Music|scene|Lost in Your Eyes|Stewie sings this Debbie Gibson ballad for the "American Idol" judges, and all three turn him down.
-6|4|TV|scene|Green Acres|After he and Lois trade bodies, Peter hums the theme from this city-folks-on-a-farm sitcom.
-6|4|Books & stage|scene|The Mikado|In the DVD version, Stewie the dictator sings his own take on the list song from this comic opera.
-6|4|Movies|scene|Lethal Weapon 2|Peter shoots Stewie with a one-liner from this cop sequel, and Brian says that it does not fit the moment.
-6|4|People|scene|Rob Schneider|Tied up in the house, Peter invents a wild rumor about this comedian to spread later.
-6|4|Movies|scene|Rambo III|Lois fights Stewie in the combat outfit that Sylvester Stallone wears in this sequel.
+6|5|Music|scene|Lost in Your Eyes|Stewie sings this Debbie Gibson ballad for the "American Idol" judges, and all three turn him down.
+6|5|TV|scene|Green Acres|After he and Lois trade bodies, Peter hums the theme from this city-folks-on-a-farm sitcom.
+6|5|Books & stage|scene|The Mikado|In the DVD version, Stewie the dictator sings his own take on the list song from this comic opera.
+6|5|Movies|scene|Lethal Weapon 2|Peter shoots Stewie with a one-liner from this cop sequel, and Brian says that it does not fit the moment.
+6|5|People|scene|Rob Schneider|Tied up in the house, Peter invents a wild rumor about this comedian to spread later.
+6|5|Movies|scene|Rambo III|Lois fights Stewie in the combat outfit that Sylvester Stallone wears in this sequel.
 6|8|Movies|scene|The Shawshank Redemption|The Monopoly man does time in a very familiar prison.
 6|8|Brands & games|scene|McDonald's|McBurgertown, the chain Peter takes on, spoofs this company.
 6|8|Music|scene|It's the End of the World as We Know It|The R.E.M. song that Peter sings.

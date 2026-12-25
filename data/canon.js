@@ -51,7 +51,7 @@ Quagmire's mother is Crystal|She saw a long line of men while he was growing up 
 Cleveland was once an auctioneer|He talked at top speed until a totem pole hit him on the head. That is why he speaks so slowly now.|4x3|cleveland
 Herbert's first name is John|Viewers waited many seasons to hear it. It comes out while he helps Chris win over his grand-niece.|11x12|herbert,chris
 Herbert was a prisoner of war|He recognizes Franz as the Nazi who ran the camp where he was held. Their fight on the porch is very slow and ends with Franz dead.|9x11|herbert,franz-gutentag
-Bruce got his name five years after his voice|He appeared behind counters from the first season. An episode in Season 5 is the first to call him Bruce.|1x3,5x16|bruce
+Bruce got his name years after his voice|He appeared behind counters from the first season. An episode in Season 5 is the first to call him Bruce.|1x3,5x16|bruce
 Tom Tucker has a twin brother|Tom made up a brother in an early season. Years later, a real one named Tim turns up, and he reads the news in Washington, D.C.|17x11|tom-tucker
 Joyce Kinney went to school with Lois|She used another name then and was the victim of a prank. She took Diane's chair at Quahog 5 and waited for her moment.|9x9,9x2|joyce-kinney,lois
 Joe got his father back for a while|Bud Swanson hated people with disabilities because he was afraid of becoming disabled himself. He admits it, and the two of them make peace.|14x2|joe,bud-swanson
