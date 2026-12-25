@@ -42,11 +42,13 @@ for (const [name, file, build] of [['music', './music.js', 'buildMusic'], ['triv
 look.hud.coins(play.save.coins);
 window.game = ctx;
 let last = performance.now(), paused = false, frames = 0;
+const begun = new Set([car, look]); // the first turn of a system costs more than the rest, so when a drive begins they join in over a few frames
 const step = now => {
   requestAnimationFrame(step);
   const dt = Math.min(.05, (now - last) / 1000) * (ctx.feel?.pace(now) ?? 1); last = now; // feel.js holds time for a blink on a big hit
   if (paused) return;
-  for (const part of look.hud.paused ? [car, look] : [car, world, town, props, scenery, ...systems, look]) part.update?.(dt, car.state);
+  const t0 = performance.now(); let full = false;
+  for (const part of look.hud.paused ? [car, look] : [car, world, town, props, scenery, ...systems, look]) { if (!begun.has(part)) { if (full) continue; begun.add(part); full = performance.now() - t0 > 8; } part.update?.(dt, car.state); }
   look.render(car.camera);
   if (frames < 3 && ++frames === 2) window.loading?.done(); // the town is on screen
 };

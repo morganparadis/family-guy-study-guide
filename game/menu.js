@@ -261,8 +261,9 @@ ${done ? `<p class="note" role="status"><b>${d.picked === q.answer ? 'Right!' : 
     boats: v => { close(); if (v === 'land') ctx.boats?.quit?.(); else if (v === 'stop') ctx.boats?.stop?.(); else map.go('harbor'); },
     cup: v => { if (v.startsWith('level:')) { ctx.cup.go(v); return draw('cl:' + v.slice(6)); } close(); try { stopAll(); ctx.cup.go(v); } catch (e) { console.warn('cup did not start', e); } },
     chase: v => { close(); try { stopAll(); ctx.chases?.start?.(v); } catch (e) { console.warn('chase did not start', e); } },
-    // the menu stays up for the blink it takes to make the land at the start, so the game does not stop once it is gone
-    mission: async v => { if (landing) return; const s = ctx.missions?.spots?.find(o => o.m.id === v); landing = true; try { if (s) await ctx.world.ready?.(s.x, s.z); } finally { landing = false; } if (!up) return;
+    // the menu stays up for the blink it takes to make the land at the start, and for the car to be put there, so the game does not stop once it is gone
+    mission: async v => { if (landing) return; const s = ctx.missions?.spots?.find(o => o.m.id === v); landing = true;
+      try { if (s) { await ctx.world.ready?.(s.x, s.z); if (up) { stopAll(); ctx.car.placeAt(s.x, s.z, s.heading); await new Promise(ok => setTimeout(ok, 70)); } } } catch (e) { console.warn('the start was not made ready', e); } landing = false; if (!up) return;
       close(); try { stopAll(); ctx.missions?.start?.(v); } catch (e) { console.warn('mission did not start', e); } },
     tape: (v, el) => { if (el.hasAttribute('data-swap')) { stack[stack.length - 1].data = { id: v }; draw(el.dataset.k); } else open('tape', { id: v }); },
     retry: async v => { const r = await aside(() => ctx.collect.retry(v)); if (r?.right && stack.length) open('tape', { id: v }); },
