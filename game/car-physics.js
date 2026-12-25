@@ -182,6 +182,7 @@ export const makePhysics = ({ heightAt, surfaceAt, solids, spawn, spec, lane }) 
   const step = (inp) => {
     const dt = STEP; s.time += dt;
     let thr = clamp(inp.throttle || 0, 0, 1), brk = clamp(inp.brake || 0, 0, 1);
+    const bo = inp.boost && !inp.handbrake && !(brk > 0) ? 1 : 0; if (bo) thr = 1;      // boost: full gas and then some (feel.js decides when)
     const hb = !!inp.handbrake, want = clamp(inp.steer || 0, -1, 1);
     let fx = Math.sin(s.heading), fz = Math.cos(s.heading), rx = -fz, rz = fx;
     let vf = s.vx * fx + s.vz * fz, vl = s.vx * rx + s.vz * rz;
@@ -274,6 +275,7 @@ export const makePhysics = ({ heightAt, surfaceAt, solids, spawn, spec, lane }) 
       else {
         const r = clamp(vf / P.topSpeed, 0, 1);
         aL += P.accel * thr * sfPower * (1 - r * r) * (hb ? 0.5 : 1);
+        if (bo) { const q = clamp(vf / (P.topSpeed * 1.2), 0, 1); aL += (6 + P.accel * 0.6) * (0.6 + 0.4 * sfPower) * (1 - q * q * q); }
       }
     }
     if (hb) s.braking = true;

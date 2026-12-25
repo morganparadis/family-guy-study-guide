@@ -1,7 +1,8 @@
 // The other cars' shapes: six everyday body styles and a patrol car, all original designs built from code.
 // Every style is one geometry and all styles share one material, so each style is a single draw call however many cars use it.
 // Local space matches the player's car: +z is the front, y is up from the road, the right side is -x.
-// Each vertex carries `part`: 0 fixed color, 1 body paint (per car), 2 brake lamp, 3 left signal or left roof light, 4 right signal or right roof light, 5 headlamp, 6 glass (dull, so it stays dark and does not mirror the sky).
+// Each vertex carries `part`: 0 fixed color, 1 body paint (per car), 2 brake lamp, 3 left signal or left roof light, 4 right signal or right roof light, 5 headlamp, 6 glass (dull, so it stays dark and does not mirror the sky), 7 front bumper, 8 rear bumper, 9 hubcap (these three can be knocked off).
+// aDent, per car: where it was hit (x, z in its own space), how deep (0 to 1), and what came off (1 front bumper + 2 rear bumper + 4 hubcaps).
 // buildTrafficModels(ctx) returns { kinds: { name: { geo, hx, hz, h, tris } }, material, paints, mesh(kind, max) }.
 
 const R = .33;                         // wheel radius
@@ -96,7 +97,7 @@ export const buildTrafficModels = ctx => {
         if (s > 0) { tri(A, Cq, Bq, na, nb, na, C.TIRE, 0); tri(A, D, Cq, na, nb, nb, C.TIRE, 0); } else { tri(A, Bq, Cq, na, na, nb, C.TIRE, 0); tri(A, Cq, D, na, nb, nb, C.TIRE, 0); }
         const nx = [s, 0, 0], m = [xo, wr, az], hub = .58, xh = xo + s * .006, h1 = [xh, wr + c * hub, az + d * hub], h2 = [xh, wr + e * hub, az + f * hub], mh = [xh, wr, az];
         s > 0 ? tri(m, Bq, Cq, nx, nx, nx, C.TIRE, 0) : tri(m, Cq, Bq, nx, nx, nx, C.TIRE, 0);
-        s > 0 ? tri(mh, h1, h2, nx, nx, nx, C.HUB, 0) : tri(mh, h2, h1, nx, nx, nx, C.HUB, 0); }
+        s > 0 ? tri(mh, h1, h2, nx, nx, nx, C.HUB, 9) : tri(mh, h2, h1, nx, nx, nx, C.HUB, 9); }
       // arch: a dark half disc on the body side
       const xa = s * (wide(az) + .008), ar = wr + .09, m = 8, nx = [s, 0, 0], y0 = bodyRing(az)[2][1];
       for (let k = 0; k < m; k++) { const a = k / m * Math.PI, b = (k + 1) / m * Math.PI, p = [xa, Math.max(y0, wr + Math.sin(a) * ar), az + Math.cos(a) * ar], q = [xa, Math.max(y0, wr + Math.sin(b) * ar), az + Math.cos(b) * ar], c = [xa, Math.max(y0, wr), az];
@@ -106,7 +107,7 @@ export const buildTrafficModels = ctx => {
 
     // ---- lamps, bumpers, and trim ----
     const fy = deck(L) - .2, ry = deck(-L) - .2, fw = wide(L) * .93, rw = wide(-L) * .93;
-    box(-fw - .02, fw + .02, low + .1, low + .28, L - .1, L + .06, C.DARK); box(-rw - .02, rw + .02, low + .1, low + .28, -L - .06, -L + .1, C.DARK);       // bumpers
+    box(-fw - .02, fw + .02, low + .1, low + .28, L - .1, L + .06, C.DARK, 7); box(-rw - .02, rw + .02, low + .1, low + .28, -L - .06, -L + .1, C.DARK, 8);       // bumpers
     box(-fw * .5, fw * .5, fy - .13, fy + .03, L - .05, L + .012, C.GRILLE);                                                                                    // grille
     for (const s of [-1, 1]) {
       box(s > 0 ? fw * .54 : -fw * .88, s > 0 ? fw * .88 : -fw * .54, fy - .1, fy + .03, L - .06, L + .02, C.LAMP, 5);                                          // headlamps
@@ -132,19 +133,20 @@ export const buildTrafficModels = ctx => {
   // One shared material. The shader swaps in each car's own paint and lights its lamps.
   const material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .36, metalness: .22, envMap: ctx.look?.env || null, envMapIntensity: .9 });
   material.onBeforeCompile = sh => {
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float part;\nattribute vec3 aPaint;\nattribute vec3 aLamp;\nvarying float vGlow;\nvarying float vGlass;')
-      .replace('#include <color_vertex>', 'vColor = part > .5 && part < 1.5 ? color * aPaint : color;\nvGlow = part < 1.5 ? 0. : part < 2.5 ? .22 + aLamp.x * 1.7 : part < 3.5 ? aLamp.y * 2.2 : part < 4.5 ? aLamp.z * 2.2 : part < 5.5 ? .55 : 0.;\nvGlass = part > 5.5 ? 1. : 0.;');
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float part;\nattribute vec3 aPaint;\nattribute vec3 aLamp;\nattribute vec4 aDent;\nvarying float vGlow;\nvarying float vGlass;')
+      .replace('#include <color_vertex>', 'vColor = part > .5 && part < 1.5 ? color * aPaint : color;\nvGlow = part < 1.5 ? 0. : part < 2.5 ? .22 + aLamp.x * 1.7 : part < 3.5 ? aLamp.y * 2.2 : part < 4.5 ? aLamp.z * 2.2 : part < 5.5 ? .55 : 0.;\nvGlass = part > 5.5 && part < 6.5 ? 1. : 0.;\nif (aDent.z > 0.) { float dk = aDent.z * smoothstep(1.5, .2, distance(position.xz, aDent.xy)); vColor *= 1. - .5 * dk * (.7 + .3 * sin(position.y * 23. + position.z * 31.)); if (part > 8.5 && aDent.w > 3.5) vColor = vec3(.02); }')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nif (aDent.z > 0.) { float dk = aDent.z * smoothstep(1.5, 0., distance(position.xz, aDent.xy)); transformed.xz -= normalize(aDent.xy + .001) * dk * .4; transformed += dk * .08 * vec3(sin(position.y * 19. + position.z * 11.), sin(position.x * 17. + position.z * 13.), sin(position.x * 15. + position.y * 21.)); float gone = mod(aDent.w, 4.); if ((part > 6.5 && part < 7.5 && mod(gone, 2.) > .5) || (part > 7.5 && part < 8.5 && gone > 1.5)) transformed = vec3(0., .5, 0.); }');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vGlow;\nvarying float vGlass;').replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, .8, vGlass);').replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\nmetalnessFactor *= 1. - vGlass;').replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += vColor * vGlow;');
   };
-  material.customProgramCacheKey = () => 'traffic-cars-2';
+  material.customProgramCacheKey = () => 'traffic-cars-3';
 
   // An instanced mesh for one style. Each style needs its own copy of the geometry because the per-car attributes live on it.
   const mesh = (kind, max) => {
     const k = kinds[kind], geo = k.geo.clone();
     const paint = new THREE.InstancedBufferAttribute(new Float32Array(max * 3).fill(1), 3), lamp = new THREE.InstancedBufferAttribute(new Float32Array(max * 3), 3);
-    paint.setUsage(THREE.DynamicDrawUsage); lamp.setUsage(THREE.DynamicDrawUsage); geo.setAttribute('aPaint', paint); geo.setAttribute('aLamp', lamp);
+    paint.setUsage(THREE.DynamicDrawUsage); lamp.setUsage(THREE.DynamicDrawUsage); geo.setAttribute('aPaint', paint); geo.setAttribute('aLamp', lamp); const dent = new THREE.InstancedBufferAttribute(new Float32Array(max * 4), 4); dent.setUsage(THREE.DynamicDrawUsage); geo.setAttribute('aDent', dent);
     const m = new THREE.InstancedMesh(geo, material, max); m.count = 0; m.frustumCulled = false; m.castShadow = true; m.receiveShadow = false; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.name = 'traffic-' + kind;
-    return { mesh: m, paint, lamp, kind: k, max };
+    return { mesh: m, paint, lamp, dent, kind: k, max };
   };
   const paints = PAINTS.map(lin);
   return { kinds, material, paints, patrolPaint: lin(PATROL_PAINT), mesh, wheelR: R };
