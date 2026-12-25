@@ -577,7 +577,7 @@ const fillEp = lost => {
   if (view !== 'ep') return; const { ep, parts } = epParts;
   for (const box of $('v-ep').querySelectorAll('[data-part]')) {
     const k = box.dataset.part, here = epHas(k, ep), sorry = !here && lost === (k === 'notes' || k === 'quiz' ? 'notes' : 'rest'); if (!here && !sorry) continue;
-    const next = box.nextElementSibling, was = next && !CSS.supports('overflow-anchor', 'auto') && next.getBoundingClientRect().top;
+    const next = box.nextElementSibling, was = next && !('overflowAnchor' in document.body.style) && next.getBoundingClientRect().top;
     box.outerHTML = here ? parts[k]() : SOON[k] ? `<div class="soon lost-part" role="alert"><p><b>${k === 'notes' ? 'The references and lore' : 'The story and a few other parts'} did not load.</b> Check your connection, then <button class="lk" onclick="location.reload()">try again</button>.</p></div>` : '';
     if (was && was < 0) scrollBy(0, next.getBoundingClientRect().top - was);
   }
