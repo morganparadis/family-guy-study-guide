@@ -60,7 +60,7 @@ export const buildWorld = ctx => {
   const update = (dt, s) => {
     green.update(dt);
     const x = s && s.x === s.x ? s.x : px, z = s && s.z === s.z ? s.z : pz;
-    let jumped = false; if (dt > 0) { const jx = (x - px) / dt, jz = (z - pz) / dt; if (Math.hypot(jx, jz) < 90) { vx += (jx - vx) * .15; vz += (jz - vz) * .15; } else { vx = vz = 0; jumped = true; } }
+    let jumped = false; if (dt > 0) { const jx = (x - px) / dt, jz = (z - pz) / dt; if (Math.hypot(jx, jz) < 90) { vx += (jx - vx) * .15; vz += (jz - vz) * .15; } else { vx = vz = 0; jumped = Math.hypot(x - px, z - pz) > 20; } /* a very short frame can look like a jump */  }
     px = x; pz = z;
     const i = Math.floor(x / CH), j = Math.floor(z / CH);
     if (jumped || !blocks.has(key(i, j)) && ground.has(i, j)) { finish(); while (work(x, z, x, z, 120, 1e9)); idleX = 1e9; tick = 1; } // the car has jumped somewhere new: the land under and around it comes first, curbs and paint too
