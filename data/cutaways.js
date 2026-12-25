@@ -408,7 +408,7 @@ const CUTAWAYS_RAW = String.raw`
 4|8|Kirk Cameron in Les Misérables|Stewie Griffin|Meeting LaDawn excites Stewie more than a staging of Les Misérables featuring Kirk Cameron.|Les Misérables; Kirk Cameron|musical growing pains broadway france
 4|8|Stewie meets Pam and Tommy|Stewie Griffin|Stewie dreads repeating the blunder he made on meeting Pamela Anderson and Tommy Lee.|Pamela Anderson; Tommy Lee|baywatch drummer awkward celebrity tape
 4|8|Cooler than Brian|Stewie Griffin|Stewie pictures himself as smoother than Brian, whose moves on younger women fall flat.||flirting pickup car fail smooth
-4|8|Kramer vs. Predator|Cicillia|Cecilia says Neil's DVD of her looks better than a mashup of a custody drama and an alien hunter.|Kramer vs. Kramer; Predator|dustin hoffman courtroom crossover monster
+4|8|Kramer vs. Predator|Cicillia|Cicillia says Neil's DVD of her looks better than a mashup of a custody drama and an alien hunter.|Kramer vs. Kramer; Predator|dustin hoffman courtroom crossover monster
 4|8|Stewie as Jiminy Glick|Stewie Griffin|Stewie imagines being Jiminy Glick, Martin Short's oversized celebrity interviewer.|Jiminy Glick|talk show fat suit comedy host
 4|8|Hitler and Eva Braun|Stewie Griffin|Stewie romanticizes going out together with LaDawn like Hitler and Eva Braun in the bunker.|Adolf Hitler; Eva Braun|couple world war berlin doomed
 4|8|Everybody Loves Raymond spoof||Ray talks with his wife in the show's take on the family sitcom.|Everybody Loves Raymond|ray romano debra barone comedy
