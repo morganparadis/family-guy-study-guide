@@ -627,6 +627,8 @@ const SONGS_RAW = String.raw`
 `;
 // The official video or clip that shows the very moment, by episode and title. A song that is not here gets no picture of its own.
 const SONG_SHOTS = {
+  '18x7|Vesti la giubba': 'keyWMuTGshuWK0fQXu',
+  '18x7|Dancing Queen': 'J52rgRaDS_M',
   '2x1|This House Is Freakin\' Sweet': 'mtpCuJGFGgs',
   '2x14|Gotta Give Up the Toad': 'SQEhBai711o',
   '4x11|You Two': '2uwztHVg5RI',
@@ -637,6 +639,7 @@ const SONG_SHOTS = {
   '7x7|(Everything I Do) I Do It for You': 'TMf6V5ct29I',
   '7x7|Stewie\'s song for Susie': '_U7IaueOy_g',
   '8x12|Down\'s Syndrome Girl': 'qVH8Td4IHyA',
+  '9x2|Republican Town': 'MMqlKk0yuaQ',
   '9x5|MMMBop': 'UGD4nff5INw',
   '9x7|All I Really Want for Christmas': 'g3nu_dn2JCc',
   '9x7|Christmastime Is Killing Us': '_d9lk4TfSFI',
@@ -678,4 +681,4 @@ const SONG_SHOTS = {
   '25x0b|Brian\'s Christmas party singing': 'vaReqSQQvYk',
 };
 // videos whose cover shows something else: the frame (1 to 3) that shows the song
-const SONG_FRAMES = { '0Wjsvpxh7mw': 3, qVH8Td4IHyA: 2 };
+const SONG_FRAMES = { '0Wjsvpxh7mw': 3, qVH8Td4IHyA: 2, MMqlKk0yuaQ: 2, J52rgRaDS_M: 2 };
