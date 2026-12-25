@@ -661,7 +661,7 @@ addEventListener('keydown', e => {
   } else if (view === 'trivia' && store.quiz && store.quiz.i < store.quiz.qs.length && /^[1-4]$/.test(e.key)) answer(+e.key - 1);
 });
 // pointing at a link or pressing it starts on that page's files, and once the front page has settled the rest are put in the browser's cache
-for (const on of ['pointerover', 'pointerdown', 'focusin']) document.addEventListener(on, e => { const a = e.target.closest?.('a[href^="#"]'), page = a && a.hash.slice(1).split('/').slice(0, 2).join('/'); if (page && Object.hasOwn(views, page.split('/')[0]) && page !== 'explore' && !(on === 'pointerover' && e.pointerType !== 'mouse')) need(page).catch(() => {}); }, { passive: true });
+for (const on of ['pointerover', 'pointerdown', 'focusin']) document.addEventListener(on, e => { const a = e.target.closest?.('a[href^="#"]'), page = a && a.getAttribute('href').slice(1).split('/').slice(0, 2).join('/'); if (page && Object.hasOwn(views, page.split('/')[0]) && page !== 'explore' && !(on === 'pointerover' && e.pointerType !== 'mouse')) need(page).catch(() => {}); }, { passive: true });
 if (!navigator.connection?.saveData) { const later = () => setTimeout(() => soon(fgLate.ahead), 1500); document.readyState === 'complete' ? later() : addEventListener('load', later); }
 tune(); route(); if ($('q').value.trim()) setSearch($('q').value); /* typed while the page was still loading */ if (window.fgAccount) fgAccount.onNick = nameIt; window.fgAccount?.start(d => { if (d.fake && fgLate.has('fake')) Object.assign(fakeRec, d.fake); adopt(d.s || {}); }); startEggs({ $, esc, calm, tube, cutHref, epHref, byCode, gags, people, niche, lore, pickSome, cuts, videos: VIDEOS });
 }
