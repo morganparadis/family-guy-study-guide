@@ -107,6 +107,7 @@ body.dx-open .hud,body.dx-open .drive{visibility:hidden}
 .dx-stats li{display:grid;grid-template-columns:92px 1fr;gap:10px;align-items:center;font-weight:600;font-size:15px}
 .dx-stats .pips{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;height:16px}.dx-stats .pips i{border:2px solid var(--k);background:#fff}.dx-stats .pips i.on{background:var(--red)}
 
+.dx-need{display:grid;gap:8px}.dx-need h3{margin:0}.dx-need .dx-bars li.done .bar i{background:#58c93f}
 .dx-mods{grid-column:1/-1;display:grid;gap:10px}.dx-mods h2 small{font:600 15px "Libre Franklin",system-ui,sans-serif}
 .dx-swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px}
 .dx-swatches .btn{justify-content:flex-start;text-align:left;padding:6px 12px;line-height:1.2}
