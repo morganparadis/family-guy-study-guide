@@ -23,7 +23,7 @@
 <link rel="late" data-late="map" href="people-map.css?v=9f5283122a">
 <link rel="late" data-late="town ep who story gags catalog" href="town-map.css?v=eedf168cb0">
 <link rel="stylesheet" href="eggs.css?v=3c33e11fd1">
-<link rel="stylesheet" href="playground.css?v=8a283a3a93">
+<link rel="stylesheet" href="playground.css?v=9831383e81">
 <link rel="late" data-late="play" href="puzzles.css?v=6e476beaca">
 <link rel="late" data-late="ep play/plot" href="stories.css?v=3c9733b577">
 <link rel="late" data-late="play" href="course.css?v=a7dd1d697d">
@@ -152,13 +152,13 @@ A stylesheet for one page works the same way: rel="late" data-late="story" in th
 app.js opens a page only when its files are here (see route), so a page's script can use its files as if they had always been there.
 But code that runs on other pages must not touch them: name that page here too, or check with fgLate.has('story') first.
 Everything here is also fetched ahead of time once the front page is quiet, so opening a page does not wait for the network. -->
-<script type="text/plain" data-late="quiz" src="data/facts.js?v=512d7c6743"></script>
-<script type="text/plain" data-late="quiz" src="data/hard.js?v=24a8a79b27"></script>
-<script type="text/plain" data-late="quiz" src="data/quiz-episodes.js?v=35c0192815"></script>
-<script type="text/plain" data-late="quiz" src="data/quiz-cutaways.js?v=eb90864061"></script>
-<script type="text/plain" data-late="quiz" src="data/quiz-people.js?v=25b54d0b42"></script>
-<script type="text/plain" data-late="quiz" src="data/quiz-lore.js?v=531474a9af"></script>
-<script type="text/plain" data-late="ep refs catalog lore search play/course play/sort" src="data/notes.js?v=b51c4b33d0"></script>
+<script type="text/plain" data-late="quiz" src="data/facts.js?v=148ed5a9c2"></script>
+<script type="text/plain" data-late="quiz" src="data/hard.js?v=797a2f25bd"></script>
+<script type="text/plain" data-late="quiz" src="data/quiz-episodes.js?v=9f865e95a7"></script>
+<script type="text/plain" data-late="quiz" src="data/quiz-cutaways.js?v=b62cea10f0"></script>
+<script type="text/plain" data-late="quiz" src="data/quiz-people.js?v=4dc3941c59"></script>
+<script type="text/plain" data-late="quiz" src="data/quiz-lore.js?v=c52483db22"></script>
+<script type="text/plain" data-late="ep refs catalog lore search play/course play/sort" src="data/notes.js?v=f9a4734a8d"></script>
 <script type="text/plain" data-late="map search" src="data/ties.js?v=c1ffef4e47"></script>
 <script type="text/plain" data-late="quiz town ep who story gags search" src="data/places.js?v=199b993ebb"></script>
 <script type="text/plain" data-late="town ep who story gags search play/sort" src="data/spots.js?v=4a51837669"></script>
@@ -229,8 +229,8 @@ if (document.getElementById('v-explore').hidden) fgLate.fetch(location.hash.slic
 <script src="eggs.js?v=98f87df37c"></script>
 <script src="scores.js?v=2e534f5745"></script>
 <script src="account.js?v=d5f0086fd9"></script>
-<script src="playground.js?v=27394d6fdc"></script>
-<script src="app.js?v=94654c3c81"></script>
+<script src="playground.js?v=3bf342c8ac"></script>
+<script src="app.js?v=7a9b2e69e6"></script>
 <script src="corrections.js?v=59ebacc097"></script>
 <script src="analytics.js?v=5971e1540c"></script>
 </body>
