@@ -352,7 +352,8 @@ const startPlay = h => {
       at.onclick = e => { const b = e.target.closest('[data-level]'); if (b) h.startQuiz(b.dataset.level); };
     };
     if (!at.onclick) paint([], 2, true); if (!fgScores.on) return;
-    const look = async week => (await Promise.all([2, 3, 4, 5].map(async l => [l, await fgScores.top('trivia-' + l, week)]))).filter(x => x[1]?.length).sort((a, b) => b[1].length - a[1].length)[0];
+    const ask = async (l, week, left = 2) => { try { return [l, await fgScores.top('trivia-' + l, week)]; } catch { if (!left) return [l, null]; await new Promise(r => setTimeout(r, 1500)); return ask(l, week, left - 1); } }; // one list that fails must not hide the others
+    const look = async week => (await Promise.all([2, 3, 4, 5].map(l => ask(l, week)))).filter(x => x[1]?.length).sort((a, b) => b[1].length - a[1].length)[0];
     try { let hit = await look(true), week = true; if (!hit) { hit = await look(false); week = false; } if (hit) paint(hit[1], hit[0], week); } catch { /* the bar keeps its open spots */ }
   };
   const band = () => { const open = shuffle(riders.length ? riders : Object.keys(MAIN_WHO).map(s => person.get(s))).slice(0, 4), d = F.daily.day === day(); setTimeout(fillPlates); return `<div class="band owned"><h2>Who knows them best?</h2>${lostBox()}<ul class="stalls">${open.map(p => `<li><a href="#play/who/${p.slug}">${faceOf(p.slug)}<strong>${esc(p.name)}</strong><span data-plate="${p.slug}">${plate(p.slug)}</span></a></li>`).join('')}</ul><div class="row"><a class="btn go" href="#play/${d ? 'sprint' : 'daily'}">${d ? 'Play Sixty Seconds' : 'Play today\'s five questions'}</a><a class="btn" href="#play">Everything to play</a></div></div>`; };
