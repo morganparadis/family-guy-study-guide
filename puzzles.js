@@ -11,6 +11,12 @@ const startPuzzles = h => {
   const todays = () => dayNo() % all.length, open = () => all.map((_, i) => i).filter(i => i < dayNo() && i !== todays());
   const byName = new Map(people.flatMap(p => [[p.full, p.slug], [p.name, p.slug]]).concat([['Quagmire', 'quagmire']])), starts = n => { const l = people.filter(p => p.name.startsWith(n + ' ')); return l.length === 1 ? l[0].slug : ''; };
   const mug = c => c.pic === '-' || c.full ? '' : faceOf(c.pic || byName.get(c.name) || starts(c.name));
+  // a long word gets one place where it may break, so its letters can stay big on a small card
+  const parts = w => {
+    if (w.length < 10 || w.includes('_')) return [w]; let cut = 0; const far = n => Math.abs(n - w.length / 2);
+    for (const m of w.matchAll(/(?<=[aeiouy][a-z]*)(?:[cspt]h|[b-df-hj-np-tv-xz])(?=[aeiouy])/gi)) if (m.index > 2 && w.length - m.index > 3 && (!cut || far(m.index) < far(cut))) cut = m.index;
+    return cut ? [w.slice(0, cut), w.slice(cut)] : [w];
+  }, soft = s => s.split(/([\s-])/).map(w => parts(w).join('\u00AD')).join(''), widest = s => Math.max(6, ...s.split(/[\s-]/).flatMap(w => parts(w).map((x, i, l) => x.length + (l.length > 1 && !i ? .5 : 0))));
   const isDone = z => !!z && (z.won || z.tries.length - z.tries.filter(t => right(z.n, t)).length >= TRIES);
   const cardsOf = n => all[n].flatMap(g => g.cards), right = (n, t) => new Set(t.map(i => cardsOf(n)[i].g)).size === 1;
   const misses = z => z.tries.filter(t => !right(z.n, t)).length;
@@ -29,7 +35,7 @@ const startPuzzles = h => {
     const paint = () => {
       const got = solved(), left = TRIES - misses(z);
       at('[data-got]').innerHTML = got.map(row).join(''); at('[data-got]').hidden = !got.length;
-      at('[data-cards]').innerHTML = order.filter(i => !got.includes(cards[i].g)).map(i => { const c = cards[i]; return `<button data-card="${i}" aria-pressed="${picked.includes(i)}" style="--n:${Math.max(6, ...c.name.split(/[\s-]/).map(w => w.length))}">${mug(c)}<span>${esc(c.name).replace('___', '<u aria-label="blank">&nbsp;&nbsp;&nbsp;&nbsp;</u>')}</span></button>`; }).join('');
+      at('[data-cards]').innerHTML = order.filter(i => !got.includes(cards[i].g)).map(i => { const c = cards[i]; return `<button data-card="${i}" aria-pressed="${picked.includes(i)}" style="--n:${widest(c.name)}">${mug(c)}<span>${esc(soft(c.name)).replace('___', '<u aria-label="blank">&nbsp;&nbsp;&nbsp;&nbsp;</u>')}</span></button>`; }).join('');
       at('[data-left]').innerHTML = `Mistakes left: <b>${left}</b> <span aria-hidden="true">${'<i></i>'.repeat(left)}</span>`; buttons();
     };
     const buttons = () => { at('[data-check]').setAttribute('aria-disabled', picked.length !== 4); at('[data-clear]').setAttribute('aria-disabled', !picked.length); };
@@ -120,6 +126,7 @@ const startPuzzles = h => {
         if (!e.target.closest('[data-check]') || done) return; done = true;
         const mine = rows().map(x => l[+x.dataset.i]), good = mine.filter((x, i) => x === want[i]).length, ok = good === N; run = ok ? run + 1 : 0; F.best[o.key] = Math.max(F.best[o.key] || 0, run); F[o.key + 'Day'] = day(); save(); if (ok) { win(4 + Math.min(4, run - 1)); if (run % 5 === 0) party(); }
         list.classList.add('told'); list.innerHTML = want.map((x, i) => { const p = mine.indexOf(x); return `<li class="${p === i ? 'yes' : 'no'}">${pic(x)}<div><p>${esc(x.text)}</p><p class="meta"><b>${p === i ? 'Right spot' : `You had this at number ${p + 1}`}</b> ${note(x)}</p></div></li>`; }).join('');
+        list.before(el().querySelector('[data-say]'), el().querySelector('[data-foot]')); if (el().getBoundingClientRect().top < 0) el().scrollIntoView({ block: 'start' }); // the answer reads from the top
         say(ok ? `Right. That is ${run} in a row.` : `Not quite. ${good ? `${good} of ${N} ${good === 1 ? 'was' : 'were'} in the right spot.` : 'None were in the right spot.'} Here is the real order.`);
         el().querySelector('[data-foot]').innerHTML = `<button class="btn go" data-more>${o.more[ok ? 0 : 1]}</button>${after}${back}`; el().querySelector('[data-more]').focus({ preventScroll: true });
       };

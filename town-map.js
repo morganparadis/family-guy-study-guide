@@ -154,7 +154,7 @@ const drawTown = (() => {
   const look = c => {
     if (!pane?.clientWidth) return; // left the map while it was still moving
     const { a, max, min } = limits(), w = Math.max(min, Math.min(max, c.w)), h = w / a, mx = Math.min(300, w * .12), my = mx / a, x = Math.max(-mx, Math.min(city.W - w + mx, c.cx - w / 2)), y = Math.max(-my, Math.min(city.H - h + my, c.cy - h / 2)); // a little room past the edge, so even the whole town can be pulled around
-    cam = { cx: x + w / 2, cy: y + h / 2, w }; const k = pane.clientWidth / w, s = (pane.clientWidth < 700 ? 13 : 15) / 21 / k;
+    cam = { cx: x + w / 2, cy: y + h / 2, w }; const k = pane.clientWidth / w, s = (pane.clientWidth < 700 ? 16 : 15) / 21 / k;
     svg.setAttribute('viewBox', `${x} ${y} ${w} ${h}`); svg.style.setProperty('--s', s); svg.style.setProperty('--px', 1 / k); pane.classList.toggle('close', k > .85);
     const kept = []; for (const slug of FIRST) { // hide signs that would sit on top of a more important one
       const [px, py] = SPOT[slug], W2 = signs.get(slug) * s / 2 + 3 / k, q = [px - W2, py + 4 * s, px + W2, py + 42 * s], hit = slug !== 'griffin' && (kept.some(o => q[0] < o[2] && q[2] > o[0] && q[1] < o[3] && q[3] > o[1]) || FIRST.some(o => { const [x, y] = SPOT[o], z = size(o); return o !== slug && q[0] < x + 72 * z && q[2] > x - 72 * z && q[1] < y - 4 && q[3] > y - 120 * z; }));

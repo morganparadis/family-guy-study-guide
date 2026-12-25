@@ -60,7 +60,8 @@ const startEggs = ({ $, esc, calm, tube, cutHref, epHref, byCode, gags, people, 
     say.innerHTML = `<p class="code">${first ? `Secret ${n} of ${ids.length}` : 'Secret'}</p><h2>${esc(e.name)}</h2><p>${esc(r.text)}</p>${r.film ? tube(r.film) : ''}<div class="row">${r.href ? `<a class="btn" href="${r.href}">${esc(r.link)}</a>` : ''}<button class="lk" data-egg="hush">Close</button></div>${first && n === ids.length ? '<p><b>That is all of them. Go outside.</b></p>' : ''}`;
     say.hidden = false;
   };
-  const hush = () => { say.hidden = true; say.innerHTML = ''; page.classList.remove('egg-night'); }; // closing the card also turns the lights back on
+  let from = null; say.addEventListener('focusin', e => { if (!say.contains(e.relatedTarget)) from = e.relatedTarget; });
+  const hush = () => { if (say.contains(document.activeElement)) (from?.offsetParent ? from : $('main')).focus({ preventScroll: true }); from = null; say.hidden = true; say.innerHTML = ''; page.classList.remove('egg-night'); }; // closing the card also turns the lights back on
   say.addEventListener('click', e => { if (e.target.closest('a,[data-egg="hush"]')) setTimeout(hush); });
   list.addEventListener('click', e => { const b = e.target.closest('[data-egg]'); if (b?.dataset.egg === 'shut' || e.target === list) list.close(); else if (b) { found.clear(); page.classList.remove('egg-night'); try { localStorage.removeItem(EGG_KEY); } catch { /* nothing saved */ } count(); show(); } });
   $('eggs').addEventListener('click', show); count();

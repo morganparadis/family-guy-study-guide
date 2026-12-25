@@ -5,7 +5,7 @@
 .five b{display:grid;place-items:center;width:40px;height:40px;border:3px solid var(--k);border-radius:50%;background:var(--sun);font:400 20px/1 "Lilita One","Arial Black",sans-serif}
 .five li.shut{background:none;border-style:dashed;color:inherit;font-weight:400}.five li.shut b{background:#fff}
 .worth{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:800}
-.guess{display:grid;gap:10px}.guess label{font-weight:800}.guess .hold{position:relative}.guess input{width:100%;box-sizing:border-box}
+.guess{display:grid;gap:10px}.guess label{font-weight:800}.guess .hold{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.guess input{width:100%;box-sizing:border-box}
 .guess ul{position:absolute;z-index:5;left:0;right:0;top:100%;margin:0;padding:0;list-style:none;border:3px solid var(--k);border-top:0;background:#fff;color:#111;max-height:270px;overflow:auto}
 .guess li{padding:12px 14px;min-height:44px;box-sizing:border-box;cursor:pointer;overflow-wrap:anywhere}.guess li[aria-selected=true],.guess li:hover{background:var(--sun)}
 .tries{font-weight:600}.tries s{margin-right:10px}
