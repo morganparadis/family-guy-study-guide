@@ -155,7 +155,7 @@ files.set('cutaways/index.html', shell({ up: '../', path: 'cutaways/', title: `E
 // ---- characters ----
 const sceneFor = p => { const x = [p.first, ...p.facts.flatMap(f => f.eps)].find(x => x && pics.scene(x)) || eps[0]; return { ...pics.scene(x), tag: 'From ' + x.title }; };
 const face = p => { const [id, kind = 'medium_portrait', x = 50, y = 12, z = 1] = PIC[p.slug] || [], g = FACE[p.slug], c = g && (typeof g[1] === 'string' ? [0, g[1]] : D.CLIPS.filter(q => q[0] === p.slug)[g[1]]);
-  if (id) { const src = `https://static.tvmaze.com/uploads/images/${kind}/${Math.floor(id / 2500)}/${id}.jpg`; return { src, html: `<span class="face" style="--x:${x}%;--y:${y}%;--z:${z}"><img src="${src}" alt="${esc(p.name)}" loading="lazy"></span>` }; }
+  if (id) { const src = kind === 'yt' ? `https://i.ytimg.com/vi/${id}.jpg` : `https://static.tvmaze.com/uploads/images/${kind}/${Math.floor(id / 2500)}/${id}.jpg`; return { src, html: `<span class="face" style="--x:${x}%;--y:${y}%;--z:${z}"><img src="${src}" alt="${esc(p.name)}" loading="lazy"></span>` }; }
   return c ? { src: `https://media.giphy.com/media/${c[1]}/480w_s.jpg`, html: `<span class="face" style="--x:${g[2]}%${g[4] ? `;--y:${g[3]}%;--z:${g[4]}` : ''}"><img src="https://media.giphy.com/media/${c[1]}/480w_s.jpg" alt="${esc(p.name)}" loading="lazy"></span>` } : null; };
 const spread = (l, n) => l.length <= n ? l : Array.from({ length: n }, (_, i) => l[Math.floor(i * l.length / n)]);
 for (const p of people) {

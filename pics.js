@@ -4,7 +4,7 @@
 const makePics = ({ clips, videos = [], stills, refPics, people, FACE, PIC }) => {
   const bySlug = new Map(), byEp = new Map(), push = (m, k, v) => m.has(k) ? m.get(k).push(v) : m.set(k, [v]);
   for (const c of clips) { push(bySlug, c[0], c); if (c[3]) push(byEp, c[3], c); }
-  const tv = (id, kind) => `https://static.tvmaze.com/uploads/images/${kind}/${Math.floor(id / 2500)}/${id}.jpg`;
+  const tv = (id, kind) => kind === 'yt' ? `https://i.ytimg.com/vi/${id}.jpg` : `https://static.tvmaze.com/uploads/images/${kind}/${Math.floor(id / 2500)}/${id}.jpg`;
   const ofClip = (c, tag = '', exact = false) => ({ src: `https://media.giphy.com/media/${c[1]}/480w_s.jpg`, alt: c[2], tag, clip: c, exact });
   const key = e => e.key || e.s + 'x' + e.n;
   const scene = (e, size = 'medium_landscape') => { const id = e && stills[key(e)]; return id ? { src: tv(id, size), alt: `Scene from ${e.title}`, tag: 'From this episode' } : null; };
