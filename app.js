@@ -33,8 +33,9 @@ const day = d => new Date(d + 'T12:00').toLocaleDateString('en-US', { month: 'sh
 
 // ---- saved progress (this browser, and account.js for people who sign in) ----
 const KEY = 'fg-study-v1';
-const store = Object.assign({ box: {}, best: {}, deck: 'all', level: '2', len: '10', range: '', card: null, quiz: null }, (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } })());
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch {} window.fgAccount?.touch(); };
+const store = mend({ box: {}, best: {}, deck: 'all', level: '2', len: '10', range: '', card: null, quiz: null }, (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } })());
+if (!Array.isArray(store.quiz?.qs) || !Array.isArray(store.quiz.miss)) store.quiz = null; if (store.board && !Array.isArray(store.board)) delete store.board; for (const k of ['asked', 'caught', 'seen']) if (typeof store[k] !== 'object') delete store[k]; // damaged parts start over
+let unsaved = 0; const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch { unsaved ||= setTimeout(() => PLAY.warn('This browser is not letting the site save. What you win now lasts only until you close this page.'), 3000); } window.fgAccount?.touch(); };
 
 // ---- flashcards: five boxes, missed cards go back to box 0 ----
 const deckOf = { all: () => [...cards.values()], refs: () => [...cards.values()].filter(c => c.id[0] === 'r'), facts: () => [...cards.values()].filter(c => c.id[0] === 'f'), cast: () => [...cards.values()].filter(c => c.id[0] === 'c') };
@@ -80,19 +81,27 @@ const RANGES = { '': [1, 99], '1-5': [1, 5], '6-10': [6, 10], '11-24': [11, 99] 
 const factQ = x => ({ q: x.q, a: x.a, opts: shuffle([x.a, ...x.wrong]), extra: x.extra, notes: x.notes, k: keyOf(x) });
 // what the wrong answer somebody picked really is: our own note if there is one, or what our files say about it
 const pickNote = (q, pick) => { if (!pick || pick === q.a) return ''; const own = Object.entries(q.notes || {}).find(x => norm(x[0]) === norm(pick))?.[1]; if (own) return `<b>Why not ${esc(pick)}?</b> ${esc(own)}`; const is = whatIs(pick, q.a); return is && `<b>You picked ${esc(pick)}:</b> ${esc(is)}`; };
-const castQ = x => { const others = shuffle(uniq(cast.filter(o => !o.roles.some(r => x.roles.includes(r))).map(o => o.roles[0]))).slice(0, 3); return { img: x.img, alt: x.name, q: `Who does ${x.name} play?`, a: x.roles[0], opts: shuffle([x.roles[0], ...others]), extra: x.roles.length > 1 ? `Also: ${x.roles.slice(1).join(', ')}. ${x.note}` : x.note }; };
+// what each question the site puts together says, without its choices, so a dare (dare.js) can find it again
+const asks = {
+  cast: x => ({ img: x.img, alt: x.name, q: `Who does ${x.name} play?`, a: x.roles[0], extra: x.roles.length > 1 ? `Also: ${x.roles.slice(1).join(', ')}. ${x.note}` : x.note }),
+  target: r => ({ q: `In "${r.ep.title}": ${r.clue} What is this a reference to?`, a: r.target, extra: `Season ${r.s}, episode ${r.ep.e}.` }),
+  gag: ({ g, x }) => ({ q: `${g.name}: ${x.note}. Which episode is it?`, a: x.ep.title, extra: `${x.ep.code}.` }),
+  cut: c => ({ q: `Which episode has this cutaway? ${c.text}`, a: c.ep.title, extra: `${c.title}. ${c.ep.code}.` }),
+  writer: ep => ({ q: `Who wrote "${ep.title}"?`, a: ep.writer, extra: `${ep.code}, first aired ${day(ep.date)}.` })
+};
+const castQ = x => { const others = shuffle(uniq(cast.filter(o => !o.roles.some(r => x.roles.includes(r))).map(o => o.roles[0]))).slice(0, 3); return { ...asks.cast(x), opts: shuffle([x.roles[0], ...others]) }; };
 const makers = {
-  target: r => ({ q: `In "${r.ep.title}": ${r.clue} What is this a reference to?`, a: r.target, opts: shuffle([r.target, ...shuffle(uniq(refs.filter(o => o.type === r.type && !related(o.target, r.target)).map(o => o.target))).slice(0, 3)]), extra: `Season ${r.s}, episode ${r.ep.e}.` }),
+  target: r => ({ ...asks.target(r), opts: shuffle([r.target, ...shuffle(uniq(refs.filter(o => o.type === r.type && !related(o.target, r.target)).map(o => o.target))).slice(0, 3)]) }),
 };
 // ---- the two hardest levels ----
 const near = (list, ep) => [...shuffle(list.filter(t => t.s === ep.s)), ...shuffle(list.filter(t => t.s !== ep.s && Math.abs(t.s - ep.s) < 3)), ...shuffle(list)];
 const aired = eps.filter(e => e.e);
 const hardMakers = {
   // wrong answers are other episodes with the same gag
-  gag: ({ g, x }) => ({ q: `${g.name}: ${x.note}. Which episode is it?`, a: x.ep.title, opts: shuffle([x.ep.title, ...shuffle(g.at.filter(o => o !== x)).slice(0, 3).map(o => o.ep.title)]), extra: `${x.ep.code}.` }),
+  gag: ({ g, x }) => ({ ...asks.gag({ g, x }), opts: shuffle([x.ep.title, ...shuffle(g.at.filter(o => o !== x)).slice(0, 3).map(o => o.ep.title)]) }),
   // only cutaways with enough detail to point at one episode
-  cut: c => ({ q: `Which episode has this cutaway? ${c.text}`, a: c.ep.title, opts: shuffle([c.ep.title, ...uniq(near(aired.filter(e => e !== c.ep), c.ep).map(e => e.title)).slice(0, 3)]), extra: `${c.title}. ${c.ep.code}.` }),
-  writer: ep => ({ q: `Who wrote "${ep.title}"?`, a: ep.writer, opts: shuffle([ep.writer, ...uniq(near(aired.filter(e => e.writer && !shares(e.writer, ep.writer)), ep).map(e => e.writer)).slice(0, 3)]), extra: `${ep.code}, first aired ${day(ep.date)}.` })
+  cut: c => ({ ...asks.cut(c), opts: shuffle([c.ep.title, ...uniq(near(aired.filter(e => e !== c.ep), c.ep).map(e => e.title)).slice(0, 3)]) }),
+  writer: ep => ({ ...asks.writer(ep), opts: shuffle([ep.writer, ...uniq(near(aired.filter(e => e.writer && !shares(e.writer, ep.writer)), ep).map(e => e.writer)).slice(0, 3)]) })
 };
 const names = w => w.split(/,|&| and /).map(s => s.trim()).filter(Boolean);
 const shares = (a, b) => names(a).some(n => names(b).includes(n));
@@ -165,11 +174,17 @@ const drawBoard = mark => {
 };
 const SITE = 'https://familyguystudyguide.com/';
 const brag = z => `I got ${z.right} out of ${z.qs.length} on ${LEVELS[z.key.split('/')[0]]} level Family Guy trivia. Beat that.`;
-const shareRow = (z, text = brag(z), url = SITE, head = 'Share your score') => { const t = encodeURIComponent(text), u = encodeURIComponent(url); return `<div class="share"><h3>${head}</h3><div class="row">${navigator.share ? '<button class="btn go" id="share">Share</button>' : ''}<button class="btn" id="copy">Copy</button><a class="btn" target="_blank" rel="noopener" href="https://x.com/intent/post?text=${t}&url=${u}">X</a><a class="btn" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${u}">Facebook</a><a class="btn" target="_blank" rel="noopener" href="https://www.reddit.com/submit?title=${t}&url=${u}">Reddit</a></div><p id="shared" role="status"></p></div>`; };
+const shareRow = (z, text = brag(z), url = SITE + '#trivia', head = 'Share your score') => { const t = encodeURIComponent(text), u = encodeURIComponent(url); return `<div class="share"><h3>${head}</h3><div class="row">${navigator.share ? '<button class="btn go" id="share">Share</button>' : ''}<button class="btn" id="copy">Copy</button><a class="btn" target="_blank" rel="noopener" href="https://x.com/intent/post?text=${t}&url=${u}">X</a><a class="btn" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${u}">Facebook</a><a class="btn" target="_blank" rel="noopener" href="https://www.reddit.com/submit?title=${t}&url=${u}">Reddit</a></div><p id="shared" role="status"></p></div>`; };
 const setKey = (len = store.len) => [store.level, len, store.range, ...(store.answers === 'type' && store.level !== '5' ? ['type'] : []), ...(store.only ? ['left'] : [])].join('/');
 // A quiz with fewer questions than asked for is scored, and kept, by the number it really has.
 let allDone = false; // nothing is left to ask at these settings
-const start = () => { const qs = remember(build()); allDone = !qs.length; store.quiz = allDone ? null : { qs, i: 0, pick: null, right: 0, miss: [], key: setKey(qs.length) }; save(); drawTrivia(); if (allDone) $('all-done').focus({ preventScroll: true }); };
+// ---- dares: a link with the same questions for a friend (dare.js, which is here on every #trivia page) ----
+let facing = null, dareKit; // the dare somebody opened and has not started yet
+const dares = () => dareKit ||= startDares({ esc, plural, store, save, LEVELS, RANGES, RANGE, remember, site: SITE, nick: () => fgScores.nick() || store.nick || '', draw: () => { facing = null; drawTrivia(); }, inRange: (x, range) => { const [lo, hi] = RANGES[range]; return !range || x.seasons.some(s => s >= lo && s <= hi); },
+  deck: () => { const titles = eps.map(e => e.title), wrote = aired.filter(e => e.writer); return { facts, factQ, typed, openEnded, keyOf, made: [[refs, asks.target, refs.map(r => r.target)], [cast, asks.cast, cast.map(x => x.roles[0])], [gags.flatMap(g => g.at.map(x => ({ g, x }))), asks.gag, titles], [cuts, asks.cut, titles], [wrote, asks.writer, wrote.map(e => e.writer)]] }; } });
+// the time a question took, at most five minutes, and which ones were right
+const clockIn = (z, ok) => { if (z.at) z.secs = (z.secs || 0) + Math.min(300, Math.max(0, (Date.now() - z.at) / 1000)); if (ok) (z.good ||= []).push(z.i); };
+const start = () => { facing = null; const qs = remember(build()); allDone = !qs.length; store.quiz = allDone ? null : { qs, i: 0, pick: null, right: 0, miss: [], secs: 0, at: Date.now(), key: setKey(qs.length) }; save(); drawTrivia(); if (allDone) $('all-done').focus({ preventScroll: true }); };
 // ---- a quiz on one episode, made from its cutaways and references ----
 const says = (text, name) => norm(name).split(/[^a-z0-9]+/).some(w => w.length > 2 && !['the', 'and', 'for', 'with', 'from'].includes(w) && norm(text).includes(w));
 const epQuiz = ep => {
@@ -197,6 +212,7 @@ const doneBox = () => {
 };
 const drawTrivia = () => {
   const z = store.quiz, el = $('trivia');
+  if (facing) { el.innerHTML = dares().intro(facing); return; }
   if (!z) {
     const best = store.best[setKey()], done = allDone && store.only === 'left' ? doneBox() : '';
     el.innerHTML = `<h2>Trivia</h2>${done}<div class="opts">
@@ -205,9 +221,9 @@ const drawTrivia = () => {
     ${store.level === '5' ? '' : `<label>Answers<select id="t-ans">${Object.entries(ANSWERS).map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></label>`}
     <label>Seasons<select id="t-range"><option value="">All seasons and show facts</option><option value="1-5">Seasons 1 to 5</option><option value="6-10">Seasons 6 to 10</option><option value="11-24">Season 11 and later</option></select></label>
     <label>Ask me<select id="t-only"><option value="">Any question</option><option value="left">Only ones I have not gotten right</option></select></label></div>
+    <div class="row"><button class="btn go" id="start">Start quiz</button></div>
     ${ABOUT[store.level] ? `<p>${ABOUT[store.level]}</p>` : ''}${store.level === '5' || store.answers === 'pick' ? '' : `<p>${store.answers === 'type' ? 'No choices to lean on: you type every answer. Small spelling mistakes are fine.' : 'Some questions come with four choices, and some make you type the answer. Stuck on a typed one? Ask for the choices.'}</p>`}
-    <p>${best == null ? 'No score yet at these settings.' : `Your best at these settings: ${best} out of ${store.len}.`}</p>
-    <div class="row"><button class="btn go" id="start">Start quiz</button></div>${PLAY.tallyBox()}${drawBoard()}`;
+    <p>${best == null ? 'No score yet at these settings.' : `Your best at these settings: ${best} out of ${store.len}.`}</p>${PLAY.tallyBox()}${drawBoard()}`;
     $('t-level').value = store.level; $('t-len').value = store.len; $('t-range').value = store.range; $('t-only').value = store.only || ''; if ($('t-ans')) $('t-ans').value = store.answers; return;
   }
   if (z.i >= z.qs.length && z.ep) {
@@ -215,27 +231,28 @@ const drawTrivia = () => {
     el.innerHTML = `<h2>You got ${z.right} out of ${z.qs.length} on "${esc(ep.title)}"</h2>${z.miss.length ? `<div class="card"><h3 style="margin:0">Worth another look</h3><ul class="miss">${z.miss.map(m => `<li>${esc(m.q)}<br><b>${esc(m.a)}</b></li>`).join('')}</ul></div>` : '<p>You know this one cold.</p>'}
     <div class="row"><button class="btn go" data-epquiz="${z.ep}">Try it again</button><a class="btn" href="${epHref(ep)}">Back to the episode</a><button class="btn" id="setup">Main trivia</button></div>`; return;
   }
+  if (z.i >= z.qs.length && z.dare) { el.innerHTML = dares().ending(z); return; }
   if (z.i >= z.qs.length) {
     el.innerHTML = `<h2>You got ${z.right} out of ${z.qs.length}</h2><p>${z.record ? 'That is your best score at these settings.' : `Your best at these settings is ${store.best[z.key]}.`}</p>${canPost(z) ? '<div id="post"></div>' : ''}
     ${z.miss.length ? `<div class="card"><h3 style="margin:0">Worth another look</h3><ul class="miss">${z.miss.map(m => `<li>${esc(m.q)}<br><b>${esc(m.a)}</b></li>`).join('')}</ul></div>` : ''}
-    <div class="row"><button class="btn go" id="start">Play again</button><button class="btn" id="setup">Change settings</button></div>${PLAY.tallyBox()}${shareRow(z)}<form class="type" id="sign"${canPost(z) || z.posted ? ' hidden' : ''}><label for="nick">Name for the leaderboard</label><div class="field"><input id="nick" type="text" maxlength="20" autocomplete="off" value="${esc(store.nick || '')}"><button class="btn go">Save</button></div></form>${drawBoard(store.board.find(x => x.id === z.id))}`;
+    <div class="row"><button class="btn go" id="start">Play again</button><button class="btn" id="setup">Change settings</button></div>${dares().offer(z)}${shareRow(z)}<form class="type" id="sign"${canPost(z) || z.posted ? ' hidden' : ''}><label for="nick">Name for the leaderboard</label><div class="field"><input id="nick" type="text" maxlength="20" autocomplete="off" value="${esc(store.nick || '')}"><button class="btn go">Save</button></div></form>${drawBoard(store.board.find(x => x.id === z.id))}${PLAY.tallyBox()}`;
     if (canPost(z)) { const [level, , seasons] = z.key.split('/'); fgScores.sign($('post'), { board: 'trivia-' + level, score: z.right - (z.waved || 0), total: z.qs.length, seasons }, { name: store.nick, onName: nameIt, onDone: () => { z.posted = true; store.boardSpan = 'week'; save(); if (store.quiz === z && view === 'trivia') drawTrivia(); } }); }
     return;
   }
   const q = z.qs[z.i], done = z.pick !== null;
-  el.innerHTML = `<div class="row" style="justify-content:space-between"><b>${z.ep ? esc(byCode(z.ep).title) + ': question' : 'Question'} ${z.i + 1} of ${z.qs.length}</b><b>${z.right} right</b></div><div class="bar"><i style="width:${(z.i + done) / z.qs.length * 100}%"></i></div>
+  el.innerHTML = `<div class="row" style="justify-content:space-between"><b>${z.ep ? esc(byCode(z.ep).title) + ': question' : 'Question'} ${z.i + 1} of ${z.qs.length}</b><b>${z.right} right${z.dare ? `, ${+z.dare.right} to beat` : ''}</b></div><div class="bar"><i style="width:${(z.i + done) / z.qs.length * 100}%"></i></div>
   <div class="card">${q.img ? `<img src="${q.img}" alt="${esc(q.alt)}">` : ''}<p class="q">${esc(q.q)}</p>${q.typed ? (done ? `<p class="typed ${z.pick.ok ? 'yes' : 'no'}">${z.pick.text ? `You typed: ${esc(z.pick.text)}` : 'You skipped this one.'}</p>${z.pick.ok ? '' : `<p class="a">${esc(q.a)}</p>`}` : `<form id="type" class="type"><label for="t-guess">Your answer</label><input id="t-guess" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="row"><button class="btn go">Check answer</button><button class="btn" type="button" id="skip">I don't know</button>${q.swap && q.wrong.length === 3 ? '<button class="btn" type="button" id="choices">Show me four choices</button>' : ''}</div></form>`) : `<div class="ans">${q.opts.map((o, i) => `<button data-i="${i}" ${done ? 'disabled' : ''} class="${done ? (o === q.a ? 'yes' : i === z.pick ? 'no' : '') : ''}">${esc(o)}${done && o === q.a ? ' (correct)' : done && i === z.pick ? ' (your answer)' : ''}</button>`).join('')}</div>`}${done ? `<div role="status"><p><b>${isRight(q, z.pick) ? 'Right.' : 'Not quite.'}</b> ${!isRight(q, z.pick) || q.typed ? `The answer is ${esc(q.a.replace(/[.]$/, ''))}. ` : ''}${esc(q.extra || (is => is && is[0].toUpperCase() + is.slice(1))(whatIs(q.a, q.a)))}</p>${isRight(q, z.pick) ? '' : (n => n && `<p class="whynot">${n}</p>`)(pickNote(q, q.typed ? z.pick.text : q.opts[z.pick]))}</div>` : ''}</div>
   <div class="row">${done ? `<button class="btn go" id="next">${z.i + 1 < z.qs.length ? 'Next question' : 'See results'}</button>${q.typed && !z.pick.ok && z.pick.text ? '<button class="btn" id="countit">Count it as right</button>' : ''}` : ''}<button class="lk" id="setup">Quit quiz</button></div>`;
 };
-const answer = i => { const z = store.quiz, q = z.qs[z.i]; if (z.pick !== null || !q.opts?.[i]) return; z.pick = i; PLAY.mark(q.q, q.opts[i] === q.a); if (q.opts[i] === q.a) z.right++; else z.miss.push({ q: q.q, a: q.a }); save(); drawTrivia(); $('next').focus({ preventScroll: true }); };
-const guess = text => { const z = store.quiz, q = z.qs[z.i]; if (z.pick !== null) return; z.pick = { text, ok: matches(q, text) }; PLAY.mark(q.q, z.pick.ok); if (z.pick.ok) z.right++; else z.miss.push({ q: q.q, a: q.a }); save(); drawTrivia(); $('next').focus({ preventScroll: true }); };
+const answer = i => { const z = store.quiz, q = z.qs[z.i]; if (z.pick !== null || !q.opts?.[i]) return; z.pick = i; clockIn(z, q.opts[i] === q.a); PLAY.mark(q.q, q.opts[i] === q.a); if (q.opts[i] === q.a) z.right++; else z.miss.push({ q: q.q, a: q.a }); save(); drawTrivia(); $('next').focus({ preventScroll: true }); };
+const guess = text => { const z = store.quiz, q = z.qs[z.i]; if (z.pick !== null) return; z.pick = { text, ok: matches(q, text) }; clockIn(z, z.pick.ok); PLAY.mark(q.q, z.pick.ok); if (z.pick.ok) z.right++; else z.miss.push({ q: q.q, a: q.a }); save(); drawTrivia(); $('next').focus({ preventScroll: true }); };
 const countIt = () => { const z = store.quiz; z.pick.ok = true; PLAY.mark(z.qs[z.i].q, true); z.right++; z.waved = (z.waved || 0) + 1; z.miss.pop(); save(); drawTrivia(); $('next').focus({ preventScroll: true }); };
-const advance = () => { const z = store.quiz; z.i++; z.pick = null; if (z.i >= z.qs.length) setTimeout(() => PLAY.win(z.right - (z.waved || 0), 'for that quiz')); if (z.i >= z.qs.length && !z.ep) { const b = store.best[z.key]; z.record = b == null || z.right > b; if (z.record) store.best[z.key] = z.right; const [level, , range, how] = z.key.split('/'); z.id = Date.now(); store.boardLevel = level; store.board.push({ id: z.id, name: store.nick || '', right: z.right, of: z.qs.length, level, range, how, day: new Date().toLocaleDateString('en-US') }); store.board = ['1', ...Object.keys(LEVELS)].flatMap(l => ranked(l)); } save(); drawTrivia(); $('v-trivia').scrollIntoView(); $('t-guess')?.focus({ preventScroll: true }); };
+const advance = () => { const z = store.quiz; z.i++; z.pick = null; if (z.at) z.at = Date.now(); if (z.i >= z.qs.length) { const n = z.dare ? dares().pay(z) : z.right - (z.waved || 0); setTimeout(() => PLAY.win(n, 'for that quiz')); } if (z.i >= z.qs.length && !z.ep && !z.dare) { const b = store.best[z.key]; z.record = b == null || z.right > b; if (z.record) store.best[z.key] = z.right; const [level, , range, how] = z.key.split('/'); z.id = Date.now(); store.boardLevel = level; store.board.push({ id: z.id, name: store.nick || '', right: z.right, of: z.qs.length, level, range, how, day: new Date().toLocaleDateString('en-US') }); store.board = ['1', ...Object.keys(LEVELS)].flatMap(l => ranked(l)); } save(); drawTrivia(); $('v-trivia').scrollIntoView(); ($('t-guess') || $('dare-end'))?.focus({ preventScroll: true }); };
 $('trivia').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.span) { store.boardSpan = b.dataset.span; save(); drawTrivia(); document.querySelector(`[data-span="${b.dataset.span}"]`)?.focus({ preventScroll: true }); } else if (b.dataset.board) { store.boardLevel = b.dataset.board; save(); drawTrivia(); document.querySelector(`[data-board="${b.dataset.board}"]`)?.focus({ preventScroll: true }); } else if (b.id === 'share') navigator.share({ text: brag(store.quiz), url: SITE }).catch(() => {}); else if (b.id === 'copy') navigator.clipboard.writeText(brag(store.quiz) + ' ' + SITE).then(() => { $('shared').textContent = 'Copied. Paste it anywhere.'; }, () => { $('shared').textContent = brag(store.quiz) + ' ' + SITE; }); else if (b.dataset.i) answer(+b.dataset.i); else if (b.dataset.go) { if (b.dataset.go === 'any') store.only = ''; else { store.level = b.dataset.go; store.range = b.dataset.in; } start(); } else if (b.id === 'start') start(); else if (b.id === 'next') advance(); else if (b.id === 'skip') guess(''); else if (b.id === 'choices') { const z = store.quiz, q = z.qs[z.i]; q.typed = false; q.opts = shuffle([q.a, ...q.wrong]); save(); drawTrivia(); document.querySelector('#trivia .ans button')?.focus({ preventScroll: true }); } else if (b.id === 'countit') countIt(); else if (b.id === 'setup') { store.quiz = null; save(); drawTrivia(); }
+  if (b.dataset.span) { store.boardSpan = b.dataset.span; save(); drawTrivia(); document.querySelector(`[data-span="${b.dataset.span}"]`)?.focus({ preventScroll: true }); } else if (b.dataset.board) { store.boardLevel = b.dataset.board; save(); drawTrivia(); document.querySelector(`[data-board="${b.dataset.board}"]`)?.focus({ preventScroll: true }); } else if (b.id === 'share') navigator.share({ text: brag(store.quiz), url: SITE + '#trivia' }).catch(() => {}); else if (b.id === 'copy') navigator.clipboard.writeText(brag(store.quiz) + ' ' + SITE + '#trivia').then(() => { $('shared').textContent = 'Copied. Paste it anywhere.'; }, () => { $('shared').textContent = brag(store.quiz) + ' ' + SITE + '#trivia'; }); else if (/^dare\b/.test(b.id)) { if (b.type !== 'submit' || !b.form) dares().press(b.id, facing); } else if (b.dataset.i) answer(+b.dataset.i); else if (b.dataset.go) { if (b.dataset.go === 'any') store.only = ''; else { store.level = b.dataset.go; store.range = b.dataset.in; } start(); } else if (b.id === 'start') start(); else if (b.id === 'next') advance(); else if (b.id === 'skip') guess(''); else if (b.id === 'choices') { const z = store.quiz, q = z.qs[z.i]; q.typed = false; q.opts = shuffle([q.a, ...q.wrong]); save(); drawTrivia(); document.querySelector('#trivia .ans button')?.focus({ preventScroll: true }); } else if (b.id === 'countit') countIt(); else if (b.id === 'setup') { store.quiz = null; save(); drawTrivia(); }
 });
-$('trivia').addEventListener('submit', e => { e.preventDefault(); if (e.target.id === 'sign') { nameIt($('nick').value.trim().slice(0, 20)); drawTrivia(); return; } const t = $('t-guess').value.trim(); if (t) guess(t); else $('t-guess').focus(); });
+$('trivia').addEventListener('submit', e => { e.preventDefault(); if (e.target.id === 'dare-form') { dares().send(); return; } if (e.target.id === 'sign') { nameIt($('nick').value.trim().slice(0, 20)); drawTrivia(); return; } const t = $('t-guess').value.trim(); if (t) guess(t); else $('t-guess').focus(); });
 $('trivia').addEventListener('change', e => { const k = { 't-level': 'level', 't-len': 'len', 't-range': 'range', 't-ans': 'answers', 't-only': 'only' }[e.target.id]; if (k) { store[k] = e.target.value; allDone = false; save(); drawTrivia(); $(e.target.id).focus(); } });
 
 // ---- cutaways, lore, and characters ----
@@ -348,10 +365,10 @@ const rows = {
 // ---- search: ranks everything by how well it fits a loose description ----
 // (search.js does the work; the data is only handed over when somebody uses the box)
 // it is made the first time it is needed, once its files are here: need('search').then(...)
-let finder; const search = () => { if (!finder) { finder = makeSearch(() => ({ eps, cuts, allRefs, lore, people, gags, facts, cast, CANON, arcs: ARCS, spots: TOWN.all, names, byCode, stories: STORIES, lists: GUIDES_RAW, videos: VIDEOS, clips: CLIPS, songs: SONGS.songs, guests: guestData(kit).all, games: WG_GAMES.map(g => ({ ...g, art: WG_ART[g.id] })), ties: TIES_RAW.trim().split('\n').map(l => { const [a, b, kind, how] = l.trim().split('|'); return { a, b, kind, how }; }) }), { norm, esc, day, extra: ALSO }); Object.assign(rows, finder.row({ pictured, showPic, pics, epHref, play, tube, songPic: x => songPic(x, x.ep.s + 'x' + x.ep.n, CLIPS, VIDEOS), songKinds: SONG_KINDS })); } return finder; };
+let finder; const search = () => { if (!finder) { finder = makeSearch(() => ({ eps, cuts, allRefs, lore, people, gags, facts, cast, CANON, arcs: ARCS, spots: TOWN.all, names, byCode, stories: STORIES, lists: GUIDES_RAW, tops: topLists(kit), videos: VIDEOS, clips: CLIPS, songs: SONGS.songs, ontv: ONTV.all, guests: guestData(kit).all, games: WG_GAMES.map(g => ({ ...g, art: WG_ART[g.id] })), ties: TIES_RAW.trim().split('\n').map(l => { const [a, b, kind, how] = l.trim().split('|'); return { a, b, kind, how }; }) }), { norm, esc, day, extra: ALSO }); Object.assign(rows, finder.row({ pictured, showPic, pics, epHref, play, tube, songPic: x => songPic(x, x.ep.s + 'x' + x.ep.n, CLIPS, VIDEOS), songKinds: SONG_KINDS, onTvPic: (x, used) => onTvShot(x, pics, used), onTvKinds: ONTV_KINDS })); } return finder; };
 const lookup = q => search().lookup(q), findAnswer = (q, all) => search().answer(q, all), answerCard = a => search().card(a, { showPic, pics, credit, epHref });
 $('q').addEventListener('focus', () => need('search').then(() => search().warm(), () => {}));
-const TABS = { '': 'Everything', cut: 'Cutaways', ref: 'References', ep: 'Episodes', who: 'Characters', song: 'Songs', guest: 'Guest stars', game: 'Games', arc: 'Storylines', spot: 'Places', lore: 'Deep lore', canon: 'Canon', gag: 'Running gags', clip: 'Clips and videos', cast: 'Voice cast', writer: 'Writers', list: 'Watch lists', tie: 'Connections' };
+const TABS = { '': 'Everything', cut: 'Cutaways', clip: 'Clips and videos', ref: 'References', ep: 'Episodes', who: 'Characters', song: 'Songs', tv: 'On TV in Quahog', guest: 'Guest stars', game: 'Games', top: 'The Lists', arc: 'Storylines', spot: 'Places', lore: 'Lore', canon: 'Canon', gag: 'Running gags', cast: 'Voice cast', writer: 'Writers', list: 'Watch lists', tie: 'Connections' };
 let query = '', tab = '', shown = 25;
 const pickSome = (a, n) => shuffle(a).slice(0, n);
 // each season's square shows a scene from it, and plays a clip (or flips through scenes) when pointed at
@@ -388,7 +405,7 @@ const drawResults = () => {
     const used = new Set(), facts = pickSome(lore, 40).map(x => [x, pics.lore(x, used)]).filter(f => f[1]).slice(0, 3);
     el.innerHTML = `${PLAY.band()}<div class="band yarn" id="h-story"></div>
     <div class="band shelf"><h2>Cutaways by season</h2><div class="seasons">${seasons.map(seasonCell).join('')}</div></div>
-    <div class="band rugs"><h2>Did you know?</h2><ul class="dyk">${facts.map(([x, pic]) => `<li>${pic.clip && pic.exact ? play(pic.clip) : showPic(pic)}<h3>${esc(x.title)}</h3><p>${esc(x.text)}${credit(pic)}</p></li>`).join('')}</ul><a class="btn more" href="#lore">All the deep lore</a></div>
+    <div class="band rugs"><h2>Did you know?</h2><ul class="dyk">${facts.map(([x, pic]) => `<li>${pic.clip && pic.exact ? play(pic.clip) : showPic(pic)}<h3>${esc(x.title)}</h3><p>${esc(x.text)}${credit(pic)}</p></li>`).join('')}</ul><a class="btn more" href="#lore">All the lore</a></div>
     <div class="band yarn" id="h-canon"></div>
     <div class="band hall" id="guess"></div>`; drawGuess(); need('home').then(drawLower, () => { for (const id of ['h-story', 'h-canon']) $(id)?.remove(); }); return;
   }
@@ -452,7 +469,7 @@ const catalog = (view, title, intro, items, row, picks, hay, first = 's', noun =
 const bySeason = ['s', 'Season', ['All seasons', seasons.filter(s => cuts.some(c => c.ep.s === s)).map(s => [s, 'Season ' + s])], (x, v) => x.ep.s === +v];
 const later = make => { let draw; return x => (draw ||= make())(x); }; // a list is put together the first time somebody opens it
 const drawCuts = later(() => catalog('cutaways', 'Cutaways', `${num(cuts.length)} cutaway gags from ${eps.filter(e => e.cuts.length).length} episodes, in the order they air.`, cuts, rows.cut, [bySeason, ['by', 'Set up by', ['Anyone', tellers.map(([t, n]) => [t, `${t} (${n})`])], (x, v) => x.by.includes(v)], ['ref', 'Kind', ['Any kind', [['1', 'Spoofs something real']]], x => !!x.ref]], c => c.hay ||= norm([c.title, c.text, c.ref, c.words, c.ep.title].join(' '))));
-const drawRefs = later(() => catalog('refs', 'References', `${num(allRefs.length)} movies, shows, songs, books, and real events the show has spoofed, and where.`, allRefs, rows.ref, [bySeason, ['type', 'Type', ['All types', uniq(allRefs.map(r => r.type)).sort().map(t => [t, t])], (x, v) => x.type === v], ['how', 'Kind', ['Any kind', Object.entries(HOW)], (x, v) => x.how === v]], r => r.hay ||= norm([r.target, ALSO[r.target] || '', r.clue, r.ep.title, r.type, r.ep.code].join(' '))));
+const drawRefs = later(() => catalog('refs', 'References by episode', `${num(allRefs.length)} movies, shows, songs, books, and real events the show has spoofed, in the order they aired. Looking for one title? <a href="#catalog">See every reference in one list</a>.`, allRefs, rows.ref, [bySeason, ['type', 'Type', ['All types', uniq(allRefs.map(r => r.type)).sort().map(t => [t, t])], (x, v) => x.type === v], ['how', 'Kind', ['Any kind', Object.entries(HOW)], (x, v) => x.how === v]], r => r.hay ||= norm([r.target, ALSO[r.target] || '', r.clue, r.ep.title, r.type, r.ep.code].join(' ')), 's', 'reference'));
 
 // ---- one cutaway, with its clip ----
 const drawCut = (at, slug) => {
@@ -504,7 +521,7 @@ $('eseen').addEventListener('change', () => { epShown = 40; drawEps(); });
 
 // long lists start short, with a button that opens the rest
 const FIRST = 8, longList = items => `<ul class="facts">${items.slice(0, FIRST).join('')}</ul>${items.length > FIRST + 2 ? `<ul class="facts rest" hidden>${items.slice(FIRST).join('')}</ul><button class="btn all" data-rest>Show all ${items.length}</button>` : items.length > FIRST ? `<ul class="facts rest">${items.slice(FIRST).join('')}</ul>` : ''}`;
-document.addEventListener('click', e => { const b = e.target.closest('[data-rest]'); if (!b) return; const u = b.previousElementSibling; u.hidden = false; b.remove(); const h = u.querySelector('h3 a, h3, p'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } });
+document.addEventListener('click', e => { const b = e.target.closest('[data-rest]'); if (!b) return; const u = b.previousElementSibling; u.hidden = false; b.remove(); const h = u.querySelector('h3 a, h2, h3, p'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } });
 // places on the town map, for the episode, character, and storyline pages
 const spotCards = l => `<ul class="tm-spots">${l.map(({ x, say, k }) => `<li><a href="#town/${x.slug}">${drawTown.art(x.slug) || (e => e ? scene(e) : '')([k, x.first, ...(x.facts || []).flatMap(f => f.eps)].map(c => c && byCode(c)).find(e => e && scene(e)))}${esc(x.name)}</a><p>${esc(say)}</p></li>`).join('')}</ul>`;
 const placeChips = codes => { const n = new Map(); for (const k of new Set(codes)) for (const { x } of TOWN.inEp(k)) n.set(x, (n.get(x) || 0) + 1); const l = [...n].sort((a, b) => b[1] - a[1]).slice(0, 10); return l.length ? `<h3 class="toon sub">Places these episodes visit</h3><ul class="tm-chips">${l.map(([x, k]) => `<li><a href="#town/${x.slug}">${esc(x.name)}${k > 1 ? ` <span>${k}</span>` : ''}</a></li>`).join('')}</ul>` : ''; };
@@ -552,7 +569,7 @@ const drawWho = slug => {
 
 // ---- deep lore ----
 let cats; const slugOf = c => c.toLowerCase().replace(/[^a-z]+/g, '-');
-const loreList = later(() => catalog('lore', 'Deep lore', `${num(lore.length)} entries on what the show changed, hid, contradicted, or hoped you forgot.`, lore, rows.lore, [['s', 'Season', ['All seasons', seasons.map(s => [s, 'Season ' + s])], (x, v) => x.eps.some(e => e.s === +v)], ['cat', 'Kind', ['Everything', cats.map(c => [c, c])], (x, v) => x.cat === v]], x => x.hay ||= norm([x.title, x.text, x.eps.map(e => e.title + ' ' + e.code).join(' ')].join(' ')), 'cat', 'entry'));
+const loreList = later(() => catalog('lore', 'Lore', `${num(lore.length)} entries on what the show changed, hid, contradicted, or hoped you forgot.`, lore, rows.lore, [['s', 'Season', ['All seasons', seasons.map(s => [s, 'Season ' + s])], (x, v) => x.eps.some(e => e.s === +v)], ['cat', 'Kind', ['Everything', cats.map(c => [c, c])], (x, v) => x.cat === v]], x => x.hay ||= norm([x.title, x.text, x.eps.map(e => e.title + ' ' + e.code).join(' ')].join(' ')), 'cat', 'entry'));
 const drawLore = slug => loreList(((cats ||= uniq(lore.map(x => x.cat))).find(c => slugOf(c) === slug) || ''));
 
 // ---- running gags, drawn by gagmap.js ----
@@ -583,14 +600,15 @@ $('wall').innerHTML = [...hung.slice(0, 5), ...shuffle([...regulars, ...others])
 
 // ---- routing and keys ----
 const kit = { byCode, epHref, cutHref, code, esc, plural, still, scene, faceOf, people, person, play, shotFor, calm, placeChips, card, cardGrid, showPic, pics }; // and CANON, from absorb
-document.addEventListener('click', e => { const s = e.target.closest('[data-clash]')?.dataset.clash; if (s) setTimeout(() => document.getElementById('clash-' + s)?.scrollIntoView(), 60); });
+document.addEventListener('click', e => { const s = e.target.closest('[data-clash]')?.dataset.clash; if (s) setTimeout(() => { const c = document.getElementById('clash-' + s), rest = c?.closest('[hidden]'); if (rest?.matches('.clashes')) { rest.hidden = false; rest.nextElementSibling.remove(); } c?.scrollIntoView(); }, 60); });
 let catNow; const CAT = () => catNow ||= makeCatalog(allRefs, cuts, norm);
 const PLAY = startPlay({ scene, esc, plural, shuffle, faceOf, person, people, facts, store, save, calm, clips: CLIPS, playClip: play, epHref, byCode, pickNote, factQ, eps, course: { cuts, refs: allRefs, lore, pics, norm, card, showPic, cutHref, shareRow, site: SITE }, startQuiz: async lv => { try { await need('trivia'); } catch { location.hash = 'trivia'; return; } store.level = lv; store.len = '10'; store.range = ''; store.only = ''; store.quiz = null; start(); location.hash = 'trivia'; } });
 document.addEventListener('click', e => { const b = e.target.closest('button[data-left]'); if (!b) return; Object.assign(store, { level: b.dataset.left, len: '10', range: '', only: 'left', quiz: null }); start(); if (location.hash === '#trivia') scrollTo(0, 0); else location.hash = 'trivia'; });
 const addSongs = () => { SONGS = startSongs({ eps, epAt, clips: CLIPS, videos: VIDEOS, seasons, norm, catalog, esc, code, num, epHref, whoLink, pictured, tube, reel, run, scene, day, card, cardGrid, pics }); }; // once the late files are in
-const views = { explore: drawResults, play: (at, sub) => PLAY.draw(at, sub), fake: () => drawFake({ ...kit, cuts, shuffle, cutHref, tube, videosIn }), story: id => drawStory(id, kit), cutaways: drawCuts, cut: drawCut, songs: s => SONGS.draw(s), song: (at, id) => SONGS.one(at, id), refs: drawRefs, catalog: slug => drawCatalog(slug, { CAT: CAT(), esc, num, plural, pics, showPic, epHref, cutHref, store, save, eps, play }), episodes: drawEps, ep: drawEp, characters: drawPeople, who: drawWho, guests: id => drawGuests(id, kit), map: slug => drawPeopleMap(slug, { people, person, eps, byCode, epHref, code, esc, plural, faceOf, calm }), town: (slug, room) => drawTown(slug, room, { byCode, epHref, cutHref, code, esc, plural, still, reel, run, scene, longList, calm, people, faceOf, gagsIn }), lore: drawLore, canon: id => drawCanon(id, kit), gags: at => gagMap.draw(at), cast: drawCast, trivia: drawTrivia, cards: drawCards, ...(fgScores.on ? { scores: () => fgScores.page($('scores')) } : {}) };
+const addOnTv = () => { ONTV = startOnTv({ eps, epAt, seasons, norm, esc, code, num, epHref, cutHref, whoLink, pictured, people, pics, plural }); };
+const views = { explore: drawResults, play: (at, sub) => PLAY.draw(at, sub), fake: () => drawFake({ ...kit, cuts, shuffle, cutHref, tube, videosIn }), story: id => drawStory(id, kit), cutaways: drawCuts, cut: drawCut, songs: s => SONGS.draw(s), song: (at, id) => SONGS.one(at, id), ontv: at => ONTV.draw(at), refs: drawRefs, catalog: slug => drawCatalog(slug, { CAT: CAT(), esc, num, plural, pics, showPic, epHref, cutHref, store, save, eps, play }), episodes: drawEps, ep: drawEp, characters: drawPeople, who: drawWho, guests: id => drawGuests(id, kit), lists: id => drawLists(id, { ...kit, gags, arcs: ARCS }), map: slug => drawPeopleMap(slug, { people, person, eps, byCode, epHref, code, esc, plural, faceOf, calm }), town: (slug, room) => drawTown(slug, room, { byCode, epHref, cutHref, code, esc, plural, still, reel, run, scene, longList, calm, people, faceOf, gagsIn }), lore: drawLore, canon: id => drawCanon(id, kit), gags: at => gagMap.draw(at), cast: drawCast, trivia: code => { facing = code ? dares().open(code) : null; drawTrivia(); }, cards: drawCards, ...(fgScores.on ? { scores: () => fgScores.page($('scores')) } : {}) };
 const UNDER = { cut: 'cutaways', song: 'songs', ep: 'episodes', who: 'characters', cast: 'characters' }; // which menu item each inner page lights up
-const NAMES = { story: 'Storylines', cutaways: 'Cutaways', songs: 'Songs', refs: 'References', catalog: 'Every reference', episodes: 'Episodes', characters: 'Characters', guests: 'Guest stars', map: 'Character map', town: 'Map of Quahog', lore: 'Deep lore', canon: 'Canon', gags: 'Gag map', cast: 'Voice cast', play: 'Play', trivia: 'Trivia', fake: 'Real or Fake Cutaway', scores: 'Leaderboard', cards: 'Flashcards' };
+const NAMES = { story: 'Storylines', cutaways: 'Cutaways', songs: 'Songs', ontv: 'On TV in Quahog', refs: 'References by episode', catalog: 'Every reference', episodes: 'Episodes', characters: 'Characters', guests: 'Guest stars', lists: 'The Lists', map: 'Character map', town: 'Map of Quahog', lore: 'Lore', canon: 'Canon', gags: 'Gag map', cast: 'Voice cast', play: 'Play', trivia: 'Trivia', fake: 'Real or Fake Cutaway', scores: 'Leaderboard', cards: 'Flashcards' };
 if (!fgScores.on) document.querySelectorAll('[href="#scores"]').forEach(a => a.remove());
 // ---- header menus: one open at a time ----
 const menus = [...document.querySelectorAll('.menu > button')];
@@ -601,22 +619,23 @@ menus.forEach(b => {
   b.parentElement.addEventListener('keydown', e => {
     if (e.key === 'Escape' && !b.nextElementSibling.hidden) { shut(); b.focus(); }
     if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return; e.preventDefault(); if (b.nextElementSibling.hidden) b.onclick();
-    const all = [...b.nextElementSibling.children], n = all.indexOf(document.activeElement); all[(n + (e.key === 'ArrowDown' ? 1 : n < 0 ? 0 : -1) + all.length) % all.length].focus();
+    const all = [...b.nextElementSibling.querySelectorAll('a')], n = all.indexOf(document.activeElement); all[(n + (e.key === 'ArrowDown' ? 1 : n < 0 ? 0 : -1) + all.length) % all.length].focus();
   });
 });
 document.addEventListener('pointerdown', e => { if (!e.target.closest('.menu')) shut(); });
 
-let SONGS, view, waiting = '';
+let SONGS, ONTV, view, waiting = '';
 const SORRY = '<h2 role="alert">Part of the site did not load</h2><p>Check your connection, then <button class="lk" onclick="location.reload()">try again</button>.</p>';
 // need(page) gets everything a page uses, then puts it to work. Which files those are is written beside them near the end of index.html.
 // A page can start before the trivia questions are here: QUIZ lists the ones that cannot, and the rest fill in their question when it comes.
 const QUIZ = /^((quiz|play|trivia|cards|search)\b|ep\/\w+\/quiz)/, breathe = () => new Promise(ok => { const c = new MessageChannel(); c.port1.onmessage = ok; c.port2.postMessage(0); });
-const here = { songs: () => typeof SONGS_RAW !== 'undefined' && typeof startSongs !== 'undefined', stories: () => ![typeof STORIES_1_RAW, typeof STORIES_2_RAW, typeof STORIES_3_RAW, typeof STORIES_4_RAW, typeof readStories].includes('undefined') };
+const here = { songs: () => typeof SONGS_RAW !== 'undefined' && typeof startSongs !== 'undefined', ontv: () => typeof ONTV_RAW !== 'undefined' && typeof startOnTv !== 'undefined', stories: () => ![typeof STORIES_1_RAW, typeof STORIES_2_RAW, typeof STORIES_3_RAW, typeof STORIES_4_RAW, typeof readStories].includes('undefined') };
 const did = {}, done = {}, once = (k, here, f) => here ? did[k] ||= f() : null;
 const absorb = page => Promise.all([ // files that have to be worked into what is already here, each one time
   once('canon', typeof readCanon !== 'undefined', async () => { kit.CANON = CANON = readCanon(byCode); done.canon = true; }),
   once('notes', typeof NOTES_RAW !== 'undefined', async () => { await breathe(); addNotes(); channels = []; done.notes = true; }),
   once('songs', here.songs(), async () => { addSongs(); done.songs = true; }),
+  once('ontv', here.ontv(), async () => { addOnTv(); done.ontv = true; }),
   once('stories', here.stories(), async () => { readStories(); done.stories = true; }),
   QUIZ.test(page) && once('quiz', fgLate.has('quiz'), async () => {
     await breathe(); for (const x of readFacts()) facts.push(x);
@@ -625,20 +644,20 @@ const absorb = page => Promise.all([ // files that have to be worked into what i
     done.quiz = true;
   })
 ]);
-const ready = page => fgLate.has(page) && (done.canon || typeof readCanon === 'undefined') && (done.notes || typeof NOTES_RAW === 'undefined') && (done.songs || !here.songs()) && (done.stories || !here.stories()) && (done.quiz || !QUIZ.test(page));
+const ready = page => fgLate.has(page) && (done.canon || typeof readCanon === 'undefined') && (done.notes || typeof NOTES_RAW === 'undefined') && (done.songs || !here.songs()) && (done.ontv || !here.ontv()) && (done.stories || !here.stories()) && (done.quiz || !QUIZ.test(page));
 const need = async page => { if (ready(page)) return; await Promise.all([fgLate(page), QUIZ.test(page) && fgLate('quiz')]); await absorb(page); };
 const soon = f => window.requestIdleCallback ? requestIdleCallback(f) : setTimeout(f, 30);
 const route = () => {
   let rest, sub; [view, rest, sub] = location.hash.slice(1).split('/'); if (!Object.hasOwn(views, view)) view = 'explore'; const at = location.hash, page = rest ? view + '/' + rest + (sub === 'quiz' ? '/quiz' : '') : view, open = view === 'explore' || ready(page);
   for (const v in views) $('v-' + v).hidden = v !== view;
   document.querySelectorAll('nav a').forEach(a => { if (a.hash === '#' + (UNDER[view] || view) && location.hash !== '#play/account') { a.setAttribute('aria-current', 'page'); } else a.removeAttribute('aria-current'); });
-  $('wait').hidden = open; if (!open) $('wait').innerHTML = 'One moment...';
+  $('wait').hidden = open; if (!open && waiting !== at) { $('wait').innerHTML = 'One moment...'; setTimeout(() => { if (waiting === at && !$('wait').hidden) $('wait').innerHTML = 'Still loading. A slow connection can take a minute.'; }, 10000); }
   shut(); document.querySelectorAll('video').forEach(v => v.pause()); document.querySelectorAll('iframe').forEach(f => f.remove());
   if (!open) { for (const v in views) $('v-' + v).hidden = true; scrollTo(0, 0); if (waiting !== at) { waiting = at; const mine = () => waiting === at && location.hash === at; need(page).then(() => { if (mine()) { waiting = ''; route(); } }, () => { if (mine()) { waiting = ''; $('wait').innerHTML = SORRY; } }); } return; }
   waiting = '';
-  $('play-h').hidden = !rest || rest === 'clam'; stopSeason(); views[view](rest, sub); if (location.hash !== at) return; // an address that does not exist was sent on, and gets drawn on its own
+  $('play-h').hidden = !rest || rest === 'clam' || at === '#play/course'; stopSeason(); views[view](rest, sub); if (location.hash !== at) return; // an address that does not exist was sent on, and gets drawn on its own
   if (view === 'explore') run($('screen').querySelector('.vid'));
-  const name = view === 'ep' ? byCode(rest || '')?.title : view === 'cut' ? byCode(rest || '')?.cuts.find(c => cutSlug(c.title) === sub)?.title : view === 'song' ? SONGS.find(rest, sub)?.title : view === 'who' ? person.get(rest)?.name : (view === 'story' && ARCS.find(a => a.id === rest)?.name) || (view === 'town' && (TOWN.by.get(rest) || TOWN.AWAY.find(a => a.slug === rest))?.name) || (view === 'catalog' && CAT().by.get(rest)?.name) || (view === 'guests' && guestData(kit).bySlug.get(rest)?.name) || NAMES[view];
+  const name = view === 'ep' ? byCode(rest || '')?.title : view === 'cut' ? byCode(rest || '')?.cuts.find(c => cutSlug(c.title) === sub)?.title : view === 'song' ? SONGS.find(rest, sub)?.title : view === 'who' ? person.get(rest)?.name : (view === 'story' && ARCS.find(a => a.id === rest)?.name) || (view === 'town' && (TOWN.by.get(rest) || TOWN.AWAY.find(a => a.slug === rest))?.name) || (view === 'catalog' && CAT().by.get(rest)?.name) || (view === 'ontv' && (ONTV.find(rest)?.name || (Object.hasOwn(ONTV_KINDS, rest || '') && ONTV_KINDS[rest][0] + ' on TV in Quahog'))) || (view === 'guests' && guestData(kit).bySlug.get(rest)?.name) || (view === 'lists' && topLists(kit).find(l => l.id === rest)?.title) || NAMES[view];
   document.title = name ? name + ' - Family Guy Study Guide' : 'Family Guy Clips, Lore, References, and Cutaways | Family Guy Study Guide'; scrollTo(0, 0); PLAY.visit(view, rest, sub);
   if (document.querySelector('main > section:not([hidden]) [data-wait]')) need('quiz').then(PLAY.fill, PLAY.fill);
   // after a link is followed, the keyboard and screen readers start at the new page, not back at the menu
@@ -647,7 +666,7 @@ const route = () => {
 let arrived = false;
 document.querySelector('.skip').addEventListener('click', e => { e.preventDefault(); $('main').focus(); });
 // progress that arrives from another device, or from another tab on this one
-const adopt = s => { for (const k of ['box', 'best', 'seen', 'caught', 'asked', 'askedN', 'board', 'nick']) if (s[k] !== undefined) store[k] = s[k]; else if (k === 'nick') delete store.nick; else store[k] = k === 'askedN' ? 0 : k === 'board' ? [] : {}; PLAY.adopt(s.play || {});
+const adopt = s => { for (const k of ['box', 'best', 'seen', 'caught', 'asked', 'askedN', 'board', 'nick']) if (s[k] !== undefined) store[k] = s[k]; else if (k === 'nick') delete store.nick; else store[k] = k === 'askedN' ? 0 : k === 'board' ? [] : {}; if (view !== 'trivia' && s.quiz !== undefined) store.quiz = s.quiz; /* a quiz going in another tab stays whole when this one saves */ PLAY.adopt(s.play || {});
   // redraw what is showing, without counting it as a visit, jumping to the top, or taking away a name being typed or a scene being watched
   if (((view === 'play' && $('wait').hidden && !PLAY.busy()) || view === 'explore') && !document.activeElement?.closest('#play form') && !document.querySelector('#results iframe')) views[view](...location.hash.slice(1).split('/').slice(1)); };
 addEventListener('storage', e => { if (e.key === KEY && !e.newValue) location.reload(); /* signed out in another tab: this one must not write the old progress back */ else if (e.newValue) try { if (e.key === KEY) adopt(JSON.parse(e.newValue)); else if (e.key === 'fg-real-or-fake' && fgLate.has('fake')) Object.assign(fakeRec, JSON.parse(e.newValue)); } catch { /* keep what this tab has */ } });
@@ -658,10 +677,10 @@ addEventListener('keydown', e => {
   if (view === 'cards') {
     if (e.key === ' ' && !flipped && !e.target.closest?.('button:not(#flip),dialog,[role=button]')) { e.preventDefault(); flip(); }
     else if (flipped && (e.key === '1' || e.key === '2')) grade(e.key === '2');
-  } else if (view === 'trivia' && store.quiz && store.quiz.i < store.quiz.qs.length && /^[1-4]$/.test(e.key)) answer(+e.key - 1);
+  } else if (view === 'trivia' && !facing && store.quiz && store.quiz.i < store.quiz.qs.length && /^[1-4]$/.test(e.key)) answer(+e.key - 1);
 });
 // pointing at a link or pressing it starts on that page's files, and once the front page has settled the rest are put in the browser's cache
-for (const on of ['pointerover', 'pointerdown', 'focusin']) document.addEventListener(on, e => { const a = e.target.closest?.('a[href^="#"]'), page = a && a.hash.slice(1).split('/').slice(0, 2).join('/'); if (page && Object.hasOwn(views, page.split('/')[0]) && page !== 'explore' && !(on === 'pointerover' && e.pointerType !== 'mouse')) need(page).catch(() => {}); }, { passive: true });
+for (const on of ['pointerover', 'pointerdown', 'focusin']) document.addEventListener(on, e => { const a = e.target.closest?.('a[href^="#"]'), page = a && a.getAttribute('href').slice(1).split('/').slice(0, 2).join('/'); if (page && Object.hasOwn(views, page.split('/')[0]) && page !== 'explore' && !(on === 'pointerover' && e.pointerType !== 'mouse')) need(page).catch(() => {}); }, { passive: true });
 if (!navigator.connection?.saveData) { const later = () => setTimeout(() => soon(fgLate.ahead), 1500); document.readyState === 'complete' ? later() : addEventListener('load', later); }
-tune(); route(); if (window.fgAccount) fgAccount.onNick = nameIt; window.fgAccount?.start(d => { if (d.fake && fgLate.has('fake')) Object.assign(fakeRec, d.fake); adopt(d.s || {}); }); startEggs({ $, esc, calm, tube, cutHref, epHref, byCode, gags, people, niche, lore, pickSome, cuts, videos: VIDEOS });
+tune(); route(); if ($('q').value.trim()) setSearch($('q').value); /* typed while the page was still loading */ if (window.fgAccount) fgAccount.onNick = nameIt; window.fgAccount?.start(d => { if (d.fake && fgLate.has('fake')) Object.assign(fakeRec, d.fake); adopt(d.s || {}); }); startEggs({ $, esc, calm, tube, cutHref, epHref, byCode, gags, people, niche, lore, pickSome, cuts, videos: VIDEOS });
 }

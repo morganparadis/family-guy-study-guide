@@ -5,7 +5,7 @@
 .so-cards button{container-type:inline-size;min-height:132px;padding:0;border:4px solid var(--k);background:#fff;color:#111;cursor:pointer;display:flex;flex-direction:column;align-items:stretch;overflow:hidden;transition:transform .12s}
 .so-cards button:hover{background:#fff3c4}.so-cards button[aria-pressed=true]{background:var(--red);color:#fff;transform:translateY(-4px) rotate(-1deg)}
 .so-cards .face{height:74px;width:100%;border-bottom:3px solid var(--k);flex:none}
-.so-cards button>span:not(.face){flex:1;display:grid;place-content:center;text-align:center;padding:5px 4px;font-weight:800;line-height:1.15;font-size:clamp(11px,calc(150cqw / var(--n)),18px);overflow-wrap:anywhere}
+.so-cards button>span:not(.face){flex:1;display:grid;place-content:center;text-align:center;padding:5px 4px;font-weight:800;line-height:1.15;font-size:clamp(13px,calc(150cqw / var(--n)),18px);overflow-wrap:anywhere}
 .so-cards u{text-decoration:none;border-bottom:3px solid;display:inline-block;line-height:.9}
 .so-cards.no{animation:so-no .35s}@keyframes so-no{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 .so-got{list-style:none;padding:0;display:grid;gap:10px}.so-got[hidden]{display:none}.so-got li{background:var(--in);color:#111;border:4px solid var(--k);padding:10px 14px;text-align:center}.so-got strong{display:block;font:400 22px/1.15 "Lilita One","Arial Black",sans-serif}.so-got span{font-weight:600}
@@ -22,5 +22,5 @@
 .or-grip{align-self:stretch;min-height:48px;touch-action:none;cursor:grab;background:radial-gradient(circle,var(--k) 2.5px,transparent 3px) center/12px 12px}.or-list .held{position:relative;z-index:2;background:var(--sun);cursor:grabbing}
 .or-move{display:flex;gap:6px}.or-move button{width:46px;height:46px;border:3px solid var(--k);background:var(--sun);color:#111;font-size:18px;cursor:pointer;padding:0}.or-move [aria-disabled=true]{background:#e8e4dc;color:#77716a;cursor:default}
 .or-pic{display:block;aspect-ratio:16/10;border:3px solid var(--k);overflow:hidden}.or-pic img,.or-pic .face{width:100%;height:100%;object-fit:cover;display:block}
-@media(max-width:560px){.so-cards{gap:6px}.so-cards button{min-height:104px;border-width:3px}.so-cards .face{height:52px}.so-cards button>span:not(.face){padding:4px 2px}.so-do .btn{flex:1 1 auto;padding-inline:10px}.or-list li{grid-template-columns:24px minmax(0,1fr) auto;gap:8px;padding:8px}.or-move{flex-direction:column}.or-move button{height:44px}.or-list.told li{grid-template-columns:96px minmax(0,1fr)}.or-list p{font-size:16px}}
+@media(max-width:560px){#play .so-cards{gap:5px;width:auto;margin-inline:-8px}.so-cards button{min-height:104px;border-width:3px}.so-cards .face{height:52px}.so-cards button>span:not(.face){padding:4px 1px;letter-spacing:-.02em}.so-do .btn{flex:1 1 auto;padding-inline:10px}.or-list li{grid-template-columns:24px minmax(0,1fr) auto;gap:8px;padding:8px}.or-move{flex-direction:column}.or-move button{height:44px}.or-list.told li{grid-template-columns:96px minmax(0,1fr)}.or-list p{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.so-cards.no{animation:none}.so-cards button{transition:none}}

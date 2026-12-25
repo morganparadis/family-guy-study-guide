@@ -15,7 +15,7 @@
   // the site is one page with # addresses, so each one is reported as a page of its own
   let last = '';
   const view = () => {
-    const path = location.pathname.replace(/index\.html$/, '') + location.hash.slice(1).split('?')[0];
+    const path = location.pathname.replace(/index\.html$/, '') + location.hash.slice(1).split('?')[0].replace(/^trivia\/.*/, 'trivia/dare'); // a dare can hold a friend's nickname, which is nobody's business
     if (path === last) return;
     gtag('event', 'page_view', { page_location: location.origin + path, page_title: document.title, page_referrer: last ? location.origin + last : document.referrer });
     last = path;

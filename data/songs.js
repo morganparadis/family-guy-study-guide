@@ -306,6 +306,7 @@ const SONGS_RAW = String.raw`
 11|22|Carter's fruit hat song|parody|Carter Pewterschmidt|Carter piles fruit on his head and sings about a movie star of the 1940s.|Carmen Miranda|fruit hat country club
 12|1|Peter's digging song|parody|Peter Griffin|Peter sings while he digs for buried treasure.|"Little Bunny Foo Foo"|treasure map shovel
 12|1|Sailing|played|Christopher Cross|Bruce and Jeffrey sailboard their way to Block Island.||boat bruce jeffrey treasure
+12|1|Minnie the Moocher|cover|Peter Griffin|Peter sings along with the bandleader's famous recording.|Cab Calloway|treasure sing along jazz blues brothers
 12|2|I Hate Myself for Loving You|played|Joan Jett and the Blackhearts|Dr. Hartman rocks out on his break.||doctor break guitar
 12|5|I Will Always Love You|cover|Chris Griffin|Chris thinks that this love ballad is the national anthem.|Dolly Parton and Whitney Houston|national anthem mistake
 12|6|Girls Just Want to Have Fun|played|Cyndi Lauper|The song arrives about 60 years early in a gag about the election of 1920.||women vote history
@@ -617,6 +618,7 @@ const SONGS_RAW = String.raw`
 24|6|Kokomo, at the volcano|played|The Beach Boys|Gollum complains that this is no music to die to.|"The Lord of the Rings"|fantasy gollum volcano
 24|7|She Bangs|played|Ricky Martin|It is on the radio as Meg and Brian plan her list, and returns for their trip.||bucket list travel
 24|12|You Oughta Know|cover|Dr. Hartman|The doctor sings an angry breakup song in a music video game.|Alanis Morissette|rock band video game
+24|12|Torn|played|Natalie Imbruglia|It is on Joe's playlist for bathroom emergencies, and it plays through the daydream that helps Peter keep his friends.||joe playlist nineties friendship
 24|13|As Gentle as Silence|cover|Elle|Elle seems to be playing this hymn on the harp at Stewie and Rupert's wedding.|The modern hymn|harp wedding elle hitler
 24|14|Careless Whisper|cover|Peter Griffin|Peter shops for a used saxophone and tries the solo.|George Michael|saxophone store
 24|15|Lady Marmalade at the French court|played|Labelle|The nobles dance to a disco hit.||history france dance

@@ -211,6 +211,10 @@ export const makeFx = ctx => {
     if (left < .3) { t.parked = true; t.speed = 0; }
   };
 
+  // A wrapped sweet as big as a football, floating over the street.
+  const sweetGeo = merge([[new THREE.SphereGeometry(.5, 12, 8), '#ff4f9a'], [new THREE.SphereGeometry(.52, 12, 3, 0, Math.PI * 2, 1.35, .45), '#fff'], [new THREE.ConeGeometry(.38, .5, 8).rotateZ(-Math.PI / 2).translate(-.7, 0, 0), '#ffd60a'], [new THREE.ConeGeometry(.38, .5, 8).rotateZ(Math.PI / 2).translate(.7, 0, 0), '#ffd60a']]);
+  const sweet = (x, z, turn) => { const obj = new THREE.Mesh(sweetGeo, paintMat); obj.position.set(x, ground(x, z) + 1, z); obj.rotation.y = turn; return add({ kind: 'sweet', obj, x, z }); };
+
   // The stack of crates on the player's roof.
   const stack = []; let roofY = 0, rack = null;
   const crates = n => {
@@ -313,5 +317,5 @@ ${d.missed.length ? `<h4>${esc(d.missedHead)}</h4><ul class="mis-missed">${d.mis
   };
   addEventListener('keydown', e => { if (e.code !== 'Enter' && e.code !== 'NumpadEnter' || e.repeat || ctx.look.hud.paused) return; if (doc.activeElement?.tagName === 'BUTTON' && top.contains(doc.activeElement)) return; if (hud.press()) e.preventDefault(); });
 
-  return { group, things, kept, anims, hud, beacon, zone, unzone, add, keep, remove, free, setColor, sign, fell, sink, van, drive, crates, spill, drone, label, update, clear, get crateCount() { return stack.length; } };
+  return { group, things, kept, anims, hud, beacon, zone, unzone, add, keep, remove, free, setColor, sign, fell, sink, sweet, van, drive, crates, spill, drone, label, update, clear, get crateCount() { return stack.length; } };
 };

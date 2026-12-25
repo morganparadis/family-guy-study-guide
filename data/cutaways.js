@@ -1275,6 +1275,7 @@ const CUTAWAYS_RAW = String.raw`
 9|15|Pigeon at an ad agency|Peter Griffin|Peter calls Lois as stubborn as a pigeon that works in advertising.||bird office marketing meeting
 9|15|Thomas Edison and Nikola Tesla|Peter Griffin|Peter consoles Carol about being cheated by pointing to the raw deal between Edison and Tesla.|Thomas Edison and Nikola Tesla|inventors electricity stolen credit rivalry
 9|15|The Family Ties sequel||Steven and Elyse Keaton return in a made-up later episode of Family Ties, with Michael Gross and Meredith Baxter in their old roles.|Family Ties|keaton eighties sitcom reunion
+9|15|German talk show||The show drops in on a very dull television talk show from Germany.||host interview tv boring europe
 9|16|The last word on the moon|Stewie Griffin|Stewie says Brian must always have the final say, like a ground controller during the moon landing.|Apollo 11 moon landing|nasa astronaut radio houston argument
 9|16|Annoying joke|Brian Griffin|Brian gets under Stewie's skin by thinking up a gag about a Planned Parenthood office on Halloween.|Planned Parenthood|clinic thought groan costume
 9|16|Real genius|Stewie Griffin|Stewie ranks himself among true geniuses such as Thomas Edison.|Thomas Edison|inventor smart light bulb
@@ -1456,6 +1457,8 @@ const CUTAWAYS_RAW = String.raw`
 10|20|Kidnappers and recruiters|Stewie Griffin|Stewie likens the people who took Meg to military recruiters who seek out minorities.||army enlist targeting abduction paris
 10|20|Inventing stuffing|Stewie Griffin|Stewie condemns a kidnapper to Hell alongside whoever first thought of stuffing a turkey.||thanksgiving cooking bird holiday inventor
 10|20|Teamwork with Lewis and Clark|Stewie Griffin|Stewie rates his partnership with Brian against Lewis and Clark plus a fellow who flips canoes.|Lewis and Clark Expedition|explorers river boat tipping wilderness
+10|20|Jacque-hammer||A visit to Paris brings out a pun that mixes a Frenchman's name with a road worker's tool.||jackhammer france construction jacques wordplay
+10|20|Fancy restaurant violinist|Peter Griffin|Peter plays the violin at an elegant restaurant and makes a nuisance of himself.||music dinner strings diner annoying
 10|21|Falling stick figure|Peter Griffin, stick figure|Peter chats with a tumbling stick figure who suspects that his wife is having an affair.||warning sign cheating drawing slipping
 10|21|Russian coats|Joe Swanson|Joe advises against living in Russia, where bulky coats make it hard to know whom you are romancing.||winter fur cold dating moscow
 10|21|Just for Eagles|Glenn Quagmire|Quagmire argues that bald eagles deserve the freedom to choose for themselves.||hair dye bird commercial government

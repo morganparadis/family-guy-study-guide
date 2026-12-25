@@ -4,6 +4,7 @@
 // app.js hands over the data and draws the results. scripts/check-search.mjs measures how often the right thing comes first.
 const makeSearch = (get, { norm, esc, day, extra = {} }) => {
   // ---- words ----
+  const onTvWord = { show: 'tv show program television series', film: 'movie film trailer', ad: 'commercial ad advertisement', product: 'product brand', brand: 'store shop company business', book: 'book novel author', stage: 'play musical theater stage', game: 'video game arcade', act: 'band album singer music group', press: 'newspaper magazine paper', air: 'radio podcast station channel' };
   const STOP = new Set(('a an the and or of to in on at is are was were be been it its that thats this there theres with for from by as he hes she shes they theyre them his her their him i im me my you your we us when where who whos whose what whats which one ones do does did has have had about like get gets got getting go goes going gone went into out up down then so some part episode episodes ep scene scenes cutaway family guy show joke gag thing remember called name named how why can will would his hers himself herself really just but if not no all any ' +
     'clip video bit time only also s t').split(' '));
   // words whose other forms do not follow the rules
@@ -13,13 +14,14 @@ const makeSearch = (get, { norm, esc, day, extra = {} }) => {
     if (n > 4 && /ie[sd]$/.test(w)) w = w.slice(0, -3) + 'y'; else if (n > 4 && w.endsWith('ie')) w = w.slice(0, -2) + 'y'; else if (n > 5 && w.endsWith('ing')) w = w.slice(0, -3).replace(/([bdgmnprt])\1$/, '$1'); else if (n > 4 && w.endsWith('ed')) w = w.slice(0, -2).replace(/([bdgmnprt])\1$/, '$1'); else if (n > 3 && w.endsWith('s') && !/[su]s$|^(lois|chris|james|jesus)$/.test(w)) w = w.slice(0, -1);
     return w.length > 3 && w.endsWith('e') ? w.slice(0, -1) : w;
   };
+  const bare = q => String(q || '').replace(/(\w\w)['\u2019]s\b/gi, '$1'); // "Williams's" and "Snelling's" are about Williams and Snelling
   const split = s => norm(String(s || '')).split(/[^a-z0-9]+/).filter(Boolean);
   // words that mean nearly the same thing. A match on one of these counts for less than the word itself
   const SAME = `movie film cinema|song music sing tune musical number|kid child boy baby toddler|doctor hospital surgeon medical|car drive vehicle|fight brawl battle punch box beat|drunk beer drink alcohol booze|dog puppy canine|police cop officer|arrest jail prison convict inmate|president politician government|church religion heaven pope preacher|die kill murder|job work office employ career|school teacher class student|fat overweight obese|commercial ad advertisement|robot machine android|space alien ufo astronaut|gun shoot rifle|cry tears sad|old elderly senior aging|money rich cash wealthy|plane airplane flight pilot fly|chicken rooster|dad father daddy|mom mother mommy|wife marry husband wedding bride|dance ballet|food eat restaurant|cartoon animated animation|bathroom toilet|fcc censorship censor|universe multiverse dimension|hurt injure injury pain|internet computer online web|steal theft shoplift kleptomania thief robbery|sex romance affair cheat|pregnant birth vasectomy
     dumb stupid idiot genius retarded intelligence|sick ill cancer disease|signal transmitter outage cable satellite broadcast|tv television station network|weed marijuana pot cannabis|cocaine drugs|legal legalize legalization|teddy bear rupert|country nation secede|hurricane storm|island stranded castaway desert|vault bank|backward reverse|forget memory amnesia|sue lawsuit harassment court trial|makeover popular|boxer boxing|mayor election|walk leg transplant|wheelchair paralyze disabled|steroid muscle|heir inheritance fortune|fire job unemployed quit|lottery ticket jackpot|sexy handsome attractive|gay lesbian homosexual|trans transition transgender woman|swap switch trade|small tiny shrink|therapist psychologist therapy counselor|kidnap abduct hostage captive|blind sightless|twin double clone|future grown adult|redneck southern hillbilly|mansion estate|dolphin whale|santa christmas|jew jewish hebrew|nazi hitler german germany|address street house live|boss manager|sister sibling brother|owner own|paralympics decathlon|psychic medium|store shop market supermarket grocery|pharmacy drugstore|candy piece trail|quote catchphrase|novel book write author|maid cleaning housekeeper|girlfriend boyfriend date`.split(/\|\s*|\n\s*/).map(g => [...new Set(g.trim().split(' ').map(root))]);
   const syn = new Map(); for (const g of SAME) for (const w of g) syn.set(w, [...new Set([...(syn.get(w) || []), ...g.filter(x => x !== w)])]);
   // what a word sounds like, so "coolaid" and "kool aid" agree
-  const sound = w => w.replace(/(ie|ey|y)$/, 'i').replace(/^kn/, 'n').replace(/ph/g, 'f').replace(/ck|c(?![eiyh])|q/g, 'k').replace(/y/g, 'i').replace(/z/g, 's').replace(/ew|ue/g, 'u').replace(/(.)\1/g, '$1');
+  const sound = w => w.replace(/(ie|ey|y)$/, 'i').replace(/^kn/, 'n').replace(/^wr/, 'r').replace(/s?ch(?=[mnlrw])/g, 'sh').replace(/dt/g, 't').replace(/ph/g, 'f').replace(/ck|c(?![eiyh])|q/g, 'k').replace(/y/g, 'i').replace(/z/g, 's').replace(/ew|ue/g, 'u').replace(/(.)\1/g, '$1');
   // how many slips apart two words are, where two letters the wrong way round is one slip. Gives up past the limit
   let r0 = new Uint8Array(64), r1 = new Uint8Array(64), r2 = new Uint8Array(64);
   const slips = (a, b, max) => {
@@ -44,7 +46,7 @@ const makeSearch = (get, { norm, esc, day, extra = {} }) => {
   const LABEL = { who: x => x.name, gag: x => x.name, arc: x => x.name, spot: x => x.name, ref: x => x.target, cast: x => x.name, list: x => x.name, writer: x => x.name, guest: x => x.name };
   const add = (n, k, w) => { let p = index.get(k); if (!p) index.set(k, p = { d: [], w: [] }); const i = p.d.length - 1; if (p.d[i] === n) { if (p.w[i] < w) p.w[i] = w; } else { p.d.push(n); p.w.push(w); } };
   const put = (kind, x, eps, fields) => {
-    const label = split((LABEL[kind] || (y => y.title))(x)), n = docs.push({ kind, x, eps, also: kind === 'who' ? new Set(split(x.full + ' ' + x.slug + ' ' + x.role).map(root)) : null, plain: plain(kind, x) && new Set(split(plain(kind, x) + ' ' + x.name).map(root)), label: norm(label.join(' ')), toks: [...new Set(label.filter(w => !STOP.has(w)).map(root))] }) - 1;
+    const label = split((LABEL[kind] || (y => y.title))(x)), n = docs.push({ kind, x, eps, also: kind === 'who' ? new Set(split(x.full + ' ' + x.slug + ' ' + x.role).map(root)) : kind === 'top' ? new Set(split(x.words).map(root)) : null, plain: plain(kind, x) && new Set(split(plain(kind, x) + ' ' + x.name).map(root)), label: norm(label.join(' ')), named: /^(who|gag|arc|spot|cast|guest|song|writer|list|game)$/.test(kind) && label.length > 1 && label.join('').length > 6 && label.some(w => !STOP.has(w)), toks: [...new Set(label.filter(w => !STOP.has(w)).map(root))] }) - 1;
     for (const [t, w] of fields) if (t) for (const r of split(t)) if (!STOP.has(r)) add(n, root(r), w);
     for (const r of label) if (STOP.has(r)) add(n, root(r), 1); // "The Who" is still a band
     // names and titles are also found when two of their words are typed as one
@@ -69,6 +71,8 @@ const makeSearch = (get, { norm, esc, day, extra = {} }) => {
     let li; for (const l of D.lists.trim().split('\n')) if (l[0] === '#') { const [id, name, say] = l.slice(2).trim().split('|'); li = { id, name, say }; } else if (li) { li.eps = l.trim().split(',').map(D.byCode).filter(Boolean); put('list', li, [], [[li.name + ' ' + li.id.replace(/-/g, ' '), 2.6], ['watch list what to watch best', 1], [li.say, 1.1]]); } yield;
     const per = new Map(D.people.map(p => [p.slug, p])); for (const t of D.ties) { const a = per.get(t.a), b = per.get(t.b); if (a && b) put('tie', { ...t, title: a.name + ' and ' + b.name, from: a, to: b }, [], [[a.name + ' ' + b.name, 1.5], [t.how, 1.2], ['relationship ' + t.kind, .6]]); if (++i % 80 === 0) yield; }
     for (const x of D.songs) { put('song', x, [x.ep], [[x.title, 2.4], [x.from, 1.5], [x.by, 1.3], [x.text, 1.2], [x.words, 1], ['song music sing singing sang', .8], [x.ep.title, .7], [x.ep.code, 1.2]]); if (++i % 80 === 0) yield; }
+    for (const x of D.ontv) { put('tv', x, [x.ep], [[x.name, 2.5], [x.text, 1.1], [x.spoofs, 1.1], [x.who, .6], [x.words, 1], ['made up fake fictional parody ' + onTvWord[x.kind], .7], [x.ep.title, .5], [x.ep.code, 1]]); if (++i % 80 === 0) yield; }
+    for (const l of D.tops || []) put('top', l, [], [[l.title, 2.6], [l.words, 2.4], ['list every all', 1], [l.intro, .8], [l.rows.map(r => r.name).join(' '), .7]]); yield;
     for (const g of D.guests) { put('guest', g, [], [[g.name, 2.6], [g.all.map(x => x.self ? 'themselves' : x.role).join(' '), 1.1], ['guest star voice appearance', .9], [g.all.map(x => x.note).join(' '), .5], [g.all.map(x => x.ep.title).join(' '), .45]]); if (++i % 80 === 0) yield; }
     for (const g of D.games || []) put('game', g, [], [[g.title, 2.6], [g.words, 1], [g.say, .7]]); yield;
     for (const v of D.videos) { const e = v[2] && D.byCode(v[2]); put('clip', { title: v[1], video: v, ep: e }, e ? [e] : [], [[v[1], 1.9], [v[3], 1.4], ['video scene youtube', .6], [e?.title, .6]]); if (++i % 80 === 0) yield; }
@@ -88,9 +92,9 @@ const makeSearch = (get, { norm, esc, day, extra = {} }) => {
   const guesses = (t, sure) => { const k = (sure ? '!' : '?') + t; let g = known.get(k); if (!g) known.set(k, g = guess(t, sure)); return g; };
   const guess = (t, sure) => {
     const n = t.length, max = n > 5 ? 2 : 1, m = letters(t), s = sound(t), z = letters(s), out = []; if (n < 3) return out;
-    const keep = (v, d) => { if (v.k === t || (sure && (!v.name || d > 1))) return; if (v.k[0] !== t[0] && v.s[0] !== s[0]) d += .7; if (d <= max + .2) out.push([v.k, d - .3 * v.name - Math.min(.2, v.n / 500)]); }; // a real word is only doubted when a name is one slip away
+    const keep = (v, d) => { if (v.k === t || (sure && (!v.name || d > 1))) return; if (v.k[0] !== t[0] && v.s[0] !== s[0]) d += .7; if (d <= max + (v.name && n > 9 ? .7 : .2)) out.push([v.k, d - .3 * v.name - Math.min(.2, v.n / 500)]); }; // a real word is only doubted when a name is one slip away
     for (const v of heard.get(s) || []) keep(v, .3);
-    for (let len = Math.max(3, n - max); len <= n + max; len++) for (const v of list[len] || []) {
+    for (let len = Math.max(3, n - max); len <= n + max + (n > 9); len++) for (const v of list[len] || []) {
       if (v.s === s || (sure && !v.name)) continue; let d = bits(v.m ^ m) <= max * 2 ? slips(t, v.k, n < 4 ? 1 : max) : 9; if (d > 1 && n > 4 && bits(v.z ^ z) <= 2) d = Math.min(d, slips(s, v.s, n > 8 ? 2 : 1) + .5);
       if (d < 9) keep(v, d);
     }
@@ -107,14 +111,14 @@ const makeSearch = (get, { norm, esc, day, extra = {} }) => {
   };
 
   // ---- the search ----
-  const KIND = { who: 1.15, ep: 1.1, gag: 1.12, arc: 1, spot: 1.05, canon: .95, cut: 1, ref: .95, lore: .85, cast: 1, writer: 1.05, list: 1, tie: .8, clip: .8, song: 1, guest: 1.05, game: .9 };
-  const clean = q => norm(q).replace(/\bs(\d{1,2}) ?e(\d{1,2})\b/g, 's$1 e$2').replace(/\b(\d{1,2})x(\d{1,2})\b/g, 's$1 e$2').replace(/\bseason (\d{1,2})\b/g, 's$1').replace(/\b(?:episode|ep) (\d{1,2})\b/g, 'e$1').replace(/^(the )?(very )?(first|1st) (ever )?episode( ever)?$|^(the )?pilot( episode)?$/, 's1 e1 pilot');
+  const KIND = { who: 1.15, ep: 1.1, gag: 1.12, arc: 1, spot: 1.05, canon: .95, cut: 1, ref: .95, lore: .85, cast: 1, writer: 1.05, list: 1, tie: .8, clip: .8, song: 1, tv: 1, top: 1.1, guest: 1.05, game: .9 };
+  const clean = q => norm(bare(q)).replace(/\bs(\d{1,2}) ?e(\d{1,2})\b/g, 's$1 e$2').replace(/\b(\d{1,2})x(\d{1,2})\b/g, 's$1 e$2').replace(/\bseason (\d{1,2})\b/g, 's$1').replace(/\b(?:episode|ep) (\d{1,2})\b/g, 'e$1').replace(/^(the )?(very )?(first|1st) (ever )?episode( ever)?$|^(the )?pilot( episode)?$/, 's1 e1 pilot');
   // nothing fits: the names and titles that look the most like what was typed, so the page is never empty
   const pairs = t => { const w = sound(t).replace(/ /g, ''), o = new Set(); for (let i = 0; i < w.length - 1; i++) o.add(w.slice(i, i + 2)); return o; };
   let shapes;
   const closest = q => {
     const want = split(q).filter(w => w.length > 1).slice(0, 8).map(pairs), out = []; if (!split(q).length) return Object.assign(docs.filter(o => o.kind === 'who').slice(0, 12), { near: true });
-    shapes ||= docs.filter(o => /^(who|ep|gag|arc|spot|cast|list|song|guest)$/.test(o.kind)).map(o => [o, [...new Set(split(o.label))].filter(w => w.length > 2 && !STOP.has(w)).map(pairs)]);
+    shapes ||= docs.filter(o => /^(who|ep|gag|arc|spot|cast|list|top|song|tv|guest)$/.test(o.kind)).map(o => [o, [...new Set(split(o.label))].filter(w => w.length > 2 && !STOP.has(w)).map(pairs)]);
     for (const [o, l] of shapes) { let s = 0; for (const a of want) { let b = 0; for (const x of l) { let n = 0; for (const g of a) if (x.has(g)) n++; const v = 2 * n / (a.size + x.size || 1); if (v > b) b = v; } s += b * b; } out.push({ kind: o.kind, x: o.x, s: s / Math.sqrt(l.length || 1) * (KIND[o.kind] || 1), name: o.label }); }
     out.sort((a, b) => b.s - a.s); return Object.assign(out.slice(0, 12), { near: true });
   };
@@ -136,7 +140,7 @@ const makeSearch = (get, { norm, esc, day, extra = {} }) => {
     const wantEp = /\b(the|that) (one|time|episode|ep) (where|when|with|that|in)\b|\b(episode|ep)s?\b|^one (where|with)\b/.test(norm(q)), scene = ts.length > 1, votes = new Map();
     if (scene) for (const d of hit) { const o = docs[d]; if (o.kind === 'ep' || !o.eps.length) continue; const s = score[d] * share(mask[d]); for (const e of o.eps) { const n = epDoc.get(e); let v = votes.get(n); if (!v) votes.set(n, v = { a: 0, b: 0, c: 0, m: 0 }); if (s > v.a) { v.c = v.b; v.b = v.a; v.a = s; v.m = mask[d]; } else if (s > v.b) { v.c = v.b; v.b = s; } else if (s > v.c) v.c = s; } }
     for (const [n, v] of votes) { if (!mask[n]) hit.push(n); const own = score[n] * share(mask[n]); v.s = Math.max(own, v.a * .8) + .22 * (Math.min(own, v.a) + v.b + v.c); v.m |= mask[n]; }
-    const pair = ts.length === 2 && /\w (and|&|vs?|versus) \w/.test(norm(q)), said = norm(q).trim(), out = [], least = ts.length > 4 ? .36 : ts.length > 1 ? .45 : 1;
+    const pair = ts.length === 2 && /\w (and|&|vs?|versus) \w/.test(norm(q)), said = norm(q).trim(), phrase = ' ' + split(q).join(' ') + ' ', out = [], least = ts.length > 4 ? .36 : ts.length > 1 ? .45 : 1;
     let first = 1e9; for (const d of hit) if (docs[d].kind === 'who' && d < first && alts.every(m => [...m].some(([k, v]) => v > .44 && docs[d].toks.includes(k)))) first = d;
     const any = new Map(); alts.forEach((m, i) => { for (const [k, v] of m) if (v > .4 && v > (any.get(k)?.[0] || 0)) any.set(k, [v, i]); });
     let peak = 0; const pass = low => { for (const d of hit) {
@@ -145,9 +149,10 @@ const makeSearch = (get, { norm, esc, day, extra = {} }) => {
       for (const t of o.toks) { const b = any.get(t); if (b) { near += b[0]; use |= 1 << b[1]; } }
       if (o.also) alts.forEach((m, i) => { if (!(use >> i & 1)) for (const [k, v] of m) if (v > .6 && o.also.has(k)) { use |= 1 << i; break; } });
       const f = near && near / o.toks.length, g = use && bits(use) / ts.length;
-      s *= (1 + .9 * f * g) * KIND[o.kind]; if (f > .9 && g === 1) s *= 1.45; else if (o.kind === 'who' && (g === 1 || f > .9)) s *= 1.35; if (o.kind === 'tie' && g === 1 && pair) s *= 2.4; if (d === first) s *= 1.9; if (o.label === said) s *= 1.6; else if (ts.length === 1 && said.includes(' ') && (' ' + o.label + ' ').includes(' ' + said + ' ')) s *= 3; // the whole phrase is in the title
+      s *= (1 + .9 * f * g) * KIND[o.kind]; if (f > .9 && g === 1) s *= 1.45; else if (o.kind === 'who' && (g === 1 || f > .9)) s *= 1.35; if (o.kind === 'tie' && g === 1 && pair) s *= 2.4; if (o.kind === 'top' && g === 1 && ts.length > 1) s *= 3.6; if (d === first) s *= 1.9; if (o.label === said) s *= 1.6; else if (ts.length === 1 && said.includes(' ') && (' ' + o.label + ' ').includes(' ' + said + ' ')) s *= 3.4; // the whole phrase is in the title
+      else if (o.named && !wantEp && phrase.includes(' ' + o.label + ' ')) s *= 1.9; // the whole name is in what was typed, with more around it
       if (o.plain && scene && !wantEp && !pair) { let n = 0; for (const a of alts) for (const [k, v] of a) if (v > .6 && o.plain.has(k)) { n++; break; } n /= ts.length; if (n >= .6) s *= 1 + 1.6 * n; } // described instead of named
-      if (o.kind === 'ep') s *= wantEp ? 1.9 : scene && ts.length > 2 ? 1.35 : 1; else if (wantEp) s *= o.kind === 'guest' || o.kind === 'song' ? .6 : .92; else if (o.kind === 'song' && /\b(songs?|sings?|singing|sang|sung|music)\b/.test(said)) s *= 1.35;
+      if (o.kind === 'ep') s *= wantEp ? 1.9 : scene && ts.length > 2 ? 1.35 : 1; else if (wantEp) s *= o.kind === 'guest' || o.kind === 'song' || o.kind === 'tv' ? .6 : .92; else if (o.kind === 'song' && /\b(songs?|sings?|singing|sang|sung|music)\b/.test(said)) s *= 1.35;
       out.push({ kind: o.kind, x: o.x, s, base, name: o.label });
     } };
     pass(least); if (!out.length) pass(.3); if (!out.length) return closest(q); out.sort((a, b) => b.s - a.s); const seen = new Set();
@@ -247,7 +252,7 @@ const makeSearch = (get, { norm, esc, day, extra = {} }) => {
     const e = a.eps[0], shot = e && !a.who ? pics.scene(e) || pics.any(e.title) : (a.who && pics.who(a.who)) || (e && pics.scene(e)) || pics.any(a.label);
     return `<section class="found" aria-label="Answer"><a class="found-pic" href="${a.href}" tabindex="-1" aria-hidden="true">${showPic(shot)}</a><div><p class="found-q">${esc(a.label)}</p>${a.title ? `<h3><a href="${a.href}">${esc(a.title)}</a></h3>` : ''}<p${a.title ? '' : ' class="found-a"'}>${esc(a.text)}</p>${a.more ? `<p>${esc(a.more)}</p>` : ''}<p class="meta">${e ? `<a href="${epHref(e)}">${esc(e.code)}, ${esc(e.title)}</a>` : `<a href="${a.href}">See more</a>`}${credit(shot)}</p></div></section>`;
   };
-  const row = ({ pictured, showPic, pics, epHref, play, tube, songPic, songKinds }) => {
+  const row = ({ pictured, showPic, pics, epHref, play, tube, songPic, songKinds, onTvPic, onTvKinds }) => {
     const li = (pic, href, title, text, meta) => `<li>${pic}<div><h3><a href="${href}">${esc(title)}</a></h3>${text ? `<p>${esc(text)}</p>` : ''}${meta ? `<p class="meta">${meta}</p>` : ''}</div></li>`;
     const slug = t => norm(t).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), first = l => l.map(e => pics.scene(e)).find(Boolean) || pics.any('');
     return {
@@ -255,6 +260,8 @@ const makeSearch = (get, { norm, esc, day, extra = {} }) => {
       writer: x => { const to = x.eps.length > 2 ? `writers/${slug(x.name)}/` : epHref(x.eps[0]); return li(pictured('Writer', to, first(x.eps)), to, x.name, `Wrote ${x.eps.slice(0, 4).map(e => e.title).join(', ')}${x.eps.length > 4 ? `, and ${x.eps.length - 4} more` : ''}.`, 'Writer'); },
       list: x => li(pictured('List', `watch/${x.id}/`, first(x.eps)), `watch/${x.id}/`, x.name, x.say, `Watch list, ${x.eps.length} episodes`),
       song: (x, used) => { const p = songPic(x), to = `#song/${x.ep.s}x${x.ep.n}/${x.id}`, shot = p || pics.moment(x.ep, used, x.title + ' ' + x.text) || pics.any(x.title); return li(pictured('Song', to, shot), to, x.title, x.text, `${songKinds[x.kind]}, ${x.kind === 'played' ? 'by' : 'performed by'} ${esc(x.by)}. <a href="${epHref(x.ep)}">${esc(x.ep.code)}, ${esc(x.ep.title)}</a>`); },
+      tv: (x, used) => { const to = '#ontv/' + x.id; return li(pictured('On TV', to, onTvPic(x, used)), to, x.name, x.text, `${onTvKinds[x.kind][1]}${x.real ? ', a real one that the show changed' : ''}. <a href="${epHref(x.ep)}">${esc(x.ep.code)}, ${esc(x.ep.title)}</a>`); },
+      top: x => { const to = '#lists/' + x.id; return li(pictured('List', to, listCover(x, pics, new Set())), to, x.title, x.intro, `The Lists, ${x.rows.length} so far`); },
       guest: x => { const to = '#guests/' + x.slug, a = x.all[0], roles = [...new Set(x.all.map(q => q.self ? 'themselves' : q.role))]; return li(pictured('Guest', to, (x.who && pics.who(x.who.slug)) || (x.clip && pics.clip(x.clip)) || first(x.all.map(q => q.ep))), to, x.name, `Guest star, as ${roles.slice(0, 4).join(', ')}${roles.length > 4 ? ', and more' : ''}.`, x.eps > 1 ? `${x.eps} episodes` : `<a href="${epHref(a.ep)}">${esc(a.ep.code)}, ${esc(a.ep.title)}</a>`); },
       game: x => li(`<a class="found-pic" href="#play/${x.id}" tabindex="-1" aria-hidden="true">${x.art}</a>`, '#play/' + x.id, x.title, x.say, 'A game on the Play page'),
       tie: x => { const p = pics.who(x.from.slug) ? x.from : x.to; return li(pictured('Who', '#who/' + x.a, pics.who(p.slug) || pics.any(x.title)), '#who/' + x.a, x.title, x.how, 'How they know each other'); },

@@ -4,7 +4,7 @@
 import { NAMES } from './buildings-names.js';
 import { STORY_TEXT as S } from './missions-story-data.js';
 
-const HINT = 50, SHAKE = 11, GAP = [13, 85]; // seconds before a clue gives in; m/s2 a fragile load puts up with; meters to keep behind a truck
+const HINT = 50, SHAKE = 15, GAP = [13, 85]; // seconds before a clue gives in; m/s2 a fragile load puts up with, felt over a third of a second so that a tap on the brake costs nothing; meters to keep behind a truck
 
 export const storyModes = kit => {
   const { ctx, fx, H, car, net, play, say, until, guide, unguide, route, need, arch, card, far, mouth } = kit;
@@ -43,14 +43,14 @@ export const storyModes = kit => {
     stopAt, near, name, clueHunt, sign: slug => NAMES[slug] || kit.placeName(slug),
 
     async careful(r, round) {
-      const to = stopAt(round.to), drop = fx.add(fx.beacon(to.x, to.z, 4.2, '#fff', 'Drop off', -1)); const span = far(to, car); let whole = 1, v0 = car.speed, h0 = car.heading, rest = 0;
+      const to = stopAt(round.to), drop = fx.add(fx.beacon(to.x, to.z, 4.2, '#fff', 'Drop off', -1)); const span = far(to, car); let whole = 1, v0 = car.speed, h0 = car.heading, rest = 0, felt = 0;
       const show = () => H.meter(round.thing, whole, whole > .5 ? '#58c93f' : whole > .25 ? '#ffd60a' : '#ff8a7a');
       const go = () => { guide(r, to.x, to.z, '#fff'); H.step(S.careful(name(round.to))); r.live = true; };
       r.knock = false; go(); show();
       r.tick = dt => { // how hard the load is being thrown about: braking, cornering, and bumps
         const dv = (car.speed - v0) / dt, turn = Math.atan2(Math.sin(car.heading - h0), Math.cos(car.heading - h0)) / dt, pull = Math.hypot(Math.min(0, dv), car.speed * turn); v0 = car.speed; h0 = car.heading; rest -= dt;
-        if (ctx.car.state.frozen || dt <= 0) return;
-        let hurt = pull > SHAKE ? Math.min(.35, (pull - SHAKE) / 30) * dt : 0; if (r.knock) { r.knock = false; if (rest <= 0) { hurt += .22; rest = 1.5; } }
+        if (ctx.car.state.frozen || dt <= 0) return; felt += (Math.min(30, pull) - felt) * (1 - Math.exp(-dt / .3));
+        let hurt = felt > SHAKE ? Math.min(.35, (felt - SHAKE) / 25) * dt : 0; if (r.knock) { r.knock = false; if (rest <= 0) { hurt += .22; rest = 1.5; } }
         if (!hurt) return; whole -= hurt; if (hurt > .1) say(S.cracked(round.thing), 1200); show(); if (whole <= 0) { r.tick = null; kit.fail(r, 'broken'); }
       };
       await until(r, () => far(to, car) < Math.max(150, span * .6) || (whole < .6 && rest <= 0));
@@ -61,22 +61,22 @@ export const storyModes = kit => {
 
     async race(r, round) {
       const to = stopAt(round.to), ring = fx.add(fx.beacon(to.x, to.z, 5, '#ffd60a', 'Finish', -1)), whole = Math.max(100, far(to, car));
-      const truck = truckTo(r, round.to, round.truck, 16, 11.5), go = () => { guide(r, to.x, to.z); H.step(S.race(name(round.to))); r.live = true; };
+      const truck = truckTo(r, round.to, round.truck, 16, 10.5), go = () => { guide(r, to.x, to.z); H.step(S.race(name(round.to))); r.live = true; };
       go();
       r.tick = dt => { if (r.held) truck.wait = Math.max(truck.wait || 0, .1); const m = left(truck); H.meter(`Truck: ${Math.round(m)} m to go`, 1 - m / (truck.len[truck.len.length - 1] || 1), '#ffb35c'); if (truck.parked) { r.tick = null; kit.fail(r, 'beaten'); } };
       await until(r, () => far(to, car) < whole * .8);
       const res = await midway(r, to, .4);
-      if (res.right) { truck.wait = 8; say(S.stalled, 1600); } else { truck.top *= 1.12; say(S.hurried, 1600); }
+      if (res.right) { truck.wait = 10; say(S.stalled, 1600); } else { truck.top *= 1.06; say(S.hurried, 1600); }
       go(); await until(r, () => far(to, car) < 7);
       r.tick = null; r.live = false; fx.remove(ring); fx.remove(truck); unguide(r); H.meter(null); say(S.ahead, 1500); return res;
     },
 
     async shadow(r, round) {
-      const truck = truckTo(r, round.to, round.truck, 34, 11), pin = { x: truck.x, z: truck.z, color: '#ffb35c', shape: 'ring', edge: true }; let heat = 0, lost = 0, t = 0, label = '';
+      const truck = truckTo(r, round.to, round.truck, 45, 11), pin = { x: truck.x, z: truck.z, color: '#ffb35c', shape: 'ring', edge: true }; let heat = 0, lost = 0, t = 0, label = '';
       play.pins.set('mission-target', pin); H.step(S.shadow); r.live = true;
       await until(r, dt => {
         const d = far(truck, car); t += dt; pin.x = truck.x; pin.z = truck.z;
-        if (truck.parked) label = S.parkedUp; else if (t > 4 && d < GAP[0]) { heat += dt / 3.5; label = S.close; } else if (d > GAP[1]) { lost += dt; label = S.wide; } else { label = S.good; heat = Math.max(0, heat - dt * .12); lost = Math.max(0, lost - dt * .5); }
+        if (truck.parked) label = S.parkedUp; else if (t > 6 && d < GAP[0]) { heat += dt / 3.5; label = S.close; } else if (d > GAP[1]) { lost += dt; label = S.wide; } else { label = S.good; heat = Math.max(0, heat - dt * .12); lost = Math.max(0, lost - dt * .5); }
         H.meter(label, truck.parked ? 1 : label === S.wide ? 1 - lost / 14 : Math.max(.04, heat), label === S.good || truck.parked ? '#58c93f' : '#ff8a7a');
         if (heat >= 1) kit.fail(r, 'spotted'); else if (lost > 14 && !truck.parked) kit.fail(r, 'lostIt');
         return truck.parked && d < 45;
