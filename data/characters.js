@@ -375,12 +375,16 @@ const CHARACTERS_RAW = String.raw`
 - He refused to believe the claim until Peter beat him in a drinking contest.|5x10
 - His companion is O'Brian, a talking sheep who serves as his version of Brian.|5x10
 - He creates a puzzle: Peter's Griffin ancestors all look like Mickey, though they should not be related to Peter by blood.|
+- His name came up again nine seasons after Peter found him.|14x2
+- A later story calls Francis Peter's dad throughout, as if the trip to Ireland had never happened.|24x5
 # karen-griffin|Karen Griffin|Karen Griffin|Peter's sister, pro wrestler|Kate McKinnon|14x6
 > Peter's big sister wrestles for a living and practiced on him first.
 - She is a professional wrestler who performs under the stage name Heavy Flo.|14x6
 - She bullied Peter exactly the way he bullies Meg, and their parents let it happen.|14x6
 - She shared his embarrassing secrets with his friends, including the stutter he gets when he is upset.|14x6
 - Meg knocked her into a coma with a chair during a match, and Peter declined to help her recover.|14x6
+- She normally spends Thanksgiving with her mother, and she wrote to Peter only because that was not possible.|14x6
+- She flattened Peter in a friendly family football game and finished with her trademark wrestling move.|14x6
 # carol-west|Carol West|Carol West (née Pewterschmidt)|Lois's much-married sister|Carol Kane; Julie Hagerty|3x11
 > Her list of former last names takes longer to read than some of the marriages lasted.
 - Mayor Adam West was at least her tenth husband, after a run of surnames from Johnson to Fong.|9x15
@@ -397,6 +401,8 @@ const CHARACTERS_RAW = String.raw`
 - He introduces everyone to his wife, Marian, who is imaginary.|4x17
 - He nearly added Peter to his list of victims before being sent back to the institution.|4x17
 - He was wrongly blamed for a second series of killings and helped Peter solve them before he slipped away.|10x16
+- His voice changed between visits: Robert Downey Jr. played him first, then Oliver Vaquer.|4x17,10x16
+- Lois was on the phone swearing that he was still locked up shortly before she found him in her own house.|10x16
 # neil-goldman|Neil Goldman|Neil Goldman|School newspaper editor, Meg's admirer|Seth Green|2x14
 > Head cheerleader of the Meg Griffin fan club, membership one, and a surprisingly smooth talker without dental work.
 - Without his retainer he has a deep, velvety voice supplied by Seth MacFarlane.|2x19
@@ -431,6 +437,7 @@ const CHARACTERS_RAW = String.raw`
 - She beat up Stewie with a Barbie doll while she was still a newborn.|7x13
 - She was more than two seasons old before she met her brother Kevin, who had been listed as missing.|10x6
 - She officially turned one at a party overshadowed by a feud between Lois and Donna.|12x20
+- Her hair is usually blonde, but in one episode it is black like her mother's.|21x4
 # jillian|Jillian Russell-Wilcox|Jillian Russell-Wilcox (née Russell)|Brian's longest relationship|Drew Barrymore|5x5
 > Cheerful, kind, and unburdened by facts. Losing her may be the biggest mistake Brian ever made.
 - She thought Rhode Island's capital was Rhode Island City and that Hitler was still alive.|5x5
@@ -485,12 +492,17 @@ const CHARACTERS_RAW = String.raw`
 - He was fired and replaced by Stella, a deaf woman, but was eventually back at work.|10x11,17x9
 - He has children, and he plays Santa for them on Christmas while pretending to know nothing about it.|16x9
 - He joined his fellow workers in standing up for Peter at the brewery.|20x8
+- His voice, Mark Hentemann, also wrote the episode that introduced him.|4x13
+- The Decepticon Soundwave once held his job at the brewery.|4x16
 # fouad|Fouad|Fouad|Brewery worker and student of irony|Mike Henry|5x7
 > No joke is complete until he has laughed loudly and explained why it worked.
 - He first appeared because Peter credited him with explaining sarcasm.|5x7
 - Peter suspected him of being in the country illegally, shortly before learning that he himself was.|6x6
 - He swapped bodies with a studio ostrich when Stewie's machine scrambled the town.|16x17
 - He was gone long enough that Brian was surprised to hear he still lived in Quahog.|21x10
+- Early drawings gave him a beard.|5x7
+- He is the officer waiting in the prison block in the show's first Star Wars special.|6x1
+- Stewie once dreamed of him sitting on a bench for characters the show had stopped using.|14x15
 # carl|Carl|Carl|Mini-Mart manager and film buff|H. Jon Benjamin|4x23
 > He can tell you the running time of anything and the price of nothing.
 - His film knowledge came from years of drinking on the couch and watching movies.|9x10
@@ -506,17 +518,23 @@ const CHARACTERS_RAW = String.raw`
 - He plays piano, and he auditioned to be the organist at the local church.|5x15
 - He inherited the Evil Monkey from Chris's closet, though it was never actually evil.|8x5
 - His colonial counterpart was beheaded, and the head landed so that the face finally looked normal.|7x16
+- His upside-down face is not his only problem: he also has no bottom.|3x14
+- He tried out for a preschool TV show at 15, far too old for the part.|8x13
 # jasper|Jasper|Jasper|Brian's cousin, dance instructor|Seth MacFarlane|2x18
 > Brian's Los Angeles cousin lives for dancing and never misses the opportunity for a one-liner.
 - He taught dance at Club Med and lent Brian his Los Angeles apartment.|3x2
 - Peter once brought him home to be the family's new dog.|2x18
 - He told the Griffins about Brian's secret film career so they would come and support him.|3x2
 - He married Ricardo in the Griffins' backyard after Brian forced the mayor to drop a ban on same-sex marriage.|4x25
+- He sang the party hit "Hot Hot Hot" at Club Med.|3x1
+- His top is pale green the first time we see him and pink the next.|2x18,3x2
 # ricardo|Ricardo|Ricardo|Jasper's husband||3x2
 > A quiet man whose wedding turned into a citywide political crisis.
 - He is from the Philippines and met Jasper through Club Med.|3x2
 - His wedding nearly fell through when Mayor West tried to ban same-sex marriage to distract from a scandal.|4x25
 - He and Jasper returned to Quahog together to attend Brian's funeral.|12x6
+- He and Jasper are on screen for just a few frames while Stewie rides through a pride parade.|4x14
+- In a scene cut from his wedding, he asks Stewie what is going on, and Stewie replies in Tagalog.|4x25
 # bertram|Bertram|Bertram|Stewie's half brother and rival|Wallace Shawn|3x11
 > The only baby in Quahog as dangerous as Stewie, and he has the head to prove they are related.
 - He debuted before he was even conceived, fighting Stewie as a sperm cell in a microscopic space battle.|3x11
@@ -524,6 +542,7 @@ const CHARACTERS_RAW = String.raw`
 - He fought Stewie for control of the playground, lost, and fled.|4x22
 - He went back to the Renaissance and killed Leonardo da Vinci in order to erase Stewie from history.|9x16
 - Stewie killed him with a crossbow and then had to repair the timeline himself.|9x16
+- The producers debated whether to bring him back at all, since he had been gone for several years.|4x22
 # vinny|Vinny|Vinny|Brian's temporary replacement|Tony Sirico|12x6
 > He had a short stay, a wise-guy attitude, and a surprisingly good heart.
 - The Griffins bought him from a local pet shop after Brian was killed.|12x6
@@ -538,6 +557,9 @@ const CHARACTERS_RAW = String.raw`
 - He played the flute every morning, tutored Chris, and wrote Peter a novelty song.|7x5
 - Brian moved out because of him and stayed first with Cleveland and then with Quagmire.|7x5
 - Stewie killed him over his treatment of Rupert and forged a suicide note.|7x5
+- He was first drawn as a golden retriever, but the color changed so that he would stand out in the yellow kitchen.|7x5
+- He sang "Summer Nights" from Grease as a duet with Lois.|7x5
+- He borrowed Brian's old line about a dry martini and changed it to ask for hugs.|7x5
 # nate-griffin|Nate Griffin|Nathaniel Griffin|Peter's ancestor||3x14
 > Peter found him in the library records, and nothing about the family tree was simple after that.
 - He was enslaved by the Pewterschmidts, and Peter collected reparations for it from Carter.|3x14
@@ -545,12 +567,15 @@ const CHARACTERS_RAW = String.raw`
 - He eloped with a Pewterschmidt daughter, so the two families were joined long before Peter and Lois.|4x27
 - He founded the Department of Motor Vehicles for the specific purpose of annoying white people.|4x27
 - His original name is said to have been Richard Bachman, and he picked Nate Griffin as his American name.|
+- He appeared to Peter in a bathroom mirror to give him advice.|3x14
 # buzz-killington|Buzz Killington|Buzz Killington|Victorian party guest|Danny Smith|5x5
 > He was the life of the party in the late 1800s, and he has the inkblots to prove it.
 - He stopped a drinking party cold by asking everyone to discuss inkblot drawings.|5x5
 - He auditioned to fill Joe's place in the group when Joe got his legs back.|6x3
 - Stewie used him as an insult when describing New Brian.|7x5
 - He holds third place on Quahog's comedy leaderboard, against all available evidence.|23x4
+- Drew Barrymore named his debut as her favorite cutaway in the episode.|5x5
+- On his third visit he bothered Stewie, not Peter, for a change.|7x5
 # pearl-burton|Pearl Burton|Pearl Burton|Retired jingle singer|Alex Borstein|3x17
 > A great voice that the world only wanted to hear selling things.
 - She sang opera at Carnegie Hall, where the audience drowned her out with requests for her commercials.|3x17
@@ -671,6 +696,7 @@ const CHARACTERS_RAW = String.raw`
 - On his way to a meeting, a grease truck exploded and cost him his suit and his hearing.|11x4
 - He supplied the drugs that Brian and Stewie used to frame Jake Tucker.|4x1
 - Mike Henry named him Jay at a live show, after a fan who had asked, but the series never made it official.|
+- He closed the show's comeback episode by telling America how good it was to be back.|4x1
 # ida-davis|Ida Davis|Ida Davis|Quagmire's parent, decorated Navy veteran|Seth MacFarlane|8x18
 > A Vietnam War pilot who came to Quahog to be honored and to begin living openly as herself.
 - She came to town for a military honor and told her son that she is a woman and planned to transition.|8x18
@@ -720,6 +746,7 @@ const CHARACTERS_RAW = String.raw`
 - A car crashed through his own living room, which taught him how his victims feel.|4x24
 - An evil clone of Stewie lured him through a wall, broke him, and drank the spill.|9x12
 - He introduced his parents to his girlfriend, a bottle of chocolate drink, and his father was not pleased.|11x12
+- A judge once begged a courtroom to stop saying "Oh no!" because it kept bringing him through the wall.|6x4
 # wild-west|Wild West|Wild Wild West|Mayor of Quahog after Adam West|Sam Elliott|19x7
 > He rode in to visit, rode out as mayor, and never once looked hurried.
 - He is the late Mayor Adam West's cousin and came to Quahog only for a visit.|19x7
@@ -1576,6 +1603,7 @@ const CHARACTERS_RAW = String.raw`
 - The counselor swapped everybody around, and she was matched with Peter.|13x18
 - Her phone gave away the spot where she and Peter were hiding.|13x18
 - Somebody who looks just like her attends Peter's bachelor party in a later story.|18x6
+- Seeing her paired with Peter made Lois so jealous that she insisted on going home.|13x18
 # lindsey|Lindsey the Lois Look-Alike|Lindsey|Chris's familiar girlfriend|Elliot Page|10x13
 > Chris brought home a girl who could pass for his mother. Everybody noticed, including Quagmire.
 - She dated Chris while Peter was in Hollywood with Tom Tucker.|10x13
