@@ -106,8 +106,9 @@ const startPuzzles = h => {
         const li = e.target.closest('li'); if (!li || done || e.button || e.target.closest('button') || (e.pointerType !== 'mouse' && !e.target.closest('.or-grip'))) return; e.preventDefault();
         let from = e.clientY; li.classList.add('held'); list.setPointerCapture(e.pointerId);
         const move = v => {
-          const up = li.previousElementSibling, down = li.nextElementSibling, y = v.clientY, top = li.offsetTop;
-          if (up && y < up.getBoundingClientRect().top + up.offsetHeight / 2) up.before(li); else if (down && y > down.getBoundingClientRect().top + down.offsetHeight / 2) down.after(li);
+          const y = v.clientY, top = li.offsetTop; // a quick drag can pass several rows at once
+          for (let up; (up = li.previousElementSibling) && y < up.getBoundingClientRect().top + up.offsetHeight / 2;) up.before(li);
+          for (let down; (down = li.nextElementSibling) && y > down.getBoundingClientRect().top + down.offsetHeight / 2;) down.after(li);
           from += li.offsetTop - top; li.style.transform = `translateY(${y - from}px)`;
         }, end = () => { list.removeEventListener('pointermove', move); list.removeEventListener('pointerup', end); list.removeEventListener('pointercancel', end); li.classList.remove('held'); li.style.transform = ''; ends(); say(`Now number ${rows().indexOf(li) + 1} of ${N}.`); };
         list.addEventListener('pointermove', move); list.addEventListener('pointerup', end); list.addEventListener('pointercancel', end);
