@@ -41,7 +41,7 @@ export const buildRaces = ctx => {
   let popT = 0; const shout = (big, small = '', bad = false, secs = 1.8) => { pop.innerHTML = '<b></b><span></span>'; pop.firstChild.textContent = big; pop.lastChild.textContent = small; pop.classList.toggle('bad', bad); pop.hidden = false; popT = secs; };
 
   // ---- the courses, each one worked out the first time it is needed ----
-  const built = new Map(), courseOf = id => { if (!built.has(id)) { const d = COURSES.find(c => c.id === id); let c = null; try { c = d && buildCourse(net, d); } catch (e) { console.warn('no course for ' + id, e); } if (c) c.times = [0, c.par * 1.32, c.par * 1.16, c.par * 1.05]; built.set(id, c); } return built.get(id); };
+  const built = new Map(), courseOf = id => { if (!built.has(id)) { const d = COURSES.find(c => c.id === id); let c = null; try { c = d && buildCourse(net, d); } catch (e) { console.warn('no course for ' + id, e); } if (c) c.times = [0, c.par * 1.5, c.par * 1.2, c.par * 1.05]; built.set(id, c); } return built.get(id); };
   const spots = COURSES.filter(d => d.roads.every(id => net.roads.some(r => r.id === id))).map(d => { const r = net.roads.find(o => o.id === d.roads[0]); let best = 1e9, x = 0, z = 0; for (let s = 0; s <= r.len; s += 2) { const p = net.at(r, s), e = Math.hypot(p.x - d.start[0], p.z - d.start[1]); if (e < best) { best = e; x = p.x; z = p.z; } } return { id: d.id, def: d, x, z, beacon: null, pin: { x, z, color: '#ff8a1f', shape: 'star' } }; });
   for (const s of spots) { s.beacon = fx.keep(fx.beacon(s.x, s.z, SPOT_R, '#ff8a1f', 'Race', -1)); s.beacon.see = 90; s.beacon.obj.visible = false; play.pins.set('race:' + s.id, s.pin); }
 
