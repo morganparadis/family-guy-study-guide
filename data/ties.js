@@ -860,6 +860,41 @@ steve-bellows|peter|enemies|He planned to kill Peter along with the rest of Joe'
 eliza-pinchley|nigel-pinchley|family|He is her father.|3x4
 eliza-pinchley|stewie|friends|Stewie taught her proper speech to win a bet.|3x4
 eliza-pinchley|brian|knows|Brian bet against Stewie's speech lessons for her.|3x4
+amanda-rebecca|peter|knows|Peter could not stop watching her counseling tapes.|2x13
+amanda-rebecca|lois|enemies|Lois had to put herself on tape to win Peter back from her.|2x13
+luke-inmate|meg|love|They fell for each other by letter, and she went to jail for hiding him.|8x11
+luke-inmate|joe|enemies|Joe came after him when Peter gave him the tip.|8x11
+luke-inmate|peter|enemies|Peter turned him in.|8x11
+martha-hotline|brian|enemies|She turned him down, and he let his landlord frame her.|16x7
+martha-hotline|lou-spinazola|enemies|He hid drugs in her desk to help Brian.|16x7
+toby-kidney|meg|knows|He stole her kidney, and she made him finish the date anyway.|11x12
+mr-cow|peter|friends|Peter broke him out of the burger plant to be his star witness.|6x8
+mother-maggie|peter|friends|Peter adored her show and was heartbroken when it was canceled.|10x18
+mother-maggie|stewie|work|Stewie joined her cast while he was disguised as a girl.|8x13
+mother-maggie|julie-jolly-farm|work|Julie was one of the young actors on her show.|8x13
+randall-jolly-farm|julie-jolly-farm|love|He was her boyfriend, and he treated her badly.|8x13
+randall-jolly-farm|stewie|enemies|He made Stewie's time on the show miserable.|8x13
+prince-faisal|meg|love|He asked her to marry him, and she said yes.|10x20
+prince-faisal|stewie|enemies|Stewie shot him while trying to rescue Meg.|10x20
+mr-stone|peter|work|He hired Peter to warn people about smoking.|12x15
+mrs-wilson|peter|work|She was his third grade teacher twice, as a boy and as a grown man.|7x6
+omar-speller|peter|enemies|Peter beat him in the third grade spelling bee.|7x6
+omar-speller|mrs-wilson|work|He was in her class.|7x6
+flappy|meg|work|He gave her a job and believed her sad story.|2x5
+flappy|stewie|knows|He thought that Stewie was Meg's baby.|2x5
+leonard-cornfeathers|peter|enemies|He sent Peter on a made-up vision quest to test his story.|1x6
+leonard-cornfeathers|lois|knows|She lost the family car at his casino.|1x6
+snuffles|brian|knows|Brian mistook a photo of Snuffles for one of himself.|19x2
+snuffles|peter|family|Snuffles was one of the family dogs.|19x2
+rufus-griffin|peter|family|They are cousins.|2x9
+ulysses-griffin|peter|family|He is one of Peter's ancestors, and Peter tells his story.|2x18
+griffin-ancestors|peter|family|They are the relatives Peter brings up whenever he needs a good example.|2x8
+griffin-ancestors|ulysses-griffin|family|He is one more Griffin from the history books.|2x18
+james-the-cat|quagmire|friends|He was Quagmire's cat.|7x12
+james-the-cat|peter|enemies|Peter killed him by accident during a prank and then went after the reward.|7x12
+loka|chris|love|They were married by local custom because he danced with her.|4x13
+carrie-dog-lover|quagmire|love|They were engaged until he admitted that he hates dogs.|20x3
+carrie-dog-lover|brian|knows|Brian posed as Quagmire's pet and gave her the ring.|20x3
 `;
 // Episodes each character appears in, mostly from the wiki's cast lists. * means nearly every episode.
 // Plain mentions and scenes only on the DVD are left out, and the lists have gaps.
@@ -1107,4 +1142,24 @@ bj-bruce-jeffrey|25x0b
 the-devil|25x0
 steve-bellows|3x4
 eliza-pinchley|3x4
+amanda-rebecca|2x13,4x14
+luke-inmate|8x11
+martha-hotline|16x7
+toby-kidney|11x12
+mr-cow|6x8
+mother-maggie|8x13,10x18
+randall-jolly-farm|8x13
+prince-faisal|10x20
+mr-stone|12x15
+mrs-wilson|7x6,18x17
+omar-speller|7x6
+flappy|2x5
+leonard-cornfeathers|1x6
+snuffles|19x2
+rufus-griffin|2x9
+ulysses-griffin|2x18
+griffin-ancestors|2x8,2x4,2x17,3x14,4x13,4x28,10x7,14x11
+james-the-cat|7x12
+loka|4x13
+carrie-dog-lover|20x3
 `;

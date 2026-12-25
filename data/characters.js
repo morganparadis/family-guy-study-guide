@@ -2311,4 +2311,140 @@ const CHARACTERS_RAW = String.raw`
 - She spoke beautifully at the party until an accident brought the old accent right back.|3x4
 - Her father was hanged, and she was sent to an orphanage.|3x4
 - She wrote Stewie a letter that included her plan to kill Lois.|3x4
+# amanda-rebecca|Dr. Amanda Rebecca|Dr. Amanda Rebecca|Host of the marriage tapes|Victoria Principal|2x13
+> She was hired to save the marriage. Peter could not take his eyes off the screen, which was not the same thing.
+- She is an adult film star who is the host of a set of marriage counseling tapes.|2x13
+- Peter got hooked on the tapes, but not on the advice.|2x13
+- Lois won him back by adding a scene of her own to one of the videos.|2x13
+- Two moments from her story come back in a season 4 montage.|4x14
+- Her voice is Victoria Principal, one of the stars of Dallas.|2x13
+# luke-inmate|Luke|Luke|Meg's prison pen pal|Chace Crawford|8x11
+> He wrote a good letter. The trouble started when he delivered himself.
+- He was an inmate at the local prison, and he and Meg got to know each other by mail.|8x11
+- Meg slipped away from home to visit him.|8x11
+- He broke out and went straight to her.|8x11
+- Peter told Joe about him, and Meg was locked up for hiding him.|8x11
+- Stewie compared him and Meg to a wild woman who meets an even wilder man.|8x11
+# martha-hotline|Martha|Martha|Brian's co-worker at the hotline|Kristen Bell|16x7
+> She was about to say she was sorry. The police showed up first.
+- She worked with Brian at a suicide hotline, a job he took because he owed Lou Spinazola rent.|16x7
+- She was not interested in Brian, so he studied her Facebook page for clues.|16x7
+- Lou planted drugs in her desk, and Brian went along with it.|16x7
+- She apologized to Brian just as the police came for her.|16x7
+- Then she attacked him, and he broke a leg on the stairs.|16x7
+# toby-kidney|Toby|Toby|Meg's Valentine's Day date|Keir Gilchrist|11x12
+> Other boys take a girl's heart. He was more practical about it.
+- He went out with Meg on Valentine's Day and stole one of her kidneys.|11x12
+- Meg said that he still had to spend the whole day with her.|11x12
+- He gave the kidney back in the end, and Meg keeps it in her bedroom.|11x12
+- He also removed a conjoined twin that Meg never knew she had, and used it as a bookmark.|11x12
+- Their day together is set to Frank Sinatra singing "Let's Fall in Love."|11x12
+# mr-cow|Mr. Cow|Mr. Cow|Talking cow and star witness|Ricardo Montalban|6x8
+> Every whistleblower takes a risk. This one was also on the menu.
+- He is a talking cow created by genetic engineering.|6x8
+- Peter found him after sneaking into the plant that supplies McBurgertown.|6x8
+- The two of them escaped together so that he could tell the world about the company.|6x8
+- He was one of the last roles of Ricardo Montalban, who died a year and a day after the episode aired.|6x8
+# mother-maggie|Mother Maggie|Mother Maggie|Host of the Jolly Farm Revue|Anne Hathaway; Katharine McPhee|8x13
+> She keeps a farm full of puppets in line. Peter thinks that she is speaking right to him.
+- She is the host of the American version of Stewie's favorite show, Jolly Farm.|8x13
+- She was introducing the letter T when Stewie pulled off his disguise on the air.|8x13
+- Peter got so attached to her that he said they were like twins separated at birth.|10x18
+- Her show was canceled, and Peter took it hard.|10x18
+- Two different performers have played her. Katharine McPhee took over from Anne Hathaway.|8x13,10x18
+# randall-jolly-farm|Randall|Randall|The rude boy on the Jolly Farm set||8x13
+> Every cast has one. This one also had the girl.
+- He was one of the young actors on the Jolly Farm Revue.|8x13
+- Stewie could not stand him, even before finding out that he was Julie's boyfriend.|8x13
+- He was no better as a boyfriend than he was as a co-star.|8x13
+- Julie went back to him after Stewie gave up his disguise.|8x13
+# prince-faisal|Prince Faisal|Prince Faisal|The prince Meg almost married||10x20
+> He asked politely, and he offered her a plane ticket home. Nobody told Stewie that part.
+- His father bought Meg from kidnappers because he wanted a bride for his son.|10x20
+- He told Meg that he would fly her home if she did not want to marry him.|10x20
+- She liked him and said yes.|10x20
+- Stewie shot him a moment later, thinking that this was a rescue.|10x20
+- Stewie wiped Meg's memory, because she remembered that he had died but not who did it.|10x20
+# mr-stone|Mr. Stone|Mr. Stone|Head of an anti-smoking campaign|John Viener|12x15
+> He needed the sickest smoker in town. Then he needed him to stay that way.
+- He made Peter the face of a campaign against cigarettes.|12x15
+- Peter had to look terrible for the ads, so he had to keep on smoking.|12x15
+- He dropped Peter after a NASCAR event, when he saw that his spokesman was nothing special.|12x15
+- Peter Dinklage was announced for the part, but John Viener is the one who voices him.|12x15
+# mrs-wilson|Mrs. Wilson|Mrs. Wilson|Peter's third grade teacher|Debbie Reynolds|7x6
+> She taught Peter in third grade when he was a boy. Then she had to do it all over again.
+- She teaches at Martin Mull Elementary.|7x6
+- Peter came back to her class as a grown man because he had never finished third grade.|7x6
+- He told the class a rude story about her and forgot that she was the teacher in it.|7x6
+- She is among the dead people Peter sees in a later vision, although the show never said how she died.|18x17
+# omar-speller|Omar|Omar|Star of the third grade|Chace Crawford|7x6
+> He was the best speller in the room until one word got in his way.
+- He was the top student in the class that Peter joined.|7x6
+- He was the one to beat at the spelling bee.|7x6
+- The word that knocked him out was "coagulate."|7x6
+- Peter won the bee once he was gone, and that let him pass third grade.|7x6
+# flappy|Flappy|Flappy|Owner of the pancake house||2x5
+> He runs a pancake house with a big heart. Meg took full advantage of it.
+- He owns Flappy Jack's House of Pancakes.|2x5
+- He hired Meg as a waitress when she wanted to buy a Prada bag.|2x5
+- He believed that she was a single mom and that Stewie was her baby.|2x5
+- Meg added that the baby had a drug problem, and the tips got better.|2x5
+- A kind redheaded server helped Meg get the job. The script calls her Delores.|2x7,2x5
+# leonard-cornfeathers|Leonard Cornfeathers|Leonard Cornfeathers|Casino boss|Bobby Slayton|1x6
+> Peter told him a tall tale. He came back with a taller one.
+- He is in charge of the casino where Lois gambled away the family car.|1x6
+- Peter claimed to be part of the tribe so that he could get the car back.|1x6
+- He made up a vision quest to see if Peter meant it.|1x6
+- The joke was on him, because Peter really did have a vision. It was the Fonz.|1x6
+# snuffles|Snuffles|Snuffles|The Griffins' other dog||19x2
+> Brian found a photo of himself with the family. It was not him.
+- Snuffles was a dog who lived with the Griffins.|19x2
+- Brian came across an old picture of Snuffles and thought that he was looking at himself.|19x2
+- Stewie told Brian who was really in the photo.|19x2
+- Snuffles was hit by a car, according to Stewie.|19x2
+# rufus-griffin|Rufus Griffin|Rufus Griffin|Peter's movie-making cousin||2x9
+> He took Hollywood's biggest hits and made them his own, one title at a time.
+- He is Peter's cousin, and he made blaxploitation takeoffs of Hollywood hits, including one on Back to the Future.|2x9
+- His golf comedy was called Caddyblack.|2x9
+- His firefighter movie was Blackdraft.|2x9
+- For his version of Kramer vs. Kramer, he just put the word "Black" in front.|2x9
+- Peter was amazed a season later to find a Black ancestor, and seemed to forget all about him.|3x14
+# ulysses-griffin|Ulysses S. Griffin|Ulysses S. Griffin|The Griffin who ended the Civil War||2x18
+> Some generals win with strategy. This one won with a strong stomach.
+- He is a Griffin ancestor from the time of the Civil War.|2x18
+- He beat Robert E. Lee in a drinking contest, and that settled the war.|2x18
+- He is modeled on General Ulysses S. Grant.|2x18
+- The real Lee was known for not drinking at all, so it was hardly a fair fight.|2x18
+# griffin-ancestors|The Griffin Ancestors|The Griffin Ancestors|Peter's very odd family tree||2x8
+> Whatever Peter is about to do, somebody in his family did it first. Most of them did it badly.
+- Huck Griffin rode a raft down the river, which Peter took as proof that he could handle a boat.|2x8
+- Angus Griffin, from Scotland, came up with golf.|2x4
+- Jabba the Griffin was a very large great-great-uncle who looked like somebody from Star Wars.|2x17
+- Osias Griffin was one of the first people to own a telephone.|3x14
+- Thomas Griffin was a famous philosopher.|3x14
+- King Arthur Griffin sat on a throne.|4x13
+- One great-aunt was Ella Fitzgerald Griffin, and another was known as Legs Go All the Way Up Griffin.|4x28,10x7
+- Before Stewie, the last star in the family was a great-aunt who was a queen of the burlesque stage.|14x11
+# james-the-cat|James|James the Cat|Quagmire's cat||7x12
+> He was orange, he had a comfortable home, and he ran into Peter.
+- He belonged to Quagmire, who thought at first that he might be hiding under the house.|7x12
+- Peter and the guys shaved him as a prank, and it killed him.|7x12
+- Peter kept on going because he had heard that cats have nine lives.|7x12
+- Quagmire offered a reward for him, and Peter tried to collect it.|7x12
+- He was white in early drawings. Seth MacFarlane found that dull, so he became orange.|7x12
+- Peter's blunt confession about him is echoed by one that Brian makes to Quagmire a season later.|8x18
+# loka|Loka|Loka|Chris's accidental wife||4x13
+> One dance, and Chris was a married man. Nobody had explained the custom to him.
+- She is the daughter of a chief in the South American village where Chris went with the Peace Corps.|4x13
+- Chris got the whole village dancing, and by local custom that made her his wife.|4x13
+- Chris's trouble in Mexico years later is a lot like his time with her.|15x19
+- She still counts, which means that his later wedding was not his first.|19x5
+# carrie-dog-lover|Carrie|Carrie|Quagmire's dog-loving fiancee||20x3
+> She had a pack of rescue dogs. He had a secret and a borrowed pet named Brian.
+- She met Quagmire on Halloween while she was out with her niece. She told him that she was the Purge.|20x3
+- Quagmire hid his dislike of dogs and had Brian play his pet.|20x3
+- He told her that the dog was named Harvey, then Bob Weinstein, then Spot.|20x3
+- Brian handed her an engagement ring to get Quagmire in trouble, and she said yes.|20x3
+- Quagmire said "walk" at the engagement dinner, and all of her dogs went wild.|20x3
+- She lost her fiance when he finally admitted that he cannot stand dogs.|20x3
 `;
