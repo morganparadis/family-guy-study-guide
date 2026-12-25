@@ -2531,7 +2531,7 @@ const CHARACTERS_RAW = String.raw`
 - She was introducing the letter T when Stewie pulled off his disguise on the air.|8x13
 - Peter got so attached to her that he said they were like twins separated at birth.|10x18
 - Her show was canceled, and Peter took it hard.|10x18
-- Two different performers have played her. Katharine McPhee took over from Anne Hathaway.|8x13,10x18
+- On the American show, Katharine McPhee took over her voice from Anne Hathaway.|8x13,10x18
 - An earlier Mother Maggie, voiced by Lauren Graham, was part of the British show that Stewie ran away to join. He found a shabby set and an unkind cast.|3x20
 # randall-jolly-farm|Randall|Randall|The rude boy on the Jolly Farm set||8x13
 > Every cast has one. This one also had the girl.
