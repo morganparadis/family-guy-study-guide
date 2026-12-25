@@ -1,0 +1,18 @@
+/* "Five clues" and "Two truths and a lie" */
+.big-n{display:block;font:400 96px/1 "Lilita One","Arial Black",sans-serif;color:var(--red);margin:auto;transform:rotate(-6deg)}
+.five{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.five li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;border:3px solid var(--k);background:#fff;color:#111;padding:10px 14px;font-weight:600;overflow-wrap:anywhere}
+.five b{display:grid;place-items:center;width:40px;height:40px;border:3px solid var(--k);border-radius:50%;background:var(--sun);font:400 20px/1 "Lilita One","Arial Black",sans-serif}
+.five li.shut{background:none;border-style:dashed;color:inherit;font-weight:400}.five li.shut b{background:#fff}
+.worth{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:800}
+.guess{display:grid;gap:10px}.guess label{font-weight:800}.guess .hold{position:relative}.guess input{width:100%;box-sizing:border-box}
+.guess ul{position:absolute;z-index:5;left:0;right:0;top:100%;margin:0;padding:0;list-style:none;border:3px solid var(--k);border-top:0;background:#fff;color:#111;max-height:270px;overflow:auto}
+.guess li{padding:12px 14px;min-height:44px;box-sizing:border-box;cursor:pointer;overflow-wrap:anywhere}.guess li[aria-selected=true],.guess li:hover{background:var(--sun)}
+.tries{font-weight:600}.tries s{margin-right:10px}
+.its{display:grid;grid-template-columns:220px minmax(0,1fr);gap:22px;align-items:center}.its>.face{width:200px;height:200px}.its>img{width:100%;border:4px solid var(--k);display:block}.its h2{margin-top:0}
+.facts3{display:grid;gap:10px;list-style:none;margin:0;padding:0}.facts3 li{border:3px solid var(--k);background:#fff;color:#111;padding:12px 14px}.facts3 li.lie{border-color:var(--red)}
+.facts3 strong{display:block}.facts3 small{font-size:15px}.facts3 .whose{display:flex;gap:12px;align-items:center;margin-top:8px}.facts3 .whose .face{width:64px;height:64px;flex:none}
+.about{display:flex;gap:16px;align-items:center}.about .face{width:88px;height:88px;flex:none}.about img:not(.face img){width:150px;max-width:38%;border:3px solid var(--k)}
+@media(max-width:560px){.its{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.its>.face{width:150px;height:150px}.its>img{max-width:320px}.its .row{justify-content:center}.five li{grid-template-columns:36px minmax(0,1fr);padding:9px 10px}.five b{width:34px;height:34px;font-size:17px}}
+.sr-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+#play h2[tabindex]:focus{outline:none;box-shadow:none}

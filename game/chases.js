@@ -16,8 +16,8 @@ export const buildChases = ctx => {
 
   // ---- start rings on the street ----
   const spots = CHASES.map((c, i) => { const l = net.named[c.at], road = l && net.roads.find(q => q.id === l.road); if (!road) return null;
-    let p = null; for (const off of [0, 26, -26, 40, -40, 56, -56]) { const q = net.at(road, Math.max(12, Math.min(road.len - 12, l.s + off))); if ((ctx.missions.spots || []).some(s => Math.hypot(s.x - q.x, s.z - q.z) < 16)) continue; p = q; break; } p ||= net.at(road, l.s); return { c, i, x: p.x, z: p.z, ring: null, pin: { x: p.x, z: p.z, color: '#ff8a1f', shape: 'star', edge: false } }; }).filter(Boolean);
-  const dress = () => { for (const s of spots) { const on = !play.busy && !locked(s.i); if (on && !s.ring) s.ring = fx.keep(fx.beacon(s.x, s.z, RING, '#ff8a1f', `Big chase ${s.i + 1}`)); if (s.ring) { s.show = on; s.ring.obj.visible = on; } if (on) play.pins.set('chase:' + s.c.id, s.pin); else play.pins.delete('chase:' + s.c.id); } };
+    let p = null; for (const off of [0, 26, -26, 40, -40, 56, -56]) { const q = net.at(road, Math.max(12, Math.min(road.len - 12, l.s + off))); if ((ctx.missions.spots || []).some(s => Math.hypot(s.x - q.x, s.z - q.z) < 16)) continue; p = q; break; } p ||= net.at(road, l.s); return { c, i, x: p.x, z: p.z, ring: null, pin: { x: p.x, z: p.z, color: '#a24bff', shape: 'star', edge: false } }; }).filter(Boolean);
+  const dress = () => { for (const s of spots) { const on = !play.busy && !locked(s.i); if (on && !s.ring) s.ring = fx.keep(fx.beacon(s.x, s.z, RING, '#a24bff', `Big chase ${s.i + 1}`)); if (s.ring) { s.show = on; s.ring.obj.visible = on; } if (on) play.pins.set('chase:' + s.c.id, s.pin); else play.pins.delete('chase:' + s.c.id); } };
 
   // ---- one run ----
   const makeRun = c => {
@@ -27,7 +27,7 @@ export const buildChases = ctx => {
       see(color, opacity, glow) { const m = new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false, side: THREE.DoubleSide, toneMapped: false, fog: !glow, vertexColors: !glow }); mats.push(m); return m; },
       truckMesh(size) { const t = ctx.extras?.truck, m = t ? new THREE.Mesh(t.geometry, t.material) : k.M.mesh('float'); m.scale.setScalar(size); m.castShadow = true; m.rotation.order = 'YXZ'; return m; },
       say(t, ms) { if (k.titled) run.later = [t, ms]; else say(t, ms); }, later: null, step: t => H.step(t), meter: (t, f, color) => H.meter(t, f, color), route(l) { play.route = l; }, line(R, a, b) { play.route = R.line(a, b); },
-      pin(x, z) { const p = run.mark ||= { x, z, color: '#ff8a1f', shape: 'star', edge: true }; p.x = x; p.z = z; play.pins.set('chase', p); }, guideT: 0,
+      pin(x, z) { const p = run.mark ||= { x, z, color: '#a24bff', shape: 'star', edge: true }; p.x = x; p.z = z; play.pins.set('chase', p); }, guideT: 0,
       guide(b, dt) { run.pin(b.x, b.z); if ((run.guideT -= dt) <= 0) { run.guideT = 1.5; play.route = graph.route(car.x, car.z, b.x, b.z, { heading: car.heading }); } },
       beacon: (x, z, size, color, text) => { const b = fx.add(fx.beacon(x, z, size, color, text)); beams.add(b); return b; }, unbeacon(b) { if (b && beams.delete(b)) fx.remove(b); },
       put(p) { ctx.car.placeAt(p.x, p.z, p.h); traffic.clearAt?.(p.x, p.z, 14); },
