@@ -14,6 +14,16 @@ export const VOICES = {
             pattern: [0, 0.105, 0.25, 0.395, 0.5, 0.58, 0.75, 0.9] },           // uneven firing gaps: the lumpy rumble
   van:    { cyl: 4, idle: 760, red: 3900, gears: 5, res: [[84, 4, 1], [172, 3.5, 0.7], [380, 3, 0.3]], sub: 0.7, noise: 0.1, noiseHz: 560, jitter: 0.03, uneven: 0.1, burble: 0.15, clatter: 0.22, level: 1.05 },
   couch:  { electric: true, idle: 1200, red: 9000, gears: 1, noise: 0.05, level: 0.7 },
+  trike:    { cyl: 1, idle: 1500, red: 6800, gears: 2, res: [[150, 3, 1], [320, 3, 0.6], [700, 3, 0.3]], sub: 0.2, noise: 0.08, noiseHz: 950, jitter: 0.08, uneven: 0.1, burble: 0.4, level: 0.85 },       // a lawn mower engine
+  redtoy:   { electric: true, idle: 1700, red: 7600, gears: 1, noise: 0.08, level: 0.7 },
+  hybrid:   { electric: true, idle: 800, red: 6200, gears: 1, noise: 0.03, level: 0.6 },
+  icecream: { cyl: 4, idle: 700, red: 4100, gears: 4, res: [[92, 3.5, 1], [188, 3, 0.65], [410, 3, 0.34]], sub: 0.6, noise: 0.1, noiseHz: 620, jitter: 0.04, uneven: 0.16, burble: 0.2, clatter: 0.12, level: 1 },
+  pedalbus: { cyl: 2, idle: 900, red: 4600, gears: 3, res: [[110, 3, 1], [240, 3, 0.5], [520, 3, 0.22]], sub: 0.3, noise: 0.05, noiseHz: 760, jitter: 0.05, uneven: 0.28, burble: 0.3, clatter: 0.1, level: 0.85 },
+  rv:       { cyl: 8, idle: 620, red: 3800, gears: 4, res: [[62, 3, 1], [128, 3, 0.7], [280, 2.5, 0.24]], sub: 1, noise: 0.12, noiseHz: 440, jitter: 0.03, uneven: 0.12, burble: 0.2, level: 1.05 },
+  sidecar:  { cyl: 2, idle: 880, red: 6200, gears: 5, res: [[80, 4, 1], [170, 3.5, 0.9], [390, 3, 0.45]], sub: 0.8, noise: 0.1, noiseHz: 600, jitter: 0.08, uneven: 0.34, burble: 0.7, level: 1.05, pattern: [0, 0.38] },        // a V-twin gallop
+  copter:   { cyl: 3, idle: 1000, red: 5600, gears: 1, res: [[96, 3, 1], [205, 3, 0.7], [450, 3, 0.3]], sub: 0.7, noise: 0.24, noiseHz: 420, jitter: 0.06, uneven: 0.3, burble: 0.3, level: 0.95 },                             // more air than engine
+  heirloom: { cyl: 8, idle: 600, red: 5000, gears: 3, res: [[72, 3, 1], [150, 3, 0.6], [310, 2.5, 0.22]], sub: 0.9, noise: 0.06, noiseHz: 460, jitter: 0.02, uneven: 0.1, burble: 0.3, level: 1 },
+  tank:     { cyl: 12, idle: 520, red: 2900, gears: 4, res: [[56, 3, 1], [116, 3, 0.85], [260, 2.5, 0.35]], sub: 1, noise: 0.2, noiseHz: 380, jitter: 0.04, uneven: 0.16, burble: 0.25, clatter: 0.34, level: 1.1 },
 };
 export const ENGINE_VOLUME = 0.4;
 const BANDS = 4, TURNS = 40, LOOP_RATE = 22050; // engine loops hold nothing above 3 kHz, so a low rate is plenty and quick to make
