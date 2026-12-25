@@ -40,7 +40,7 @@ const startPuzzles = h => {
     };
     const buttons = () => { at('[data-check]').setAttribute('aria-disabled', picked.length !== 4); at('[data-clear]').setAttribute('aria-disabled', !picked.length); };
     if (isDone(z)) { over(z, today); return; }
-    el().innerHTML = `<h2>${today ? 'Sort it out' : `Sort it out, puzzle ${z.n + 1}`}</h2><p>Find four groups of four. Some cards look like they fit in two places, but there is only one way to sort them all.${today ? ' It pays 20 points, minus 3 for each mistake.' : z.paid ? ' You already took your shot at the points here, so this one is just for fun.' : ' It pays 8 points, minus 1 for each mistake.'}</p>
+    el().innerHTML = `<h2>${today ? 'Sort it out' : `Sort it out, puzzle ${z.n + 1}`}</h2><p>Find four groups of four. Some cards look like they fit in two places, but there is only one way to sort them all.${today ? ' It pays 20 points, minus 3 for each mistake, plus 1 for each day in a row, up to 10.' : z.paid ? ' You already took your shot at the points here, so this one is just for fun.' : ' It pays 8 points, minus 1 for each mistake.'}</p>
     <ul class="so-got" data-got hidden></ul><div class="so-cards" data-cards role="group" aria-label="Cards"></div><p class="so-say" data-say role="status"></p><p class="so-left" data-left></p>
     <div class="row so-do"><button class="btn go" data-check>Check these four</button><button class="btn" data-mix>Shuffle</button><button class="btn" data-clear>Clear</button></div><div class="row"><a class="lk" href="#play/sort/more">Older puzzles</a><a class="lk" href="#play">Leave the game</a></div>`; paint();
     el().onclick = e => {
@@ -98,9 +98,11 @@ const startPuzzles = h => {
     return shuffle(events()).slice(0, 4);
   };
   // the board for a game about order. o: { top, want: the right order, pic(x), note(x), key: where the best run is kept, more: [after a right one, after a wrong one] }
+  const runs = {}; // going off to read about an answer keeps the streak, and leaving a board without an answer ends it
   const rack = o => {
-    let run = 0;
+    let run = runs[o.key] || 0;
     const next = () => {
+      runs[o.key] = 0;
       const { want, top, pic, note, after = '' } = o.deal(run), N = want.length; let l = shuffle(want); if (l.every((x, i) => x === want[i])) l = [l[1], l[0], ...l.slice(2)];
       el().innerHTML = `${top(run)}
       <ol class="or-list">${l.map((x, i) => `<li data-i="${i}"><span class="or-grip" aria-hidden="true"></span><p>${esc(x.brief || x.text)}</p><span class="or-move"><button data-up aria-label="Move up: ${esc(x.brief || x.text)}">\u25B2</button><button data-down aria-label="Move down: ${esc(x.brief || x.text)}">\u25BC</button></span></li>`).join('')}</ol>
@@ -124,7 +126,7 @@ const startPuzzles = h => {
         if (u && !done) { const by = u.matches('[data-up]') ? li.previousElementSibling : li.nextElementSibling; if (!by) { say(`Already at the ${u.matches('[data-up]') ? 'top' : 'bottom'}.`); return; } if (u.matches('[data-up]')) by.before(li); else by.after(li); ends(); u.focus({ preventScroll: true }); say(`Now number ${rows().indexOf(li) + 1} of ${N}.`); return; }
         if (e.target.closest('[data-more]')) { next(); el().scrollIntoView({ block: 'start' }); el().querySelector('.or-move button').focus({ preventScroll: true }); const t = el().querySelector('h2'); aloud(t ? `New story: ${t.textContent}.` : `${el().querySelectorAll('.or-list li').length} new ones to put in order.`); return; }
         if (!e.target.closest('[data-check]') || done) return; done = true;
-        const mine = rows().map(x => l[+x.dataset.i]), good = mine.filter((x, i) => x === want[i]).length, ok = good === N; run = ok ? run + 1 : 0; F.best[o.key] = Math.max(F.best[o.key] || 0, run); F[o.key + 'Day'] = day(); save(); if (ok) { win(4 + Math.min(4, run - 1)); if (run % 5 === 0) party(); }
+        const mine = rows().map(x => l[+x.dataset.i]), good = mine.filter((x, i) => x === want[i]).length, ok = good === N; run = runs[o.key] = ok ? run + 1 : 0; F.best[o.key] = Math.max(F.best[o.key] || 0, run); F[o.key + 'Day'] = day(); save(); if (ok) { win(4 + Math.min(4, run - 1)); if (run % 5 === 0) party(); }
         list.classList.add('told'); list.innerHTML = want.map((x, i) => { const p = mine.indexOf(x); return `<li class="${p === i ? 'yes' : 'no'}">${pic(x)}<div><p>${esc(x.text)}</p><p class="meta"><b>${p === i ? 'Right spot' : `You had this at number ${p + 1}`}</b> ${note(x)}</p></div></li>`; }).join('');
         list.before(el().querySelector('[data-say]'), el().querySelector('[data-foot]')); if (el().getBoundingClientRect().top < 0) el().scrollIntoView({ block: 'start' }); // the answer reads from the top
         say(ok ? `${run > 1 ? `Right. That is ${run} in a row.` : 'Right. Get the next one and you have a streak.'}` : `Not quite. ${good ? `${good} of ${N} ${good === 1 ? 'was' : 'were'} in the right spot.` : 'None were in the right spot.'} Here is the real order.`); const s = el().querySelector('[data-say]'); s.removeAttribute('role'); aloud(s.textContent);
