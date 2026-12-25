@@ -319,7 +319,7 @@ for (const [s, l] of perSeason) { const path = `videos/season-${s}/`, by = eps.f
 page('videos/', { title: `Family Guy Videos: ${D.VIDEOS.length} Official Scenes With Sound`, about: `${D.VIDEOS.length} official Family Guy videos in one place: ${mixes.length} compilations and extras, plus scenes sorted by season and episode. All from the show's own YouTube channels.`, image: thumb(mixes[0]), lead: { src: thumb(mixes[0]), alt: mixes[0][1], film: mixes[0] }, trail: [['Videos', 'videos/']],
   data: [listed('videos/', 'Family Guy videos', perSeason.map(([s]) => [`Season ${s} videos`, `videos/season-${s}/`]))],
   main: `<div class="top"><div><h1>Family Guy videos</h1><p>${D.VIDEOS.length} official scenes with sound. Pick a season, or scroll down for the compilations. Looking for something short? Try the <a href="../clips/">silent clips</a>.</p>${vidJump('')}</div></div>
-<div class="body"><h2>Compilations and extras</h2>${tubes(mixes, '../')}
+<div class="body"><h2>Compilations and extras</h2>${tubes(mixes.slice(1), '../')}
 ${[...perSeason].reverse().map(([s, l]) => `<h2 class="sec"><a href="season-${s}/">Season ${s} videos</a></h2>${tubes(spread(l, 3), '../')}<p><a href="season-${s}/">${l.length > 3 ? `All ${l.length} from season ${s}` : `Season ${s}, by episode`}</a></p>`).join('\n')}${TUBE_NOTE}</div>` });
 
 // ---- running gags ----
@@ -482,15 +482,16 @@ page('writers/', { title: `Family Guy Writers: Who Wrote Every Episode`, about: 
 
 // ---- what to watch ----
 const guides = lines(D.GUIDES_RAW).reduce((a, l) => { if (l[0] === '#') { const [id, name, say] = l.slice(2).split('|'); a.push({ id, name, say }); } else a.at(-1).eps = l.split(',').map(c => { const x = eps.find(x => x.key === c); if (!x) throw new Error('no episode ' + c); return x; }); return a; }, []);
-const guideCards = (l, up) => cards(l, (g, u) => { const x = g.eps.find(x => pics.scene(x) && !u.has(x)) || g.eps[0]; u.add(x); return { ...(pics.scene(x) || pics.any(g.name)), tag: x.title }; }, g => `<h3><a href="${up}${g.id}/">${esc(g.name)}</a></h3><p>${esc(g.say)}</p><p class="meta">${g.eps.length} episodes</p>`);
+const guideCards = (l, up, used) => cards(l, (g, u) => { const x = g.eps.find(x => pics.scene(x) && !u.has(x)) || g.eps[0]; u.add(x); return { ...(pics.scene(x) || pics.any(g.name)), tag: x.title }; }, g => `<h3><a href="${up}${g.id}/">${esc(g.name)}</a></h3><p>${esc(g.say)}</p><p class="meta">${g.eps.length} episodes</p>`, used);
 guides.forEach((g, i) => { const path = `watch/${g.id}/`, next = guides[(i + 1) % guides.length], v = g.eps.flatMap(x => videosIn(x).slice(0, 2)).slice(0, 9);
   page(path, { title: fit(g.name, `: ${g.eps.length} Family Guy Episodes to Watch, in Order`, `: ${g.eps.length} Family Guy Episodes to Watch`, `: ${g.eps.length} Family Guy Episodes`), about: short(`${g.name}: ${g.eps.length} Family Guy episodes, in order, with the plot of each. ${g.say}`, 158), image: still(g.eps.find(x => still(x, 'a')) || g.eps[0], 'original_untouched'), lead: (y => y && { ...pics.scene(y), tag: y.title })(g.eps.find(x => pics.scene(x))), data: [listed(path, `Family Guy: ${g.name}`, epList(g.eps))], trail: [['What to watch', 'watch/'], [g.name, path]],
     main: `<div class="top"><div><span class="code">What to watch</span><h1>${esc(g.name)}</h1><p>${esc(g.say)}</p><p class="meta">${g.eps.length} episodes, in the order they aired.</p></div></div>
 <div class="body picks"><h2>The episodes</h2>${epCard(g.eps, '../../')}${v.length ? `<h2>Scenes to start with</h2>${tubes(v, '../../')}${TUBE_NOTE}` : ''}${quizEp(g.eps.find(x => canQuiz(x) && pics.scene(x)) || g.eps[0], '../../', 'Watched one? Try its quiz.')}<h2>More lists</h2>${guideCards([1, 2, 3, 4].map(k => guides[(i + k) % guides.length]), '../')}<div class="turn"><a href="../">All lists</a><a href="../${next.id}/">Next: ${esc(next.name)}</a></div></div>` }); });
-page('watch/', { title: `What Family Guy Episode to Watch: ${guides.length} Themed Lists`, about: `Family Guy episodes by theme: Christmas, Halloween, "Road to," time travel, Star Wars, courtroom, sports, and more, each list in order with the plots.`, trail: [['What to watch', 'watch/']], lead: { ...pics.scene(guides[0].eps.find(x => pics.scene(x))), tag: guides[0].name },
+const watchUsed = new Set(), watchCards = guideCards(guides, '', watchUsed), watchLead = guides[0].eps.find(x => pics.scene(x) && !watchUsed.has(x)) || guides[0].eps.find(x => pics.scene(x)); // the top picture is not one the list uses
+page('watch/', { title: `What Family Guy Episode to Watch: ${guides.length} Themed Lists`, about: `Family Guy episodes by theme: Christmas, Halloween, "Road to," time travel, Star Wars, courtroom, sports, and more, each list in order with the plots.`, trail: [['What to watch', 'watch/']], lead: { ...pics.scene(watchLead), tag: watchLead.title },
   data: [listed('watch/', 'What Family Guy episode to watch', guides.map(g => [g.name, `watch/${g.id}/`]))],
   main: `<div class="top"><div><h1>What to watch</h1><p>${guides.length} lists for when "just put one on" is not enough.</p></div></div>
-<div class="body"><h2>Pick a list</h2>${guideCards(guides, '')}</div>` });
+<div class="body"><h2>Pick a list</h2>${watchCards}</div>` });
 
 page('privacy/', { title: 'Privacy | Family Guy Study Guide', about: 'What Family Guy Study Guide keeps about visitors, who can see it, and how to delete it.', trail: [['Privacy', 'privacy/']],
   main: `<div class="top"><div><h1>Privacy</h1><p>What this site keeps, who can see it, and how to delete it. Last updated December 24, 2026.</p></div></div>
