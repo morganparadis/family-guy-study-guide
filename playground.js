@@ -11,12 +11,12 @@ const weekSet = (pool, week, hash) => {
   const l = pool.map(x => ({ x, off: (hash('half ' + x.q) >>> 9 & 1) !== week % 2, n: hash(week + ' ' + x.q) })).sort((a, b) => a.off - b.off || a.n - b.n), mine = l.filter(x => !x.off).length;
   return l.slice(0, Math.max(WHO_ENOUGH, Math.min(WHO_WEEK, mine))).map(x => x.x);
 };
-// A first name alone is not enough for these: most questions with the name are about somebody else, so only the ones marked as theirs count.
-const WHO_MARKED = new Set(['luke-inmate', 'james-the-cat']);
 const askedAbout = function* (facts, people) {
+  // A first name alone is not enough for these: most questions with the name are about somebody else, so only the ones marked as theirs count.
+  const marked = new Set(['luke-inmate', 'james-the-cat']);
   const by = new Map(), put = (s, x) => { if (!by.has(s)) by.set(s, []); by.get(s).push(x); }, clean = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), first = { carter: 'Carter', barbara: 'Barbara', bonnie: 'Bonnie', loretta: 'Loretta', jillian: 'Jillian', herbert: 'Herbert', bruce: 'Bruce', mort: 'Mort', jerome: 'Jerome', donna: 'Donna' };
   const main = Object.entries(MAIN_WHO).map(([s, n]) => [s, new RegExp(`\\b${n}\\b(?!'s (Two|Got|Daughter|Def|Sister))`)]);
-  const rest = people.filter(p => !MAIN_WHO[p.slug] && !WHO_MARKED.has(p.slug)).map(p => [p.slug, new RegExp(`(^|[^A-Za-z])(${[p.name, p.full, first[p.slug]].filter(Boolean).map(n => clean(n.replace(/ \(.*/, '').replace(/^The /, ''))).join('|')})(?![A-Za-z]| (?!Griffin|Brown)[A-Z][a-z])`)]);
+  const rest = people.filter(p => !MAIN_WHO[p.slug] && !marked.has(p.slug)).map(p => [p.slug, new RegExp(`(^|[^A-Za-z])(${[p.name, p.full, first[p.slug]].filter(Boolean).map(n => clean(n.replace(/ \(.*/, '').replace(/^The /, ''))).join('|')})(?![A-Za-z]| (?!Griffin|Brown)[A-Z][a-z])`)]);
   let done = 0; for (const x of facts) {
     if (++done % 25 === 0) yield; if (x.wrong.length !== 3) continue; if (x.who) { put(x.who, x); continue; }
     const q = x.q.replace(/"[^"]*"/g, ' ').replace(/Cleveland Jr/g, 'Junior').replace(/New Brian/g, 'the new dog'); let at = 1e9, one = null;
