@@ -88,7 +88,7 @@ export const buildDamage = ctx => {
     if (shownStep === 4 && (smokeT -= dt) <= 0) { smokeT = ctx.look.reducedMotion ? .7 : .24; const s = Math.sin(state.heading), k = Math.cos(state.heading), z = (model.length || 4.4) * .34; car.fx.steam(state.x + s * z, state.y + 1, state.z + k * z, body.vx, body.vz, .45); }
     if ((slowT -= dt) > 0) return; const gone = .1 - slowT; slowT = .1; body.worn = paceOf(level(car.id), save.coins, now); drawSign(); spot(gone); // ten times a second is plenty for the rest
     if (words && (wordsT -= gone) > 0) { if (!asking() && !ctx.menu?.screen) { ctx.feel?.say(words, 1800); words = ''; } } else words = '';
-    if (!kept.told && shownStep && now && !asking() && !ctx.menu?.screen && !hud.paused) { kept.told = true; play.keep(); hud.message(`Dented! Right answers fix it free, or pay at the garage${hud.el.classList.contains('touch') ? '' : ' (G)'}`, 5200); }
+    if (!kept.told && shownStep && now && !asking() && !ctx.menu?.screen && !hud.paused) { kept.told = true; play.keep(); hud.hint(`Dented! Right answers fix the car for free, or pay in the garage${hud.el.classList.contains('touch') ? '' : ' (G)'}.`, 8000); }
   };
   return { hit, bonus, price, step, fix, dress, update, name: id => NAMES[step(id)], shop: SHOP.name, at, FREE, get on() { return on(); }, get level() { return level(car.id); } };
 };

@@ -7,8 +7,8 @@ export const RATE = .6;                          // coins to fix one point, so t
 export const FREE = 15;                          // points a right answer fixes for nothing
 export const SLOW = .94;                         // share of the engine's top speed left at the last step
 export const BONUS = 3;                          // most coins one smashing streak bonus can pay
-const LIGHT = 1.2, USUAL = 2.5;                  // points for smashing a small thing, and most things. The rest is by how solid they are
-const SOLID = { fence: .7, hedge: .7, cone: .7, crate: LIGHT, bag: LIGHT, aBoard: LIGHT, lawnChair: LIGHT, beachBall: 0, flamingo: LIGHT, sprinkler: LIGHT, planterPot: LIGHT, drum: LIGHT, gnome: LIGHT, bench: 3.5, newsBox: 3.5, grill: 3.5, hoop: 3.5, picnic: 3.5, cafeTable: 3.5, mailboxBrick: 4, hydrant: 4, mailDrop: 4.5, beerCrates: 4.5, meter: 5, fruitStand: 5, lamp: 5, pole: 6 };
+const LIGHT = 2, USUAL = 3.5;                  // points for smashing a small thing, and most things. The rest is by how solid they are
+const SOLID = { fence: 1.5, hedge: 1.4, cone: 1, crate: LIGHT, bag: LIGHT, aBoard: LIGHT, lawnChair: LIGHT, beachBall: 0, flamingo: LIGHT, sprinkler: LIGHT, planterPot: LIGHT, drum: LIGHT, gnome: LIGHT, bench: 5, newsBox: 5, grill: 5, hoop: 5, picnic: 5, cafeTable: 5, mailboxBrick: 5.5, hydrant: 5.5, mailDrop: 6, beerCrates: 6, meter: 7, fruitStand: 7, lamp: 7, pole: 8 };
 const num = (v, a, b) => (v = +v) === v ? Math.min(b, Math.max(a, v)) : a;
 
 // a hit on something that does not give way. power is the speed into it, in meters a second: 3 is a scrape, 10 a crash, 20 a wreck
