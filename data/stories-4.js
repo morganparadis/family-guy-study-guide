@@ -573,4 +573,115 @@ const STORIES_4_RAW = String.raw`
 22|15|A|Stewie goes back once more and pays Moses to walk away. That leaves a world with no religion at all, and God has been reduced to delivering the mail.
 22|15|A|God is not happy about his new job and beats both of them up. Stewie wants to undo everything, Brian stubbornly refuses, and God comes at them again.
 22|15|end|Bruised and bandaged, Stewie and Brian sit in church and sing hymns with everyone else. The world is back to the way it was.
+23|0|A|Joe has lost the giant pumpkin contest to smug Patrick McCloskey again and again, and this year he can think of nothing else. Peter, Cleveland, and Quagmire get so tired of hearing about it that they steal his entry.
+23|0|B|Stewie plans for himself and Brian to go trick-or-treating as Sonny and Cher. They fall out over it, and Brian walks off to look for better friends.
+23|0|A|The guys only mean to hide the pumpkin, but they smash it by accident. Peter makes it up to Joe by climbing inside a pumpkin himself, all 307 pounds of him.
+23|0|B|Lonely and furious, Stewie builds a machine that brings Rupert to life, knocking out the Wi-Fi in the process. The bear listens to him complain about Brian and takes the talk of wanting him dead seriously.
+23|0|A|Peter's weight wins Joe first place, until McCloskey catches him cheating. Then the truth comes out about everybody: every grower in the contest, McCloskey included, has a heavy man hidden in his pumpkin.
+23|0|B|Rupert sets out to murder Brian, and Stewie works out what is going on. The bear admits that he is hurt, because he has always come second to the dog.
+23|0|B|Stewie has to choose, and he drowns Rupert in a toilet, which turns him back into a toy. Brian confesses that he has no other friends and says sorry for being selfish.
+23|0|end|Rupert comes out of the dryer, clean and silent. Stewie hugs his old bear and fills him in on everything that happened.
+23|0b|A|Every worker at the brewery must take part in the white elephant gift swap, and it even counts toward the yearly review. Peter forgets until the last second and grabs a Christmas tree brooch from home.
+23|0b|A|The brooch turns out to be a treasure that Lois has had since childhood. By then it belongs to Widow Lloyd, the elderly mother of Peter's boss, Preston.
+23|0b|B|Brian hints that Stewie may be on the naughty list, with plenty of old crimes to back it up. Stewie panics, throws away his weapons, and starts doing good deeds to earn his presents.
+23|0b|B|Meg finds his vaporizer in the trash, and the two of them wrestle over it. It goes off, and Meg is reduced to a pile of ashes.
+23|0b|A|Peter, Joe, Cleveland, and Quagmire dress up as pest control workers and slip into the senior home. For once, one of Peter's plans goes smoothly, and he gets the brooch back.
+23|0b|B|Stewie's first thought is to hide the evidence, but guilt gets the better of him. He tells Santa the truth in his letter and gives up every other wish to have Meg back.
+23|0b|B|On Christmas morning, Meg is alive under the tree. Santa has put her legs on backward, which Stewie blames on a busy night.
+23|0b|end|Peter confesses to Lois, who kindly decides that Widow Lloyd should keep the brooch. They pin it on her while she sleeps, stab her without noticing, and she bleeds to death.
+23|1|open|In this spoof of Top Gun, it is 1969 in San Diego. Hotshot Maverick, played by Peter, and his partner Goose, played by Joe, arrive at the Navy's elite flight school.
+23|1|A|Maverick falls for Charlie, the instructor played by Lois, and clashes with Stewie's chilly Iceman. When anyone questions his flying stories, he shouts that they are classified.
+23|1|A|A mission goes wrong, the plane goes down, and Goose is killed. Maverick quits in grief and spends the next 35 years acting out scenes from other Tom Cruise movies.
+23|1|A|The Navy calls him back to train a new class, and he agrees when it threatens to take away his shoe lifts. One of the students is Rooster, Goose's son, played by Chris.
+23|1|A|Rooster blames Maverick for his father's death, and he is also angry that his mother was left out of the sequel. The two fly a dangerous mission together all the same, and they pull it off.
+23|1|A|On the way home, they are shot down by Charlie, who is furious about being left out of the sequel too. She takes both men prisoner, and being stuck together finally helps them make peace.
+23|1|A|Maverick and Rooster escape in a stolen jet with the women close behind. Iceman, whom everybody believed to be dead, swoops in to save them, says that he is healthy, and dies for real.
+23|1|end|The pilots return to base as heroes. Peter brags about how much money the real sequel made, then jumps out of an airplane with Tiny Tom Cruise.
+23|2|A|Peter jokes with the guys by text while he eats the one salad he promised Lois he would have every year. Cleveland and Quagmire laugh, but Joe only sends a thumbs-up.
+23|2|A|Peter demands to know why, and Joe tells him the truth: he has never found Peter funny. For a man who thinks of himself as the comedian of the group, it is a terrible blow.
+23|2|B|Lois hears how little supervision there will be on the class trip to Washington, D.C., and signs up as a chaperone. She embarrasses Chris and Meg, and their friends want nothing to do with her.
+23|2|B|Lonely at the hotel, she gets talking to Principal Shepherd, who is just as sad. He tells her about Shellie Barnes, the love he lost in an argument over combining a Pizza Hut with a Taco Bell.
+23|2|A|Peter sneaks into Joe's bedroom at night to add a laugh to his own text from Joe's phone. He sets off traps around the bed, flees, and falls down the stairs.
+23|2|B|Lois finds out that Shellie lives close by and pushes the nervous principal to visit her. Her dream restaurant has failed, her life is a mess, and an ailing uncle has moved in.
+23|2|B|The great romance is not going to restart. Lois points out the bright side, which is that his life has turned out better than Shellie's, and Shepherd goes home cheered up.
+23|2|A|In the hospital, Peter apologizes for making such a fuss and lists everything that he has broken. Joe bursts out laughing at last, and Peter sheds a happy tear.
+23|3|A|Preston orders Peter to start giving tours of the Pawtucket Brewery, and his first group goes badly, with one visitor getting bitten. Then Justice Brett Kavanaugh shows up, far keener on the samples than on the tour.
+23|3|A|The two men get roaring drunk and become fast friends. Peter wakes up in a judge's robe, with a note saying that Brett has taken over his life and left him the Supreme Court.
+23|3|A|Peter's fooling around charms the other justices, and he settles in happily in Washington. His family calls to scold him for leaving, and Brian warns him that a ruling against same-sex marriage is on the way.
+23|3|B|Back in Quahog, Brett ignores the Griffins and parties for days with Joe, Cleveland, and Quagmire. A wet T-shirt contest breaks the spell when he decides that the result goes against the rules.
+23|3|B|His meltdown teaches him something about himself. He loves beer and he loves rules, and he can have both, so he heads back to claim his seat.
+23|3|A|Peter's idea of helping is to talk the justices into banning marriage for everybody, straight couples included. Brett walks in and stops things before they can vote.
+23|3|A|Peter asks for one last word. He argues that letting gay people marry really takes away their freedom, and that backward logic is enough to save same-sex marriage.
+23|3|end|Brett slips something into Peter's drink to send him on his way. Peter wakes up at home, back in his own life.
+23|4|A|Lois is going to a 1990s nostalgia concert with Bonnie, Donna, and Elle Hitler, as long as Peter watches Stewie. His nonsense with the guys, which leaves him inside a block of ice, makes her late.
+23|4|A|The women end up at a bar called The Tipsy Shrimp, where Seamus is dying onstage at an open mic night. Lois heckles him so well that her friends push her to take a turn.
+23|4|A|She lets loose about life with Peter, and the crowd loves it. Calling herself Lois C.K., she picks up weeks of bookings and then an offer of her own regional TV special.
+23|4|A|Peter knows nothing about it until Joe tells him that he is the whole act. Hurt, he turns into a sensible, well-behaved husband so that she will have nothing left to say.
+23|4|A|The plan works, and Lois runs dry just as the special gets close. She even gives Peter money to go out and get drunk, without any luck.
+23|4|A|On the big night, she tries jokes about Joe and Quagmire instead, and the audience turns nasty. Peter leaps onstage to defend her, catching the food that people throw in his mouth.
+23|4|A|He clears the room by daring the crowd to throw beer bottles and not light cans of seltzer. Husband and wife make up at high speed, since the episode is almost out of time.
+23|4|end|Joe takes over the special with political jokes, to an audience set up to clap for every one, and Lois is not pleased. Sir Mix-a-Lot sees out the credits with a music video.
+23|5|A|Hoping to find love, Meg joins a farm-themed dating show where everybody wears an animal costume. Dressed as a pig, she clicks right away with a guy in a chicken suit.
+23|5|A|They are the first couple sent home, and then he makes a confession. It is not a suit: he is a real chicken named Nugget, and his father is Ernie the Giant Chicken, Peter's great enemy.
+23|5|A|The two keep dating in secret until Nugget sneaks into Meg's room and Peter discovers him. Nugget's good manners at dinner make no difference, and Peter tells Meg to choose.
+23|5|A|Meg chooses Nugget and moves in with the chickens. Peter celebrates at first, then finds that he misses her, and his attempt to trade basketball star Brittney Griner for her goes nowhere.
+23|5|A|The two families run into each other at the bowling alley, and Ernie makes fun of Peter. Meg is surprised to find that she feels sorry for her dad.
+23|5|A|Ernie orders her to disown Peter or leave. She tells the two fathers that they are exactly alike, breaks up with Nugget, cuts off Ernie's head, and goes home.
+23|5|end|The Griffins are glad to have her back. Meg says that Nugget is gay and offers his texts, full of little chickens, as evidence, though the news comes suspiciously soon after she killed his father.
+23|6|A|Brian is hooked on a flight simulator app and thinks that flying looks easy. He sneaks onto Quagmire's next flight to prove it, just as Quagmire and his co-pilot eat some very old shrimp.
+23|6|A|Food poisoning knocks out both pilots, and Brian takes over and brings the plane down safely. Mayor Wild West gives him and Quagmire keys to the city, and they are sent on a press tour.
+23|6|B|Lois digs her childhood Easy-Bake Oven out of a closet, and Stewie finds that it makes wonderful pizza. He and Chris open a backyard restaurant, Mount Ve-Stewvius, and it is an instant hit.
+23|6|A|Everywhere they go, Brian is the hero and Quagmire is the pilot who was sick in a sink. The humiliation is too much, and he quits flying.
+23|6|B|The oven's 1960s light bulb burns out right when pizza reviewer Dave Portnoy is coming. The brothers steal a replacement from Herbert's house, traps and all, and win Portnoy over.
+23|6|B|Their triumph is short. Joe can overlook the dirty kitchen but not the missing wheelchair ramp, and he shuts the place down.
+23|6|A|Lois makes Brian see that he took away the one good thing in Quagmire's life. To give it back, he sabotages a duck boat on the last stop of the tour so that Quagmire can save the day.
+23|6|A|Quagmire rescues everybody aboard but blocks Quahog Harbor. That holds up supplies that Peter, Joe, and Cleveland need, so the two heroes are in trouble with their friends.
+23|6|end|Tom Tucker breaks one more story: the autopilot was on the whole time, and Brian never landed anything. Brian is crushed, and Quagmire feels much better.
+23|7|open|At the brewery's Oktoberfest, a tipsy Lois wants Peter to win her a prize by knocking over milk bottles. His elbow gives out, his throw is pitiful, and everybody laughs.
+23|7|A|Peter explains that his father never had time to teach him, so he learned to throw from raccoons. His friends and family question his manhood, and then he is asked to throw the first pitch at a little league game.
+23|7|B|Brian gets his back cracked at the same fair and is shocked by the bill. Sure that anyone could do the job, he and Stewie open a clinic called BS Chiropractics.
+23|7|B|Business is good, mostly because they milk their patients and never cure them. Chris, who works the front desk, quits and opens a rival clinic where people actually get better.
+23|7|A|Meg, the real athlete in the family, takes on the job of coaching her dad. They have only two days to fix a lifetime of bad throwing.
+23|7|B|The clinic war ends when agents from the federal health department arrive. They close down both businesses.
+23|7|A|Peter loses his nerve on the big day until Meg uses reverse psychology on him. He throws a perfect strike, hurts his arm doing it, and wins back everybody's respect.
+23|7|end|His dainty victory lap costs him some of that respect right away. Meg helps him off the field with his sore arm.
+23|8|open|Chris tells his family about the worst day of his life. An embarrassing problem trapped him at his desk when he had to give a book report on Tom Sawyer, and the whole class laughed.
+23|8|A|Chris is ready to run away from home. Brian has another idea, which is to borrow Stewie's time machine and make sure that the disaster never happens.
+23|8|B|Quagmire, Joe, and Cleveland pool their money for scratch tickets, and Peter spends his on a horoscope scroll. The tickets win $123, and Peter has to watch the others show off what they buy.
+23|8|A|Back at school in the past, Brian and Chris swap the present Chris in for the old one, and the report goes fine. They come home to find that Meg's face has been ruined in a lab explosion.
+23|8|A|The laughter at Chris had distracted Meg at just the right moment and kept her out of harm's way. By saving himself, he put her in its path.
+23|8|A|Stewie, Brian, and Chris go back again to stop their earlier selves. Chris bravely gives the report the humiliating way, and Meg is safe.
+23|8|A|Brian admits that his plan was a mistake. Awful teenage memories are part of growing up, he tells Chris, and nobody should erase them.
+23|8|B|Eaten up by jealousy, Peter is arrested for stealing lottery tickets. The guys spend the last of their winnings to bail him out, he admits that he feared they were now too good for him, and everybody says sorry.
+23|9|A|Quagmire lets slip that he is seeing somebody and will not say who. Peter, Joe, and Cleveland live through his love life, so they stake him out to learn her name.
+23|9|A|The stakeout is a flop, but the secret comes out anyway: she is Elle Hitler. The guys cannot see the appeal until she wins them over, partly by always knowing what she wants for dinner.
+23|9|B|Dr. Hartman nearly runs over Stewie in the Stop 'N Shop parking lot, so Lois puts the boy on a leash. Brian gets to hold the other end, and the power goes to his head.
+23|9|B|He drags Stewie around until the neighborhood's leashed dogs let him know what they think of it. Brian realizes that he has become the kind of owner he has always hated.
+23|9|B|Brian does the right thing and unclips the leash. Stewie is promptly run over by Caitlyn Jenner.
+23|9|A|The guys find out that Elle is cheating, because Quagmire has never satisfied her. The great ladies' man confesses that he does not really know how.
+23|9|A|Ashamed, he gives up women for gardening and long races, and even his catchphrase is off limits. Peter restores his pride by reminding him that there is nobody else like Quagmire.
+23|9|end|He goes back to Elle, determined to please her for once. She turns out to be so much better at it that he has an aneurysm, which he survives.
+23|10|open|Peter finds his lost iPad and makes a discovery: the other pictures on Hulu are links to other shows. He clicks on a few of them, and the family acts them out.
+23|10|A|First comes Only Murders in the Building. Peter's Tim is killed, and three neighbors, played by Stewie, Brian, and Meg, start a podcast to solve the crime.
+23|10|A|All of the evidence points to Jeffrey Dahmer, played by Chris, but the podcasters decide that he is a nice guy. Donna, the neighbor who warned them, is arrested, and he drugs the trio on a carriage ride.
+23|10|B|Next is The Dropout, with Lois as Elizabeth Holmes. She changes her voice, opens her eyes very wide, and sells investors a machine that uses a drop of blood to tell you which Sex and the City character you are.
+23|10|B|Peter's pushy Sunny takes over her company, Quizznos, and wants to switch to The Sopranos. The machine does not work, so they fake the results for Walgreens, until a scientist played by Chris exposes them.
+23|10|C|Last is The Bear, with Peter as Carmy, a star chef who comes home to Chicago to run his dead brother's beef restaurant. Remy the rat lends a hand, and Stewie arrives as a food critic.
+23|10|C|The story falls apart because Peter does not know what happens in the show. Chris is the only one in the family who has actually watched it.
+23|10|end|Peter closes with a solemn tribute to the streaming services that did not make it. Quibi, Seeso, and CNN+ are among the dear departed.
+23|11|open|Brian proudly shows off a hole that he has dug in the yard, and Chris kicks dirt back into it. Stewie is horrified to find Rupert buried at the bottom.
+23|11|A|While he gives the bear a bath, Stewie spots a tag that says where Rupert was made: China. He throws himself into Chinese culture for Rupert's sake, then decides that the bear must miss his family.
+23|11|A|Stewie flies to Beijing with a grumbling Brian and tracks down the toy factory. He picks out two workers on the line as Rupert's parents, because one has the same mouth and the other the same glassy eyes.
+23|11|A|The workers do not much care, but they let their visitors come to dinner. Stewie is about to ask for their blessing to marry Rupert when he and Brian are arrested as American spies.
+23|11|A|Stewie suggests a complicated scientific escape from prison, and Brian simply digs under the fence. They are soon caught again and told that they can go free if they turn somebody else in.
+23|11|A|They hand over Chris by claiming that he is Richard Gere, the actor who speaks up for Tibet. They expect him to be sent home as soon as anyone takes a good look at him.
+23|11|A|Stewie decides that he and Rupert do not need anybody's approval. He declares his love out loud, uses a word that he does not know is an insult, and starts a fight.
+23|11|end|Chris is still locked up in China and doing very well. The guards and prisoners all believe that he is Richard Gere, and he happily takes their questions.
+23|12|A|Worried about Chris's weight and blood pressure, Lois asks Principal Shepherd to find him a sport. He is hopeless at all of them until an urgent need for a bathroom reveals that he is a gifted speed walker.
+23|12|B|Brian barks through the night to warn Spooner Street about coyotes, and he startles Quagmire into ruining a sculpture made of rice. Quagmire reports him, and Joe fits him with a shock collar.
+23|12|A|Chris joins Lois, Bonnie, and Donna on their walks, and the women enjoy him so much that they drop Lois. She challenges her own son to a race for her place in the group.
+23|12|B|Quagmire has great fun teasing a dog who cannot bark back. Brian steals a second collar from Joe's car and snaps it on Quagmire, so now both of them have to whisper.
+23|12|A|Lois falls behind in the race, and Chris lets her win. He tells her that these friends should be hers, and adds that having grown women as friends is not what he had hoped.
+23|12|B|The coyotes turn out to be real, and they attack Quagmire. Brian draws them toward himself and uses the jolts from his own collar to scare them off.
+23|12|B|Brian explains that he still cannot stand Quagmire. He is a dog, though, and guarding the neighbors is his duty, even the ones he hates.
 `;
