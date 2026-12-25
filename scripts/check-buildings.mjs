@@ -28,9 +28,9 @@ globalThis.document = { fonts: null, createElement: () => ({ width: 0, height: 0
 class Color { constructor(h) { const n = parseInt(String(h).slice(1), 16), f = v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; this.r = f(n >> 16 & 255); this.g = f(n >> 8 & 255); this.b = f(n & 255); } }
 class Group { constructor() { this.children = []; this.userData = {}; } add(m) { this.children.push(m); } remove(m) { this.children = this.children.filter(c => c !== m); } }
 class Geometry { constructor() { this.a = {}; } setAttribute(k, v) { this.a[k] = v; } setIndex(i) { this.i = i.array; } computeBoundingSphere() {} computeBoundingBox() {} dispose() {} }
-class Buffer { constructor(a) { this.array = a; } }
+class Attribute { constructor(a) { this.array = a; } }
 const material = () => ({ clone: material, color: { r: 1, g: 1, b: 1 } }), vec = () => ({ set() {} });
-const THREE = { Color, Group, BufferGeometry: Geometry, Float32BufferAttribute: Buffer, Uint16BufferAttribute: Buffer, Uint32BufferAttribute: Buffer, Mesh: class { constructor(geometry, material) { Object.assign(this, { geometry, material }); } }, CanvasTexture: class {}, SpriteMaterial: class {}, Sprite: class { constructor() { this.scale = vec(); this.center = vec(); this.position = vec(); this.material = {}; } }, SRGBColorSpace: 1, RepeatWrapping: 1, DoubleSide: 2 };
+const THREE = { Color, Group, BufferGeometry: Geometry, Float32BufferAttribute: Attribute, Uint16BufferAttribute: Attribute, Uint32BufferAttribute: Attribute, Mesh: class { constructor(geometry, material) { Object.assign(this, { geometry, material }); } }, CanvasTexture: class {}, SpriteMaterial: class {}, Sprite: class { constructor() { this.scale = vec(); this.center = vec(); this.position = vec(); this.material = {}; } }, SRGBColorSpace: 1, RepeatWrapping: 1, DoubleSide: 2 };
 
 // ---- the town ----
 const quiet = console.info; console.info = () => {}; const warns = [], warn = console.warn; console.warn = (...a) => warns.push(a.map(String).join(' '));
