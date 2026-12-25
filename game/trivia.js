@@ -149,7 +149,7 @@ export const buildTrivia = ctx => {
     }
     // free roam: an arch question now and then, so trivia is always there
     const every = EVERY[save.options.gates] ?? EVERY.normal;
-    if (every && !job && !queued && play.busy == null) {
+    if (every && !job && !queued && play.busy == null && !s.frozen) {
       if (Math.abs(s.speed || 0) > 5 && !s.airborne) roam += dt;
       if (roam >= nextOffer && (probe -= dt) <= 0) { probe = 1.2;
         if (arches.find(s, { n: 4, strict: true })) { const q = question({ short: true }); if (q) { roam = 0; nextOffer = every; gates({ question: q, optional: true, strict: true, title: `Pop quiz \u00b7 ${LEVELS[q.level] || 'Level ' + q.level}` }); } } }

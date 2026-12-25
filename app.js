@@ -121,7 +121,7 @@ const isRight = (q, pick) => q.typed ? pick.ok : q.opts[pick] === q.a;
 const VAGUE = /again|another|back once|once more|they perform|first appearance|first time|still at it|strikes|heard in|in the crowd|robot version|listed in|returns?\b/i;
 // Quizzes remember what they have asked, in this browser, so the whole pool goes round before anything comes back.
 store.asked ??= {}; store.answers ??= 'mix';
-if (store.level === '1') store.level = '2'; if (store.boardLevel === '1') store.boardLevel = '2'; if (store.quiz?.key?.startsWith('1/')) store.quiz = null; // the Casual level is gone
+if (!LEVELS[store.level]) store.level = '2'; if (store.boardLevel === '1') store.boardLevel = '2'; if (store.quiz?.key?.startsWith('1/')) store.quiz = null; // the Casual level is gone
 const keyOf = x => { const s = x.id || (x.g ? x.g.name + x.x.ep.code + x.x.note : x.ep ? x.ep.code + x.title : x.code || x.name || x.q); let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return (h >>> 0).toString(36); };
 const fresh = l => { const at = x => store.asked[keyOf(x)] || 0; return shuffle(l).sort((a, b) => at(a) - at(b)); };
 const keyed = m => x => { const q = m(x); return q && { ...q, k: keyOf(x) }; };
@@ -136,10 +136,10 @@ const WHICH_EP = /\b(which|what) (episode|season)\b/i;
 const build = () => {
   const lv = +store.level, n = +store.len, [lo, hi] = RANGES[store.range], ok = s => s >= lo && s <= hi, all = lv === 5 || store.answers === 'type', tenth = Math.round(n / 10);
   const open = q => typed(q, q.also), show = x => all || (store.answers === 'mix' && openEnded(x) && Math.random() < .75) ? { ...open({ ...x, k: keyOf(x) }), swap: !all } : factQ(x);
-  const left = store.only === 'left', mine = facts.filter(x => (!left || !PLAY.got(x)) && (!store.range || x.seasons.some(ok)) && (lv === 5 || !all || openEnded(x))), at = l => fresh(mine.filter(x => x.level === l && !WHICH_EP.test(x.q)));
+  const left = store.only === 'left', mine = facts.filter(x => (!left || !PLAY.got(x)) && (!store.range || x.seasons.some(ok)) && (left || lv === 5 || !all || openEnded(x))), at = l => fresh(mine.filter(x => x.level === l && !WHICH_EP.test(x.q)));
   const refQ = fresh(refs.filter(r => ok(r.s) && r.how !== 'title' && !related(r.target, r.ep.title))).map(makers.target);
   const used = new Set(), out = [], add = q => { if (out.length < n && !used.has(q.a) && !used.has(q.q) && (q.typed || q.opts.length === 4)) { used.add(q.a).add(q.q); out.push(q); } }, some = (list, k) => { const to = Math.min(n, out.length + k); for (const q of list) { if (out.length >= to) break; add(q); } };
-  if (left) { some(fresh(mine.filter(x => x.level === lv)).map(x => all || lv === 5 ? show(x) : x.wrong.length === 3 ? show(x) : open({ ...x, k: keyOf(x) })), n); if (out.length) return out; } // only the ones still to get right, at this level
+  if (left) { some(fresh(mine.filter(x => x.level === lv)).map(x => lv === 5 || x.wrong.length !== 3 || (all && openEnded(x)) ? open({ ...x, k: keyOf(x) }) : all ? factQ(x) : show(x)), n); if (out.length) return out; } // only the ones still to get right, at this level
   if (!store.range && lv < 4 && !all) some(fresh(cast.filter(x => x.name !== x.roles[0])).map(keyed(castQ)), tenth);
   if (lv > 2) { // the one in ten
     const notes = fresh(gags.filter(g => g.at.length > 3).flatMap(g => g.at.filter(x => ok(x.ep.s) && x.note.length > 24 && !VAGUE.test(x.note) && !norm(x.note).includes(norm(x.ep.title))).map(x => ({ g, x }))));
@@ -149,7 +149,7 @@ const build = () => {
   some(refQ.slice(0, n * 3).map(q => all ? open({ ...q, also: [] }) : q), tenth * (lv < 4 ? 2 : 1));
   if (!store.range) some(shuffle(PLAY.owed().filter(x => x.level === lv && (!all || openEnded(x)))).map(show), 2 * tenth); // a couple you missed before
   some(at(lv).slice(0, n * 3).map(show), n);
-  for (const l of [lv + 1, lv - 1]) if (l > 2 && l < 6) some(at(l).filter(x => l < 5 || openEnded(x)).slice(0, n * 3).map(show), n); // a narrow season range borrows from the next level
+  for (const l of [lv + 1, lv - 1]) if (l > 2 && l < 6) some(at(l).filter(x => (l < 5 && (!all || lv === 5)) || openEnded(x)).slice(0, n * 3).map(show), n); // a narrow season range borrows from the next level
   some(refQ.map(q => all ? open({ ...q, also: [] }) : q), n);
   return shuffle(out);
 };
@@ -161,7 +161,7 @@ const drawBoard = mark => {
   const on = store.boardLevel || store.level, top = ranked(on), span = fgScores.on ? store.boardSpan || 'week' : 'here';
   const spans = fgScores.on ? `<div class="tabs">${[['week', 'This week'], ['all', 'All time'], ['here', 'This device']].map(([v, t]) => `<button data-span="${v}" aria-pressed="${v === span}">${t}</button>`).join('')}</div>` : '';
   if (span !== 'here') setTimeout(() => { const el = document.querySelector('#trivia [data-shared]'); if (el) fgScores.list(el, el.dataset.shared, span === 'week'); });
-  return `<section class="card board"><h3>Leaderboard</h3>${span === 'here' ? '<p>Scores from this browser. Pass the device around.</p>' : ''}<div class="tabs">${Object.entries(LEVELS).map(([v, t]) => `<button data-board="${v}" aria-pressed="${v === on}">${t}</button>`).join('')}</div>${spans}${span !== 'here' ? `<div data-shared="trivia-${on}"></div>` : top.length ? `<ol>${top.map(x => `<li${x === mark ? ' class="now"' : ''}><b>${esc(x.name || 'No name')}</b><span>${x.right} of ${x.of}</span><small>${RANGE(x.range)}${x.how ? ', all typed' : ''}${x.day ? ', ' + esc(x.day) : ''}</small></li>`).join('')}</ol>` : '<p><b>Nobody yet.</b> Finish a quiz at this level to take the top spot.</p>'}</section>`;
+  return `<section class="card board"><h3>Leaderboard</h3>${span === 'here' ? '<p>Scores from this browser. Pass the device around.</p>' : ''}<div class="tabs">${Object.entries(LEVELS).map(([v, t]) => `<button data-board="${v}" aria-pressed="${v === on}">${t}</button>`).join('')}</div>${spans}${span !== 'here' ? `<div data-shared="trivia-${on}"></div>` : top.length ? `<ol>${top.map(x => `<li${x === mark ? ' class="now"' : ''}><b>${esc(x.name || 'No name')}</b><span>${x.right} of ${x.of}</span><small>${RANGE(x.range)}${x.how === 'type' ? ', all typed' : ''}${x.day ? ', ' + esc(x.day) : ''}</small></li>`).join('')}</ol>` : '<p><b>Nobody yet.</b> Finish a quiz at this level to take the top spot.</p>'}</section>`;
 };
 const SITE = 'https://familyguystudyguide.com/';
 const brag = z => `I got ${z.right} out of ${z.qs.length} on ${LEVELS[z.key.split('/')[0]]} level Family Guy trivia. Beat that.`;
@@ -422,7 +422,7 @@ const drawResults = () => {
     <div class="band yarn"><h2>The show versus itself</h2>${pickSome(CANON.clashes.slice(0, 30), 1).map(c => canonBits(kit).clash(c)).join('')}<a class="btn more" href="#canon/conflicts">All ${CANON.clashes.length} canon conflicts</a></div>
     <div class="band hall" id="guess"></div>`; drawGuess(); return;
   }
-  if (!full) { el.innerHTML = '<h2 role="status">Looking...</h2>'; need().then(() => { if (view === 'explore' && query.trim()) drawResults(); }, () => { el.innerHTML = SORRY; }); return; }
+  if (!full) { el.innerHTML = '<h2 role="status">Looking...</h2>'; need().then(() => { if (view === 'explore' && query.trim()) drawResults(); }, () => { if (view === 'explore' && query.trim()) el.innerHTML = SORRY; }); return; }
   const all = lookup(query), n = k => all.filter(o => !k || o.kind === k).length; if (tab && !n(tab)) tab = '';
   const hit = all.filter(o => !tab || o.kind === tab);
   el.innerHTML = all.length ? `<h2 role="status">${all.length === 1 ? 'One match' : `${num(all.length)} matches`}, best first</h2><div class="tabs">${Object.entries(TABS).filter(([k]) => n(k)).map(([k, t]) => `<button data-tab="${k}" aria-pressed="${k === tab}">${t} (${num(n(k))})</button>`).join('')}</div>
@@ -705,7 +705,7 @@ const kit = { byCode, epHref, cutHref, code, esc, plural, still, scene, faceOf, 
 document.addEventListener('click', e => { const s = e.target.closest('[data-clash]')?.dataset.clash; if (s) setTimeout(() => document.getElementById('clash-' + s)?.scrollIntoView(), 60); });
 let catNow; const CAT = () => catNow ||= makeCatalog(allRefs, cuts, norm);
 const PLAY = startPlay({ scene, esc, plural, shuffle, faceOf, person, people, facts, store, save, calm, clips: CLIPS, playClip: play, epHref, byCode, pickNote, factQ, eps, startQuiz: async lv => { try { await need(); } catch { location.hash = 'trivia'; return; } store.level = lv; store.len = '10'; store.range = ''; store.only = ''; store.quiz = null; start(); location.hash = 'trivia'; } });
-document.addEventListener('click', e => { const b = e.target.closest('[data-left]'); if (!b) return; Object.assign(store, { level: b.dataset.left, len: '10', range: '', only: 'left', quiz: null }); start(); if (location.hash === '#trivia') scrollTo(0, 0); else location.hash = 'trivia'; });
+document.addEventListener('click', e => { const b = e.target.closest('button[data-left]'); if (!b) return; Object.assign(store, { level: b.dataset.left, len: '10', range: '', only: 'left', quiz: null }); start(); if (location.hash === '#trivia') scrollTo(0, 0); else location.hash = 'trivia'; });
 const views = { explore: drawResults, play: (at, sub) => PLAY.draw(at, sub), fake: () => drawFake({ ...kit, cuts, shuffle, cutHref, tube, videosIn }), story: id => drawStory(id, kit), cutaways: drawCuts, cut: drawCut, refs: drawRefs, catalog: slug => drawCatalog(slug, { CAT: CAT(), esc, num, plural, pics, showPic, epHref, cutHref, store, save, eps, play }), episodes: drawEps, ep: drawEp, characters: drawPeople, who: drawWho, map: slug => drawPeopleMap(slug, { people, person, eps, byCode, epHref, code, esc, plural, faceOf, calm }), town: (slug, room) => drawTown(slug, room, { byCode, epHref, cutHref, code, esc, plural, still, reel, run, scene, longList, calm, people, faceOf, gagsIn }), lore: drawLore, canon: id => drawCanon(id, kit), gags: drawGags, cast: drawCast, trivia: drawTrivia, cards: drawCards, ...(fgScores.on ? { scores: () => fgScores.page($('scores')) } : {}) };
 const UNDER = { cut: 'cutaways', ep: 'episodes', who: 'characters', cast: 'characters' }; // which menu item each inner page lights up
 const NAMES = { story: 'Storylines', cutaways: 'Cutaways', refs: 'References', catalog: 'Every reference', episodes: 'Episodes', characters: 'Characters', map: 'Character map', town: 'Map of Quahog', lore: 'Deep lore', canon: 'Canon', gags: 'Gag map', cast: 'Voice cast', play: 'Play', trivia: 'Trivia', fake: 'Real or Fake Cutaway', scores: 'Leaderboard', cards: 'Flashcards' };
@@ -755,12 +755,12 @@ document.querySelector('.skip').addEventListener('click', e => { e.preventDefaul
 // progress that arrives from another device, or from another tab on this one
 const adopt = s => { for (const k of ['box', 'best', 'seen', 'caught', 'asked', 'askedN', 'board', 'nick']) if (s[k] !== undefined) store[k] = s[k]; else if (k === 'nick') delete store.nick; else store[k] = k === 'askedN' ? 0 : k === 'board' ? [] : {}; PLAY.adopt(s.play || {});
   // redraw what is showing, without counting it as a visit, jumping to the top, or taking away a name being typed or a scene being watched
-  if (((view === 'play' && !PLAY.busy()) || view === 'explore') && !document.activeElement?.closest('#play form') && !document.querySelector('#results iframe')) views[view](...location.hash.slice(1).split('/').slice(1)); };
+  if (((view === 'play' && full && !PLAY.busy()) || view === 'explore') && !document.activeElement?.closest('#play form') && !document.querySelector('#results iframe')) views[view](...location.hash.slice(1).split('/').slice(1)); };
 addEventListener('storage', e => { if (e.key === KEY && !e.newValue) location.reload(); /* signed out in another tab: this one must not write the old progress back */ else if (e.newValue) try { if (e.key === KEY) adopt(JSON.parse(e.newValue)); else if (e.key === FAKE_KEY) Object.assign(fakeRec, JSON.parse(e.newValue)); } catch { /* keep what this tab has */ } });
 history.scrollRestoration = 'manual'; // every page opens at its top
 addEventListener('hashchange', () => { arrived = true; route(); });
 addEventListener('keydown', e => {
-  if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.target.matches('input,select,a,nav button')) return;
+  if (!full || e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.target.matches('input,select,a,nav button')) return;
   if (view === 'cards') {
     if (e.key === ' ' && !flipped && !e.target.closest?.('button:not(#flip),dialog,[role=button]')) { e.preventDefault(); flip(); }
     else if (flipped && (e.key === '1' || e.key === '2')) grade(e.key === '2');

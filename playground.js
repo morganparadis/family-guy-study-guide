@@ -19,7 +19,7 @@ const askedAbout = function* (facts, people) {
 
 const startPlay = h => {
   const { esc, plural, shuffle, faceOf, person, people, facts, store, save, calm, clips, playClip, epHref, byCode, pickNote, factQ, eps } = h;
-  const blank = () => ({ all: 0, now: null, book: {},  streak: 0, last: '', daily: {}, punch: {}, wear: {}, who: {}, seen: {}, best: {}}), F = store.play = Object.assign(blank(), store.play), el = () => document.getElementById('play');
+  const blank = () => ({ all: 0, now: null, book: {}, sort: {}, streak: 0, last: '', daily: {}, punch: {}, wear: {}, who: {}, seen: {}, best: {}}), F = store.play = Object.assign(blank(), store.play), el = () => document.getElementById('play');
   const day = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, hash = s => { let n = 2166136261; for (let i = 0; i < s.length; i++) n = Math.imul(n ^ s.charCodeAt(i), 16777619); return n >>> 0; };
   // the questions arrive after the front page is up, so everything sorted from them is filled in by learn()
   const idOf = new Map(); let about = new Map(); const riders = [], rides = new Set(), byQ = new Map(), inEp = new Map(), anyQ = [];

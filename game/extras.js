@@ -22,7 +22,7 @@ export const buildExtras = ctx => {
   let active = null, copsWere = null;                                                          // 'feud' | 'shift' | null
   const take = name => { active = play.busy = name; copsWere = ctx.cops?.enabled ?? null; ctx.cops?.clear?.(); if (ctx.cops) ctx.cops.enabled = false; try { T()?.cancel?.(); } catch { /* nothing up */ } };
   const give = () => { if (play.busy === active) play.busy = null; active = null; if (copsWere != null && ctx.cops) ctx.cops.enabled = copsWere; copsWere = null; H.hide(); play.route = null; play.pins.delete('extra'); };
-  const free = () => !active && !play.busy && !T()?.busy && !ctx.menu?.screen && !(ctx.cops?.stars > 0);
+  const free = () => !active && !play.busy && !T()?.busy && !ctx.menu?.screen && !H.open && !car.frozen && !(ctx.cops?.stars > 0);
 
   // ==== the poultry truck: a stake-bed truck with a comb on the cab, a beak for a grille, and tail feathers. Two draw calls. ====
   const parts = [], bx = (w, h, d, x, y, z, color, f) => { const g = new THREE.BoxGeometry(w, h, d); if (f) f(g); g.translate(x, y, z); parts.push([g, color]); }, put = (g, color) => parts.push([g, color]);
