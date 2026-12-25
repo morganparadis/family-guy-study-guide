@@ -782,11 +782,13 @@ const GUESTS_RAW = String.raw`
 20|3|Haley Tju|Party guest|role|
 20|5|Patton Oswalt|Tyler|role|
 20|8|Peter Macon|Preston Lloyd|role|
+20|8|Leslie Uggams|Themselves|self|The Griffins join in on the closing song.
 20|13|Jay Pharoah|Brick Baker|role|
 20|13|Wendie Malick|Judge|role|The publicity spelled her first name wrong.
 20|15|Zachary Levi|Seymour|role|
 20|15|Jay Pharoah|Reverend Lucius|role|
 20|17|Elizabeth Gillies|Alana Fitzgerald|role|
+20|17|Mike Judge|Hank Hill|role|He created "King of the Hill."
 20|18|Justin Hartley|Jamie|role|He is Jamie's identical twin, too.
 21|1|Mario Lopez|Themselves|self|A gag asks for an answering machine message in his voice.
 21|2|Haley Joel Osment|Blockbuster employee|role|His first visit since he was a child actor.
@@ -817,9 +819,11 @@ const GUESTS_RAW = String.raw`
 23|2|Casey Wilson|Shellie Barnes|role|
 23|4|Sir Mix-a-Lot|Themselves|self|
 23|5|Amir Talai|Nugget|role|
+23|6|Pete Davidson|Themselves|self|
 23|10|Patton Oswalt|Remy|role|He repeats his "Ratatouille" part.
 23|10|Sanaa Lathan|Donna|role|
 23|15|Keith David|Commander Bensinger|role|
+23|16|Kyle Chandler|Coach Taylor|role|
 23|18|Stephen Root|Professor O'Callaghan|role|
 24|0|Sanaa Lathan|Donna|role|
 24|0b|Lainey Wilson|Street performer|role|Her song opens the story.
