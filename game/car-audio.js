@@ -29,6 +29,13 @@ export const ENGINE_VOLUME = 0.4;
 const BANDS = 4, TURNS = 40, LOOP_RATE = 22050; // engine loops hold nothing above 3 kHz, so a low rate is plenty and quick to make
 export const bandRpm = (v, i) => v.idle * Math.pow(v.red / v.idle, i / (BANDS - 1));
 
+// Making sounds takes a while, so it is cut into pieces that run a few milliseconds at a time, with room for a picture in between.
+// Nothing runs until the town is on screen. inTurn waits in line; inTurnNow goes to the front, for a sound the player is waiting for.
+const queue = []; let open = false, turning = false;
+const turn = () => { const t0 = performance.now(); while (queue.length && performance.now() - t0 < 5) try { queue.shift()(); } catch (e) { console.warn('a sound could not be made', e); } if (queue.length) setTimeout(turn, 24); else turning = false; };
+const go = () => { if (open && !turning && queue.length) { turning = true; setTimeout(turn, 24); } };
+export const inTurn = (...jobs) => { queue.push(...jobs); go(); }, inTurnNow = (...jobs) => { queue.unshift(...jobs); go(); };
+
 const seeded = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 // One second-order filter run twice round a loop, so the result is the steady repeating state and the seam is clean.
 const biquad = (x, sr, type, f, q, gain = 1, out = null) => {
@@ -83,6 +90,11 @@ export const renderEngineLoop = (v, rpm, load, sr) => {
   return finish(y, v.level * (load ? 1 : 0.8));
 };
 
+// The loops of one car, made once: two for each engine speed, on and off the gas. They are plain numbers and need no sound device.
+const loops = new Map(), loopOf = (v, n) => { let set = loops.get(v); if (!set) loops.set(v, set = []); return set[n] ||= renderEngineLoop(v, bandRpm(v, n >> 1), n & 1 ? 0 : 1, LOOP_RATE); };
+let grit = null; const noiseOf = sr => { if (grit?.length === sr * 2) return grit; const d = grit = new Float32Array(sr * 2), r = seeded(9); for (let i = 0; i < d.length; i++) d[i] = r() * 2 - 1; return d; }; // two seconds of noise for tires, wind, and crashes
+const missing = v => { const set = loops.get(v) || []; return Array.from({ length: BANDS * 2 }, (_, n) => n).filter(n => !set[n]); };
+
 // Gearbox and rev counter: turns speed and throttle into rpm and load. Pure numbers, so it can be tested without sound.
 export const makeRevs = () => {
   const r = { rpm: 800, load: 0, gear: 0, shift: 0 };
@@ -122,14 +134,16 @@ export const buildGraph = (ac, opts = {}) => {
   const tone = ac.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = 900; tone.Q.value = 0.5; tone.connect(engine);
   const body = ac.createGain(); body.gain.value = 0; body.connect(tone);
 
-  let voice = null, vmax = 36, bank = null; const revs = makeRevs(), cache = new Map();
+  let voice = null, wanted = null, vmax = 36, bank = null; const revs = makeRevs(), cache = new Map();
   const buffer = (data) => { const b = ac.createBuffer(1, data.length, LOOP_RATE); b.getChannelData(0).set(data); return b; };
   const setVoice = (id, top) => {
-    const v = VOICES[id] || VOICES.hatch; vmax = top || vmax;
+    const v = VOICES[id] || VOICES.hatch; vmax = top || vmax; wanted = v;
     if (v === voice) return;
+    // the live game makes the loops one by one, and the car before this one is heard until they are ready
+    const todo = opts.live ? missing(v) : []; if (todo.length) return inTurnNow(...todo.map(n => () => { if (wanted === v) loopOf(v, n); }), () => { if (wanted === v) setVoice(id, top); });
     voice = v;
     if (bank) { const old = bank, t = now(); old.out.gain.setTargetAtTime(0, t, 0.05); setTimeout(() => { for (const b of old.list) { try { b.src.stop(); } catch (e) { /* already stopped */ } } old.out.disconnect(); }, 500); }
-    if (!cache.has(id)) { const set = []; for (let i = 0; i < BANDS; i++) for (const load of [1, 0]) set.push({ i, load, buf: buffer(renderEngineLoop(v, bandRpm(v, i), load, LOOP_RATE)) }); cache.set(id, set); }
+    if (!cache.has(id)) { const set = []; for (let i = 0; i < BANDS; i++) for (const load of [1, 0]) set.push({ i, load, buf: buffer(loopOf(v, i * 2 + 1 - load)) }); cache.set(id, set); }
     const out = ac.createGain(); out.gain.value = 0; out.connect(body); out.gain.setTargetAtTime(1, now(), 0.08);
     const begin = now() + 0.03, first = v.idle * (v.gears <= 1 ? 0.5 : 0.96);
     bank = { out, list: cache.get(id).map(e => { const src = ac.createBufferSource(), g = ac.createGain(); src.buffer = e.buf; src.loop = true; g.gain.value = 0; src.connect(g); g.connect(out); src.playbackRate.value = first / bandRpm(v, e.i); src.start(begin); return { ...e, src, g }; }) };
@@ -137,7 +151,7 @@ export const buildGraph = (ac, opts = {}) => {
   };
 
   // tires: a soft squeal made of two narrow bands of noise, and a low rumble for grass
-  const nb = ac.createBuffer(1, sr * 2, sr), nd = nb.getChannelData(0), nr = seeded(9); for (let i = 0; i < nd.length; i++) nd[i] = nr() * 2 - 1;
+  const nb = ac.createBuffer(1, sr * 2, sr); nb.getChannelData(0).set(noiseOf(sr));
   const noise = ac.createBufferSource(); noise.buffer = nb; noise.loop = true; noise.start();
   const band = (f, q, to = fxBus) => { const b = ac.createBiquadFilter(); b.type = 'bandpass'; b.frequency.value = f; b.Q.value = q; const g = ac.createGain(); g.gain.value = 0; noise.connect(b); b.connect(g); g.connect(to); return { b, g }; };
   const sq1 = band(780, 9), sq2 = band(1180, 12), hiss = band(420, 0.8), rumble = band(150, 0.9), road = band(170, 0.5, engine), wind = band(520, 0.4, engine);
@@ -202,10 +216,11 @@ export const buildGraph = (ac, opts = {}) => {
 // The live sound for the game. Nothing is created until something asks for it.
 export const makeAudio = (ctx) => {
   let graph = null, on = false, id = 'wagon', top = 36, failed = false;
+  const wantsOn = () => ctx.play?.save?.options?.sound !== false;
   const ensure = () => {
     if (graph || failed) return graph;
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) { failed = true; return null; }
-    try { graph = buildGraph(new AC({ latencyHint: 'interactive' }), { silent: true }); graph.setVoice(id, top); } catch (e) { console.warn('car sound could not start', e); failed = true; graph = null; }
+    try { graph = buildGraph(new AC({ latencyHint: 'interactive' }), { silent: true, live: true }); graph.setVoice(id, top); } catch (e) { console.warn('car sound could not start', e); failed = true; graph = null; }
     return graph;
   };
   const setOn = (want) => {
@@ -220,7 +235,8 @@ export const makeAudio = (ctx) => {
   return {
     setOn, get on() { return on; },
     setVoice: (car, vmax) => { id = car; top = vmax; if (graph) graph.setVoice(id, top); },
-    update: (dt, s, slide, quiet) => { if (graph && on) graph.update(dt, s, slide, quiet, volume()); },
+    update: (dt, s, slide, quiet) => { if (!open) { open = true; const v = VOICES[id] || VOICES.hatch; if (wantsOn()) inTurnNow(...missing(v).map(n => () => loopOf(v, n)), () => noiseOf(48000)); go(); } /* the town is on screen: get the engine ready behind the title */
+      if (graph && on) graph.update(dt, s, slide, quiet, volume()); },
     thump: (p) => { if (graph && on) graph.thump(p); },
     smash: (k) => { if (graph && on) graph.smash(k); },
     // what music.js shares: one context, one master (the sound on/off switch), and the engine bus under it

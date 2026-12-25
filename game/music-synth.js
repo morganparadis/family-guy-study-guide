@@ -9,14 +9,15 @@ export const PARTS = ['bass', 'gtr', 'organ', 'brass', 'vibes', 'whistle', 'dC',
 const DRUM_BUS = { kick: 'dC', snare: 'dC', tap: 'dC', swish: 'dC', tomH: 'dL', tomM: 'dC', tomL: 'dR', rim: 'dC', clap: 'dC', hat: 'dL', chick: 'dL', open: 'dL', shake: 'dL', tamb: 'dL', ride: 'dR', bell: 'dR', crash: 'dR', bongoH: 'dR', bongoL: 'dR' };
 const DRUM_GAIN = { kick: .85, snare: .62, tap: .36, swish: .26, hat: .42, chick: .4, open: .3, ride: .34, bell: .3, crash: .34, tomH: .6, tomM: .65, tomL: .7, rim: .55, tamb: .3, shake: .28, bongoH: .42, bongoL: .46, clap: .4 };
 
-export const makeSynth = ac => {
-  const sr = ac.sampleRate;
+// Everything that is worked out once and kept: drum hits, plucked strings, the room. It needs no sound device, so the game makes it
+// ahead of time, piece by piece, and hands it to makeSynth.
+export const makeStock = sr => {
   let seed = 20261223;
   const rnd = () => (seed = seed * 1664525 + 1013904223 >>> 0) / 4294967296, noise = () => rnd() * 2 - 1;
   const pole = fc => 1 - Math.exp(-TAU * fc / sr);
   // fill(seconds, (t, i) => sample) makes a one-channel buffer and levels its peak
   const fill = (secs, fn, peak = .9) => {
-    const n = Math.ceil(secs * sr), b = ac.createBuffer(1, n, sr), d = b.getChannelData(0); let top = 0;
+    const n = Math.ceil(secs * sr), b = new AudioBuffer({ length: n, sampleRate: sr }), d = b.getChannelData(0); let top = 0;
     for (let i = 0; i < n; i++) { d[i] = fn(i / sr, i); if (Math.abs(d[i]) > top) top = Math.abs(d[i]); }
     const fade = Math.min(n, Math.floor(sr * .01));
     for (let i = 0; i < fade; i++) d[n - 1 - i] *= i / fade;         // never end on a step
@@ -61,7 +62,7 @@ export const makeSynth = ac => {
     const key = kind + m; let got = strings.get(key); if (got) return got;
     const S = STRING[kind], f = hz(m), k = Math.min(1, Math.max(0, (m - 40) / 48)), s = .5 - .3 * k;   // high strings lose less brightness per lap
     const N = Math.max(2, Math.round(sr / f - s)), real = sr / (N + s), rho = Math.exp(-6.91 / ((S.t60[0] + (S.t60[1] - S.t60[0]) * k) * real));
-    const n = Math.ceil(S.secs * sr), b = ac.createBuffer(1, n, sr), d = b.getChannelData(0), a = S.bright, hit = new Float32Array(N), at = Math.max(1, Math.round(N * S.pick));
+    const n = Math.ceil(S.secs * sr), b = new AudioBuffer({ length: n, sampleRate: sr }), d = b.getChannelData(0), a = S.bright, hit = new Float32Array(N), at = Math.max(1, Math.round(N * S.pick));
     let y = 0, mean = 0;
     for (let i = 0; i < N; i++) { y += a * (noise() - y); hit[i] = y; }
     for (let i = 0; i < N; i++) { d[i] = hit[i] - .9 * hit[(i - at + N) % N]; mean += d[i]; }       // where the pick lands shapes the tone
@@ -72,19 +73,31 @@ export const makeSynth = ac => {
     got = { b, rate: f / real }; strings.set(key, got); return got;
   };
 
+  // ---- the echo of a small room, and the breath of the whistle ----
+  let echo = null, breath = null;
+  const room = () => { if (echo) return echo;
+    const n = Math.floor(sr * .95), b = new AudioBuffer({ numberOfChannels: 2, length: n, sampleRate: sr });
+    for (let ch = 0; ch < 2; ch++) { const d = b.getChannelData(ch), a = pole(5200); let y = 0, e = 0;
+      for (let i = Math.floor(sr * .012); i < n; i++) { const t = i / sr; y += a * (noise() - y); d[i] = y * Math.exp(-t / .21) * Math.min(1, t / .03); }
+      for (const [ms, g] of [[7, .5], [13, -.4], [19, .34], [29, -.28], [37, .22], [43, .16]]) d[Math.floor(sr * (ms + ch * 2.3) / 1000)] += g * .12;
+      for (let i = 0; i < n; i++) e += d[i] * d[i]; e = Math.sqrt(e); for (let i = 0; i < n; i++) d[i] *= .7 / e; }
+    return echo = b; };
+  const hiss = () => breath ||= fill(1.5, () => noise(), .9);
+
+  return { sr, rnd, room, hiss, drum: drumBuf, pluck,
+    has: (part, m) => part in DRUM ? part in kit : !(part in STRING) || strings.has(part + m),
+    make(part, m) { if (part in DRUM) drumBuf(part); else if (part in STRING) pluck(part, m); } };
+};
+
+export const makeSynth = (ac, stock = makeStock(ac.sampleRate)) => {
+  const { rnd, pluck, drum: drumBuf } = stock;
   // ---- mixer: a strip per part, a small room, bus compressor, limiter, soft clip ----
   const node = (make, set) => { const n = make.call(ac); if (set) set(n); return n; };
   const gain = v => node(ac.createGain, g => { g.gain.value = v; });
   const filter = (type, f, q = .7, db = 0) => node(ac.createBiquadFilter, b => { b.type = type; b.frequency.value = f; b.Q.value = q; b.gain.value = db; });
   const lfo = (rate, depth, to) => { const o = node(ac.createOscillator, x => { x.frequency.value = rate; }), g = gain(depth); o.connect(g); g.connect(to); o.start(); return g; };
   const mix = gain(1), wet = gain(1);
-  const room = node(ac.createConvolver, c => {
-    const n = Math.floor(sr * .95), b = ac.createBuffer(2, n, sr);
-    for (let ch = 0; ch < 2; ch++) { const d = b.getChannelData(ch), a = pole(5200); let y = 0, e = 0;
-      for (let i = Math.floor(sr * .012); i < n; i++) { const t = i / sr; y += a * (noise() - y); d[i] = y * Math.exp(-t / .21) * Math.min(1, t / .03); }
-      for (const [ms, g] of [[7, .5], [13, -.4], [19, .34], [29, -.28], [37, .22], [43, .16]]) d[Math.floor(sr * (ms + ch * 2.3) / 1000)] += g * .12;
-      for (let i = 0; i < n; i++) e += d[i] * d[i]; e = Math.sqrt(e); for (let i = 0; i < n; i++) d[i] *= .7 / e; }
-    c.normalize = false; c.buffer = b; });
+  const room = node(ac.createConvolver, c => { c.normalize = false; c.buffer = stock.room(); });
   wet.connect(room); room.connect(mix);
   const strips = {};
   const strip = (name, level, pan, send, chain = []) => {
@@ -111,7 +124,7 @@ export const makeSynth = ac => {
   const organWave = ac.createPeriodicWave(new Float32Array([0, 0, 0, 0, 0, 0, 0, 0, 0]), new Float32Array([0, 1, .75, .55, .28, 0, .2, 0, .14]));
   const brassVib = gain(1); lfo(5.4, 5, brassVib);              // cents, shared by the section
   const whistleVib = gain(1); lfo(5.7, 14, whistleVib);
-  const hiss = fill(1.5, () => noise(), .9);
+  const hiss = stock.hiss();
 
   const out = gain(1);
   const squeeze = node(ac.createDynamicsCompressor, c => { c.threshold.value = -20; c.knee.value = 12; c.ratio.value = 3; c.attack.value = .012; c.release.value = .2; });
@@ -164,7 +177,7 @@ export const makeSynth = ac => {
       const b = drumBuf(part); if (!b || !room4(t, t + Math.min(.35, b.duration), need)) return;
       const src = ac.createBufferSource(), g = ac.createGain(); src.buffer = b; if (m) src.playbackRate.value = m; g.gain.value = v * DRUM_GAIN[part]; src.connect(g); g.connect(deck.g[DRUM_BUS[part]]); src.start(t);
     },
-    warm(parts) { for (const p of parts) if (DRUM[p]) drumBuf(p); },   // build buffers before they are needed
+    warm(parts) { for (const p of parts) if (DRUMS.includes(p)) drumBuf(p); },   // build buffers before they are needed
     warmNote(kind, m) { pluck(kind, m); },
   };
 };
