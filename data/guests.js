@@ -942,6 +942,7 @@ const GUEST_SHOTS = {
   '11x1|Elizabeth Banks': ['eBr733gywHk/hq2', 15, 42, 3.3],
   '11x1|Martin Spanjers': ['eBr733gywHk/hq2', 88, 42, 3.3],
   '11x2|J. J. Abrams': ['fXE5ExoXijY/hq3', 83, 54, 2.8],
+  '14x20|Rob Huebel': ['kzALbr-EoyQ/hq2', 44, 43, 3.6],
   '14x19|Liam Payne': ['xT4uQvhZtqAY45sNyg', 87, 62, 1.1],
   '14x19|Louis Tomlinson': ['xT4uQvhZtqAY45sNyg', 87, 62, 1.1],
   '15x2|Kyle Chandler': ['vYMiwdCHMfo/hq2', 71, 25, 3.3],
