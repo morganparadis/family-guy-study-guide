@@ -2965,8 +2965,8 @@ const GAGS_RAW = String.raw`
 9x16|Stewie goes back in time and steals the bit
 10x5|One pair of time travelers wears matching suits
 15x4|The costume hangs in the production office
-# The ipecac contest|gag|One family, one bottle of ipecac, one slice of pie on the line. The carpet never recovered.
-4x8|Everybody drinks it, and nobody wins
+# The ipecac contest|gag|One family, eight cases of ipecac, one living room. The carpet never recovered.
+4x8|Everybody drinks it, and everybody regrets it
 11x4|The scene runs in reverse, which is worse
 12x6|Vinny can still smell it in the carpet
 18x18|Meg looks back on it as a family memory
