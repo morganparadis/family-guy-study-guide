@@ -47,7 +47,8 @@ const CSS = `
 .hud.touch .hint{font-size:max(13px,calc(var(--u)*1.25))}
 .hud.touch:not(:has(.slot-question>:not([hidden]),.fixer:not([hidden]),.sight.on)) .hint:not(.off){opacity:1}
 @media (orientation:portrait) and (max-width:700px){.hud.touch:not(:has(.slot-question>:not([hidden]))):has(.hint:not(.off)) .goals{visibility:hidden}}
-.hud.touch .msg{top:30%}.hud.touch :is(.msg,.hint){width:max-content}@media (orientation:portrait){.hud.touch .msg{max-width:94%}}@media (orientation:landscape){.hud.touch .msg{max-width:60%}}
+.hud.touch .msg{top:30%}.hud.touch :is(.msg,.hint){width:max-content}@media (orientation:portrait){.hud.touch .msg{max-width:94%}.hud.touch:has(.slot-question>:not([hidden])) .msg{top:39%}}@media (orientation:landscape){.hud.touch .msg{max-width:min(60%,calc(100% - 360px))}}
+@media (orientation:portrait) and (max-width:700px){.hud.touch:has(.msg.on) .goals:not(.slim){visibility:hidden}}
 @media (prefers-reduced-motion:reduce){.hud .msg,.hud .hint{transition:none}.hud .coins.pop .coin,.hud .msg.on.bounce{animation:none}}
 `;
 
