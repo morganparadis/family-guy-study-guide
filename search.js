@@ -34,17 +34,17 @@ const makeSearch = (get, { norm, esc, day, extra = {} }) => {
   const letters = w => { let m = 0; for (let i = 0; i < w.length; i++) { const c = w.charCodeAt(i); m |= 1 << (c > 96 ? c - 97 : 26 + c % 5); } return m; }, bits = x => { x -= x >>> 1 & 0x55555555; x = (x & 0x33333333) + (x >>> 2 & 0x33333333); return Math.imul(x + (x >>> 4) & 0x0f0f0f0f, 0x01010101) >>> 24; };
 
   // plain words people use for an episode that its own summary does not say. Each one fits what the summary describes
-  const NICK = Object.fromEntries(`1x2 lose lost signal reception no tv|1x4 basement bar arrest|1x7 dog show|2x3 end of the world nuclear apocalypse mutant octopus|2x6 grim reaper|2x18 own country nation|2x20 golden ticket brewery tour|3x1 cocaine drug addict rehab police dog k9|3x7 karate|3x11 shrink inside body submarine|3x15 special olympics|3x21 no bones superpowers|3x22 jewish accountant|4x4 family band popular|4x6 dumb stupid mentally challenged iq test|4x9 shoplifting jail|4x11 candy trail crate|4x12 island remarried|4x14 fcc song censorship own tv channel|4x19 sinatra|4x20 football shipoopi|4x22 vasectomy|4x23 taxi mayor|4x24 erotica|4x26 haunted house poltergeist ghost skull|4x29 san francisco look alike|4x30 future older self|5x4 army|5x8 prom|5x11 tan sunburn|5x12 redneck pilot fired|5x15 possessed texas pageant|5x18 time travel 1984 never gonna give you up|6x1 star wars a new hope|6x3 leg transplant walk again|6x4 cruise murder|6x5 president showdown murder|6x7 coma pregnant|6x8 stroke hamburger|6x12 pirate parrot|7x2 bird is the word record|7x5 replacement dog|7x6 elementary school|7x8 gay gene|7x12 weed marijuana legal|7x13 steroids muscles|8x1 disney universe parallel|8x10 amnesia|8x11 prison meg|8x14 sexual harassment lawsuit boss|8x17 bank vault stuck suicide|8x20 empire strikes back star wars|9x1 murder mystery whodunit|9x5 boxer boxing|9x7 santa sick|9x8 kidney transplant|9x10 alcoholics anonymous aa|9x16 big bang leonardo da vinci|9x18 star wars return of the jedi|10x1 win lottery|10x2 hurricane mushrooms|10x5 first episode time travel|10x17 empty town|10x20 taken kidnapped|11x4 backwards reverse|11x16 jury|11x21 teleporter|12x2 tiny twin neck|12x6 brian dies hit by car vinny|12x8 brian comes back saved|13x1 simpsons crossover homer|13x12 pregnant|14x3 robot friend|15x10 plane|16x12 therapist|16x17 swap bodies freaky friday|18x7 heart attack`.split('|').map(l => [l.slice(0, l.indexOf(' ')), l.slice(l.indexOf(' ') + 1)]));
+  const NICK = Object.fromEntries(`1x2 lose lost signal reception no tv|1x4 basement bar arrest|1x7 dog show|2x3 end of the world nuclear apocalypse mutant octopus|2x6 grim reaper|2x18 own country nation|2x20 golden ticket brewery tour|3x1 cocaine drug addict rehab police dog k9|3x7 karate|3x11 shrink inside body submarine|3x15 special olympics|3x21 no bones superpowers|3x22 jewish accountant|4x4 family band popular|4x6 dumb stupid mentally challenged iq test|4x9 shoplifting jail|4x11 candy trail crate|4x12 island remarried|4x14 fcc song censorship own tv channel|4x19 sinatra|4x20 football shipoopi|4x22 vasectomy|4x23 taxi mayor|4x24 erotica|4x26 haunted house poltergeist ghost skull|4x29 san francisco look alike|4x30 future older self|5x4 army|5x7 married wedding|5x8 prom|5x14 own restaurant diner|5x11 tan sunburn|5x12 redneck pilot fired|5x15 possessed texas pageant|5x18 time travel 1984 never gonna give you up|6x1 star wars a new hope|6x3 leg transplant walk again|6x4 cruise murder|6x5 president showdown murder|6x7 coma pregnant|6x8 stroke hamburger|6x12 pirate parrot|7x2 bird is the word record|7x5 replacement dog|7x6 elementary school|7x8 gay gene|7x12 weed marijuana legal|7x13 steroids muscles|8x1 disney universe parallel|8x10 amnesia|8x11 prison meg|8x14 sexual harassment lawsuit boss|8x17 bank vault stuck suicide|8x20 empire strikes back star wars|9x1 murder mystery whodunit|9x5 boxer boxing|9x7 santa sick|9x8 kidney transplant|9x10 alcoholics anonymous aa|9x16 big bang leonardo da vinci|9x18 star wars return of the jedi|10x1 win lottery|10x2 hurricane mushrooms|10x5 first episode time travel|10x17 empty town|10x20 taken kidnapped|11x4 backwards reverse|11x16 jury|11x21 teleporter|12x2 tiny twin neck|12x3 trapped prisoner crazy girl|12x6 brian dies hit by car vinny|12x8 brian comes back saved|13x1 simpsons crossover homer|13x12 pregnant|14x3 robot friend|15x10 plane|16x12 therapist|16x17 swap bodies freaky friday|18x7 heart attack`.split('|').map(l => [l.slice(0, l.indexOf(' ')), l.slice(l.indexOf(' ') + 1)]));
   // ---- the index ----
   let D, docs, index, list, heard, sorted, epDoc, job, known;
-  const LABEL = { who: x => x.name, gag: x => x.name, arc: x => x.name, spot: x => x.name, ref: x => x.target };
+  const LABEL = { who: x => x.name, gag: x => x.name, arc: x => x.name, spot: x => x.name, ref: x => x.target, cast: x => x.name, list: x => x.name, writer: x => x.name };
   const add = (n, k, w) => { let p = index.get(k); if (!p) index.set(k, p = { d: [], w: [] }); const i = p.d.length - 1; if (p.d[i] === n) { if (p.w[i] < w) p.w[i] = w; } else { p.d.push(n); p.w.push(w); } };
   const put = (kind, x, eps, fields) => {
     const label = split((LABEL[kind] || (y => y.title))(x)), n = docs.push({ kind, x, eps, also: kind === 'who' ? new Set(split(x.full + ' ' + x.slug + ' ' + x.role).map(root)) : null, label: norm(label.join(' ')), toks: [...new Set(label.filter(w => !STOP.has(w)).map(root))] }) - 1;
     for (const [t, w] of fields) if (t) for (const r of split(t)) if (!STOP.has(r)) add(n, root(r), w);
     for (const r of label) if (STOP.has(r)) add(n, root(r), 1); // "The Who" is still a band
     // names and titles are also found when two of their words are typed as one
-    if (kind !== 'cut' && kind !== 'lore' && kind !== 'canon') for (let i = 1; i < label.length; i++) if (!STOP.has(label[i - 1]) && !STOP.has(label[i])) add(n, root(label[i - 1] + label[i]), 2);
+    if (kind !== 'clip' && kind !== 'tie' && kind !== 'cut' && kind !== 'lore' && kind !== 'canon') for (let i = 1; i < label.length; i++) if (!STOP.has(label[i - 1]) && !STOP.has(label[i])) add(n, root(label[i - 1] + label[i]), 2);
     return n;
   };
   // hands the work out in small pieces, so it can be done while the page is idle
@@ -60,11 +60,17 @@ const makeSearch = (get, { norm, esc, day, extra = {} }) => {
     for (const c of D.cuts) { put('cut', c, [c.ep], [[c.title, 2], [c.ref, 2], [c.text, 1.3], [c.by.join(' '), .7], [c.words, 1], [c.ep.title, .7], [c.ep.code, 1.5]]); if (++i % 80 === 0) yield; }
     for (const r of D.allRefs) { put('ref', r, [r.ep], [[r.target + ' ' + (extra[r.target] || ''), 2.2], [r.clue, 1.3], [r.ep.title, .7], [r.type, .6], [r.ep.code, 1.5]]); if (++i % 80 === 0) yield; }
     for (const x of D.lore) { put('lore', x, x.eps.slice(0, 2), [[x.title, 2], [x.text, 1.2], [x.eps.map(e => e.title).join(' '), .7]]); if (++i % 80 === 0) yield; }
+    scan(); for (const [name, l] of voices) { const c = D.cast.find(c => c.name === name), roles = [...new Set([...l.map(p => p.name), ...(c ? c.roles.filter(r => !l.some(p => p.name.includes(r))) : [])])]; put('cast', { name, roles, photo: c, who: l[0]?.slug, note: c?.note || '' }, [], [[name, 2.8], ['voice actor cast', .8], [roles.join(' '), .6]]); } yield;
+    const wrote = new Map(); for (const e of D.eps) for (const n of D.names(e.writer || '')) wrote.set(n, [...(wrote.get(n) || []), e]); for (const [name, l] of wrote) put('writer', { name, eps: l }, [], [[name, 2.7], ['writer wrote written', 1]]); yield;
+    let li; for (const l of D.lists.trim().split('\n')) if (l[0] === '#') { const [id, name, say] = l.slice(2).trim().split('|'); li = { id, name, say }; } else if (li) { li.eps = l.trim().split(',').map(D.byCode).filter(Boolean); put('list', li, [], [[li.name + ' ' + li.id.replace(/-/g, ' '), 2.6], ['watch list what to watch best', 1], [li.say, 1.1]]); } yield;
+    const per = new Map(D.people.map(p => [p.slug, p])); for (const t of D.ties) { const a = per.get(t.a), b = per.get(t.b); if (a && b) put('tie', { ...t, title: a.name + ' and ' + b.name, from: a, to: b }, [], [[a.name + ' ' + b.name, 1.5], [t.how, 1.2], ['relationship ' + t.kind, .6]]); if (++i % 80 === 0) yield; }
+    for (const v of D.videos) { const e = v[2] && D.byCode(v[2]); put('clip', { title: v[1], video: v, ep: e }, e ? [e] : [], [[v[1], 1.9], [v[3], 1.4], ['video scene youtube', .6], [e?.title, .6]]); if (++i % 80 === 0) yield; }
+    for (const c of D.clips) { const e = c[3] && D.byCode(c[3]); put('clip', { title: c[2], clip: c, ep: e }, e ? [e] : [], [[c[2], 1.6], [c[4], 1.3], ['clip gif', .8], [e?.title, .5]]); if (++i % 80 === 0) yield; }
     sorted = [...index.keys()].sort(); yield;
     list = []; heard = new Map(); for (const k of sorted) { if (k.length < 3 || k.length > 22) continue; const s = sound(k), v = { k, m: letters(k), s, z: letters(s), n: index.get(k).d.length, name: 0 }; (list[k.length] ||= []).push(v); if (heard.has(s)) heard.get(s).push(v); else heard.set(s, [v]); } yield;
     // the words in names, which count for more when guessing at a misspelling
     const names = new Set(); for (const o of docs) if (o.kind === 'who' || o.kind === 'gag' || o.kind === 'spot') o.toks.forEach(t => names.add(t)); const main = new Set(D.people.slice(0, 12).flatMap(p => split(p.name)).map(root)); for (const l of list) for (const v of l || []) v.name = main.has(v.k) ? 2 : names.has(v.k) ? 1 : 0; yield;
-    scan(); yield; quiz(); yield; job = null;
+    quiz(); yield; job = null;
   };
   // an idle browser builds a little at a time; a search finishes whatever is left
   const warm = () => { if (job || list) return; job = steps(); const idle = window.requestIdleCallback || (f => setTimeout(() => f({ timeRemaining: () => 8 }), 1)); const go = left => { while (job && left.timeRemaining() > 4) if (job.next().done) return; if (job) idle(go); }; idle(go); };
@@ -94,10 +100,19 @@ const makeSearch = (get, { norm, esc, day, extra = {} }) => {
   };
 
   // ---- the search ----
-  const KIND = { who: 1.15, ep: 1.1, gag: 1.12, arc: 1, spot: 1.05, canon: .95, cut: 1, ref: .95, lore: .85 };
+  const KIND = { who: 1.15, ep: 1.1, gag: 1.12, arc: 1, spot: 1.05, canon: .95, cut: 1, ref: .95, lore: .85, cast: 1, writer: 1.05, list: 1, tie: .8, clip: .8 };
   const clean = q => norm(q).replace(/\bs(\d{1,2}) ?e(\d{1,2})\b/g, 's$1 e$2').replace(/\b(\d{1,2})x(\d{1,2})\b/g, 's$1 e$2').replace(/\bseason (\d{1,2})\b/g, 's$1').replace(/\b(?:episode|ep) (\d{1,2})\b/g, 'e$1').replace(/^(the )?(very )?(first|1st) (ever )?episode( ever)?$|^(the )?pilot( episode)?$/, 's1 e1 pilot');
+  // nothing fits: the names and titles that look the most like what was typed, so the page is never empty
+  const pairs = t => { const w = sound(t).replace(/ /g, ''), o = new Set(); for (let i = 0; i < w.length - 1; i++) o.add(w.slice(i, i + 2)); return o; };
+  let shapes;
+  const closest = q => {
+    const want = split(q).filter(w => w.length > 1).slice(0, 8).map(pairs), out = []; if (!split(q).length) return Object.assign(docs.filter(o => o.kind === 'who').slice(0, 12), { near: true });
+    shapes ||= docs.filter(o => /^(who|ep|gag|arc|spot|cast|list)$/.test(o.kind)).map(o => [o, [...new Set(split(o.label))].filter(w => w.length > 2 && !STOP.has(w)).map(pairs)]);
+    for (const [o, l] of shapes) { let s = 0; for (const a of want) { let b = 0; for (const x of l) { let n = 0; for (const g of a) if (x.has(g)) n++; const v = 2 * n / (a.size + x.size || 1); if (v > b) b = v; } s += b * b; } out.push({ kind: o.kind, x: o.x, s: s / Math.sqrt(l.length || 1) * (KIND[o.kind] || 1), name: o.label }); }
+    out.sort((a, b) => b.s - a.s); return Object.assign(out.slice(0, 12), { near: true });
+  };
   const lookup = q => {
-    ready(); const raw = split(clean(q)); let keep = raw.filter(w => !STOP.has(w)); if (!keep.length) keep = raw; if (!keep.length) return [];
+    ready(); const raw = split(clean(q)); let keep = raw.filter(w => !STOP.has(w)); if (!keep.length) keep = raw; if (!keep.length) return closest(q);
     const open = !/\s$/.test(q), ts = [...new Set(keep.map(root))].slice(0, 12), N = docs.length, alts = ts.map((t, i) => means(t, open && i === ts.length - 1, keep.find(w => root(w) === t)));
     // two typed words that are one word in the data
     for (let i = 1; i < keep.length; i++) { const k = root(keep[i - 1] + keep[i]), a = ts.indexOf(root(keep[i - 1])), b = ts.indexOf(root(keep[i])); if (index.has(k) && a >= 0 && b >= 0) { alts[a] = new Map(alts[a]).set(k, 1); alts[b] = new Map(alts[b]).set(k, 1); } }
@@ -112,7 +127,7 @@ const makeSearch = (get, { norm, esc, day, extra = {} }) => {
     const wantEp = /\b(the|that) (one|time|episode|ep) (where|when|with|that|in)\b|\b(episode|ep)s?\b|^one (where|with)\b/.test(norm(q)), scene = ts.length > 1, votes = new Map();
     if (scene) for (const d of hit) { const o = docs[d]; if (o.kind === 'ep' || !o.eps.length) continue; const s = score[d] * share(mask[d]); for (const e of o.eps) { const n = epDoc.get(e); let v = votes.get(n); if (!v) votes.set(n, v = { a: 0, b: 0, c: 0, m: 0 }); if (s > v.a) { v.c = v.b; v.b = v.a; v.a = s; v.m = mask[d]; } else if (s > v.b) { v.c = v.b; v.b = s; } else if (s > v.c) v.c = s; } }
     for (const [n, v] of votes) { if (!mask[n]) hit.push(n); const own = score[n] * share(mask[n]); v.s = Math.max(own, v.a * .8) + .22 * (Math.min(own, v.a) + v.b + v.c); v.m |= mask[n]; }
-    const said = norm(q).trim(), out = [], least = ts.length > 4 ? .36 : ts.length > 1 ? .45 : 1;
+    const pair = ts.length === 2 && /\w (and|&|vs?|versus) \w/.test(norm(q)), said = norm(q).trim(), out = [], least = ts.length > 4 ? .36 : ts.length > 1 ? .45 : 1;
     let first = 1e9; for (const d of hit) if (docs[d].kind === 'who' && d < first && alts.every(m => [...m].some(([k, v]) => v > .44 && docs[d].toks.includes(k)))) first = d;
     const any = new Map(); alts.forEach((m, i) => { for (const [k, v] of m) if (v > .4 && v > (any.get(k)?.[0] || 0)) any.set(k, [v, i]); });
     let peak = 0; const pass = low => { for (const d of hit) {
@@ -121,11 +136,11 @@ const makeSearch = (get, { norm, esc, day, extra = {} }) => {
       for (const t of o.toks) { const b = any.get(t); if (b) { near += b[0]; use |= 1 << b[1]; } }
       if (o.also) alts.forEach((m, i) => { if (!(use >> i & 1)) for (const [k, v] of m) if (v > .6 && o.also.has(k)) { use |= 1 << i; break; } });
       const f = near && near / o.toks.length, g = use && bits(use) / ts.length;
-      s *= (1 + .9 * f * g) * KIND[o.kind]; if (f > .9 && g === 1) s *= 1.45; else if (o.kind === 'who' && (g === 1 || f > .9)) s *= 1.35; if (d === first) s *= 1.9; if (o.label === said) s *= 1.6;
+      s *= (1 + .9 * f * g) * KIND[o.kind]; if (f > .9 && g === 1) s *= 1.45; else if (o.kind === 'who' && (g === 1 || f > .9)) s *= 1.35; if (o.kind === 'tie' && g === 1 && pair) s *= 2.4; if (d === first) s *= 1.9; if (o.label === said) s *= 1.6;
       if (o.kind === 'ep') s *= wantEp ? 1.9 : scene && ts.length > 2 ? 1.35 : 1; else if (wantEp) s *= .92;
       out.push({ kind: o.kind, x: o.x, s, base, name: o.label });
     } };
-    pass(least); if (!out.length) pass(.3); if (!out.length) return out; out.sort((a, b) => b.s - a.s); const seen = new Set();
+    pass(least); if (!out.length) pass(.3); if (!out.length) return closest(q); out.sort((a, b) => b.s - a.s); const seen = new Set();
     // the same thing referenced in ten episodes should not fill the first page
     for (const o of out) if (o.kind === 'ref') { if (seen.has(o.name)) o.s *= .7; else seen.add(o.name); }
     return out.filter(o => o.base > peak * .16).sort((a, b) => b.s - a.s);
@@ -189,6 +204,7 @@ const makeSearch = (get, { norm, esc, day, extra = {} }) => {
     }
     if (!ask && !(rel && p && ws.length < 6)) return null;
     const half = /\b(half|step|real|biological|best|second|first|ex|killed|died)\b/.test(s), fact = t => D.CANON.sections.flatMap(x => x.items).find(x => t.test(x.title)), show = x => ({ label: 'Canon', title: x.title, text: x.text, who: x.who[0], eps: x.eps.slice(0, 1), href: '#canon/' + x.sec.id });
+    if (p && /\bmaiden name\b/.test(s)) return relation(p, 'dad');
     if (p && rel === 'boss') { const b = fact(new RegExp(`^${own(p)}'s bosses`)); if (b) return show(b); }
     if (p && /^(wife|husband|sister|brother|son|daughter)$/.test(rel) && !half) { const r = relation(p, rel); if (r) return r; }
     // a few questions everybody asks, and the canon entry that settles each
@@ -219,5 +235,16 @@ const makeSearch = (get, { norm, esc, day, extra = {} }) => {
     const e = a.eps[0], shot = e && !a.who ? pics.scene(e) || pics.any(e.title) : (a.who && pics.who(a.who)) || (e && pics.scene(e)) || pics.any(a.label);
     return `<section class="found" aria-label="Answer"><a class="found-pic" href="${a.href}" tabindex="-1" aria-hidden="true">${showPic(shot)}</a><div><p class="found-q">${esc(a.label)}</p>${a.title ? `<h3><a href="${a.href}">${esc(a.title)}</a></h3>` : ''}<p${a.title ? '' : ' class="found-a"'}>${esc(a.text)}</p>${a.more ? `<p>${esc(a.more)}</p>` : ''}<p class="meta">${e ? `<a href="${epHref(e)}">${esc(e.code)}, ${esc(e.title)}</a>` : `<a href="${a.href}">See more</a>`}${credit(shot)}</p></div></section>`;
   };
-  return { lookup, answer, card, warm, docs: () => { ready(); return docs; } };
+  const row = ({ pictured, showPic, pics, epHref, play, tube }) => {
+    const li = (pic, href, title, text, meta) => `<li>${pic}<div><h3><a href="${href}">${esc(title)}</a></h3>${text ? `<p>${esc(text)}</p>` : ''}${meta ? `<p class="meta">${meta}</p>` : ''}</div></li>`;
+    const slug = t => norm(t).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), first = l => l.map(e => pics.scene(e)).find(Boolean) || pics.any('');
+    return {
+      cast: x => x.photo ? li(pictured('Cast', '#cast', { src: x.photo.img, alt: x.name }), '#cast', x.name, `The voice of ${x.roles.join(', ')}. ${x.note}`, `<a href="${x.photo.page}">Photo</a>: ${esc(x.photo.by)}, ${x.photo.licUrl ? `<a href="${x.photo.licUrl}">${x.photo.lic}</a>` : x.photo.lic}`) : li(pictured('Cast', '#who/' + x.who, pics.who(x.who) || pics.any(x.name)), '#who/' + x.who, x.name, `The voice of ${x.roles.join(', ')}.`, 'Voice cast'),
+      writer: x => { const to = x.eps.length > 2 ? `writers/${slug(x.name)}/` : epHref(x.eps[0]); return li(pictured('Writer', to, first(x.eps)), to, x.name, `Wrote ${x.eps.slice(0, 4).map(e => e.title).join(', ')}${x.eps.length > 4 ? `, and ${x.eps.length - 4} more` : ''}.`, 'Writer'); },
+      list: x => li(pictured('List', `watch/${x.id}/`, first(x.eps)), `watch/${x.id}/`, x.name, x.say, `Watch list, ${x.eps.length} episodes`),
+      tie: x => { const p = pics.who(x.from.slug) ? x.from : x.to; return li(pictured('Who', '#who/' + x.a, pics.who(p.slug) || pics.any(x.title)), '#who/' + x.a, x.title, x.how, 'How they know each other'); },
+      clip: x => li(x.video ? tube(x.video) : play(x.clip), x.ep ? epHref(x.ep) : x.video ? 'videos/' : x.clip[0] ? '#who/' + x.clip[0] : '#cutaways', x.title, '', `${x.video ? 'Video' : 'Clip'}${x.ep ? ` from ${esc(x.ep.title)}, ${esc(x.ep.code)}` : ''}`)
+    };
+  };
+  return { lookup, answer, card, row, warm, docs: () => { ready(); return docs; } };
 };

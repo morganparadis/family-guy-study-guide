@@ -333,10 +333,11 @@ const rows = {
 
 // ---- search: ranks everything by how well it fits a loose description ----
 // (search.js does the work; the data is only handed over when somebody uses the box)
-const finder = makeSearch(() => ({ eps, cuts, allRefs, lore, people, gags, facts, cast, CANON, arcs: ARCS, spots: TOWN.all, ties: TIES_RAW.trim().split('\n').map(l => { const [a, b, kind, how] = l.trim().split('|'); return { a, b, kind, how }; }) }), { norm, esc, day, extra: ALSO });
+const finder = makeSearch(() => ({ eps, cuts, allRefs, lore, people, gags, facts, cast, CANON, arcs: ARCS, spots: TOWN.all, names, byCode, lists: GUIDES_RAW, videos: VIDEOS, clips: CLIPS, ties: TIES_RAW.trim().split('\n').map(l => { const [a, b, kind, how] = l.trim().split('|'); return { a, b, kind, how }; }) }), { norm, esc, day, extra: ALSO });
 const lookup = finder.lookup, findAnswer = finder.answer, answerCard = a => finder.card(a, { showPic, pics, credit, epHref });
+Object.assign(rows, finder.row({ pictured, showPic, pics, epHref, play, tube }));
 $('q').addEventListener('focus', finder.warm);
-const TABS = { '': 'Everything', cut: 'Cutaways', ref: 'References', ep: 'Episodes', who: 'Characters', arc: 'Storylines', spot: 'Places', lore: 'Deep lore', canon: 'Canon', gag: 'Running gags' };
+const TABS = { '': 'Everything', cut: 'Cutaways', ref: 'References', ep: 'Episodes', who: 'Characters', arc: 'Storylines', spot: 'Places', lore: 'Deep lore', canon: 'Canon', gag: 'Running gags', clip: 'Clips and videos', cast: 'Voice cast', writer: 'Writers', list: 'Watch lists', tie: 'Connections' };
 let query = '', tab = '', shown = 25;
 const pickSome = (a, n) => shuffle(a).slice(0, n);
 // each season's square shows a scene from it, and plays a clip (or flips through scenes) when pointed at
@@ -379,7 +380,7 @@ const drawResults = () => {
   }
   const all = lookup(query), n = k => all.filter(o => !k || o.kind === k).length; if (tab && !n(tab)) tab = '';
   const hit = all.filter(o => !tab || o.kind === tab), said = !tab && findAnswer(query, all);
-  el.innerHTML = (said ? answerCard(said) : '') + (all.length ? `<h2 role="status">${all.length === 1 ? 'One match' : `${num(all.length)} matches`}, best first</h2><div class="tabs">${Object.entries(TABS).filter(([k]) => n(k)).map(([k, t]) => `<button data-tab="${k}" aria-pressed="${k === tab}">${t} (${num(n(k))})</button>`).join('')}</div>
+  el.innerHTML = (said ? answerCard(said) : '') + (all.length ? `<h2 role="status">${all.near ? 'Nothing fits that exactly. These come closest' : all.length === 1 ? 'One match' : `${num(all.length)} matches`}${all.near ? '' : ', best first'}</h2>${all.near ? '<p>Or try the most unusual word you remember, like an object, a job, or a celebrity.</p>' : ''}<div class="tabs">${Object.entries(TABS).filter(([k]) => n(k)).map(([k, t]) => `<button data-tab="${k}" aria-pressed="${k === tab}">${t} (${num(n(k))})</button>`).join('')}</div>
   <ul class="list" style="margin-top:20px">${(used => hit.slice(0, shown).map(o => rows[o.kind](o.x, used)).join(''))(new Set())}</ul>${hit.length > shown ? '<button class="btn" id="more">Show more</button>' : ''}`
     : `<h2 role="status">Nothing fits that yet</h2><p>Try the most unusual word you remember, like an object, a job, or a celebrity.</p>`);
 };

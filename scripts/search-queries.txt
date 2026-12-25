@@ -177,9 +177,74 @@ season 4 episode 11 | ep 4x11
 s7e2 | ep 7x2
 7x2 | ep 7x2
 road to germany | ep 7x3
-road to | gag "Road to" trips / arc Brian and Stewie hit the road / ep 2x13 / ep 3x20 / ep 7x3 / ep 5x9 / ep 8x1 / ep 9x7
+road to | list "Road to" episodes / gag "Road to" trips / arc Brian and Stewie hit the road / ep 2x13 / ep 3x20 / ep 7x3 / ep 5x9 / ep 8x1 / ep 9x7
 halloween episode | gag Halloween / ep 9x4 / ep 21x6
 christmas special | gag Christmas / ep 3x16 / ep 9x7 / ep 11x8 / ep 12x8
 star wars episodes | gag Star Wars / arc The Star Wars habit / ep 6x1 / ep 8x20 / ep 9x18
 first episode | ep 1x1 / ~1x1 .
 pilot | ep 1x1 / ep 10x5 / ~1x1 .
+# every kind of entry
+happy hell-o-ween | ep 25x0
+happy helloween | ep 25x0
+the one where stewie and brian go to hell | ep 25x0
+brian and stewie in charge of hell | ep 25x0
+the peter clause | ep 25x0b
+the peter claus | ep 25x0b
+the one where cleveland gets to be santa | ep 25x0b
+peter and cleveland stuck in a chimney | ep 25x0b
+kieran culkin | ref Kieran Culkin / cast Kieran Culkin
+mila kunis | cast Mila Kunis
+patrick warberton | cast Patrick Warburton
+seth mcfarlane | cast Seth MacFarlane
+alex borstien | cast Alex Borstein
+kate mckinnon | cast Kate McKinnon / who karen-griffin
+drew barrymore | cast Drew Barrymore / ref Drew Barrymore / who jillian
+patrick stewart | cast Patrick Stewart / ref Patrick Stewart
+arif zahir | cast Arif Zahir / who cleveland
+danny smith | cast Danny Smith / writer Danny Smith
+cherry chevapravatdumrong | writer Cherry Chevapravatdumrong
+gary janetti | writer Gary Janetti
+episodes written by alec sulkin | writer Alec Sulkin
+christmas episodes | list Christmas episodes / gag Christmas
+halloween episodes | list Halloween episodes / gag Halloween
+time travel episodes | list Time travel episodes / gag Time machine
+thanksgiving episodes | list Thanksgiving episodes
+best meg episodes | list Meg's best episodes
+murder mystery | list Murder mysteries / ep 9x1
+courtroom episodes | list Jail and courtroom episodes
+stewies inventions | list Stewie's inventions
+stewie introduces brian to the multiverse | clip Stewie Introduces Brian To The Multiverse
+this house is freakin sweet | clip This House is Freakin' Sweet!
+electric man | clip Peter Becomes Electric Man / ~5x14 Electric Man
+gotta give up the toad | clip Gotta Give Up the Toad / ~2x14 Toad
+peter on a trampoline | clip Peter bouncing on a trampoline with a sign of Peter's name / ~\d+x\d+ trampoline
+fart balloon animals | cut Fart balloon animals
+black hole sun | ref Black Hole Sun / cut Black Hole Sun / ~19x6 Black Hole Sun
+joe and bonnie | tie Joe Swanson and Bonnie Swanson
+brian and jillian | tie Brian Griffin and Jillian Russell-Wilcox / arc Brian lets Jillian go
+bertram and stewie | tie Stewie Griffin and Bertram / canon Bertram is Stewie's half brother
+quagmires sister brenda | who brenda-quagmire
+mr washy washy | who mr-washee-washee
+al harington | who al-harrington
+the noid | ref The Noid / ~\d+x\d+ Noid
+goldmans pharmacy | spot pharmacy
+happy go lucky toy factory | spot toy
+petoria | spot petoria / ep 2x18
+spooner street | spot griffin / canon The Griffins live at 31 Spooner Street / ~\d+x\d+ Spooner
+mcburgertown | spot burger
+stewies preschool | spot preschool
+pearl bailey | ~\d+x\d+ Pearl Bailey
+star trek | gag Star Trek / ref Star Trek
+the simpsons | gag The Simpsons / ref The Simpsons / ep 13x1
+mcstroke | ep 6x8
+burger king | ref Burger King / ~\d+x\d+ Burger King
+taco bell | ref Taco Bell / ~\d+x\d+ Taco Bell
+robin williams | gag Robin Williams / ref Robin Williams
+donald trump | ref Donald Trump / ~\d+x\d+ Trump
+barack obama | ref Barack Obama / ~\d+x\d+ Obama / canon What does Peter think of President Obama?
+kermit the frog | ref Kermit the Frog / ~\d+x\d+ Kermit
+morgan freeman | ref Morgan Freeman / ~\d+x\d+ Morgan Freeman
+piano | gag The piano at home
+submarine | ~\d+x\d+ submarine
+lightsaber | ~\d+x\d+ (light ?saber|Star Wars)
+gopher bazooka | clip Peter aiming a bazooka at a hole in the lawn / ~20x4 gopher
