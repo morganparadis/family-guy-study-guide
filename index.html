@@ -28,6 +28,7 @@
 <link rel="late" data-late="ep play/plot" href="stories.css?v=3c9733b577">
 <link rel="late" data-late="play" href="course.css?v=a7dd1d697d">
 <link rel="late" data-late="play" href="spotit.css?v=6da380da78">
+<link rel="late" data-late="play" href="whogame.css?v=9faf1fd489">
 <link rel="late" data-late="gags" href="gagmap.css?v=cc45658a09">
 <link rel="stylesheet" href="corrections.css?v=f005c83ad4">
 <link rel="late" data-late="ep guests" href="guests.css?v=25f74856f8">
@@ -176,10 +177,10 @@ Everything here is also fetched ahead of time once the front page is quiet, so o
 <script type="text/plain" data-late="catalog" src="catalog.js?v=65ea70cc41"></script>
 <script type="text/plain" data-late="play/clam" src="clam.js?v=4851eccef5"></script>
 <script type="text/plain" data-late="search play/sort" src="data/guides.js?v=722431f397"></script>
-<script type="text/plain" data-late="ep guests search" src="data/guests.js?v=a264a4ca5f"></script>
-<script type="text/plain" data-late="ep guests search" src="guests.js?v=d13c166f53"></script>
-<script type="text/plain" data-late="ep songs song search" src="data/songs.js?v=f30a94cfc7"></script>
-<script type="text/plain" data-late="ep songs song search" src="songs.js?v=dc1827ee26"></script>
+<script type="text/plain" data-late="ep guests search play/casting play/tunes" src="data/guests.js?v=a264a4ca5f"></script>
+<script type="text/plain" data-late="ep guests search play/casting play/tunes" src="guests.js?v=d13c166f53"></script>
+<script type="text/plain" data-late="ep songs song search play/casting play/tunes" src="data/songs.js?v=f30a94cfc7"></script>
+<script type="text/plain" data-late="ep songs song search play/casting play/tunes" src="songs.js?v=dc1827ee26"></script>
 <script type="text/plain" data-late="ep play/plot search" src="data/stories-1.js?v=b56c6e6f59"></script>
 <script type="text/plain" data-late="ep play/plot search" src="data/stories-2.js?v=93fbc8df6e"></script>
 <script type="text/plain" data-late="ep play/plot search" src="data/stories-3.js?v=088da448c1"></script>
@@ -191,7 +192,8 @@ Everything here is also fetched ahead of time once the front page is quiet, so o
 <script type="text/plain" data-late="play/course" src="course.js?v=ecfde1f7b8"></script>
 <script type="text/plain" data-late="play/clues play/lie" src="data/clues.js?v=155ecfd8b7"></script>
 <script type="text/plain" data-late="play/clues play/lie" src="spotit.js?v=2ae75bdae2"></script>
-<script type="text/plain" data-late="search" src="search.js?v=207ddb7354"></script>
+<script type="text/plain" data-late="play search" src="whogame.js?v=58a9a45b1f"></script>
+<script type="text/plain" data-late="search" src="search.js?v=42bbbabf2a"></script>
 <script>
 fgLate = (() => {
   const tags = page => [...document.querySelectorAll('[data-late]')].filter(t => t.dataset.late.split(' ').some(w => w === page || w === page.split('/')[0]));
@@ -229,8 +231,8 @@ if (document.getElementById('v-explore').hidden) fgLate.fetch(location.hash.slic
 <script src="eggs.js?v=98f87df37c"></script>
 <script src="scores.js?v=2e534f5745"></script>
 <script src="account.js?v=d5f0086fd9"></script>
-<script src="playground.js?v=3bf342c8ac"></script>
-<script src="app.js?v=7a9b2e69e6"></script>
+<script src="playground.js?v=2f00291add"></script>
+<script src="app.js?v=9d7f360ed0"></script>
 <script src="corrections.js?v=59ebacc097"></script>
 <script src="analytics.js?v=5971e1540c"></script>
 </body>

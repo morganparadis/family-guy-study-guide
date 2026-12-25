@@ -66,6 +66,7 @@ const makeSearch = (get, { norm, esc, day, extra = {} }) => {
     const per = new Map(D.people.map(p => [p.slug, p])); for (const t of D.ties) { const a = per.get(t.a), b = per.get(t.b); if (a && b) put('tie', { ...t, title: a.name + ' and ' + b.name, from: a, to: b }, [], [[a.name + ' ' + b.name, 1.5], [t.how, 1.2], ['relationship ' + t.kind, .6]]); if (++i % 80 === 0) yield; }
     for (const x of D.songs) { put('song', x, [x.ep], [[x.title, 2.4], [x.from, 1.5], [x.by, 1.3], [x.text, 1.2], [x.words, 1], ['song music sing singing sang', .8], [x.ep.title, .7], [x.ep.code, 1.2]]); if (++i % 80 === 0) yield; }
     for (const g of D.guests) { put('guest', g, [], [[g.name, 2.6], [g.all.map(x => x.self ? 'themselves' : x.role).join(' '), 1.1], ['guest star voice appearance', .9], [g.all.map(x => x.note).join(' '), .5], [g.all.map(x => x.ep.title).join(' '), .45]]); if (++i % 80 === 0) yield; }
+    for (const g of D.games || []) put('game', g, [], [[g.title, 2.6], [g.words, 1], [g.say, .7]]); yield;
     for (const v of D.videos) { const e = v[2] && D.byCode(v[2]); put('clip', { title: v[1], video: v, ep: e }, e ? [e] : [], [[v[1], 1.9], [v[3], 1.4], ['video scene youtube', .6], [e?.title, .6]]); if (++i % 80 === 0) yield; }
     for (const c of D.clips) { const e = c[3] && D.byCode(c[3]); put('clip', { title: c[2], clip: c, ep: e }, e ? [e] : [], [[c[2], 1.6], [c[4], 1.3], ['clip gif', .8], [e?.title, .5]]); if (++i % 80 === 0) yield; }
     sorted = [...index.keys()].sort(); yield;
@@ -102,7 +103,7 @@ const makeSearch = (get, { norm, esc, day, extra = {} }) => {
   };
 
   // ---- the search ----
-  const KIND = { who: 1.15, ep: 1.1, gag: 1.12, arc: 1, spot: 1.05, canon: .95, cut: 1, ref: .95, lore: .85, cast: 1, writer: 1.05, list: 1, tie: .8, clip: .8, song: 1, guest: 1.05 };
+  const KIND = { who: 1.15, ep: 1.1, gag: 1.12, arc: 1, spot: 1.05, canon: .95, cut: 1, ref: .95, lore: .85, cast: 1, writer: 1.05, list: 1, tie: .8, clip: .8, song: 1, guest: 1.05, game: .9 };
   const clean = q => norm(q).replace(/\bs(\d{1,2}) ?e(\d{1,2})\b/g, 's$1 e$2').replace(/\b(\d{1,2})x(\d{1,2})\b/g, 's$1 e$2').replace(/\bseason (\d{1,2})\b/g, 's$1').replace(/\b(?:episode|ep) (\d{1,2})\b/g, 'e$1').replace(/^(the )?(very )?(first|1st) (ever )?episode( ever)?$|^(the )?pilot( episode)?$/, 's1 e1 pilot');
   // nothing fits: the names and titles that look the most like what was typed, so the page is never empty
   const pairs = t => { const w = sound(t).replace(/ /g, ''), o = new Set(); for (let i = 0; i < w.length - 1; i++) o.add(w.slice(i, i + 2)); return o; };
@@ -246,6 +247,7 @@ const makeSearch = (get, { norm, esc, day, extra = {} }) => {
       list: x => li(pictured('List', `watch/${x.id}/`, first(x.eps)), `watch/${x.id}/`, x.name, x.say, `Watch list, ${x.eps.length} episodes`),
       song: (x, used) => { const p = songPic(x), to = `#song/${x.ep.s}x${x.ep.n}/${x.id}`, shot = p || pics.moment(x.ep, used, x.title + ' ' + x.text) || pics.any(x.title); return li(pictured('Song', to, shot), to, x.title, x.text, `${songKinds[x.kind]}, ${x.kind === 'played' ? 'by' : 'performed by'} ${esc(x.by)}. <a href="${epHref(x.ep)}">${esc(x.ep.code)}, ${esc(x.ep.title)}</a>`); },
       guest: x => { const to = '#guests/' + x.slug, a = x.all[0], roles = [...new Set(x.all.map(q => q.self ? 'themselves' : q.role))]; return li(pictured('Guest', to, (x.who && pics.who(x.who.slug)) || (x.clip && pics.clip(x.clip)) || first(x.all.map(q => q.ep))), to, x.name, `Guest star, as ${roles.slice(0, 4).join(', ')}${roles.length > 4 ? ', and more' : ''}.`, x.eps > 1 ? `${x.eps} episodes` : `<a href="${epHref(a.ep)}">${esc(a.ep.code)}, ${esc(a.ep.title)}</a>`); },
+      game: x => li(`<a class="found-pic" href="#play/${x.id}" tabindex="-1" aria-hidden="true">${x.art}</a>`, '#play/' + x.id, x.title, x.say, 'A game on the Play page'),
       tie: x => { const p = pics.who(x.from.slug) ? x.from : x.to; return li(pictured('Who', '#who/' + x.a, pics.who(p.slug) || pics.any(x.title)), '#who/' + x.a, x.title, x.how, 'How they know each other'); },
       clip: x => li(x.video ? tube(x.video) : play(x.clip), x.ep ? epHref(x.ep) : x.video ? 'videos/' : x.clip[0] ? '#who/' + x.clip[0] : '#cutaways', x.title, '', `${x.video ? 'Video' : 'Clip'}${x.ep ? ` from ${esc(x.ep.title)}, ${esc(x.ep.code)}` : ''}`)
     };
