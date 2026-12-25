@@ -346,7 +346,7 @@ ${done ? `<p class="note" role="status"><b>${d.picked === q.answer ? 'Right!' : 
   const drawQuest = () => {
     const N = ctx.next, next = N?.now; quest.hidden = !next; if (!next) return;
     const far = next.x === undefined ? '' : num(next.far) + ' m', key = [next.title, next.sub, far, N.done].join(); if (key === questKey) return; questKey = key;
-    quest.innerHTML = `<b>Next: ${esc(next.title)}</b><span class="gl"><span>${esc(next.sub)}</span><span>${far}</span></span><i class="gb"><i style="width:${N.done / N.of * 100}%"></i></i><span class="gl"><span>${N.done} of ${N.of}, then +${N.big}</span><span class="gk">J</span></span>`;
+    quest.innerHTML = `<b>Next: ${esc(next.title)}</b><span class="gl"><span>${esc(next.sub)}</span><span>${far}</span></span><i class="gb"><i style="width:${N.done / N.of * 100}%"></i></i><span class="gl"><span>${N.done} of ${N.of} goals, then +${N.big}</span><span class="gk">J</span></span>`;
     quest.setAttribute('aria-label', `Next: ${next.title}. ${next.sub}${far ? ', ' + next.far + ' meters away, at the green ring on the map' : ''}. ${N.done} of ${N.of} goals done. Suggest something else`);
   };
   const other = () => { if (stack.length || play.busy || ctx.trivia?.asking || !ctx.next) return; ctx.next.another(); goalT = 0; };

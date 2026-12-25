@@ -12,7 +12,7 @@ export const buildNext = ctx => {
   const away = o => Math.hypot(o.x - car.x, o.z - car.z), nearest = list => { let best = null, low = 1e9; for (const o of list) { const d = away(o) - (now && o.x === now.x && o.z === now.z ? 60 : 0); /* it does not flip between two at the same distance */ if (d < low) { low = d; best = o; } } return best; };
   // each kind: how much of it is done, and the next one of it, or null when there is none to suggest
   const KINDS = [
-    { id: 'answer', count: () => Math.min(3, save.stats.trivia?.right || 0), pick: () => (save.stats.trivia?.right || 0) < 3 ? { title: 'Answer three questions', sub: 'Arches pop up as you drive' } : null },
+    { id: 'answer', count: () => Math.min(3, save.stats.trivia?.right || 0), pick: () => (save.stats.trivia?.right || 0) < 3 ? { title: 'Answer three questions', sub: `${save.stats.trivia?.right || 0} of 3 right. Arches pop up as you drive` } : null },
     { id: 'mission', count: () => (ctx.missions?.spots || []).filter(s => save.missions?.[s.m.id]?.medal > 0).length, pick: () => { const m = (ctx.missions?.list || []).find(m => !m.locked && !m.medal); return m && { title: m.title, sub: 'Mission', x: m.x, z: m.z }; } },
     { id: 'sight', count: () => save.sights?.found?.length || 0, pick: () => { const s = nearest((ctx.life?.sights?.list || []).filter(s => !s.found)); return s && { title: 'Stop at the odd sight', sub: 'Hidden joke', x: s.x, z: s.z }; } },
     { id: 'race', count: () => Object.values(save.races?.best || {}).filter(m => m.medal > 0).length, pick: () => { const s = (ctx.races?.spots || []).find(s => !(save.races?.best?.[s.id]?.medal > 0)); return s && { title: s.def.title, sub: 'Race for a medal', x: s.x, z: s.z }; } },
