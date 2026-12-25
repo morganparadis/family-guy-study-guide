@@ -8,7 +8,7 @@ const drawTown = (() => {
     preschool: [1222, 1330, 'Preschool', .5], park: [1374, 1354, 'Park'], school: [1215, 1535, 'High school'], church: [817, 1562, 'Church', .5], pharmacy: [1570, 1391, 'Goldman’s'], clam: [1580, 1235, 'Drunken Clam'],
     market: [430, 1575, 'Stop N Shop'], mall: [522, 1846, 'Mall'], bowling: [880, 1790, 'Bowling'], theater: [1929, 1146, 'Movies', .45], library: [1480, 1062, 'Library', .45], cityhall: [1777, 971, 'City Hall', .45],
     court: [1913, 1041, 'Courthouse', .45], museum: [1902, 963, 'Museum', .45], news: [1811, 1154, 'Quahog 5', .45], police: [2027, 956, 'Police', .45], ballpark: [2400, 960, 'Ballpark'], hospital: [1980, 1410, 'Hospital'],
-    brewery: [2350, 1230, 'Brewery'], toy: [2595, 985, 'Toy factory'], harbor: [2375, 1610, 'Waterfront'], mansion: [2700, 1705, 'Pewterschmidts'], airport: [2795, 432, 'Airport', .6], zoo: [1340, 660, 'Zoo'], cemetery: [1570, 670, 'Cemetery'],
+    brewery: [2350, 1230, 'Brewery'], toy: [2595, 985, 'Toy factory'], harbor: [2400, 1500, 'Waterfront'], mansion: [2700, 1705, 'Pewterschmidts'], airport: [2795, 432, 'Airport', .6], zoo: [1340, 660, 'Zoo'], cemetery: [1570, 670, 'Cemetery'],
     burger: [1295, 1120, 'McBurgertown'], pets: [400, 1150, 'Quahog Pets', .5], superstore: [210, 1612, 'Superstore USA'], rink: [350, 895, 'Skating rink', .5], records: [1798, 1050, 'Records', .38], coffee: [1635, 1060, 'Coffee', .4], therapy: [1338, 1024, 'Therapist', .42],
     fuzzy: [2080, 1165, 'Fuzzy Clam', .45], fire: [2160, 1290, 'Fire station', .5], minimart: [270, 1428, 'Mini-Mart', .5], cheesie: [1400, 1792, 'Cheesie Charlie’s', .5], golf: [950, 300, 'Country club'], retire: [1600, 455, 'Retirement home', .5], funland: [2120, 425, 'Bob’s Funland'],
   };

@@ -19,7 +19,8 @@ export const makeMap = (ctx, esc) => {
     const cv = doc.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d'); g.fillStyle = '#a9dc74'; g.fillRect(0, 0, W, H);
     const cut = city.ground.lastIndexOf('<g>'), land = cut > 0 ? city.ground.slice(0, cut) : city.ground, img = new Image(), url = URL.createObjectURL(new Blob([`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><g stroke="#16161d" stroke-linejoin="round" stroke-linecap="round">${land}</g></svg>`], { type: 'image/svg+xml' }));
     const finish = ok => { if (ok) g.drawImage(img, 0, 0, W, H); URL.revokeObjectURL(url); g.lineWidth = 1.6; g.strokeStyle = '#16161d';
-      for (const l of ctx.world.lots) { const w = (l.slug ? .62 : .5) * l.w, d = (l.slug ? .5 : .42) * l.d; g.save(); g.translate(l.x + O.x, l.z + O.z); g.rotate(-(l.rot || 0)); g.fillStyle = l.slug ? '#d2161e' : l.kind === 'shop' ? '#e8a13a' : ['#c98f6e', '#b9b1a4', '#8fa9bd', '#d8b98c'][l.id % 4]; g.beginPath(); g.rect(-w / 2, -d / 2, w, d); g.fill(); g.stroke(); g.restore(); }
+      for (const l of ctx.world.lots) { const w = (l.slug ? .62 : .5) * l.w, d = (l.slug ? .5 : .42) * l.d; g.save(); g.translate(l.x + O.x, l.z + O.z); g.rotate(-(l.rot || 0)); g.fillStyle = l.slug ? '#d2161e' : l.kind === 'shop' && !l.flats ? '#e8a13a' : ['#c98f6e', '#b9b1a4', '#8fa9bd', '#d8b98c'][l.id % 4]; g.beginPath(); g.rect(-w / 2, -d / 2, w, d); g.fill(); g.stroke(); g.restore(); }
+      for (const h of ctx.world.lots) if (h.slug === 'harbor') { g.save(); g.translate(h.x + O.x, h.z + O.z); g.rotate(-(h.rot || 0)); g.fillStyle = '#a98a63'; for (const [a, b, c, d, over] of ctx.world.net.decks) if (over) { g.beginPath(); g.rect(a, c, b - a, d - c); g.fill(); g.stroke(); } g.restore(); }
       paper = cv; done(); };
     img.onload = () => finish(true); img.onerror = () => finish(false); img.src = url;
   });

@@ -1,7 +1,8 @@
 // The street network of the whole town as a distance field: where the asphalt, curbs, and sidewalks are,
 // how high the ground is, where the water is, where the lots go, and where the car starts.
 // Everything here is plain math in world meters (x east, z south), so it also runs without three.js.
-import { landmarkSize } from './buildings-landmarks.js';
+import { landmarkSize, harborDecks } from './buildings-landmarks.js';
+import { ONE_OF_EACH } from './buildings-signs.js';
 
 export const CURB = .14;        // how far the sidewalk and lawns sit above the asphalt
 export const FACE = .1;         // width of the sloped curb face
@@ -15,7 +16,7 @@ const HOME = [455, 1130, 1155, 1690]; // the first neighborhood, in map units: t
 // Where each place stands on the site's town map (the front step, in map units). The same table as SPOT in town-map.js.
 const PLACES = { preschool: [1222, 1330], park: [1374, 1354], school: [1215, 1535], church: [817, 1562], pharmacy: [1570, 1391], clam: [1580, 1235], market: [430, 1575], mall: [522, 1846], bowling: [880, 1790],
   theater: [1929, 1146], library: [1480, 1062], cityhall: [1777, 971], court: [1913, 1041], museum: [1902, 963], news: [1811, 1154], police: [2027, 956], ballpark: [2400, 960], hospital: [1980, 1410], brewery: [2350, 1230],
-  toy: [2595, 985], harbor: [2375, 1610], mansion: [2700, 1705], airport: [2795, 432], zoo: [1340, 660], cemetery: [1570, 670], burger: [1295, 1120], pets: [400, 1150], superstore: [210, 1612], rink: [350, 895],
+  toy: [2595, 985], harbor: [2400, 1500], mansion: [2700, 1705], airport: [2795, 432], zoo: [1340, 660], cemetery: [1570, 670], burger: [1295, 1120], pets: [400, 1150], superstore: [210, 1612], rink: [350, 895],
   records: [1798, 1050], coffee: [1635, 1060], therapy: [1338, 1024], fuzzy: [2080, 1165], fire: [2160, 1290], minimart: [270, 1428], cheesie: [1400, 1792], golf: [950, 300], retire: [1600, 455], funland: [2120, 425] };
 
 export const makeNet = ctx => {
@@ -114,7 +115,11 @@ export const makeNet = ctx => {
     return v; };
   const wb = (i, j) => { i = clamp(i, 0, wc - 1); j = clamp(j, 0, wr - 1); const k = j * wc + i; let v = wetB[k]; if (v < 0) { const m = maybe(i >> 3, j >> 3); wetB[k] = v = m === 2 || (m && isWet(wx0 + i * 16, wz0 + j * 16, 16)) ? 1 : 0; } return v; };
   const wv = (i, j) => { const k = j * wc + i; let v = wetV[k]; if (v < 0) wetV[k] = v = (4 * wb(i, j) + 2 * (wb(i - 1, j) + wb(i + 1, j) + wb(i, j - 1) + wb(i, j + 1)) + wb(i - 1, j - 1) + wb(i + 1, j - 1) + wb(i - 1, j + 1) + wb(i + 1, j + 1)) / 16; return v; };
-  const wet = (x, z) => { const fx = clamp((x - wx0) / 16, 0, wc - 1.001), fz = clamp((z - wz0) / 16, 0, wr - 1.001), i = Math.floor(fx), j = Math.floor(fz), a = wv(i, j), b = wv(i + 1, j), c = wv(i, j + 1), d = wv(i + 1, j + 1);
+  // the harbor's basin: behind its lot the bank is dug straight down, so there is deep water right up to the sea wall
+  const basin = (x, z) => { const l = named.harbor; if (!l) return 0; const dx = x - l.x, dz = z - l.z; if (dx * dx + dz * dz > 14400) return 0; const c = Math.cos(l.rot), s = Math.sin(l.rot), u = dx * c - dz * s, v = -(dx * s + dz * c) - l.d / 2; return clamp(Math.min(l.w / 2 + 3 - Math.abs(u), v + 1.7, 75 - v) / 1.4, 0, 1); };
+  const named = {};
+  const wet = (x, z) => Math.max(bayWet(x, z), basin(x, z));
+  const bayWet = (x, z) => { const fx = clamp((x - wx0) / 16, 0, wc - 1.001), fz = clamp((z - wz0) / 16, 0, wr - 1.001), i = Math.floor(fx), j = Math.floor(fz), a = wv(i, j), b = wv(i + 1, j), c = wv(i, j + 1), d = wv(i + 1, j + 1);
     if (!(a + b + c + d)) return 0; const u = fx - i, v = fz - j; return (a + (b - a) * u) * (1 - v) + (c + (d - c) * u) * v; };
   // a quick answer for the whole 128 m square round a point and its neighbors: false means it is all dry land
   const nearWater = (x, z) => { const I = Math.floor((x - wx0) / BIG), J = Math.floor((z - wz0) / BIG); for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) if (maybe(I + i, J + j)) return true; return false; };
@@ -151,7 +156,7 @@ export const makeNet = ctx => {
   const tryLot = (r, s, side, w, d, more) => { const l = lotAt(r, s, side, w, d, more); return fits(l) ? keep(l) : null; };
   const project = (r, x, z) => { let best = 0, m = 1e9; for (let i = 0; i < r.pts.length; i++) { const e = Math.hypot(r.pts[i][0] - x, r.pts[i][1] - z); if (e < m) { m = e; best = i; } } const p = at(r, r.s[best]); return { s: r.s[best], side: (x - p.x) * p.nx + (z - p.z) * p.nz > 0 ? 1 : -1 }; };
   // the named places first: bigger lots, on their own side of their street, in map order
-  const named = {}, spots = typeof SPOTS === 'object' ? SPOTS : {};
+  const spots = typeof SPOTS === 'object' ? SPOTS : {};
   const place = (slug, r, s, side, w, d, more) => { for (let k = 0; k < 60 && !named[slug]; k++) { const l = tryLot(r, s + (k % 2 ? -1 : 1) * Math.ceil(k / 2) * 2, side, w, d, { slug, ...more }); if (l) named[slug] = l; } return named[slug]; };
   const spooner = roads.find(r => r.name === 'Spooner Street');
   const doorOf = slug => { const q = city.door?.[slug]?.[0]; return q ? [q.x - ORIGIN.x, q.y - ORIGIN.z, roads.find(r => r.id === q.r)] : null; };
@@ -194,12 +199,22 @@ export const makeNet = ctx => {
       for (let e = 0; e < 4; e++) { const a = P[e], b = P[(e + 1) % 4], n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 2); for (let i = 1; i < n; i++) if (dist(a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n) < thr) return false; }
       return true; };
     for (const r of [...roads].sort((a, b) => a.w - b.w || a.id - b.id)) if (r.w < 30) for (const side of [1, -1]) {
-      const shop = r.w >= 20; let s = 5 + r2() * 8;
-      while (s < r.len - 5) { const w = shop ? 24 + Math.floor(r2() * 4) * 2 : 20 + Math.floor(r2() * 3) * 2, d = shop ? 26 : 25 + Math.floor(r2() * 3) * 1.5, p = at(r, s + w / 2);
+      const wide = r.w >= 20, rich = named.mansion; let s = 5 + r2() * 8;
+      while (s < r.len - 5) { const q = at(r, s + 14), far = rich ? Math.hypot(q.x - rich.x, q.z - rich.z) : 1e9; if (far < 150) { s += 8; continue; } // the mansion has the hill to itself, and only big, widely spaced houses near it
+        const estate = far < 340, shop = wide && !estate, w = estate ? 30 : shop ? 24 + Math.floor(r2() * 4) * 2 : 20 + Math.floor(r2() * 3) * 2, d = shop ? 26 : 25 + Math.floor(r2() * 3) * 1.5, p = at(r, s + w / 2);
         if (inHome(p.x, p.z, 0)) { s += 10; continue; }
         const l = lotAt(r, s + w / 2, side, w, d, shop ? { kind: 'shop', fill: true } : { fill: true });
-        if (quick(l)) { keep(l); s += w + 2.2 + r2() * 5 + (r2() < .14 ? 18 + r2() * 30 : 0); } else s += 3; }
+        if (quick(l)) { keep(l); s += w + 2.2 + (estate ? 24 : 0) + r2() * 5 + (r2() < .14 ? 18 + r2() * 30 : 0); } else s += 3; }
     } }
+  // One shop of each kind in the whole town, spread out so each is a place of its own. The rest of the wide streets are apartment houses and offices downtown, and mostly homes elsewhere.
+  { const city2 = l => { const x = l.x + ORIGIN.x, y = l.z + ORIGIN.z; return x > 1530 && x < 2240 && y > 840 && y < 1230; };
+    for (const l of lots) if (l.fill && city2(l)) l.kind = 'shop'; // no lawns and garages downtown
+    const all = lots.filter(l => l.kind === 'shop' && !l.slug), near = all.filter(l => !l.fill);
+    const down = all.filter(l => l.fill && city2(l)), rest = all.filter(l => l.fill && !city2(l)), got = [], seeds = [...lots.filter(l => l.slug)];
+    const choose = (from, n) => { for (let i = 0; i < n; i++) { let best = null, far = -1; for (const l of from) if (!l.shop) { let d = 1e9; for (const o of got) d = Math.min(d, Math.hypot(o.x - l.x, o.z - l.z)); for (const o of seeds) d = Math.min(d, 2 * Math.hypot(o.x - l.x, o.z - l.z)); if (d > far) { far = d; best = l; } } if (best) { best.shop = true; got.push(best); } } };
+    choose(near, 10); choose(down, 12); choose(rest, ONE_OF_EACH.length - 22);
+    got.forEach((l, i) => l.word = ONE_OF_EACH[i * 11 % ONE_OF_EACH.length]); // neighbors in the list are the same sort of shop, so step through it
+    for (const l of all) if (!l.shop) { if (city2(l) && l.fill) l.flats = 2 + (l.s * 7 | 0) % 3; else if ((l.s * 13 | 0) % 4 === 0) l.flats = 1 + (l.s * 7 | 0) % 2; else l.kind = 'house'; } }
   // each lot gets a driveway down one side and a level pad to build on
   lots.forEach((l, i) => {
     const c = Math.cos(l.rot), s = Math.sin(l.rot), side = l.slug ? (/^(brown|griffin|quagmire)$/.test(l.slug) ? -1 : 1) : rnd() < .5 ? -1 : 1, u = side * (l.w / 2 - 3.4), len = l.kind === 'shop' ? 9 : Math.min(l.d * .58, 15);
@@ -243,11 +258,13 @@ export const makeNet = ctx => {
       const w = 1 - (Math.abs(u) - l.drive.w / 2) / .7; if (w > best) best = w; }
     return best > 1 ? 1 : best;
   };
+  // the harbor's quay and piers: flat boards the car can drive on, some of them out over the water. [u from, to, v from, to], as the lot counts
+  const decks = named.harbor ? harborDecks(named.harbor) : [], deckAt = (x, z) => { const l = named.harbor; if (!l) return false; const dx = x - l.x, dz = z - l.z; if (dx * dx + dz * dz > 14400) return false; const u = dx * l.c - dz * l.s2, v = dx * l.s2 + dz * l.c; for (const d of decks) if (u >= d[0] && u <= d[1] && v >= d[2] && v <= d[3]) return true; return false; };
   const rise = (d, c) => d <= 0 ? 0 : (d >= CURB_W ? 1 : (1 - c) * Math.min(1, d / FACE) + c * d / CURB_W) * CURB;
-  const heightAt = (x, z) => { const d = dist(x, z); return ground(x, z, d) + (d <= 0 ? 0 : (d >= CURB_W ? CURB : rise(d, cut(x, z))) * fade(x, z)); };
+  const heightAt = (x, z) => { if (deckAt(x, z)) return named.harbor.base + CURB + .08; const d = dist(x, z); return ground(x, z, d) + (d <= 0 ? 0 : (d >= CURB_W ? CURB : rise(d, cut(x, z))) * fade(x, z)); };
   // is this spot on a driveway? Returns its lot.
   const driveAt = (x, z) => { const list = lotsAt(x, z); if (list) for (let q = 0; q < list.length; q++) { const l = list[q], px = x - l.x, pz = z - l.z, u = px * l.c - pz * l.s2 - l.drive.u, v = px * l.s2 + pz * l.c - l.d / 2; if (Math.abs(u) < l.drive.w / 2 && v > -l.drive.len && v < WALK + 3) return l; } return null; };
-  const surfaceAt = (x, z) => { const d = dist(x, z); return d < 0 ? 'road' : d < WALK ? 'walk' : driveAt(x, z) ? 'walk' : wet(x, z) > .04 && land(x, z, d) < WATER - .2 ? 'water' : 'grass'; };
+  const surfaceAt = (x, z) => { if (deckAt(x, z)) return 'road'; const d = dist(x, z); return d < 0 ? 'road' : d < WALK ? 'walk' : driveAt(x, z) ? 'walk' : wet(x, z) > .04 && land(x, z, d) < WATER - .2 ? 'water' : 'grass'; };
   for (const l of lots) l.y = l.base + CURB;
 
   // ---- where the car starts: the right-hand lane of Spooner Street, outside the first house ----
@@ -257,5 +274,5 @@ export const makeNet = ctx => {
 
   // the car itself waits in the Griffins' driveway, nose toward the street
   const gl = lots.find(l => l.slug === 'griffin'), v0 = gl ? gl.d / 2 - 3.2 : 0, start = gl ? { x: gl.x + gl.drive.u * gl.c + v0 * gl.s2, z: gl.z - gl.drive.u * gl.s2 + v0 * gl.c, heading: gl.rot } : spawn;
-  return { start, B, town, roads, at, dist, blend, nearest, scan: (x, z) => { scan(x, z); return { found, rid, rd, rs }; }, base, ground, slope, fade, pad, padLot: () => padLot, cut, rise, heightAt, surfaceAt, driveAt, lots, lotsNear, lotsAt, corners, named, missing, spawn, outside, REACH, home, wet, nearWater, sink, land, BED };
+  return { start, B, town, roads, at, dist, blend, nearest, scan: (x, z) => { scan(x, z); return { found, rid, rd, rs }; }, base, ground, slope, fade, pad, padLot: () => padLot, cut, rise, heightAt, surfaceAt, driveAt, lots, lotsNear, lotsAt, corners, named, missing, spawn, outside, REACH, home, wet, nearWater, sink, land, BED, decks };
 };

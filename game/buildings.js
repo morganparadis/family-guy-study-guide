@@ -8,7 +8,7 @@ import { makeKit } from './buildings-kit.js';
 import { makeParts } from './buildings-parts.js';
 import { makeHouses } from './buildings-houses.js';
 import { makePlaces, makeAtlas } from './buildings-places.js';
-import { makeSheet, makeFigures, makeTags, AWNINGS, SHOPS, YARD, yardCell } from './buildings-signs.js';
+import { makeSheet, makeFigures, makeTags, AWNINGS, YARD, yardCell } from './buildings-signs.js';
 import { NAMES } from './buildings-names.js';
 import { makeLandmarks, makeBoards, landmarkSize, landmarkSlugs } from './buildings-landmarks.js';
 export { landmarkSize, landmarkSlugs }; // the lot size each named place needs
@@ -65,7 +65,7 @@ export const buildTown = ctx => {
   const OLD = { preschool: 1, church: 1 }, wantsLand = l => l.slug && !HOME[l.slug] && l.kind !== 'house' && !OLD[l.slug] && landmarkSlugs.includes(l.slug);
   const boards = lots.some(wantsLand) ? makeBoards(THREE) : null, land = boards && makeLandmarks(k, p, boards, figure);
   if (boards) { mats.boards = plain.clone(); mats.boards.vertexColors = false; mats.boards.map = boards.tex; mats.boards.name = 'town-boards'; mats.boards.polygonOffset = true; mats.boards.polygonOffsetFactor = -1; mats.boards.polygonOffsetUnits = -6; }
-  const OWNWALK = { park: 1, zoo: 1, funland: 1, cemetery: 1, ballpark: 1, mansion: 1 };
+  const OWNWALK = { park: 1, zoo: 1, funland: 1, cemetery: 1, ballpark: 1, mansion: 1, harbor: 1 };
 
   // ---- which design and which colors: never the same as a near neighbor ----
   const names = Object.keys(houses.T).filter(n => !HOME[n]), done = [], used = {};
@@ -87,7 +87,6 @@ export const buildTown = ctx => {
       gutter: r() < .7 ? trim : '#e6e6e0', foundMat: bf ? 'brick' : 'concrete', found: bf ? k.tint(brick, .8) : '#aeaaa0', brick, deck: ['#8e9aa3', '#a79d8a', '#7d8a80', '#b9b2a3'][r() * 4 | 0], garage: r() < .6 ? '#ffffff' : k.tint(trim, 1) }; };
   // the height to build at and how deep the foundation must go, from the land under a footprint given in the current frame
   const seat = (x0, x1, z0, z1, lift) => { let hi = -1e9, lo = 1e9; for (const x of [x0, (x0 + x1) / 2, x1]) for (const z of [z0, (z0 + z1) / 2, z1]) { const q = k.toWorld(x, 0, z), y = heightAt(q[0], q[2]); if (y > hi) hi = y; if (y < lo) lo = y; } return { y: hi + lift, fd: hi - lo + lift + .5 }; };
-  const words = SHOPS, word = (l, r) => { const w = fresh(l, 'word', words, r, 260); note({ x: l.x, z: l.z, word: w, fill: l.fill || l.town }); return w; }; // no shop type twice on the same stretch
 
   const house = (l, r, side, i) => {
     const drive = l.drive || { u: side * (l.w / 2 - 3.4), w: 3.4, len: Math.min(l.d * .58, 15) }, du = Math.abs(drive.u), lo = -l.w / 2 + 1.3, hi = du - drive.w / 2 - .45;
@@ -114,7 +113,7 @@ export const buildTown = ctx => {
     const P = palette(l, r), style = fresh(l, 'style', [0, 1, 2], r, 90), D = Math.min(11.5, l.d - 6); note({ x: l.x, z: l.z, style, scheme: P.si, roof: P.roof, fill: l.fill || l.town }); l.design = 'shop' + style;
     S.P = { ...P, wallMat: 'siding', wall: SCHEMES[P.si][0], foundMat: 'concrete', found: '#aeaaa0' }; S.r = r; S.win = i % 4;
     const st = seat(U - W / 2, U + W / 2, l.d / 2 - 1 - D, l.d / 2 - 1, .14); S.fd = st.fd;
-    k.at(U, st.y, l.d / 2 - 1, 0, () => { places.shop(W, D, { style, i: i + (r() * 8 | 0), words: [word(l, r), word(l, r)] }); p.walk([[0, .05], [0, 1.75]], W - .3, 'path', '#d2ccbd'); });
+    k.at(U, st.y, l.d / 2 - 1, 0, () => { places.shop(W, D, { style, i: i + (r() * 8 | 0), words: [l.word ?? 0], flats: l.flats }); p.walk([[0, .05], [0, 1.75]], W - .3, 'path', '#d2ccbd'); });
   };
   const landmark = (l, r, side, i) => {
     const P = palette(l, r); S.P = { ...P, wallMat: 'siding' }; S.r = r; S.win = i % 4; l.design = l.slug;
