@@ -207,9 +207,20 @@ export const makeLook = ctx => {
     else { slow = drops = 0; if (avg < limit * .82 && quality.level > 0 && !quality.locked && !tried && (good += 1.5) > 20) { tried = true; good = 0; sinceUp = 0; quality.set(quality.level - 1); warm = 1; } }
   };
 
+  // On a phone the question covers the top of the picture, where the signs on the arches are. The picture slides down to show them, and back again after.
+  let slide = 0, slideT = 0, slideTo = 0, slid = null, slideAt = 0, ban = null;
+  const slideDown = (camera, w, h) => {
+    const now = performance.now(), dt = Math.max(0, Math.min(.1, (now - slideAt) / 1000)); slideAt = now;
+    if ((slideT -= dt) <= 0) { slideT = .25; ban ||= hud.el.querySelector('.tq-banner'); const tall = innerHeight > innerWidth, small = hud.el.classList.contains('touch') && (tall ? innerWidth <= 700 : innerHeight <= 520);
+      slideTo = small && ban && !ban.hidden && !ban.classList.contains('done') ? Math.max(0, Math.min(.24, (ban.getBoundingClientRect().bottom + 6) / h - (tall ? .3 : .21))) : 0; }
+    slide = reduced() || Math.abs(slideTo - slide) < .001 ? slideTo : slide + (slideTo - slide) * (1 - Math.exp(-dt * 5));
+    if (slide) { camera.setViewOffset(w, h, 0, -slide * h, w, h); slid = camera; } else if (slid) { slid.clearViewOffset(); slid = null; }
+  };
+
   const render = camera => {
     const w = host.clientWidth || innerWidth, h = host.clientHeight || innerHeight;
     if (w !== size.w || h !== size.h || quality.pixelRatio !== size.ratio) { size.w = w; size.h = h; size.ratio = quality.pixelRatio; renderer.setPixelRatio(quality.pixelRatio); renderer.setSize(w, h, false); }
+    if (camera.isPerspectiveCamera) slideDown(camera, w, h);
     if (camera.isPerspectiveCamera) { const asp = w / h; if (Math.abs(camera.aspect - asp) > 1e-4 || camera.far !== quality.viewDistance) { camera.aspect = asp; camera.far = quality.viewDistance; camera.updateProjectionMatrix(); } }
     if (autoShadows < 3 && clock > .2 * (autoShadows + 1)) { autoShadows++; let any = false; scene.traverse(o => { if (o.isMesh && o !== sky && (o.castShadow || o.receiveShadow)) any = true; }); // if nobody asked for shadows, give them to everything
       if (!any) { scene.traverse(o => { if (o.isMesh && o !== sky) { o.receiveShadow = true; o.castShadow = !o.material?.transparent; } }); } }

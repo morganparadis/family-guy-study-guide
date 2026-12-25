@@ -9,11 +9,11 @@ const CSS = `
 .first-card[hidden]{display:none}
 .first-card .fr{display:flex;align-items:center;gap:.6em}.first-card .fr>:first-child{flex:1;min-width:0}
 .first-card h3{margin:0;font:400 max(17px,calc(var(--u)*1.65))/1.1 "Lilita One","Arial Black",sans-serif}
-.first-card small{display:block;font-size:max(13px,calc(var(--u)*.9));color:#55504a}
+.first-card small{display:block;font-size:max(var(--min,13px),calc(var(--u)*.9));color:#55504a}
 .first-card .far{flex:none;font:400 max(15px,calc(var(--u)*1.3))/1 "Lilita One","Arial Black",sans-serif;white-space:nowrap}
 .first-card p{margin:0}.first-card p b{display:inline-block;background:#ffd60a;border:2px solid #111;border-radius:.35em;padding:0 .4em;line-height:1.25}
 .first-card .bar{height:max(9px,calc(var(--u)*.7));flex:1;border:2px solid #111;border-radius:99px;background:#e6e6e6;overflow:hidden}.first-card .bar i{display:block;height:100%;background:#58c93f;transform-origin:0 50%;transform:scaleX(0)}
-.hud .first-card button{pointer-events:auto;flex:none;min-height:36px;padding:0 .9em;background:#fff;font:700 max(13px,calc(var(--u)*1))/1 "Libre Franklin",system-ui,sans-serif;border-width:2px;box-shadow:none}
+.hud .first-card button{pointer-events:auto;flex:none;min-height:36px;padding:0 .9em;background:#fff;font:700 max(var(--min,13px),calc(var(--u)*1))/1 "Libre Franklin",system-ui,sans-serif;border-width:2px;box-shadow:none}
 .hud .first-card button:hover{background:#ffd60a}.hud.touch .first-card button{min-height:44px}
 `;
 const ARROWS = ['\u2191', '\u2197', '\u2192', '\u2198', '\u2193', '\u2199', '\u2190', '\u2196'];

@@ -1,5 +1,6 @@
 // Player input: keyboard, gamepad, and on-screen touch controls in the site's red, yellow, black-outline style.
 const CSS = `
+.drive.touch{--min:14px}
 .drive{position:absolute;inset:0;pointer-events:none;z-index:6;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font-family:"Lilita One","Arial Black",Impact,system-ui,sans-serif;
   --u:clamp(.62rem,1.9vmin,1rem);--l:max(env(safe-area-inset-left),calc(var(--u)*.8));--r:max(env(safe-area-inset-right),calc(var(--u)*.8));--b:max(env(safe-area-inset-bottom),calc(var(--u)*.8));--t:max(env(safe-area-inset-top),calc(var(--u)*.8))}
 .drive *{box-sizing:border-box}
@@ -22,7 +23,7 @@ const CSS = `
 .drive.touch .gas{right:var(--r);bottom:calc(var(--b) + var(--u)*10.6);width:88px;height:88px;background:#d2161e;color:#fff!important;font-size:19px!important}
 .drive.touch .brake{right:calc(var(--r) + 96px);bottom:calc(var(--b) + var(--u)*10.6 - 22px);width:70px;height:70px;background:#ffd60a}
 .drive.touch .slide{right:calc(var(--r) + 74px);bottom:calc(var(--b) + var(--u)*10.6 + 60px);width:62px;height:62px;background:#fff}
-.drive.touch .boost{right:calc(var(--r) + 4px);bottom:calc(var(--b) + var(--u)*10.6 + 98px);width:64px;height:64px;font-size:13px!important;letter-spacing:0!important;background:linear-gradient(#ffd60a,#ffd60a) bottom/100% calc(var(--fill,0)*100%) no-repeat #fff}
+.drive.touch .boost{right:calc(var(--r) + 4px);bottom:calc(var(--b) + var(--u)*10.6 + 98px);width:64px;height:64px;font-size:14px!important;letter-spacing:0!important;background:linear-gradient(#ffd60a,#ffd60a) bottom/100% calc(var(--fill,0)*100%) no-repeat #fff}
 .drive.touch .boost.low{color:#777}
 .drive.touch .pedals button.on{transform:translateY(3px);box-shadow:0 0 0 #111;filter:brightness(.86)}
 @media (orientation:landscape) and (max-height:520px){
@@ -104,8 +105,9 @@ export const makeInput = (ctx, on = {}) => {
   pedals.addEventListener('pointermove', e => { if (touch.pts.has(e.pointerId)) { touch.pts.set(e.pointerId, under(e.clientX, e.clientY)); refresh(); } });
   const lift = e => { touch.pts.delete(e.pointerId); refresh(); };
   pedals.addEventListener('pointerup', lift); pedals.addEventListener('pointercancel', lift);
-  // never let a drag scroll or zoom the page
-  for (const t of ['touchstart', 'touchmove', 'touchend']) host.addEventListener(t, e => { if (e.target.closest && e.target.closest('.hud button,.hud a,.drive .tools')) return; if (e.cancelable) e.preventDefault(); }, { passive: false });
+  // never let a drag scroll or zoom the page, but let cards be tapped and long ones scrolled
+  const FREE = '.hud button,.hud a,.drive .tools,.boat-card,.tq-card,.mis-card,.mis-sheet';
+  for (const t of ['touchstart', 'touchmove', 'touchend']) host.addEventListener(t, e => { if (e.target.closest && e.target.closest(FREE)) return; if (e.cancelable) e.preventDefault(); }, { passive: false });
   host.addEventListener('contextmenu', e => e.preventDefault());
   host.addEventListener('gesturestart', e => e.preventDefault());
 
