@@ -1,13 +1,13 @@
 // Writes a plain page for every episode, cutaway, and character, so search engines and links can reach each one:
 // episodes/<slug>/, cutaways/<slug>/, characters/<slug>/, plus clips/, lore/, and references/ (by kind and by what is
-// referenced), videos/, gags/, places/, writers/, guests/, songs/, watch/ (themed lists), a list of each, and sitemap.xml. The words come from the same data files as the site.
+// referenced), videos/, gags/, places/, writers/, guests/, songs/, lists/ (what fans look up), watch/ (themed lists), a list of each, and sitemap.xml. The words come from the same data files as the site.
 // Run after changing data: node scripts/pages.mjs   (add --check to only verify)
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
 import vm from 'node:vm';
 
 const root = new URL('../', import.meta.url), SITE = 'https://familyguystudyguide.com/', read = f => readFileSync(new URL(f, root), 'utf8');
-const NAMES = ['tFaces', 'EPISODES', 'SUMMARIES_RAW', 'REFERENCES_RAW', 'CUTAWAYS_RAW', 'LORE_RAW', 'NOTES_RAW', 'STILLS', 'CLIPS', 'CHARACTERS_RAW', 'TIES_RAW', 'REFPICS', 'ARCS', 'VIDEOS', 'FRAMES', 'GAGS_RAW', 'PLACES', 'PLACE_CLIPS', 'SPOTS_RAW', 'GUIDES_RAW', 'CANON_KIND', 'readCanon', 'readGuests', 'SONG_KINDS', 'readSongs', 'songPic', 'songKin', 'readStories', 'storyPanels'];
-const D = vm.runInNewContext(['episodes', 'summaries', 'references', 'cutaways', 'lore', 'notes', 'stills', 'clips', 'characters', 'ties', 'refpics', 'arcs', 'videos', 'frames', 'gags', 'places', 'guides', 'spots', 'canon', 'guests', 'songs', 'stories-1', 'stories-2', 'stories-3', 'stories-4'].map(f => read(`data/${f}.js`)).join('\n;\n') + '\n;' + read('pics.js') + '\n;' + read('songs.js') + '\n;' + read('stories.js') + `\n;({ ${NAMES.join(', ')}, makePics })`);
+const NAMES = ['tFaces', 'EPISODES', 'SUMMARIES_RAW', 'REFERENCES_RAW', 'CUTAWAYS_RAW', 'LORE_RAW', 'NOTES_RAW', 'STILLS', 'CLIPS', 'CHARACTERS_RAW', 'TIES_RAW', 'REFPICS', 'ARCS', 'VIDEOS', 'FRAMES', 'GAGS_RAW', 'PLACES', 'PLACE_CLIPS', 'SPOTS_RAW', 'GUIDES_RAW', 'CANON_KIND', 'readCanon', 'readGuests', 'SONG_KINDS', 'readSongs', 'songPic', 'songKin', 'readStories', 'storyPanels', 'readTopLists', 'LISTS_NOTE', 'LISTS_CANON', 'listPic', 'listCover', 'listSpan'];
+const D = vm.runInNewContext(['episodes', 'summaries', 'references', 'cutaways', 'lore', 'notes', 'stills', 'clips', 'characters', 'ties', 'refpics', 'arcs', 'videos', 'frames', 'gags', 'places', 'guides', 'spots', 'canon', 'guests', 'songs', 'lists', 'stories-1', 'stories-2', 'stories-3', 'stories-4'].map(f => read(`data/${f}.js`)).join('\n;\n') + '\n;' + read('pics.js') + '\n;' + read('songs.js') + '\n;' + read('stories.js') + '\n;' + read('lists.js') + `\n;({ ${NAMES.join(', ')}, makePics })`);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const lines = s => s.trim().split(/\r?\n/).filter(Boolean), plural = (n, w, many = w + 's') => `${n} ${n === 1 ? w : many}`;
 const slug = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -54,7 +54,7 @@ const page0 = ({ up, path, title, about, image, data, main, thin }) => `<!DOCTYP
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Libre+Franklin:wght@400;600;800&display=swap">
 <link rel="icon" href="${up}favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="${up}favicon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="${up}apple-touch-icon.png">
 <meta name="theme-color" content="#d2161e">
-<link rel="stylesheet" href="${up}style.css">${main.includes('"gs-') ? `<link rel="stylesheet" href="${up}guests.css">` : ''}${main.includes('class="tale') ? `<link rel="stylesheet" href="${up}stories.css">` : ''}
+<link rel="stylesheet" href="${up}style.css">${main.includes('"gs-') ? `<link rel="stylesheet" href="${up}guests.css">` : ''}${main.includes('class="tl-') ? `<link rel="stylesheet" href="${up}lists.css">` : ''}${main.includes('class="tale') ? `<link rel="stylesheet" href="${up}stories.css">` : ''}
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': data }).replace(/</g, '\\u003c')}</script>
 </head>
 <body class="page">
@@ -67,7 +67,7 @@ ${main}
 </main>
 <footer>
   <a class="flogo" href="${up}" aria-label="Back to the home page"><img src="${up}logo.webp" width="620" height="755" alt="" loading="lazy"></a>
-  <p class="wrong">More to browse: <a href="${up}storylines/">storylines</a>, <a href="${up}canon/">canon and conflicts</a>, <a href="${up}gags/">running gags</a>, <a href="${up}places/">places in Quahog</a>, <a href="${up}watch/">what to watch</a>, <a href="${up}songs/">songs</a>, <a href="${up}writers/">writers</a>, <a href="${up}guests/">guest stars</a>, and <a href="${up}videos/">videos</a></p>
+  <p class="wrong">More to browse: <a href="${up}storylines/">storylines</a>, <a href="${up}lists/">the Lists</a>, <a href="${up}canon/">canon and conflicts</a>, <a href="${up}gags/">running gags</a>, <a href="${up}places/">places in Quahog</a>, <a href="${up}watch/">what to watch</a>, <a href="${up}songs/">songs</a>, <a href="${up}writers/">writers</a>, <a href="${up}guests/">guest stars</a>, and <a href="${up}videos/">videos</a></p>
   <p>An unofficial fan project, not affiliated with Fox, Disney, or the show's creators. Family Guy and its characters belong to their owners. Real people appear here only as the show jokes about them, so none of it is fact about them.</p>
   <p>Cutaways, references, and lore are adapted and reworded from the fan-written <a href="https://familyguy.fandom.com/wiki/Cutaway_gags">Family Guy Wiki</a>, Wikipedia, and <a href="https://en.wikiquote.org/wiki/Family_Guy">Wikiquote</a>, and shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA</a>. Episode stills load from <a href="https://www.tvmaze.com/shows/84/family-guy">TVmaze</a> and clips from the <a href="https://giphy.com/family-guy">verified GIPHY accounts</a> of the show and FOX TV. Longer scenes play from the show's official YouTube channels. Photos of what it references load from Wikimedia Commons, each linked to its credit. Google Analytics counts visits here, with no ads.</p>
 </footer>
@@ -440,6 +440,22 @@ page('writers/', { title: `Family Guy Writers: Who Wrote Every Episode`, about: 
 <div class="body">${cards(pens.filter(q => q[1].length > 2), ([, l], u) => { const x = l.find(x => pics.scene(x) && !u.has(x)) || l[0]; u.add(x); return { ...(pics.scene(x) || pics.any(x.title)), tag: x.title }; }, ([n, l]) => `<h3><a href="${slug(n)}/">${esc(n)}</a></h3><p>${l.length} episodes, seasons ${l[0].s} to ${l.at(-1).s}</p>`)}
 <h2 class="sec">One or two episodes</h2><ul class="names">${pens.filter(q => q[1].length < 3).map(([n, l]) => `<li>${esc(n)} <span class="meta">${l.map(x => `<a href="../episodes/${x.slug}/">${x.code}</a>`).join(', ')}</span></li>`).join('')}</ul></div>` });
 
+// ---- the Lists ---- what fans look up, one list to a page, with a picture from each row's own episode
+{ const all = D.readTopLists(k => at.get(k.replace('x', '|'))), shot = p => `<span class="tl-pic">${picture({ ...away(p), film: null, exact: false })}</span>`, used = new Set(), covers = new Map(all.map(l => [l, D.listCover(l, pics, used)]));
+  const also = ({ kind, id }) => { const to = (p, name) => `<li><a href="../../${p}/">${esc(name)}</a></li>`;
+    if (kind === 'list') return to('lists/' + id, all.find(l => l.id === id).title); if (kind === 'gag') return to('gags/' + id, gags.find(g => g.slug === id).name + ', a running gag'); if (kind === 'arc') return to('storylines/' + id, arcs.get(id).name + ', the storyline');
+    return kind === 'canon' ? to('canon/' + id, D.LISTS_CANON[id]) : to(id, 'Every song'); };
+  all.forEach((l, i) => { const path = `lists/${l.id}/`, seen = new Set(), next = all[(i + 1) % all.length];
+    page(path, { title: `${l.title} | Family Guy`, about: short(`${l.rows.length} so far, in order, with the episode for each: ${l.rows.slice(0, 4).map(r => r.name).join(', ')}, and more. ${l.intro}`, 158), trail: [['The Lists', 'lists/'], [l.title, path]], lead: covers.get(l),
+      data: [listed(path, l.title, l.rows.map(r => [r.name, `episodes/${r.ep.slug}/`]))],
+      main: `<div class="top"><div><span class="code">The Lists</span><h1>${esc(l.title)}</h1><p>${esc(l.intro)}</p><p class="tl-note">${l.rows.length} so far, from ${D.listSpan(l)}. ${D.LISTS_NOTE}</p></div></div>
+<div class="body"><ol class="tl-rows">${l.rows.map(r => `<li>${shot(D.listPic(r, pics, seen))}<div><h2 class="tl-h">${esc(r.name)}</h2><p>${esc(r.text)}</p><p class="meta">${epLink(r.ep, '../../')}</p></div></li>`).join('\n')}</ol>
+<h2 class="sec">Keep looking</h2><ul class="tl-also">${l.also.map(also).join('')}</ul><div class="turn"><a href="../">All the lists</a><a href="../${next.id}/">Next: ${esc(next.title)}</a></div></div>` }); });
+  page('lists/', { title: 'Family Guy Lists: Every Job, Death, Girlfriend, and Road Trip', about: `${all.length} Family Guy lists, each in airing order with its episodes: Peter's jobs, Stewie's inventions, everyone Brian dated, who died, who came back, and more.`, trail: [['The Lists', 'lists/']], lead: covers.get(all[0]),
+    data: [listed('lists/', 'Family Guy lists', all.map(l => [l.title, `lists/${l.id}/`]))],
+    main: `<div class="top"><div><h1>The Lists</h1><p>Every job, every girlfriend, every trip through time. ${all.length} lists of the things fans look up, in the order they aired.</p><p class="tl-note">${D.LISTS_NOTE}</p></div></div>
+<div class="body"><ul class="tl-cards">${all.map(l => `<li>${shot(covers.get(l))}<div><h2 class="tl-h"><a href="${l.id}/">${esc(l.title)}</a></h2><p>${esc(l.intro)}</p><p class="meta">${l.rows.length} so far, ${D.listSpan(l)}</p></div></li>`).join('\n')}</ul></div>` }); }
+
 // ---- what to watch ----
 const guides = lines(D.GUIDES_RAW).reduce((a, l) => { if (l[0] === '#') { const [id, name, say] = l.slice(2).split('|'); a.push({ id, name, say }); } else a.at(-1).eps = l.split(',').map(c => { const x = eps.find(x => x.key === c); if (!x) throw new Error('no episode ' + c); return x; }); return a; }, []);
 const guideCards = (l, up) => cards(l, (g, u) => { const x = g.eps.find(x => pics.scene(x) && !u.has(x)) || g.eps[0]; u.add(x); return { ...(pics.scene(x) || pics.any(g.name)), tag: x.title }; }, g => `<h3><a href="${up}${g.id}/">${esc(g.name)}</a></h3><p>${esc(g.say)}</p><p class="meta">${g.eps.length} episodes</p>`);
@@ -471,7 +487,7 @@ for (const [kind, l] of [['episodes', eps], ['cutaways', cuts], ['characters', p
   if (new Set(l.map(x => x.slug)).size !== l.length) throw new Error(`two ${kind} share an address`);
 }
 const walk = d => readdirSync(new URL(d, root), { withFileTypes: true }).flatMap(f => f.isDirectory() ? walk(d + f.name + '/') : f.name.endsWith('.html') ? [d + f.name] : []);
-for (const kind of ['episodes', 'cutaways', 'characters', 'references', 'lore', 'clips', 'storylines', 'canon', 'videos', 'gags', 'places', 'writers', 'guests', 'songs', 'watch', 'privacy']) if (existsSync(new URL(kind + '/', root))) for (const q of walk(kind + '/')) if (!files.has(q)) extra.push(q);
+for (const kind of ['episodes', 'cutaways', 'characters', 'references', 'lore', 'clips', 'storylines', 'canon', 'videos', 'gags', 'places', 'writers', 'guests', 'songs', 'lists', 'watch', 'privacy']) if (existsSync(new URL(kind + '/', root))) for (const q of walk(kind + '/')) if (!files.has(q)) extra.push(q);
 if (extra.length) console.log('No longer used:', extra.join(', '));
 if (process.argv.includes('--check')) { if (old.length || extra.length) { console.error(`${old.length} pages are out of date. Run: node scripts/pages.mjs`); process.exit(1); } console.log(`${files.size} generated files, all current`); }
 else { for (const [f, t] of old) { mkdirSync(new URL('./', new URL(f, root)), { recursive: true }); writeFileSync(new URL(f, root), t); } console.log(`${old.length} written, ${files.size} in all`); }
