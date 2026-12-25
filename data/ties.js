@@ -962,6 +962,82 @@ emma-vet-nurse|jesus|knows|Brian went back in time to change her religion by tal
 amanda-barrington|carter|knows|Carter tried so hard to please her family that their club threw him out.|11x22
 ellie|peter|knows|Peter and the family saw Brian enter a dog show just to win her.|16x10
 anthony-boyfriend|peter|knows|Peter was so amazed that Meg had a boyfriend that he helped to show him off.|8x13
+frank-sinatra-jr|brian|friends|They sang together at a nightclub, bought a club, and opened a restaurant.|4x19
+frank-sinatra-jr|stewie|friends|Stewie joined the act and made it a trio.|4x19
+cheryl-tiegs|quagmire|love|She is the love of his life, and his jealousy drove her away.|9x14
+cheryl-tiegs|brian|love|Brian dated her where Quagmire could see it.|9x14
+cheryl-tiegs|james-woods|knows|Quagmire says that James Woods took her from him.|9x1
+moses-watchman|peter|work|Peter took over his night shift, and Moses refilled the vats to save him.|21x18
+michael-eisner|brian|knows|Brian washed his car in Hollywood and later got a very expensive goodbye gift.|3x2
+michael-eisner|peter|enemies|He was the villain at the end of a chase through the rides.|4x16
+michael-eisner|carter|knows|He played poker at Carter's house with the other rich guests.|3x13
+karina|stewie|family|She is Stewie in a wig.|8x13
+karina|julie-jolly-farm|friends|They became best friends at a sleepover, and Julie wished that Karina were a boy.|8x13
+karina|randall-jolly-farm|enemies|He worked on the same show and did not like her.|8x13
+karina|brian|knows|Brian made a pass at her before he knew who she was.|8x13
+made-in|stewie|love|Stewie fell for the unicorn in a shop and later had it destroyed.|23x15
+made-in|rupert|friends|They got along so well that Stewie became jealous.|23x15
+made-in|brian|enemies|Brian heard that it squeaked and tore it apart.|23x15
+biscuit|brian|family|Mother and son. He came back to find her and gave her a proper burial.|2x13
+biscuit|stewie|knows|Stewie gave the eulogy when they buried her.|2x13
+hops|brian|family|He is a character that Brian played.|17x9
+hops|peter|enemies|Peter ended up as his sidekick and attacked his balloon.|17x9
+hops|bert-and-sheila|work|They put him in the brewery's ads.|17x9
+stewies-clones|stewie|family|Stewie made them to do the chores.|8x6
+stewies-clones|brian|knows|Brian asked for a copy of himself, and it was even dumber than the first.|8x6
+irene-takanawa|tricia-takanawa|family|Mother and daughter. Nothing that Tricia does is good enough.|15x8
+irene-takanawa|peter|knows|Seeing how she treats Tricia made him give up a cruel prank.|15x8
+pip-heiress|quagmire|love|He posed as her elderly husband and waited for her to die.|17x8
+pip-heiress|brian|enemies|Brian was after her money and got her debts.|17x8
+pip-heiress|stewie|enemies|Stewie joined Brian's plan to live off her money.|17x8
+pip-heiress|meg|family|She peels off her face, and Meg is underneath.|17x8
+horatio|lois|friends|She took him to a stable to spend time with horses.|17x14
+horatio|brian|knows|Brian was sure that he was having an affair with Lois.|17x14
+landon|stewie|enemies|Stewie was jealous of him and tried to get rid of him with a grape.|13x17
+landon|lois|knows|Lois fussed over him while she helped at the preschool.|13x17
+chloe-runner|brian|love|He took up running to impress her and then dropped her to train.|13x2
+corey|peter|knows|Peter challenged him to make Meg famous.|17x19
+corey|meg|knows|Her time as an internet star started with a dare to him.|17x19
+patrick-mccloskey|joe|enemies|He has beaten Joe at growing giant pumpkins year after year.|23x0
+patrick-mccloskey|peter|enemies|He caught Peter hiding inside Joe's pumpkin.|23x0
+scottish-brute|stewie|enemies|Stewie plays Sherlock Holmes, who catches him.|16x13
+scottish-brute|brian|enemies|Brian plays Dr. Watson, who helps to put him in prison.|16x13
+jerry-kirkwood|lois|enemies|He replaced her as a teacher, and she took over his assembly.|5x6
+jerry-kirkwood|meg|knows|She believed everything he said.|5x6
+jerry-kirkwood|peter|knows|His message led Peter to put on a chastity belt.|5x6
+victor-playmate|olivia-fuller|friends|He is the friend who came between her and Stewie.|5x7
+victor-playmate|stewie|enemies|Stewie found him playing with Olivia and ended the pretend marriage.|5x7
+alyssa|chris|love|He joined a club and burned a petition to impress her.|4x25
+alyssa|brian|enemies|She got Chris to destroy the petition that he had worked on.|4x25
+wework-lunatic|preston-lloyd|work|Preston forgave him for taking the whole budget because he liked his hair.|22x2
+wework-lunatic|peter|knows|His remodeling plan cost Peter two months of pay.|22x2
+kathy-ireland-cutout|peter|love|Peter fell for her and later buried her in the yard.|8x2
+kathy-ireland-cutout|chris|knows|Peter found her in his room.|8x2
+sydney-and-odette|stewie|love|Sydney liked him when he was tall.|24x11
+sydney-and-odette|brian|love|They took him out while he was on stilts.|24x11
+rachel-goldman|mort|love|They got married in New Orleans.|19x14
+desmond-voyage|stewie|family|He is the character that Stewie plays on trips.|23x13
+desmond-voyage|dennis-boyfriend|friends|They met on vacation in Bermuda.|23x13
+desmond-voyage|bruce|friends|They spent a vacation together in Bermuda.|23x13
+patty|brian|love|Brian decided that she was pretty and asked her out with a stuffed bear.|14x12
+connie-damico|brian|enemies|She insulted Meg at the prom, and a drunken Brian told her off.|5x8
+chase-stuntman|chris|enemies|Chris tackled him while he was flying Brian over the ocean.|21x18
+allen-stepfather|joe|knows|He and the guys fooled Joe with a Trojan horse to get a man out of jail.|21x12
+preston-lloyd|cleveland|work|Preston hired him to run deliveries and would have promoted him.|21x5
+francois|quagmire|enemies|Quagmire hid behind Joe and moved his legs to help win Bonnie back.|9x17
+eliza-pinchley|lois|enemies|She wrote from an orphanage and promised to kill Lois if she got out.|3x4
+bj-bruce-jeffrey|dennis-boyfriend|family|Dennis is married to his father.|25x0b
+carol-west|quagmire|knows|He was flying her plane when Peter tricked him into turning it around.|9x15
+angela|chip-griffin|love|She had a fling with Peter's tiny twin.|12x2
+angela|quagmire|knows|He pleaded with her to give Peter his job back.|12x9
+cult-leader|peter|knows|Peter walked into his meeting to take Meg home.|1x3
+luke-inmate|brian|knows|Brian found him hiding in Meg's room.|8x11
+snuffles|stewie|knows|Stewie told Brian who was in the photo and what had happened.|19x2
+natalia-nanny|peter|work|She gave him and Lois more time alone than they could stand.|16x3
+mr-stone|lois|knows|His campaign kept Peter smoking while Lois looked on in horror.|12x15
+scotty-jennings|peter|knows|Peter helped to take him to the doctor and nearly carried off his father.|10x12
+mr-cow|brian|knows|Brian and Peter sneaked into the plant and got him out.|6x8
+steve-bellows|quagmire|enemies|He planned to kill Joe's friends, too.|3x4
 `;
 // Episodes each character appears in, mostly from the wiki's cast lists. * means nearly every episode.
 // Plain mentions and scenes only on the DVD are left out, and the lists have gaps.
@@ -1056,7 +1132,7 @@ gina|2x14,3x5,3x10,4x4,4x6,6x7,6x8,7x13,8x11,9x13,18x10
 miss-tammy|13x9,13x17,14x1,14x2,14x15,15x6,15x14,17x3,20x4,20x8,21x10,24x1
 jeff-fecalman|8x7,10x3
 jess-schlotz|17x1,17x2,18x17
-nicole-chicken|5x16,16x4,19x10
+nicole-chicken|5x16,16x4,19x10,23x5
 james-bottomtooth|4x15,4x25,5x16,7x9,7x12,9x14,23x16
 santos-and-pasquel|3x18,4x5,4x8,4x12,6x6
 bert-and-sheila|17x9,17x13,17x14,18x1,18x2,18x4,18x7,18x16,19x14
@@ -1201,7 +1277,7 @@ gloria-ironbachs|2x8
 sarah-bennett|2x8
 boothbishop|6x12,17x8
 anna-vet-intern|6x12
-adrien-beaky|6x12
+adrien-beaky|6x12,19x7
 jamie-handyman|20x18
 chase-stuntman|21x18
 dennis-boyfriend|23x13,24x2,25x0b
@@ -1214,7 +1290,7 @@ luke-inmate|8x11
 martha-hotline|16x7
 toby-kidney|11x12
 mr-cow|6x8
-mother-maggie|8x13,10x18
+mother-maggie|3x20,8x13,10x18
 randall-jolly-farm|8x13
 prince-faisal|10x20
 mr-stone|12x15
@@ -1251,4 +1327,29 @@ happy-asking-panda|20x10
 shauna|4x11
 rabbi-goldberg|3x22,8x2
 seamus-son-woody|18x9
+frank-sinatra-jr|4x19,7x6,15x2
+cheryl-tiegs|9x14,11x12
+moses-watchman|21x18
+michael-eisner|3x2,3x13,3x21,4x7,4x16
+karina|8x13
+made-in|23x15
+biscuit|2x13
+hops|17x9
+stewies-clones|8x6
+irene-takanawa|11x16,15x8
+pip-heiress|17x8
+horatio|17x14
+landon|13x17
+chloe-runner|13x2
+corey|17x4,17x8,17x19,22x10
+patrick-mccloskey|23x0
+scottish-brute|16x13
+jerry-kirkwood|5x6
+victor-playmate|5x7
+alyssa|4x25
+wework-lunatic|22x2
+kathy-ireland-cutout|8x2,17x18
+sydney-and-odette|24x11
+rachel-goldman|19x14
+desmond-voyage|23x13
 `;

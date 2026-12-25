@@ -2843,4 +2843,204 @@ const CHARACTERS_RAW = String.raw`
 - He and his father appear at a table that was empty only a moment before.|18x9
 - His first name is a joke about what he and his father are made of.|18x9
 - For all his father's big promises, he made his debut in the middle of Meg's search for a mall Santa.|18x9
+# frank-sinatra-jr|Frank Sinatra Jr.|Frank Sinatra Jr.|Brian's singing partner|Himself|4x19
+> He shares a stage with a dog and a baby and treats it as a normal night's work. Just do not ask him to run a restaurant.
+- He called Brian up to sing at a nightclub, and it pulled Brian out of a deep gloom after a near-fatal accident.|4x19
+- Stewie pushed his way into the act, and the three of them became a new Rat Pack.|4x19
+- He and Brian bought the Quahog Cabana Club and let Stewie turn it into a trendy nightspot. The cool crowd left as soon as Andy Dick came in.|7x6
+- He talked Brian and Stewie into an Italian restaurant and then sank it by giving everybody free meals.|15x2
+- He greeted Stewie by name and called Brian "Elliot," after all of their shows together.|15x2
+- The show jokes that Mia Farrow is his mother. She came to the club to scold him for keeping a baby and a dog out late.|4x19
+- His last visit aired seven months after he died, and it is dedicated to him.|15x2
+# cheryl-tiegs|Cheryl Tiegs|Cheryl Tiegs|Quagmire's lost love|Herself|9x14
+> For years she was only a name that made Quagmire sad. Then she walked in and went out with Brian.
+- Quagmire was talking about her five seasons before anybody saw her.|4x12
+- He calls her the great love of his life.|8x7
+- Quagmire blamed James Woods for taking her, but later he admitted that his own jealousy had driven her away.|9x1,9x14
+- Brian used her name to trick Quagmire into having dinner with him.|8x7
+- Brian dated her and made sure that Quagmire saw it. Quagmire answered by dating Jillian.|9x14
+- She and Jillian both walked out of a double date because the men would not stop trading insults.|9x14
+# moses-watchman|Moses|Moses Beauford|The brewery's night watchman|Jay Pharoah|21x18
+> He guarded the beer for 30 years. Not all of it stayed at the brewery.
+- He took home one bottle a week from the brewery for three decades.|21x18
+- He says that a night watchman needs integrity, dedication, and a habit of mumbling the comebacks he should have used on his wife.|21x18
+- His portable TV only ever shows Oakland A's games, in the dead of night, with hardly anybody in the seats.|21x18
+- Early on he planned to rob a beer truck to hide a shortage, but he never found the right crew until Peter and the guys came along.|21x18
+- He tried to surprise them from the shadows and hid so well that they could not tell who was talking.|21x18
+- When the vats ran dry, he saved Peter's job by filling them with the beer that he had sneaked home.|21x18
+- He cannot get through a mint Milano without milk.|21x18
+# michael-eisner|Michael Eisner|Michael Eisner|Disney boss who keeps turning up||3x2
+> Hollywood is a big town, and Quahog is a small one. He bothers the Griffins in both.
+- Brian washed his car while he was trying to get a start in Hollywood.|3x2
+- He was one of the rich guests at Carter's poker game.|3x13
+- He was back for the viewer mail stories, his third visit in a single season.|3x21
+- He gave Brian a goodbye present that was really the bill for a TV mansion, and then he ran away.|4x7
+- He is the villain waiting for Peter and Stewie at the end of a chase through the rides.|4x16
+# karina|Karina|Karina Smirnov|The Jolly Farm star who was really Stewie|Seth MacFarlane|8x13
+> Jolly Farm needed a girl. Stewie needed the job more than he needed his dignity.
+- Stewie made her up because the only part left on the American Jolly Farm was for a girl.|8x13
+- She got the job with a sob story that was completely invented.|8x13
+- She refused to play a meek little girl. The producers let her be tougher, and she was a hit.|8x13
+- Brian made a pass at her before he found out who was under the wig.|8x13
+- She and Julie became best friends at a sleepover, which was hard on Stewie, because he had a crush on Julie.|8x13
+- Her career ended on live television, when Stewie pulled off the wig.|8x13
+- The story follows Tootsie, right down to a photo shoot with a new version of that film's song.|8x13
+# made-in|Made In|Made In|The unicorn who came between Stewie and Rupert||23x15
+> A label covered one word of its tag, and Stewie took the rest for a name.
+- Stewie read its name off the tag, where a sticker hid the word "China."|23x15
+- He fell for it on a shelf at Goldman's Pharmacy.|23x15
+- To impress it, he had Brian walk up and pretend to be a fan who wanted an autograph.|23x15
+- It got along with Rupert a little too well. They bonded over the fact that both of them can go in the dryer.|23x15
+- It squeaks. Stewie mentioned that to Brian when he wanted to be rid of it.|23x15
+- Jealous Stewie made Rupert watch while Brian tore it apart.|23x15
+# biscuit|Biscuit|Biscuit|Brian's mother||2x13
+> Brian went back to Texas to find his mother. He was years too late, and she was a piece of furniture.
+- She lived on a farm near Austin, Texas, and Brian was one of her five puppies.|2x13
+- Brian was taken from her when he was very small, and it bothered him enough to bring it up in therapy.|2x13
+- He was too late. She had died before he came back to find her.|2x13
+- The people on the farm had her stuffed and made into a table. They meant it as a tribute.|2x13
+- Brian and Stewie took her away and buried her, and Stewie gave a strange but sincere eulogy.|2x13
+- Brian was still thinking about her 12 seasons later, and that is when he said her name again.|14x15
+# hops|Hops|Hops|Party dog of the beer ads|Seth MacFarlane|17x9
+> Peter had a dream job as the face of the beer. Then the bosses met his dog.
+- He is a character that Brian played in ads for the Pawtucket Brewery.|17x9
+- Bert and Sheila came up with him after they stopped by the house and met Brian.|17x9
+- He started as a partner for Peter and soon became "Top Dog," with Peter as the sidekick.|17x9
+- The public went wild for him, and he got his own giant balloon in a parade.|17x9
+- Peter attacked the balloon out of jealousy, and the helium spread across Quahog.|17x9
+- Angry townspeople swore off the beer, and that was the end of him.|17x9
+# stewies-clones|The Dim Clones|Copies of Stewie and Brian|Stewie's homemade servants||8x6
+> Stewie wanted somebody to do his chores. He got what he paid for.
+- Stewie made the first one of himself because he was tired of doing his own chores.|8x6
+- Brian was so impressed that he asked for one, too.|8x6
+- Stewie let his copy do the work on Brian's, so the second one came out even dumber.|8x6
+- Brian's copy could not manage the simplest errand.|8x6
+- Stewie's has a surprisingly strong handshake.|8x6
+- Both of them fell apart and dissolved into puddles, and Brian was tempted to lick up what was left.|8x6
+- Stewie did not learn from it. His next copy of himself turned out to be evil.|9x12
+# irene-takanawa|Irene Takanawa|Irene Takanawa|Tricia's hard-to-please mother||11x16
+> Her daughter is on television nearly every night. She has notes.
+- She is the mother of reporter Tricia Takanawa.|11x16
+- Her first scene has her watching one of Tricia's reports and hating it.|11x16
+- She did not get a name until her second visit, four seasons later.|11x16,15x8
+- She came to an awards dinner for the local news and treated Tricia coldly.|15x8
+- She saved Tricia from a nasty prank without knowing it. Peter saw how she acted, felt sorry for Tricia, and drank the spiked drink himself.|15x8
+- Tricia's strict way with Peter is a lot like hers.|15x8
+# pip-heiress|Pip|Margaret "Pip," and dozens more names|Newport widow with a secret||17x8
+> Three con men waited for her to die. She beat all of them to it.
+- She is a very old and supposedly very rich widow from Newport society.|17x8
+- Brian and Stewie set out to charm her for her money, and then they met her elderly husband. It was Quagmire, running the same con.|17x8
+- Her full name goes on for dozens of parts, with Roosevelt, Kennedy, Geico, Motel Six, and Monty Python among them.|17x8
+- The news said that she had died of a heart attack.|17x8
+- Her will was a nasty surprise. She was millions in debt, and it all went to her heirs.|17x8
+- She had faked her death to get away from her bills.|17x8
+- She peeled off her face at the end, and she was Meg, thrilled that the episode had been hers all along.|17x8
+# horatio|Horatio|Horatio|Lois's friend from the grocery store||17x14
+> Brian thought that he had uncovered an affair. He had uncovered a kind deed.
+- He works at the local Stop & Shop.|17x14
+- He matched the hero of a romance that Lois wrote for her writing group, and that made Brian suspicious.|17x14
+- Brian and Stewie followed Lois one night and saw her pick him up.|17x14
+- He has learning disabilities and lives in a group home.|17x14
+- Lois was taking him to a stable to spend time with horses.|17x14
+- He is the reason that Lois found out about Brian reading her private pages.|17x14
+# landon|Landon|Landon|Stewie's rival at preschool||13x17
+> He did nothing wrong. He was only standing too close to Lois.
+- He was in Stewie's preschool class when Lois came to help out as a class mother.|13x17
+- Lois made a fuss over him, and Stewie was beside himself with jealousy.|13x17
+- Stewie tried to get rid of him with a whole grape.|13x17
+- When that failed, Stewie decided to win over Landon's mother instead.|13x17
+- He was never a real threat. Lois told Stewie that he would always be her baby.|13x17
+- The grape came back around. In a later story, Stewie is the one who chokes on one.|13x17
+# chloe-runner|Chloe|Chloe|The runner Brian tried to impress||13x2
+> She liked to run. Brian liked her, so he said that he did, too.
+- Brian spotted her in a coffee shop and claimed that he was a runner.|13x2
+- Their first date was a run.|13x2
+- She got Brian hooked on running, and it made him bony, smug, and hard to live with.|13x2
+- Brian broke up with her because she was getting in the way of his training.|13x2
+- He gave her up for nothing. His leg snapped at the start of the Quahog Marathon, and the other runners trampled him.|13x2
+# corey|Corey|Corey|Internet star with his own channel||17x4
+> He has a camera, a channel, and an opinion about everything. Peter had a daughter to spare.
+- His channel is called Corey's World, and Fox made a real YouTube page for it.|17x4
+- Peter challenged him at a convention to make Meg famous, and Refrigerator Meg was the result.|17x19
+- Chris once worried that Corey had vanished and joined a terrorist group.|17x8
+- He made a home repair video that Peter needed for a cabin. Peter watched a gerbil sing opera instead.|22x10
+- He has a stepfather named Todd.|22x10
+# patrick-mccloskey|Patrick McCloskey|Patrick McCloskey|Joe's rival in the pumpkin contest|Glen Powell|23x0
+> His license plate says "PUMP KING." It does not say how he does it.
+- He has beaten Joe in the giant pumpkin contest again and again.|23x0
+- Joe wanted to beat him so badly that his friends got sick of hearing about it and stole the pumpkin.|23x0
+- He lives on the East Side, near the coast, where the damp air helps his pumpkins to grow.|23x0
+- He caught Joe cheating with Peter hidden inside a pumpkin.|23x0
+- He was no better himself. He had a heavy man inside his own pumpkin, and so did every other grower.|23x0
+- The plate on his vehicle reads "PUMP KING."|23x0
+# scottish-brute|The Scottish Brute|The Scottish Brute|Terror of Victorian London||16x13
+> Sherlock Holmes had plenty of suspects. Only one of them left bagpipes.
+- He is the killer in a story that casts Stewie as Sherlock Holmes and Brian as Dr. Watson.|16x13
+- His victims are women whose names start with "V," and he leaves bagpipes where their insides used to be.|16x13
+- He is famous for having two right hands.|16x13
+- That is what cleared him of the later murders, because the new killer was left-handed.|16x13
+- Holmes and Watson locked him up in Newgate Prison.|16x13
+- He did not become a legend on his own. Professor Moriarty created him as part of a plot to kill the queen.|16x13
+- The artists slipped up twice and drew him with one hand of each kind.|16x13
+# jerry-kirkwood|Jerry Kirkwood|Jerry Kirkwood|Preacher who scared the school|David Cross|5x6
+> Lois taught the students the facts. He came to undo it.
+- He took over at the high school after Lois was fired for teaching real sex education.|5x6
+- His method was to frighten the students with nonsense.|5x6
+- Meg believed every word he said and thought he was as great a visionary as Picasso.|5x6
+- Peter was so convinced that he locked himself in a chastity belt.|5x6
+- His lessons backfired, and the students only came away confused.|5x6
+- Lois pushed him aside at his own assembly and gave everybody honest advice.|5x6
+# victor-playmate|Victor|Victor|The other boy in Olivia's life||5x7
+> Stewie had one good day in the park with Olivia. Then this boy said hello.
+- He is a friend of Olivia's, and he ran into her while she was out with Stewie.|5x7
+- Stewie was jealous of him from the first minute.|5x7
+- He brags about an acting job as a dead baby on CSI: Miami.|5x7
+- He is modeled on Alan Alda's smug character in the film Crimes and Misdemeanors.|5x7
+- Stewie came home to make up with Olivia and found her playing with him.|5x7
+- That was the end of the pretend marriage. Stewie burned down the cardboard playhouse.|5x7
+# alyssa|Alyssa|Alyssa|The Young Republican Chris liked|Chad Morgan|4x25
+> Chris had no strong views on politics until he saw her.
+- She is the reason that Chris joined the Young Republicans.|4x25
+- She promised Chris a reward if he got rid of Brian's petition.|4x25
+- Chris set fire to every signature that Brian had collected in order to please her.|4x25
+- Brian had to try something more desperate to save the wedding, and he took the mayor hostage.|4x25
+- Chris was more excited about a date with her than he had been about mushrooms.|4x25
+# wework-lunatic|The WeWork Lunatic|The WeWork Lunatic|Office guru with great hair||22x2
+> He came to tear down the walls. He left with the money.
+- He was hired to give the brewery an open floor plan.|22x2
+- His project sent Peter home for two months without pay.|22x2
+- That is why Peter took a job at Lois's favorite grocery store and got her banned from it.|22x2
+- He paid himself the whole budget as a holiday bonus, so nothing was ever built.|22x2
+- Preston Lloyd could not stay mad at him because he liked his hair too much.|22x2
+# kathy-ireland-cutout|The Kathy Ireland Cutout|The Kathy Ireland Cutout|Peter's cardboard girlfriend||8x2
+> She was quiet, she was flat, and Peter was sure that she was the one.
+- She is a cardboard stand-up of a famous model, and Peter treated her as a real girlfriend.|8x2
+- Peter sang a Billy Ocean ballad the first time he saw her.|8x2
+- He found her in Chris's room and decided that she had been cheating on him.|8x2
+- He tore her up and buried the pieces in the yard.|8x2
+- Lois put the romance near the top of the dumbest things that Peter has ever done.|8x2
+- She turned up again among the junk in Peter's storage unit, nine seasons after her burial.|17x18
+# sydney-and-odette|Sydney and Odette|Sydney and Odette|Models who like them tall|Sydney Sweeney; Alana Haim|24x11
+> They only date tall men. Nobody told them to look down and check for stilts.
+- They took Stewie and Brian out clubbing while the two of them were walking around on stilts.|24x11
+- Sydney only had eyes for Stewie, who had started the whole thing.|24x11
+- They set an athletic test on the beach before the romance could go any further.|24x11
+- The test ended with Stewie in the water, nearly drowning, and Brian kicking off his own stilts to save him.|24x11
+- They moved on to another baby and dog, who had fake muscles.|24x11
+- Brian was with them partly out of envy. He had hated being the short one.|24x11
+# rachel-goldman|Rachel|Rachel Goldman|Mort's second wife|Courtenay Taylor|19x14
+> Mort had been alone for ten years. She said yes, and he got a deal on the hall.
+- She married Mort in New Orleans.|19x14
+- Mort got the place cheap because somebody had canceled a bar mitzvah.|19x14
+- Her wedding vows included a joke about terrible wine.|19x14
+- She is his first wife since Muriel, who was murdered at a dinner party ten seasons earlier.|9x1,19x14
+- Her new in-laws were at the wedding. They had last been seen in the episode in which Horace died.|11x19,19x14
+- Peter and the guys sang the Muppet Show theme on the way to her wedding.|19x14
+# desmond-voyage|Desmond Voyage|Desmond Voyage|Stewie on vacation|Seth MacFarlane|23x13
+> Some people pack a swimsuit. Stewie packs a whole new personality.
+- Stewie made him up to play whenever he travels.|23x13
+- He avoids gluten for no reason except the fuss that it makes.|23x13
+- He made friends with Bruce, Jeffrey, and a man named Dennis.|23x13
+- He complained to Brian about everything on the trip.|23x13
+- He heard that there would be a sacrifice on a volcano and was sure that it would be him. It was a group selfie.|23x13
 `;
