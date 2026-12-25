@@ -98,8 +98,8 @@ export const makeTags = (ctx, group) => {
     document.fonts?.load(`40px ${FONT}`).then(() => { draw(cv, text); tex.needsUpdate = true; }).catch(() => {}); };
   // far away the tag grows a little so it stays readable; inside 34 m it fades, inside 16 m it is gone
   // names never cover each other or the board of a mission: of two in the same part of the picture, the nearer one stays
-  const taken = [], order = [], V = new THREE.Vector3(), byD = (a, b) => a.d - b.d;
-  const claim = (pos, y, w, h, cam, force) => { V.copy(pos); V.y += y; V.applyMatrix4(cam.matrixWorldInverse); const z = -V.z; if (z < 1) return true; const x = V.x / z, b = V.y / z, hw = w / 2 / z, hh = h / z;
+  const taken = [], order = [], byD = (a, b) => a.d - b.d;
+  let V = null; const claim = (pos, y, w, h, cam, force) => { V ||= new THREE.Vector3(); V.copy(pos); V.y += y; V.applyMatrix4(cam.matrixWorldInverse); const z = -V.z; if (z < 1) return true; const x = V.x / z, b = V.y / z, hw = w / 2 / z, hh = h / z;
     if (!force) for (const r of taken) if (Math.abs(x - r[0]) < (hw + r[2]) * .94 && b < r[1] + r[3] && r[1] < b + hh) return false; taken.push([x, b, hw, hh]); return true; };
   const update = s => { const cam = ctx.car?.camera; order.length = taken.length = 0;
     for (const t of tags) { t.d = Math.hypot(t.x - s.x, t.z - s.z); const a = Math.max(0, Math.min(1, (t.d - 16) / 18)), k = 1 + Math.max(0, Math.min(1.5, (t.d - 40) / 40));
