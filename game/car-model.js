@@ -1,6 +1,7 @@
 // Car shapes, built from code (no model files). One builder makes every car in car-fleet.js from its recipe.
 // Local space: +z is the front, y is up from the road, the car's right side is -x.
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { ODD, EXTRAS } from './car-odd.js';
 
 // The starter hatchback's numbers; other cars override some of them.
 const BASE = {
@@ -25,6 +26,7 @@ export const buildCarModel = (ctx, spec, design = {}) => {
     stripe: D.stripe ? shared('paint', D.stripe, std(D.stripe, 0.4, 0.1)) : null,
     dark: shared('plastic', D.dark, std(D.dark, 0.8)), trim: shared('plastic', D.trim, std(D.trim, 0.6)), seat: shared('plastic', D.seat, std(D.seat, 0.8)),
     chrome: shared('chrome', undefined, std('#eef2f5', 0.15, 1)),
+    bits: mine(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.6, metalness: 0.05 })),      // small things in many colors
   };
   // glass: tinted, with a painted sky reflection, so the inside is only hinted at
   { const cv = document.createElement('canvas'); cv.width = 256; cv.height = 256; const g = cv.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 256);
@@ -98,8 +100,7 @@ export const buildCarModel = (ctx, spec, design = {}) => {
   bodyZs.push(floorA, floorB, bed[0], bed[1]);
   // slots: 0 paint, 1 dark (underside, wheel wells, cabin floor, pickup bed), 2 stripe
   const bodyPick = (q, z) => q < 4 ? 1 : q >= 15 && ((z > floorA && z < floorB) || (z > bed[0] && z < bed[1])) ? 1 : q >= 17 && M.stripe ? 2 : 0;
-  const body = new THREE.Group(), shell = loft(stations(-LEN, LEN, 2, bodyZs), bodyRing, bodyPick, [M.paint, M.dark, M.stripe]);
-  body.add(shell);
+  const body = new THREE.Group(); if (!D.odd) body.add(loft(stations(-LEN, LEN, 2, bodyZs), bodyRing, bodyPick, [M.paint, M.dark, M.stripe]));
 
   // ---- cabin: glass all round, painted roof and pillars ----
   let roofY = topY(0), cabin = null, glassTop = null, wipeZ = 0, cabRingAt = null, glassV = null;
@@ -159,7 +160,7 @@ export const buildCarModel = (ctx, spec, design = {}) => {
   const bumperY = MID - 0.09;
 
   // bumpers: fat tubes that wrap each end
-  for (const dir of TG ? [1] : [1, -1]) {
+  for (const dir of D.odd ? [] : TG ? [1] : [1, -1]) {
     const from = D.arches ? clamp((axle + ARCH + 0.06) / LEN, 0.6, 0.93) : 0.8, pts = [], ts = [from, from + (0.993 - from) * 0.33, from + (0.993 - from) * 0.66, from + (0.993 - from) * 0.9, 0.993];
     for (const t of ts) pts.push(new THREE.Vector3(halfWide(t * LEN) + 0.035, bumperY, dir * t * LEN));
     pts.push(new THREE.Vector3(0, bumperY, dir * (LEN + 0.035)));
@@ -171,7 +172,7 @@ export const buildCarModel = (ctx, spec, design = {}) => {
   if (D.arches) mirror(s => { for (const c of [axle, -axle]) add('trim', new THREE.TorusGeometry(ARCH + 0.012, 0.05, 8, 22, Math.PI), s * (halfWide(c) - 0.035), R, c, 0, Math.PI / 2, 0, 1, 1, 0.75); });
   // lamps and face
   const lx = WIDE * 0.58, ly = MID + 0.135, lr = D.lamp, ty = Math.min(MID + 0.21, D.belt - 0.14), tx = WIDE * 0.66;
-  mirror(s => {
+  if (!D.odd) mirror(s => {
     const hz = skin(lx, ly, 1) - lr * 0.72;
     if (D.lampBox) { const bz = skin(lx, ly, 1); add('head', rbox(0.3, 0.16, 0.1, 0.03), s * lx, ly, bz - 0.02); add('chrome', rbox(0.34, 0.2, 0.08, 0.03), s * lx, ly, bz - 0.04); add('amber', rbox(0.1, 0.16, 0.09, 0.03), s * (lx + 0.21), ly, bz - 0.05); }
     else { add('head', new THREE.SphereGeometry(lr, 18, 12), s * lx, ly, hz, 0, 0, 0, 1, 1, 0.62); add('chrome', new THREE.TorusGeometry(lr + 0.002, 0.022, 8, 24), s * lx, ly, hz + 0.015); }
@@ -179,10 +180,10 @@ export const buildCarModel = (ctx, spec, design = {}) => {
     if (!TG) add('back', rbox(0.12, 0.1, 0.12, 0.04), s * tx * 0.58, ty - 0.02, skin(tx * 0.58, ty - 0.02, -1) + 0.06, 0, s * -0.12, 0);
     add('amber', new THREE.SphereGeometry(0.05, 10, 8), s * (halfWide(LEN * 0.82) - 0.02), MID + 0.07, LEN * 0.82, 0, 0, 0, 1, 1, 0.7);
   });
-  const gy = MID + 0.11, gz = skin(0.2, gy, 1);
+  if (!D.odd) { const gy = MID + 0.11, gz = skin(0.2, gy, 1);
   add('dark', rbox(WIDE * 0.72, 0.1, 0.1, 0.045), 0, gy, gz - 0.02);
   add('chrome', rbox(WIDE * 0.58, 0.018, 0.02, 0.008), 0, gy, gz + 0.032);
-  add('chrome', cyl(0.035, 0.22, 12), -WIDE * 0.49, LOW + 0.05, -LEN + 0.115, Math.PI / 2);
+  add('chrome', cyl(0.035, 0.22, 12), -WIDE * 0.49, LOW + 0.05, -LEN + 0.115, Math.PI / 2); }
 
   if (C) {
     const mz = C.z1 - 0.38, my = topY(mz) + 0.105, mxw = halfWide(mz);
@@ -279,9 +280,19 @@ export const buildCarModel = (ctx, spec, design = {}) => {
     add('head', new THREE.CylinderGeometry(0.13, 0.24, 0.3, 16, 1, true), -0.84, y + 1.38, -0.72);
     mirror(s => { add('trim', cyl(0.03, 0.5, 8), s * 0.66, R + 0.02, axle, 0, 0, Math.PI / 2); add('trim', cyl(0.03, 0.5, 8), s * 0.66, R + 0.02, -axle, 0, 0, Math.PI / 2); });
   }
-  if (bins.roof && !C) { bins.cushion = bins.roof; delete bins.roof; M.cushion = shared('plastic', '#e9dcb8', std('#e9dcb8', 0.8)); }
+  // the vehicles that are not cars, and the bigger extras, are built in car-odd.js
+  if (D.odd || D.extra) {
+    const bits = (color, g, x, y, z, rx, ry, rz, sx, sy, sz, on = '') => { g = add(on + 'bits', g, x, y, z, rx, ry, rz, sx, sy, sz); const c = new THREE.Color(color), n = g.attributes.position.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) a.set([c.r, c.g, c.b], i * 3); g.setAttribute('color', new THREE.BufferAttribute(a, 3)); return g; };
+    const rod = (key, a, b, r) => { const A = new THREE.Vector3(...a), d = new THREE.Vector3(...b).sub(A), g = cyl(r, d.length(), 8); g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize())); A.addScaledVector(d, 0.5); return add(key, g, A.x, A.y, A.z); };
+    const kit = { THREE, add, bits, rod, rbox, cyl, mirror, side: halfWide, top: topY };
+    if (D.odd) ODD[D.odd](kit);
+    if (D.extra) EXTRAS[D.extra](kit, { roofY, belt: D.belt, len: LEN, wall: (z, up) => { const xb = halfWide(z) - C.inset; return xb * (1 - C.lean * Math.min(1, up / C.roof) * Math.min(1, C.roof / 0.5)) + 0.018; } });
+  }
+  if (bins.roof && D.couch) { bins.cushion = bins.roof; delete bins.roof; M.cushion = shared('plastic', '#e9dcb8', std('#e9dcb8', 0.8)); }
 
-  for (const key of Object.keys(bins)) { const g = mine(mergeGeometries(bins[key])); bins[key].forEach(b => b.dispose()); const mesh = new THREE.Mesh(g, M[key]); mesh.name = key; if (key === 'head' && D.couch) mesh.material = mine(M.head.clone()), mesh.material.side = THREE.DoubleSide; body.add(mesh); }
+  // '@' parts turn with the front wheel, '#' parts spin
+  const holder = spot => { const g = new THREE.Group(); if (spot) { g.position.set(...spot); body.add(g); } return g; }, turner = D.turner ? holder(D.turner) : null, spinner = D.spinner ? holder(D.spinner) : null;
+  for (const bin of Object.keys(bins)) { const on = bin[0] === '@' ? turner : bin[0] === '#' ? spinner : null, key = on ? bin.slice(1) : bin, g = mine(mergeGeometries(bins[bin])); bins[bin].forEach(b => b.dispose()); if (on === turner && on) g.translate(-D.turner[0], -D.turner[1], -D.turner[2]); else if (on) g.translate(0, -D.spinner[1], 0); const mesh = new THREE.Mesh(g, M[key]); mesh.name = key; if (key === 'head' && D.couch) mesh.material = mine(M.head.clone()), mesh.material.side = THREE.DoubleSide; (on || body).add(mesh); }
 
   // license plates
   const cv = document.createElement('canvas'); cv.width = 256; cv.height = 128;
@@ -291,26 +302,31 @@ export const buildCarModel = (ctx, spec, design = {}) => {
   const plateTex = mine(new THREE.CanvasTexture(cv)); plateTex.colorSpace = THREE.SRGBColorSpace; plateTex.anisotropy = 4;
   const plateMat = mine(new THREE.MeshStandardMaterial({ map: plateTex, roughness: 0.6 }));
   const pf = new THREE.PlaneGeometry(0.4, 0.2).toNonIndexed(), pr = new THREE.PlaneGeometry(0.4, 0.2).toNonIndexed();
-  pf.translate(0, bumperY, LEN + 0.128); pr.rotateY(Math.PI); pr.translate(0, TG ? gateY : bumperY, TG ? -LEN - 0.02 : -LEN - 0.128);
-  body.add(new THREE.Mesh(mine(mergeGeometries([pf, pr])), plateMat)); pf.dispose(); pr.dispose();
+  const [front, rear] = D.plates || [[0, bumperY, LEN + 0.128], [0, TG ? gateY : bumperY, TG ? -LEN - 0.02 : -LEN - 0.128]];       // [x, y, z], and no front plate on the smallest ones
+  if (front) pf.translate(...front); pr.rotateY(Math.PI); pr.translate(...rear);
+  body.add(new THREE.Mesh(mine(mergeGeometries(front ? [pf, pr] : [pr])), plateMat)); pf.dispose(); pr.dispose();
 
   // ---- wheels: one mesh each, colored per vertex ----
   const tint = (g, color) => { const src = g; g = g.index ? g.toNonIndexed() : g; if (g !== src) src.dispose(); const c = new THREE.Color(color), n = g.attributes.position.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) { a[i * 3] = c.r; a[i * 3 + 1] = c.g; a[i * 3 + 2] = c.b; } g.setAttribute('color', new THREE.BufferAttribute(a, 3)); return g; };
-  const W = D.couch ? 0.3 : Math.min(0.3, 0.25 * R / 0.33 + 0.02 * (R > 0.34)), ri = R * 0.6, prof = [];
+  const W = D.tire || D.couch ? D.tire || 0.3 : Math.min(0.3, 0.25 * R / 0.33 + 0.02 * (R > 0.34)), ri = R * 0.6, prof = [];
   for (const [r, x] of [[ri - 0.01, -W / 2], [R - 0.06, -W / 2], [R - 0.02, -W / 2 + 0.015], [R, -W / 2 + 0.05], [R, W / 2 - 0.05], [R - 0.02, W / 2 - 0.015], [R - 0.06, W / 2], [ri - 0.01, W / 2]]) prof.push(new THREE.Vector2(r, x));
   const parts = [tint(new THREE.LatheGeometry(prof, 28), '#24252b'), tint(new THREE.CylinderGeometry(ri, ri, W - 0.03, 24), D.hub)];
   for (let k = 0; k < 5; k++) { const a = k / 5 * Math.PI * 2, h = new THREE.CylinderGeometry(ri * 0.215, ri * 0.215, W + 0.004, 10); h.translate(Math.cos(a) * ri * 0.625, 0, Math.sin(a) * ri * 0.625); parts.push(tint(h, '#2a2d33')); }
   for (const side of [1, -1]) { const cap = new THREE.SphereGeometry(ri * 0.3, 12, 8); cap.scale(1, 0.5, 1); cap.translate(0, side * (W / 2 - 0.005), 0); parts.push(tint(cap, '#dfe5ea')); }
+  if (D.whitewall) for (const side of [1, -1]) parts.push(tint(new THREE.RingGeometry(ri + 0.012, R - 0.062, 28).rotateX(side * -Math.PI / 2).translate(0, side * (W / 2 + 0.003), 0), '#f3f1ea'));
   for (const g of parts) for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'uv', 'color'].includes(k)) g.deleteAttribute(k);
   const wheelGeo = mine(mergeGeometries(parts)); parts.forEach(g => g.dispose()); wheelGeo.rotateZ(Math.PI / 2);     // made upright; laid on the axle (x)
   const wheelMat = mine(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.7, metalness: 0.05 }));
   const group = new THREE.Group(), wheels = [];
   group.add(body);
   // order matches the physics corners: front left, front right, rear left, rear right (right = -x)
-  for (const [side, z] of [[1, axle], [-1, axle], [1, -axle], [-1, -axle]]) {
-    const pivot = new THREE.Group(), spin = new THREE.Mesh(wheelGeo, wheelMat);
-    pivot.position.set(side * halfTrack, R, z); pivot.add(spin); group.add(pivot); wheels.push({ pivot, spin, side, z });
-  }
+  // D.wheels puts them somewhere else: [x, z, radius] for each corner, or null for a corner without one
+  [[1, axle], [-1, axle], [1, -axle], [-1, -axle]].forEach(([side, z], i) => {
+    const pivot = new THREE.Group(), spin = new THREE.Mesh(wheelGeo, wheelMat), own = D.wheels ? D.wheels[i] : [side * halfTrack, z, R], r = own ? own[2] || R : R;
+    if (own) pivot.position.set(own[0], r, own[1]); else pivot.visible = false;
+    if (r !== R) spin.scale.set(1, r / R, r / R);
+    pivot.add(spin); group.add(pivot); wheels.push({ pivot, spin, side, z, r, own: D.wheels ? own : null, turns: i < 2 && !D.fixed });
+  });
   group.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
 
   let brakeOn = null, backOn = null;
@@ -321,5 +337,5 @@ export const buildCarModel = (ctx, spec, design = {}) => {
   lights(false, false);
   // Free everything this car made. Materials borrowed from look.mat are shared and stay.
   const dispose = () => { if (group.parent) group.parent.remove(group); for (const o of trash) o.dispose(); trash.length = 0; };
-  return { group, body, wheels, lights, roofY, length: LEN * 2, height: C ? roofY : D.belt + 1.0, cam: D.cam, dispose };
+  return { group, body, wheels, turner, spinner, lights, roofY, length: LEN * 2, height: D.tall || (C ? roofY : D.belt + 1.0), cam: D.cam, dispose };
 };
