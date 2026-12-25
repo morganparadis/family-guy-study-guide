@@ -17,17 +17,17 @@
 <link rel="icon" href="favicon-192.png?v=7e857ce50f" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=09bb73f740">
 <meta name="theme-color" content="#d2161e">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="home.css">
-<link rel="stylesheet" href="story.css">
-<link rel="stylesheet" href="people-map.css">
-<link rel="stylesheet" href="town-map.css">
-<link rel="stylesheet" href="eggs.css">
-<link rel="stylesheet" href="playground.css">
-<link rel="stylesheet" href="puzzles.css">
-<link rel="stylesheet" href="course.css">
-<link rel="stylesheet" href="corrections.css">
-<link rel="stylesheet" href="phone.css">
+<link rel="stylesheet" href="style.css?v=2ec8cc2e34">
+<link rel="stylesheet" href="home.css?v=07a56a9554">
+<link rel="stylesheet" href="story.css?v=d568b9880c">
+<link rel="stylesheet" href="people-map.css?v=9f5283122a">
+<link rel="stylesheet" href="town-map.css?v=eedf168cb0">
+<link rel="stylesheet" href="eggs.css?v=3c33e11fd1">
+<link rel="stylesheet" href="playground.css?v=8a283a3a93">
+<link rel="stylesheet" href="puzzles.css?v=6e476beaca">
+<link rel="stylesheet" href="course.css?v=a7dd1d697d">
+<link rel="stylesheet" href="corrections.css?v=f005c83ad4">
+<link rel="stylesheet" href="phone.css?v=90d3ff9924">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
@@ -137,57 +137,57 @@
   <p>Cutaways, lore, and character notes are adapted and reworded from the fan-written <a href="https://familyguy.fandom.com/wiki/Cutaway_gags">Family Guy Wiki</a>, and episode data and notes from Wikipedia and <a href="https://en.wikiquote.org/wiki/Family_Guy">Wikiquote</a>, as of December 2026. All are shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA</a>, and so is that text here. Some details come from episode reviews and recaps. The entries have not been checked against the episodes themselves.</p>
 </footer>
 <!-- big files the front page can open without. fgLate() loads them: right away for a link to an inner page, and a moment later on the front page (see need() in app.js) -->
-<script type="text/plain" data-late src="data/facts.js"></script>
-<script type="text/plain" data-late src="data/hard.js"></script>
-<script type="text/plain" data-late src="data/quiz-episodes.js"></script>
-<script type="text/plain" data-late src="data/quiz-cutaways.js"></script>
-<script type="text/plain" data-late src="data/quiz-people.js"></script>
-<script type="text/plain" data-late src="data/quiz-lore.js"></script>
-<script type="text/plain" data-late src="data/notes.js"></script>
+<script type="text/plain" data-late src="data/facts.js?v=512d7c6743"></script>
+<script type="text/plain" data-late src="data/hard.js?v=92157fea06"></script>
+<script type="text/plain" data-late src="data/quiz-episodes.js?v=2913f5ee20"></script>
+<script type="text/plain" data-late src="data/quiz-cutaways.js?v=b4db4bcfef"></script>
+<script type="text/plain" data-late src="data/quiz-people.js?v=36f9977a5c"></script>
+<script type="text/plain" data-late src="data/quiz-lore.js?v=3b7b87942d"></script>
+<script type="text/plain" data-late src="data/notes.js?v=c873a0d403"></script>
 <script>fgLate = () => Promise.all([...document.querySelectorAll('[data-late]')].map(t => t.got ||= new Promise((ok, no) => { const s = document.createElement('script'); s.src = t.src; s.async = false; s.onload = ok; s.onerror = () => { t.got = null; no(new Error('not loaded')); }; document.head.append(s); }))); if (document.getElementById('v-explore').hidden) fgLate().catch(() => {});</script>
-<script src="data/episodes.js"></script>
-<script src="data/references.js"></script>
-<script src="data/cast.js"></script>
-<script src="data/gags.js"></script>
-<script src="data/stills.js"></script>
-<script src="data/videos.js"></script>
-<script src="data/frames.js"></script>
-<script src="data/clips.js"></script>
-<script src="data/summaries.js"></script>
-<script src="data/characters.js"></script>
-<script src="data/lore.js"></script>
-<script src="data/cutaways.js"></script>
-<script src="art.js"></script>
-<script src="data/ties.js"></script>
-<script src="data/places.js"></script>
-<script src="data/spots.js"></script>
-<script src="city.js"></script>
-<script src="town.js"></script>
-<script src="town-map.js"></script>
-<script src="people-map.js"></script>
-<script src="why.js"></script>
-<script src="data/refpics.js"></script>
-<script src="data/canon.js"></script>
-<script src="canon.js"></script>
-<script src="data/arcs.js"></script>
-<script src="story.js"></script>
-<script src="pics.js"></script>
-<script src="data/fakes.js"></script>
-<script src="eggs.js"></script>
-<script src="scores.js"></script>
-<script src="fake.js"></script>
-<script src="data/refkinds.js"></script>
-<script src="catalog.js"></script>
-<script src="account.js"></script>
-<script src="clam.js"></script>
-<script src="data/guides.js"></script>
-<script src="data/puzzles.js"></script>
-<script src="puzzles.js"></script>
-<script src="course.js"></script>
-<script src="playground.js"></script>
-<script src="search.js"></script>
-<script src="app.js"></script>
-<script src="corrections.js"></script>
-<script src="analytics.js"></script>
+<script src="data/episodes.js?v=5e264b7b4a"></script>
+<script src="data/references.js?v=e5682ac71e"></script>
+<script src="data/cast.js?v=1a51d46dc7"></script>
+<script src="data/gags.js?v=31fa954d8e"></script>
+<script src="data/stills.js?v=9f60c15a40"></script>
+<script src="data/videos.js?v=fbc74cd34b"></script>
+<script src="data/frames.js?v=b59d4ce3b4"></script>
+<script src="data/clips.js?v=7532428a9f"></script>
+<script src="data/summaries.js?v=cc285bde29"></script>
+<script src="data/characters.js?v=5b5546d297"></script>
+<script src="data/lore.js?v=8b7e4be14d"></script>
+<script src="data/cutaways.js?v=574c00534d"></script>
+<script src="art.js?v=7c12cb714d"></script>
+<script src="data/ties.js?v=c1ffef4e47"></script>
+<script src="data/places.js?v=199b993ebb"></script>
+<script src="data/spots.js?v=d86a0d5d40"></script>
+<script src="city.js?v=e93c3dc3f2"></script>
+<script src="town.js?v=4c9ee371b0"></script>
+<script src="town-map.js?v=f3463fdedf"></script>
+<script src="people-map.js?v=3c9c644770"></script>
+<script src="why.js?v=3bdb988325"></script>
+<script src="data/refpics.js?v=9c3f75cc67"></script>
+<script src="data/canon.js?v=e5d2e6a977"></script>
+<script src="canon.js?v=58e60ad6c6"></script>
+<script src="data/arcs.js?v=237b87e979"></script>
+<script src="story.js?v=15a6bb6fb3"></script>
+<script src="pics.js?v=6ce72803f3"></script>
+<script src="data/fakes.js?v=13329f1d95"></script>
+<script src="eggs.js?v=98f87df37c"></script>
+<script src="scores.js?v=2e534f5745"></script>
+<script src="fake.js?v=7f4718e7a9"></script>
+<script src="data/refkinds.js?v=f346a730f5"></script>
+<script src="catalog.js?v=65ea70cc41"></script>
+<script src="account.js?v=8fcfaaa28e"></script>
+<script src="clam.js?v=4851eccef5"></script>
+<script src="data/guides.js?v=73b2b820fd"></script>
+<script src="data/puzzles.js?v=83853c00ce"></script>
+<script src="puzzles.js?v=2981df59f3"></script>
+<script src="course.js?v=ecfde1f7b8"></script>
+<script src="playground.js?v=450dd5dd71"></script>
+<script src="search.js?v=8130fed75a"></script>
+<script src="app.js?v=d912db679b"></script>
+<script src="corrections.js?v=59ebacc097"></script>
+<script src="analytics.js?v=5971e1540c"></script>
 </body>
 </html>

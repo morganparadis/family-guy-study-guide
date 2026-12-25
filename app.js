@@ -333,7 +333,7 @@ const rows = {
   lore: (x, used) => { const p = pics.lore(x, used); return `<li>${pictured(x.eps[0] ? code(x.eps[0]) : 'Lore', x.eps[0] ? epHref(x.eps[0]) : '#lore', p)}<div><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p><p class="meta">${esc(x.cat)}${credit(p)}</p></div></li>`; },
   canon: (x, used) => { const e = x.first ? x.first.ep : x.eps[0], to = x.first ? 'conflicts' : x.sec.id, p = x.first ? pics.moment(e, used) || pics.any(x.title) : pics.lore({ ...x, text: '' }, used); return `<li>${pictured(code(e), '#canon/' + to, p)}<div><h3><a href="#canon/${to}">${esc(x.title)}</a></h3><p>${esc(x.first ? `First: ${x.first.text} Later: ${x.later.text}` : x.text)}</p><p class="meta">${x.first ? 'Canon conflict' : 'Canon'}</p></div></li>`; },
   gag: g => { const own = g.at.map(x => shotFor(x.ep, g.name)).find(Boolean), s = pics.whoIn(g.name) || pics.whoIn(g.about); return `<li>${pictured('Gag', '#gags/' + g.i, own ? pics.clip(own) : s ? pics.who(s, g.name) : pics.ref(g.name) || pics.scene(g.at[0].ep))}<div><h3><a href="#gags/${g.i}">${esc(g.name)}</a></h3><p>${esc(g.about)}</p><p class="meta">In ${plural(g.at.length, 'episode')}</p></div></li>`; },
-  who: p => `<li>${pictured('Who', '#who/' + p.slug, pics.who(p.slug) || pics.scene(p.first || p.facts.flatMap(f => f.eps)[0]))}<div><h3><a href="#who/${p.slug}">${esc(p.name)}</a></h3><p>${esc(p.role)}</p></div></li>`,
+  who: p => `<li>${pictured('Who', '#who/' + p.slug, pics.who(p.slug) || [p.first, ...p.facts.flatMap(f => f.eps)].reduce((a, e) => a || (e && pics.scene(e)), null) || pics.any(p.name))}<div><h3><a href="#who/${p.slug}">${esc(p.name)}</a></h3><p>${esc(p.role)}</p></div></li>`,
   ep: e => { const s = pics.whoIn(e.about); return `<li>${pictured(code(e), epHref(e), pics.scene(e) || (s && pics.who(s, e.title)) || pics.any(e.title))}<div><h3><a href="${epHref(e)}">${esc(e.title)}</a></h3><p>${esc(e.about)}</p></div></li>`; }
 };
 
@@ -697,7 +697,7 @@ const need = () => coming ||= (async () => {
   for (let t = performance.now(), l = PLAY.learn(); !l.next().done;) if (performance.now() - t > 30) { await breathe(); t = performance.now(); }
   full = true;
 })();
-const warm = () => finder.warm();
+const warm = () => finder.warm(), soon = f => window.requestIdleCallback ? requestIdleCallback(f) : setTimeout(f, 30);
 const route = () => {
   let rest, sub; [view, rest, sub] = location.hash.slice(1).split('/'); if (!Object.hasOwn(views, view)) view = 'explore'; const at = location.hash;
   for (const v in views) $('v-' + v).hidden = v !== view;

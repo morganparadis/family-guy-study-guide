@@ -21,9 +21,10 @@ export const loadSite = (root = new URL('../', import.meta.url)) => {
   const files = [...read('index.html').matchAll(/<script\b[^>]*\bsrc="([\w./-]+\.js)/g)].map(m => m[1]).filter(f => !/account|analytics|corrections/.test(f));
   for (const f of files) {
     let code = read(f);
-    if (f === 'app.js') code = code.replace(/\}\s*$/, ';globalThis.SITE_TEST = { lookup, docs: () => typeof finder === "undefined" ? docs : finder.docs(), rows, eps, cuts, allRefs, lore, people, gags, facts, norm, answer: typeof findAnswer === "function" ? findAnswer : null, answerCard: typeof answerCard === "function" ? answerCard : null };\n}');
+    if (f === 'app.js') code = code.replace(/\}\s*$/, ';globalThis.SITE_TEST = { grow: () => { for (const x of readFacts()) facts.push(x); markSeasons(); addNotes(); }, lookup, docs: () => typeof finder === "undefined" ? docs : finder.docs(), rows, eps, cuts, allRefs, lore, people, gags, facts, norm, answer: typeof findAnswer === "function" ? findAnswer : null, answerCard: typeof answerCard === "function" ? answerCard : null };\n}');
     vm.runInContext(code, box, { filename: f });
   }
   if (!box.SITE_TEST) throw new Error('app.js did not hand over its search');
+  box.SITE_TEST.grow?.(); // the questions and notes, which a browser gets a moment later
   return box.SITE_TEST;
 };
