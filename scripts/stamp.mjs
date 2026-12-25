@@ -22,7 +22,7 @@ const gameNext = gameText
     const kept = Object.entries(JSON.parse(json).imports).filter(([k]) => !k.startsWith('./'));
     return a + JSON.stringify({ imports: Object.fromEntries([...kept, ...files.filter(f => f.endsWith('.js')).map(f => ['./' + f, `./${f}?v=${version}`])]) }) + z;
   })
-  .replace(/<!--preload-->[\s\S]*?<!--\/preload-->/, () => '<!--preload-->' + [...Object.values(JSON.parse(gameText.match(/<script type="importmap">([\s\S]*?)<\/script>/)[1]).imports).filter(u => /^https.*\.js$/.test(u)), 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/utils/BufferGeometryUtils.js', ...files.filter(f => f.endsWith('.js') && !f.startsWith('holiday-')).map(f => `./${f}?v=${version}`)].map(u => `<link rel="modulepreload" href="${u}">`).join('') + '<!--/preload-->') // so the files arrive together, not one after another. The holiday-*.js files are only fetched on a holiday
+  .replace(/<!--preload-->[\s\S]*?<!--\/preload-->/, () => '<!--preload-->' + [...Object.values(JSON.parse(gameText.match(/<script type="importmap">([\s\S]*?)<\/script>/)[1]).imports).filter(u => /^https.*\.js$/.test(u)), 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/utils/BufferGeometryUtils.js', ...files.filter(f => f.endsWith('.js') && !/^(holiday-|friends-race)/.test(f)).map(f => `./${f}?v=${version}`)].map(u => `<link rel="modulepreload" href="${u}">`).join('') + '<!--/preload-->') // so the files arrive together, not one after another. The holiday-*.js files are only fetched on a holiday, and friends-race*.js in a drive with friends
   .replace(/src="(\.\.\/[\w./-]+\.js)(?:\?v=\w+)?"/g, (_, f) => `src="${f}?v=${tag(f.slice(3))}"`)
   .replace(/src="main\.js(?:\?v=\w+)?"/, `src="main.js?v=${version}"`);
 if (process.argv.includes('--check')) {

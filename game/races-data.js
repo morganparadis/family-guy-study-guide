@@ -11,7 +11,7 @@ export const COURSES = [
   { id: 'pier', title: 'Harbor pier dash', level: 'Hard', brief: 'Out of downtown, down the shore road, and onto the pier. Mind the end of it.', roads: [67, 73, 1, 5, 17], start: [770, -409], pier: true, pace: 26, corner: 11, rivals: 4, ask: [.3, .62], pay: 110 },
 ];
 export const MEDALS = ['No medal yet', 'Bronze', 'Silver', 'Gold'];
-export const ORDINAL = ['', '1st', '2nd', '3rd', '4th', '5th'];
+export const ORDINAL = ['', '1st', '2nd', '3rd', '4th', '5th', '6th'];
 
 // The other drivers: a body style from traffic-models.js and a paint of their own.
 //   skill: share of the course's pace, cut: how much of a bend they cut, temper: how hard they answer when they are passed (0 to 1)
