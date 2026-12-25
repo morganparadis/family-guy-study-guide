@@ -74,13 +74,13 @@ export const CARS = [
   {
     id: 'trike', name: 'Missing Trike', ep: '3x8', from: 'The Kiss Seen Around the World', about: 'Stewie locked a suspect in the basement over his missing tricycle, and it had only been left on the street. This one is grown-up size and turns before you finish the thought.',
     stats: { speed: 4, grip: 7, weight: 1, toughness: 1 },
-    spec: { wheelbase: 1.3, track: 1.0, wheelR: 0.36, accel: 13, topSpeed: 34, grip: 17, brake: 20, steerMax: 0.7, yawResp: 14, slideGrip: 0.36, powerGrip: 0.62, roll: 1.2, spring: 1.15, tough: 0.84, bounce: 1.7, radius: 0.58, circles: [0.5, -0.4] },
+    spec: { wheelbase: 1.3, track: 1.0, wheelR: 0.36, accel: 13, topSpeed: 34, grip: 17, brake: 20, steerMax: 0.7, yawResp: 14, slideGrip: 0.36, powerGrip: 0.62, roll: 1.2, pitchK: 0.4, spring: 1.15, tough: 0.84, bounce: 1.7, radius: 0.58, circles: [0.5, -0.4] },
     design: { odd: 'trike', cab: null, arches: false, len: 1.0, wide: 0.6, belt: 0.6, tall: 1.3, cam: 0.8, paint: '#e0322a', roof: '#ffffff', trim: '#7d0f14', seat: '#23272d', hub: '#ffffff', tire: 0.17, wheels: [[0, 0.62, 0.44], null, [0.5, -0.62, 0.33], [-0.5, -0.62, 0.33]], turner: [0, 0, 0.62], plates: [null, [0, 0.42, -0.9]], plate: 'TRIKE' },
   },
   {
     id: 'redtoy', name: 'Spaghetti Engine', ep: '21x9', from: 'Carny Knowledge', about: 'Stewie answers a smoke alarm in his toy fire truck, finds it handled, and leaves for a spaghetti dinner. Small, sure-footed, and no help at all in a fire.',
     stats: { speed: 4, grip: 8, weight: 2, toughness: 2 },
-    spec: { wheelbase: 1.52, track: 1.16, wheelR: 0.29, accel: 12, topSpeed: 35, grip: 18.4, brake: 21, steerMax: 0.68, yawResp: 12, slideGrip: 0.42, powerGrip: 0.75, roll: 0.8, spring: 1.2, tough: 0.88, bounce: 1.6, radius: 0.66, circles: [0.64, -0.64] },
+    spec: { wheelbase: 1.52, track: 1.16, wheelR: 0.29, accel: 12, topSpeed: 35, grip: 18.4, brake: 21, steerMax: 0.68, yawResp: 12, slideGrip: 0.42, powerGrip: 0.75, roll: 0.8, pitchK: 0.55, spring: 1.2, tough: 0.88, bounce: 1.6, radius: 0.66, circles: [0.64, -0.64] },
     design: { odd: 'redtoy', cab: null, arches: false, len: 1.3, wide: 0.62, belt: 0.6, tall: 1.35, cam: 0.88, paint: '#d8201c', roof: '#ffffff', trim: '#7d0f14', seat: '#2b2e34', hub: '#ffd60a', tire: 0.24, plates: [[0, 0.42, 1.31], [0, 0.6, -1.25]], plate: 'WEEWOO' },
   },
   {
@@ -122,13 +122,13 @@ export const CARS = [
   {
     id: 'sidecar', name: 'Falcon Heist', ep: '11x14', from: 'Call Girl', about: 'Peter uses his falcon to steal a motorcycle and sidecar. The owner sues and wins everything he has, including the bird. Quick off the line and twitchy, with an empty perch.',
     stats: { speed: 8, grip: 4, weight: 2, toughness: 2 },
-    spec: { wheelbase: 1.5, track: 1.24, wheelR: 0.34, accel: 14.2, topSpeed: 47, grip: 15, brake: 20, steerMax: 0.6, yawResp: 12, slideGrip: 0.35, powerGrip: 0.6, roll: 0.6, spring: 1.1, tough: 0.87, bounce: 1.4, radius: 0.84, circles: [0.32, -0.3] },
+    spec: { wheelbase: 1.5, track: 1.24, wheelR: 0.34, accel: 14.2, topSpeed: 47, grip: 15, brake: 20, steerMax: 0.6, yawResp: 12, slideGrip: 0.35, powerGrip: 0.6, roll: 0.6, pitchK: 0.45, spring: 1.1, tough: 0.87, bounce: 1.4, radius: 0.84, circles: [0.32, -0.3] },
     design: { odd: 'sidecar', cab: null, arches: false, len: 1.15, wide: 0.86, belt: 0.6, tall: 1.35, cam: 0.88, paint: '#23416e', roof: '#23416e', trim: '#d9b24a', seat: '#6b3d22', hub: '#dfe5ea', tire: 0.15, wheels: [[0.44, 0.78], null, [0.44, -0.74], [-0.84, -0.34]], turner: [0.44, 0, 0.78], plates: [null, [0.44, 0.52, -1.13]], plate: 'FALCON' },
   },
   {
     id: 'copter', name: 'Petercopter', ep: '4x5', from: 'The Cleveland\u2013Loretta Quagmire', about: 'Peter leaves a scene in his homemade helicopter, and years later he says that it only worked once. The show disagrees. This one stays on the ground, mostly. Light, floaty, and held together with tape.',
     stats: { speed: 5, grip: 3, weight: 3, toughness: 1 },
-    spec: { wheelbase: 1.6, track: 1.24, wheelR: 0.27, accel: 11.8, topSpeed: 39, grip: 13.6, brake: 16, steerMax: 0.64, yawResp: 10, slideGrip: 0.34, powerGrip: 0.56, roll: 1.5, pitchK: 1.5, spring: 0.6, tough: 0.85, bounce: 1.6, radius: 0.74, circles: [0.92, 0.25, -0.45, -1.15] },
+    spec: { wheelbase: 1.6, track: 1.24, wheelR: 0.27, accel: 11.8, topSpeed: 39, grip: 13.6, brake: 16, steerMax: 0.64, yawResp: 10, slideGrip: 0.34, powerGrip: 0.56, roll: 1.5, pitchK: 0.8, spring: 0.6, tough: 0.85, bounce: 1.6, radius: 0.74, circles: [0.92, 0.25, -0.45, -1.15] },
     design: { odd: 'copter', cab: null, arches: false, len: 1.9, wide: 0.7, belt: 0.9, tall: 2.0, cam: 1.08, paint: '#f28c1e', roof: '#f28c1e', trim: '#8a4a08', seat: '#3f9c6b', hub: '#d9dde3', tire: 0.18, wheels: [[0.62, 0.85], [-0.62, 0.85], [0.62, -0.75], [-0.62, -0.75]], spinner: [0, 1.97, -0.02], plates: [[0, 0.44, 1.52], [0, 0.42, -0.99]], plate: 'FLEW 1X' },
   },
   {
