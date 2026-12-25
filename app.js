@@ -351,7 +351,7 @@ const rows = {
 let finder; const search = () => { if (!finder) { finder = makeSearch(() => ({ eps, cuts, allRefs, lore, people, gags, facts, cast, CANON, arcs: ARCS, spots: TOWN.all, names, byCode, stories: STORIES, lists: GUIDES_RAW, tops: topLists(kit), videos: VIDEOS, clips: CLIPS, songs: SONGS.songs, ontv: ONTV.all, guests: guestData(kit).all, games: WG_GAMES.map(g => ({ ...g, art: WG_ART[g.id] })), ties: TIES_RAW.trim().split('\n').map(l => { const [a, b, kind, how] = l.trim().split('|'); return { a, b, kind, how }; }) }), { norm, esc, day, extra: ALSO }); Object.assign(rows, finder.row({ pictured, showPic, pics, epHref, play, tube, songPic: x => songPic(x, x.ep.s + 'x' + x.ep.n, CLIPS, VIDEOS), songKinds: SONG_KINDS, onTvPic: (x, used) => onTvShot(x, pics, used), onTvKinds: ONTV_KINDS })); } return finder; };
 const lookup = q => search().lookup(q), findAnswer = (q, all) => search().answer(q, all), answerCard = a => search().card(a, { showPic, pics, credit, epHref });
 $('q').addEventListener('focus', () => need('search').then(() => search().warm(), () => {}));
-const TABS = { '': 'Everything', cut: 'Cutaways', ref: 'References', ep: 'Episodes', who: 'Characters', song: 'Songs', tv: 'On TV in Quahog', guest: 'Guest stars', game: 'Games', top: 'The Lists', arc: 'Storylines', spot: 'Places', lore: 'Deep lore', canon: 'Canon', gag: 'Running gags', clip: 'Clips and videos', cast: 'Voice cast', writer: 'Writers', list: 'Watch lists', tie: 'Connections' };
+const TABS = { '': 'Everything', cut: 'Cutaways', ref: 'References', ep: 'Episodes', who: 'Characters', song: 'Songs', tv: 'On TV in Quahog', guest: 'Guest stars', game: 'Games', top: 'The Lists', arc: 'Storylines', spot: 'Places', lore: 'Lore', canon: 'Canon', gag: 'Running gags', clip: 'Clips and videos', cast: 'Voice cast', writer: 'Writers', list: 'Watch lists', tie: 'Connections' };
 let query = '', tab = '', shown = 25;
 const pickSome = (a, n) => shuffle(a).slice(0, n);
 // each season's square shows a scene from it, and plays a clip (or flips through scenes) when pointed at
@@ -388,7 +388,7 @@ const drawResults = () => {
     const used = new Set(), facts = pickSome(lore, 40).map(x => [x, pics.lore(x, used)]).filter(f => f[1]).slice(0, 3);
     el.innerHTML = `${PLAY.band()}<div class="band yarn" id="h-story"></div>
     <div class="band shelf"><h2>Cutaways by season</h2><div class="seasons">${seasons.map(seasonCell).join('')}</div></div>
-    <div class="band rugs"><h2>Did you know?</h2><ul class="dyk">${facts.map(([x, pic]) => `<li>${pic.clip && pic.exact ? play(pic.clip) : showPic(pic)}<h3>${esc(x.title)}</h3><p>${esc(x.text)}${credit(pic)}</p></li>`).join('')}</ul><a class="btn more" href="#lore">All the deep lore</a></div>
+    <div class="band rugs"><h2>Did you know?</h2><ul class="dyk">${facts.map(([x, pic]) => `<li>${pic.clip && pic.exact ? play(pic.clip) : showPic(pic)}<h3>${esc(x.title)}</h3><p>${esc(x.text)}${credit(pic)}</p></li>`).join('')}</ul><a class="btn more" href="#lore">All the lore</a></div>
     <div class="band yarn" id="h-canon"></div>
     <div class="band hall" id="guess"></div>`; drawGuess(); need('home').then(drawLower, () => { for (const id of ['h-story', 'h-canon']) $(id)?.remove(); }); return;
   }
@@ -552,7 +552,7 @@ const drawWho = slug => {
 
 // ---- deep lore ----
 let cats; const slugOf = c => c.toLowerCase().replace(/[^a-z]+/g, '-');
-const loreList = later(() => catalog('lore', 'Deep lore', `${num(lore.length)} entries on what the show changed, hid, contradicted, or hoped you forgot.`, lore, rows.lore, [['s', 'Season', ['All seasons', seasons.map(s => [s, 'Season ' + s])], (x, v) => x.eps.some(e => e.s === +v)], ['cat', 'Kind', ['Everything', cats.map(c => [c, c])], (x, v) => x.cat === v]], x => x.hay ||= norm([x.title, x.text, x.eps.map(e => e.title + ' ' + e.code).join(' ')].join(' ')), 'cat', 'entry'));
+const loreList = later(() => catalog('lore', 'Lore', `${num(lore.length)} entries on what the show changed, hid, contradicted, or hoped you forgot.`, lore, rows.lore, [['s', 'Season', ['All seasons', seasons.map(s => [s, 'Season ' + s])], (x, v) => x.eps.some(e => e.s === +v)], ['cat', 'Kind', ['Everything', cats.map(c => [c, c])], (x, v) => x.cat === v]], x => x.hay ||= norm([x.title, x.text, x.eps.map(e => e.title + ' ' + e.code).join(' ')].join(' ')), 'cat', 'entry'));
 const drawLore = slug => loreList(((cats ||= uniq(lore.map(x => x.cat))).find(c => slugOf(c) === slug) || ''));
 
 // ---- running gags, drawn by gagmap.js ----
@@ -591,7 +591,7 @@ const addSongs = () => { SONGS = startSongs({ eps, epAt, clips: CLIPS, videos: V
 const addOnTv = () => { ONTV = startOnTv({ eps, epAt, seasons, norm, esc, code, num, epHref, cutHref, whoLink, pictured, people, pics, plural }); };
 const views = { explore: drawResults, play: (at, sub) => PLAY.draw(at, sub), fake: () => drawFake({ ...kit, cuts, shuffle, cutHref, tube, videosIn }), story: id => drawStory(id, kit), cutaways: drawCuts, cut: drawCut, songs: s => SONGS.draw(s), song: (at, id) => SONGS.one(at, id), ontv: at => ONTV.draw(at), refs: drawRefs, catalog: slug => drawCatalog(slug, { CAT: CAT(), esc, num, plural, pics, showPic, epHref, cutHref, store, save, eps, play }), episodes: drawEps, ep: drawEp, characters: drawPeople, who: drawWho, guests: id => drawGuests(id, kit), lists: id => drawLists(id, { ...kit, gags, arcs: ARCS }), map: slug => drawPeopleMap(slug, { people, person, eps, byCode, epHref, code, esc, plural, faceOf, calm }), town: (slug, room) => drawTown(slug, room, { byCode, epHref, cutHref, code, esc, plural, still, reel, run, scene, longList, calm, people, faceOf, gagsIn }), lore: drawLore, canon: id => drawCanon(id, kit), gags: at => gagMap.draw(at), cast: drawCast, trivia: drawTrivia, cards: drawCards, ...(fgScores.on ? { scores: () => fgScores.page($('scores')) } : {}) };
 const UNDER = { cut: 'cutaways', song: 'songs', ep: 'episodes', who: 'characters', cast: 'characters' }; // which menu item each inner page lights up
-const NAMES = { story: 'Storylines', cutaways: 'Cutaways', songs: 'Songs', ontv: 'On TV in Quahog', refs: 'References', catalog: 'Every reference', episodes: 'Episodes', characters: 'Characters', guests: 'Guest stars', lists: 'The Lists', map: 'Character map', town: 'Map of Quahog', lore: 'Deep lore', canon: 'Canon', gags: 'Gag map', cast: 'Voice cast', play: 'Play', trivia: 'Trivia', fake: 'Real or Fake Cutaway', scores: 'Leaderboard', cards: 'Flashcards' };
+const NAMES = { story: 'Storylines', cutaways: 'Cutaways', songs: 'Songs', ontv: 'On TV in Quahog', refs: 'References', catalog: 'Every reference', episodes: 'Episodes', characters: 'Characters', guests: 'Guest stars', lists: 'The Lists', map: 'Character map', town: 'Map of Quahog', lore: 'Lore', canon: 'Canon', gags: 'Gag map', cast: 'Voice cast', play: 'Play', trivia: 'Trivia', fake: 'Real or Fake Cutaway', scores: 'Leaderboard', cards: 'Flashcards' };
 if (!fgScores.on) document.querySelectorAll('[href="#scores"]').forEach(a => a.remove());
 // ---- header menus: one open at a time ----
 const menus = [...document.querySelectorAll('.menu > button')];
