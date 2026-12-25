@@ -75,7 +75,7 @@ export const buildChases = ctx => {
 
   // ---- every frame ----
   let scanT = 0;
-  const roam = dt => { if ((scanT -= dt) > 0) { k.padStart(); return; } scanT = .15; const free = !play.busy && !H.open && !ctx.menu?.screen; if (free !== roam.was) { roam.was = free; dress(); }
+  const roam = dt => { if ((scanT -= dt) > 0) { k.padStart(); return; } scanT = .15; const free = !play.busy && !H.open && !ctx.menu?.screen && !T()?.cardOpen; if (free !== roam.was) { roam.was = free; dress(); }
     let at = null; for (const s of spots) if (s.ring) { const d = Math.hypot(car.x - s.x, car.z - s.z); s.ring.obj.visible = !!s.show && d < 420; if (free && s.show && d < RING + .6 && (s === near || car.speed < 12)) at = s; } if (at === near) return; near = at; if (!at) return k.brief(null); k.brief({ ...card(at.c, at.i), go: () => { near = null; start(at.c.id, true); } }); };
   const update = dt => {
     if (!r) return roam(dt); const t = T(), p = r.phases[r.i]; if (!r.live) { k.update(dt, true); return; }
