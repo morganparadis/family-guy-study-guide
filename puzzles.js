@@ -121,8 +121,8 @@ const startPuzzles = h => {
       };
       el().onclick = e => {
         const u = e.target.closest('[data-up],[data-down]'), li = u?.closest('li');
-        if (u && !done) { const by = u.matches('[data-up]') ? li.previousElementSibling : li.nextElementSibling; if (!by) return; if (u.matches('[data-up]')) by.before(li); else by.after(li); ends(); u.focus({ preventScroll: true }); say(`Now number ${rows().indexOf(li) + 1} of ${N}.`); return; }
-        if (e.target.closest('[data-more]')) { next(); el().scrollIntoView({ block: 'start' }); el().querySelector('.or-move button').focus({ preventScroll: true }); return; }
+        if (u && !done) { const by = u.matches('[data-up]') ? li.previousElementSibling : li.nextElementSibling; if (!by) { say(`Already at the ${u.matches('[data-up]') ? 'top' : 'bottom'}.`); return; } if (u.matches('[data-up]')) by.before(li); else by.after(li); ends(); u.focus({ preventScroll: true }); say(`Now number ${rows().indexOf(li) + 1} of ${N}.`); return; }
+        if (e.target.closest('[data-more]')) { next(); el().scrollIntoView({ block: 'start' }); el().querySelector('.or-move button').focus({ preventScroll: true }); const t = el().querySelector('h2'); aloud(t ? `New story: ${t.textContent}.` : `${el().querySelectorAll('.or-list li').length} new ones to put in order.`); return; }
         if (!e.target.closest('[data-check]') || done) return; done = true;
         const mine = rows().map(x => l[+x.dataset.i]), good = mine.filter((x, i) => x === want[i]).length, ok = good === N; run = ok ? run + 1 : 0; F.best[o.key] = Math.max(F.best[o.key] || 0, run); F[o.key + 'Day'] = day(); save(); if (ok) { win(4 + Math.min(4, run - 1)); if (run % 5 === 0) party(); }
         list.classList.add('told'); list.innerHTML = want.map((x, i) => { const p = mine.indexOf(x); return `<li class="${p === i ? 'yes' : 'no'}">${pic(x)}<div><p>${esc(x.text)}</p><p class="meta"><b>${p === i ? 'Right spot' : `You had this at number ${p + 1}`}</b> ${note(x)}</p></div></li>`; }).join('');
