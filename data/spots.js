@@ -8,7 +8,7 @@ const SPOTS_RAW = String.raw`
 - Sorting undeliverable letters, Lois comes across one that Peter mailed to his ex, Gretchen, shortly before the wedding.|14x17
 - Gretchen brings a gun to the building, and Lois fakes a fight with Peter so she can get close enough to punch her.|14x17
 - Lois is let go once the dust settles.|14x17
-- Cleveland loses his route over a mishap at a calendar photo shoot, and the union wins it back for him.|21x5
+- Cleveland loses his route over a mishap at a calendar photo shoot, and later finds out that he was never officially fired.|21x5
 = 14x17|The dead letter bin
 = 14x17|What the letter really said
 = 14x17|Lois's fake surrender

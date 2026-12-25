@@ -8359,7 +8359,7 @@ const NOTES_RAW = String.raw`
 21|1|L|Behind the scenes|Seth Green's Buffalo Bill audition|Chris playing the killer is an inside joke. Seth Green has often said that he won the role of Chris by imitating Buffalo Bill at his audition.
 21|1|L|Hidden details|The Oscar holds the wrong thing|The statuette Lois wins as Clarice grips a reel of film. A real Oscar statuette holds a sword.
 21|1|L|Hidden details|Brian and Stewie as the two Jims|Brian and Stewie both play men named Jim. They stand in for American Beauty's neighbors, Jim Olmeyer and Jim Berkley.
-21|1|L|Small facts|Forrest passes on the shrimp business|Cleveland's Bubba asks for a squid boat. Peter's Forrest would rather open a gym for large white women.
+21|1|L|Small facts|Forrest passes on the squid business|Cleveland's Bubba asks for a squid boat. Peter's Forrest would rather open a gym for large white women.
 21|1|L|Behind the scenes|Written by Damien Fahey|Greg Colton directed from a script by Damien Fahey, under production code LACX18. The LACX prefix belongs to the production run that mostly aired in season 20.
 21|2|R|Brands & games|Euchre|Lois's explanation of this card game drives Peter to shoot himself, but Satan picks up the rules where she stopped.
 21|2|R|Brands & games|Domino's|For a homemade pizza night, Peter just lays one of this chain's pizzas over his own.

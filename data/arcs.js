@@ -1541,7 +1541,7 @@ const ARCS = [
       { ep: '15x11', kind: 'turn', name: 'Gronk next door', say: 'The parties are fun until somebody has to live near them.' },
       { ep: '16x8', kind: 'turn', name: 'Brian at the window', say: 'He breaks a leg and starts to solve crimes that are not there.' },
       { ep: '20x13', kind: 'turn', name: 'The sprinkler lawsuit', say: 'Peter hires a great lawyer and then finds out that he is suing him.' },
-      { ep: '21x3', kind: 'turn', name: 'Joe sees too much', say: 'One accident at Lois\'s window does wonders for his marriage.' },
+      { ep: '21x3', kind: 'turn', name: 'Joe sees too much', say: 'One wrong door, and then a view of Lois\'s window, does wonders for his marriage.' },
       { ep: '24x1', kind: 'end', name: 'Stewie next door', say: 'He is sent to the Swansons, who are out of diapers.' }
     ] },
   { id: 'sick', name: 'Somebody call Dr. Hartman',

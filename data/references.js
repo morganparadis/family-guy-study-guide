@@ -552,7 +552,7 @@ const REFERENCES_RAW = String.raw`
 20|20|Books & stage|scene|Romeo and Juliet|Chris takes over the lead in this play to get close to the new girl.
 21|1|Movies|plot|The Silence of the Lambs|Lois is the FBI trainee and Stewie is her imprisoned adviser.
 21|1|Movies|plot|American Beauty|One of three Oscar winners retold: Peter becomes infatuated with his daughter's cheerleader friend.
-21|1|Movies|plot|Forrest Gump|One of three Oscar winners retold: Peter goes from football to Vietnam to the squid business.
+21|1|Movies|plot|Forrest Gump|One of three Oscar winners retold: Peter goes from football to Vietnam to a very long run.
 21|2|People|scene|Jeff Bezos|This Amazon founder listens in through the family's speaker while Lois sets off to buy an old VCR cable.
 21|2|Places|plot|Bend, Oregon|The family drives here because it has the last Blockbuster store in existence.
 21|3|Brands & games|scene|Big Wheel|Stewie is so busy envying a boy on this plastic tricycle that he crashes his car into a pole.
