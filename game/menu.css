@@ -181,6 +181,7 @@ body.dx-open .hud,body.dx-open .drive{visibility:hidden}
 .hud .goal .gb i{display:block;height:100%;background:#ffd60a}.hud .goal .gb.full i{background:#58c93f}
 .hud .goal.can{background:#ffd60a}.hud .goal .gk{border:2px solid #111;border-radius:.35em;padding:0 .45em;background:#fff}
 .hud.touch .goal .gk{display:none}
+@media (orientation:landscape) and (max-height:520px){.hud.touch .quest .gb,.hud.touch .quest .gl:last-child{display:none}}
 
 .dx-turns{text-align:center;font-size:17px}.dx-turns b{display:inline-block;padding:1px 8px;border:2px solid var(--k);background:var(--sun);border-radius:4px}
 

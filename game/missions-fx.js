@@ -66,6 +66,9 @@ const CSS = `
 @media (max-height:520px){.mis-q{top:max(env(safe-area-inset-top),calc(var(--u)*.8));left:calc(var(--u)*22);right:calc(var(--u)*12)}}
 .mis-top.touch .mis-card{bottom:auto;top:calc(max(env(safe-area-inset-top),var(--u)*.8) + var(--u)*11.4)}
 @media (orientation:landscape){.mis-top.touch .mis-card{top:calc(var(--u)*1);width:min(46%,36rem)}}
+.mis-top.touch button span[aria-hidden]{display:none}
+.mis-top.touch :is(.mis-card small,.mis-card ol,.mis-medal,.mis-missed li,.mis-from figcaption,.mis-won small){font-size:max(13px,calc(var(--u)*1.15))}.mis-top.touch :is(.mis-card p,.mis-end p,.mis-missed li b,.mis-from b){font-size:max(14px,calc(var(--u)*1.25))}
+.hud.touch :is(.mis-title,.mis-panel:not(.docked) .mis-step,.docked:has(.mis-pips:empty) .mis-step,.mis-opts li){font-size:max(13px,calc(var(--u)*1.2))}
 `;
 
 export const makeFx = ctx => {
@@ -305,7 +308,7 @@ export const makeFx = ctx => {
     whyLeft(frac) { if (whyBar) whyBar.style.transform = `scaleX(${Math.max(0, frac).toFixed(2)})`; },
     whyOff() { if (!whyEl.hidden) { whyEl.hidden = true; whyBar = null; primary = null; } },
     end(d) { // d: { head, sub, medal, medalName, stats: [[label, value]], notes: [], missed: [{ q, picked, answer, why, link }], missedHead, perfect, study, buttons: [[label, fn, alt]] }
-      endEl.hidden = false; panel.hidden = true; qEl.hidden = true; whyEl.hidden = true;
+      endEl.hidden = false; fit(); panel.hidden = true; qEl.hidden = true; whyEl.hidden = true;
       endEl.innerHTML = `<div class="mis-sheet"><h3>${esc(d.head)}</h3>${d.sub ? `<p>${esc(d.sub)}</p>` : ''}<div class="mis-medal m${d.medal}">${esc(d.medalName)}</div><div class="mis-stats">${d.stats.map(([a, b]) => `<span>${esc(a)} <b>${esc(b)}</b></span>`).join('')}</div>${d.title ? `<div class="mis-won"><small>New title</small>${esc(d.title)}</div>` : ''}${d.from ? `<figure class="mis-from"><img src="${esc(d.from.src)}" alt="${esc(d.from.alt)}" width="250" height="140" onerror="this.remove()"><figcaption><b>${esc(d.from.head)}</b>${esc(d.from.text)} <a href="${esc(d.from.link)}" target="_blank" rel="noopener">${esc(d.study)}</a><small>Picture: TVmaze</small></figcaption></figure>` : ''}${d.notes.map(n => `<p>${esc(n)}</p>`).join('')}${d.titles && d.titles.length ? `<p class="mis-titles">Your titles: ${d.titles.map(t => `<b>${esc(t)}</b>`).join(' ')}</p>` : ''}
 <div class="mis-btns">${d.buttons.map(([t], i) => `<button type="button" data-do="${i}"${i ? ' class="alt"' : ''}>${esc(t)}${i ? '' : ' <span aria-hidden="true">(Enter)</span>'}</button>`).join('')}</div>
 ${d.missed.length ? `<h4>${esc(d.missedHead)}</h4><ul class="mis-missed">${d.missed.map(x => `<li><b>${esc(x.q)}</b>${x.picked ? `<em>You said: ${esc(x.picked)}</em><br>` : ''}<strong>Answer: ${esc(x.answer)}</strong><br>${esc(x.why)}${x.link ? ` <a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(d.study)}</a>` : ''}</li>`).join('')}</ul>` : d.perfect ? `<p>${esc(d.perfect)}</p>` : ''}</div>`;

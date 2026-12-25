@@ -9,8 +9,10 @@ import { seeded } from './trivia-bank.js';
 const PAY = [0, .27, .42, .6], COME = 20, esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);     // the coins of a solo race you have already won
 const CSS = `
 .mis-top .fg-card{z-index:3}.mis-top .fg-card.up{bottom:auto;top:calc(max(env(safe-area-inset-top),var(--u)*.8) + var(--u)*1)}.mis-top .fg-card[hidden]{display:none}
+.hud.touch.carded :is(.fixer,.hint,.sight,.slot-question){visibility:hidden}@media (orientation:landscape){.hud.touch.carded .msg{top:44%}}@media (orientation:portrait) and (max-width:700px){.hud.touch.carded .goals{visibility:hidden}}
 .fg-table{width:100%;margin-top:calc(var(--u)*.8);border-collapse:collapse;text-align:left;font:700 max(14px,calc(var(--u)*1.25))/1.3 "Libre Franklin",system-ui,sans-serif}
-.fg-table th,.fg-table td{padding:.35em .5em;border-top:2px solid #111;overflow-wrap:anywhere}.fg-table thead th{border:0;font-size:.85em}.fg-table .me{background:#ffd60a}.fg-table td:nth-child(n+3),.fg-table th:nth-child(n+3){text-align:right;white-space:nowrap}
+.fg-table th,.fg-table td{padding:.35em .5em;border-top:2px solid #111;overflow-wrap:anywhere}.fg-table thead th{border:0;font-size:.85em}.mis-top.touch .fg-table thead th{font-size:max(13px,.85em)}.fg-table .me{background:#ffd60a}.fg-table td:nth-child(n+3),.fg-table th:nth-child(n+3){text-align:right;white-space:nowrap}
+@media (orientation:landscape) and (max-height:520px){.mis-top.touch .mis-sheet:has(.fg-list) .mis-medal{display:none}.mis-top.touch .fg-table td{padding-block:.15em}}
 .mis-sheet .mis-btns button:disabled{opacity:.55;cursor:default}`;
 
 export const makeFriendRace = ({ ctx, me, people, tell, lookUp, say, paint, clock }) => {
@@ -72,7 +74,7 @@ export const makeFriendRace = ({ ctx, me, people, tell, lookUp, say, paint, cloc
   const look = () => { const o = heats.offer, w = when(); if (sheet && !H.open) closeSheet(); if (call && (clock() > call.until || !people.has(call.id))) call = null;
     if (o && o.host !== me() && !o.mine && !told && w !== 'yes') { told = 1; say(`${nameOf(o.host)} is starting a race`, 2400); } if (o && o.host !== me() && !o.mine && w === 'no') { heats.answer(false); return; } if (o && o.mine === 'yes' && o.host !== me() && w === 'no') { heats.answer(false); return; }
     const v = w === 'no' || T()?.busy || T()?.cardOpen ? null : now(), up = !!H.open, html = v ? `<small>${esc(v.tag)}</small><h3>${esc(v.title)}</h3><p>${esc(v.text)}</p><div class="mis-btns">${v.buttons.map(([a, l, off], i) => btn(a, l, !i && !up && v.buttons.length > 1, off)).join('')}</div>` : '', key = html + up;
-    if (key === shown) return; shown = key; main = v && v.buttons.length > 1 && !v.buttons[0][2] ? v.buttons[0][0] : ''; padWas = true; card.hidden = !v; card.classList.toggle('up', up); H.top.classList.toggle('touch', hud.el.classList.contains('touch')); if (v) { if (!up) H.brief(null); card.innerHTML = html; } };
+    if (key === shown) return; shown = key; main = v && v.buttons.length > 1 && !v.buttons[0][2] ? v.buttons[0][0] : ''; padWas = true; card.hidden = !v; card.classList.toggle('up', up); hud.el.classList.toggle('carded', !!v && !up); H.top.classList.toggle('touch', hud.el.classList.contains('touch')); if (v) { if (!up) H.brief(null); card.innerHTML = html; } };
   const act = (a, v) => { if (a === 'yes') { closeSheet(); heats.answer(true); } else if (a === 'no') heats.answer(false); else if (a === 'line') heats.lineUp(); else if (a === 'off') heats.callOff(); else if (a === 'jump') jump(); else if (a === 'stay') { call = null; look(); } else if (a === 'course') { ctx.menu?.close(); propose(v); } else if (a === 'bring') { ctx.menu?.close(); bring(); } else if (a === 'quit') { ctx.menu?.close(); quit(); } paint(); };
   card.addEventListener('click', e => { const b = e.target.closest('[data-fg]'); if (!b) return; e.stopPropagation(); b.blur(); act(b.dataset.fg); });
   const key = e => { if (card.hidden || !main || H.open || e.repeat || (e.code !== 'Enter' && e.code !== 'NumpadEnter') || hud.paused || ctx.menu?.screen) return; if (doc.activeElement?.tagName === 'BUTTON' && card.contains(doc.activeElement)) return; e.preventDefault(); e.stopImmediatePropagation(); act(main); };
@@ -88,6 +90,6 @@ export const makeFriendRace = ({ ctx, me, people, tell, lookUp, say, paint, cloc
   const quit = () => { closeSheet(); return heats.live && R.run?.group ? R.quit() : false; };
   const timer = setInterval(() => { heats.tick(); look(); if (sheet && !heats.heat?.over) drawSheet(); }, 250);
   // leaving the drive: out of the race, cards away, nothing left running
-  const stop = () => { clearInterval(timer); removeEventListener('keydown', key, true); quit(); call = null; heats.stop(); card.remove(); };
+  const stop = () => { clearInterval(timer); removeEventListener('keydown', key, true); quit(); call = null; heats.stop(); card.remove(); hud.el.classList.remove('carded'); };
   return { heard, came: heats.came, gone: (id, left) => { const p = people.get(id); if (p?.name) names.set(id, p.name); heats.gone(id, left); look(); }, update: pad, html, act: v => { const [a, x] = String(v).split(':'); act(a, x); }, quit, stop, propose, bring, heats, get live() { return heats.live; }, get busy() { return !!heats.offer || heats.live; }, OFFER };
 };
