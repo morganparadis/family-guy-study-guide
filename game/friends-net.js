@@ -3,16 +3,22 @@
 export const MAX_PLAYERS = 6, POS_RATE = 12, POS_BYTES = 26, EVENT_CHARS = 600, SIGNAL_CHARS = 12000, NAME_MAX = 20;
 export const FAR = 8000;                                      // meters from the middle of town that anything may be
 const KINDLY = 'BCDFGHJKLMNPQRSTVWXZ';                        // no vowels, so a made-up code spells nothing
+export const CODE = 8;                                        // letters in a code: 25 billion codes, far too many to guess one that is in use
 export const REACTIONS = ['Nice one', 'Follow me', 'Wait for me', 'So close', 'Ouch', 'Good game'];
 export const FLAG = { brake: 1, reverse: 2, air: 4, drift: 8, away: 16 };
 const TAU = Math.PI * 2, clamp = (v, a, b) => v < a ? a : v > b ? b : v, whole = (v, a, b) => Number.isInteger(v) && v >= a && v <= b, real = (v, a, b) => typeof v === 'number' && v >= a && v <= b;
 export const wrap = a => { a %= TAU; return a > Math.PI ? a - TAU : a < -Math.PI ? a + TAU : a; };
 
 const dice = n => { const a = new Uint32Array(n); crypto.getRandomValues(a); return a; };
-export const newCode = () => [...dice(4)].map(n => KINDLY[n % KINDLY.length]).join('');
+export const newCode = () => [...dice(CODE)].map(n => KINDLY[n % KINDLY.length]).join('');
 export const newId = () => [...dice(2)].map(n => n.toString(16).padStart(8, '0')).join('').slice(0, 12);
-export const cleanCode = s => String(s ?? '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4);
-export const isCode = s => typeof s === 'string' && /^[A-Z]{4}$/.test(s);
+export const cleanCode = s => String(s ?? '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, CODE);
+export const isCode = s => typeof s === 'string' && s.length === CODE && /^[A-Z]+$/.test(s);
+export const showCode = s => s.slice(0, CODE / 2) + ' ' + s.slice(CODE / 2);              // easier to read out loud
+// Which of these cars is not taken? `taken` holds 'car|paint' of everybody else.
+export const freeCar = (loaners, taken) => loaners.find(c => ![...taken].some(t => t.startsWith(c + '|'))) || loaners[0];
+// Two people came in the same car: whoever started the drive keeps it, and otherwise the one with the lower id does.
+export const givesWay = (me, others) => others.find(o => o.car === me.car && o.paint === me.paint && !me.host && (o.host || o.id < me.id)) || null;
 export const isId = s => typeof s === 'string' && /^[0-9a-f]{12}$/.test(s);
 // the cleaning from scores.js, then only the letters the score database allows in a name
 export const cleanName = s => (typeof s === 'string' ? s : '').slice(0, 80).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u2018\u2019]/g, "'").replace(/[^A-Za-z0-9 ._'!-]/g, '').replace(/\s+/g, ' ').trim().slice(0, NAME_MAX).trim();
@@ -44,7 +50,7 @@ export const unpack = (buf, out = {}) => {
 // ---- things that happen: short JSON on the reliable channel ----
 const num32 = v => whole(v, 0, 4294967295), spot = (x, z) => real(x, -FAR, FAR) && real(z, -FAR, FAR);
 const SHAPES = { // each returns a fresh object holding only what it checked, or null
-  me: (d, k) => { const name = cleanName(d.name); return name && k.cars.includes(d.car) && k.paints.includes(d.paint) ? { name, car: d.car, paint: d.paint } : null; },
+  me: (d, k) => { const name = cleanName(d.name); return name && k.cars.includes(d.car) && k.paints.includes(d.paint) ? { name, car: d.car, paint: d.paint, host: d.host === true } : null; },
   honk: (d, k) => k.horns.includes(d.horn) ? { horn: d.horn } : null,
   say: d => whole(d.say, 0, REACTIONS.length - 1) ? { say: d.say } : null,
   door: d => typeof d.open === 'boolean' ? { open: d.open } : null,

@@ -1,23 +1,23 @@
-// Driving with friends: up to six people in the same Quahog, joined by a four-letter code. Cars pass through each other.
+// Driving with friends: up to six people in the same Quahog, joined by an eight-letter code. Cars pass through each other.
 // buildFriends(ctx) returns { enabled, active, code, players(), send(type, data), on(type, fn), screen, sub(), quit(), update }.
 //   For the kart items: send('item', { item: 0 to 63, x, z, heading, target: player id or '' }) goes to everybody, reliably, and is false if it was not sent.
 //   on('item', fn) hears { from, name, item, x, z, heading, target }, already checked. players() -> [{ id, name, x, z, heading, speed }], and `me` is this player's id.
 // Files: friends-flag.js (the switch), friends-net.js (packing and checking), friends-link.js (connections), friends-cars.js (their cars).
 import { FRIENDS_ON, LOCAL } from './friends-flag.js';
-import { FLAG, MAX_PLAYERS, POS_RATE, REACTIONS, checkEvent, cleanCode, cleanName, isCode, makeGuard, makeTrack, newCode, newId, pack, POS_BYTES, questionNumber, readEvent, unpack, wrap } from './friends-net.js';
+import { CODE, FLAG, MAX_PLAYERS, POS_RATE, REACTIONS, checkEvent, cleanCode, cleanName, freeCar, givesWay, isCode, makeGuard, makeTrack, newCode, newId, pack, POS_BYTES, questionNumber, readEvent, showCode, unpack, wrap } from './friends-net.js';
 import { makeRoom, makeSignal, STUN } from './friends-link.js';
 import { DOTS, makeCars } from './friends-cars.js';
 import { CARS } from './car-fleet.js';
 import { HORNS, PAINTS, fitted, honk } from './mods.js';
 import { seeded } from './trivia-bank.js';
 
-const KNOWN = { cars: CARS.map(c => c.id), paints: PAINTS.map(p => p.id), horns: HORNS.map(h => h.id) }, RACE_TIME = 240, PRIZE = [50, 30, 20, 10, 10, 10];
+const KNOWN = { cars: CARS.map(c => c.id), paints: PAINTS.map(p => p.id), horns: HORNS.map(h => h.id) }, LOANERS = ['wagon', 'hatch', 'pickup', 'city', 'van', 'muscle'], RACE_TIME = 240, PRIZE = [50, 30, 20, 10, 10, 10];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), nth = n => n + (['th', 'st', 'nd', 'rd'][n] || 'th'), clock = () => performance.now() / 1000;
 const STYLE = `
-.fr-code{font-family:"Lilita One","Arial Black",sans-serif;font-size:clamp(40px,9vw,64px);line-height:1;letter-spacing:.12em;border:4px solid #111;background:#ffd60a;padding:6px 10px 6px 18px;display:inline-block}
+.fr-code{font-family:"Lilita One","Arial Black",sans-serif;font-size:clamp(30px,7vw,54px);line-height:1;letter-spacing:.08em;border:4px solid #111;background:#ffd60a;padding:6px 10px 6px 18px;display:inline-block}
 .fr-form{display:grid;gap:14px}.fr-form label{display:grid;gap:4px;font-weight:800;justify-items:start}
 .dx .fr-form input{font:800 22px/1.2 "Libre Franklin",system-ui,sans-serif;min-height:50px;width:min(100%,14em);padding:4px 12px;border:4px solid #111;border-radius:0;background:#fff;color:#111}
-.dx .fr-form input.code{width:6em;text-transform:uppercase;letter-spacing:.15em;background:#ffd60a}
+.dx .fr-form input.code{width:min(100%,10em);text-transform:uppercase;letter-spacing:.15em;background:#ffd60a}
 .fr-two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.fr-two>section{border:3px solid #111;padding:12px 14px;display:grid;gap:10px;align-content:start;justify-items:start}
 @media (max-width:600px){.fr-two{grid-template-columns:1fr}}
 .fr-keys{display:flex;flex-wrap:wrap;gap:4px}.dx .fr-keys .btn{min-width:44px;min-height:44px;padding:2px 8px}
@@ -34,17 +34,22 @@ export const buildFriends = ctx => {
   { const s = doc.createElement('style'); s.textContent = STYLE; doc.head.append(s); }
   let room = null, state = 'out', code = isCode(invite) ? invite : '', id = '', note = '', door = true, timer = 0, sendT = 0, seq = 0, honkAt = 0, made = false;
   const people = new Map(), buf = new DataView(new ArrayBuffer(POS_BYTES)), sentAt = { x: 0, z: 0, heading: 0 }, raw = {}, nickname = () => cleanName(mine.name) || cleanName(globalThis.fgScoresOn?.nick?.()) || mine.guess || (mine.guess = 'Driver ' + (10 + Math.floor(Math.random() * 90)));
-  const myCar = () => ({ name: nickname(), car: me.car, paint: fitted(play.save, 'paint', me.car) });
+  const myCar = () => ({ name: nickname(), car: me.car, paint: fitted(play.save, 'paint', me.car), host: made });
+  // Everybody gets a car of their own. A loaner is for this drive only: the car somebody owns stays picked in the garage.
+  let own = '', chose = false, swapAt = 0; const carName = c => CARS.find(x => x.id === c)?.name || 'car', others = () => [...people.values()].filter(p => p.car).map(p => ({ id: p.id, name: p.name, car: p.car, paint: p.paint, host: p.host })), taken = () => new Set(others().map(o => o.car + '|' + o.paint));
+  const borrow = c => { const mineCar = play.save.car; if (c === me.car) return; if (!own) own = mineCar; C.setCar(c); play.save.car = own; play.keep(); if (c === own) own = ''; tell('me', myCar()); paint(); };
+  const giveBack = () => { const c = own; own = ''; chose = false; if (c && me.car !== c) C.setCar(c); };
+  const sortCars = now => { if (chose || now < swapAt || play.busy || me.frozen) return; const twin = givesWay({ id, ...myCar() }, others()); if (!twin) return; swapAt = now + 2 + Math.random(); borrow(freeCar(LOANERS.filter(c => c !== me.car), taken())); say(`${twin.name} has the same car, so you get the ${carName(me.car)} for this drive`, 4200); };
   const tell = (e, data = {}, to) => { if (!room) return false; const ev = checkEvent({ e, ...data }, KNOWN); if (!ev) { console.warn('friends: not sent', e); return false; } const text = JSON.stringify(ev); to ? room.sendTo(to, text) : room.sendAll(text); return true; };
   const hear = (type, d) => { for (const fn of listeners.get(type) || []) { try { fn(d); } catch (e) { console.error('friends: listener for ' + type, e); } } };
 
   // ---- people ----
   const dot = () => DOTS.find(c => ![...people.values()].some(p => p.color === c)) || DOTS[0];
-  const arrive = pid => { const p = { id: pid, name: '', color: dot(), track: makeTrack(), guard: makeGuard(), pose: { x: 0, y: 0, z: 0, heading: 0, steer: 0, speed: 0, flags: 0, vx: 0, vz: 0 }, look: null, want: null, wantAt: 0, seen: false, honked: 0, pin: { x: NaN, z: NaN, color: '', shape: 'dot', edge: true } }; p.pin.color = p.color; people.set(pid, p); state = 'in'; note = ''; tell('me', myCar(), pid); if (!door) tell('door', { open: door }, pid); paint(); };
+  const arrive = pid => { const p = { id: pid, name: '', color: dot(), track: makeTrack(), guard: makeGuard(), pose: { x: 0, y: 0, z: 0, heading: 0, steer: 0, speed: 0, flags: 0, vx: 0, vz: 0 }, look: null, car: '', paint: '', host: false, want: null, wantAt: 0, seen: false, honked: 0, pin: { x: NaN, z: NaN, color: '', shape: 'dot', edge: true } }; p.pin.color = p.color; people.set(pid, p); state = 'in'; note = ''; tell('me', myCar(), pid); if (!door) tell('door', { open: door }, pid); paint(); };
   const depart = (pid, why) => { const p = people.get(pid); if (!p) return; people.delete(pid); play.pins.delete('friend:' + pid); if (p.look) cars.remove(p.look); if (p.name) say(why === 'left' ? p.name + ' left' : 'Lost ' + p.name, 2200); if (race) race.gone(pid); paint(); };
   const event = (pid, text) => { const p = people.get(pid); if (!p) return; const now = clock(); if (!p.guard.any(now)) return tooMuch(p); const d = readEvent(text, KNOWN); if (!d) { p.guard.bad++; return tooMuch(p); } if (!p.guard.event(d.e, now)) return tooMuch(p);
     if (d.e === 'bye') { room.drop(pid, 'left'); return; }
-    if (d.e === 'me') { const fresh = !p.name; p.name = d.name; p.want = d; if (p.look) { p.look.name = d.name; p.look.drawn = ''; } if (fresh) say(d.name + ' is here', 2600); paint(); return; }
+    if (d.e === 'me') { const fresh = !p.name; p.name = d.name; p.want = d; p.car = d.car; p.paint = d.paint; p.host = d.host; swapAt = Math.max(swapAt, now + .6); if (p.look) { p.look.name = d.name; p.look.drawn = ''; } if (fresh) say(d.name + ' is here', 2600); paint(); return; }
     if (!p.name) return;                                                                                                 // nobody acts before they have said who they are
     if (d.e === 'honk') { heardHonk(p, d.horn); p.look?.say('Honk'); } else if (d.e === 'say') { p.look?.say(REACTIONS[d.say]); if (!p.look?.mesh?.visible) say(`${p.name}: ${REACTIONS[d.say]}`, 1800); }
     else if (d.e === 'door') { setDoor(d.open, true); say(`${p.name} ${d.open ? 'let new people in' : 'closed the drive to new people'}`, 2600); }
@@ -67,14 +72,14 @@ export const buildFriends = ctx => {
       ready: () => { if (state === 'joining') { state = 'in'; address(true); setTimeout(() => { if (room && !people.size && !made && !note) { note = 'Nobody answered yet. Check the code, or wait here for them.'; paint(); } }, 9000); } paint(); },
       refused: why => { if (why === 'taken' && made && again++ < 3) { enter(newCode(), true); return; } leave(true); note = WHY[why]; paint(); }, trouble: () => { note = 'One person could not be reached. Some home and phone networks block a straight connection.'; say('One friend could not be reached', 3000); paint(); }, down: () => { if (people.size) { note = 'Nobody new can join right now, but you can keep driving together.'; paint(); } else { leave(true); note = WHY.down; paint(); } } } });
     cars.warm(); timer = setInterval(beat, 1000 / POS_RATE); paint(); };
-  const leave = quiet => { if (!room) return; race?.end(true); room.leave(); room = null; clearInterval(timer); timer = 0; for (const pid of [...people.keys()]) { const p = people.get(pid); people.delete(pid); play.pins.delete('friend:' + pid); if (p.look) cars.remove(p.look); } ask = null; state = 'out'; if (!quiet) { address(false); code = ''; note = ''; say('You left the drive', 1800); } paint(); };
+  const leave = quiet => { if (!room) return; race?.end(true); room.leave(); room = null; clearInterval(timer); timer = 0; for (const pid of [...people.keys()]) { const p = people.get(pid); people.delete(pid); play.pins.delete('friend:' + pid); if (p.look) cars.remove(p.look); } ask = null; state = 'out'; giveBack(); if (!quiet) { address(false); code = ''; note = ''; say('You left the drive', 1800); } paint(); };
   const setDoor = (open, heard) => { door = open; room?.setDoor(open); if (!heard) tell('door', { open }); paint(); };
   // About 12 times a second while moving, twice a second while parked. This has its own timer because the game stops while a menu is open.
   const beat = () => { if (!room) return; const now = clock(); if (!people.size) return; const away = doc.hidden || hud.paused, still = Math.hypot(me.x - sentAt.x, me.z - sentAt.z) < .02 && Math.abs(wrap(me.heading - sentAt.heading)) < .004; if ((away || still) && now - sendT < .45) return; sendT = now; sentAt.x = me.x; sentAt.z = me.z; sentAt.heading = me.heading;
     const s = C.physics.s, stop = away ? 0 : 1; raw2.x = me.x; raw2.y = me.y; raw2.z = me.z; raw2.vx = s.vx * stop; raw2.vz = s.vz * stop; raw2.heading = me.heading; raw2.steer = me.steer; raw2.turn = s.yawRate * stop; raw2.flags = (me.braking ? FLAG.brake : 0) | (me.reversing ? FLAG.reverse : 0) | (me.airborne ? FLAG.air : 0) | (me.drifting ? FLAG.drift : 0) | (away ? FLAG.away : 0); room.sendPos(pack(raw2, seq = seq + 1 & 65535, performance.now(), buf));
     if (now - drawnAt > .6) { drawnAt = now; if (ctx.menu?.screen === 'map') ctx.menu.map.repaint?.(); else if (ctx.menu?.screen === 'friends') people2(); } };
   const raw2 = {}; let drawnAt = 0;
-  play.on('car', () => tell('me', myCar())); let mineWas = '', mineT = 0;
+  play.on('car', () => { if (room) { own = ''; chose = true; } tell('me', myCar()); }); let mineWas = '', mineT = 0;
   doc.addEventListener('visibilitychange', () => { if (room && !doc.hidden) room.wake(); }); addEventListener('pagehide', () => leave(true));
 
   // ---- one question for everybody ----
@@ -118,7 +123,7 @@ export const buildFriends = ctx => {
   const chip = doc.createElement('button'); chip.type = 'button'; chip.className = 'fr-chip'; chip.hidden = true; hud.el.append(chip); let chipKey = '';
   const toScreen = () => { if (ctx.menu?.screen || T()?.asking || T()?.cardOpen) return; hud.setPaused(true); if (ctx.menu.screen !== 'pause') ctx.menu.open('pause'); ctx.menu.open('friends'); };
   chip.addEventListener('click', toScreen);
-  const drawChip = () => { const key = room ? code + [...people.values()].map(p => p.name + p.color).join() : ''; if (key === chipKey) return; chipKey = key; chip.hidden = !room; if (!room) return; chip.innerHTML = `<span>${people.size ? 'Drive ' + esc(code) : 'Waiting at ' + esc(code)}</span>${[...people.values()].map(p => `<span><i style="background:${p.color}"></i>${esc(p.name || 'Joining')}</span>`).join('')}`; chip.setAttribute('aria-label', `Driving with ${people.size} friend${people.size === 1 ? '' : 's'}. Code ${code.split('').join(' ')}. Open the friends screen`); };
+  const drawChip = () => { const key = room ? code + [...people.values()].map(p => p.name + p.color).join() : ''; if (key === chipKey) return; chipKey = key; chip.hidden = !room; if (!room) return; chip.innerHTML = `<span>${people.size ? 'Drive ' + esc(showCode(code)) : 'Waiting at ' + esc(showCode(code))}</span>${[...people.values()].map(p => `<span><i style="background:${p.color}"></i>${esc(p.name || 'Joining')}</span>`).join('')}`; chip.setAttribute('aria-label', `Driving with ${people.size} friend${people.size === 1 ? '' : 's'}. Code ${code.split('').join(' ')}. Open the friends screen`); };
   let quick = 0; const react = n => { const now = clock(); if (!people.size || now - quick < 1) return; quick = now; tell('say', { say: n }); say('You: ' + REACTIONS[n], 1200); };
   addEventListener('keydown', e => { if (!room || e.repeat || e.ctrlKey || e.metaKey || e.altKey || ctx.menu?.screen || hud.paused || T()?.cardOpen) return; const m = /^(?:Digit|Numpad)([1-6])$/.exec(e.code); if (m) react(+m[1] - 1); else if (e.code === 'KeyF') toScreen(); });
 
@@ -133,13 +138,14 @@ export const buildFriends = ctx => {
     if (!room) return `<p>Everybody drives the same town in their own car. Up to ${MAX_PLAYERS} people. Cars pass through each other, so nobody can ram you.</p>
 <p class="note"><b>Before you join:</b> the people you drive with connect straight to your device and can see your internet address. Only drive with people you know.</p>
 <form class="fr-form"><label>Your nickname, which the others see<input type="text" name="nick" data-k="fr:nick" maxlength="20" autocomplete="off" spellcheck="false" value="${esc(nickname())}"></label>
-<div class="fr-two"><section><h2>${code ? 'You are invited' : 'Have a code?'}</h2><label>Four-letter code<input class="code" type="text" name="code" data-k="fr:code" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(code)}"></label>${pad ? `<div class="fr-keys" role="group" aria-label="Letters for the code">${'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(l => `<button type="button" class="btn" data-fr="letter" data-v="${l}" data-k="fr:l${l}">${l}</button>`).join('')}<button type="button" class="btn" data-fr="erase" data-k="fr:erase">Erase</button></div>` : ''}<button class="btn go" data-k="fr:join" ${code ? 'data-first' : ''}>Join the drive</button></section>
+<div class="fr-two"><section><h2>${code ? 'You are invited' : 'Have a code?'}</h2><label>Eight-letter code<input class="code" type="text" name="code" data-k="fr:code" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(code && showCode(code))}"></label>${pad ? `<div class="fr-keys" role="group" aria-label="Letters for the code">${'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(l => `<button type="button" class="btn" data-fr="letter" data-v="${l}" data-k="fr:l${l}">${l}</button>`).join('')}<button type="button" class="btn" data-fr="erase" data-k="fr:erase">Erase</button></div>` : ''}<button class="btn go" data-k="fr:join" ${code ? 'data-first' : ''}>Join the drive</button></section>
 <section><h2>Start a drive</h2><p>You get a code to send to your friends.</p>${btn('new', 'Start a drive', code ? '' : 'data-first', 'sun')}</section></div></form><p role="status" class="${note ? 'note' : ''}" data-note>${esc(note)}</p>`;
     const some = people.size > 0, list = race ? [] : goals().filter(p => Math.hypot(p.gx - me.x, p.gz - me.z) < 1500);
     const picks = list.length > 8 ? Array.from({ length: 8 }, (_, i) => list[Math.floor(i * (list.length - 1) / 7)]) : list;
-    return `<div class="row"><span class="fr-code" aria-label="Code ${code.split('').join(' ')}">${esc(code)}</span>${btn('copy', 'Copy the link')}${navigator.share ? btn('share', 'Send the link') : ''}</div><p role="status" class="${note ? 'note' : 'meta'}" data-note>${esc(note || (state === 'joining' ? 'Joining.' : some ? 'You can all keep driving anywhere in town.' : 'Send a friend the code or the link. You can keep driving while you wait.'))}</p>
+    return `<div class="row"><span class="fr-code" aria-label="Code ${code.split('').join(' ')}">${esc(showCode(code))}</span>${btn('copy', 'Copy the link')}${navigator.share ? btn('share', 'Send the link') : ''}</div><p role="status" class="${note ? 'note' : 'meta'}" data-note>${esc(note || (state === 'joining' ? 'Joining.' : some ? 'You can all keep driving anywhere in town.' : 'Send a friend the code or the link. You can keep driving while you wait.'))}</p>
 <button type="button" class="btn go dx-drive" data-fr="drive" data-k="fr:drive" data-first>Keep driving</button>
 <ul class="fr-people"><li><i style="background:#d2161e"></i>${esc(nickname())}<small>You</small></li>${[...people.values()].map(row).join('')}</ul>
+<section class="dx-chapter"><h2>Your car for this drive</h2><p>Any of these is free while you drive together.</p><div class="row">${[...new Set([own || play.save.car, ...LOANERS])].map(c => { const by = others().find(o => o.car === c); return `<button type="button" class="btn" data-fr="car" data-v="${c}" data-k="fr:car${c}" aria-pressed="${c === me.car}" ${by && c !== me.car || play.busy ? 'disabled' : ''}>${esc(carName(c))}${c === me.car ? ' (yours)' : by ? ` (${esc(by.name)})` : ''}</button>`; }).join('')}</div></section>
 ${some ? `<section class="dx-chapter"><h2>Say something</h2><div class="row">${REACTIONS.map((t, i) => `<button type="button" class="btn" data-fr="say" data-v="${i}" data-k="fr:say${i}">${t}</button>`).join('')}</div><p class="meta">While driving, keys 1 to 6 do the same. F opens this screen.</p></section>
 <section class="dx-chapter"><h2>Trivia together</h2><p>Everybody gets the same question on the street ahead. The first right answer gets a boost.</p><div class="row">${btn('ask', 'Ask everybody a question')}</div></section>
 ${race ? `<section class="dx-chapter"><h2>Race</h2><div class="row">${race.driving ? btn('norace', 'Leave the race') : '<p>The others are still on their way.</p>'}</div></section>` : `<section class="dx-chapter"><h2>Race to a place</h2><p>Everybody lines up where you are. Take any streets you like.</p><div class="row">${picks.map(p => `<button type="button" class="btn" data-fr="race" data-v="${esc(p.slug)}" data-k="fr:race:${esc(p.slug)}">${esc(p.name)}</button>`).join('')}</div></section>`}` : ''}
@@ -148,16 +154,16 @@ ${race ? `<section class="dx-chapter"><h2>Race</h2><div class="row">${race.drivi
   const paint = () => { drawChip(); if (!body) return; const at = body.contains(doc.activeElement) ? doc.activeElement.dataset.k : '', typed = {}; for (const i of body.querySelectorAll('input')) typed[i.name] = i.value; const top = body.scrollTop; body.innerHTML = html(); for (const i of body.querySelectorAll('input')) if (i.name in typed && !letters) i.value = typed[i.name]; letters = ''; body.scrollTop = top; if (at || !body.contains(doc.activeElement)) (body.querySelector(`[data-k="${at.replace(/[^\w:-]/g, '')}"]`) || body.querySelector('[data-first]'))?.focus({ preventScroll: true }); };
   const tellNote = t => { note = t; const el = body?.querySelector('[data-note]'); if (el) { el.textContent = t; el.className = 'note'; } };
   const keepName = () => { const v = cleanName(body.querySelector('[name=nick]').value); if (!v) { tellNote('Type a nickname first. Use letters and numbers.'); body.querySelector('[name=nick]').focus(); return false; } if (v !== nickname()) { mine.name = v; play.keep(); } return true; };
-  const go = () => { if (!keepName()) return; const c = cleanCode(body.querySelector('[name=code]').value); if (!isCode(c)) { tellNote('A code is four letters.'); body.querySelector('[name=code]').focus(); return; } again = 0; enter(c, false); };
+  const go = () => { if (!keepName()) return; const c = cleanCode(body.querySelector('[name=code]').value); if (!isCode(c)) { tellNote('A code is eight letters.'); body.querySelector('[name=code]').focus(); return; } again = 0; enter(c, false); };
   const acts = {
-    new: () => { if (keepName()) { again = 0; enter(newCode(), true); } }, letter: v => { const i = body.querySelector('[name=code]'); if (i.value.length < 4) i.value += v; }, erase: () => { const i = body.querySelector('[name=code]'); i.value = i.value.slice(0, -1); },
-    drive: () => ctx.menu.close(), leave: () => leave(), door: () => setDoor(!door), say: v => react(+v), ask: () => { ctx.menu.close(); askAll(); }, race: v => { ctx.menu.close(); startRace(v); }, norace: () => race?.end(),
+    new: () => { if (keepName()) { again = 0; enter(newCode(), true); } }, letter: v => { const i = body.querySelector('[name=code]'); if (cleanCode(i.value).length < CODE) i.value += v; }, erase: () => { const i = body.querySelector('[name=code]'); i.value = i.value.slice(0, -1); },
+    drive: () => ctx.menu.close(), leave: () => leave(), door: () => setDoor(!door), say: v => react(+v), car: v => { if (play.busy) return; chose = true; borrow(v); }, ask: () => { ctx.menu.close(); askAll(); }, race: v => { ctx.menu.close(); startRace(v); }, norace: () => race?.end(),
     copy: () => { const u = link(), bad = () => tellNote(u); try { navigator.clipboard.writeText(u).then(() => tellNote('Copied. Send it to a friend.'), bad); } catch { bad(); } }, share: () => { navigator.share({ title: 'Drive around Quahog with me', url: link() }).catch(() => {}); } };
   const screen = () => ({ title: 'Drive with friends', html: '', bind: b => { body = b; body.innerHTML = html(); body.onclick = e => { const el = e.target.closest('[data-fr]'); if (el) acts[el.dataset.fr]?.(el.dataset.v); }; body.addEventListener('submit', e => { e.preventDefault(); go(); }); }, leave: () => { if (body) body.onclick = null; body = null; } });
 
   // ---- every frame, only while in a drive ----
   const update = dt => {
-    if (!room) return; const now = clock(); cars.begin(); let built = false;
+    if (!room) return; const now = clock(); sortCars(now); cars.begin(); let built = false;
     if ((mineT -= dt) <= 0) { mineT = 2; const m = JSON.stringify(myCar()); if (m !== mineWas) { mineWas = m; if (people.size) tell('me', myCar()); } }
     for (const p of people.values()) {
       if (p.want && !built && now > p.wantAt) { built = true; p.wantAt = now + 2; const w = p.want; p.want = null; try { if (p.look) p.look.dress(w.car, w.paint); else p.look = cars.add(w.name, w.car, w.paint, p.color); } catch (e) { console.warn('friends: no car for ' + w.car, e); } } // one car a frame at most
@@ -170,7 +176,7 @@ ${race ? `<section class="dx-chapter"><h2>Race</h2><div class="row">${race.drivi
     players: () => [...people.values()].filter(p => p.name && p.track.last).map(p => { const l = p.pose; return { id: p.id, name: p.name, x: l.x, z: l.z, heading: l.heading, speed: l.speed || 0 }; }),
     dots: () => [...people.values()].filter(p => p.name && p.track.last).map(p => ({ name: p.name, color: p.color, x: p.track.last.x, z: p.track.last.z })),
     send: (type, data) => type === 'item' && people.size > 0 && myItems(clock()) && tell('item', data), on: (type, fn) => { if (!listeners.has(type)) listeners.set(type, new Set()); listeners.get(type).add(fn); return () => listeners.get(type).delete(fn); },
-    sub: () => room ? people.size ? `Code ${code}, ${people.size + 1} driving` : `Code ${code}, waiting for friends` : 'Send a code, share the town', quit: () => { if (!race?.driving) return false; race.end(true); say('You left the race', 1800); return true; }, askAll, startRace, leave };
+    sub: () => room ? people.size ? `Code ${showCode(code)}, ${people.size + 1} driving` : `Code ${showCode(code)}, waiting for friends` : 'Send a code, share the town', quit: () => { if (!race?.driving) return false; race.end(true); say('You left the race', 1800); return true; }, askAll, startRace, leave };
   const myItems = (() => { let left = 5, at = 0; return now => { left = Math.min(5, left + (now - at) * 1.5); at = now; if (left < 1) return false; left--; return true; }; })();
   return api;
 };
