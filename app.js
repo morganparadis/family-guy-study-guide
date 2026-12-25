@@ -347,7 +347,7 @@ const TABS = { '': 'Everything', cut: 'Cutaways', ref: 'References', ep: 'Episod
 let query = '', tab = '', shown = 25;
 const pickSome = (a, n) => shuffle(a).slice(0, n);
 // each season's square shows a scene from it, and plays a clip (or flips through scenes) when pointed at
-const seasonCell = s => { const n = cuts.filter(c => c.ep.s === s).length, e = pickSome(eps.filter(e => e.s === s && scene(e)), 1)[0]; return n ? `<a href="#cutaways/${s}" data-s="${s}" aria-label="Season ${s}, ${n} cutaways">${scene(e).replace(/alt="[^"]*"/, 'alt=""')}<span><b>${s}</b>${n}</span></a>` : ''; };
+const seasonCell = s => { const n = cuts.filter(c => c.ep.s === s).length, e = pickSome(eps.filter(e => e.s === s && scene(e)), 1)[0]; return n ? `<a href="#cutaways/${s}" data-s="${s}" aria-label="Season ${s}, ${n} cutaways">${e ? scene(e).replace(/alt="[^"]*"/, 'alt=""') : `<img src="${pics.any('season ' + s).src}" alt="" loading="lazy">`}<span><b>${s}</b>${n}</span></a>` : ''; };
 let flips;
 const stopSeason = () => { clearInterval(flips); document.querySelectorAll('.seasons .on').forEach(a => { a.classList.remove('on'); a.querySelector('video')?.remove(); }); };
 const playSeason = a => {
