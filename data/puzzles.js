@@ -322,13 +322,13 @@ Dated Chris|Chris|Pam; Isabella; Amanda Barrington; Lindsey
 // Every fact in the data files as { name, text, ep }, so a card can show why it belongs. The site passes what it has already read; the check script reads the files.
 const puzzleFacts = ({ characters, spots, gags, cutaways, notes, lore, episodes, summaries, references, guides, canon }) => {
   const out = [], add = (name, text, ep = '') => out.push({ name, text, ep: ep.split(',')[0], hay: name + ': ' + text }), lines = s => (s || '').trim().split('\n').filter(Boolean);
-  const title = new Map(episodes.map(e => [e[0] + 'x' + e[1], e[2]])); let at = '';
+  const codes = []; for (const e of episodes) { const c = e[0] + 'x' + e[1]; codes.push(codes.includes(c) ? c + 'b' : c); } const title = new Map(episodes.map((e, i) => [codes[i], e[2]])); let at = '';
   for (const l of lines(characters)) { const x = l.slice(2).split('|'); if (l[0] === '#') { at = x[1]; add(at, x[3] + '.', x[5]); if (x[4]) add(at, `Voiced by ${x[4]}.`, x[5]); if (x[5]) add(at, `First seen in ${x[5]}.`, x[5]); if (x[2] !== at) add(at, `Full name: ${x[2]}.`, x[5]); } else if (l[0] === '-') add(at, x[0], x[1]); else add(at, l.slice(2)); }
   for (const l of lines(spots)) { const x = l.slice(2).split('|'); if (l[0] === '#') { at = x[1]; add(at, `${x[2]}, ${x[3]}.`, x[4]); } else if (l[0] === '-') add(at, x[0], x[1]); else if (l[0] === '>') add(at, l.slice(2)); }
   for (const l of lines(gags)) { const x = l.replace(/^# /, '').split('|'); if (l[0] === '#') { at = x[0]; add(at, x[2]); } else add(at, x[1] + '.', x[0]); }
   for (const l of lines(references)) { const x = l.split('|'); if (x[3] === 'title') add(title.get(x[0] + 'x' + x[1]), `The title plays on "${x[4]}" (${x[2]}).`, x[0] + 'x' + x[1]); else add(x[4], x[5], x[0] + 'x' + x[1]); }
-  for (const g of (guides || '').trim().split('\n# ')) { const [h, l] = g.split('\n'); if (l) for (const c of l.split(',')) add(title.get(c.replace('b', '')) || '', `On our list "${h.split('|')[1]}."`, c.replace('b', '')); }
-  lines(summaries).forEach((l, i) => add(episodes[i][2], l.split('|')[0], episodes[i][0] + 'x' + episodes[i][1]));
+  for (const g of (guides || '').trim().split('\n# ')) { const [h, l] = g.split('\n'); if (l) for (const c of l.split(',')) add(title.get(c.trim()) || '', `On our list "${h.split('|')[1]}."`, c.trim()); }
+  lines(summaries).forEach((l, i) => add(episodes[i][2], l.split('|')[0], codes[i]));
   for (const l of lines(cutaways)) { const x = l.split('|'); add(x[2], `${x[4]} (A cutaway set up by ${x[3] || 'nobody'}.)`, x[0] + 'x' + x[1]); }
   for (const l of lines(canon)) { const x = l.split('|'); if (x.length > 2 && l[0] !== '#') add(x[0], x[1], x[2]); }
   for (const l of lines(lore)) { const x = l.split('|'); add(x[1], x[2], x[3]); }
@@ -350,4 +350,20 @@ const puzzleProof = (facts, c, key = c.key) => {
   if (c.why && key === c.key) return facts.find(f => c.why.test(f.hay)); if (c.full) return facts.find(f => c.is.test(f.hay));
   let spare = null; for (const f of facts) { if (!c.is.test(f.hay) || !key.test(f.hay)) continue; if (c.is.test(f.name)) return f; spare ||= f; } return spare;
 };
-if (typeof module !== 'undefined') module.exports = { PUZZLES_RAW, readPuzzles, puzzleFacts, puzzleProof };
+// "What came first?": things that happen in one episode, out of the character facts and the storylines, told so that each one makes sense without the rest.
+// people: [{ slug, name, facts: [{ text, eps }] }], arcs: ARCS. Gives back [{ ep, text, who }].
+const orderEvents = (people, arcs) => {
+  const VAGUE = /\b(again|later|still|returns?|returned|back|another|once more|finally|next|also|too|same|years|months|seasons?|episodes?|show|this|that story|these|earlier|first|old|every|always|never|times?|now|anymore|before|since|until|other|line|voiced?|played|plays|viewers|script|debut|kept|keeps?|used to|once|usually|often|there|instead|by then|previous|appears?|appeared|mentioned|said|says|believed|thought|considered|continuity|cutaway|joke|named|called|naked|stripper|pulled up her|that (crush|wife|night)|those|the (letter|voyage|fight|group|spot|check|novel|two of them|new boy|banned one))\b/i;
+  const DID = /^(\w+ly )?(was (killed|shot|hit|fired|arrested|cleared|elected|adopted|sentenced|crushed|kidnapped|deported|expelled|hanged|caught)|\w{2,}ed|won|lost|got|took|gave|made|met|ran|left|found|fell|broke|built|bought|sold|stole|shot|fought|beat|went|became|came|threw|taught|wrote|sang|hid|held|led|let|paid|put|set|sent|told|tore|woke|drove|ate|bit|blew|chose|cut|dug|drew|spent|struck)\b/, LOOSE = /\b(him|her|hers|them|they|he|she|his|their|it|its|so they|where it)\b/i;
+  const known = [...new Set(people.map(p => p.name.replace(/^The /, '').split(' ')[0]))].filter(n => n.length > 2).join('|'), named = new RegExp(`\\b(${known})\\b`);
+  // a "him" or "her" that is not the person the line starts with needs a name in front of it
+  const lost = (t, she) => [...t.matchAll(/\b(him|he|his|her|she|hers|them|they|their)\b/gi)].some(m => { const w = m[0].toLowerCase(), object = w === 'him' || (w === 'her' && /^her(?=[.,;]|$| (and|to|so|at|out|from|in|for|when|while|mixed|with|up)\b)/.test(t.slice(m.index))), own = she ? /^(she|her|hers)$/.test(w) : /^(he|his|him)$/.test(w); return own && !object ? false : !named.test(t.slice(0, m.index)); });
+  const out = [], put = (ep, text, who) => { if (ep && text.length > 34 && text.length < 125 && !out.some(x => x.text === text)) out.push({ ep, text, who }); };
+  for (const p of people) for (const f of p.facts) {
+    const [, he, rest] = f.text.match(/^(He|She) (.*)$/) || []; if (!rest || f.eps.length !== 1 || /[.!?] /.test(rest) || !DID.test(rest) || VAGUE.test(rest) || /"/.test(rest) || lost(rest, he === 'She')) continue; put(f.eps[0], `${p.name} ${rest}`, p.slug);
+  }
+  const names = new Map(people.filter(p => !/^The /.test(p.name)).flatMap(p => [[p.name.split(' ')[0], p.slug], [p.name, p.slug]]).reverse());
+  for (const a of arcs) for (const b of a.beats) { const s = b.say.split(/(?<=[.!?]) /)[0], who = names.get(s.split(/'s |[ ,]/)[0]); if (who && !VAGUE.test(s) && !LOOSE.test(s)) put(b.ep, s, who); }
+  return out;
+};
+
