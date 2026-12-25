@@ -291,7 +291,7 @@ const LISTS_RAW = String.raw`
 4|21|Joan|Quagmire's wife grabs Death by the arm, and one touch is enough.
 5|10|Francis Griffin|Peter falls down the stairs on a unicycle and lands on him. His last words are an insult.
 7|5|New Brian|Stewie finds out what he did to Rupert and puts him out with the trash.
-9|1|Diane Simmons|She kills half the guests at a dinner party, and Stewie stops her from a distance.
+9|1|Diane Simmons|She kills five people at a dinner party, and Stewie stops her from a distance.
 9|1|Derek|Jillian's husband climbs up to call for help and is beaten with a Golden Globe.
 9|1|Muriel Goldman|She is a suspect in the mansion murders until she becomes a victim.
 9|16|Bertram|He goes back to Renaissance Italy to erase Stewie, who shoots him with a crossbow.

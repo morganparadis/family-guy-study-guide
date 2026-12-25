@@ -1460,7 +1460,7 @@ const CHARACTERS_RAW = String.raw`
 - She charmed most of the family but later said she had never cared for Stewie.|20x17
 - Her prison turned out to be so comfortable that Lois begged to trade places.|20x17
 # old-west|Old West|Old West|Outlaw father of Wild West|Gerald McRaney|21x12
-> He says a bullet in the leg is just how cowboys hug.
+> He says a bullet is just how cowboys hug.
 - He faces off with his son at the ranch every Father's Day.|21x12
 - He shot Wild West while trying to patch things up with him.|21x12
 - He camped behind the Griffin house and told the guys his life story.|21x12
@@ -1783,8 +1783,8 @@ const CHARACTERS_RAW = String.raw`
 > A trench coat, a grudge, and a name off the back of a laptop. Quahog's least careful detective.
 - Peter plays him in a black-and-white mystery, and he is named after an Apple computer.|20x9
 - A glamorous client who looks like Lois hired him to find her missing daughter.|20x9
-- He left a mess on the floor that broke a dancer's leg and handed the lead role to his future bride, Heady.|20x9
-- He and Heady picked December 7, 1941, for their wedding.|20x9
+- He left a mess on the floor that broke a dancer's leg and handed the lead role to his future bride, Heddy.|20x9
+- He and Heddy picked December 7, 1941, for their wedding.|20x9
 - The story says that he invented jokes about divorce.|20x9
 - He set up the only cutaway in the episode, about a cab driver with no face.|20x9
 - He had just finished a case about Seamus's cheating wife when his big client walked in.|20x9

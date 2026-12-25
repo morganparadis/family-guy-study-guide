@@ -184,7 +184,7 @@ const NOTES_RAW = String.raw`
 1|6|R|Places|Queen Elizabeth 2|Stewie sarcastically likens a gelatin dessert to dining aboard this luxury ocean liner.
 1|6|R|Movies|Lost in America|The subplot about Lois losing the family car is based on this 1985 comedy.
 1|6|L|Quahog history|Chris is an artist|The show brings up Chris's gift for drawing for the first time in this episode.
-1|6|L|Callbacks across seasons|Peter never learns to value Chris's art|Peter shrugs off Chris's drawings here and does the same with his paintings in "A Picture's Worth a Thousand Bucks," until a New York dealer shows interest.
+1|6|L|Callbacks across seasons|Peter never learns to value Chris's art|Peter shrugs off Chris's drawings here and does the same with his paintings in "A Picture Is Worth 1,000 Bucks," until a New York dealer shows interest.
 1|6|L|Callbacks across seasons|Where Chris's talent goes next|Chris takes an interest in animation in "Fore, Father" and paints the scenery for The King and I in "The King Is Dead."
 1|6|L|Callbacks across seasons|The first signs of Fonz worship|Peter's vision of the Fonz here sets up "The Father, the Son, and the Holy Fonz," where he founds a whole religion around him.
 1|6|L|Hidden details|Lois scolds Stewie|Stewie insults the Native American tribe, and Lois tells him off for it, so she evidently heard what he said.
@@ -1421,7 +1421,7 @@ const NOTES_RAW = String.raw`
 4|14|L|Behind the scenes|The opening filled a three-minute gap|The episode was three minutes too short, so the opening sequence was added late. Seth MacFarlane is especially proud of it.
 4|14|L|Behind the scenes|The montage was edited from DVDs|Dan Povenmire copied the montage clips from DVDs so nobody had to redraw them. Fox objected to two, even though both had already aired.
 4|14|L|Behind the scenes|DVD release and a festival showing|The episode was shown at the William S. Paley Television Festival. The three-disc DVD set came out in the United States on November 16, 2006, after its release in Europe and Australia.
-4|14|L|Behind the scenes|The full cast and extra guests|All of the main cast members take part, with guests Keith Ferguson, Maurice LaMarche, Hunter Gomez, Stacey Scowley, and Wally Wingert. Walter Murphy composed the FCC song, titled "The Freaking FCC."
+4|14|L|Behind the scenes|The full cast and extra guests|All of the main cast members take part, with guests Keith Ferguson, Maurice LaMarche, Hunter Gomez, Stacey Scowley, and Wally Wingert. Walter Murphy composed the FCC song, titled "The Freakin' FCC."
 4|14|L|Small facts|What critics of the FCC said|Jim Dyke of the group Television Watch described the episode as a satire of the government reaching further and further into people's homes.
 4|15|R|Music|Heart's on Fire|John Cafferty's song from "Rocky IV" plays while Brian trains.
 4|15|R|Movies|Rocky III|Cleveland uses Mr. T's best-known line about pitying fools, which comes from his boxer in this film rather than from "The A-Team."
@@ -1877,7 +1877,7 @@ const NOTES_RAW = String.raw`
 4|28|R|Music|Suicide Is Painless|A drunken Stewie sings this theme from "M*A*S*H" at the Drunken Clam.
 4|28|R|TV|M*A*S*H|Stewie picks this series' theme song for his boozy performance in the bar.
 4|28|R|TV|Foghorn Leghorn|Tom Tucker tries a joke about eyeballs that is lifted word for word from this cartoon rooster.
-4|28|R|People|Roger Moore|Stewie wakes with a hangover and a towel bearing the initials "R.M.," and then the actor phones him and hangs up at once.
+4|28|R|People|Roger Moore|Stewie wakes with a hangover and a clue that points to this actor, and then the man himself phones and hangs up at once.
 4|28|R|People|Lindsay Lohan|The actor is one of the topics of Peter's televised "grinds my gears" complaints.
 4|28|R|TV|Roseanne|In a scene cut from television, Lois says that Peter should have kept his part as Dan on this sitcom.
 4|28|R|People|John Goodman|Lois claims in a cut scene that this actor took over Peter's role on "Roseanne."
@@ -3126,7 +3126,7 @@ const NOTES_RAW = String.raw`
 7|7|R|Brands & games|iPod|Carter says that even Bill Gates uses this music player and not his own company's Zune.
 7|7|L|Small facts|A birthday episode for Alex Borstein|Alex Borstein, the voice of Lois, turned 36 on the day this episode aired.
 7|7|L|Behind the scenes|The Christian Bale gag was a rush job|The official illustrated history of the show says that the Christian Bale gag was not in the first script. It was added late because the story was in the news.
-7|7|L|Hidden details|A missing company logo|This is the only episode that does not show the Fuzzy Door Productions logo after the credits.
+7|7|L|Hidden details|A missing company logo|The Fuzzy Door Productions logo does not follow the credits here. "And Then There Were Fewer" and "Back to the Pilot" leave it out, too.
 7|7|L|Banned, cut, and changed|Two gags for one slot|The DVD uses the "Danger in Cincinnati" gag that was first written for the scene. The Christian Bale version came back in 2018, when Hulu took over the older episodes from Netflix.
 7|7|L|Callbacks across seasons|Dr. Hartman does everything|Dr. Hartman delivers Susie Swanson, which adds one more job to a list that already includes family doctor, pediatrician, and gynecologist.
 7|7|L|Callbacks across seasons|Brian gets his revenge|Brian mocks Stewie's music video with questions in a rising voice. Stewie usually does that to Brian about his novel.
@@ -3876,7 +3876,7 @@ const NOTES_RAW = String.raw`
 8|17|R|People|Harry Houdini|Stewie tells Brian that he works by science and is not this famous escape artist.
 8|17|R|Books & stage|David Copperfield|Brian reads the Dickens novel in the vault, the same book that Henry Bemis reads in a Twilight Zone episode.
 8|17|R|Movies|Turner & Hooch|The film comes up in conversation at the start of the episode.
-8|17|L|Small facts|First episode without Peter and Lois|In its syndicated form, neither Peter nor Lois appears. That left Brian as the only character in every episode until "Into Harmony's Way."
+8|17|L|Small facts|First episode without Peter and Lois|In its syndicated form, neither Peter nor Lois appears. That left Brian and Stewie as the only two who had been in every episode so far.
 8|17|L|Small facts|No female characters|This is the first episode with no female characters at all.
 8|17|L|Small facts|No cutaways and no music|The episode abandons the show's formula, with no cutaway gags and no musical score.
 8|17|L|Small facts|Is it really number 150?|Fox promoted this as the 150th episode by counting the Star Wars specials as two each and including "Partial Terms of Endearment." By broadcast order, number 150 is "Welcome Back, Carter."
@@ -4993,7 +4993,7 @@ const NOTES_RAW = String.raw`
 11|13|L|Banned, cut, and changed|The preview changed a scene|A scene with Chris and Herbert at bedtime was heavily altered for the episode's advance previews.
 11|13|L|Small facts|The first Pixar gag|The Buzz Lightyear cutaway is the first joke the show has made about a Pixar movie.
 11|13|L|Hidden details|Herbert's wartime photo|A picture near Herbert's couch shows him as a World War II pilot. It matches the way he looks in the 1944 flashback in "German Guy."
-11|13|L|Callbacks across seasons|A gesture seen at another art show|O'Keeffe's crude hand sign was used earlier by Antonio Monatti at the unveiling of Chris's art in "A Picture's Worth a Thousand Bucks."
+11|13|L|Callbacks across seasons|A gesture seen at another art show|O'Keeffe's crude hand sign was used earlier by Antonio Monatti at the unveiling of Chris's art in "A Picture Is Worth 1,000 Bucks."
 11|13|L|Hidden details|The songwriter could not have answered|Anne Murray tells Stewie to ask the writer of "Snowbird" what it means. The writer, Gene MacLellan, had died in 1995 at 56.
 11|13|L|Banned, cut, and changed|Meg's strange Dutch mail|Only the uncensored version explains why Meg receives letters from the Netherlands. She belongs to a group that vandalizes the Anne Frank House every year.
 11|14|R|TV|Benson|Chris builds a bird house modeled on the governor's mansion from this sitcom and hopes the birds will act out an early episode.
@@ -7947,26 +7947,26 @@ const NOTES_RAW = String.raw`
 20|8|L|Behind the scenes|The biggest audience of season 20|About 1.68 million people watched on November 21, 2021, more than for any other episode that season.
 20|8|L|Small facts|Detention with the big kids|Stewie lands in detention at the elementary school and is unnerved by classmates who have all their teeth and no pacifiers.
 20|9|R|Movies|Chinatown|The black-and-white mystery uses this film's love theme to help it feel like classic noir.
-20|9|R|History & news|Attack on Pearl Harbor|Mac and Heady choose December 7, 1941, the date of the attack, as their wedding day.
+20|9|R|History & news|Attack on Pearl Harbor|Mac and Heddy choose December 7, 1941, the date of the attack, as their wedding day.
 20|9|R|History & news|Prohibition|The story's gangsters and hidden bars come from the years when alcohol was banned.
 20|9|R|People|Franklin D. Roosevelt|A radio speech spoofs the president's 1933 inaugural line about fear.
 20|9|R|People|Adolf Hitler|Roosevelt's radio address includes an understated suggestion to watch what this dictator is up to.
 20|9|R|Brands & games|Coca-Cola|Mac works in the Cocaine Cola building, a joke about an ingredient in the drink's first recipe.
 20|9|R|People|Kirstie Alley|Two goons trap Mac in Quahog's widest alley, which is named after the actor.
-20|9|R|Books & stage|The Nutcracker|Heady won the lead dancer's role after Marion slipped on a mess that Mac left and broke a leg.
-20|9|R|History & news|World War II|Heady's list of safe spaces consists of places that Germany would soon take over.
+20|9|R|Books & stage|The Nutcracker|Heddy won the lead dancer's role after Marion slipped on a mess that Mac left and broke a leg.
+20|9|R|History & news|World War II|Heddy's list of safe spaces consists of places that Germany would soon take over.
 20|9|R|Books & stage|The Sound and the Fury|Mac insists that somebody explain the William Faulkner novel to him.
 20|9|R|TV|American Dad!|Peter's detective groans about the endless work after hearing of a three-season renewal for the sister show.
 20|9|R|Brands & games|MacBook Pro|Peter's detective is named Mac Bookpro, after the Apple laptop.
 20|9|L|Behind the scenes|A full episode in black and white|The whole story is presented without color to match the look of film noir.
 20|9|L|Hidden details|Even the logo loses its color|The black-and-white look continues through the end credits and the 20th Television Animation logo.
 20|9|L|Small facts|One lonely cutaway|Only a single cutaway gag appears in this noir story.
-20|9|L|Contradictions and retcons|When does the noir story happen?|Prohibition ended in 1933, but it is still in force here even though Mac and Heady plan to marry on December 7, 1941.
+20|9|L|Contradictions and retcons|When does the noir story happen?|Prohibition ended in 1933, but it is still in force here even though Mac and Heddy plan to marry on December 7, 1941.
 20|9|L|Callbacks across seasons|The Caldor pants couple|The elderly pair by the radio are the same two from the joke about Caldor pants in "Boys Do Cry."
 20|9|L|Places and things|The Sunken Clam|The Drunken Clam becomes an illegal bar called the Sunken Clam in the noir story.
 20|9|L|Hidden details|Missing white woman syndrome|Cleveland reports that two Black girls have also vanished, and the detectives do not care. The joke targets how the news favors missing white women.
 20|9|L|Hidden details|Another Cleveland steamer pun|A nightclub sign for "The Steamy Deuce Club" is one more joke on the crude slang term that shares Cleveland's name.
-20|9|L|Hidden details|Heady's unlucky safe spaces|Heady lists Belgium, Poland, and the Sudetenland as places where she feels safe. Germany moved into all three around the start of World War II.
+20|9|L|Hidden details|Heddy's unlucky safe spaces|Heddy lists Belgium, Poland, and the Sudetenland as places where she feels safe. Germany moved into all three around the start of World War II.
 20|9|L|Small facts|Mac's place in comedy history|Mac is credited with telling the world's first joke about divorce.
 20|9|L|Contradictions and retcons|Quahog or Boston?|The story keeps saying that it takes place in Quahog, but after Marion's arrest Ace talks as though they are in Boston.
 20|9|L|Behind the scenes|Written by Alex Carter|Alex Carter wrote the script and Joe Vaux directed it. The production code is LACX06.
@@ -8808,7 +8808,7 @@ const NOTES_RAW = String.raw`
 21|12|R|People|Lizzo|A person at the mall once took Cleveland Jr. for this singer.
 21|12|R|Brands & games|HelloFresh|A listener complains that Joe's discount code for this meal kit doesn't work, and Joe blames him for not using capital letters.
 21|12|R|Brands & games|Jack Daniel's|Wild West cleans out his gunshot wounds with this whiskey.
-21|12|R|People|Chris Brown|Old West calls a bullet in the arm a cowboy's sign of love, and Quagmire makes a dark joke about this singer.
+21|12|R|People|Chris Brown|Old West calls a bullet a cowboy's sign of love, and Quagmire makes a dark joke about this singer.
 21|12|R|Movies|Minions|Peter offers Wild West a bandage with Kevin from this film, then decides that Kevin is too funny to give away.
 21|12|R|Brands & games|Craigslist|Principal Shepherd sells his pedal bus through this site and gets beaten up in the process, leaving the guys stranded.
 21|12|R|History & news|January 6 Capitol attack|Old West's politics come out when he describes the 2021 riot as a protest that was peaceful.
@@ -13488,9 +13488,9 @@ const NOTES_RAW = String.raw`
 19|12|L|Small facts|Peter offers to run the errand|Desperate to keep the fake cap away from its supposed owner, Peter volunteers to get it signed himself. Quagmire insists on going.
 19|12|L|Small facts|Meet a hero at the airport|The nervous moment when Quagmire hands over his fake cap takes place at an airport fan event with Sully Sullenberger.
 19|12|L|Small facts|No lesson learned|Peter and Chris swindle a string of buyers and suffer no consequences at all. Meg is the one who loses a foot.
-20|9|L|Small facts|The evidence was on the nun|An autopsy on Sister Megan turns up a roll of film. The pictures show the cardinal keeping company with gangsters and with Heady.
+20|9|L|Small facts|The evidence was on the nun|An autopsy on Sister Megan turns up a roll of film. The pictures show the cardinal keeping company with gangsters and with Heddy.
 20|9|L|Small facts|Mac is framed twice over|A tipster describes Mac to the police before the cardinal is stabbed, and the bullet that killed Megan matches Mac's gun.
-20|9|L|Small facts|The cardinal's family tree|The shady cardinal turns out to be Heady's father from a secret affair, which makes the murdered nun his granddaughter.
+20|9|L|Small facts|The cardinal's family tree|The shady cardinal turns out to be Heddy's father from a secret affair, which makes the murdered nun his granddaughter.
 20|9|L|Small facts|The secretary did it|Mac's own secretary is the mastermind. An old picture from the orphanage where Sister Megan worked gives the game away.
 20|9|L|Small facts|Friends in useful places|A newspaperman posts Mac's bail, and a pal from the docks knocks out the killer. The detective does little of the saving himself.
 20|9|L|Small facts|A harsh sentence for Marion|Prison is not enough for the noir story's killer. The punishment also includes a lobotomy.
@@ -14667,8 +14667,8 @@ const NOTES_RAW = String.raw`
 19|20|R|Places|Barbados|Cleveland and several others slip away during a baseball game on this island, build a raft, and spend a week at sea before reaching Miami.
 19|20|L|Small facts|The half medal goes unexplained|Jerome is about to say why he has only half of his bronze medal. Peter is so eager to tell his boxing story that he cuts him off, and we never find out.
 19|20|L|Hidden details|Joe knows his Gilmore Girls|The onion-in-a-drink scene that Joe describes is a real one. Emily really does hand Lorelai that drink in an episode of the series with "Kropogs" in its title.
-20|9|L|Small facts|The client becomes the bride|Heady first comes to Mac as a mother hiring a detective to find her missing daughter. By the end of the case, the two are planning their wedding.
-20|9|L|Small facts|Running for the docks|Mac follows Heady to the waterfront after the cardinal's murder. She tells him that she is running away because she is afraid for her life.
+20|9|L|Small facts|The client becomes the bride|Heddy first comes to Mac as a mother hiring a detective to find her missing daughter. By the end of the case, the two are planning their wedding.
+20|9|L|Small facts|Running for the docks|Mac follows Heddy to the waterfront after the cardinal's murder. She tells him that she is running away because she is afraid for her life.
 20|9|L|Small facts|One very long grudge|The secretary's crimes are all part of a complicated plan to get even with every person who ever wronged him.
 20|9|R|Brands & games|Ace Hardware|Joe's police officer in this detective story is named after the chain of hardware stores.
 20|18|R|Music|Nickelback|Chris's girlfriend understands why he had to hide her from Peter. She is embarrassed by her own father, who is this Canadian rock band.

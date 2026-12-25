@@ -104,7 +104,7 @@ Mayor Adam West is dead inside the story too|The town mourns him and renames the
 Meg killed Ernie the Giant Chicken|He told her to give up her father or leave. Producers have said that this one is meant to last, although he has come back from worse.|23x5|giant-chicken,meg,nugget
 Jeffrey was killed by sharks|He jumped into the water after his hat on the family's trip to Bermuda. Bruce is with a new boyfriend, Dennis, in the next season.|23x13,24x2|jeffrey,bruce
 Loretta Brown died in the spinoff|It happened on "The Cleveland Show," not here. Family Guy brings it up in a prank call, when Peter does her voice and tells Cleveland that she faked it to avoid taxes.|12x18|loretta,cleveland
-Paddy Tanniger was run over by a tank|The golf club's caddy manager gets flattened when Peter drives through. The DVD commentary supports the idea that he died.|5x3|paddy-tanniger
+Paddy Tanniger was run over by a tank|The golf club's caddy manager gets flattened when Brian and Stewie drive through in Peter's tank. The DVD commentary supports the idea that he died.|5x3|paddy-tanniger
 Vern and Johnny were shot by Stewie|He tells the audience that they will not be back. They come back anyway, with Vern as a ghost and Johnny in Hell.|5x4,6x9|vern-and-johnny,stewie
 Stewie let Dr. Pritchfield die|The school psychologist learned too much about him. When the man had a heart attack, Stewie did not call for help.|16x12|stewie,cecil-pritchfield
 Evelyn died from a hug|Peter squeezed his mother's old friend too hard at the cemetery, and her back broke.|12x12|evelyn,peter

@@ -1701,7 +1701,7 @@ const GAGS_RAW = String.raw`
 16x8|Meg and Peter outrun Nazis with an old box
 16x12|Dr. Pritchfield tells of a childhood in the Blitz
 16x16|Peter storms the beach well after it is over
-20x9|Mac and Heady pick an unlucky wedding date
+20x9|Mac and Heddy pick an unlucky wedding date
 24x15|It is the last of Brian's three lessons
 # The Civil War|theme|Brother against brother, and in one case, attached to him.
 2x18|Peter tells of Ulysses S. Griffin
