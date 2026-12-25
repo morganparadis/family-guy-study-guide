@@ -79,7 +79,7 @@ const STORIES_2_RAW = String.raw`
 7|10|end|The Griffins sit down to watch Fred Savage's new sitcom. Lois mentions that she is no longer a reporter and does not bother to explain why.
 7|11|open|The Griffins attend Quahog's Star Trek convention. Peter pushes Meg into a photo with a man he thinks is in an alien costume, but the man really has the mumps.
 7|11|B|Stewie never gets to put a question to the cast of The Next Generation. Furious, he builds a working transporter and beams them all into his bedroom.
-7|11|A|Sick in bed with the mumps, Meg watches Kirk Cameron on television and becomes a born-again Christian. She is horrified to learn that Brian is an atheist.
+7|11|A|Sick in bed with the mumps, Meg watches Kirk Cameron on television and becomes a born-again Christian. Then she finds out that Brian does not believe in God, and she is appalled.
 7|11|A|When Brian will not convert, Meg tells the whole town. He becomes the most hated resident of Quahog, and no bar or store will sell him a drink.
 7|11|B|Stewie kills Denise Crosby to show he means business, then takes the others to McDonald's, bowling, and a carnival. They bicker so much that he sends them home, his love of the show ruined.
 7|11|A|Desperate for alcohol, Brian pretends to find God. Meg is thrilled and takes him to a book burning, where science books and even a children's logic primer go into the fire.
@@ -90,7 +90,7 @@ const STORIES_2_RAW = String.raw`
 7|12|A|On probation, Brian tries to pass a drug test with Stewie's urine, and Lois catches him. He decides that the law should change instead of him.
 7|12|A|With Stewie's help, Brian puts on a huge musical number that wins over the town. Mayor West makes marijuana legal, and Quahog becomes calmer and more productive.
 7|12|A|Carter's timber business starts losing money to hemp. He hires Peter to turn people against the drug, but their dull campaign gets nowhere without Brian's passion.
-7|12|A|Carter finds Brian's price and offers to publish his novel, Faster Than the Speed of Love. Brian gives in and performs against marijuana, which is banned again.
+7|12|A|Carter finds Brian's price and says that he will get Brian's novel into print. Brian gives in and performs against marijuana, which is banned again.
 7|12|A|Critics tear the novel apart, and it does not sell one copy. Brian has given up his principles for a pile of books that Stewie uses as a fort.
 7|12|end|Quagmire comes by offering $50 for news of his missing cat. Peter takes the money, calmly says that he killed it, and shuts the door.
 7|13|open|At a backyard barbecue, Stewie fights with Joe's baby daughter, Susie, over a doll. She beats him up, and Peter is ashamed for him.
@@ -346,7 +346,7 @@ const STORIES_2_RAW = String.raw`
 9|8|B|President Obama is coming to Chris's school, and the class must write about hope. Chris asks Meg what it means to her and hands in her words as his own.
 9|8|A|Fed up with treatments, Peter skips one to stay at the bar and gets badly ill. Now he needs a transplant fast, and Lois is not a match.
 9|8|A|Brian is a match, but his kidneys are so small that Peter would need both. He agrees to die for his friend, and Stewie kidnaps him to stop it.
-9|8|A|Brian gently explains that Stewie can live without a dog but not without a father. Stewie lets him go, and he and Peter are prepared for surgery.
+9|8|A|Brian gently explains that a boy can get by without his dog, but he needs his father. Stewie lets him go, and he and Peter are prepared for surgery.
 9|8|B|Chris wins the contest, and Meg is furious until she gets a share of the credit. Together they introduce the president, who sings to a crowd of swooning students.
 9|8|end|At the last moment, Dr. Hartman finds that he is a match and gives up one of his own kidneys. Peter recovers, and Brian lives.
 9|9|open|Lois admires the new anchorwoman, Joyce Kinney. She meets her at the store while buying supplies for a church bake sale, and the two hit it off.
@@ -484,7 +484,7 @@ const STORIES_2_RAW = String.raw`
 10|8|A|A sheriff pulls them over in rural Georgia, and Peter mocks him. The sheriff saves his real anger for Cleveland, breaks a headlight, and plants drugs in the trunk.
 10|8|B|Lois, Bonnie, and Donna enjoy the quiet with a lot of wine. Soon they are giggling like teenagers and forcing Brian into a bumblebee costume.
 10|8|A|The friends are sent to a work camp to dig ditches and break rocks. Just as they should be going home, the warden adds thirty more days.
-10|8|A|Another prisoner warns them that they may never get out. Joe throws himself out of his wheelchair as a distraction, and the four run for it, still in chains.
+10|8|A|Another prisoner warns them that they may never get out. Joe tumbles from his chair on purpose to draw the guards away, and the four run for it, still in chains.
 10|8|A|They find keys in a nearby house, which belongs to the sheriff. Peter hides in a closet and pretends to be his wife, which works until the man remembers that he is single.
 10|8|A|They jump on a freight train to Quahog, but the sheriff is waiting. Joe had called ahead, though, and the Quahog police surround him, and Joe shoots him in the leg.
 10|8|end|The sheriff slinks away, and Joe says how good it is to be back among civilized people. Mayor West bikes past and insults them all.
@@ -659,7 +659,7 @@ const STORIES_2_RAW = String.raw`
 11|8|open|The Griffins are decorating their tree when Meg finds a manger ornament. Peter takes it as his cue to tell the story of the first Christmas, more or less.
 11|8|A|Peter is Joseph, who falls for Lois's Mary in the village. She keeps him waiting because she believes that she is meant for something special.
 11|8|A|An angel, played by Bruce, tells Mary that she will have God's child. Joseph has his doubts but sets out with her for Bethlehem, riding a mule played by Meg.
-11|8|A|Quagmire, Cleveland, and Joe are the three wise men, following a bright light. They stop at the palace of King Herod, played by Carter, who decides to kill the child.
+11|8|A|Quagmire, Cleveland, and Joe are the three wise men, following a bright light. On the way they call on King Herod, played by Carter, who decides to kill the child.
 11|8|A|Mort's innkeeper has no room until Mary goes into labor, and then he offers a stable. The angel takes a list of names to God, who picks "Jesus" almost by accident.
 11|8|A|The wise men arrive with their gifts, and so does Herod with his army. Stewie's baby Jesus turns the manger into a fighter plane and wipes them all out.
 11|8|end|Story over, a pregnant couple with a broken-down car knocks at the Griffins' door. Peter has learned nothing and goes to get his baseball bat.
@@ -680,7 +680,7 @@ const STORIES_2_RAW = String.raw`
 11|10|end|Leaving the theater, Stewie says how much he would love to live in New York someday. A pterodactyl swoops down and carries them both off.
 11|11|open|Joe has taken a student ID from a rude kid, so he, Peter, and Quagmire use it to get lunch at Harvard. It turns into a very drunken night on the town.
 11|11|A|Quagmire wakes up married to Charmese, an aging prostitute who has no plans to leave him. Joe warns that a divorce could cost him everything.
-11|11|A|Quagmire tries to make the best of it, but he cannot stand living with her. She wonders whether he is gay and says that in that case the marriage would be over.
+11|11|A|Quagmire does what he can to be a husband, but he cannot stand living with her. She wonders whether he is gay and says that in that case the marriage would be over.
 11|11|A|Quagmire eagerly says yes, and she starts to pack. Then she catches him watching the wrong kind of video and demands proof that he likes men.
 11|11|A|He asks Peter for the biggest favor of their friendship. Peter agrees, but only if Quagmire takes him out on a proper date first.
 11|11|A|After a miserable evening, the two men climb into bed with Charmese looking on. Neither of them can hide how much he hates the idea.
@@ -697,7 +697,7 @@ const STORIES_2_RAW = String.raw`
 11|13|open|Chris is teased at school for his cheap sneakers, and Lois will not buy better ones. He takes money from her purse, and Meg catches him.
 11|13|A|Meg promises to keep quiet if he does whatever she says. Her orders go from chores to downright criminal errands, and she has no plan to ever stop.
 11|13|B|Stewie is cranky after a bad birthday party until Lois plays an Anne Murray song in the car. He is enchanted, and he soon wins over a sneering Brian.
-11|13|A|Chris runs away and moves in with Herbert, and Meg has to hide the fact that he is missing. For Herbert, it seems like a dream come true.
+11|13|A|Chris runs away and moves in with Herbert, and Meg has to hide the fact that he is missing. Herbert is delighted to have some company.
 11|13|B|Brian and Stewie argue about what "Snowbird" means and go to Canada to ask the singer. Anne Murray kindly tells them that they are both right.
 11|13|A|Chris turns out to be a lazy, messy roommate who takes Herbert for granted. Fed up, the old man throws him out.
 11|13|B|Stewie learns that Anne Murray did not write the song and calls her a fraud. He ties her up and makes her sing it anyway, with a gag in her mouth.
@@ -752,11 +752,11 @@ const STORIES_2_RAW = String.raw`
 11|20|open|Crime is out of control in Quahog, and the Griffins come home to find that they have been robbed. Peter sells the house online and buys a farm.
 11|20|A|The family slowly warms up to the idea, except for Brian. He knows what people mean when they take a dog to a farm, and he briefly holds Stewie hostage.
 11|20|A|Country life is pleasant but does not pay, and they are about to lose the place. Brian leaves for college to study farming.
-11|20|A|Sheltering from a tornado in the cellar, the Griffins find a meth lab. Lois wants to call the police, but Peter persuades her to use it just until they are out of debt.
+11|20|A|Sheltering from a tornado in the cellar, the Griffins find a meth lab. Lois is all for reporting it, but Peter persuades her to use it just until they are out of debt.
 11|20|A|Peter sets up deliveries by pigeon and becomes paranoid, while Stewie buys the ingredients. Brian returns to find the family filthy, jumpy, and in its underwear.
 11|20|A|The news shows Quahog flooded with their drugs and worse off than ever. Ashamed, Lois tells everybody to pack, and the farmhouse blows up behind them.
 11|20|end|The crime wave has made houses so cheap that they can buy their old one back. Then a former child star comes to the door looking for drugs, and Peter goes to deal with her.
-11|21|open|Brian wins tickets to see Celine Dion in Las Vegas at Quahog's Pride festival. Stewie wants to go by his new teleporter instead of a plane.
+11|21|open|At Quahog's Pride festival, Brian wins a pair of tickets to a Celine Dion show in Las Vegas. Stewie wants to go by his new teleporter instead of a plane.
 11|21|A|There is a flash, and nothing seems to happen, so they leave for the airport. They do not know that copies of them have already arrived in Las Vegas.
 11|21|A|The copies hit a jackpot at once and enjoy a fancy suite, a Ferrari, and the concert. The originals find their room taken and end up in a dump far from the Strip.
 11|21|B|The unlucky pair loses everything, including the tickets home. They borrow from a loan shark and lose that money on a basketball game.
@@ -786,7 +786,7 @@ const STORIES_2_RAW = String.raw`
 12|2|A|The family goes out to search for Chip, leaving Peter alone. Wearing high heels, he falls down the basement stairs and breaks his leg.
 12|2|A|Chip comes back, makes a splint, and drags his brother to safety. Peter is ashamed of himself, and the two finally make peace.
 12|2|end|Chip decides to see the world and floats away under an orange balloon. A narrator reveals that he ended up with a part on a television sitcom.
-12|3|open|Peter and Joe help Quagmire pick out a new computer, and Peter soon ruins it. The repair clerk, Sonja, sees what is on it and likes Quagmire's taste.
+12|3|open|Quagmire needs a new computer and takes Peter and Joe shopping for one. Peter soon ruins it. The repair clerk, Sonja, sees what is on it and likes Quagmire's taste.
 12|3|A|Their first date is so wild that he wakes up drugged and handcuffed, and he thinks that he has found his soulmate. His friends tell him to be careful.
 12|3|B|Looking for Halloween decorations, Lois finds Oscar, Stewie's first teddy bear. Stewie wants nothing to do with him, then starts meeting him in secret in the attic.
 12|3|A|Sonja's demands get stranger and rougher, and Quagmire hides his black eyes behind sunglasses. When he seems to have doubts, she beats him and locks him in the trunk of his car.
@@ -810,7 +810,7 @@ const STORIES_2_RAW = String.raw`
 12|5|A|The consulate makes new passports sound impossible. The family stows away on a cargo ship among a load of adult dolls and tries hard not to move.
 12|5|end|Back in Quahog, they agree that it was a wonderful trip. Mario comes to take Meg away, and the two run off together through a level of his video game.
 12|6|open|Brian and Stewie race away from Native American warriors in a changed America. Guns that they left behind at Jamestown have rewritten history, and they barely manage to put it right.
-12|6|A|Tired of close calls, Stewie destroys his time machine at the junkyard. While they are there, the two find an old street hockey net and take it home.
+12|6|A|Stewie has had enough of narrow escapes, so he has his time machine crushed at the junkyard. The two come home with an old street hockey net that they found there.
 12|6|A|They are setting up their first game when a speeding car hits Brian and drives off. The vet can do nothing, and the family gathers to say goodbye.
 12|6|A|Brian tells them that he loves them, and he dies. Stewie tries to rebuild the time machine, but the man who sold him the parts is dead.
 12|6|A|A month after the funeral, the house is still full of gloom. Lois suggests a new dog, and Peter picks Vinny, a smooth-talking Italian from the pet shop.
@@ -908,7 +908,7 @@ const STORIES_2_RAW = String.raw`
 12|18|A|Heartbroken, Chris runs away with Pam, and Meg finds their note. The two fathers have to get into one car and look for them.
 12|18|A|A policeman stops them and harasses Jerome for no reason. Peter sees what he puts up with all the time, and Jerome explains why he is so protective.
 12|18|A|They find the young couple hiding in a motel, and Jerome is furious. Peter agrees out loud that the races should stay apart, and hearing it makes Jerome ashamed.
-12|18|end|Jerome apologizes and gives Chris and Pam his blessing. Then Peter asks him for help with Randy Quaid, who is passed out on the other bed.
+12|18|end|Jerome apologizes and gives Chris and Pam his blessing. Then Peter asks him for help with the other bed, where Randy Quaid is out cold.
 12|19|open|At a college fair, Peter and Lois are amazed to learn that Meg is a top student. She has an interview at her favorite college, and Peter loses a bet and has to drive her.
 12|19|B|Looking for a quiet place to read, Brian goes outside and is sprayed by a skunk. No bath helps, so Lois makes him live in the yard until the smell wears off.
 12|19|A|Peter ignores Meg on the drive until she plays his favorite Bob Seger song on a diner jukebox. For the first time, they talk, and they find that they like each other.

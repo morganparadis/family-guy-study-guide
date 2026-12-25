@@ -146,7 +146,7 @@ const STORIES_4_RAW = String.raw`
 19|20|B|Jerome starts to explain why he owns only half of an Olympic bronze medal. Peter cannot wait for his own turn and cuts him off, so we never find out.
 19|20|C|Peter's story is Rocky with more food. He is a hopeful Italian boxer from Philadelphia who fights his way to the title, then drowns in a vat of cream cheese.
 19|20|end|Joe does not believe a word of any of it. He then casually mentions that he once competed in a national aerobics championship.
-20|1|open|Lois hits Doug with her car while dropping Stewie off at daycare. To avoid a lawsuit, she agrees to have her eyes checked and to have a treehouse built for the boy.
+20|1|open|Taking Stewie to daycare, Lois runs into his rival, Doug, with her car. To avoid a lawsuit, she agrees to have her eyes checked and to have a treehouse built for the boy.
 20|1|A|Dr. Hartman talks her into LASIK, and thanks to his cat, the surgery leaves her blind. She feels invisible, so Meg, an expert on that subject, suggests that she talk about it online.
 20|1|A|The video is a hit, and Lois turns her blindness into a brand called ICU. Then she wakes up one morning able to see perfectly and decides not to mention it to anyone.
 20|1|B|Peter and the boys finish the treehouse, but messages from Doug's father keep demanding more time with his son. They are stuck playing with Stewie's worst enemy or facing court.
@@ -166,7 +166,7 @@ const STORIES_4_RAW = String.raw`
 20|3|B|Half of Stewie's Halloween candy disappears. Chris says that Peter used to rob him too and helpfully shows Stewie a hiding place in the backyard.
 20|3|A|When Quagmire says that Carrie may be the one, Brian hands her an engagement ring on his behalf. She says yes and moves in with a whole pack of rescue dogs that take over the house.
 20|3|A|At the engagement party, Quagmire says the word "walk" in his speech and is trampled. He finally admits that he hates dogs and that Brian was in on the act.
-20|3|A|Carrie leaves him, not because of the dogs, but because he lied to her. Quagmire admits that Brian had a point and still promises to get even with him.
+20|3|A|Carrie could have lived with the truth about the dogs, but not with the lie, and she leaves. Quagmire concedes that Brian had a point and still promises to get even with him.
 20|3|B|Stewie's buried candy vanishes as well, and he is heartbroken. He never learns that Chris was Peter's partner the whole time and that the two are sharing the loot.
 20|3|end|Mayor Wild West closes the evening with a public service message, urging the men at home to get a colonoscopy.
 20|4|open|Chris wants advice about a girl, so Peter hands him a stack of 1980s movies on tape. Chris copies what he sees, and Joe brings him home in trouble.
@@ -250,7 +250,7 @@ const STORIES_4_RAW = String.raw`
 20|14|A|In the Game of Thrones spoof, a line of unlucky brothers dies one after another, and Stewie's nasty little prince becomes the heir. Then Peter's character shows up to claim the crown.
 20|14|A|The new king spends his power on petty laws about bragging and wedding pictures. An army of the dead invades, and hardly anybody lives to sit on the throne.
 20|14|B|In the Succession spoof, Peter is a tycoon who must choose which child gets his company, although he swears that he has decades left. None of them impresses him.
-20|14|B|At the last second, he hands the whole business to Gwendoline Christie. She was only passing through, because she was late for the Game of Thrones sketch.
+20|14|B|At the last second, he hands the whole business to Gwendoline Christie. She was only passing through on her way to the first sketch, for which she was late.
 20|14|C|The guys play the gossiping parents in Big Little Lies, with Chris as the new father in town. His son is accused of hurting a classmate, and somebody has left a mess at the foot of the school stairs.
 20|14|end|Peter is the only one who enjoyed any of it. Chris adds up the Emmys won by the three real shows and gets 114, against none for theirs, which wipes the smile off Peter's face.
 20|15|open|Meg meets a charming stranger named Seymour at the bowling alley and offers him a ride home. He makes a stop on the way, and she finds herself driving a getaway car.
@@ -330,7 +330,7 @@ const STORIES_4_RAW = String.raw`
 21|4|A|At the Pewterschmidt mansion, Peter takes a plate up to Babs, who is in bed watching celebrity news. The theme comes on, and the hypnosis works on the wrong woman.
 21|4|B|Stewie lures the two critics back with the promise of a fine tennis ball. He force-feeds them dry quiche and aims a crossbow at them, and they talk their way out by praising the crossbow.
 21|4|A|The ride home is silent. Peter gets to the trash can and is violently sick, and then he hears Meg turn on Extra in the next room.
-21|4|end|Stewie realizes that even the crossbow compliments were fake, and he shoots Brian and Chris after all. One accidental look at Meg makes him turn the weapon on himself.
+21|4|end|Stewie realizes that even the crossbow compliments were fake, and he shoots Brian and Chris after all. Before the night is over, he has shot himself, too.
 21|5|open|A romantic moment on a staircase leaves Jerome in a wheelchair. The guys want to pay for surgery that could help him walk, and Joe suggests selling a calendar of men in uniform.
 21|5|A|The photo shoot is a success, and the calendar sells. Then everyone notices that Cleveland's picture shows more of him than he meant to, and the post office fires him.
 21|5|A|Peter tells an offensive joke at the brewery and brings Cleveland in to prove that he has a Black friend. Cleveland knows every road in town so well that Preston hires him to run deliveries.
@@ -412,7 +412,7 @@ const STORIES_4_RAW = String.raw`
 21|14|B|Brian finally calms Stewie by telling him that he did not see what he thinks he saw. He adds that parents tell small lies for their children's own good.
 21|14|end|Dr. Hartman warns Peter not to strain his voice, but Meg eggs him on until he gives her one last insult. She wins the championship, and her reward is a picture on the wall at Applebee's.
 21|15|open|Lois insists on telling the family about a dream she had. Meg and Chris knock themselves out with emergency pills, and Stewie escapes with Brian to the sinking Titanic.
-21|15|A|One of Carter's ships spills oil into the Gulf of Mexico, and he needs good press. Lois will not let him pin it on Peter, so he poses for pictures with an orphan named Tatum.
+21|15|A|A Pewterschmidt ship causes an oil spill in the Gulf of Mexico, and Carter needs good press. Lois will not let him pin it on Peter, so he poses for pictures with an orphan named Tatum.
 21|15|A|To his own surprise, Carter enjoys the girl's company and adopts her. Lois remembers how he ignored her as a child, when he took eight years to learn her name, and she burns with jealousy.
 21|15|A|He takes everyone to the zoo, the very trip that he always refused to make with Lois. She is so wrapped up in her feelings that she loses track of Tatum.
 21|15|A|The family splits up to search, which Chris takes literally by dividing in two. They find the girl in the gorilla exhibit, where a zookeeper has just been killed trying to reach her.
@@ -453,7 +453,7 @@ const STORIES_4_RAW = String.raw`
 21|20|open|Meg is happy in Russia with Ivan, although she misses some comforts from home. A harmless post about cheeseburgers counts as an insult to Putin, and agents shoot her with a dart.
 21|20|A|She pulls through, and Ivan is so shaken that he proposes with a ring dug up from his mother's grave. They marry, but Meg is sad that her family is not there.
 21|20|B|Chris brings home a yearbook without a single picture of himself in it. Lois tells him to join a club, but nothing suits him, not even Peter's old Peter Club.
-21|20|B|Chris learns that Principal Shepherd secretly makes adult videos to add to his tiny salary, using the school as a set. He joins the crew in exchange for activity credit and tells Lois that he is on the debate team.
+21|20|B|Chris learns that Principal Shepherd has been using the school for a secret and very improper video business. He joins in for activity credit and tells Lois that he is on the debate team.
 21|20|A|Ivan suggests visiting America and lends Meg his phone to call home. Then she hears him bragging at the bar that he only married her for a green card.
 21|20|A|Meg uses the phone to post insults about Russia and Putin in Ivan's name. She strolls out as the agents arrive with their darts, tosses the phone in the snow, and heads back to Quahog.
 21|20|B|Lois uncovers the video business and reports it to the school board. Chris explains that it was paying for budget cuts and that he finally found something he was good at.
@@ -527,7 +527,7 @@ const STORIES_4_RAW = String.raw`
 22|9|A|Peter puts Kevin in the town's Nativity play, with Meg as Mary. The crowd is cold until Peter gives a speech about the simple joy of network television, and Kevin becomes solid again.
 22|9|A|Forgotten sitcom stars walk out of a cornfield, and executives rush up with offers. Kevin rises into the sky in a burst of stars, and Lois lets Peter have his TV back.
 22|9|end|Stewie and Brian finally pitch their show at a studio, but the executives have already bought an idea from Chris. Stewie tries another producer and gets a computer thrown at him.
-22|10|open|At the brewery picnic, Preston offers a five-night stay at his cabin in Maine to whoever wins the egg toss. Peter and Lois win by using a hard-boiled egg.
+22|10|open|At the brewery picnic, the prize for the egg toss is five nights at Preston's cabin in Maine. Peter and Lois win by using a hard-boiled egg.
 22|10|A|Peter invites Quagmire, the Swansons, and Cleveland's family to come along. Lois agrees once she realizes that she will be able to yell at other people's children.
 22|10|A|A high-fiber cereal leads Lois to ruin the main toilet, and Peter takes the blame. Quagmire's strict schedule also makes him miss the trained bear show that he has wanted to see since he was a boy.
 22|10|A|He finally reaches the bear show and learns that it has closed for good. Peter comes back and screams at everyone, burns the schedule, and wrecks part of the cabin in the process.
@@ -596,7 +596,7 @@ const STORIES_4_RAW = String.raw`
 23|1|A|Rooster blames Maverick for his father's death, and he is also angry that his mother was left out of the sequel. The two fly a dangerous mission together all the same, and they pull it off.
 23|1|A|On the way home, they are shot down by Charlie, who is furious about being left out of the sequel too. She takes both men prisoner, and being stuck together finally helps them make peace.
 23|1|A|Maverick and Rooster escape in a stolen jet with the women close behind. Iceman, whom everybody believed to be dead, swoops in to save them, says that he is healthy, and dies for real.
-23|1|end|The pilots return to base as heroes. Peter brags about how much money the real sequel made, then jumps out of an airplane with Tiny Tom Cruise.
+23|1|end|The pilots return to base as heroes. Peter brags about how much money the real sequel made, then goes skydiving with Tiny Tom Cruise.
 23|2|A|Peter jokes with the guys by text while he eats the one salad he promised Lois he would have every year. Cleveland and Quagmire laugh, but Joe only sends a thumbs-up.
 23|2|A|Peter demands to know why, and Joe tells him the truth: he has never found Peter funny. For a man who thinks of himself as the comedian of the group, it is a terrible blow.
 23|2|B|Lois hears how little supervision there will be on the class trip to Washington, D.C., and signs up as a chaperone. She embarrasses Chris and Meg, and their friends want nothing to do with her.
@@ -613,7 +613,7 @@ const STORIES_4_RAW = String.raw`
 23|3|A|Peter's idea of helping is to talk the justices into banning marriage for everybody, straight couples included. Brett walks in and stops things before they can vote.
 23|3|A|Peter asks for one last word. He argues that letting gay people marry really takes away their freedom, and that backward logic is enough to save same-sex marriage.
 23|3|end|Brett slips something into Peter's drink to send him on his way. Peter wakes up at home, back in his own life.
-23|4|A|Lois is going to a 1990s nostalgia concert with Bonnie, Donna, and Elle Hitler, as long as Peter watches Stewie. His nonsense with the guys, which leaves him inside a block of ice, makes her late.
+23|4|A|Lois has a girls' night planned with Bonnie, Donna, and Elle Hitler, at a concert of 1990s acts, as long as Peter watches Stewie. His nonsense with the guys, which leaves him inside a block of ice, makes her late.
 23|4|A|The women end up at a bar called The Tipsy Shrimp, where Seamus is dying onstage at an open mic night. Lois heckles him so well that her friends push her to take a turn.
 23|4|A|She lets loose about life with Peter, and the crowd loves it. Calling herself Lois C.K., she picks up weeks of bookings and then an offer of her own regional TV special.
 23|4|A|Peter knows nothing about it until Joe tells him that he is the whole act. Hurt, he turns into a sensible, well-behaved husband so that she will have nothing left to say.
@@ -623,7 +623,7 @@ const STORIES_4_RAW = String.raw`
 23|4|end|Joe takes over the special with political jokes, to an audience set up to clap for every one, and Lois is not pleased. Sir Mix-a-Lot sees out the credits with a music video.
 23|5|A|Hoping to find love, Meg joins a farm-themed dating show where everybody wears an animal costume. Dressed as a pig, she clicks right away with a guy in a chicken suit.
 23|5|A|They are the first couple sent home, and then he makes a confession. It is not a suit: he is a real chicken named Nugget, and his father is Ernie the Giant Chicken, Peter's great enemy.
-23|5|A|The two keep dating in secret until Nugget sneaks into Meg's room and Peter discovers him. Nugget's good manners at dinner make no difference, and Peter tells Meg to choose.
+23|5|A|They hide the romance, but one night Peter catches Nugget sneaking into Meg's room. Nugget's good manners at dinner make no difference, and Peter tells Meg to choose.
 23|5|A|Meg chooses Nugget and moves in with the chickens. Peter celebrates at first, then finds that he misses her, and his attempt to trade basketball star Brittney Griner for her goes nowhere.
 23|5|A|The two families run into each other at the bowling alley, and Ernie makes fun of Peter. Meg is surprised to find that she feels sorry for her dad.
 23|5|A|Ernie orders her to disown Peter or leave. She tells the two fathers that they are exactly alike, breaks up with Nugget, cuts off Ernie's head, and goes home.
@@ -789,8 +789,8 @@ const STORIES_4_RAW = String.raw`
 24|6|C|The third is a lost 1960s variety show hosted by Quagmire. He stumbles through songs and sketches and explains each of his own jokes, while Peter complains from off camera.
 24|6|C|Quagmire's guests include Orson Welles, and he has to ask the crowd not to whistle at his niece. He signs off because the 1970s have come and will not need him.
 24|6|end|Stewie tries to wrap things up, but the marching band from Quagmire's show comes through. He has to stand aside and let it pass.
-24|7|A|Brian shows Stewie that he can smell what illness a person has. At Meg's birthday sleepover, he steals a bra that he thinks is Patty's, and his nose tells him that its owner has cancer.
-24|7|A|The bra is Meg's. Told that she may be dying, she names her last wish, a plate of trash can nachos at Chaz Inferno's in Florida, and Brian agrees to take her.
+24|7|A|Brian shows Stewie that he can smell what illness a person has. At Meg's birthday sleepover, he picks up some clothing that he thinks is Patty's, and his nose tells him that its owner has cancer.
+24|7|A|The clothing is Meg's. Told that she may be dying, she names her last wish, a plate of trash can nachos at Chaz Inferno's in Florida, and Brian agrees to take her.
 24|7|B|The sleepover gets Peter hooked on truth or dare. He plays with Lois, who quits when he asks how many men she has slept with, and he cannot let it go.
 24|7|A|On the road, Dr. Hartman calls to tell Meg that she is healthy. She is having too much fun to stop, so she keeps the news from Brian.
 24|7|B|To end the nagging, Lois takes a dare and rollerblades off Joe's roof toward the pool. She misses the water and breaks her leg.
@@ -808,7 +808,7 @@ const STORIES_4_RAW = String.raw`
 24|9|A|They go to the Quahog Havana Club, where the loud horns and the smoke give Brian a migraine, and he passes out. He wakes up with a Cuban accent and cannot get rid of it.
 24|9|B|Peter and Lois have a lovely double date with a couple named Crystal and Clay. Then the neighbors warn Peter that the two of them are swingers.
 24|9|A|Brian is afraid that Carmen will think he is mocking her. He goes to her cousin's wedding with a necklace that uses AI to change his voice, though it stops for commercials.
-24|9|B|Peter and Lois are not interested, but they very much want to be asked. They flirt harder and harder, until Crystal and Clay explain that they only want to be friends.
+24|9|B|Peter and Lois are not interested, but they very much want to be asked. They flirt harder and harder, until Crystal and Clay say that they have no interest in them that way.
 24|9|A|Stewie's chicken nuggets attract squirrels, which chew through the wires of the necklace. The accent comes out, the whole wedding is insulted, and Carmen's parents lead a bread fight.
 24|9|A|Brian is knocked into a fountain and gets his own voice back. He has lost Carmen for good.
 24|9|B|Peter and Lois argue about what they did wrong, and the argument turns passionate on Crystal and Clay's couch. Their hosts throw them out.
@@ -829,12 +829,12 @@ const STORIES_4_RAW = String.raw`
 24|11|B|Peter makes a fake profile with pictures of Chris's bus driver, and Lois agrees to a date. She explains that she only wanted to feel attractive, just as he did, and they promise to compliment each other more.
 24|12|open|Peter, Joe, Cleveland, and Quagmire all have colonoscopies on the same day. They rent a cabin to get through the preparation together, and it has only one bathroom.
 24|12|A|The others get clean results, but Dr. Hartman finds a 1980s G.I. Joe figure inside Peter. Cleveland looks it up and learns that it is worth $100,000.
-24|12|B|Brian helps out on Stewie's field trip to the animal shelter, where a kitten starts to win him over. It startles him, and he kills it on instinct.
+24|12|B|Stewie's class visits an animal shelter with Brian as a helper, and a kitten starts to win him over. Then it startles him, and his instincts take over and he kills it.
 24|12|B|Mayor Wild West announces that the kitten was his and swears to punish whoever took it. Stewie and Brian find a double among Elle Hitler's cats, and Brian attacks that one too.
 24|12|A|Peter will not share the money, so his friends take him to court. Chris studies the very specific law that applies and wins the case for his dad.
 24|12|A|At Chris Christie's auction house, Peter is about to be rich. He decides that no amount is worth losing his friends, and he swallows the toy.
 24|12|B|Brian and Stewie confess to the mayor, who says that his cat was only playing dead and is perfectly fine. Brian's punishment is to be called a bad boy six times.
-24|12|end|Quagmire wants to rent the same cabin next time, but the owner is furious about the mess. Consuela is sent to clean it, takes one look, and throws away the whole house.
+24|12|end|Quagmire wants to rent the same cabin next time, but the owner is furious at how they left it. Consuela arrives to clean, takes one look, and throws away the whole house.
 24|13|A|Stewie is sad to be single until he announces that Rupert has proposed. Brian expects to be best man, but the honor goes to Chris, and Brian is told to carry the rings.
 24|13|B|Peter and Lois stay in for date night and decide to film themselves in bed. They are ashamed of how it looks, and then Peter posts it to YouTube by accident.
 24|13|A|Stewie treats Brian badly through all of the wedding planning. At the bachelor party, everybody has fun while Brian runs errands.
