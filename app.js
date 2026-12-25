@@ -602,7 +602,7 @@ menus.forEach(b => {
   b.parentElement.addEventListener('keydown', e => {
     if (e.key === 'Escape' && !b.nextElementSibling.hidden) { shut(); b.focus(); }
     if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return; e.preventDefault(); if (b.nextElementSibling.hidden) b.onclick();
-    const all = [...b.nextElementSibling.children], n = all.indexOf(document.activeElement); all[(n + (e.key === 'ArrowDown' ? 1 : n < 0 ? 0 : -1) + all.length) % all.length].focus();
+    const all = [...b.nextElementSibling.querySelectorAll('a')], n = all.indexOf(document.activeElement); all[(n + (e.key === 'ArrowDown' ? 1 : n < 0 ? 0 : -1) + all.length) % all.length].focus();
   });
 });
 document.addEventListener('pointerdown', e => { if (!e.target.closest('.menu')) shut(); });
