@@ -948,6 +948,20 @@ shauna|peter|enemies|Peter fought the renaming that Brian had taken on for her.|
 rabbi-goldberg|peter|knows|They crossed paths when Peter tried to make Chris Jewish.|3x22
 rabbi-goldberg|max-weinstein|knows|They both appear in the same two episodes about faith.|8x2
 seamus-son-woody|seamus|family|Seamus is his father, right down to the wooden limbs.|18x9
+sheila|stewie|knows|Stewie told her story to make a point about Meg.|11x7
+muddy-drawers|peter|knows|Jerome told Peter his story to set him straight about rock history.|20x2
+sujin|joe|knows|Joe came to Korea with the guys to see how her soap opera ended.|14x10
+sujin|cleveland|knows|Cleveland helped to sing the pop song that got Quagmire to leave her.|14x10
+dottie-airbnb|brian|knows|Brian and the kids played cornhole in the yard of her rental.|21x17
+lady-redbush|peter|knows|A psychic told Peter her story as part of his own past life.|7x16
+king-stewart|peter|knows|He is in the story a psychic told Peter about a past life.|7x16
+dr-kaplan|peter|knows|Peter helped to send Brian to him, and a water fight with Lois solved the case.|2x4
+charles-yamamoto|peter|knows|Peter was at the fat camp too, because he weighed even more than Chris.|10x16
+heddy-toothbrace|peter|knows|Peter plays Mac, the detective she hires.|20x9
+emma-vet-nurse|jesus|knows|Brian went back in time to change her religion by talking Jesus into comedy.|22x15
+amanda-barrington|carter|knows|Carter tried so hard to please her family that their club threw him out.|11x22
+ellie|peter|knows|Peter and the family saw Brian enter a dog show just to win her.|16x10
+anthony-boyfriend|peter|knows|Peter was so amazed that Meg had a boyfriend that he helped to show him off.|8x13
 `;
 // Episodes each character appears in, mostly from the wiki's cast lists. * means nearly every episode.
 // Plain mentions and scenes only on the DVD are left out, and the lists have gaps.
