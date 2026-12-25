@@ -9,7 +9,7 @@ const fgScores = (() => {
   const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
   const clock = s => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, '0')}`;
   const call = async (fn, args) => {
-    const stop = new AbortController(), t = setTimeout(() => stop.abort(), 9000);
+    const stop = new AbortController(), t = setTimeout(() => stop.abort(), fn.startsWith('clam') ? 9000 : 20000); // a table is asked about every couple of seconds; scores can wait for a slow connection
     try {
       const r = await fetch(`${SCORE_DB.url}/rest/v1/rpc/${fn}`, { method: 'POST', signal: stop.signal, body: JSON.stringify(args),
         headers: { 'Content-Type': 'application/json', apikey: SCORE_DB.key, ...(SCORE_DB.key.startsWith('eyJ') ? { Authorization: 'Bearer ' + SCORE_DB.key } : {}) } });
