@@ -17,7 +17,7 @@
 <link rel="icon" href="favicon-192.png?v=7e857ce50f" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=09bb73f740">
 <meta name="theme-color" content="#d2161e">
-<link rel="stylesheet" href="style.css?v=5154310c99">
+<link rel="stylesheet" href="style.css?v=c07e4a97da">
 <link rel="stylesheet" href="home.css?v=07a56a9554">
 <link rel="stylesheet" href="story.css?v=d568b9880c">
 <link rel="stylesheet" href="people-map.css?v=9f5283122a">
@@ -27,6 +27,7 @@
 <link rel="stylesheet" href="puzzles.css?v=6e476beaca">
 <link rel="stylesheet" href="course.css?v=a7dd1d697d">
 <link rel="stylesheet" href="spotit.css?v=aab368d3c9">
+<link rel="stylesheet" href="gagmap.css?v=cc45658a09">
 <link rel="stylesheet" href="corrections.css?v=f005c83ad4">
 <link rel="stylesheet" href="phone.css?v=90d3ff9924">
 </head>
@@ -105,21 +106,21 @@
   <section id="v-story" hidden></section>
   <section id="v-gags" hidden>
     <div class="cork">
-      <div class="gtop"><h1>The running gag map</h1><div id="gsum" aria-live="polite"></div></div>
-      <h2 class="sr">The map</h2>
-      <div class="web" id="web">
-        <svg id="strings" aria-hidden="true"></svg>
-        <div id="tip" role="status" hidden></div>
-        <div class="pins" id="pins-l"></div>
-        <div class="paper"><div class="grid" id="grid" role="img" aria-label="Grid of every episode by season. Episodes with a running gag are colored in. Use the episode menu below the map to choose one."></div>
-          <p class="key"><i></i>No gag listed <i class="n1"></i>1 or 2 <i class="n2"></i>3 to 5 <i class="n3"></i>6 or more</p></div>
-        <div class="pins" id="pins-r"></div>
+      <div class="gm-top"><div><h1>The running gag map</h1><p><span id="gm-count"></span> Pick a picture and follow its strings.</p></div>
+        <div class="gm-find"><label>Find a gag<input type="search" id="gm-q" placeholder="Try pizza" autocomplete="off"></label><button class="btn" id="gm-any">Surprise me</button></div>
+        <p id="gm-found" class="count" role="status"></p></div>
+      <div class="gm-web" id="gm-web">
+        <svg id="gm-strings" aria-hidden="true"></svg>
+        <div id="gm-tip" role="status" hidden></div>
+        <div class="gm-left" id="gm-left"></div>
+        <div class="gm-paper"><h2 id="gm-title">Every episode</h2><p id="gm-hint"></p>
+          <div id="gm-grid" role="img" aria-label="Grid of every episode by season. A darker square has more running gags in it. Use the episode menu below the grid to choose one."></div>
+          <p id="gm-key"></p>
+          <label>Go to an episode<select id="gm-ep"></select></label></div>
       </div>
     </div>
-    <div class="body">
-      <div class="filters"><label class="wide">Go to an episode<select id="gep"></select></label></div>
-      <div id="glist"></div>
-    </div>
+    <div id="gm-more" hidden></div>
+    <div class="body"></div>
   </section>
   <section id="v-cast" hidden><div class="body"><h1>The people behind the voices</h1><ul class="wall" id="cast"></ul></div></section>
   <section id="v-play" hidden><h1 class="sr" id="play-h">Play</h1><div id="clam-bar" hidden></div><div id="play-top"></div><div class="stage" id="play"></div></section>
@@ -188,8 +189,9 @@
 <script src="playground.js?v=e167bffb82"></script>
 <script src="data/clues.js?v=155ecfd8b7"></script>
 <script src="spotit.js?v=2ae75bdae2"></script>
+<script src="gagmap.js?v=fd5745cabb"></script>
 <script src="search.js?v=8130fed75a"></script>
-<script src="app.js?v=49d0b179cf"></script>
+<script src="app.js?v=b57df88aa2"></script>
 <script src="corrections.js?v=59ebacc097"></script>
 <script src="analytics.js?v=5971e1540c"></script>
 </body>
