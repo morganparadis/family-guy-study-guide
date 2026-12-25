@@ -1,10 +1,12 @@
 // Checks "Dare a friend" (dare.js) from both sides in a stand-in browser: finishes real quizzes, copies the link, opens it as somebody else, and
 // compares the questions. Then damaged links, questions that are gone, names full of HTML, who wins, and points. Run: node scripts/check-dare.mjs
+import { readFileSync } from 'node:fs';
 import { openTab } from './page-lib.mjs';
 const root = new URL('../', import.meta.url), started = performance.now(), KEY = 'fg-study-v1';
 let bad = 0, n = 0; const ok = (what, v) => { n++; if (!v) { bad++; console.log('FAIL', what); } }, eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const REST = /if \(\/\^trivia\\b\/\.test\(page\)\) \{ await fgLate\('trivia'\);/; // where the questions a dare does not ask for start to come. In a tab that keeps "hold," they never do
 const change = (f, s) => f === 'dare.js' ? s + '\n;Object.assign(globalThis, { packDare, unpackDare, dareWho, dareName, dareDeck, DARE_ORDERS });'
-  : f === 'app.js' ? s.replace(/\}\s*$/, ';globalThis.T = { store, facts, dares, build, LEVELS, parts: () => ({ facts, factQ, typed, openEnded, keyOf }) };\n}') : f === 'scores.js' ? s.replace(/https:\/\/\w+\.supabase\.co/, 'https://x.invalid') : s;
+  : f === 'app.js' ? s.replace(/\}\s*$/, ';globalThis.T = { store, facts, dares, build, LEVELS, parts: () => ({ facts, factQ, typed, openEnded, keyOf }), files: () => QUIZ_IN.filter(Boolean).length, all: () => !!done.quiz };\n}').replace(REST, m => "if (localStorage.getItem('hold')) await new Promise(() => {});" + m) : f === 'data/pieces/dare-where.js' ? s + '\n;globalThis.WHERE = DARE_WHERE;' : f === 'scores.js' ? s.replace(/https:\/\/\w+\.supabase\.co/, 'https://x.invalid') : s;
 const somebody = async (kept = {}) => {
   const tab = await openTab({ root, hash: '#trivia', kept, change, onError: e => ok('no errors: ' + (e?.stack || e), false), hide: f => /analytics/.test(f) }); await tab.settle(600);
   const $ = id => tab.doc.getElementById(id), T = tab.box.T; let copied = ''; tab.box.navigator.clipboard.writeText = async t => { copied = t; };
@@ -50,6 +52,14 @@ const gone = { ...d, qs: d.qs.map((q, i) => i === 1 || i === 4 ? { ...q, id: 'zz
 { const qs = bob.quiz().qs, first = qs.map(shape); ok('stand-ins fill the gaps and the rest stay put', qs.length === d.qs.length && new Set(qs.map(q => q.q)).size === qs.length); await bob.open('#trivia/' + pack(gone)); await bob.press('dare-go'); ok('everybody gets the same stand-ins', eq(bob.quiz().qs.map(shape), first)); await bob.play(5); ok('and the end says it too', /2 questions have been changed/.test(bob.html())); await bob.open(await bob.link('')); ok('sent back, it has nothing missing, and no name is fine', /A friend dares you/.test(bob.html()) && !/taken out/.test(bob.html())); }
 { const x = ann.T.facts.find(x => x.wrong.length === 3), p = ann.T.parts(), make = f => ann.tab.box.dareDeck({ ...p, facts: [f], made: [] }), q = make(x).note(p.factQ(x)); ok('a question is found by its words', make(x).find(q)?.q === x.q); ok('a new answer or choice makes it a different question', !make({ ...x, a: 'x' }).find(q) && !make({ ...x, wrong: ['x', ...x.wrong.slice(1)] }).find(q)); }
 { const p = ann.T.dares(), ids = new Map(); for (const x of ann.T.facts) ids.set([x.q, x.a, ...x.wrong].join('|'), 1); const deck = ann.tab.box.dareDeck({ ...ann.T.parts(), made: [] }); ok(`no two questions share a code (${deck.own.size} of ${ids.size})`, p && deck.own.size === ids.size); }
+
+// ---- a link opened on a new page gets only the files its questions are in ----
+{ await ann.tab.box.fgLate('dare-where'); await ann.tab.settle(50); const W = ann.tab.box.WHERE, deck = ann.tab.box.dareDeck({ ...ann.T.parts(), made: [] }), ids = [...deck.own.keys()]; ok('data/pieces/dare-where.js knows every question, in order', W.length === ids.length * 3 && ids.every((id, i) => id.slice(2) === W.slice(i * 3, i * 3 + 3)));
+  ok('app.js still has the line this holds back', REST.test(readFileSync(new URL('app.js', root), 'utf8')));
+  const parts = ann.T.parts(), four = parts.facts.filter(x => x.wrong.length === 3), pick = [0, 12, 25].map(i => four.find(x => x === parts.facts[i + 1200]) || four[i]), part = { ...d, name: 'Ann', right: 1, qs: pick.map(x => deck.note(parts.factQ(x))) };
+  for (const [what, link, few] of [['three questions', part, true], ['one of them gone', { ...part, qs: part.qs.map((q, i) => i ? q : { ...q, id: 'zzzz1' }) }, false]]) {
+    await ann.open('#trivia/' + pack(link)); await ann.press('dare-go'); const want = ann.quiz().qs.map(shape), cold = await openTab({ root, hash: '#trivia/' + pack(link), kept: { hold: '1' }, change, onError: e => ok('no errors: ' + (e?.stack || e), false), hide: f => /analytics/.test(f) }); await cold.settle(600);
+    cold.fire(cold.doc.getElementById('dare-go'), 'click'); await cold.settle(600); const T = cold.box.T; ok(what + ': a new page asks the same', eq(T.store.quiz?.qs.map(shape), want)); ok(`${what}: ${few ? 'only their files' : 'all of the files'} (${T.files()})`, few ? T.files() <= 5 && !T.all() : T.all()); } }
 
 // ---- who wins ----
 for (const [a, b, who] of [[[8, 50], [7, 5], 1], [[7, 5], [8, 50], -1], [[8, 50], [8, 60], 1], [[8, 60], [8, 50], -1], [[8, 50], [8, 50], 0], [[8, 0], [8, 50], 0]]) ok(`${a} against ${b}`, dareWho({ right: a[0], secs: a[1] }, { right: b[0], secs: b[1] }) === who);

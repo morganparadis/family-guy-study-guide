@@ -41,10 +41,10 @@ const unpackDare = text => {
 // who won: 1 is you, -1 is them, 0 is nobody. The same score goes to the faster one, when both times are known.
 const dareWho = (me, them) => Math.sign(me.right - them.right) || (me.secs && them.secs ? Math.sign(them.secs - me.secs) : 0);
 
-// Finds the questions again. made: [[things, ask, choices]] for the questions the site puts together from its lists.
-const dareDeck = ({ facts, made, factQ, typed, openEnded, keyOf }) => {
+// Finds the questions again. hand: the questions that are here so far, which can grow, and facts: all of them, once they are. made: [[things, ask, choices]] for the questions the site puts together from its lists.
+const dareDeck = ({ facts, hand = facts, made, factQ, typed, openEnded, keyOf }) => {
   const own = new Map(), ours = new Map(), ownId = x => dareSign(5, x.q, x.a, ...[...x.wrong].sort());
-  for (const x of facts) own.set(ownId(x), x);
+  let had = 0; const learn = () => { for (; had < hand.length; had++) own.set(ownId(hand[had]), hand[had]); }; learn();
   for (const [things, ask, choices] of made) { const by = new Map(); for (const c of choices) by.set(dareSign(4, c), c); for (const x of things) { const q = ask(x); ours.set(dareSign(5, 'made', q.q, q.a), { x, q, by }); } }
   const sorted = q => [q.a, ...q.wrong].sort();
   const orderOf = (opts, base) => { const left = [...base], at = opts.map(o => { const i = left.indexOf(o); left[i] = null; return i; }); return DARE_ORDERS.findIndex(o => o.every((x, i) => x === at[i])); };
@@ -72,14 +72,24 @@ const dareDeck = ({ facts, made, factQ, typed, openEnded, keyOf }) => {
     });
     return { qs: qs.filter(Boolean), swaps };
   };
-  return { note, find, deal, own, ours };
+  // the signs of a finished quiz's questions that have to be looked for before a link can be written: note has to know if one is ours or put together by the site
+  const unsure = qs => qs.map(q => ownId({ ...q, wrong: wrongOf(q) })).filter((id, i) => !own.has(id) && ours.has(dareSign(5, 'made', qs[i].q, qs[i].a)));
+  return { note, find, deal, own, ours, learn, unsure };
 };
 
 // ---- what people see ----
 // h: what app.js knows and this file needs (see dares there)
 const startDares = h => {
   const { esc, plural, store, save, LEVELS, RANGES, RANGE, inRange } = h, $ = id => document.getElementById(id), ranges = Object.keys(RANGES);
-  let kept; const deck = () => kept ||= dareDeck(h.deck());
+  let kept, spots; const deck = () => { kept ||= dareDeck(h.deck()); kept.learn(); return kept; };
+  // which of the question files hold these signs: a list of numbers, or null when one is in none of them, or when the list of signs (data/pieces/dare-where.js) is not here
+  const filesOf = ids => {
+    if (typeof DARE_WHERE === 'undefined') return null; if (!spots) { spots = new Map(); for (let i = 0; i < DARE_WHERE.length; i += 3) { const s = DARE_WHERE.slice(i, i + 3); spots.set(s, [...spots.get(s) || [], i / 3 % h.files]); } }
+    const at = ids.filter(id => !deck().own.has(id)).map(id => spots.get(id.slice(2))); return at.every(Boolean) ? [...new Set(at.flat())] : null;
+  };
+  // the files a link needs, and none for a damaged one. Null means a question is gone, and choosing its stand-in takes all of them.
+  const files = code => { const d = unpackDare(code); return !d ? [] : d.qs.every(q => q.form < 26 || deck().find(q)) ? filesOf(d.qs.filter(q => q.form < 26).map(q => q.id)) : null; };
+  const filesFor = z => [...new Set(deck().unsure(z.qs).flatMap(id => filesOf([id]) || []))]; // the same for writing a link. One in none of the files is not ours, and that settles it
   const clock = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`, on = name => name ? `<bdi>${esc(name)}</bdi>` : '';
   const mine = z => ({ right: z.right - (z.waved || 0), secs: z.secs ? Math.max(1, Math.round(z.secs)) : 0 }); // answers waved through as right do not count against somebody else
   const got = (x, n) => `${x.right} out of ${n}${x.secs ? ` in ${clock(x.secs)}` : ''}`;
@@ -89,10 +99,11 @@ const startDares = h => {
   const pay = z => { const p = paid(), n = [...new Set((z.good || []).map(i => key(z.qs[i])))].filter(k => !p[k]).length; spend(z.qs); z.paid = n; return n; };
   const swapNote = n => n ? `<p>${n === 1 ? 'One question has' : `${n} questions have`} been changed or taken out since this was sent, so ${n === 1 ? 'a different one is' : 'different ones are'} standing in. Blame us, not your friend.</p>` : '';
 
-  const open = code => { const d = unpackDare(code); if (!d) return { bad: true }; const range = ranges[d.range]; return { ...d, range, ...deck().deal(d, x => inRange(x, range)) }; };
+  // short: some of its questions are still on their way. What it says until then comes from the link.
+  const open = code => { const d = unpackDare(code); if (!d) return { bad: true, code }; const range = ranges[d.range]; if (!h.all() && !d.qs.every(q => deck().find(q))) return { ...d, code, range, swaps: 0, short: true }; return { ...d, code, range, ...deck().deal(d, x => inRange(x, range)) }; };
   const intro = d => {
     if (d.bad) return '<h2>This dare got scrambled</h2><div class="card"><p>Part of the link is missing or was changed on the way here. Ask your friend to send it again, and copy all of it this time.</p><div class="row"><a class="btn go" href="#trivia">Play regular trivia</a></div></div>';
-    const n = d.qs.length, p = paid(), old = d.qs.every(q => p[key(q)]), z = store.quiz, busy = z && z.i < z.qs.length;
+    const n = d.qs.length, p = paid(), old = !d.short && d.qs.every(q => p[key(q)]), z = store.quiz, busy = z && z.i < z.qs.length;
     return `<h2 class="dn">${on(d.name) || 'A friend'} dares you</h2><div class="card"><p class="q">Beat ${got(d, n)}.</p><p>${plural(n, 'question')}, ${LEVELS[d.level]} level${d.range ? `, ${RANGE(d.range).replace('S', 's')}` : ''}. ${d.swaps === n ? 'You get the same number of questions' : `You get ${d.swaps ? 'nearly' : 'exactly'} the same questions in the same order`}${d.type || d.level === 5 ? ', and you type every answer' : ''}.${d.secs ? ' If you tie, the faster one wins, and the clock starts when you do.' : ''}</p>${swapNote(d.swaps)}${old ? '<p>You have had these questions in a dare before, so there are no points in it this time. Only glory.</p>' : ''}${busy ? `<p>You are in the middle of another quiz, on question ${z.i + 1} of ${z.qs.length}. Starting this one ends it.</p>` : ''}<div class="row"><button class="btn go" id="dare-go">Start</button></div></div><p><small>We did not check this score. It came in the link, so it is as honest as whoever sent it.</small></p>`;
   };
   const begin = d => {
@@ -118,5 +129,5 @@ const startDares = h => {
     return `${endBox({ id: 'dare-end', head: `<span class="dn">${head}</span>`, stamp: who > 0 ? 'Winner!' : '', say: line, more: `<div class="duel">${side('You', me, who > 0)}${side(name, them, who < 0)}</div>`, pay: z.paid || null, row: '<button class="btn go" id="dare">Send it back</button><button class="btn" id="setup">Play regular trivia</button>' })}<div class="share" id="dare-box"><p>Send it back and they get these same ${plural(n, 'question')} and your score to beat.</p></div>${z.waved ? '<p>Answers you counted as right yourself are left out here.</p>' : ''}${swapNote(them.swaps)}${extra > 0 ? `<p>${z.paid ? 'Some' : 'All'} of your right answers were on questions you have had in a dare before, so ${z.paid ? 'those' : 'they'} earned no points this time.</p>` : ''}
     ${z.miss.length ? `<div class="card"><h3 style="margin:0">Worth another look</h3><ul class="miss">${z.miss.map(m => `<li>${esc(m.q)}<br><b>${esc(m.a)}</b></li>`).join('')}</ul></div>` : ''}<p><small>Dares stay off the leaderboard, because nobody checks the score in a link.</small></p>`;
   };
-  return { open, intro, offer, ending, press, send, pay, won: z => dareWho(mine(z), z.dare) > 0 };
+  return { open, files, filesFor, intro, offer, ending, press, send, pay, won: z => dareWho(mine(z), z.dare) > 0 };
 };

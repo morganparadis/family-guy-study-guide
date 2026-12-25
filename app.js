@@ -201,8 +201,15 @@ const setKey = (len = store.len) => [store.level, len, store.range, ...(store.an
 let allDone = false; // nothing is left to ask at these settings
 // ---- dares: a link with the same questions for a friend (dare.js, which is here on every #trivia page) ----
 let facing = null, dareKit; // the dare somebody opened and has not started yet
-const dares = () => dareKit ||= startDares({ esc, plural, store, save, LEVELS, RANGES, RANGE, remember, site: SITE, nick: () => fgScores.nick() || store.nick || '', draw: () => { facing = null; drawTrivia(); }, inRange: (x, range) => { const [lo, hi] = RANGES[range]; return !range || x.seasons.some(s => s >= lo && s <= hi); },
-  deck: () => { const titles = eps.map(e => e.title), wrote = aired.filter(e => e.writer); return { facts, factQ, typed, openEnded, keyOf, made: [[refs, asks.target, refs.map(r => r.target)], [cast, asks.cast, cast.map(x => x.roles[0])], [gags.flatMap(g => g.at.map(x => ({ g, x }))), asks.gag, titles], [cuts, asks.cut, titles], [wrote, asks.writer, wrote.map(e => e.writer)]] }; } });
+const dares = () => dareKit ||= startDares({ esc, plural, store, save, LEVELS, RANGES, RANGE, remember, files: fgLate.deal.length, all: () => !!done.quiz, site: SITE, nick: () => fgScores.nick() || store.nick || '', draw: () => { facing = null; drawTrivia(); }, inRange: (x, range) => { const [lo, hi] = RANGES[range]; return !range || x.seasons.some(s => s >= lo && s <= hi); },
+  deck: () => { const titles = eps.map(e => e.title), wrote = aired.filter(e => e.writer); return { facts, hand, factQ, typed, openEnded, keyOf, made: [[refs, asks.target, refs.map(r => r.target)], [cast, asks.cast, cast.map(x => x.roles[0])], [gags.flatMap(g => g.at.map(x => ({ g, x }))), asks.gag, titles], [cuts, asks.cut, titles], [wrote, asks.writer, wrote.map(e => e.writer)]] }; } });
+// A dare needs only the files its questions are in. When that is not enough (a question is gone, or a file did not come), it gets all of them.
+const getThese = async list => { for (const f of await Promise.all(list.map(k => fgLate('quiz-' + k).then(() => k)))) addHand(f); };
+const getDare = async code => {
+  if (done.quiz) return; await fgLate('trivia');
+  try { await fgLate('dare-where'); const list = dares().files(code); if (list) { await getThese(list); if (!dares().open(code).short) return; } } catch { /* all of them, then */ }
+  await need('trivia');
+};
 // the time a question took, at most five minutes, and which ones were right
 const clockIn = (z, ok) => { if (z.at) z.secs = (z.secs || 0) + Math.min(300, Math.max(0, (Date.now() - z.at) / 1000)); if (ok) (z.good ||= []).push(z.i); };
 const putAway = () => { const z = store.quiz; if (z && z.i >= z.qs.length && Date.now() - (z.over || z.at || 0) > 36e5) { store.quiz = null; save(); } }; // somebody who comes back an hour later wants a new quiz, not the old score
@@ -242,8 +249,14 @@ const missedList = z => z.miss.length ? `<div class="card"><h3 style="margin:0">
 // the settings show before the questions are here, and Start waits for them
 const begin = async () => { const b = $('start'); if (!done.quiz) { b.textContent = 'Getting the questions...'; b.disabled = true; try { await getHand(); } catch { if (b.isConnected) b.parentElement.innerHTML = SORRY; return; } if (!$('start') || view !== 'trivia') return; } start(); };
 const tallyHere = () => done.quiz ? PLAY.tallyBox() : '<div id="tally-in"></div>'; // how many you have right out of all of them, so it waits for all of them
-// a dare is written from the whole list of questions, so its button waits for that
-const dareFrom = async b => { if (!done.quiz) { b.textContent = 'One moment...'; b.disabled = true; try { await need('trivia'); } catch { if (b.isConnected) b.parentElement.innerHTML = SORRY; return; } if (!b.isConnected) return; } dares().press(b.id, facing); };
+// a dare opens before its questions are here, so Start waits for them, and so does the button that makes one, for the little it has to look up
+const dareFrom = async b => {
+  const go = b.id === 'dare-go' && facing.code;
+  if (!done.quiz) { b.textContent = 'One moment...'; b.disabled = true; try { await (go ? getDare(go) : fgLate('trivia').then(() => fgLate('dare-where')).then(() => getThese(dares().filesFor(store.quiz))).catch(() => need('trivia'))); } catch { if (b.isConnected) b.parentElement.innerHTML = SORRY; return; } if (!b.isConnected) return; }
+  if (go) facing = dares().open(go); dares().press(b.id, facing);
+};
+// its questions came while somebody was reading what it says: that changes only if one turned out to be gone, or was in a dare before
+const dareIn = code => { if (view !== 'trivia' || facing?.code !== code || !facing.short) return; facing = dares().open(code); const b = $('dare-go'), el = document.createElement('div'); if (!b || b.disabled) return; el.innerHTML = dares().intro(facing); if (el.innerHTML === $('trivia').innerHTML) return; const on = document.activeElement === b; drawTrivia(); if (on) $('dare-go').focus({ preventScroll: true }); };
 const drawTrivia = () => { if (facing || store.quiz) drawQuiz(); else drawSetup(); };
 const drawSetup = () => {
   const el = $('trivia');
@@ -709,12 +722,14 @@ const absorb = page => Promise.all([ // files that have to be worked into what i
 ]);
 const ready = page => fgLate.has(page) && (done.canon || typeof readCanon === 'undefined') && (done.notes || typeof NOTES_RAW === 'undefined') && (done.songs || !here.songs()) && (done.ontv || !here.ontv()) && (done.stories || !here.stories()) && (done.quiz || !QUIZ.test(page)) && !noteSeason(page);
 const need = async page => { if (ready(page)) return; await Promise.all([fgLate(page), QUIZ.test(page) && fgLate('quiz'), getNotes(page)]); await absorb(page); };
-// Two pages open before all of their files are here. An episode page fills in its parts as they come, and trivia needs only a few of the questions to start.
-const epQuizAt = page => /^ep\/\w+\/quiz$/.test(page), sketch = page => page === 'trivia' ? !store.quiz || fgLate.has('trivia') : epQuizAt(page) ? !noteSeason(page) : /^ep\b/.test(page);
-const toOpen = page => page === 'trivia' ? fgLate('trivia') : epQuizAt(page) ? getNotes(page) : need(page);
+// Some pages open before all of their files are here. An episode page fills in its parts as they come, trivia needs only a few of the questions to start, and a dare says what it is while its questions come.
+const dareAt = page => page.startsWith('trivia/') && page.slice(7), knows = code => fgLate.has('trivia') && fgLate.has('dare-where') && !!dares().files(code);
+const epQuizAt = page => /^ep\/\w+\/quiz$/.test(page), sketch = page => dareAt(page) ? knows(dareAt(page)) : page === 'trivia' ? !store.quiz || fgLate.has('trivia') : epQuizAt(page) ? !noteSeason(page) : /^ep\b/.test(page);
+const toOpen = page => dareAt(page) ? Promise.all([fgLate('trivia'), fgLate('dare-where')]).then(() => knows(dareAt(page)) || need(page), () => need(page)) : page === 'trivia' ? fgLate('trivia') : epQuizAt(page) ? getNotes(page) : need(page);
 // what is needed first comes first, and the rest after it, so they do not slow each other down
 const finish = async page => {
-  if (page === 'trivia') { await fgLate('trivia'); const l = [...fgLate.deal]; for (let n = 1; l.length; n = 3) await Promise.all(l.splice(0, n).map(f => fgLate(f))); }
+  if (dareAt(page)) { await getDare(dareAt(page)); dareIn(dareAt(page)); }
+  if (/^trivia\b/.test(page)) { await fgLate('trivia'); const l = [...fgLate.deal]; for (let n = 1; l.length; n = 3) await Promise.all(l.splice(0, n).map(f => fgLate(f))); }
   else if (/^ep\//.test(page)) await getNotes(page).then(() => fillEp(), () => { if (location.hash.startsWith('#' + page)) fillEp('notes'); });
   await need(page.split('/')[0]);
 };

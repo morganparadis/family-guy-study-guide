@@ -177,6 +177,7 @@ Everything here is also fetched ahead of time once the front page is quiet, so o
 <script type="text/plain" data-late="quiz quiz-10" src="data/pieces/quiz-10.js?v=90ba0b2886"></script>
 <script type="text/plain" data-late="quiz quiz-11" src="data/pieces/quiz-11.js?v=e6d3d9910e"></script>
 <script type="text/plain" data-late="quiz-where" src="data/pieces/quiz-where.js?v=9a22416b3a"></script>
+<script type="text/plain" data-late="dare-where" src="data/pieces/dare-where.js?v=0"></script>
 <script type="text/plain" data-late="notes-1" src="data/pieces/notes-1.js?v=a6b36c1268"></script>
 <script type="text/plain" data-late="notes-2" src="data/pieces/notes-2.js?v=1796783187"></script>
 <script type="text/plain" data-late="notes-3" src="data/pieces/notes-3.js?v=e7257d11a3"></script>
@@ -259,7 +260,7 @@ fgLate = (() => {
   load.ahead = async () => { for (const t of document.querySelectorAll('[data-late]:not([data-late^="notes-"])')) if (!t.got) try { await (await fetch(t.src || t.href, { priority: 'low' })).blob(); } catch { return; } }; // one at a time, into the browser's cache
   // the question files in a new order on every visit, and for a page that starts on a piece, that piece
   load.deal = [...document.querySelectorAll('[data-late^="quiz quiz-"]')].map(t => [Math.random(), t.dataset.late.split(' ')[1]]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
-  load.start = page => { const s = page.match(/^ep\/(\d+)x/); load.fetch(s ? 'notes-' + s[1] : page); };
+  load.start = page => { const s = page.match(/^ep\/(\d+)x/); load.fetch(s ? 'notes-' + s[1] : page); if (/^trivia\/./.test(page)) load.fetch('dare-where'); };
   return load;
 })();
 if (document.getElementById('v-explore').hidden) fgLate.start(location.hash.slice(1).split('/').slice(0, 2).join('/')); // a link straight to an inner page
