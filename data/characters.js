@@ -2037,7 +2037,7 @@ const CHARACTERS_RAW = String.raw`
 - She liked Chris enough to get all of the Griffins through the club's front door.|11x22
 - Carter overdid the flattery and was thrown out, and Peter was handed his place.|11x22
 - Peter got himself banned as well, which cost Chris his girlfriend.|11x22
-- Peter and Carter tried to fool her family by arriving as a viscount and a duke.|11x22
+- Peter and Carter tried to fool her family with a fake viscount and a fake duke.|11x22
 - According to Carter, her ancestors were the first people to stick a buckle on a hat.|11x22
 - Peter and Carter tried to impress her family with a helicopter that held a yacht that held a limo that held another helicopter.|11x22
 - Her father came close to believing the whole act.|11x22

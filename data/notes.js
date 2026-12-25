@@ -5234,7 +5234,7 @@ const NOTES_RAW = String.raw`
 12|11|L|Contradictions and retcons|Saving Private Ryan without interruptions|An announcer welcomes viewers back to Saving Private Ryan after a break. In reality, the film was notable for being televised without any commercials.
 12|11|L|Behind the scenes|Written by Chris Sheridan|The script is by Chris Sheridan, with Jerry Langford directing. It carries production code BACX10.
 12|11|L|Small facts|Brian uses his son's fame|Dylan comes back as a teenage television star. Brian treats the reunion as a way to get his own writing noticed.
-12|11|L|Small facts|Joe has to pick a side|Peter shoots Quagmire by accident on a hunting trip. The two fall out, and Joe is caught between them.
+12|11|L|Small facts|Joe has to pick a side|Peter shoots Quagmire in the arm on a hunting trip. The two fall out, and Joe is caught between them.
 12|12|R|Music|No More Mr. Nice Guy|This Alice Cooper song accompanies the cutaway about dramatic garage door reveals.
 12|12|R|Music|Devil Woman|This Cliff Richard song plays when Evelyn makes an unwanted move during a day out with Peter.
 12|12|R|TV|Revolution|Mayor West is following this post-blackout drama, but Peter is several episodes behind.
@@ -5439,7 +5439,7 @@ const NOTES_RAW = String.raw`
 9|1|L|Behind the scenes|An Emmy nomination for the score|Walter Murphy's music for the murder mystery was nominated for a 2011 Primetime Emmy for dramatic scoring.
 9|1|L|Behind the scenes|Best of its season, said one list|A 2019 Screen Rant article that named the best episode of each season gave the season 9 spot to this one.
 9|1|L|Banned, cut, and changed|Tom's Freddy is still a newsman|The DVD shows Tom Tucker trying out as Freddy Krueger. He has the costume, but he keeps his anchorman voice and says the character's last name wrong.
-9|1|L|Banned, cut, and changed|What the guests smell like|On the DVD, Brian sniffs his way along the bedroom doors. Seamus and Quagmire both smell of wood, Joe shares a scent with Consuela, and Carl smells of Cheetos.
+9|1|L|Banned, cut, and changed|What the guests smell like|On the DVD, Brian sniffs his way along the bedroom doors. Seamus and Quagmire both smell of wood, Consuela smells of Pledge, and Carl smells of Cheetos.
 9|1|L|Banned, cut, and changed|Seamus and the acorns|Dr. Hartman jumps out at Seamus with a knife as a joke in a DVD scene. Seamus is so scared that splinters fall out of his pants, and he says that they are acorns.
 9|1|L|Banned, cut, and changed|Two characters, one voice|Hiding in the dark on the DVD, Dr. Hartman and Seamus agree that they sound too much alike. Seth MacFarlane voices both of them.
 9|1|L|Banned, cut, and changed|Peter names the search parties|A longer DVD scene has Peter call out team names. Quagmire leads the Bushmen and Seamus has the Pirates. Carl and Mayor West are both given the Tigers.
@@ -13884,7 +13884,6 @@ const NOTES_RAW = String.raw`
 10|1|L|Behind the scenes|The contest had a name|Fox gave its tie-in sweepstakes the title "Great News, We're Rich!"
 10|1|L|Behind the scenes|The dancer with the news|The dancer who stops the opening number to say that she is pregnant is voiced by Judy Greer.
 10|1|L|Small facts|A butler with vintage glue|One of the ways Chris spends the lottery money is on a butler, who brings him vintage glue to sniff.
-10|1|L|Small facts|Peter's practice tickets|The family sorts through thousands of lottery tickets before Peter admits that he printed fake ones for practice.
 11|4|L|Small facts|The counter that gave Brian away|Stewie's time machine keeps count of its trips. Brian breaks it while trying to roll the number back and hide his dates.
 11|4|L|Hidden details|Bonnie's belly is a warning|Stewie realizes how much danger he is in after he sees Bonnie pregnant again. If time keeps rewinding, his own birth is on the way.
 11|4|L|Time travel and other universes|The rewind picks up speed|Time does not run backward at a steady pace. The longer Stewie works on repairs, the faster the years slip away.
@@ -14605,7 +14604,7 @@ const NOTES_RAW = String.raw`
 12|11|L|Small facts|Lois saves Peter from despair|Losing both friends leaves Peter in a very dark mood. Lois talks him around and sends him to make up with Quagmire.
 12|11|L|Small facts|Brian meets the guards|Brian's first try at an apology ends when he sneaks past studio security and gets beaten up for it.
 12|11|L|Behind the scenes|Jerome's voice sings for Marvin Gaye|Kevin Michael Richardson, who plays Jerome, voices Marvin Gaye in the cutaway about the singer's father.
-12|11|L|Small facts|Friends split like a divorce|After Peter shoots Quagmire by accident on a hunting trip, the two of them divide up their shared friends as if they were divorcing.
+12|11|L|Small facts|Friends split like a divorce|After Peter shoots Quagmire on a hunting trip, the two of them divide up their shared friends as if they were divorcing.
 13|11|L|Small facts|The lemonade stand thief|The person who took Stewie's tricycle is a neighborhood kid who claims to have been selling lemonade all along.
 13|11|L|Small facts|Lois plays innocent|The morning after she gets rid of Heather, Lois says she has not seen the doll and tells Chris to get over it.
 13|11|L|Small facts|Advice at a doll's grave|Lois tells Chris that he will be happy if he is as good to a real girlfriend as he was to Heather.
@@ -14834,7 +14833,7 @@ const NOTES_RAW = String.raw`
 11|22|L|Small facts|Carter's royal connections|To make Carter look important, Peter's side dresses up in fancy uniforms and poses as royalty with business to discuss. Mr. Barrington nearly falls for it.
 11|22|L|Small facts|Carter's boot is stopped|Carter is about to give Peter the boot at the country club. Then he learns that the Griffins are guests of the Barringtons.
 11|22|L|Behind the scenes|Teresa Hsiao's first script|This finale was the first Family Guy episode credited to Teresa Hsiao. She went on to help create Awkwafina Is Nora from Queens.
-11|22|L|Small facts|Two very fake nobles|To outrank the Barringtons, Peter and Carter pose as Viscount James Earl Tennis Racket and the Duke of Lacrosse Team.
+11|22|L|Small facts|Two very fake nobles|The nobles who say they have business with Carter go by Viscount James Earl Tennis Racket and the Duke of Lacrosse Team. Later the real pair shows up.
 11|22|L|Banned, cut, and changed|Carter gets the guest menu|In an uncensored scene, the club's real menu is for members only, so Carter has to order from a placemat with a word scramble. He asks for chicken fingers and SpaghettiOs.
 13|4|R|People|Frank Sinatra|The singer's take on "When You're Smiling" is a fitting choice for a montage about a dog with a dazzling new set of teeth.
 13|4|L|Small facts|Brian is shy about his smile|Brian's oversized new teeth embarrass him at first. It takes encouragement from the family before he starts showing them off.
@@ -15132,7 +15131,6 @@ const NOTES_RAW = String.raw`
 10|17|R|Brands & games|Laser tag|Peter breaks his promise of a family Sunday to play this with the guys, and he comes home with the top score.
 10|17|R|History & news|Bird flu|Peter says his laser tag win means the Griffins will no longer be known only for bringing this to Quahog.
 10|17|L|Callbacks across seasons|Peter turns off his favorite song|With his memory gone, Peter hears "Surfin' Bird" on the jukebox and finds it so annoying that he pulls the plug.
-10|17|L|Hidden details|Whose dog is Brian?|With everybody's memory gone, Brian's scent on Quagmire's lawn convinces the group that he must be Quagmire's dog.
 11|4|R|History & news|Hindenburg disaster|The burning airship is one of the stops when Brian uses the time machine to impress his dates.
 11|4|R|History & news|Racial segregation in the United States|Brian takes one of his time travel dates to this unjust era of American history.
 11|4|R|Movies|Ferris Bueller's Day Off|Brian tries to roll back the time machine's year counter, much like the friends in this film try with a Ferrari.
@@ -15158,7 +15156,6 @@ const NOTES_RAW = String.raw`
 12|9|L|Callbacks across seasons|Angela has replaced him before|Peter also lost this job in "Trading Places," when Angela liked Chris's work better.
 12|9|L|Callbacks across seasons|Lois goes back to work later|The supermarket is not her last job. In season 14, she delivers mail to pay for Stewie's school.
 12|9|L|Callbacks across seasons|The other forklift in Peter's life|In "A Fish Out of Water," Peter is so large that a forklift has to carry him. Here he finally gets to drive one.
-12|9|L|Small facts|Joe walks by forklift|Peter and Quagmire use Peter's forklift to help Joe "walk," and Joe loses his pants in the process.
 13|10|R|People|Allison Janney|She voices Crystal, Quagmire's mother, who has traded her wild past for religion.
 13|10|L|Behind the scenes|One writer for both parents|Tom Devanney wrote this episode and "Quagmire's Dad," so the big stories about Quagmire's father and mother came from the same person.
 13|10|L|Callbacks across seasons|Crystal comes back for a funeral|She is seen again in "Hot Pocket-Dial," when the family buries Quagmire's grandmother. Quagmire cannot behave himself there, either.
