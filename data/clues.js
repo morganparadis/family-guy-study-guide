@@ -87,8 +87,8 @@ Rescued Chris from a man-eating tree.|4x26
 Fought an old war enemy in a very slow battle with breaks for pills.|9x11
 Uses a walker, whistles when he talks, and has an elderly dog named Jesse.|5x5
 # who|tom-tucker|Tom Tucker
-Has a twin brother named Tim who reads the news in Washington, D.C.|17x11
 Played Michael Myers in the fourth Halloween movie.|10x13
+Has a twin brother named Tim who reads the news in Washington, D.C.|17x11
 Dated Peter's mother for a while.|5x2
 Had a mustache that turned out to belong to the station.|4x28
 Reads the news on Quahog 5, and has a son with an upside-down face.|5x2
