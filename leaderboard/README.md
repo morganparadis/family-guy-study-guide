@@ -19,6 +19,15 @@ The URL and the publishable key are meant to be public. **Never put a secret key
 
 Each player has one line per board per week, their best. Weeks start on Monday, UTC. "Remove my scores" on the leaderboard page deletes everything from that browser.
 
+## Online tables at the Clam
+
+Run all of [clam.sql](clam.sql) in the **SQL Editor** once, after `setup.sql`. Until then the "Online tables" button stays hidden. It adds three private tables and five functions, and changes nothing about scores or accounts. The code is `clam.js`.
+
+- A table holds up to eight nicknames, their sips, and the current question's number. There is no chat, only eight ready-made reactions.
+- Tables that nobody has looked at for two hours are deleted the next time somebody starts one.
+- **Close a table:** `delete from private.clam_tables where code = 'ABCD';`
+- **Remove online tables altogether:** `drop function public.clam_open, public.clam_join, public.clam_look, public.clam_do, public.clam_tables; drop table private.clam_seats, private.clam_tables, private.clam_hits cascade;`
+
 ## Looking after it
 
 - **Delete a score:** in the SQL Editor, run `delete from private.scores where name = 'The name';`

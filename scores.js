@@ -65,6 +65,6 @@ const fgScores = (() => {
       }
     };
   };
-  return { on, list, sign, page, owners, top };
+  return { on, list, sign, page, owners, top, rpc: call, player, clean, nick: () => read(NAME), named: n => write(NAME, n) };
 })();
 if (typeof window !== 'undefined' && fgScores.on) window.fgScoresOn = fgScores; // the driving game's modules look for it here
