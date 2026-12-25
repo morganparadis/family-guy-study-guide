@@ -7,7 +7,7 @@ div.wg-board:not(.card){display:grid;grid-template-columns:minmax(0,5fr) minmax(
 .wg-stars b,.wg-parts i{display:grid;place-items:center;width:36px;height:36px;border:3px solid #111;border-radius:50%;background:#fff;color:#111;font:400 18px/1 "Lilita One","Arial Black",sans-serif}
 .wg-stars button:hover{transform:translateX(4px)}.wg-stars button.used{background:#eee9de;border-style:dashed}.wg-stars button[aria-pressed=true]{background:var(--red);color:#fff;border-style:solid;transform:translateX(8px)}
 .wg-parts button{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,170px);min-height:76px;padding:0;border:4px solid var(--k);background:#fff;color:#111;text-align:left;cursor:pointer;align-items:stretch}
-.wg-parts button:has(>.face){grid-template-columns:72px minmax(0,1fr) minmax(0,170px)}.wg-parts .face{height:auto;min-height:68px;border-right:3px solid var(--k)}.wg-parts button:hover{background:#fff3c4}
+.wg-parts button:has(>.face){grid-template-columns:72px minmax(0,1fr) minmax(0,170px)}.wg-parts .face{position:relative;height:auto;min-height:68px;border-right:3px solid var(--k)}.wg-parts .face img{position:absolute;inset:0}.wg-parts button:hover{background:#fff3c4}
 .wg-role{display:grid;align-content:center;gap:2px;padding:8px 14px;overflow-wrap:anywhere}.wg-role b{font-size:18px;line-height:1.2}.wg-role small{font-size:14px;line-height:1.3}
 .wg-parts em{display:flex;gap:10px;align-items:center;font-style:normal;font-weight:700;font-size:15px;line-height:1.2;padding:8px 12px;border-left:3px dashed var(--k);overflow-wrap:anywhere}.wg-parts i{flex:none}.wg-parts .full em{background:var(--sun);border-left-style:solid;font-weight:800}
 .wg-told,.wg-real{list-style:none;padding:0;display:grid;gap:12px}
