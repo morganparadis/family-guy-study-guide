@@ -33,7 +33,7 @@ const STORIES_1_RAW = String.raw`
 1|4|B|Lois finds Stewie's blueprints and passes them around the bar. Horrified that his secret is out, he hurries to change the machine so that it runs time backward.
 1|4|A|Peter sends the customers' neglected wives downstairs to shut the place down. Once Lois explains that she only wanted to feel appreciated, the wives take her side.
 1|4|A|Fire breaks out while Peter and Lois are talking, and it traps them in the basement. Peter finally sees how badly he has treated her, just as the flames close in.
-1|4|end|Stewie reverses time and erases the brawl, the bar, and the fire. Peter trips over the time machine and breaks it, which leaves Stewie stuck with the same sore tooth.
+1|4|end|Stewie reverses time and erases the brawl, the bar, and the fire. In the repeat of that day, Peter stumbles into the time machine and smashes it, which leaves Stewie stuck with the same sore tooth.
 1|5|open|Mr. Weed is desperate to win the toy factory's softball game, so he hires a muscular ringer named Guillermo and expects Peter to help keep the team on track.
 1|5|A|Peter fills in as pitcher at practice and injures Guillermo with a wild throw. He now has to find a replacement or lose his job.
 1|5|B|The Swansons move in next door, and Lois goes over to meet pregnant Bonnie. Meg falls for their son, Kevin, and struggles to get him to notice her.
@@ -41,12 +41,12 @@ const STORIES_1_RAW = String.raw`
 1|5|A|Joe wins the game anyway and throws a party. He turns out to be a police officer who says he was hurt fighting the Grinch on an orphanage roof, and everybody adores him.
 1|5|A|Sick with envy, Peter barges into a bank robbery to prove that he can be a hero, too. He and Brian become hostages, and Joe has to talk the robbers into giving up.
 1|5|B|While the crowd is busy with the hostages, Meg at last works out a way to catch Kevin's eye.
-1|5|end|The crowd carries Joe off on its shoulders, and Peter goes home feeling small. His family tells him that he is still their hero, even if nobody else cheers.
+1|5|end|The crowd carries Joe off on its shoulders, and Peter goes home feeling small. Back at the house, his family says that nobody has to carry him around for them to see a hero.
 1|6|open|The Youth Scouts hold a soapbox derby, with Speed Racer in the lineup. Chris runs over his scoutmaster and gets thrown out of the troop, which he never liked anyway.
 1|6|A|Chris is too scared to tell Peter that he would rather draw. Peter packs everybody into the car and heads for scout headquarters in Manhattan to get him back in.
 1|6|B|Brian skips the trip to enjoy a science show in peace. PBS replaces it with a marathon of One Day at a Time, and the reruns slowly turn his brain to mush.
 1|6|A|Peter needs a bathroom, so the family stops at a Native American casino. Lois gets hooked on gambling within minutes and loses the car.
-1|6|A|Peter tries to get the car back by claiming to belong to the tribe. The doubtful elders invent a vision quest as a test and send him into the wilderness.
+1|6|A|To win the car back, Peter announces that he belongs to the tribe. The doubtful elders invent a vision quest as a test and send him into the wilderness.
 1|6|A|Chris goes along, hoping to confess about the scouts. Hungry and dazed, Peter chats with trees and then meets his spirit guide, who is the Fonz.
 1|6|A|The Fonz tells him to listen to his son. Peter finally looks at Chris's drawings, sees real talent, and gives up on making a scout out of him.
 1|6|end|Peter and Chris win the car back with their story. The family closes with a lesson about not stereotyping people, and Peter spoils it by insulting Canada.
@@ -57,7 +57,7 @@ const STORIES_1_RAW = String.raw`
 1|7|A|On his own, Brian learns how Quahog treats dogs. Shops, a restaurant, and even the bus station throw him out, and he is chased away from a public drinking fountain.
 1|7|A|Worn down, he attacks a man who insults him and is arrested. The sentence for a dog is death, so Brian studies the law and speaks for himself at the city council.
 1|7|A|The council refuses to listen to an animal. Peter gives a moving speech about his friend, which does nothing, and then hands every member $20, which works perfectly.
-1|7|end|Brian takes a proud drink from the fountain. Alone with Peter, he licks his face like any happy dog, then threatens to kill him if he ever tells anyone.
+1|7|end|Brian takes a proud drink from the fountain. Alone with Peter, he licks his face like any happy dog, then promises to murder him if word gets out.
 2|1|open|Lois's rich great-aunt Marguerite comes to visit and drops dead on the front step. Her glitzy video will, hosted by Robin Leach, leaves Lois a mansion in Newport.
 2|1|A|The family moves into Cherrywood Manor, where the servants greet them with a grand musical number. The song was all that Marguerite had paid for, so they start to leave.
 2|1|A|Peter hires them back and reveals how he can afford it. He has sold the house on Spooner Street without asking Lois.
