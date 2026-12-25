@@ -1312,6 +1312,12 @@ const NOTES_RAW = String.raw`
 4|11|L|Behind the scenes|Three directors shared the job|Danny Smith wrote the episode, and Peter Shin, Chuck Klein, and Zac Moncrief all directed it.
 4|11|L|Behind the scenes|The real Enterprise officers|Patrick Stewart, Jonathan Frakes, and Michael Dorn voice Picard, Riker, and Worf. Other guests include Gabrielle Union, Gary Cole, Fred Tatasciore, and James Woods.
 4|11|L|Banned, cut, and changed|Counselor Troi was cut|Marina Sirtis recorded a part as Deanna Troi, but the scene was dropped. It survives as a DVD extra.
+4|11|R|Movies|Videodrome|James Woods shows Peter this 1983 horror film and makes sure that Peter notices him in it.
+4|11|R|Books & stage|The Da Vinci Code|Stewie is seen reading this bestselling thriller.
+4|11|L|Behind the scenes|Seven weeks off|The show had been away since "Model Misbehavior" on July 24, 2005. About 9.13 million people came back for this one.
+4|11|L|Behind the scenes|Principal and teacher|Gary Cole voices Principal Shepherd, and Gabrielle Union is Shauna, the teacher Brian dates.
+4|11|L|Behind the scenes|Tatasciore plays a golfer|Fred Tatasciore's part in this episode is golf great Arnold Palmer.
+4|11|L|Callbacks across seasons|He gets out of the crate|James Woods spends two seasons boxed up before he escapes in "Back to the Woods."
 4|12|R|Movies|The Perfect Storm|Half of the episode's title, plus the giant wave that sinks Peter's boat, comes from this fishing disaster film.
 4|12|R|Movies|Cast Away|Peter grows shaggy on a desert island and comes home to a remarried wife, as in this Tom Hanks film.
 4|12|R|People|RuPaul|The hurricane that wrecks Peter's boat is named for this drag star, and Tom Tucker hedges over its pronouns.
@@ -1472,6 +1478,9 @@ const NOTES_RAW = String.raw`
 4|16|L|Behind the scenes|MacFarlane praises the artists|Seth MacFarlane singled out Kurt Dumas's drawing of the cockfight's aftermath and the lighting on the flying car. He found Stewie's wild excitement over Disney World a little crazier than usual.
 4|16|L|Behind the scenes|Praise for Herbert's song|On the DVD commentary, Seth MacFarlane called Mike Henry's singing as Herbert brilliant because of how much feeling he put into it.
 4|16|L|Callbacks across seasons|Stewie takes over the banana suit|The dancing banana gag comes back in "The Big Bang Theory" with Stewie in the costume.
+4|16|L|Behind the scenes|Kirker Butler's first script|This was the first episode written by Kirker Butler. He did "Hell Comes to Quahog" and "Barely Legal" the next season.
+4|16|L|Behind the scenes|A complaint nine months late|The Parents Television Council named this its worst show of the week in August 2006, long after the first broadcast.
+4|16|L|Behind the scenes|Dumas's second|Kurt Dumas had directed "Breaking Out Is Hard to Do" that summer. About 9.08 million people watched this one.
 4|17|R|TV|The Honeymooners|Peter sets off Patrick by dressing in a bus driver's uniform like Ralph Kramden's and repeating his threat.
 4|17|R|People|Jackie Gleason|Patrick's trauma goes back to childhood, when he caught his mother with the comedian.
 4|17|R|Books & stage|Superfudge|Brian finds George W. Bush in a treehouse reading this children's novel and tells him about Hurricane Katrina.
@@ -1500,6 +1509,8 @@ const NOTES_RAW = String.raw`
 4|17|L|Behind the scenes|George W. Bush was asked to appear|George W. Bush was invited to voice himself in the treehouse scene and declined.
 4|17|L|Behind the scenes|The anthem was cut for time|The NAAFP's funeral song was cut from TV to save time and in case it bored viewers. It appears only on DVD.
 4|17|L|Banned, cut, and changed|The cut airplane scene|A deleted scene has the family fly to visit Patrick. Peter cannot get out of his seat to use the restroom, and Brian suffers for it in the carrier below. Brian's rock throw was first meant as payback.
+4|17|L|Behind the scenes|The kid in the toy ad|Tara Strong is the voice of the boy in the Ball in a Cup commercial.
+4|17|L|Behind the scenes|Young Patrick|Max Burkholder plays Patrick as a child, and Will Sasso voices Todd.
 4|18|R|TV|Aquaman|The Griffins watch the hero order sea creatures to do silly errands for him.
 4|18|R|Movies|Office Space|Peter has Bill Lumbergh, the boss from this film, ask Lois to sit at the kids' table and stop complaining.
 4|18|R|TV|Desperate Housewives|Stewie sends viewers to this rival show for five seconds so they can see how its cast looks.
@@ -1782,6 +1793,21 @@ const NOTES_RAW = String.raw`
 4|25|L|Contradictions and retcons|Lois against gay marriage|Even the writers were uneasy about Lois opposing gay marriage, since she had been liberal elsewhere, including in "Brian Sings and Swings."
 4|25|L|Banned, cut, and changed|Stewie speaks Tagalog|In a deleted wedding scene, Ricardo asks Stewie what is happening. Stewie answers in Tagalog that he will learn on his wedding night.
 4|25|L|Quahog history|The cereal statue scandal|Mayor West bans gay marriage to distract from the uproar over a statue he built of the frog from the Sugar Smacks box.
+4|25|R|Music|I'm Gonna Be (500 Miles)|This is the song that Peter helps The Proclaimers record in their cutaway.
+4|25|R|Brands & games|Volkswagen Scirocco|The hostage crisis ends with a trade. Mayor West drops the charges in return for a key to one of these cars, which Stewie found at his grandparents' house.
+4|25|R|Movies|Revenge of the Nerds|Curtis Armstrong returned as Dudley Dawson, his character from this 1984 comedy, but the scene was deleted before broadcast.
+4|25|L|Behind the scenes|Seven years between turns|Dominic Polcino directed "Chitty Chitty Death Bang" in 1999. This was his next episode to reach the air, in April 2006.
+4|25|L|Behind the scenes|Goodman's first script|David A. Goodman's first writing credit on the show came here. His next was "Stewie Kills Lois."
+4|25|L|Callbacks across seasons|Ricardo was not a new face|Ricardo had been seen with Jasper before the wedding, in "Brian Does Hollywood" and "PTV."
+4|25|L|Callbacks across seasons|Jasper and Ricardo return|Jasper and Ricardo are both seen again in "Life of Brian," the season 12 episode in which Brian dies.
+4|25|L|Small facts|Chris burns the signatures|Chris joins the Young Republicans because he likes a girl named Alyssa. Trying to impress her, he sets fire to Brian's first petition.
+4|25|L|Hidden details|Popeye gets bad news|Dr. Hartman tells Popeye that his famous forearms are full of tumors and that a stroke is the reason he talks that way.
+4|25|L|Behind the scenes|Two deep voices on mushrooms|Kevin Michael Richardson voices Chris on mushrooms, and Michael Clarke Duncan voices a boy in the same gag.
+4|25|L|Behind the scenes|Duncan was back in three weeks|Michael Clarke Duncan guests here and again as the stork in "Stu and Stewie's Excellent Adventure," which aired on May 21, 2006.
+4|25|L|Behind the scenes|The girl Chris wants to impress|Chad Morgan is the guest voice of Alyssa, the Young Republican.
+4|25|L|Behind the scenes|A critic picks the dogs' wedding|Bob Sassone of TV Squad singled out the wedding of the two dogs and the giant gold cereal frog as things he enjoyed.
+4|25|L|Behind the scenes|82nd out of 215|The episode finished 82nd among the 215 shows on the air that week.
+4|25|L|Small facts|What changes Lois's mind|Lois drops her objection after a talk with her own parents. They admit that they do not love each other, and nobody ever tried to ban their marriage.
 4|26|R|People|Carrot Top|The prop comic plays himself when the Griffins track the stolen skull to his mansion.
 4|26|R|Brands & games|McDonald's|The frightening clown at the foot of Chris's bed is Ronald McDonald, who shapes the Golden Arches with his hands.
 4|26|R|TV|The Muppet Show|Peter builds a balcony so that Statler and Waldorf can heckle whatever is on television.
@@ -5405,11 +5431,23 @@ const NOTES_RAW = String.raw`
 7|4|L|Behind the scenes|Popular with viewers, not with critics|The season's most-watched episode got a C from Steve Heisler of The A.V. Club, and IGN's Ahsan Haque ranked it among the show's weakest in years.
 7|4|L|Banned, cut, and changed|Two different last lines|On television, the closing exchange has Cleveland mention his spinoff. The DVD ends with Quagmire swearing in frustration instead.
 7|4|L|Behind the scenes|Carl is in the cast|Joe Flaherty and Jacob Pressman have small parts, while H. Jon Benjamin returns as Carl, the convenience store clerk.
+7|4|R|Movies|Home Alone|A family leaves on vacation without its youngest member, the same setup as this 1990 comedy.
+7|4|R|People|Bob Hope|Stewie looks at Quagmire and takes him for this old-time comedian.
+7|4|L|Behind the scenes|Third opinion, same as the second|Robin Pierson of The TV Critic joined the unhappy reviewers, though he admitted that some of the jokes entertained him.
+7|4|L|Behind the scenes|A very self-aware half hour|Steve Heisler of The A.V. Club said he had not seen an episode this busy joking about being a show in a long time.
+7|4|L|Behind the scenes|Wu's first of the season|Julius Wu had directed "Believe It or Not, Joe's Walking on Air" the year before. This was his first episode of season 7.
+7|4|L|Callbacks across seasons|McBurgertown forgives the Griffins|Stewie briefly works at McBurgertown, the chain that Peter fought in "McStroke" ten months earlier.
+7|4|L|Contradictions and retcons|Stewie and his diaper|Stewie gets out of his diaper with no trouble here. In "Brian & Stewie," he tells Brian that he cannot.
 7|5|L|Behind the scenes|Dominic Bianchi's first episode|This was Dominic Bianchi's debut as a director on the show. Later work includes "Brian & Stewie" and "Back to the Pilot."
 7|5|L|Behind the scenes|New Brian got an A-minus|Genevieve Koski of The A.V. Club gave the episode an A-minus and liked the New Brian story far more than the Jackass setup. IGN scored it 7.5 out of 10.
 7|5|L|Behind the scenes|8.5 million met New Brian|About 8.5 million people watched the premiere, the largest audience in Fox's animation block that night.
 7|6|L|Behind the scenes|8.5 out of 10 for third grade|IGN's Ahsan Haque enjoyed the tangled plot and gave the episode 8.5 out of 10. The A.V. Club gave it a B, and about 8.5 million people watched.
 7|6|L|Behind the scenes|Who is who in the guest cast|Debbie Reynolds plays Mrs. Wilson, Chace Crawford is Omar, Elisha Cuthbert is New Bedford, and Kaylee DeFer is Dakota.
+7|6|L|Hidden details|The duet has its own name|The song that Brian and Frank Sinatra Jr. perform at the end goes by the title "Take Me Out to Place Tonight."
+7|6|L|Behind the scenes|Langford's earlier cartoons|Director Jerry Langford had worked on "Mission Hill" and "The Oblongs" before he came to Family Guy.
+7|6|L|Behind the scenes|One reviewer saw no plot|Robin Pierson of The TV Critic laughed more than usual but thought that the story just wandered.
+7|6|L|Behind the scenes|Gone until February|After this episode, the show did not air a new one until "Ocean's Three and a Half" on February 15, 2009. That is a wait of 13 weeks.
+7|6|L|Deaths and returns|Mrs. Wilson's last lesson|Peter's third grade teacher is seen again in "Coma Guy," among the dead.
 7|7|R|People|Don LaFontaine|The famous movie trailer announcer is heard as himself. LaFontaine died in September 2008, about five months before the episode aired.
 7|7|L|Behind the scenes|Frank Welker plays Megatron again|Frank Welker, the voice of Megatron in the original Transformers cartoon, performs the robot's voice here.
 7|7|L|Behind the scenes|Second only to Desperate Housewives|Among adults under 50, the episode finished second in the ratings that night. ABC's Desperate Housewives was first.
@@ -5421,6 +5459,13 @@ const NOTES_RAW = String.raw`
 7|10|L|Behind the scenes|Top of the Fox block|About 7.3 million people watched on March 22, 2009. The episode was the leader of Fox's animation block that evening.
 7|10|L|Behind the scenes|One A.V. Club B, one shrug|Steve Heisler of The A.V. Club gave it a B and thought it was the show's best in a long while. TV Guide's Alex Rocha found it mostly dull.
 7|10|R|People|Al Gore|The former vice president appears in the Fox News story, voiced by The Office's Ed Helms.
+7|10|R|Movies|Willy Wonka & the Chocolate Factory|Lois runs home with her contract the way Charlie does with his golden ticket in this 1971 film.
+7|10|R|Brands & games|FedEx|The shipping company is in a cutaway about a man who talks extremely fast. Speed talker John Moschitta Jr. is in the cast.
+7|10|R|TV|Law & Order|Peter gives a good performance on this crime drama until he has to scratch.
+7|10|L|Behind the scenes|Fleckenstein's return|Matt Fleckenstein had written one earlier episode, "Brian Goes Back to College," in season 4.
+7|10|L|Behind the scenes|IGN liked the cartoon best|Ahsan Haque of IGN had his fun with "Handi-Quacks," the cartoon that Peter and his friends dream up.
+7|10|L|Behind the scenes|Better than the week before|IGN's review called this a step up from "The Juice Is Loose," the O.J. Simpson story that had aired seven days earlier.
+7|10|L|Behind the scenes|40 out of 100|Robin Pierson of The TV Critic liked that the jokes served the story but still scored the episode just 40 out of 100.
 7|11|L|Behind the scenes|The Star Trek half won the reviews|IGN found the episode refreshing and praised the Star Trek scenes. Steve Heisler of The A.V. Club gave it a C and was tired of how the show used Meg.
 7|11|L|Behind the scenes|8.1 million beamed in|The Next Generation reunion drew about 8.1 million viewers, the best audience for the show since before the winter break.
 7|12|L|Banned, cut, and changed|Venezuela took the show off the air|Officials in Venezuela objected to this episode's support for legal marijuana. In September 2009, they told channels to drop Family Guy or face fines.
@@ -11499,6 +11544,9 @@ const NOTES_RAW = String.raw`
 20|6|L|Small facts|A made-up Bible verse|Peter backs the wand's power with a citation from Leviticus 26:12, but the real verse says nothing of the sort.
 20|6|L|Small facts|Chris gets sent upstairs|In a running gag, Lois repeatedly orders Chris to go pleasure himself, to his growing irritation.
 20|6|L|Small facts|The closing press conference|Peter fields questions about the episode as if after a ball game, and storms off when asked about the show's later time slot.
+20|6|L|Behind the scenes|Mull's third script|Maggie Mull had written "The Movement" and "Who's Brian Now?" before this one.
+20|6|L|Callbacks across seasons|Doug keeps causing trouble|Stewie's preschool rival Doug had been around since "Island Adventure."
+20|6|L|Behind the scenes|One of the better nights of the fall|The episode drew more viewers than "80's Guy" or "Brief Encounter," the two that aired before it.
 21|19|R|Books & stage|From Russia with Love|The episode borrows its title from the James Bond novel and film, sending Brian, Stewie, and Meg to Russia.
 21|19|R|Music|Everybody Have Fun Tonight|The Wang Chung song is used two separate times over the course of the episode.
 21|19|R|Music|Sarah McLachlan|A flashback shows that young Lois calmed panic attacks by lying in the dark and trying to play this singer, but chose the wrong song.
@@ -11566,6 +11614,15 @@ const NOTES_RAW = String.raw`
 3|5|L|Hidden details|Blind man, broad side of a barn|On the shooting range, a blind man manages to hit the broad side of a barn, acting out the old saying.
 3|5|L|Hidden details|Peter's endless ammunition|Peter has to reload after every shot when he fires his gun at home, yet fires repeatedly while writing his name in the snow.
 3|5|L|Small facts|A title pun on awards night|The title plays on the phrase a host says just before naming a winner.
+3|5|L|Behind the scenes|The Dammit Janet team again|Writers Mike Barker and Matt Weitzman and director Bert Ring had already made "Dammit Janet" together.
+3|5|L|Behind the scenes|One of nine leftovers|Nine of the episodes shown in season 3 were made as part of the season 2 order. The 2ACX22 code marks this as one of them.
+3|5|L|Behind the scenes|A Wednesday night in summer|Season 3 began its run on summer Wednesdays. About 5.4 million people watched this one on August 8, 2001.
+3|5|L|Behind the scenes|Two more scripts that season|Mike Barker and Matt Weitzman also wrote "Peter Griffin: Husband, Father... Brother?" and "From Method to Madness," both shown later in season 3.
+3|5|L|Callbacks across seasons|Connie's writers bring her back|Connie D'Amico first appeared in "Let's Go to the Hop," which Mike Barker and Matt Weitzman also wrote.
+3|5|L|Callbacks across seasons|Mr. Berler is still teaching|Mr. Berler, who teaches at Meg's school, had been introduced in "Let's Go to the Hop."
+3|5|L|Callbacks across seasons|Shatner by way of Stewie|Stewie's "Rocket Man" copies the way William Shatner performed it. The show had used Shatner as a character back in "I Never Met the Dead Man."
+3|5|L|Callbacks across seasons|Connie and Gina, together again|Connie and her friend Gina are both back in "A Fish Out of Water," the episode with the spring break trip.
+3|5|L|Small facts|Chris passes the test Peter set|Peter plans the hunting trip to prove that he is more of a man than his son. When a bear attacks, it is Chris who saves them.
 3|17|R|Books & stage|The Music Man|Lois discusses Brian's love life while a piano student practices scales, staged as a parody of this musical.
 3|17|R|TV|Schoolhouse Rock!|A line about how great it is to learn because knowledge is power comes from this series of educational cartoons.
 3|17|R|Movies|The Miracle Worker|A gag involving binary code spoofs the famous scene in which Helen Keller first connects a word to water.
@@ -12172,6 +12229,8 @@ const NOTES_RAW = String.raw`
 4|12|L|Small facts|Stewie can say Cool Whip|Stewie pronounces the dessert topping's name normally here. In "Barely Legal," he famously leans on the letter H.
 4|12|L|Small facts|Seamus gives a fishing tip|Peter's catch is so poor that he lets Santos and Pasqual go. Seamus then points him toward Pelican's Reef, which leads straight into the hurricane.
 4|12|L|Behind the scenes|Nearly ten million watched|John Viener wrote this episode and James Purdum directed it. Its first broadcast reached about 9.59 million viewers.
+4|12|L|Behind the scenes|Viener's first script|This was the first episode written by John Viener. He followed it with "The Griffin Family History."
+4|12|L|Behind the scenes|One of the season's best|John Nigro of The Pitt News put this in his top three for the season.
 10|13|R|Movies|Tucker: The Man and His Dream|The episode borrows this film's full title, needing only to put "Tom" in front of the matching last name.
 10|13|R|Movies|Jurassic Park|Chris loses his temper with Lois and spits at her in the manner of this film's dilophosaurus.
 10|13|R|TV|NCIS|Posing as Tom's agent, Peter manages to get him a role on this crime drama during their stay in Hollywood.
@@ -14105,6 +14164,10 @@ const NOTES_RAW = String.raw`
 22|13|L|Small facts|Stewie takes over the CPR|Peter collapses a second time, on the stairs at home. This time it is Stewie who brings him around.
 22|13|L|Places and things|Sunny Side Cup's last makeover|Once Brian and Stewie are canceled too, Principal Shepherd inherits the coffee shop and makes it look like a teachers' lounge.
 23|18|R|People|Mark Twain|Of all the writers on Stewie's time travel tour, he impresses Brian the most and is the only one invited home.
+23|18|R|Movies|Wayne's World|The title swaps Mark Twain into the name of this Mike Myers comedy.
+23|18|L|Behind the scenes|Sharpe's other season 23 script|Julius Sharpe also wrote "Drunk with Power," shown in March 2025.
+23|18|L|Behind the scenes|Robertson's third of the season|Director Steve Robertson had already done "Lois C.K." and "A Real Who's Hulu" that year.
+23|18|L|Behind the scenes|A July finale|Season 23 ended in the middle of summer. Its last three episodes aired on three Thursdays in a row in July 2025.
 24|7|L|Small facts|Brian's nose at the pharmacy|Brian first shows off his talent for smelling illness at Goldman's Pharmacy, where he diagnoses the people around him.
 24|7|L|Small facts|What really bothered Peter|Peter admits that Lois's secret number was not his main complaint. He was sore that he had done a dare and she had not.
 24|7|L|Small facts|Brian hears it from the doctor|Meg's lie lasts one day. Dr. Hartman's news reaches Brian by phone, and he scolds her for being selfish.
@@ -14544,6 +14607,9 @@ const NOTES_RAW = String.raw`
 20|7|L|Small facts|A very quiet drive|After Lois gives the eulogy, she and Carter do not speak on the way home. She nods off, and that gives him time to plan his apology.
 23|17|L|Small facts|Tears before beer|Peter cries when he gives in at his backward intervention. His old drinking buddies are there to welcome him back.
 23|17|L|Small facts|What the book group says it wants|Lois's group will rewrite any children's book it finds troubling, all in the name of keeping Quahog's kids innocent.
+23|17|R|Books & stage|Fahrenheit 451|The title crosses this Ray Bradbury novel about burning books with the slang name for a pushy complainer.
+23|17|L|Behind the scenes|Waite's second of the season|Evan Waite also wrote "Lois C.K.," another story with Lois at the center.
+23|17|L|Behind the scenes|Mike Kim's other one|Director Mike Kim had made "Pitch Imperfect" earlier in the season.
 24|13|L|Small facts|Brian is only the ring bearer|Brian expects better from Stewie's wedding. He is given the rings to carry, while Chris gets the best man job.
 24|13|L|Small facts|The ring from Rupert|Stewie shows off an engagement ring and says that it came from his teddy bear.
 24|13|L|Small facts|Chris scolds Brian|When Brian refuses to attend the wedding, it is Chris who tells him that he is thinking only of himself.
@@ -14595,6 +14661,7 @@ const NOTES_RAW = String.raw`
 2|7|L|Small facts|Peter ends up as Anna|Diane walks out over the endless rewrites, so Peter takes the leading lady's part. Brian plays the king.
 3|6|L|Hidden details|The scavenger hunt is a cover|Lois's anniversary hunt looks romantic. Peter set it up to keep her busy while he plays golf at Barrington.
 3|6|L|Small facts|Death wants a favor|Death's advice about the marriage is not free. Peter has to help him get a date with a pet shop worker.
+3|6|L|Behind the scenes|Renzetti's other one|Rob Renzetti had earlier directed "E. Peterbus Unum," the one in which Peter starts his own country.
 6|5|L|Small facts|Lois's job at the camp|The weight-loss camp is in North Carolina. Lois is hired there to stop the hungry children from eating one another.
 6|5|L|Small facts|Two very small agents|Stewie and Brian get past security at CIA headquarters by pretending that they work there.
 6|5|L|Small facts|How Stewie takes over|Stewie becomes ruler of the world by seizing control of its power grid and threatening to shut off the electricity.
@@ -15133,11 +15200,27 @@ const NOTES_RAW = String.raw`
 1|2|L|Behind the scenes|Fox called this one the premiere|Fox's ads for April 1999 billed this as the official start of the series, even though "Death Has a Shadow" had already run after the Super Bowl.
 1|2|L|Behind the scenes|A top score from IGN|IGN's Ahsan Haque gave this episode a perfect 10 when he looked back at it in 2008. He also put the broccoli plot at the top of his list of Stewie's evil plans.
 1|3|L|Behind the scenes|Third on TV, fourth off the line|The production codes show that this was the fourth episode made. "Mind Over Murder" was the third, but it aired a week later.
+1|3|L|Behind the scenes|The manager of Cheesie Charlie's|Patrick Bristow voices the restaurant manager who has to deal with Peter.
+1|3|L|Behind the scenes|13.78 million for a birthday|About 13.78 million people watched the first broadcast. IGN later gave the episode 8.4 out of 10.
 1|4|L|Behind the scenes|A favorite evil plan|IGN once ranked Stewie's most wicked schemes, and the time machine from this episode came in fifth.
+1|4|R|People|Lola Falana|She is the performer Peter claims he could have dated before the gag brings out Leslie Uggams instead.
+1|4|R|Sports|Wimbledon|Interrupting this tennis tournament is one of the crimes Peter counts among the ones he got away with.
+1|4|L|Behind the scenes|A tough guy plays the soccer mom|Alex Rocco, known for playing Moe Greene in "The Godfather," voices the soccer mom Peter punches.
+1|4|L|Behind the scenes|Wingert is both a beer mascot and Bert|Wally Wingert voices the Pawtucket Patriot and also plays Bert in the crime drama spoof.
+1|4|L|Callbacks across seasons|Goldman and Donovan like a clean slate|Neil Goldman and Garrett Donovan end this story by turning back time. Their next script, "Da Boom," turns out to be a dream.
+1|4|L|Contradictions and retcons|Stewie's first drink|Stewie has some alcohol in this episode. Years later, in "Brian & Stewie," he says that he has never tried it.
+1|4|L|Behind the scenes|9 out of 10 from IGN|Looking back in 2008, IGN's Ahsan Haque scored the episode 9 out of 10 and admired how much story it fits into half an hour.
+1|4|L|Behind the scenes|A dip in the ratings|About 11.7 million people watched. Only "The Son Also Draws" had a smaller audience in season 1.
 1|6|L|Behind the scenes|The smallest crowd of season one|This had the lowest audience of the seven season 1 episodes, though 11.2 million viewers would be a hit by the numbers of the next two seasons.
 1|6|L|Behind the scenes|Leonard Cornfeathers has a comic's voice|Stand-up comedian Bobby Slayton is the guest voice of Leonard Cornfeathers at the casino.
+1|6|L|Behind the scenes|The Fonz is an impression|Fred Tatasciore voices Fonzie, and Kevin Michael Richardson is Howard Cunningham.
+1|6|L|Behind the scenes|DVD Talk loved the vision quest|Aaron Beierle of DVD Talk listed this among the show's brightest moments, mostly for Peter's spirit guide scene.
 1|7|R|History & news|Plessy v. Ferguson|Brian tries to bring up this 1896 Supreme Court case on segregation while he speaks to the city council, but he does not get to finish.
 1|7|L|Behind the scenes|The end of a seven-episode season|This finale closed the shortest season of the show. It also ended the Sunday night run, and Fox did not make Sunday the show's regular home again until 2005.
+1|7|L|Behind the scenes|One of IGN's favorites|IGN's Ahsan Haque gave the episode 9.6 out of 10 and ranked it with the best of the whole series.
+1|7|L|Behind the scenes|DiMartino's second try|Michael Dante DiMartino had already directed "I Never Met the Dead Man," the second episode of the season.
+1|7|L|Behind the scenes|Van Patten plays his old part|Dick Van Patten voices Tom Bradford, the father he played on "Eight Is Enough." Mary Scheer voices Mary Bradford.
+1|7|L|Behind the scenes|A strong finish|About 13.1 million people watched the season 1 finale, nearly 2 million more than had seen "The Son Also Draws" the week before.
 2|1|L|Behind the scenes|Three guests among the upper crust|Fairuza Balk voices Connie D'Amico, Gregory Jbara plays Jonathan, and Robin Leach appears as himself.
 2|1|L|Behind the scenes|A season opener left over from season one|The code 1ACX08 shows that this was made in the show's first batch, right after "Brian: Portrait of a Dog." Jeff Myers directed it.
 2|2|L|Behind the scenes|The first voices of Peter's parents|Charles Durning plays Francis and Florence Stanley plays Thelma. Phyllis Diller was the voice of Thelma by the time of "Mother Tucker."
@@ -15145,8 +15228,10 @@ const NOTES_RAW = String.raw`
 2|2|L|Behind the scenes|A columnist objects|Conservative columnist L. Brent Bozell III used a column in October 1999 to accuse this episode of being anti-Catholic.
 2|3|L|Behind the scenes|The one Sunday episode of season two|Fox had taken the show off Sundays, but this special went out on Sunday, December 26, 1999. It drew 9.37 million viewers, the most of the season.
 2|3|L|Behind the scenes|Three months of silence|"Holy Crap" had aired on September 30, 1999. The show then left the schedule until this episode at the end of December, and disappeared again until March.
+2|3|L|Behind the scenes|A perfect score|IGN's Ahsan Haque gave the episode 10 out of 10. Digital Spy ranked it 16th on its list of the show's best.
 2|4|L|Behind the scenes|Brian's therapist is Sam Waterston|Sam Waterston, best known for "Law & Order," is the guest voice of Dr. Kaplan.
 2|4|L|Behind the scenes|First of the second batch|The code 2ACX01 makes this the first episode of the second production season. It was the eleventh to air. Gary Janetti wrote it and Jack Dyer directed.
+2|4|L|Behind the scenes|Jack Dyer's two weeks|Jack Dyer also directed "Love Thy Trophy," which aired one week later.
 2|5|L|Behind the scenes|One guest, two roles|Debra Wilson plays both Mrs. Kraner and Sandy Belford.
 2|6|L|Behind the scenes|DiMartino's third episode|Michael Dante DiMartino directed this after two in season 1, "I Never Met the Dead Man" and "Brian: Portrait of a Dog."
 2|7|L|Behind the scenes|One director, one busy night|Monte Young directed this and "I Am Peter, Hear Me Roar," the two new episodes that Fox ran on March 28, 2000.
@@ -15155,6 +15240,8 @@ const NOTES_RAW = String.raw`
 2|9|L|Behind the scenes|Swinton O. Scott III directs|This is the only episode in the first six seasons directed by Swinton O. Scott III. Chris Sheridan wrote the script.
 2|10|L|Behind the scenes|Real people on the campaign trail|Lee Majors and political adviser James Carville both voice themselves. Dwight Schultz, the pope in "Holy Crap," plays Randall Fargus.
 2|10|L|Behind the scenes|A director who came back years later|John Holmquist directed this in 2000. His next one on the air was "Airport '07" in 2007, and he then made "Stewie Kills Lois."
+2|10|L|Behind the scenes|A first-season leftover|The code 1ACX09 shows that this was made with the first batch, though it aired almost a year after season 1 ended.
+2|10|L|Behind the scenes|Third script for the pair|Neil Goldman and Garrett Donovan had written "Mind Over Murder" and "Da Boom" before this one.
 2|11|L|Behind the scenes|Gavin Dell's first|Gavin Dell directed this one, then "The Story on Page One" and "Brian Does Hollywood." Craig Hoffman wrote the script.
 2|12|L|Behind the scenes|Steve Callaghan's first script|This was the first aired episode written by Steve Callaghan, who went on to write many more, including "Lois Kills Stewie." Scott Wood directed.
 2|12|L|Behind the scenes|On the watchdogs' list|The Parents Television Council used this episode as an example of what it did not want to see on TV.
@@ -15162,19 +15249,36 @@ const NOTES_RAW = String.raw`
 2|14|L|Behind the scenes|Gregg Allman stops by|Rock singer Gregg Allman is the guest star, and he plays himself.
 2|14|L|Behind the scenes|Glen Hill's debut|Glen Hill directed this episode first. "He's Too Sexy for His Fat" and "The Thin White Line" followed.
 2|15|L|Behind the scenes|Bert Ring takes the wheel|This was the first Family Guy episode directed by Bert Ring. He came back for "Wasted Talent" and three more in season 3.
+2|15|R|People|Kurt Cobain|A cutaway imagines how things might have gone if the Nirvana singer had quit.
+2|15|R|People|Colonel Sanders|Peter uses his free flights to go to Kentucky and meet the man from the fried chicken bucket.
+2|15|R|Books & stage|The Cat in the Hat|The mischievous Dr. Seuss visitor gets a cutaway of his own.
+2|15|L|Behind the scenes|Two weeks in a row|Mike Barker and Matt Weitzman also wrote "Let's Go to the Hop," which had aired just one week before.
+2|15|L|Behind the scenes|A jump in the audience|About 7.34 million people watched, up from 5.7 million for the episode the week before.
+2|15|L|Callbacks across seasons|The monkey explains himself six seasons later|The Evil Monkey's side of the story finally comes out in "Hannah Banana."
+2|15|L|Callbacks across seasons|The same three made another one|Barker, Weitzman, and director Bert Ring worked together again on "And the Wiener Is..."
 2|16|L|Behind the scenes|The mob and a sitcom star|Alan King voices the Don, Robert Costanzo plays Biff and Louie, and Jon Cryer is Kevin.
 2|17|L|Behind the scenes|A second episode the same night|Fox aired this right alongside "There's Something About Paulie" on June 27, 2000. The two were made in different production seasons.
 2|17|L|Behind the scenes|Jay Mohr is Logan|Comedian Jay Mohr is the guest voice of Logan.
 2|18|L|Behind the scenes|Rob Renzetti's first|Rob Renzetti directed this one, and "Death Lives" a year later. Writers Neil Goldman and Garrett Donovan had also written "Mind Over Murder" and "Da Boom."
 2|18|L|Behind the scenes|A Wednesday broadcast|Most of season 2 ran on Tuesdays, but this one was shown on a Wednesday, July 12, 2000.
 2|19|L|Behind the scenes|Luke Perry plays along|Luke Perry voices himself in a story about Meg printing a false rumor about him.
+2|19|L|Behind the scenes|The same pair as before|Writer Craig Hoffman and director Gavin Dell had also made "A Picture Is Worth 1,000 Bucks" together.
+2|19|L|Behind the scenes|Hoffman's last script|Craig Hoffman wrote three episodes, all in season 2. This was the last, after "The King Is Dead" and "A Picture Is Worth 1,000 Bucks."
+2|19|L|Callbacks across seasons|Brian goes back to Brown|The university that Meg visits is Brian's old school. He returns to finish his degree in "Brian Goes Back to College."
+2|19|L|Behind the scenes|A quiet Tuesday|About 5.66 million people watched on July 18, 2000. Only two other episodes of season 2 drew fewer.
 2|20|L|Behind the scenes|Two teams share the script|Dave Collard and Ken Goin came up with the story, and Mike Barker and Matt Weitzman turned it into the script.
 2|21|L|Behind the scenes|Bobby Bowman closes the season|Bobby Bowman wrote this finale and Scott Wood directed it. It is Bowman's only script in the first six seasons.
+2|21|L|Behind the scenes|Wood was back for the last one|Scott Wood had directed "Fifteen Minutes of Shame" earlier in season 2. About 6.15 million people watched this finale.
 3|1|L|Behind the scenes|Rocky's real voice|June Foray, who first gave Rocky the flying squirrel his voice, returns to the part here.
 3|1|L|Behind the scenes|Leif Garrett as himself|The former teen idol Leif Garrett is one of the guest voices. Haley Joel Osment also plays a kid in a bathroom.
 3|1|L|Behind the scenes|Almost a year between seasons|Season 2 ended on August 1, 2000. Fox had canceled the show and then changed its mind, so this premiere did not arrive until July 11, 2001.
+3|1|L|Behind the scenes|Glen Hill's third|Director Glen Hill had made "Let's Go to the Hop" and "He's Too Sexy for His Fat" the season before.
 3|2|L|Behind the scenes|Ray Liotta is Zack|Ray Liotta is in the guest cast as Zack. Joan and Melissa Rivers are also heard in this episode.
 3|3|L|Behind the scenes|The real voice of a singing bill|Jack Sheldon sang "I'm Just a Bill" on "Schoolhouse Rock!," and the show hired him to play the Bill here.
+3|3|L|Behind the scenes|A long wait on the shelf|The code 2ACX11 comes right before the one for "Road to Rhode Island," which aired in May 2000. This episode was held until July 2001.
+3|3|L|Behind the scenes|Second best of the season|About 6.17 million people watched. Only "The Kiss Seen Around the World" had a larger audience in season 3.
+3|3|L|Behind the scenes|Hogan's three episodes|Brian Hogan directed this one, "Lethal Weapons," and "A Very Special Family Guy Freakin' Christmas," all part of season 3.
+3|3|L|Behind the scenes|Blitt's other season 3 story|Ricky Blitt wrote one more episode that counts toward season 3, "When You Wish Upon a Weinstein," the one that Fox would not show at first.
 3|4|L|Behind the scenes|New writers, familiar director|Jim Bernstein and Michael Shipley wrote the script. They later wrote the "Li'l Griffins" story in the first viewer mail episode.
 3|7|L|Behind the scenes|New Yorkers played by known actors|Michael Chiklis is one of the men from the Bronx, and Peter Gallagher plays Jared.
 3|7|L|Behind the scenes|Last of the held-over summer run|The first seven episodes of season 3 were all made for season 2. "The Kiss Seen Around the World" was the first of the new batch to air.
@@ -15189,51 +15293,117 @@ const NOTES_RAW = String.raw`
 3|13|L|Behind the scenes|A trailer legend reads the promo|Don LaFontaine, famous for his movie trailer voice, plays the Fox announcer.
 3|14|L|Behind the scenes|The smallest crowd of season three|Only about 4.25 million people saw this first run. That is the lowest figure for any episode in the first six seasons.
 3|14|L|Behind the scenes|Who plays Brenda|Meredith Scott Lynn is the guest voice of Brenda. Scott Wood directed the episode.
+3|14|L|Behind the scenes|Scott Wood's third|Director Scott Wood had made "Fifteen Minutes of Shame" and "Fore, Father" before this one.
+3|14|L|Behind the scenes|Sixth made, fourteenth shown|The code is 3ACX06, but thirteen other episodes of season 3 reached the air before it.
+3|14|L|Behind the scenes|A thin stretch of autumn|This aired on December 6, 2001, a week after "Screwed the Pooch." That one had also fallen below 5 million viewers.
 3|15|L|Behind the scenes|The movie version gets real actors|Tony Danza and Valerie Bertinelli play themselves playing Joe and Bonnie. Bea Arthur is their Peter.
 3|15|L|Behind the scenes|Two new episodes in two days|Fox ran this on Thursday, December 20, 2001, and showed the Christmas special the very next night.
 3|16|L|Behind the scenes|A Christmas special that waited|The code 2ACX03 shows that this was the third episode made for season 2. Fox did not show it until December 21, 2001, in the middle of season 3.
 3|17|L|Behind the scenes|Povenmire waits for his statue|After Seth MacFarlane said that Dan Povenmire deserved the Emmy for this episode's song, Povenmire joked that MacFarlane had never offered to hand it over.
 3|19|L|Behind the scenes|Jennifer Love Hewitt plays herself|She voices her own cartoon double in this episode. Mark Hentemann wrote it and Michael Dante DiMartino directed.
 3|21|L|Behind the scenes|A Valentine's Day goodbye|Fox showed this on February 14, 2002. The network canceled the show that spring, and its next new episode on Fox was more than two years away.
+3|21|L|Behind the scenes|Not the last one made|The code 3ACX12 comes just before the one for "Road to Europe," which aired a week earlier.
+3|21|L|Behind the scenes|A small farewell crowd|About 4.63 million people watched Fox's last new episode before the cancellation.
 3|22|L|Behind the scenes|Disney's song publisher sues|Bourne Co., which owns "When You Wish Upon a Star," sued over Peter's song in October 2007. A federal judge ruled in March 2009 that the parody was allowed.
+3|22|L|Behind the scenes|From Quahog to Phineas and Ferb|Director Dan Povenmire later co-created the Disney cartoon "Phineas and Ferb."
+3|22|L|Behind the scenes|The composer was sued too|The song publisher's lawsuit named Walter Murphy, the show's composer, along with Seth MacFarlane, Fox, and Cartoon Network.
+3|22|L|Behind the scenes|A shrug from The Forward|Lisa Keys of The Forward, a Jewish newspaper, did not find the episode especially insulting. She just did not think that it was funny.
 4|1|L|Behind the scenes|An Emmy nomination on the first try back|The comeback episode was nominated in 2005 for the Emmy for best animated program under an hour, but it did not win.
 4|1|L|Behind the scenes|A smaller budget and a bigger band|When this score was recorded in March 2005, the show was using about 40 to 45 musicians, more than before the cancellation. Seth MacFarlane said the budget was smaller.
 4|1|L|Behind the scenes|11.87 million came back|The return drew about 11.87 million viewers. That was the biggest audience since the season 1 finale, "Brian: Portrait of a Dog."
 4|2|L|Behind the scenes|Drew Barrymore's first part|Drew Barrymore plays Mrs. Lockhart, more than a year before she became Jillian.
 4|2|L|Behind the scenes|Ken Goin on his own|Ken Goin had shared credit with Dave Collard on "Emission Impossible" and "Screwed the Pooch." He is the only writer named on this one, and Pete Michels directed.
 4|3|L|Behind the scenes|A Golden Reel for the sound|The sound editors of this episode won a Golden Reel Award for television animation.
+4|3|L|Behind the scenes|Fourth made, third shown|The code 4ACX04 comes after the one for "Don't Make Me Over," but Fox aired this one first.
 4|4|L|Behind the scenes|Music people as themselves|Record producer Jimmy Iovine and Gene Simmons of KISS both voice themselves. Simmons also plays a prisoner.
 4|4|L|Behind the scenes|Made third, shown fourth|The production codes put this one before "Blind Ambition," but Fox held it until June 5, 2005. Gene Laufenberg wrote it and Sarah Frost directed.
 4|5|L|Behind the scenes|Three episodes with a longer wait|The three parts of the "Stewie Griffin" movie have codes 05, 06, and 07, just ahead of this episode's 08. This one aired in June 2005, and those did not air until May 2006.
 4|5|L|Behind the scenes|New actors for an old witch show|Mariam Flynn plays Samantha and Jane Carr plays Endora in the "Bewitched" scene. Fred Tatasciore is wrestler Randy Savage.
+4|5|R|Sports|Annika Sorenstam|Stewie has a rude question for the golf champion when they share a course.
+4|5|R|People|John Edward|The TV psychic's show gets a cutaway.
+4|5|L|Behind the scenes|Patrick Henry's only credit|Mike Henry's brother Patrick has not written another episode since this one.
+4|5|L|Behind the scenes|Purdum's first of the season|James Purdum went on to direct "Perfect Castaway" and "The Father, the Son, and the Holy Fonz" later in season 4.
+4|5|L|Behind the scenes|A better week|About 8.21 million people watched, nearly a million more than had seen "Don't Make Me Over" the Sunday before.
+4|5|L|Callbacks across seasons|Mike Henry wrote both ends|Mike Henry wrote the end of Cleveland's marriage here. He also wrote "Love, Blactually," in which Cleveland finds new love and Loretta returns.
+4|5|L|Callbacks across seasons|The quartet gets more bookings|Peter's barbershop quartet sings again in "Sibling Rivalry" and "Road to the Multiverse."
 4|6|L|Behind the scenes|IGN's number one|In 2014, IGN put this first on its list of the show's 15 best episodes.
 4|6|L|Behind the scenes|Why the ending is so quick|Some viewers thought the story stopped too suddenly. Seth MacFarlane answered that he would rather use the time for jokes than for a neat explanation.
 4|7|L|Behind the scenes|Jessica Biel is Brooke|Jessica Biel voices the woman at the center of the dating show, and Dr. Drew Pinsky plays the skin doctor.
 4|8|L|Behind the scenes|Liddane's voice|Joanna Garcia is the guest voice of Liddane, the babysitter Stewie falls for.
 4|9|L|Behind the scenes|A small summer audience|This July 2005 broadcast had the lowest total of season 4, at a little under 6 million. It still led everything else on Fox that night among adults under 50.
 4|9|L|Behind the scenes|Guest voices for the Asiantown trip|Comedian Dat Phan and actor Brian Tochi are the guests. Tochi plays the helicopter pilot.
+4|9|R|Movies|The NeverEnding Story|Peter's trip to a make-believe land has him riding Falkor, the luckdragon from this 1984 fantasy.
+4|9|R|Movies|Raiders of the Lost Ark|Part of the chase between Lois and Joe is modeled on this adventure film.
+4|9|R|People|Winona Ryder|Brian compares Lois's habit to this actress's shoplifting case.
+4|9|R|Sports|Greg Louganis|The Olympic diver is the subject of a cutaway about Peter's athletic gifts.
+4|9|L|Behind the scenes|Kurt Dumas's first episode|This was the first Family Guy episode directed by Kurt Dumas. He did "The Courtship of Stewie's Father" and "Peterotica" later in the same season.
+4|9|L|Behind the scenes|High praise for a supermarket|Francis Rizzo III of DVD Talk called the grocery store scene one of the show's most memorable, a mix of everything it does well.
+4|9|L|Behind the scenes|A favorite at a student paper|John Nigro of The Pitt News named this one of the season's three best, next to "Petarded" and "Perfect Castaway."
+4|9|L|Behind the scenes|Devanney comes back|After this first script, Tom Devanney's next scripts were "Mother Tucker" and "Airport '07."
 4|10|L|Behind the scenes|Callaghan and Frost|Steve Callaghan wrote this one and Sarah Frost directed it. It was the last new episode of summer 2005, and the show returned that September.
+4|10|L|Behind the scenes|Frost and the makeovers|Sarah Frost also directed "Don't Make Me Over," in which Meg is the one who gets a new look.
 4|13|L|Behind the scenes|Loca's voice|Argentine actress Mia Maestro plays Loca, Chris's wife from the village.
+4|13|R|Movies|Dazed and Confused|The older students' hunt for freshmen to paddle comes from this 1993 film about the last day of school.
+4|13|L|Behind the scenes|Jay Mohr as Joe Pesci|Comedian Jay Mohr has a guest role as actor Joe Pesci.
+4|13|L|Behind the scenes|Nicole Sullivan as Sandy Duncan|Nicole Sullivan voices Sandy Duncan in the cutaway about the actress's eye.
+4|13|L|Behind the scenes|Hentemann's second script of the season|Mark Hentemann had written "Brian the Bachelor" earlier in season 4. Director Seth Kearsley was also on his second, after "Petarded."
+4|13|L|Behind the scenes|8.68 million on September 25|About 8.68 million people saw Peter get his brewery job. The show then took six weeks off before "PTV."
 4|14|L|Behind the scenes|An Emmy nomination in 2006|The episode was up for the Emmy for best animated program under an hour, a year after "North by North Quahog" was nominated for the same prize.
 4|14|L|Behind the scenes|The FCC wrote a letter|Seth MacFarlane said the agency did send the show a letter of inquiry, but that people there found the episode funny.
 4|14|L|Behind the scenes|The song opened the Emmys|A rewritten version of the FCC song kicked off the 2007 Primetime Emmy Awards.
 4|14|L|Behind the scenes|BBC Three's favorite|For the show's 100th episode, the British channel BBC Three named this the best episode up to that point.
 4|15|L|Behind the scenes|A new name on the script|Matt Fleckenstein wrote this episode, his only one in the first six seasons. Greg Colton directed.
 4|18|L|Behind the scenes|The parents from "Happy Days" are here|Tom Bosley and Marion Ross play Howard and Marion Cunningham again. Sherman Hemsley guests as himself.
+4|18|L|Behind the scenes|Another worst of the week|The Parents Television Council gave this episode its "worst show of the week" label.
 4|19|L|Behind the scenes|The real pair from "American Movie"|Mark Borchardt and Mike Schank, from the documentary "American Movie," are guest voices.
 4|22|L|Behind the scenes|Cherry Chevapravatdumrong's first|This was the first aired episode written by Cherry Chevapravatdumrong. She wrote three more in season 5.
 4|27|L|Behind the scenes|John Viener's Annie nomination|His script was up for the 2006 Annie Award for writing in an animated TV production.
 4|27|L|Behind the scenes|Judith Light as herself|The "Who's the Boss?" star voices herself in this episode.
+4|27|R|Movies|Swingers|The episode borrows the "money" compliment that this 1996 comedy made famous.
+4|27|R|Music|1999|This Prince party song gets a nod in this trip through Griffin history.
+4|27|R|TV|Roots|Nate Griffin's capture and journey to America are told as a spoof of this 1977 miniseries.
+4|27|L|Hidden details|The episode with two titles|The episode is known both as "The Griffin Family History" and as "Untitled Griffin Family History."
+4|27|L|Behind the scenes|Viener's second script|John Viener's first script, "Perfect Castaway," had aired the previous September.
+4|27|L|Behind the scenes|Moncrief goes solo|Zac Moncrief had shared the directing on "Peter's Got Woods" and "Brian Sings and Swings." This time the credit was his alone.
+4|27|L|Behind the scenes|49th for the week|About 8 million people watched, which placed the episode 49th for the week of May 8 to 14, 2006.
+4|27|L|Behind the scenes|IGN wanted fresher targets|Michael Drucker of IGN thought that the episode fell into the very clichés it was making fun of.
+4|27|L|Behind the scenes|A strong start, then a fade|Bob Sassone of TV Squad thought the episode opened well and lost steam as the ancestors piled up.
+4|27|L|Behind the scenes|Khary Payton lends a hand|Khary Payton is one of the supporting voices, as is Chris Sheridan, one of the show's writers.
 4|28|L|Behind the scenes|A rare movie from Fox|This was 20th Century Fox's first animated feature made just for video since "Bartok the Magnificent" in 1999.
 4|28|L|Behind the scenes|$41 million in two weeks|Fans spent more than $41 million on the movie in its first two weeks on sale, which made it one of 2005's top video premieres.
 4|29|L|Behind the scenes|Lion-O and Cheetara return|Larry Kenney and Lynne Lipton, from the original "ThunderCats," voice their characters again.
+4|29|L|Callbacks across seasons|Al Harrington's first sale|The Wacky Waving Inflatable Arm-Flailing Tubeman ad introduces Al Harrington. He returns with more to sell in "The Former Life of Brian."
+4|29|L|Behind the scenes|A writer in the showroom|Danny Smith, a writer and producer on the show, is the voice of Al Harrington.
+4|29|L|Behind the scenes|Katie Couric is another MacFarlane|Rachael MacFarlane, Seth's sister, does the voice of Katie Couric in the "Today" cutaway.
+4|29|L|Behind the scenes|The middle part dipped|About 7.87 million people watched this part, the smallest audience of the three shown that night.
 4|30|L|Behind the scenes|Joy Behar's cameo|The longtime host of "The View" plays herself in this last part of the movie.
+4|30|R|TV|American Dad!|The DVD of the movie carried a preview of this sister show's first home video set.
+4|30|L|Behind the scenes|The top DVD premiere of 2005|The movie went on to earn about $78.2 million, more than any other DVD premiere of 2005.
+4|30|L|Behind the scenes|Who plays Meg's future self|Writer John Viener is the voice of Ron, the name Meg goes by in Stu's time.
+4|30|L|Behind the scenes|Lois's voice plays her daughter-in-law|Alex Borstein voices both Lois and Vanessa, the wife whom Lois cannot stand.
+4|30|L|Behind the scenes|Britney Spears is a MacFarlane|Rachael MacFarlane, Seth's sister, is the voice of Britney Spears in the movie.
+4|30|L|Behind the scenes|Uneven, but funny|The A.V. Club found the movie patchy and still laughed often. IGN gave it 8 out of 10.
+4|30|L|Behind the scenes|Too long for some|Several critics, including those at Empire and DVD Talk, thought that the movie ran longer than its story could support.
+4|30|L|Behind the scenes|Viewers came back for the ending|About 8.14 million people watched this last part, a small rise from the 7.87 million who saw "Bango Was His Name, Oh!" just before it.
+4|30|L|Behind the scenes|Callaghan's busy fourth season|Steve Callaghan also wrote "Blind Ambition" and "Model Misbehavior," and he shared the credit for "I Take Thee Quagmire."
 5|1|L|Behind the scenes|Mike Kim directs the opener|Mark Hentemann wrote this premiere and Mike Kim directed it. With about 9.93 million viewers, it was the most watched episode of season 5, though IGN scored it just 4.5 out of 10.
 5|1|L|Behind the scenes|Season four's leftovers|The first five episodes of season 5 have codes that start with 4ACX. They were made as part of season 4's order.
 5|7|L|Behind the scenes|Olivia is a MacFarlane too|Rachael MacFarlane, Seth's sister, voices child star Olivia.
 5|12|L|Behind the scenes|Shown before its turn|This was made after "Bill & Peter's Bogus Journey," but Fox aired it a week earlier. Tom Devanney wrote the script.
 5|13|L|Behind the scenes|A complaint and a middling score|The Parents Television Council named this the worst show of the week in August 2007, five months after its first run. IGN gave the episode 7.1 out of 10.
 5|13|L|Behind the scenes|Callaghan and Polcino|Steve Callaghan wrote the script and Dominic Polcino directed it. About 8.05 million people saw the first broadcast.
+5|13|R|Movies|Bill & Ted's Bogus Journey|The title swaps Peter and Bill Clinton into the name of this 1991 comedy sequel.
+5|13|L|Callbacks across seasons|He used up both Bill & Ted titles|Steve Callaghan wrote this episode and "Stu and Stewie's Excellent Adventure." Between them, the two titles cover both of the original Bill & Ted movies.
+5|13|L|Callbacks across seasons|Conway Twitty's first visit|This is where the Conway Twitty interruptions begin. He came back in "Peter's Daughter," "The Juice Is Loose," and "It's a Trap!"
+5|13|L|Callbacks across seasons|Clinton had been a punch line since the pilot|A tipsy Bill Clinton appears in a cutaway in "Death Has a Shadow," eight years before he gets a whole story here.
+5|13|L|Callbacks across seasons|Barnaby and Phineas are back|The old-time strongmen, who first showed up in "He's Too Sexy for His Fat," return when Peter tries to get in shape. Wally Wingert voices Barnaby.
+5|13|L|Callbacks across seasons|This time it is the real Chuck E. Cheese's|Season 1 needed a made-up pizza place called Cheesie Charlie's for "Chitty Chitty Death Bang." Here the show uses the actual name.
+5|13|L|Behind the scenes|Seventh made, thirteenth shown|The production code is 5ACX07, so six episodes of that batch came before it on the production line. Twelve episodes of season 5 beat it to the air.
+5|13|L|Behind the scenes|Callaghan's second of the season|Steve Callaghan had already written "Whistle While Your Wife Works" earlier in season 5.
+5|13|L|Behind the scenes|Polcino's next stop was space|Dominic Polcino directed this in season 5 and then opened season 6 with "Blue Harvest," the show's first Star Wars hour.
+5|13|L|Behind the scenes|Just behind The Simpsons|Among adults under 50, the episode had a 2.8 rating. That put it slightly below The Simpsons that night.
+5|13|L|Behind the scenes|Too many cutaways for one critic|IGN's Ahsan Haque laughed at parts of the episode but thought that it leaned too heavily on random gags.
+5|13|L|Small facts|The student outlasts the teacher|The toilet training video is meant for Stewie. Brian is the one who ends up in diapers.
 5|14|L|Behind the scenes|Ben Stiller's secret part|Ben Stiller voices himself here, but the credits do not mention him.
 5|16|L|Behind the scenes|The storyboards also won an Emmy|Steve Fonti's boards for this episode earned a Primetime Emmy for individual achievement in animation as well as an Annie.
 5|17|L|Behind the scenes|Lowest of the season|About 7.22 million people watched this Mother's Day broadcast, fewer than for any other season 5 episode.
@@ -15243,12 +15413,31 @@ const NOTES_RAW = String.raw`
 6|4|L|Behind the scenes|Planned as a season finale|The two-part story was made to end season 5. It was moved into season 6 and aired in November 2007.
 6|6|L|Behind the scenes|The comics in the cast|Gabriel Iglesias is one of the guest voices. Phyllis Diller is back as Thelma, and Carrie Fisher as Angela.
 6|7|L|Behind the scenes|Chris Sheridan's script|Chris Sheridan wrote this and Zac Moncrief directed it. It was the last new episode of 2007.
+6|7|L|Behind the scenes|Caught by the strike|The episode was not finished when the writers' strike began in November 2007. It was completed and aired later that month.
+6|7|L|Behind the scenes|The end of a streak|The three episodes before this one had each drawn over 10 million viewers. This one had about 9.52 million.
+6|7|L|Behind the scenes|Seven weeks until the next one|Fans waited from November 25, 2007, until January 13, 2008, for "McStroke."
+6|7|L|Callbacks across seasons|Twitty's second engagement|Conway Twitty had first interrupted the show in "Bill & Peter's Bogus Journey," just eight months earlier.
 6|8|L|Behind the scenes|Season six's biggest crowd|About 11.33 million viewers tuned in, even more than for "Blue Harvest."
+6|8|L|Behind the scenes|Critics split down the middle|IGN gave the episode 8.8 out of 10. The A.V. Club gave it a C-minus and called it disorganized.
+6|8|L|Behind the scenes|Eleventh best|Digital Spy later ranked this eleventh on its list of the show's best episodes.
+6|8|L|Behind the scenes|Connie and Gina's voices|Lisa Wilhoit plays Connie D'Amico, and Camille Guaty plays her friend Gina.
 6|9|L|Behind the scenes|Barry Manilow and James Woods|Both men voice themselves, and David Van Dam plays David Letterman. Tom Devanney wrote the episode.
 6|9|L|Behind the scenes|The smallest audience of season six|This got about 7.29 million viewers. One month earlier, "McStroke" had drawn over 11 million.
+6|9|R|People|David Letterman|Peter goes on his talk show disguised as James Woods and ruins the actor's name.
+6|9|R|Movies|Austin Powers|Peter swallows Mini-Me, the tiny clone from this spy comedy series.
+6|9|L|Behind the scenes|Five weeks between episodes|"McStroke" had aired on January 13, 2008. This was the next new one, on February 17.
+6|9|L|Behind the scenes|The first of a new batch on the air|The code 6ACX02 belongs to the sixth production season. Only four episodes from that batch aired in season 6, and the rest waited for later seasons.
+6|9|L|Behind the scenes|A sequel by somebody else|Danny Smith wrote the first James Woods story, "Peter's Got Woods." Tom Devanney took over for the rematch.
+6|9|L|Callbacks across seasons|Woods is not finished|James Woods goes back in a box at the end, but he is out again in time to host the dinner party in "And Then There Were Fewer."
 6|10|L|Behind the scenes|First of a new batch|The code 6ACX01 makes this the first episode of the sixth production season. Fox showed "Back to the Woods," which was made second, two weeks before it.
 6|11|L|Behind the scenes|Critics could not agree|IGN gave this 8.3 out of 10, while The A.V. Club settled on a C+.
 6|11|L|Behind the scenes|Another worst of the week|The Parents Television Council, a frequent critic of the show, gave this episode its "worst" label.
+6|11|R|TV|The Jerry Springer Show|Stewie chants the host's first name, just as the audience does on this rowdy talk show.
+6|11|R|Brands & games|Count Chocula|Peter's "Count Crotchula" costume is a rude twist on this cereal vampire.
+6|11|L|Behind the scenes|Harvey Fierstein is Tracy|Gravel-voiced Broadway star Harvey Fierstein plays Tracy, Brian's old flame and Dylan's mother.
+6|11|L|Behind the scenes|Smaller parts in the family drama|Chace Crawford is Paul, Erinn Hayes is the mother Brian tries to impress, and Max Burkholder is a child at the magic show.
+6|11|L|Behind the scenes|Eight weeks of waiting|The show had been off since "Play It Again, Brian" on March 2, 2008. About 8.42 million viewers were there for its return.
+6|11|L|Callbacks across seasons|Dylan stays away for years|Brian's son does not show up again until "Brian's a Bad Father," where he is a teenage TV star.
 6|12|L|Behind the scenes|A season cut short|Because of the 2007-2008 writers' strike, this finale closed season 6 after only 12 episodes.
 6|12|L|Behind the scenes|Second to the housewives|The finale came in second in its time slot, behind ABC's "Desperate Housewives."
 4|20|L|Behind the scenes|Everybody looked up "Shipoopi"|The Television Academy reports that the song's odd title was the most searched word online the day after this aired.
@@ -15287,6 +15476,12 @@ const NOTES_RAW = String.raw`
 25|0|L|Behind the scenes|Announced at Comic-Con|Showrunner Rich Appel revealed the title and the Devil's guest star at the show's San Diego Comic-Con panel in July 2026.
 25|0|L|Behind the scenes|Written by Travis Bowe|Joe Vaux directed from a script by Travis Bowe, under production code RACX16. Bowe also wrote the first Hulu Halloween special, "Peter, Peter, Pumpkin Cheater."
 25|0|L|Behind the scenes|The season starts on Hulu|Season 25 opened with this special on October 5, 2026, months ahead of the regular episodes planned for Fox in 2027.
+25|0|L|Small facts|Who was driving|The people who run over Stewie and Brian are socialites from reality television.
+25|0|L|Behind the scenes|Three Halloweens in a row|This is Hulu's third straight Halloween special from the show, after "Peter, Peter, Pumpkin Cheater" in 2024 and "A Little Fright Music" in 2025.
+25|0|L|Behind the scenes|Vaux and Bowe started this|Director Joe Vaux and writer Travis Bowe also made "Peter, Peter, Pumpkin Cheater," the first of the Hulu Halloween specials.
+25|0|L|Behind the scenes|An Oscar winner in Hell|Kieran Culkin had won an Academy Award for "A Real Pain" before he took on the Devil.
+25|0|L|Behind the scenes|Two reviews, one star apart|Laughing Place gave the special 3 stars out of 5. Absolute Geeks gave it 4 and praised the choice to tell a single story.
+25|0|L|Callbacks across seasons|Lois is on the charge sheet|Stewie's many attempts to kill Lois are among his sins, even though he gave up on that goal long ago.
 25|0b|R|Music|Jingle Bells|Chris likes to open his caroling set with the playground version of this song, the one about Batman.
 25|0b|R|Brands & games|AirPods|Lois decides to be the kind of mom who always has these in, so she can play a podcast while Peter complains.
 25|0b|R|History & news|Jesus|He tells Brian that risking his health for a good performance is a form of charity.
@@ -15309,10 +15504,36 @@ const NOTES_RAW = String.raw`
 25|0b|L|Callbacks across seasons|Bruce and Dennis are still together|Dennis met Bruce on vacation in "The Fat Lotus." By this Christmas, the two of them are married.
 25|0b|L|Behind the scenes|Written by Artie Johann|Artie Johann wrote the script and Greg Colton directed it. The production code is RACX17, right after the Halloween special's RACX16.
 25|0b|L|Behind the scenes|Three years of holiday pairs|This is the third year in a row that Hulu got both a Halloween special and a Christmas special from the show.
+25|0b|L|Callbacks across seasons|Chocolate had killed him before|Chocolate nearly finishes Brian here. In the future shown in "Stu and Stewie's Excellent Adventure," eating it out of the trash is how he died.
+25|0b|L|Behind the scenes|Eight weeks after Hell|The special reached Hulu on November 30, 2026, exactly eight weeks after "Happy Hell-o-ween."
+25|0b|L|Behind the scenes|Both holidays, one announcement|The show revealed this special and the year's Halloween one together at San Diego Comic-Con.
+25|0b|L|Behind the scenes|Disney+ gets it abroad|Hulu is the special's home in the United States. Most other countries got it on Disney+.
+25|0b|L|Behind the scenes|Johann's first holiday special|Artie Johann had written many episodes, including the season 23 opener, "Fat Gun," but this was his first special made for Hulu.
+25|0b|L|Behind the scenes|Colton knows the North Pole|Director Greg Colton also made "Road to the North Pole," the Christmas episode that reviewers still bring up when a new one arrives.
+25|0b|L|Behind the scenes|4.2 out of 5|Absolute Geeks scored the special 4.2 out of 5 and liked Cleveland and Peter as rivals.
+25|0b|L|Hidden details|A fight poster for Santas|The trailer sells the contest like a championship match, with a tagline that wishes the best Santa luck.
 23|0|R|People|Glen Powell|The actor is the guest voice of Patrick McCloskey, the man who keeps beating Joe in the giant pumpkin contest.
 23|0|R|People|Derek Jacobi|Rupert gets a voice when Stewie brings him to life, and it belongs to this celebrated British stage actor.
+23|0|L|Callbacks across seasons|Peter has been this Peter before|The title plays on the nursery rhyme about a pumpkin eater. The season 2 opener, "Peter, Peter, Caviar Eater," did the same thing.
+23|0|L|Behind the scenes|Who made the first Hulu special|Joe Vaux directed the special from Travis Bowe's script. The production code is NACX19.
+23|0|L|Behind the scenes|Hulu went first|The special came out four months before Fox got its season 23 opener, "Fat Gun," on February 16, 2025.
+23|0|L|Behind the scenes|Ted meets Chucky|Bubbleblabber gave the special 8 out of 10. The review compared living Rupert to a mix of those two movie toys.
+23|0|L|Behind the scenes|Six weeks to Christmas|The follow-up, "Gift of the White Guy," reached Hulu exactly six weeks later.
 23|0b|R|People|Debra Wilson|The "MADtv" veteran voices Preston's mother, Widow Lloyd, who ends up with Lois's Christmas tree brooch.
 23|0b|R|History & news|White elephant gift exchange|Peter's workplace holds one of these holiday gift swaps, and he forgets about it until it is almost his turn.
+23|0b|R|Books & stage|The Gift of the Magi|The title and the present that goes astray are a riff on this O. Henry Christmas story from 1905.
+23|0b|R|TV|Undercover Boss|Stewie's huge tip goes to a Starbucks worker who turns out to be the company's chief, in disguise for this show.
+23|0b|R|Movies|Home Alone|The snowy Christmas morning when Stewie looks for Meg is staged in the style of this holiday comedy.
+23|0b|R|Movies|It's a Wonderful Life|Lois is annoyed to learn that Peter has never watched this Christmas classic.
+23|0b|R|People|Kevin Smith|The filmmaker is brought up as somebody who could stand in for Meg while she is missing.
+23|0b|R|People|Brad Garrett|A book by the sitcom actor is one of the presents opened at the brewery gift exchange.
+23|0b|R|Brands & games|Werther's|Peter and his friends roll up to the nursing home in a truck for this candy.
+23|0b|L|Deaths and returns|The brooch gets its revenge|The Griffins kindly pin the brooch back on Preston's sleeping mother. The pin wounds her, and doctors cannot save her.
+23|0b|L|Deaths and returns|Meg comes back assembled wrong|Santa returns Meg on Christmas morning with her legs on backward. Stewie puts it down to a busy night.
+23|0b|L|Behind the scenes|That is not really Goldblum|Impressionist Matt Friend does the Jeff Goldblum voice for the special.
+23|0b|L|Behind the scenes|Who made the first Hulu Christmas|Joanna Quraishi wrote the special and Jerry Langford directed it, under production code NACX20. Quraishi had earlier written "Supermarket Pete."
+23|0b|L|Behind the scenes|A 9 from Bubbleblabber|John Schwarz of Bubbleblabber gave the special 9 out of 10, although he still ranks "Road to the North Pole" above it.
+23|0b|L|Small facts|The gift swap is graded|The brewery's White Elephant exchange is not optional. How Peter does there counts toward his yearly review.
 23|2|R|People|Casey Wilson|She voices Shellie Barnes, the first love whom Principal Shepherd never got over.
 23|3|R|People|Ketanji Brown Jackson|Peter makes friends with this justice, voiced by Toks Olagundoye, during his spell on the Supreme Court.
 23|3|R|People|Samuel Alito|He is one of the justices who take a liking to Peter. Josh Robert Thompson does the voice.
