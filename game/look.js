@@ -78,13 +78,13 @@ export const makeLook = ctx => {
     // Clouds are seen from below and from every side. Each is a small cluster of soft white puffs with a shaded belly
     // in the middle, so the lit, puffy rim reads as volume from any direction. No outline, so no halo.
     const soft = (px, py, pr, col, clear, core) => { const q = g.createRadialGradient(px, py, pr * core, px, py, pr); q.addColorStop(0, col); q.addColorStop(1, clear); g.fillStyle = q; g.beginPath(); g.arc(px, py, pr, 0, 7); g.fill(); };
-    for (let i = 0; i < 15; i++) { const x = r() * S, y = r() * S, big = 20 + r() * 26, n = 4 + (r() * 5 | 0), turn = r() * 3.14, puffs = Array.from({ length: n }, () => { const a = r() * 6.283, d = Math.sqrt(r()), px = Math.cos(a) * d * big * 1.15, py = Math.sin(a) * d * big * .75; return [px * Math.cos(turn) - py * Math.sin(turn), px * Math.sin(turn) + py * Math.cos(turn), big * (.5 + r() * .4)]; });
+    for (let i = 0; i < 9; i++) { const x = (i % 3 + .2 + r() * .6) * S / 3, y = ((i / 3 | 0) + .2 + r() * .6) * S / 3, big = 34 + r() * 34, n = 8 + (r() * 6 | 0), turn = r() * 3.14, puffs = Array.from({ length: n }, () => { const a = r() * 6.283, d = Math.sqrt(r()), px = Math.cos(a) * d * big * 1.7, py = Math.sin(a) * d * big * .7; return [px * Math.cos(turn) - py * Math.sin(turn), px * Math.sin(turn) + py * Math.cos(turn), big * (.8 - .42 * d + r() * .2)]; });
       for (let dx = -1; dx < 2; dx++) for (let dy = -1; dy < 2; dy++) { g.save(); g.translate(x + dx * S, y + dy * S);
         for (const [px, py, pr] of puffs) soft(px, py, pr, 'rgba(255,255,255,1)', 'rgba(255,255,255,0)', .62);
         g.globalCompositeOperation = 'source-atop'; // shade only where there is already cloud
-        for (const [px, py, pr] of puffs) soft(px * .55, py * .55, pr * .95, 'rgba(168,188,230,.62)', 'rgba(168,188,230,0)', .1);
-        soft(0, 0, big * 1.1, 'rgba(150,172,222,.4)', 'rgba(150,172,222,0)', .05);
-        for (const [px, py, pr] of puffs) soft(px * 1.12, py * 1.12, pr * .42, 'rgba(255,255,255,.8)', 'rgba(255,255,255,0)', .1); // bright puff tops
+        for (const [px, py, pr] of puffs) soft(px + pr * .2, py + pr * .24, pr * .8, 'rgba(176,196,234,.3)', 'rgba(176,196,234,0)', .2);
+        soft(0, 0, big * 1.5, 'rgba(160,182,228,.2)', 'rgba(160,182,228,0)', .05);
+        for (const [px, py, pr] of puffs) soft(px - pr * .22, py - pr * .24, pr * .5, 'rgba(255,255,255,.85)', 'rgba(255,255,255,0)', .1); // bright puff tops
         g.restore(); } }
     return cv;
   };
