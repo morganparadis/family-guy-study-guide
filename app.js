@@ -40,12 +40,14 @@ let unsaved = 0; const save = () => { try { localStorage.setItem(KEY, JSON.strin
 // ---- flashcards: five boxes, missed cards go back to box 0 ----
 const deckOf = { all: () => [...cards.values()], refs: () => [...cards.values()].filter(c => c.id[0] === 'r'), facts: () => [...cards.values()].filter(c => c.id[0] === 'f'), cast: () => [...cards.values()].filter(c => c.id[0] === 'c') };
 let cards; const makeCards = () => new Map([
-  ...refs.map(r => [r.id, { id: r.id, tag: `What is this a reference to? ${r.type}, ${r.ep.code}`, q: r.clue, a: r.target, extra: `From "${r.ep.title}."` }]),
+  ...refs.map(r => [r.id, { id: r.id, tag: `What is this a reference to? ${r.type}, ${r.ep.code}`, q: r.clue, a: r.target, extra: `From "${r.ep.title}."`, ep: r.ep }]),
   ...cast.map(x => [x.id, { id: x.id, tag: 'Voice cast', img: x.img, alt: x.name, q: `Who does ${x.name} play on Family Guy?`, a: x.roles.join(', '), extra: x.note }]),
   ...facts.map(x => [x.id, { id: x.id, tag: 'Show fact', q: x.q, a: x.a, extra: x.extra }])
 ]);
 const inBox = c => store.box[c.id] ?? -1;
 let flipped = false;
+// the episode a card is about: a reference has one, and a fact names one in quotation marks
+const cardEp = c => c.ep || [...`${c.q} ${c.extra || ''}`.matchAll(/"([^"]+?)[,.]?"/g)].map(m => eps.find(e => e.title === m[1])).find(Boolean), cardPic = c => { const e = !c.img && cardEp(c), p = e && scene(e, 'original_untouched'); return p ? `<figure class="card-pic">${p}<figcaption>A scene from "${esc(e.title)}."</figcaption></figure>` : ''; };
 const nextCard = () => {
   const deck = deckOf[store.deck]().filter(c => c.id !== store.card), w = deck.map(c => ({ '-1': 6, 0: 14, 1: 7, 2: 3, 3: 1.2, 4: .3 }[inBox(c)]));
   let x = Math.random() * w.reduce((a, b) => a + b, 0), i = 0;
@@ -58,7 +60,7 @@ const drawCards = () => {
   $('cards').innerHTML = `<h2>Flashcards</h2>
   <div class="opts"><label>Deck<select id="deck"><option value="all">Everything</option><option value="refs">References</option><option value="facts">Show facts</option><option value="cast">Voice cast</option></select></label></div>
   <div class="card">${c.img ? `<img src="${c.img}" alt="${esc(c.alt)}">` : ''}<p class="meta">${esc(c.tag)}</p><p class="q">${esc(c.q)}</p>${flipped ? `<p class="a">${esc(c.a)}</p><p>${esc(c.extra)}</p>` : ''}</div>
-  <div class="row">${flipped ? '<button class="btn" id="miss">Missed it</button><button class="btn go" id="got">Got it</button>' : '<button class="btn go" id="flip">Show answer</button>'}</div>
+  <div class="row">${flipped ? '<button class="btn" id="miss">Missed it</button><button class="btn go" id="got">Got it</button>' : '<button class="btn go" id="flip">Show answer</button>'}</div>${flipped ? cardPic(c) : ''}
   <div class="levels"><div><b>${n(c => inBox(c) < 0)}</b>Not seen</div><div><b>${n(c => inBox(c) === 0)}</b>Missed</div><div><b>${n(c => inBox(c) > 0 && inBox(c) < 4)}</b>Learning</div><div><b>${n(c => inBox(c) === 4)}</b>Mastered</div></div>
   <p>Cards you miss come back more often. Get one right four times in a row to master it. On a keyboard, press space to flip, 1 for missed, 2 for got it.</p>
   <div class="row"><button class="lk" id="reset">Reset flashcard progress</button></div>`;
