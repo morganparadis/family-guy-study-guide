@@ -48,7 +48,8 @@ export const unpack = (buf, out = {}) => {
 };
 
 // ---- things that happen: short JSON on the reliable channel ----
-const num32 = v => whole(v, 0, 4294967295), spot = (x, z) => real(x, -FAR, FAR) && real(z, -FAR, FAR);
+export const COURSES_MOST = 32, ASKS_MOST = 4;                 // the races in races-data.js, and questions in one of them
+const num32 = v => whole(v, 0, 4294967295), list = (l, least, most, fits) => Array.isArray(l) && l.length >= least && l.length <= most && l.every(fits), spot = (x, z) => real(x, -FAR, FAR) && real(z, -FAR, FAR);
 const SHAPES = { // each returns a fresh object holding only what it checked, or null
   me: (d, k) => { const name = cleanName(d.name); return name && k.cars.includes(d.car) && k.paints.includes(d.paint) ? { name, car: d.car, paint: d.paint, host: d.host === true } : null; },
   honk: (d, k) => k.horns.includes(d.horn) ? { horn: d.horn } : null,
@@ -60,9 +61,16 @@ const SHAPES = { // each returns a fresh object holding only what it checked, or
   ask: d => num32(d.n) && whole(d.q, 0, Number.MAX_SAFE_INTEGER) ? { n: d.n, q: d.q } : null,
   ans: d => num32(d.n) && typeof d.ok === 'boolean' ? { n: d.n, ok: d.ok } : null,
   item: d => whole(d.item, 0, 63) && spot(d.x, d.z) && real(d.heading, -7, 7) && (d.target === '' || isId(d.target)) ? { item: d.item, x: d.x, z: d.z, heading: d.heading, target: d.target } : null,
+  grid: d => num32(d.n) && whole(d.c, 0, COURSES_MOST - 1) && list(d.q, 0, ASKS_MOST, q => whole(q, 0, Number.MAX_SAFE_INTEGER)) ? { n: d.n, c: d.c, q: [...d.q] } : null, // these six are the races on a course: friends-race-rules.js
+  seat: d => num32(d.n) && typeof d.yes === 'boolean' ? { n: d.n, yes: d.yes } : null,
+  line: d => num32(d.n) && list(d.ids, 2, MAX_PLAYERS, isId) && new Set(d.ids).size === d.ids.length ? { n: d.n, ids: [...d.ids] } : null,
+  at: d => num32(d.n) && whole(d.s, -60, 20000) && whole(d.r, 0, ASKS_MOST) ? { n: d.n, s: d.s, r: d.r } : null,
+  fin: d => num32(d.n) && whole(d.ms, 3000, 900000) && whole(d.r, 0, ASKS_MOST) ? { n: d.n, ms: d.ms, r: d.r } : null,
+  out: d => num32(d.n) ? { n: d.n } : null,
+  come: () => ({}),                                            // come over to where I am: friends-race.js
   bye: () => ({}),
 };
-const RATE = { me: [4, .5], honk: [3, 1], say: [3, .7], door: [3, .3], race: [2, .1], home: [2, .2], quit: [3, .3], ask: [2, .1], ans: [3, .3], item: [6, 2], bye: [1, .1] };
+const RATE = { me: [4, .5], honk: [3, 1], say: [3, .7], door: [3, .3], race: [2, .1], home: [2, .2], quit: [3, .3], ask: [2, .1], ans: [3, .3], item: [6, 2], grid: [2, .1], seat: [4, .3], line: [2, .1], at: [6, 3], fin: [3, .2], out: [4, .3], come: [2, .06], bye: [1, .1] };
 export const checkEvent = (data, known) => { if (!data || typeof data !== 'object' || Array.isArray(data) || !Object.hasOwn(SHAPES, data.e)) return null; const got = SHAPES[data.e](data, known); return got && { e: data.e, ...got }; };
 export const readEvent = (text, known) => { if (typeof text !== 'string' || text.length > EVENT_CHARS) return null; let d; try { d = JSON.parse(text); } catch { return null; } return checkEvent(d, known); };
 // one per player: true while they keep to a sensible pace. `bad` counts what was thrown away, and too much of it ends the connection.
