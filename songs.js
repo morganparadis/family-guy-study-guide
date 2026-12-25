@@ -34,7 +34,7 @@ const startSongs = ({ eps, epAt, clips, videos, seasons, norm, catalog, esc, cod
       el.innerHTML = `<div class="top pic cutaway"><div><span class="code">Song from ${code(ep)}</span><h1>${esc(x.title)}</h1><p>${esc(x.text)}</p>
   <dl><dt>Episode</dt><dd><a href="${epHref(ep)}">${esc(ep.title)}</a>, ${day(ep.date)}</dd><dt>Kind</dt><dd>${SONG_KINDS[x.kind]}</dd><dt>${x.kind === 'played' ? 'By' : 'Performed by'}</dt><dd>${whoLink(x.by)}</dd>${x.from ? `<dt>Based on</dt><dd>${esc(x.from)}</dd>` : ''}</dl></div>
   ${p ? `<figure>${p.film ? tube(p.film) : reel(p.clip)}${p.film ? `<figcaption>${esc(p.film[1])}, from the show's official YouTube channel.</figcaption>` : ''}</figure>` : photo ? `<figure>${photo}<figcaption>There is no clip of this song here yet. This is another scene from the same episode.</figcaption></figure>` : ''}</div>
-  <div class="body">${more.length ? `<h2>More songs from this episode</h2><ul class="list">${more.map(row).join('')}</ul>` : ''}${kin.length ? `<h2${more.length ? ' class="sec"' : ''}>Heard again in other episodes</h2><ul class="list">${kin.map(far).join('')}</ul>` : ''}
+  <div class="body">${more.length ? `<h2>More songs from this episode</h2><ul class="list">${more.map(row).join('')}</ul>` : ''}${kin.length ? `<h2${more.length ? ' class="sec"' : ''}>Related songs in other episodes</h2><ul class="list">${kin.map(far).join('')}</ul>` : ''}
   <div class="turn">${prev ? `<a href="${href(prev)}">Previous: ${esc(prev.title)}</a>` : '<span></span>'}${next ? `<a href="${href(next)}">Next: ${esc(next.title)}</a>` : ''}</div><p class="after">Got a detail wrong? <button type="button" class="lk" data-correct>Submit a correction</button></p></div>`;
       run(el.querySelector('.vid'));
     },
