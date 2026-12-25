@@ -1,0 +1,9 @@
+/* Guest stars: the #guests page and the section on episode pages. Also used by the plain pages in guests/. */
+.gs-cards,.gs-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px;margin-top:14px;align-items:start}
+.gs-cards>li,.gs-list>li{display:flex;gap:16px;border:4px solid var(--k);background:#fff;padding:14px;height:100%;overflow-wrap:anywhere}.gs-cards>li>div,.gs-list>li>div{flex:1}
+.gs-pic{position:relative;flex:none;display:block;width:88px;height:88px;border:3px solid var(--k);background:var(--sun);overflow:hidden}.gs-pic img{width:100%;height:100%;object-fit:cover}.gs-pic .face{display:block;width:100%;height:100%;border:0}.gs-mic{width:100%;height:100%;padding:10px}
+.gs-n{font-weight:800;color:var(--deep)}.gs-spots{display:grid;gap:8px;margin-top:8px}.gs-spots>li>span:first-child{font-weight:600}.gs-spots .meta{display:block}.gs-spots p{font-size:15.5px}
+.gs-not{display:grid;gap:8px;margin-top:12px}
+.gs-one{display:flex;gap:28px;align-items:start}.gs-one .gs-pic{width:220px;height:220px}.gs-one .gs-spots{gap:14px;margin-top:14px}
+@media(max-width:640px){.gs-one{flex-direction:column;gap:18px}.gs-one .gs-pic{width:150px;height:150px}.gs-cards>li,.gs-list>li{padding:12px;gap:12px}.gs-pic{width:72px;height:72px}}
+@media(min-width:821px){#v-guests .filters .wide{grid-column:auto}}
