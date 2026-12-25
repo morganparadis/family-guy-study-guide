@@ -84,7 +84,7 @@ const startDares = h => {
   let kept, spots; const deck = () => { kept ||= dareDeck(h.deck()); kept.learn(); return kept; };
   // which of the question files hold these signs: a list of numbers, or null when one is in none of them, or when the list of signs (data/pieces/dare-where.js) is not here
   const filesOf = ids => {
-    if (typeof DARE_WHERE === 'undefined') return null; if (!spots) { spots = new Map(); for (let i = 0; i < DARE_WHERE.length; i += 3) { const s = DARE_WHERE.slice(i, i + 3); spots.set(s, [...spots.get(s) || [], i / 3 % h.files]); } }
+    const where = typeof DARE_WHERE !== 'undefined' ? DARE_WHERE : ''; if (!where) return null; if (!spots) { spots = new Map(); for (let i = 0; i < where.length; i += 3) { const s = where.slice(i, i + 3); spots.set(s, [...spots.get(s) || [], i / 3 % h.files]); } }
     const at = ids.filter(id => !deck().own.has(id)).map(id => spots.get(id.slice(2))); return at.every(Boolean) ? [...new Set(at.flat())] : null;
   };
   // the files a link needs, and none for a damaged one. Null means a question is gone, and choosing its stand-in takes all of them.
