@@ -14723,4 +14723,123 @@ const NOTES_RAW = String.raw`
 25|0b|L|Callbacks across seasons|Bruce and Dennis are still together|Dennis met Bruce on vacation in "The Fat Lotus." By this Christmas, the two of them are married.
 25|0b|L|Behind the scenes|Written by Artie Johann|Artie Johann wrote the script and Greg Colton directed it. The production code is RACX17, right after the Halloween special's RACX16.
 25|0b|L|Behind the scenes|Three years of holiday pairs|This is the third year in a row that Hulu got both a Halloween special and a Christmas special from the show.
+23|0|R|People|Glen Powell|The actor is the guest voice of Patrick McCloskey, the man who keeps beating Joe in the giant pumpkin contest.
+23|0|R|People|Derek Jacobi|Rupert gets a voice when Stewie brings him to life, and it belongs to this celebrated British stage actor.
+23|0b|R|People|Debra Wilson|The "MADtv" veteran voices Preston's mother, Widow Lloyd, who ends up with Lois's Christmas tree brooch.
+23|0b|R|History & news|White elephant gift exchange|Peter's workplace holds one of these holiday gift swaps, and he forgets about it until it is almost his turn.
+23|2|R|People|Casey Wilson|She voices Shellie Barnes, the first love whom Principal Shepherd never got over.
+23|3|R|People|Ketanji Brown Jackson|Peter makes friends with this justice, voiced by Toks Olagundoye, during his spell on the Supreme Court.
+23|3|R|People|Samuel Alito|He is one of the justices who take a liking to Peter. Josh Robert Thompson does the voice.
+23|3|R|People|Sonia Sotomayor|Alanna Ubach voices this justice, another of the coworkers Peter charms at the Supreme Court.
+23|3|R|People|Amy Coney Barrett|She is among the justices Peter gets along with while he is filling in for one of their colleagues.
+23|3|R|People|Elena Kagan|Peter's clowning at the Supreme Court wins over this justice as well.
+23|3|R|People|John Roberts|Even the chief justice warms up to Peter, who has no business being on his court.
+23|3|L|Behind the scenes|The man who plays Brett|Chris Cox is the voice of the show's Brett Kavanaugh. The real justice had no part in the episode.
+23|5|R|People|Brittney Griner|Peter offers the basketball star to Ernie's family as a trade for Meg, and they turn him down.
+23|5|L|Behind the scenes|Nugget's voice|Amir Talai is the voice of Nugget, the young chicken who falls for Meg on a dating show.
+23|7|L|Behind the scenes|That is not Stanley Tucci|Comedian Matt Friend does the impression of Stanley Tucci heard in the cutaway about Lois watching him.
+23|10|R|People|Jeffrey Dahmer|Chris plays the real killer as a neighbor in the first spoof, and the podcasters insist on his innocence.
+23|10|R|People|Patton Oswalt|He was the voice of the rat chef in "Ratatouille," and he plays Remy again for a short stint in the show's version of The Bear.
+23|10|R|Brands & games|Quibi|The short-lived phone streaming service gets a spot in Peter's closing tribute to dead platforms.
+23|10|R|Brands & games|CNN+|Peter's farewell to streaming services includes this news platform, which was shut down after about a month.
+23|10|R|Brands & games|Seeso|This comedy streaming service is part of the roll call of the departed at the end.
+23|10|R|Brands & games|FilmStruck|Fans of classic movies lost this service in 2018. Peter remembers it in his closing tribute.
+23|10|R|Brands & games|HBO Go|Peter's tribute to fallen streaming services finds room for this early app from the cable channel.
+23|10|R|Brands & games|DC Universe|The superhero streaming service joins the other failed platforms in the ending's memorial.
+23|10|R|Music|I Will Remember You|This Sarah McLachlan ballad plays while Peter says goodbye to streaming services that no longer exist.
+23|10|L|Small facts|A memorial for apps|The episode closes with Peter hosting a tearful tribute, like the ones at awards shows, for streaming services that went out of business.
+23|15|L|Behind the scenes|A stand-in for Howard Stern|The Howard Stern heard in this episode is an impression by comedian Matt Friend.
+24|0|R|Music|Monster Mash|Stewie and Brian are sick of hearing this novelty hit every October, so they set out to write a new Halloween standard.
+24|0|R|Music|Thriller|Brian offers this Michael Jackson hit as another Halloween song, and Stewie says it is scary for the wrong reasons.
+24|0|R|Music|We Didn't Start the Fire|One of Stewie and Brian's early attempts at a Halloween hit is a candy-filled copy of this Billy Joel song.
+24|0|R|People|Travis Kelce|Chris goes as a zombie version of the football star, and Lois has a talk with him while he is still in costume.
+24|0|R|TV|Abbott Elementary|A spoof named "Abbott and Costello Elementary" mixes this school sitcom with a famous old comedy team.
+24|0|R|People|Abbott and Costello|Their "Who's on First?" routine gets a classroom version, with oddly named students in place of the baseball players.
+24|0|R|People|Yoko Ono|Stewie brings a girlfriend into the recording studio in a nod to the stories told about her and The Beatles.
+24|0|R|Music|The Beatles|Stewie and Brian's time as a songwriting team is a sendup of this band's career.
+24|0|R|Music|Eine kleine Nachtmusik|The special's title is a spooky play on the English name of this Mozart piece, "A Little Night Music."
+24|0|L|Small facts|The masked killers are the wives|The attackers who chase the guys through the woods turn out to be Lois, Bonnie, and Donna, paying them back for lying.
+24|0|L|Small facts|Peter helps start the chainsaw|One of the masked attackers cannot get a chainsaw going, and Peter kindly shows how it is done.
+24|0|L|Small facts|One lie, four men|Peter, Joe, Cleveland, and Quagmire all use the same story about watching the big game. The wives compare notes and see through it.
+24|0|L|Small facts|Lois gets her Halloween spirit back|Scaring Peter half to death cheers Lois up so much that she likes Halloween again.
+24|0|L|Small facts|Stewie loves the lifestyle more|Stewie is so busy acting like a famous songwriter that he does little writing, and Brian walks out on him.
+24|0|L|Behind the scenes|The song was cut down|Danny Smith wrote the words to Stewie and Brian's big number. Seth MacFarlane recorded a longer version, but it had to be trimmed.
+24|0|L|Behind the scenes|The pun came first|The writers had the title "Abbott and Costello Elementary" before they had a sketch. They built the scene to fit the joke.
+24|0|L|Behind the scenes|Lucky timing for a costume|Chris's football costume was written many months ahead. By chance, the special arrived weeks after Travis Kelce and Taylor Swift got engaged.
+24|0|L|Hidden details|The song has a long name|The finished Halloween anthem is called "Stewie's Spooky Quahog Nightmare Dance." The family joins in for the big finale.
+24|0b|L|Small facts|Cleveland's blue state extras|Just before the credits, Cleveland offers "deleted scenes" that are supposed to be only for viewers in Democratic states.
+24|0b|L|Small facts|Back to back for a duet|Peter agrees to sing with Lois in the pageant if they stand back to back, so that neither is distracted by the other's rear end.
+24|0b|L|Small facts|Peter gets stuck under the ice|Peter's tour of Townsville's Christmas fun goes wrong when he ends up trapped beneath the skating rink.
+24|0b|L|Small facts|Carter wants the whole town ruined|Stealing one pie recipe is not enough for Carter. He decides that Lois should bankrupt all of Townsville.
+24|1|L|Banned, cut, and changed|It was going to be Peter|The first idea for this story had Stewie getting high with Peter. The writers switched to Lois because her history with Stewie gave the scene more weight.
+24|1|L|Behind the scenes|Not written as a milestone|Nobody set out to make this the 450th episode. The producers picked it from several finished stories because they liked it best.
+24|1|L|Behind the scenes|The audience heard it first|The script went over so well with a crowd at a live table read in Los Angeles that Alec Sulkin counts it among his favorites.
+24|1|L|Behind the scenes|Almost a two-person play|Showrunner Richard Appel has compared the last act to a play with only two characters, Lois and Stewie.
+24|4|R|Sports|Super Bowl|Meg picks the biggest game of the year as the place to trick Tom Brady into proposing.
+24|5|R|People|Alfred Molina|He voices Dr. Snelling, the therapist who tells Peter to write to his dead father.
+24|6|R|People|Chris Diamantopoulos|The voice of Sauron in the fantasy segment is this actor, who has also been a voice of Mickey Mouse.
+24|6|R|People|Harrison Ford|Chris and Stewie's characters run into the actor at the volcano, and he goes over the edge along with the earring.
+24|6|R|Music|Kokomo|Gollum complains that this breezy Beach Boys song is not the right music for his dramatic death.
+24|6|R|TV|Mork & Mindy|The dark army includes "Morks from Orks," a pun on the alien hero of this sitcom.
+24|6|R|People|Orson Welles|The director of "Citizen Kane" is a guest star on Quagmire's lost variety hour.
+24|6|R|People|Tom Brady|Pioneer Peter says that New England will not be worth living in until this quarterback comes along.
+24|6|R|TV|The Dean Martin Show|Quagmire's boozy hour of songs, sketches, and pretty women is modeled on this 1960s variety series.
+24|6|L|Small facts|Who plays the fellowship|Chris is Frodo, Herbert is the wizard, Peter is Aragorn, Quagmire is the elf, and Joe is the dwarf. Stewie joins them late as Gollum.
+24|6|L|Small facts|The angel named Jerry|Peter prays for help in the snowy mountains, and an angel by the name of Jerry clears the way for the wagon.
+24|6|L|Small facts|The marching band walks on|The band from Quagmire's variety show turns up again in the closing scene, where Stewie has to let it go by.
+24|6|L|Small facts|Why Quagmire's show ended|Quagmire wraps up his variety hour because the 1970s have arrived, and he figures that the new decade will have no use for it.
+24|8|R|TV|Seinfeld|Chris bursts into The Odd Couple as Kramer, who has nothing to do with the play.
+24|8|R|Movies|Ghost|The spirit of Hamlet's father asks his son to act out the pottery scene from this romance.
+24|8|R|People|Mickey Mantle|A radio left on during The Odd Couple reports one of the baseball legend's big hits.
+24|8|R|People|Patti LuPone|Stewie takes a call from the Broadway star while a show is still going on.
+24|8|L|Hidden details|Fatticus and Poo|Quahog's version of To Kill a Mockingbird has rude new names for its characters. Peter's lawyer is Fatticus, and Chris plays a neighbor called Poo.
+24|8|L|Hidden details|Hamlet lives|Lois gives up on the full play and skips to the end. In this version, Hamlet simply beats up his uncle and wins.
+24|9|R|People|Melissa Fumero|The "Brooklyn Nine-Nine" star voices Carmen Perez, the food vendor Brian tries to impress.
+24|9|R|People|Alanna Ubach|She and Alfred Molina voice Carmen's parents, who lead the bread fight after Brian offends the whole wedding.
+24|15|R|People|Howie Mandel|Mayor West still remembers a wisecrack this talent show judge made about his violin act.
+24|15|R|TV|America's Got Talent|Mayor West brings up this competition as the place where his violin playing was made fun of.
+24|15|R|People|Bob Hope|The Civil War segment gives the 20th century comedian a stage show in the 1860s.
+24|15|R|People|Frederick Douglass|Cleveland plays the famous abolitionist, one of the people Lincoln consults about the war.
+24|15|R|People|William H. Seward|Quagmire plays Lincoln's secretary of state in the Civil War lesson.
+24|15|R|People|Edwin Stanton|Joe has the role of Lincoln's secretary of war, one lesson before he plays a president himself.
+24|15|R|Books & stage|Dilbert|The guys are at the Clam discussing the last strip of this office comic when Brian barges in with another lesson.
+24|15|R|Music|Mumford & Sons|By the World War II lesson, Mayor West has improved on the violin, but he will not take requests for this folk band.
+24|15|R|People|Joseph Stalin|Churchill sends Brian's general to win over the Soviet leader before the Nazis can.
+24|15|R|History & news|Atomic bombing of Hiroshima|Told to make peace with Japan, Truman gets the message backward and orders this attack.
+24|15|R|TV|Family Matters|After the shooting at the theater, Booth leaps onto the stage and uses Steve Urkel's catchphrase.
+24|15|L|Small facts|Why the narrator plays violin|Mayor West says that he had to learn the violin because the French Revolution lesson had used up the money for music.
+24|15|L|Small facts|A guillotine for an annoying post|One of the revolution's victims is a man named Josh, whose offense is sharing a beach photo and calling it his office.
+19|8|R|People|Lou Diamond Phillips|The actor voices the Narragansett leader who points out that nobody asked his people about the statue.
+20|3|L|Behind the scenes|A guest at the party|Haley Tju voices the engagement party guest who compliments all the dogs that are ruining Quagmire's life.
+20|4|R|People|Chris Pine|Stewie sees a trailer for a movie about the jungle gym climb. This handsome actor has been cast as Doug.
+20|4|R|People|Paul Giamatti|Stewie is not happy to find that this is the actor playing him in the movie about the frisbee.
+20|4|R|People|Chris Hemsworth|Stewie is ready to skip the movie about the jungle gym climb until he sees that this actor is in it too.
+20|5|R|People|Patton Oswalt|The comedian voices Tyler, a bully who picks on Doug.
+20|8|R|Movies|Back to the Future|Peter borrows Marty McFly's giant amplifier for a secret office party, and the noise gives everyone away.
+20|8|L|Behind the scenes|Preston's voice|Peter Macon voices Preston Lloyd, the strict new boss who puts an end to the brewery's birthday parties.
+20|13|R|People|Jay Pharoah|The "Saturday Night Live" alum voices Brick Baker, who is both Peter's new neighbor and the lawyer he hires.
+20|15|R|People|Zachary Levi|The star of "Chuck" voices Seymour, the crook Meg meets at the bowling alley.
+20|17|R|People|Elizabeth Gillies|She voices Alana, the piano student who moves in with the Griffins to earn money for school.
+20|18|R|People|Justin Hartley|The "This Is Us" star voices Jamie the handyman and also Jamie's identical twin.
+21|4|L|Behind the scenes|The hypnotist's voice|Comedian Naomi Ekperigin voices the therapist who helps Lois and her friends hypnotize Peter.
+21|7|L|Behind the scenes|Going once, going twice|Toks Olagundoye voices the auctioneer who sells Peter and Lois their trip to Vermont.
+21|8|R|People|Emmy Raver-Lampman|The "Umbrella Academy" star voices the pop singer whom Stewie adores until his post about her takes off.
+21|9|R|People|Nicole Sullivan|She voices Amber, the carnival worker Brian expects to date for only three days.
+21|9|R|People|Mark Davis|Peter will not forgive Lois until she gets the same bowl haircut as this football team owner.
+21|12|R|People|Gerald McRaney|He voices Old West, the father Mayor Wild West has never forgiven for leaving.
+21|12|R|People|Tony Hale|The "Veep" star voices Allen, stepfather to Mayor Wild West.
+21|13|R|Movies|Dumbo|Timothy, the mouse from this Disney classic, gets mixed up in Peter's dinner disaster. Jay Pharoah does the voice.
+21|16|R|People|Richard Kind|He voices Rabbi Goldstein, whom Peter visits for advice about his parrot.
+21|17|R|People|Casey Wilson|She voices Dottie, the rental owner who gives Lois a terrible review.
+21|18|R|People|Karan Brar|The former Disney Channel star voices Chase, whose online stunts have been deadly for his dogs.
+22|3|R|People|Josh Robert Thompson|The impressionist provides the voice of Tom Selleck in the commercial that talks Peter into a bad loan.
+22|4|R|People|Henry Winkler|He voices the leader of the friendly retirees who secretly want Peter and Lois's organs.
+22|9|R|People|Tony Danza|He is among the old sitcom stars who come walking out of the corn at the end.
+22|9|R|People|George Wendt|The man who played Norm on "Cheers" joins the group of sitcom stars in the cornfield.
+22|9|R|People|Zach Braff|The star of "Scrubs" is part of the crowd of sitcom actors who step out of the corn.
+22|9|R|People|Jenna Elfman|Dharma from "Dharma & Greg" is one more sitcom face in the cornfield scene.
+22|9|R|People|Traylor Howard|The star of "Two Guys and a Girl" joins the parade of familiar TV faces in the corn.
+22|11|R|People|Jack Quaid|The star of "The Boys" voices one of the two popular students who have a crush on Lois.
+22|11|R|People|Jimmy Tatro|He voices the other popular student in Chris's class, opposite Jack Quaid.
+22|12|R|Movies|Star Wars: The Force Awakens|The spy spoof ends with Peter's agent swinging Kylo Ren's lightsaber on a rooftop.
 `;
