@@ -70,6 +70,7 @@ const GAGS_RAW = String.raw`
 19x11|A hello from Joe sets Peter off
 19x13|The Peter robot mixes it with "Bad to the Bone"
 20x2|The Trashmen version plays
+20x5|Quagmire plays it for his passengers over the speakers
 # Conway Twitty|gag|When a scene needs a distraction, the show cuts to a real Conway Twitty performance.
 5x13|The first two performances
 6x7|He fills in when Meg is left at the altar
@@ -135,6 +136,7 @@ const GAGS_RAW = String.raw`
 10x23|Heard in the chicken fight
 13x1|Heard in the fight with Homer
 # Barbershop quartet|gag|Four singers in striped vests deliver bad news in cheerful harmony.
+1x7|Meg wants Brian to win a dog show by imitating a whole one
 4x5|They sing a patient's diagnosis
 4x22|They explain a vasectomy to Peter
 8x1|They are singing bees in a Disney-style world
@@ -275,7 +277,10 @@ const GAGS_RAW = String.raw`
 4x3|The award scene copies the first movie's ending
 4x5|The Emperor tries to make Cleveland angry
 4x9|TIE fighters join a sewer chase
+4x14|Stewie duels Osama bin Laden like Yoda
 4x16|Obi-Wan warns Peter about the raiders
+4x22|Bertram senses Stewie's presence with a Darth Vader line
+4x28|Peter tells the news that he cannot find the droids he wants
 5x2|Darth Vader works as a meter maid
 5x7|Luke gets called out for a boast
 6x1|The first movie, retold in full
@@ -322,6 +327,7 @@ const GAGS_RAW = String.raw`
 21x15|Homer eats at Bob's Burgers
 # Time machine|theme|Stewie builds it to skip teething, and it keeps making things worse.
 1x4|Stewie builds the first one
+4x12|Peter offers his own DeLorean as proof that he is smart
 4x30|Stewie meets his adult self
 7x3|Mort mistakes it for a restroom
 9x16|Bertram goes back to kill Stewie's ancestor
@@ -335,10 +341,12 @@ const GAGS_RAW = String.raw`
 13x7|Stewie, Brian, and Chris travel together
 17x18|Lois finds it while decluttering
 18x15|Brian uses it to undo a change to Stewie
+19x19|Meg complains about the noise it makes through the wall
 21x15|Brian and Stewie visit the Titanic
 22x15|Brian tries to stop Christianity
 23x8|Brian and Chris use it without asking
 23x18|Brian meets famous writers
+24x15|Stewie worries that a night with Rupert voided the warranty
 # "Road to" trips|theme|Brian and Stewie travel, sing, and bicker, in the style of the old Bing Crosby and Bob Hope movies.
 2x13|Rhode Island
 3x20|Europe
@@ -383,6 +391,8 @@ const GAGS_RAW = String.raw`
 2x12|Quagmire uses the catchphrase for the first time
 4x3|The word drifts through a ladies' room before Quagmire is spotted on the ceiling
 5x18|In another timeline, Quagmire's kids inherit the catchphrase
+10x19|Peter gets a band in honor of the word
+14x10|Cleveland asks himself whether anybody else may say it
 17x15|A date says it back, and a paternity test proves she is his daughter
 20x13|Quagmire corrects a court stenographer's spelling and insists there is no D
 20x15|Quagmire mistakes a stuttered giggity for a case of the hiccups
@@ -689,9 +699,12 @@ const GAGS_RAW = String.raw`
 24x8|She walks out of the theater during the play
 # Star Trek|spoof|The Enterprise crew keeps beaming in for cutaways, usually with worse manners than Starfleet allows.
 1x2|Captain Kirk briefs a landing party that one of them probably won't survive
+2x1|Stewie makes two servants fight like Kirk and Spock
 3x8|Neil and his teacher argue over whether Kirk or Picard outranks the other
 3x11|Stewie's ship has the same computer voice as the Star Trek shows
 4x11|Picard and Riker crack jokes about Worf's forehead
+4x30|Stewie jumps onto Stu and yells "Surprise!" as in the fourth movie
+5x12|Quagmire remembers serving on the Enterprise
 8x1|Stewie's universe-hopping remote is a toy tricorder held upside down
 8x10|Picard's flute turns up as an answer on Family Feud
 8x12|Spock wins the lottery, curses out the crew, and leaves
@@ -701,19 +714,27 @@ const GAGS_RAW = String.raw`
 # Back to the Future|spoof|Time machines need flux capacitors, and the McFly family never gets a moment's peace.
 1x4|Stewie's time machine runs on a flux capacitor
 4x16|A cutaway turns Doc Brown into a racist
+4x26|The theme plays on the way to Carrot Top's mansion
 5x18|A photo of the kids copies the movie but gets the order wrong
+7x3|Stewie flees on a homemade skateboard, and the Nazis hit manure
+7x4|Peter's stressful morning copies the start of the movie
 8x20|A bit from the second movie interrupts the ending of the Star Wars story
 10x5|Stewie's time machine now runs on ordinary D batteries instead of plutonium
+10x23|Peter and the chicken fight past a DeLorean tied to a train
 12x1|George and Lorraine wonder why Marty looks just like Calvin Klein
+13x14|Lorraine McFly turns up, with her original voice
 14x6|Peter expects his sister's visit to go like the movie's alternate ending
 20x8|Peter borrows Marty's amp for a secret office party and gets caught
 # Indiana Jones|spoof|Peter loves these movies, and the show borrows their temples, traps, and theme music.
 3x22|Peter pictures a Jewish temple as one of Indy's booby-trapped ruins
 6x9|James Woods gets boxed up in another Raiders of the Lost Ark ending
+7x3|The heroes leave a crashing plane on a raft
 8x2|Stewie slips an Indiana Jones chant into the Passover candle blessing
+9x4|Stewie aims a rocket launcher at candy thieves and says hello
 10x2|Peter hums the Last Crusade theme until Meg's soda can interrupts him
 11x16|Peter wants jury duty over so he can finish his Raiders director's cut
 15x8|Peter helps a very elderly Indy on his next adventure
+17x4|Toenail clippings get Brian the way the spikes got the guide
 # Muppets and Sesame Street|spoof|Beloved puppets get dragged into crime dramas, bad jobs, and other grown-up trouble.
 1x4|Peter's TV overload blends Sesame Street with a gritty homicide drama
 2x12|A ventriloquist's dummy act brings up Kermit's song about rainbows
@@ -732,8 +753,12 @@ const GAGS_RAW = String.raw`
 21x14|Kermit is one of Peter's new personalities
 21x16|Peter names his rescued parrot Gonzo
 # The Flintstones|spoof|Bedrock's first family drops by with marriage trouble, legal trouble, and vitamins.
+2x11|New York turns into Bedrock around Peter and Meg
 2x20|The Great Gazoo makes a surprise visit
 3x18|A grown-up Bamm-Bamm now drives a taxi
+4x11|Barney Rubble's toilet is used in a comparison
+5x9|Peter's head goes through the car roof at the drive-in
+6x3|Barney Rubble appears, with whites in his eyes
 6x7|Fred and Wilma see a marriage counselor about him getting locked out
 7x13|Gina insults Chris by saying he smells like Fred
 8x1|Brian and Stewie make a quick stop in a Bedrock universe
@@ -744,9 +769,12 @@ const GAGS_RAW = String.raw`
 22x1|Peter can't bowl without copying Fred's tiptoe style and a legally safe yell
 # Superman|spoof|The Man of Steel is mighty, but cutaways keep finding his less heroic side.
 2x2|Superman plays cards in Hell with some of history's worst villains
+3x9|Peter remembers a bad dinner with Margot Kidder
 4x3|Peter spends an awkward week with the heroes at the Fortress of Solitude
 4x5|Peter asks Cleveland to explain the S on Superman's chest
+4x21|Mayor West gets rid of Alex Trebek with the backward name trick
 4x30|Stewie feels as invincible as Superman, which cues a Wonder Woman gag
+6x4|The police search the Fortress of Solitude and find Consuela cleaning
 11x2|Peter regrets never seeing Clark Kent and Lois Lane get together
 11x16|Carl spots that a land-grab scheme is lifted from the 1978 movie
 14x6|Quagmire compares Karen's strength to Superman on a date
@@ -758,30 +786,38 @@ const GAGS_RAW = String.raw`
 4x2|Peter complains that Lois forgot his Batman drinking glass
 4x3|Peter interrupts Batman and friends as they plot against Lex Luthor
 4x21|Peter asks for the Batman symbol on Wheel of Fortune
+4x29|Peter does Spider-Man to the wrong hero's theme song
 5x1|Robin arrives to help four girls whose car is teetering over a ravine
 7x10|Commissioner Gordon signals Batman with some bathroom news
 13x12|Stewie works the 1989 Batman into his run of impressions
 15x4|Mayor West finally suits up as Batman
 17x20|The end credits add a bit of Batman music to honor Adam West
+19x7|Peter thinks that the next mayor should be another old Batman
 # The Wizard of Oz|spoof|The yellow brick road keeps leading back to Quahog, with ruder wizards and stranger wishes.
 2x2|Peter gives farewell pep talks to the Scarecrow and the Tin Man
 2x19|Peter tells Luke Perry that a Pink Floyd album syncs with the movie
 4x2|Lois mixes up the Emerald City with the prison drama Oz
+4x4|Peter compares his band to the Tin Man
+4x14|Stewie's tricycle rolls through it in the opening
 4x23|The Scarecrow becomes a secret agent and gets pulled apart by drug dealers
 5x4|Stewie recalls how poor the Wizard was at granting wishes
 6x11|Brian compares an awkward meeting to a gassy version of Dorothy's goodbye
 8x6|Peter finds the Wicked Witch's broom and skywrites a message about Cher
+10x6|A clip gives the Cowardly Lion a job in medicine
 11x17|Quagmire praises Canadian strip clubs in a parody of an Oz number
 12x16|Dorothy shows up in the movie's ruby slippers
+13x9|Stewie feels like the Tin Man getting his heart
 22x13|Meg feels like she has landed in Dorothy's fairy tale
 24x8|Joe brings up the old Munchkin urban legend
 # Disney|spoof|The Mouse was an easy target for years, and then he bought the place.
 2x11|Peter cites Walt and Minnie Mouse to explain doing unpleasant things for success
 4x16|Stewie is captured at Disney World and forced into a tiny-world ride
+4x21|Quagmire and Joan waltz as Beauty and the Beast
 4x28|Disneyland is one stop in a montage of Peter's part-time jobs
 4x30|Stewie asks his future self whether Walt was ever unfrozen
 5x17|Brian doubts Lois can connect with people, cueing a gag about Disney cows
 6x2|Peter takes Brian's ticket and goes to Disney on Ice with Jillian
+6x4|A fourth Aladdin movie sends Jafar for an eye exam
 6x5|Stewie bans cheap sequels, including one where Jafar needs glasses
 6x12|Peter remembers Michael J. Fox being miscast as Zorro
 8x1|One universe turns everyone into classic Disney-style animation
@@ -802,12 +838,21 @@ const GAGS_RAW = String.raw`
 3x20|The opening credits are styled like a 1950s Looney Tunes short
 4x14|Wile E. Coyote waits to return a giant slingshot to Peter's mail-order business
 4x28|Elmer Fudd's hunt for Bugs ends in a grisly way that disturbs Brian
+8x0|Peter's mail-order trap works about as well as the coyote's
+10x12|A Methodist reacts like a cartoon and leaves like Daffy Duck
+10x17|Joe imagines that he was the voice of a certain canary
+16x1|Meg bounces through a spy thriller like Daffy Duck
+17x2|Brian sings and dances like the frog in the box
+17x14|A horse kicks Brian's nose around like Daffy's bill
 18x17|Peter runs into a tunnel painted by the Road Runner
 # Rocky|spoof|Training montages, Russian rivals, and slabs of meat keep Peter's favorite boxer in the ring.
+4x5|Mickey admires Cleveland's pull-ups
 4x15|Brian prepares for his final exam with a Rocky IV training montage
 4x26|The guys watch a sequel where Rocky fights a Martian on Mars
 5x16|Chris fires Rocky from the meat plant for punching the product
 6x2|Stewie tries to cheer up Brian with the robot from Rocky IV
+8x20|Real pieces of the fourth movie are cut into the show
+9x5|Lois's toughest opponent is a lot like Clubber Lang
 16x7|A bootleg where Rocky loses leads Peter to box Vladimir Putin
 17x18|Chasing Lois reminds Peter of Rocky and Cliffhanger
 19x3|Chris wonders why death looks so much easier in the Rocky movies
@@ -818,6 +863,7 @@ const GAGS_RAW = String.raw`
 2x20|Pawtucket Pat's brewery tour plays out like a visit to Wonka's factory
 4x13|Peter takes a shipping job at the brewery from the Wonka spoof
 12x19|Meg knows Peter loves Augustus Gloop and can't stand Mike Teavee
+15x1|Lois walks in on a much scarier cut of the movie
 24x5|Timothée Chalamet's Wonka movie becomes a topic of conversation
 # Hitler|theme|The show has mocked history's worst dictator since its very first cutaway.
 1x1|A scrawny Hitler glares at a muscular Jewish man in the gym
@@ -825,9 +871,12 @@ const GAGS_RAW = String.raw`
 2x6|Hitler has his own TV show, complete with a phone number to call
 4x8|Stewie pictures dying beside LaDawn like Hitler and Eva Braun
 5x14|Peter dresses a scarecrow as Hitler, and Lois is furious
+5x17|Lois tells voters that he is in the lake, plotting
 6x3|Peter compares undoing Joe's surgery to taking out Hitler
 7x3|Stewie poses as Hitler to get uranium, then meets the real one
+7x12|Peter's ad blames marijuana for him
 8x15|Stewie asks if Brian feels the way Hitler did after finishing his book
+10x4|Ryan Reynolds is in town to star in a movie called Hotler
 13x7|Stewie hands money to a young Hitler during a history trip
 19x4|The Griffins revisit the first cutaway, and Meg finishes Hitler off
 19x7|A librarian named Elle Hitler runs for mayor with Lois's support
@@ -836,9 +885,12 @@ const GAGS_RAW = String.raw`
 23x5|Nugget says the chicken world's version of Hitler is Kenny Rogers
 24x15|Stewie plays Hitler, who is busy arguing about the Von Trapps
 # Robots|theme|Stewie builds them, Peter fights them, and nearly all of them turn on their makers.
+1x2|The one from Lost in Space joins Peter's TV nightmare
 2x7|Peter's stage show adds a robot ninja who fights with kung fu
 2x21|Peter looks back on defeating his robot twin
+3x10|The terrible fish Daggermouth turns out to be one
 4x21|A robot made of pots and pans attacks Quagmire in a fake video
+5x6|Starscream helps guard Stewie from the Tooth Fairy
 6x1|C-3PO shares a tender goodbye with an old dot matrix printer
 6x2|Stewie brings in robots from 1980s movies to cheer up Brian
 8x5|Stewie tries to reprogram the android Miley Cyrus, and she runs wild
