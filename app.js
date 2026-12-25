@@ -592,7 +592,8 @@ const drawStrings = () => {
   const box = $('web').getBoundingClientRect(); if (!box.width) return;
   const side = getComputedStyle($('web')).display === 'grid';
   const line = (g, ep, w, o) => {
-    const a = pinEl(g).getBoundingClientRect(), b = cellEl(ep).getBoundingClientRect(), x2 = b.x + b.width / 2 - box.x, y2 = b.y + b.height / 2 - box.y;
+    const pin = pinEl(g), cell = cellEl(ep); if (!pin || !cell) return '';   // a season's special has no square on the grid
+    const a = pin.getBoundingClientRect(), b = cell.getBoundingClientRect(), x2 = b.x + b.width / 2 - box.x, y2 = b.y + b.height / 2 - box.y;
     let x1, y1, c;
     if (side) { x1 = (a.x < b.x ? a.right : a.x) - box.x; y1 = a.y + a.height / 2 - box.y; const m = (x1 + x2) / 2; c = `${m} ${y1} ${m} ${y2}`; }
     else { x1 = a.x + a.width / 2 - box.x; y1 = (a.y < b.y ? a.bottom : a.y) - box.y; const m = (y1 + y2) / 2; c = `${x1} ${m} ${x2} ${m}`; }
@@ -614,7 +615,7 @@ const drawGags = to => {
   for (const g of gags) { const el = pinEl(g); el.classList.toggle('on', on.has(g)); el.classList.toggle('dim', !!pick && !on.has(g) && !near.has(g)); el.setAttribute('aria-pressed', pick === g); }
   $('grid').classList.toggle('picked', !!pick);
   $('grid').querySelectorAll('.lit').forEach(c => c.classList.remove('lit'));
-  for (const ep of lit) cellEl(ep).classList.add('lit');
+  for (const ep of lit) cellEl(ep)?.classList.add('lit');
   $('gep').value = pick && !pick.at ? pick.s + '|' + pick.e : '';
   const clear = '<button class="lk" data-clear>Show the whole map</button>';
   if (!pick) {
