@@ -14,11 +14,12 @@ const meet = (net, a, b) => { let best = 1e9, sa = 0, sb = 0; const pass = (a0, 
 const onRoad = (net, r, x, z) => { let best = 1e9, at = 0; for (let s = 0; s <= r.len; s += 2) { const p = net.at(r, s), d = Math.hypot(p.x - x, p.z - z); if (d < best) { best = d; at = s; } } return at; };
 
 export const buildCourse = (net, c) => {
-  const roads = c.roads.map(id => net.roads.find(r => r.id === id)); if (roads.some(r => !r)) return null;
+  const roads = (c.line ? [] : c.roads).map(id => net.roads.find(r => r.id === id)); if (roads.some(r => !r)) return null;
   const raw = [], go = (r, a, b) => { const d = b >= a ? 1 : -1, n = Math.max(1, Math.round(Math.abs(b - a) / 2)); for (let i = 0; i <= n; i++) { const p = net.at(r, clamp(a + (b - a) * i / n, 0, r.len)); raw.push([p.x, p.z, r.hw]); } return d; };
-  const s0 = onRoad(net, roads[0], c.start[0], c.start[1]), n = roads.length, joins = []; for (let i = 0; i < n - (c.closed ? 0 : 1); i++) joins.push(meet(net, roads[i], roads[(i + 1) % n]));
+  const s0 = c.line ? 0 : onRoad(net, roads[0], c.start[0], c.start[1]), n = roads.length, joins = []; for (let i = 0; i < n - (c.closed ? 0 : 1); i++) joins.push(meet(net, roads[i], roads[(i + 1) % n]));
   const pier = c.pier ? pierOf(net) : null; if (c.pier && !pier) return null;
-  if (c.closed) { go(roads[0], s0, joins[0][0]); for (let i = 1; i < n; i++) go(roads[i], joins[i - 1][1], joins[i][0]); go(roads[0], joins[n - 1][1], s0); }
+  if (c.line) raw.push(...c.line); // a line already worked out: cup-course.js
+  else if (c.closed) { go(roads[0], s0, joins[0][0]); for (let i = 1; i < n; i++) go(roads[i], joins[i - 1][1], joins[i][0]); go(roads[0], joins[n - 1][1], s0); }
   else {
     const last = roads[n - 1], first = n > 1 ? joins[0][0] : onRoad(net, last, c.end[0], c.end[1]), way = Math.sign(first - s0) || 1; let from = clamp(s0 - way * LEAD, 0, roads[0].len);
     for (let i = 0; i < n - 1; i++) { go(roads[i], from, joins[i][0]); from = joins[i][1]; }
