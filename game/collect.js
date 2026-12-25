@@ -150,7 +150,7 @@ export const buildCollect = ctx => {
   // only the coins around the car are drawn: the town holds thousands
   const cp = coinParts(ctx), coinMesh = new THREE.InstancedMesh(cp.geometry, cp.material, Math.max(1, Math.min(SHOWN, coins.length)));
   coinMesh.count = 0; coinMesh.frustumCulled = false; group.add(coinMesh); let nShown = 0;
-  const setCoin = (c, spin) => { if (!c.on || nShown >= SHOWN) return; Q.setFromAxisAngle(UP, spin + c.phase); P.set(c.x, c.y, c.z); coinMesh.setMatrixAt(nShown++, M.compose(P, Q, S)); };
+  const setCoin = (c, spin) => { if (!c.on || nShown >= SHOWN) return; const eye = ctx.car?.camera?.position; if (eye && (c.x - eye.x) ** 2 + (c.z - eye.z) ** 2 < 16) return; /* not in the camera's face */ Q.setFromAxisAngle(UP, spin + c.phase); P.set(c.x, c.y, c.z); coinMesh.setMatrixAt(nShown++, M.compose(P, Q, S)); };
 
   // ---- the daily run ----
   save.daily ||= {};

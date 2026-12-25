@@ -330,6 +330,7 @@ export const buildTraffic = ctx => {
       if (d2 < nr * nr && !c.hidden) { if (!c.inS) { b.x = c.x; b.z = c.z; b.rot = c.heading; solids.add(b); c.inS = true; } else if (Math.abs(b.x - c.x) > .04 || Math.abs(b.z - c.z) > .04 || Math.abs(b.rot - c.heading) > .01) solids.move(b, c.x, c.z, c.heading); }
       else { if (c.inS) { solids.remove(b); c.inS = false; } b.x = c.x; b.z = c.z; b.rot = c.heading; }
       if (c.hidden) continue; const cd2 = (c.x - cam.x) * (c.x - cam.x) + (c.z - cam.z) * (c.z - cam.z); if (cd2 > show2 || (cd2 > 1600 && !inView(c.x, c.z, 14))) continue; // out of the picture (a car close behind still casts its shadow)
+      if (cd2 < 90) { const bx = ps.x - cam.x, bz = ps.z - cam.z, q = clamp(((c.x - cam.x) * bx + (c.z - cam.z) * bz) / (bx * bx + bz * bz || 1), 0, 1); if (q < .55 && (c.x - cam.x - bx * q) ** 2 + (c.z - cam.z - bz * q) ** 2 < 6.2) continue; } // a car between the camera and the player would fill the picture
       const haz = c.mode === STRANDED; draw(c, c.brake, haz || c.signal < 0 ? blink : 0, haz || c.signal > 0 ? blink : 0, cd2 > (fwd ? detailA * detailA : DETAIL * DETAIL)); };
     for (let k = 0; k < meshes.length; k++) { const M = meshes[k]; M.mesh.count = used[k]; if (used[k]) { M.mesh.instanceMatrix.needsUpdate = M.paint.needsUpdate = M.lamp.needsUpdate = true; if (dents || dentsWere) M.dent.needsUpdate = true; } } dentsWere = dents; dents = 0;
   };
