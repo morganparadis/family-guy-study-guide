@@ -8,7 +8,7 @@ const SPOTS_RAW = String.raw`
 - Sorting undeliverable letters, Lois comes across one that Peter mailed to his ex, Gretchen, shortly before the wedding.|14x17
 - Gretchen brings a gun to the building, and Lois fakes a fight with Peter so she can get close enough to punch her.|14x17
 - Lois is let go once the dust settles.|14x17
-- Cleveland loses his route over a mishap at a calendar photo shoot, and the union wins it back for him.|21x5
+- Cleveland loses his route over a mishap at a calendar photo shoot, and later finds out that he was never officially fired.|21x5
 = 14x17|The dead letter bin
 = 14x17|What the letter really said
 = 14x17|Lois's fake surrender
@@ -506,7 +506,7 @@ const SPOTS_RAW = String.raw`
 - Meg learns on a visit that running a Luke Perry fan club is not enough to get her in.|2x19
 - Brian goes back for the degree he never finished, with Stewie along for the ride.|4x15
 - Brian cheats on one test, then fails the last one honestly.|4x15
-- Principal Shepherd's fake application gets Meg accepted.|19x18
+- A fake application from Peter and Lois gets Meg accepted.|19x18
 - Peter finds a spare bed in Meg's room and stays.|19x18
 - Told to prove her made-up achievements, Meg passes test after test until windsurfing over a waterfall defeats her.|19x18
 = 2x19|Memories of Brown
@@ -575,7 +575,7 @@ const SPOTS_RAW = String.raw`
 > Five nights, too many guests, and three towels.
 - Peter and Lois win a stay at the boss's cabin by cheating at the company egg toss with an egg that was already boiled.|22x10
 - Peter invites all their friends and their families, and Quagmire arrives with a packed schedule.|22x10
-- The schedule makes Peter miss the bear show at Art's Trading Post, which then shuts down forever.|22x10
+- The schedule makes Peter miss the trained bear show, which then shuts down forever.|22x10
 - The general store in town is so tiny that the owner is always right behind you.|22x10
 - Peter burns Quagmire's schedule and takes part of the cabin with it.|22x10
 - Preston does not mind the damage, since he hates Maine and only wanted the address for a shell company.|22x10

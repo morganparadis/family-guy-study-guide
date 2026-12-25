@@ -36,7 +36,7 @@ Carter lost his fortune once|Peter's romance novels lead to a lawsuit that ruins
 Barbara divorced Carter over an affair|Peter blurts out the secret he was using for blackmail. She lets Carter move back in, but at the end of that story she refuses to marry him again.|9x3|barbara,carter,peter
 Carter adopted a daughter|He takes in Tatum for good publicity and turns out to love her, to the disgust of Lois, who never got that version of him. It does not last: his dinner table is so long that he cannot hear her, and he decides that she has to go.|21x15|carter,tatum-orphan,lois
 Barbara almost married somebody else|Carter disappeared during the war, and she came very close to a wedding with another man before he turned up.|9x3|barbara,carter
-Carter had an affair with Lois's nanny|He fired the woman afterward. Lois only finds out on the way to the nanny's funeral, and the nanny was the one who had noticed her as a child.|20x7|lois,carter
+Carter had an affair with Lois's nanny|He fired the woman afterward. Lois only finds out at the nanny's funeral, and the nanny was the one who had noticed her as a child.|20x7|lois,carter
 Lois went to a very fancy high school|It was Fancingtons Academy for Insufferable Girls, and the mascot was a woman shouting at a parking attendant.|20x12|lois
 Lois sold ten of her eggs in 1997|A fertility clinic paid her for them. Nobody wanted nine, and the tenth became Boston Stewie.|22x6|lois,boston-stewie
 Carter did not learn Lois's name until she was eight|She complains about it to his face, along with every trip to the zoo that he skipped.|21x15|carter,lois
@@ -117,7 +117,7 @@ Bobby Briggs bled to death in the Rio Grande|Joe only meant to shoot him in the 
 Pearl Burton died happy|Brian gave her a whole married life in virtual reality, and then she was ready to go.|3x17|pearl-burton,brian
 Nigel Pinchley was hanged in England|He burned down the Drunken Clam and let the guys take the blame.|3x4|nigel-pinchley,horace
 Aunt Marguerite dropped dead on the front step|She had come to visit, and she left Lois a mansion instead.|2x1|marguerite-pewterschmidt,lois
-Lois's old nanny is gone too|The Griffins go to Meredith's funeral, which is where Lois learns why she really left.|20x7|meredith-nanny,lois,carter
+Lois's old nanny is gone too|Lois and Carter go to Meredith's funeral, which is where Lois learns why she really left.|20x7|meredith-nanny,lois,carter
 Gonzo choked on matzo|The macaw had already lived for 80 years, in spite of the company he kept.|21x16|gonzo-parrot,peter
 # deaths-undone|Deaths that did not stick|How each one was reversed, using only the show's own explanation.
 Brian was brought back by time travel|He was killed by a car, and the family adopted Vinny. Stewie took a return pad from his own past self and pushed Brian out of the way.|12x6,12x8|brian,stewie,vinny
@@ -346,7 +346,7 @@ Does Brian know that Stewie plays guitar?|Stewie writes a song for Susie and pla
 Has Cleveland ever seen a horse?|Peter tries to drive around his stubborn racehorse, 'Til Death, and the car shoots into Cleveland's house.|7x8|Cleveland says that he has never seen a horse.|20x19||He has met at least one, and it cost him a bathroom wall.|mistake|cleveland,peter
 Has Peter been to Atlantic City?|He goes there with Quagmire and Joe to track down the man who shot Joe.|11x5|He tells the guys that he has never been.|20x20||He has been, and two of the people he tells were with him.|mistake|peter,joe,quagmire
 Has Peter ever run a business?|He buys a fishing boat and works for himself.|3x10|Lois says that he has never owned a business.|8x9|He runs his own television station @ 4x14|He had owned at least two. Neither went well enough to remember.|mistake|peter,lois
-Has Brian ever killed anyone?|He hits another dog with his car and tries to hide it.|8x8|He says that he has never killed anyone.|10x20|He kills a baby squirrel @ 19x3;;He kills a shelter kitten @ 24x12|He has, more than once. He only remembers when it helps him look good.|mistake|brian
+Has Brian ever killed anyone?|He hits another dog with his car and tries to hide it.|8x8|He says that he has never killed anyone.|10x20|He kills a baby squirrel @ 19x3;;He thinks that he has killed a shelter kitten, but it is only playing dead @ 24x12|He has, more than once. He only remembers when it helps him look good.|mistake|brian
 Has the family held an intervention?|Peter takes Brian to rehab after the family steps in about cocaine.|3x1|Lois says that the house has never hosted an intervention.|23x17|Peter does not know what one is, although he has been at two @ 10x3|There have been several. Forgetting them may be part of the problem.|mistake|lois,peter,brian
 Has Stewie ever been pregnant?|He makes himself pregnant with Brian's puppies and gives birth to a whole litter.|13x12|He is sure that he is pregnant, and nobody brings up the last time.|20x19||The second one was only in his head. The first one was real, and the show acts as if it never happened.|reset|stewie,brian
 Is Shepherd still married?|He talks about a divorce.|15x18|He and his wife seem to be together.|16x8|Meg says that he is already divorced, and he explains that this is another one @ 21x14|By season 21 he has an answer that covers everything: there was more than one wife.|changed|principal-shepherd,meg

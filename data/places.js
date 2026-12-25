@@ -832,7 +832,7 @@ const PLACES = [
       '22x2|Peter reaches the seafood counter',
       '22x2|Lois is mourned as Pasta Aisle',
       '22x2|The aisle Peter avoids',
-      '23x9|Stop \'N Shop will not admit Brian',
+      '23x9|Stop N Shop will not admit Brian',
       '23x9|Stewie runs for ripe mangoes',
       '24x15|Peter blames a grocery robot'
     ] } ] },

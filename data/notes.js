@@ -6885,7 +6885,7 @@ const NOTES_RAW = String.raw`
 17|14|L|Behind the scenes|Written by Anthony Blasucci|The script is by Anthony Blasucci, with Mike Kim directing. It carries production code HACX12.
 17|14|L|Small facts|Why Peter takes the stairs|Peter avoids the brewery elevator because he does not want to ride with a certain coworker. He cannot make the climb, and Joe fails to rescue him.
 17|14|L|Small facts|A fire alarm and a scolding|Stuck on the stairs, Peter sets off the fire alarm by accident. Bert and Sheila reprimand him for the water damage and for being too heavy to climb.
-17|14|L|Small facts|Lois's suspicious short story|Brian reads a piece Lois wrote for her creative writing club. One character sounds like Horatio, a Stop & Shop worker, and he and Stewie suspect an affair.
+17|14|L|Small facts|Lois's suspicious short story|Brian reads a piece Lois wrote for her creative writing club. One character sounds like Horatio, a Stop N Shop worker, and he and Stewie suspect an affair.
 17|14|R|Brands & games|Stop & Shop|Horatio, the man Brian and Stewie think Lois is seeing, works at this New England supermarket chain.
 17|14|L|Behind the scenes|A toy with a voice|Ross Marquand is credited as Slinky.
 17|15|R|Brands & games|Speedboat crash video|The boat ride scene takes its inspiration from a speedboat accident clip that circulated on YouTube.
@@ -7458,7 +7458,7 @@ const NOTES_RAW = String.raw`
 19|3|L|Callbacks across seasons|Meg's history with squirrels|Meg is keen to photograph the flattened squirrels. In "Friends Without Benefits," she spoke of showing Chris how to poison them.
 19|3|L|Contradictions and retcons|Peter's yearly pants|Peter says he gets new pants only at Christmas, but "Vestigial Peter" showed him buying clothes at Sears.
 19|3|L|Callbacks across seasons|Sears jokes return|The squirrel's portrait session pokes fun at Sears shutting down, a target the show had already hit in "Vestigial Peter."
-19|3|L|Contradictions and retcons|Chris's lost paper route|Chris says he is a paperboy, although he was let go from that job in "Movin' Out (Brian's Song)."
+19|3|L|Contradictions and retcons|Chris's lost paper route|Chris says he is a paperboy, although Stewie had taken over that route back in "Movin' Out (Brian's Song)."
 19|3|L|Contradictions and retcons|Carter pays for the house again|The show changes its mind often about who owns the Griffin home. This episode agrees with "Throw It Away" that Carter pays for it.
 19|3|L|Small facts|A hint about Peter and Lois|One cutaway suggests that Peter and Lois have another adult joining them in the bedroom.
 19|3|L|Callbacks across seasons|Stewie says "wheat" wrong|Stewie gives the word "wheat" an odd pronunciation at couples therapy, like his other mangled words.
@@ -8359,7 +8359,7 @@ const NOTES_RAW = String.raw`
 21|1|L|Behind the scenes|Seth Green's Buffalo Bill audition|Chris playing the killer is an inside joke. Seth Green has often said that he won the role of Chris by imitating Buffalo Bill at his audition.
 21|1|L|Hidden details|The Oscar holds the wrong thing|The statuette Lois wins as Clarice grips a reel of film. A real Oscar statuette holds a sword.
 21|1|L|Hidden details|Brian and Stewie as the two Jims|Brian and Stewie both play men named Jim. They stand in for American Beauty's neighbors, Jim Olmeyer and Jim Berkley.
-21|1|L|Small facts|Forrest passes on the shrimp business|Cleveland's Bubba asks for a squid boat. Peter's Forrest would rather open a gym for large white women.
+21|1|L|Small facts|Forrest passes on the squid business|Cleveland's Bubba asks for a squid boat. Peter's Forrest would rather open a gym for large white women.
 21|1|L|Behind the scenes|Written by Damien Fahey|Greg Colton directed from a script by Damien Fahey, under production code LACX18. The LACX prefix belongs to the production run that mostly aired in season 20.
 21|2|R|Brands & games|Euchre|Lois's explanation of this card game drives Peter to shoot himself, but Satan picks up the rules where she stopped.
 21|2|R|Brands & games|Domino's|For a homemade pizza night, Peter just lays one of this chain's pizzas over his own.
@@ -8925,7 +8925,7 @@ const NOTES_RAW = String.raw`
 21|14|L|Small facts|Gray mitts mean fresh pizza|Meg has learned to read the lunch lady's signals: when the gray oven mitts go on, more French bread pizza is coming.
 21|14|L|Small facts|Meg's pepperoni strategy|Meg races to be first in the lunch line because one slice of the French bread pizza has two pepperonis on it.
 21|14|L|Quahog history|Why Shepherd coaches girls' basketball|Principal Shepherd takes over as head coach of the girls' basketball team because he wants to look good at his divorce hearings.
-21|14|L|Quahog history|Shepherd is on his second divorce|Meg points out that Principal Shepherd is already divorced. He explains that this is another one, and concedes his first wife was right about how he treats women.
+21|14|L|Quahog history|Shepherd is on another divorce|Meg points out that Principal Shepherd is already divorced. He explains that this is another one, and concedes his first wife was right about how he treats women.
 21|14|L|Hidden details|Brian's generation matches Seth MacFarlane's|Brian calls himself Gen X, which covers births from 1965 to 1980. That makes no sense for a dog his age but does fit his voice actor Seth MacFarlane, born in 1973.
 21|14|L|Small facts|The video that hooks Stewie|Of all his YouTube suggestions, Stewie clicks the one promising the truth about naps, because he already hates taking them.
 21|14|L|Small facts|What Lois does during nap time|Stewie learns that his naps are when Lois drinks wine with her phone in hand, admiring old pictures of herself, sharing sponsored posts, and skipping past fundraisers.
@@ -9213,7 +9213,7 @@ const NOTES_RAW = String.raw`
 22|1|L|Behind the scenes|Written by Maggie Mull|Julius Wu directed from a script by Maggie Mull, under production code NACX01.
 22|2|R|Music|Bitch Better Have My Money|The credit card company's whole letter to the overdrawn Griffins is the title phrase of this song.
 22|2|R|People|Joe Biden|Peter faults Delaware's loose banking rules for his debt, and Chris uses the nickname "Sleepy Joe" to blame Biden.
-22|2|R|Brands & games|Stop & Shop|Peter works at the local Stop 'N Shop, where the assistant manager volunteers that he is not a spy sent to block a union.
+22|2|R|Brands & games|Stop & Shop|Peter works at the local Stop N Shop, where the assistant manager volunteers that he is not a spy sent to block a union.
 22|2|R|Movies|Star Wars|Peter thinks he is using the Force when the supermarket's automatic doors slide open.
 22|2|R|Brands & games|Burger King|Joe meets a murder victim's parents with a paper crown from lunch still on, then has an emergency on their lawn.
 22|2|R|People|Betty White|Betty White appears in the memorial reel at the Grocery Store Oscars, next to a woman with her own bags and a man with exact change.
@@ -9546,7 +9546,7 @@ const NOTES_RAW = String.raw`
 22|10|L|Places and things|Lois's canvas bag is alive|Lois has a monogrammed canvas bag that can think for itself.
 22|10|L|Contradictions and retcons|The initials on Lois's bag|The bag reads LPG, which fits the middle name Patrice from "Call Girl" but not Commondenominator, the one given in "Peter & Lois' Wedding."
 22|10|L|Small facts|Meg likes the pool table|The cabin's pool table is the feature that gets Meg excited about the trip.
-22|10|L|Quahog history|Peter's childhood wish for bears|Since boyhood, Peter has dreamed of seeing the trained bears perform at Art's Training Post.
+22|10|L|Quahog history|Peter's childhood wish for bears|Since boyhood, Peter has dreamed of seeing the trained bears perform at a stop called Art's Trading Post.
 22|10|L|Small facts|Why Lois agrees to guests|Lois lets Peter invite everybody once he points out that she will be able to shout at other people's children.
 22|10|L|Small facts|Lois wants to see Bonnie|Lois is also keen to have Bonnie along in a swimsuit because she has heard that Bonnie put on five pounds.
 22|10|L|Small facts|Cleveland Jr. gets yelled at first|Cleveland Brown Jr. is the first visiting child to be scolded by Lois.
@@ -9951,7 +9951,7 @@ const NOTES_RAW = String.raw`
 23|9|L|Small facts|Cleveland's sleeping tricep|Joe punches Cleveland's arm and leaves a deep dent, which Cleveland blames on a tricep that does not work.
 23|9|L|Small facts|The husbands live through Quagmire|Being married, Peter, Joe, and Cleveland rely on Quagmire's dating stories for a taste of single life.
 23|9|L|Small facts|Quagmire takes the back door|Quagmire slips out of the rear of the Clam to avoid a homeless man yelling at the front.
-23|9|L|Places and things|Stop 'N Shop will not admit Brian|Brian walks and talks like a person, but the supermarket still turns him away because he is a dog.
+23|9|L|Places and things|Stop N Shop will not admit Brian|Brian walks and talks like a person, but the supermarket still turns him away because he is a dog.
 23|9|L|Small facts|Stewie runs for ripe mangoes|Word that the mangoes are perfectly ripe sends Stewie sprinting into the supermarket.
 23|9|L|Small facts|Dr. Hartman's off-duty record|Dr. Hartman can say that he has never killed a person anywhere except at work.
 23|9|L|Small facts|Joe's stakeout distraction|While the guys are trailing Quagmire, Joe loses focus because of a rally for monster truck wheelchairs.
@@ -10173,7 +10173,7 @@ const NOTES_RAW = String.raw`
 24|0b|L|Hidden details|How the golden title was written|The elegant gold lettering of the title is Peter's work. He made it by relieving himself in the snow.
 24|0b|L|Hidden details|Lois's busy career woman routine|As a holiday movie heroine, Lois has an energy bar for breakfast and carries three coffees into the office.
 24|0b|L|Small facts|Lois sleeps at work|Lois's character is so devoted to her job that she spends most nights at the office.
-24|0b|L|Hidden details|Office gossip that breaks the genre|Lois's coworkers debate whether their greeting card company is run by Nazi sympathizers, and Quagmire reminds them that they are in a Hallmark movie.
+24|0b|L|Hidden details|Office gossip that breaks the genre|Lois's coworkers debate whether a greeting card company is run by Nazi sympathizers, and Quagmire reminds them that they are in a Hallmark movie.
 24|0b|L|Hidden details|Quagmire is there for the tax break|Big Pie cast Quagmire as local talent so that the movie could shoot in Canada and claim a deduction.
 24|0b|L|Hidden details|Peter and Lois have costarred before|Peter says Lois looks familiar because the two of them have already been a couple in three more Hallmark movies.
 24|0b|L|Hidden details|Peter's character is not a widower|Peter tells people that Stewie's mother was lost to a rare illness he never names. She actually divorced him.
@@ -10428,7 +10428,7 @@ const NOTES_RAW = String.raw`
 24|10|L|Behind the scenes|Written by Jordan Ramp|Greg Colton directed from a script by Jordan Ramp, under production code RACX04.
 24|10|L|Small facts|The improv duo's missing member|Kitt and Dog Holloway perform improv as a twosome because they had to fire John Wilkes Booth after the Lincoln assassination.
 24|10|L|Small facts|Lucy is the thief|Schoolteacher Lucy Stools took Vivienne's money to give to the families of soldiers hurt by his faulty saws. She gives herself away on her second date with Burp.
-24|10|L|Small facts|A rockslide saves the day|Kitt and Dog blast a cliff for gold, and the falling rock happens to crush the gang chasing Burp and Lucy. The pair use their gold to open a nightclub.
+24|10|L|Small facts|A rockslide saves the day|Kitt and Dog blast a cliff for gold, and the falling rock happens to crush the gang chasing Burp and Lucy. Kitt and Dog use their gold to open a nightclub.
 24|11|R|Sports|New England Patriots|Lois gets Peter to church by telling him that the family is headed to the football team's game.
 24|11|L|Small facts|Peter falls for the same lie twice|Lois brings Peter to church with a false promise of a Patriots game, then uses the identical story to take him to the mall.
 24|11|L|Small facts|Peter's 20-year-old suit|Peter last bought a suit two decades ago, and its collar now squeezes his neck.
@@ -10485,7 +10485,7 @@ const NOTES_RAW = String.raw`
 24|13|L|Small facts|Elle's own filming accident|Elle once attempted a private video of her own that ended with an injured partner, and it left her with mistaken ideas about anatomy.
 24|13|L|Small facts|Why the tape stayed online|YouTube leaves Peter and Lois's tape alone because its system has classified it as a harmless nature documentary.
 24|13|L|Small facts|Chris cannot stand Rupert|Chris confesses to disliking Rupert, whom he calls terrible both as a person and at business.
-24|13|L|Hidden details|Rupert is Jewish|Stewie and Rupert marry beneath a chuppah, the traditional canopy, because Rupert is Jewish.
+24|13|L|Hidden details|Rupert is Jewish|Stewie and Rupert's ceremony is set beneath a chuppah, the traditional canopy, because Rupert is Jewish.
 24|13|L|Small facts|Rupert's parents had to travel|Rupert's mother and father come to the wedding as big, living teddy bears, annoyed at having to travel on the Sabbath.
 24|13|L|Quahog history|Dr. Hartman's botched delivery|Dr. Hartman delivered one or more of the Griffin children by a C-section that he performed badly.
 24|13|L|Small facts|Meg misses the wedding|Meg is not in this episode at all, not even as a wedding guest.
@@ -11226,7 +11226,7 @@ const NOTES_RAW = String.raw`
 21|19|R|Brands & games|Tommy Hilfiger|The Russians who get hold of Brian's credit card details go on a spree buying T-shirts from this clothing label.
 21|19|R|History & news|Russian invasion of Ukraine|Brian reveals that he had heard nothing about the war until his trip in this episode.
 21|19|R|Places|Fire Island|Stewie mentions holding a business meeting there about selling swimsuits to large men.
-21|19|L|Behind the scenes|No cutaways at all|This episode contains no cutaway gags, a departure from one of the show's signature habits.
+21|19|L|Behind the scenes|Hardly any cutaways|The story leaves out most of the usual cutaway gags. An animal charity ad with the wrong song is a rare exception.
 21|19|L|Behind the scenes|Mila Kunis speaks Russian|Meg turns out to be fluent in Russian, and her voice actress, Mila Kunis, is a native speaker of the language.
 21|19|L|Contradictions and retcons|High school or middle school|The advance description called Stephanie a high school bully of Lois, but the episode itself places the trouble in junior high.
 21|19|L|Callbacks across seasons|Stewie drops an odd pronunciation|Stewie says "whip-smart" in the ordinary way, abandoning the breathy "hw" sound he usually insists on.
@@ -12958,7 +12958,7 @@ const NOTES_RAW = String.raw`
 24|9|L|Places and things|Dinner at Proietto's|Peter and Lois get along famously with Crystal and Clay Duffy over a double date at Proietto's.
 24|9|L|Small facts|Brian was the backup date|Carmen already had plans with somebody else. Brian gets his chance only because the man is suddenly deported.
 24|9|L|Hidden details|Brian's accent has a medical name|Brian is not doing an impression. He has foreign accent syndrome, and he avoids Carmen because he fears she will think he is making fun of her.
-24|9|L|Small facts|A food fight cures Brian|Brian starts a food fight at the wedding and gets knocked out. He wakes up with his own voice back and no girlfriend.
+24|9|L|Small facts|A food fight cures Brian|The wedding turns into a food fight, and Brian gets knocked into a fountain. He comes out of it with his own voice back and no girlfriend.
 24|9|L|Small facts|Rejected before they can say no|Peter and Lois plan to turn down the swingers and enjoy the compliment. Crystal and Clay never make an offer, because all they want from the Griffins is friendship.
 6|5|R|Music|Lost in Your Eyes|Stewie sings this ballad for the American Idol judges, and it does not get him through.
 6|5|R|TV|The Sopranos|Stewie boasts that his story did not stop in the middle of a sentence like this mob drama. Then the screen goes black before he can finish.
@@ -13023,7 +13023,7 @@ const NOTES_RAW = String.raw`
 24|12|R|Brands & games|Christie's|Peter's rare toy goes up for sale at "Chris Christie's Auction House," a name that crosses this famous auction company with a politician.
 24|12|L|Small facts|Peter swallows the prize|Peter is about to win a fortune at the auction. He eats the action figure instead and says that his friends matter more.
 24|12|L|Small facts|Chris takes the case|Peter's friends sue him for a cut of the toy's value. Chris helps him beat them after studying a very specific kind of salvage law.
-24|12|L|Small facts|Brian almost likes cats|Brian is annoyed to find cats at the shelter, and then a kitten cuddles him. He is starting to come around when it startles him, with fatal results.
+24|12|L|Small facts|Brian almost likes cats|Brian is annoyed to find cats at the shelter, and then a kitten cuddles him. He is starting to come around when it startles him, and he attacks it.
 24|12|L|Small facts|The look-alike does not last either|Brian and Stewie search Elle Hitler's cats for a double of the mayor's pet. Brian attacks that one too.
 24|12|L|Small facts|Bad boy, several times|Mayor Wild West's cat is perfectly fine, but Brian does not get off free. The mayor scolds him with "bad boy" over and over.
 3|19|R|Music|Hotel California|Mort and Muriel had a hobby of running this Eagles record against old movies in case they lined up.
@@ -13110,7 +13110,7 @@ const NOTES_RAW = String.raw`
 20|1|L|Small facts|Doug has his father's phone|Doug keeps adding favors to the Griffins' list and hiding behind his father. It turns out that he was holding his father's phone all along.
 20|1|L|Small facts|Why the treehouse gets built|The Griffins do not build Doug a treehouse out of kindness. Lois hit him with her car, and they want to avoid a lawsuit.
 20|1|L|Callbacks across seasons|The treehouse becomes an office|Doug's treehouse is still standing in season 21, when he uses it as campaign headquarters in "The Candidate."
-23|7|R|Sports|Little League|Peter's big moment on the mound is the ceremonial pitch at a baseball camp for young players.
+23|7|R|Sports|Little League|Peter's big moment on the mound is the ceremonial first pitch at a game for young players.
 23|7|R|History & news|Oktoberfest|Both of the episode's stories start at the Pawtucket Brewery's version of this German beer festival.
 23|7|L|Small facts|First the elbow, then the arm|Peter's elbow quits on him at the carnival booth. When he finally throws a perfect pitch, he hurts his arm.
 23|7|L|Behind the scenes|The first number of a new batch|The first six episodes of season 23 have production codes that start with NACX. This one, PACX01, opens the next set.
@@ -13304,7 +13304,7 @@ const NOTES_RAW = String.raw`
 18|19|L|Small facts|Lois avoids Cleveland|Lois leaves the room to look for food, spots Cleveland, and hurries right back in.
 18|19|L|Small facts|All he wants is an umbrella|In Chris's future as a night guard, a man asks about a lost umbrella, and Chris looks for the answer in his Bible.
 19|8|R|People|Fritz Lang|The clerk's movie suggestion at the end is one of this director's films.
-19|8|L|Places and things|Quahog Historical Society|Brian digs through the town founder's papers here, watched over by an unsettling clerk.
+19|8|L|Places and things|Quahog Historical Society|Brian digs through the brewery founder's papers here, watched over by an unsettling clerk.
 19|8|L|Small facts|Stewie keeps catching him|Brian gets desperate for a real scoop because Stewie shows up the flaws in everything he writes.
 19|8|L|Small facts|The Narragansett calm the town|A brawl over the statue is about to begin when the Narragansett step in and say that there are larger problems to worry about.
 19|8|L|Small facts|Honored where nobody looks|The statue is pulled from the river and put in the local museum, which the show treats as the perfect place to hide it.
@@ -14300,7 +14300,7 @@ const NOTES_RAW = String.raw`
 21|20|L|Small facts|Chris is missing from his yearbook|Chris searches the whole Adam West High yearbook without finding himself. He never joined anything, so nobody took his picture.
 21|20|L|Small facts|A scare leads to a proposal|Ivan decides to marry Meg after a short scare about her health convinces him that he cannot be without her.
 21|20|L|Callbacks across seasons|Meg was left in Russia|The story continues directly from the episode before it, which ended with Meg choosing to stay in Russia with Ivan.
-24|2|L|Small facts|Bonnie's nose cracks the case|The police have no suspects, but Bonnie needs only a sniff. She bumps into Lois at the Stop 'N Shop and recognizes the spice.
+24|2|L|Small facts|Bonnie's nose cracks the case|The police have no suspects, but Bonnie needs only a sniff. She bumps into Lois at the Stop N Shop and recognizes the spice.
 24|2|L|Small facts|Bonnie's price for silence|Bonnie promises not to talk as long as the lattes keep coming. She then tells several other women, who all want some.
 24|2|L|Places and things|The garage speakeasy|Lois turns the Griffin garage into a secret coffee bar, and she has to keep robbing Starbucks to stay in stock.
 24|2|L|Small facts|Lois leaves a footprint|A footprint at the break-in is the clue that sinks Lois. Joe matches it to her with some expert help from Quagmire.
@@ -15631,18 +15631,18 @@ const NOTES_RAW = String.raw`
 24|8|L|Hidden details|Hamlet lives|Lois gives up on the full play and skips to the end. In this version, Hamlet simply beats up his uncle and wins.
 24|9|R|People|Melissa Fumero|The "Brooklyn Nine-Nine" star voices Carmen Perez, the food vendor Brian tries to impress.
 24|9|R|People|Alanna Ubach|She and Alfred Molina voice Carmen's parents, who lead the bread fight after Brian offends the whole wedding.
-24|15|R|People|Howie Mandel|Mayor West still remembers a wisecrack this talent show judge made about his violin act.
-24|15|R|TV|America's Got Talent|Mayor West brings up this competition as the place where his violin playing was made fun of.
+24|15|R|People|Howie Mandel|Mayor Wild West still remembers a wisecrack this talent show judge made about his violin act.
+24|15|R|TV|America's Got Talent|Mayor Wild West brings up this competition as the place where his violin playing was made fun of.
 24|15|R|People|Bob Hope|The Civil War segment gives the 20th century comedian a stage show in the 1860s.
 24|15|R|People|Frederick Douglass|Cleveland plays the famous abolitionist, one of the people Lincoln consults about the war.
 24|15|R|People|William H. Seward|Quagmire plays Lincoln's secretary of state in the Civil War lesson.
 24|15|R|People|Edwin Stanton|Joe has the role of Lincoln's secretary of war, one lesson before he plays a president himself.
 24|15|R|Books & stage|Dilbert|The guys are at the Clam discussing the last strip of this office comic when Brian barges in with another lesson.
-24|15|R|Music|Mumford & Sons|By the World War II lesson, Mayor West has improved on the violin, but he will not take requests for this folk band.
+24|15|R|Music|Mumford & Sons|By the World War II lesson, Mayor Wild West has improved on the violin, but he will not take requests for this folk band.
 24|15|R|People|Joseph Stalin|Churchill sends Brian's general to win over the Soviet leader before the Nazis can.
 24|15|R|History & news|Atomic bombing of Hiroshima|Told to make peace with Japan, Truman gets the message backward and orders this attack.
 24|15|R|TV|Family Matters|After the shooting at the theater, Booth leaps onto the stage and uses Steve Urkel's catchphrase.
-24|15|L|Small facts|Why the narrator plays violin|Mayor West says that he had to learn the violin because the French Revolution lesson had used up the money for music.
+24|15|L|Small facts|Why the narrator plays violin|Mayor Wild West says that he had to learn the violin because the French Revolution lesson had used up the money for music.
 24|15|L|Small facts|A guillotine for an annoying post|One of the revolution's victims is a man named Josh, whose offense is sharing a beach photo and calling it his office.
 19|8|R|People|Lou Diamond Phillips|The actor voices the Narragansett leader who points out that nobody asked his people about the statue.
 20|3|L|Behind the scenes|A guest at the party|Haley Tju voices the engagement party guest who compliments all the dogs that are ruining Quagmire's life.

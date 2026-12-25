@@ -473,7 +473,7 @@ const GAGS_RAW = String.raw`
 16x12|A therapy session looks at how Stewie has changed since his matricidal days
 17x3|A boy named Hudson interrupts Stewie's drone attack on Lois
 19x1|Stewie says "Mommy," then tells Brian it was only a trick
-19x13|A killer robot built for Lois comes after Peter instead
+19x13|A killer robot that looks like Peter comes after Stewie
 24x1|Stewie confesses his murder plans to Lois over a meal at IHOP
 # Brian's habits|theme|Brian reaches for a martini, a joint, or something worse, and usually calls it sophistication.
 3x1|A job sniffing out drugs at the airport leaves Brian hooked on cocaine
@@ -753,7 +753,7 @@ const GAGS_RAW = String.raw`
 12x21|Stewie remembers the challenge of riding a bike in The Muppet Movie
 17x16|A song once performed by Kermit's nephew Robin gets used
 20x11|The word "Kermit" is enough to get Peter on a bicycle
-21x14|Kermit is one of Peter's new personalities
+21x14|Kermit is one of Stewie's new personalities
 21x16|Peter names his rescued parrot Gonzo
 # The Flintstones|spoof|Bedrock's first family drops by with marriage trouble, legal trouble, and vitamins.
 2x11|New York turns into Bedrock around Peter and Meg
@@ -1935,7 +1935,7 @@ const GAGS_RAW = String.raw`
 20x6|Peter cheats on Lois with her cooking
 21x3|Her marriage heats up, thanks to Lois
 21x7|Her pier photo ties a street record
-22x10|Chris has a buyer for her pool water
+22x10|Chris has a buyer for the water from her swimsuit
 23x5|She pays to hear about other moms' mistakes
 23x14|She and Lois start dating
 # Susie Swanson|who|The baby next door has the thoughts of Patrick Stewart and a mean right hook.
@@ -2384,7 +2384,7 @@ const GAGS_RAW = String.raw`
 10x8|Lois, Donna, and Bonnie put Brian in the costume
 12x7|One scares Peter and Quagmire into perfect harmony
 15x11|Stewie's hive gets into some steroids
-19x4|A swarm finds Lois at the beach after her dream is over
+19x4|A swarm finds Lois at the beach after the dream is over
 19x7|Mayor Bee, who was thought to be dead, is back for the final scene
 20x13|One bothers a town surveyor while he poses for his statue
 21x9|Chris freezes them and glues on tiny leashes
@@ -2628,7 +2628,7 @@ const GAGS_RAW = String.raw`
 10x15|Mort would rather go to jail than face his old gym teacher
 13x2|Brian leaves his girlfriend for exercise
 18x5|Meg and Chris send substitutes to gym class
-19x4|The way out of Lois's dream runs through Das Gym
+19x4|The way out of Peter's dream runs through Das Gym
 19x18|Stewie takes over Meg's bedroom and plays one song all day
 20x11|Lois gets so strong on her new bike that Stewie worries
 21x14|Quagmire goes to school basketball games because they are quiet
@@ -3624,7 +3624,7 @@ const GAGS_RAW = String.raw`
 5x17|Peter sings a cowboy song
 8x11|Peter thinks he is tougher than Billy the Kid
 17x11|One tries to order at a Starbucks in China
-19x7|Wild West rides in and sings everybody out
+19x7|Wild West rides in and leads the last song
 21x12|His outlaw father rides in after him
 24x11|Stewie goes to a party as Woody, and the boots make him tall
 # The mall|gag|Half the stores are closed, and the Griffins are banned from the other half.

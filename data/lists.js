@@ -302,7 +302,7 @@ const LISTS_RAW = String.raw`
 17|2|Jess|She outlives her cancer and a bad marriage, and then dies during a commercial break.
 17|9|Angela|Peter gives the eulogy for the boss he drove crazy for years. She swam too soon after eating.
 17|20|Mayor Adam West|The town mourns him, names the high school after him, and has to find a new mayor.
-20|7|Meredith|The Griffins go to the funeral of Lois's childhood nanny and learn why she left.
+20|7|Meredith|Lois and Carter go to the funeral of Lois's childhood nanny, and Lois learns why she left.
 20|12|Georgie|A pizza delivery man asks to use the bathroom, and the family has to hide him from Lois.
 21|16|Gonzo|Peter's 80-year-old macaw survives everything except a piece of matzo.
 # came-back|Everyone who died and came back|Brian is the famous one, but he had plenty of company. Some of them were dead, some were only thought to be, and one came back with her legs on backward.|who came back to life family guy brian comes back returns from the dead alive again|list:deaths,canon:deaths-undone,arc:brian-dies,gag:faking-a-death
@@ -594,7 +594,7 @@ const LISTS_RAW = String.raw`
 21|8|Blown to pieces|Angry fans put a bomb on Stewie's Big Wheel, and Brian stitches the bear back together.
 23|0|Brought to life|He takes Stewie's complaints about Brian as an order.
 23|11|Taken home to China|Stewie finds two factory workers and decides that they are his parents.
-23|15|Tempted by a unicorn|Stewie brings home a doll named Made In, and she gets along with him too well.
+23|15|Tempted by a unicorn|Stewie brings home a doll named Made In, and it gets along with Rupert too well.
 24|13|Engaged|Stewie says that Rupert proposed, and Brian only gets to carry the rings.
 # stewie-loves|Every crush, friend, and bride of Stewie's|He is one year old and has been married more than once. These are innocent playground romances, and the friends who understood him.|stewie's friends crush crushes olivia fuller penelope friend wife stewie griffin love|list:rupert,list:stewie-inventions,arc:stewie-weds
 2|15|Janet|She likes the cookies in his lunch more than she likes him.

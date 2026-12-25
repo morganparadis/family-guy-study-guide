@@ -542,7 +542,7 @@ const SONGS_RAW = String.raw`
 20|11|Peter's first church solo|parody|Peter Griffin|An exercise bike injury gives Peter a very high voice, and he becomes the star of the choir.|"Tragedy" by the Bee Gees|choir church high voice falsetto
 20|11|Peter's second church solo|parody|Peter Griffin|The new choir star gives an oldie a religious twist.|"The Lion Sleeps Tonight" by the Tokens|choir church high voice
 20|11|In memory of unused gym gear|parody|Uncredited singers|A sad salute honors home exercise machines that only gather dust.|"Tragedy" by the Bee Gees|treadmill exercise tribute
-20|13|Surfin' Bird: An American Musical|parody|Stage cast|Peter's favorite song is now a night at the theater, and Quagmire hands out the tickets.|"Hamilton: An American Musical"|broadway tickets bird is the word
+20|13|Surfin' Bird: An American Musical|parody|Stage cast|Peter's favorite song is now a night at the theater, and Brick Baker treats the guys to it.|"Hamilton: An American Musical"|broadway tickets bird is the word
 20|15|Edge of Seventeen|played|Stevie Nicks|Peter needs room to twirl at a concert.||concert twirl shawl
 20|15|Bill Belichick's Christmas album|parody|Bill Belichick|The grumpy football coach records holiday songs, and there is a B-side too.|Celebrity Christmas albums|football coach patriots
 20|15|Aloha 'Oe|played|Instrumental|A Hawaiian farewell takes the place of taps at Quagmire's imagined funeral.||funeral hawaii

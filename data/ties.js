@@ -1,7 +1,7 @@
 // Who knows whom, reworded from the Family Guy Wiki and Wikipedia (CC BY-SA).
 // slug|slug|kind (family, love, friends, work, enemies, knows)|how they know each other|episode, or blank
 const TIES_RAW = String.raw`
-peter|lois|love|They met while Peter was a towel boy working for Lois's aunt Marguerite. Carter offered him a million dollars not to marry her.|3x6
+peter|lois|love|They met while Peter was a towel boy working for Lois's great-aunt, Marguerite. Carter offered him a million dollars not to marry her.|3x6
 peter|chris|family|Father and son.|1x1
 peter|meg|family|Father and daughter. He picks on her the way his own sister once picked on him.|14x6
 peter|stewie|family|Father and son, although one old film hints that somebody else could be the father.|9x9
@@ -788,10 +788,10 @@ jake-tucker|peter|knows|His father dated Peter's mother, so for a while they had
 greased-up-deaf-guy|donna-tubbs-brown|knows|She has talked about him, but she gets his name a little wrong.|9x8
 nigel-pinchley|peter|enemies|He burned down his own bar, and Peter went to jail for it.|3x4
 griffin-peterson|seamus|knows|A man who looks just like Seamus sailed with him to found Quahog.|7x16
-boston-stewie|meg|work|She filmed him sitting on food, and people paid to see it.|22x6
-boston-stewie|chris|work|He and Meg made money from videos of him online.|22x6
-mort|meg|friends|He threw a smoke bomb to help her and Lois get away through his pharmacy.|22x7
-mort|lois|friends|He helped her hide by sending her to the returns department, which is an empty field.|22x7
+boston-stewie|meg|knows|He turns up at her house while she runs an online business with Chris.|22x6
+boston-stewie|chris|knows|He comes to stay while Chris is busy sitting on food for money.|22x6
+mort|meg|friends|He threw a smoke bomb and sent her and Lois to the returns department.|22x7
+mort|lois|friends|She had something to return, and his returns department turned out to be an empty field.|22x7
 mort|stewie|knows|He got lost in Stewie's time machine and had to be brought home from 1939.|7x3
 mort|brian|enemies|He and Stewie went after the $10,000 reward on Mort's head.|16x19
 tom-tucker|stewie|knows|Tom used the baby's bad behavior against Peter to get him fired.|4x28

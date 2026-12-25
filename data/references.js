@@ -552,7 +552,7 @@ const REFERENCES_RAW = String.raw`
 20|20|Books & stage|scene|Romeo and Juliet|Chris takes over the lead in this play to get close to the new girl.
 21|1|Movies|plot|The Silence of the Lambs|Lois is the FBI trainee and Stewie is her imprisoned adviser.
 21|1|Movies|plot|American Beauty|One of three Oscar winners retold: Peter becomes infatuated with his daughter's cheerleader friend.
-21|1|Movies|plot|Forrest Gump|One of three Oscar winners retold: Peter goes from football to Vietnam to the squid business.
+21|1|Movies|plot|Forrest Gump|One of three Oscar winners retold: Peter goes from football to Vietnam to a very long run.
 21|2|People|scene|Jeff Bezos|This Amazon founder listens in through the family's speaker while Lois sets off to buy an old VCR cable.
 21|2|Places|plot|Bend, Oregon|The family drives here because it has the last Blockbuster store in existence.
 21|3|Brands & games|scene|Big Wheel|Stewie is so busy envying a boy on this plastic tricycle that he crashes his car into a pole.
@@ -599,11 +599,10 @@ const REFERENCES_RAW = String.raw`
 23|17|Books & stage|title|Fahrenheit 451|Lois's group edits children's books in an episode named like this Ray Bradbury novel.
 23|17|Books & stage|scene|Charlie and the Chocolate Factory|The heavily edited book that tips Brian off to Lois's group.
 23|18|Movies|title|Wayne's World|The episode's name turns this Mike Myers comedy into one about a great American author.
-23|18|Books & stage|plot|Huckleberry Finn|Brian publishes this novel under his own name and gets canceled.
+23|18|Books & stage|plot|Huckleberry Finn|Brian hands in this novel as his own work in a writing class and gets expelled.
 23|18|People|scene|Charles Dickens|The time travelers drop in on this English novelist before they meet Mark Twain.
 23|18|People|scene|Ernest Hemingway|This American novelist is another stop on Brian and Stewie's tour of great writers.
 23|18|People|scene|Luke the Evangelist|A Gospel author is the earliest writer that Brian and Stewie visit in the time machine.
-24|0|People|scene|Andie MacDowell|This romantic comedy star tells Lois that her career matters less than she thinks.
 24|3|History & news|scene|Fleet Week|The Clam fills up with sailors because the town is holding its own version of this Navy event.
 24|3|People|scene|Bowen Yang|The big joke in the drag show's song is this comedian's name.
 24|3|History & news|scene|Success Kid|The child from this internet picture is one of the familiar faces that show up once Stewie falls for memes.
@@ -625,5 +624,4 @@ const REFERENCES_RAW = String.raw`
 24|15|Movies|scene|Moulin Rouge!|The royal parties borrow their music from this Baz Luhrmann film.
 24|15|People|scene|J. K. Rowling|This author is among those sent to the guillotine during the French Revolution story.
 25|0|People|scene|Mother Teresa|The Devil still remembers how Stewie once left this humanitarian nun to die.
-25|0|Music|scene|Jingle Bells|Chris opens the group's caroling with the schoolyard Batman version of this holiday song.
 `;

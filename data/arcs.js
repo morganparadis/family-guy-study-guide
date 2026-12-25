@@ -234,7 +234,7 @@ const ARCS = [
       { ep: '14x2', kind: 'turn', name: 'Meet his father', say: 'Bud cannot stand people with disabilities, so Peter pretends to be Joe.' },
       { ep: '14x8', kind: 'turn', name: 'Now it is everything', say: 'The bulls and a phone that Hartman left in his back take the rest of him.' },
       { ep: '22x4', kind: 'callback', name: 'He wants a donor', say: 'Joe plots to harvest a friend\'s legs and settles for Cleveland\'s.' },
-      { ep: '22x15', kind: 'callback', name: 'Fixed in another world', say: 'History without religion has better doctors, so Joe can walk.' },
+      { ep: '22x15', kind: 'callback', name: 'Fixed in another world', say: 'A world without Christianity has better doctors, so Joe can walk.' },
       { ep: '24x14', kind: 'payoff', name: 'Joey Goodtimes', say: 'A sleeping pill has him up and dancing, and everyone likes that one better.' }
     ] },
   { id: 'swansons', name: 'Bonnie\'s endless pregnancy',
@@ -325,7 +325,7 @@ const ARCS = [
       { ep: '10x2', kind: 'callback', name: 'Meg reads the list', say: 'Shoplifting, drugs, a film, a president, and Gene Simmons, all in one breath.' },
       { ep: '18x10', kind: 'turn', name: 'Suspect', say: 'She threatens a student in public, and then the student turns up dead, sort of.', pic: 'LnEh8hh0vnuhKysn1m' },
       { ep: '18x12', kind: 'payoff', name: 'The honeymoon waitress', say: 'Peter admits that Lois once killed a woman, and that he picked her.' },
-      { ep: '19x15', kind: 'turn', name: 'Third time inside', say: 'She kidnaps two people over a coffee shop award and does six months.' },
+      { ep: '19x15', kind: 'turn', name: 'Third time inside', say: 'She kidnaps three people over a coffee shop award and does six months.' },
       { ep: '20x16', kind: 'turn', name: 'The painkillers', say: 'Brian\'s prescription becomes hers, and he locks her in his own crate.', pic: 'IClZ0m5WLlnNbVheLy' },
       { ep: '24x2', kind: 'callback', name: 'The latte ring', say: 'She and Meg rob a coffee shop and start a bootleg empire in the garage.' }
     ] },
@@ -610,7 +610,7 @@ const ARCS = [
       { ep: '12x21', kind: 'turn', name: 'Lord Stewie', say: 'He stops his own birth and gets born anyway, to a much larger house.' },
       { ep: '16x16', kind: 'callback', name: 'Sixty years of this', say: 'The show pretends that it started in the 1950s.', pic: 'paRISjTXZaefVwAUrk' },
       { ep: '18x13', kind: 'callback', name: 'Rich old Stewie', say: 'He sees himself rich and elderly with the family scamming him, all from a costume shop.', pic: 'JQudNcpwtvyBCyjdXD' },
-      { ep: '22x15', kind: 'turn', name: 'No religion at all', say: 'The medicine is better, and God needs work.' },
+      { ep: '22x15', kind: 'turn', name: 'No religion at all', say: 'First the medicine gets better, and then God needs work.' },
       { ep: '24x6', kind: 'callback', name: 'The Oregon Trail', say: 'The ancestors go the wrong way and run through a lot of Megs.' }
     ] },
   { id: 'road-trips', name: 'Brian and Stewie hit the road',
@@ -799,7 +799,7 @@ const ARCS = [
       { ep: '15x8', kind: 'turn', name: 'Babs is put away', say: 'He swaps her for Tricia Takanawa, and the family agrees that she will be back when she is needed.' },
       { ep: '16x3', kind: 'callback', name: 'She sends help', say: 'Babs does not trust Peter and Lois with the children, so she hires a nanny who happens to kill people.', pic: 'xT9IgD9GGECNkMKD0k' },
       { ep: '18x3', kind: 'payoff', name: 'She was never fancy', say: 'Peter finds out that Babs grew up plain and near the beach, and she walks out to be herself.' },
-      { ep: '20x7', kind: 'callback', name: 'The nanny he loved', say: 'Lois learns on the way to a funeral that her father had another affair. Babs has been kidnapped, so she misses it.' },
+      { ep: '20x7', kind: 'callback', name: 'The nanny he loved', say: 'Lois learns at a funeral that her father had another affair. Babs has been kidnapped, so she misses it.' },
       { ep: '21x15', kind: 'end', name: 'A replacement daughter', say: 'He dotes on an orphan and admits that Babs was jealous of Lois as a newborn, which explains a lot.' }
     ] },
   { id: 'stewie-brian', name: 'Stewie and Brian, best friends',
@@ -978,7 +978,7 @@ const ARCS = [
       { ep: '19x11', kind: 'callback', name: 'He keeps the kid', say: 'Holly ends it, but he stays friends with her son Kyle and their little wooden car.', pic: 'XK3ZUGxDzklyknG22m' },
       { ep: '21x9', kind: 'callback', name: 'Dumped by the carnival', say: 'A carnival worker leaves him first, and he cannot stand it.' },
       { ep: '22x15', kind: 'turn', name: 'He cancels religion', say: 'His girlfriend is too devout, so he takes a trip to the past and gets Jesus into stand-up.' },
-      { ep: '24x9', kind: 'end', name: 'Carmen', say: 'A bump on the head gives him a Cuban accent just in time to impress her.' }
+      { ep: '24x9', kind: 'end', name: 'Carmen', say: 'A fainting spell gives him a Cuban accent just in time to impress her.' }
     ] },
   { id: 'brian-causes', name: 'Brian takes a stand',
     hook: 'He always has a petition, and it nearly always ends with a mob.',
@@ -1180,7 +1180,7 @@ const ARCS = [
       { ep: '15x1', kind: 'callback', name: 'Olivia comes back', say: 'She did not forget the fire, and she is here to ruin his band.' },
       { ep: '19x14', kind: 'turn', name: 'A bride by mail', say: 'He enjoys the boring parts of marriage, and she enjoys Brian.' },
       { ep: '23x15', kind: 'turn', name: 'A unicorn joins them', say: 'He adds somebody new to life with Rupert and is sorry right away.' },
-      { ep: '24x13', kind: 'end', name: 'Rupert, at the altar', say: 'It is mostly a plan to upset the best man, whom he did not pick.' }
+      { ep: '24x13', kind: 'end', name: 'Rupert, at the altar', say: 'It is mostly a plan to upset Brian, who is not the best man.' }
     ] },
   { id: 'meg-fame', name: 'Meg\'s five minutes of fame',
     hook: 'She keeps getting noticed for exactly the wrong thing.',
@@ -1262,7 +1262,7 @@ const ARCS = [
       { ep: '19x3', kind: 'turn', name: 'The baby squirrel', say: 'Chris and Stewie raise it together, and then Brian comes outside.', pic: 'KH8a5ZvncISVKcbq0B' },
       { ep: '19x19', kind: 'payoff', name: 'Pouncy', say: 'Meg\'s cat can talk, and she has a long-term plan for Meg.', pic: 'aZg6DWV1NCHDC41Pjz' },
       { ep: '21x16', kind: 'callback', name: 'A bird with a past', say: 'Peter adopts an old macaw for the time off and learns who had him before.' },
-      { ep: '24x12', kind: 'end', name: 'The shelter kitten', say: 'Brian kills it on instinct, so he and Stewie go looking for one that matches.' }
+      { ep: '24x12', kind: 'end', name: 'The shelter kitten', say: 'Brian thinks that he has killed it, so he and Stewie go looking for one that matches.' }
     ] },
   { id: 'brian-sober', name: 'Brian tries to quit',
     hook: 'He is one meeting away from a better life, and the bar is closer.',
@@ -1457,7 +1457,7 @@ const ARCS = [
       { ep: '18x20', kind: 'turn', name: 'The children\'s book', say: 'It stars a dim dog, Brian sues, and the baby wins.' },
       { ep: '21x4', kind: 'turn', name: 'Fake praise', say: 'Brian and Chris only said that they liked the treehouse, and he found out.' },
       { ep: '23x9', kind: 'payoff', name: 'The leash', say: 'Stewie is on it, Brian is holding it, and years of grudges are too.' },
-      { ep: '24x13', kind: 'end', name: 'Not the best man', say: 'Stewie marries his bear, and the guest list is the whole point.' }
+      { ep: '24x13', kind: 'end', name: 'Not the best man', say: 'Stewie plans to marry his bear, and upsetting Brian is the whole point.' }
     ] },
   { id: 'disasters', name: 'The end of Quahog, again',
     hook: 'The town is destroyed about once a year, and it always reopens for the next episode.',
@@ -1541,7 +1541,7 @@ const ARCS = [
       { ep: '15x11', kind: 'turn', name: 'Gronk next door', say: 'The parties are fun until somebody has to live near them.' },
       { ep: '16x8', kind: 'turn', name: 'Brian at the window', say: 'He breaks a leg and starts to solve crimes that are not there.' },
       { ep: '20x13', kind: 'turn', name: 'The sprinkler lawsuit', say: 'Peter hires a great lawyer and then finds out that he is suing him.' },
-      { ep: '21x3', kind: 'turn', name: 'Joe sees too much', say: 'One accident at Lois\'s window does wonders for his marriage.' },
+      { ep: '21x3', kind: 'turn', name: 'Joe sees too much', say: 'One wrong door, and then a view of Lois\'s window, does wonders for his marriage.' },
       { ep: '24x1', kind: 'end', name: 'Stewie next door', say: 'He is sent to the Swansons, who are out of diapers.' }
     ] },
   { id: 'sick', name: 'Somebody call Dr. Hartman',

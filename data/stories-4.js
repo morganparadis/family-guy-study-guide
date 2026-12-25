@@ -201,7 +201,7 @@ const STORIES_4_RAW = String.raw`
 20|7|A|Lois is furious, because Meredith was the only adult who paid attention to her as a child. She gives the eulogy and then refuses to say a word to her father on the long drive home.
 20|7|C|Stewie takes care of the loose end by tripping Dr. Hartman's mother into Principal Shepherd's arms, while Peter closes out his hotel with karaoke.
 20|7|end|While Lois sleeps in the car, Carter has her childhood pond rebuilt on his land, and she forgives him. Then he hears that the old groundskeeper has died and realizes that he has another confession to make.
-20|8|open|Peter runs the monthly birthday parties at the brewery, and they have grown into full stage productions. A stern new boss, Preston Lloyd, takes over and bans them, because only productivity matters to him.
+20|8|open|Peter runs the birthday parties at the brewery, and they have grown into full stage productions. A stern new boss, Preston Lloyd, takes over and bans them, because only productivity matters to him.
 20|8|A|Peter goes underground. He finds a forgotten conference room and hosts secret birthday bashes there, with everything set up to vanish if the boss comes by.
 20|8|B|Stewie plays a prank on Doug that gives him a bloody nose. It is his third strike, so his teacher walks him across the street for one day of detention at the elementary school.
 20|8|A|Peter plugs in the giant guitar amp from Back to the Future, right next to Preston's office. The blast knocks everything off the boss's wall, and Peter is fired.
@@ -466,7 +466,7 @@ const STORIES_4_RAW = String.raw`
 22|1|A|Meg invents one excuse after another to keep the fathers from taking the baby. They miss the early milestones, and she grows more attached every day.
 22|1|end|Then Liza starts to babble the names of gay icons. Meg takes it as proof of where the girl belongs and brings her home to Bruce and Jeffrey.
 22|2|open|The brewery is getting an open floor plan designed by a guru called the WeWork Lunatic. Peter is sent home without pay for two months, and Lois tells him to find another job.
-22|2|A|He picks the Stop 'N Shop, the grocery store where she goes to get away from her family. He sends shoppers to the wrong aisles and chats with her nonstop until she blows up and is banned.
+22|2|A|He picks the Stop N Shop, the grocery store where she goes to get away from her family. He sends shoppers to the wrong aisles and chats with her nonstop until she blows up and is banned.
 22|2|B|Joe wants to talk about murder cases, but the guys are bored by them. Brian is fascinated, and the two team up to write a true crime book about one of Joe's unsolved cases.
 22|2|A|Bonnie suggests giving Peter a taste of his own medicine, so Lois takes a job at the Clam. He is thrilled to see her there, which ruins the whole point.
 22|2|B|The victim's parents tell them nothing, but they come away with the key to a storage unit. Inside, a gang of famous crime reporters is waiting, and a fight breaks out over who gets the story.
@@ -655,7 +655,7 @@ const STORIES_4_RAW = String.raw`
 23|8|B|Eaten up by jealousy, Peter is arrested for stealing lottery tickets. The guys spend the last of their winnings to bail him out, he admits that he feared they were now too good for him, and everybody says sorry.
 23|9|A|Quagmire lets slip that he is seeing somebody and will not say who. Peter, Joe, and Cleveland live through his love life, so they stake him out to learn her name.
 23|9|A|The stakeout is a flop, but the secret comes out anyway: she is Elle Hitler. The guys cannot see the appeal until she wins them over, partly by always knowing what she wants for dinner.
-23|9|B|Dr. Hartman nearly runs over Stewie in the Stop 'N Shop parking lot, so Lois puts the boy on a leash. Brian gets to hold the other end, and the power goes to his head.
+23|9|B|Dr. Hartman nearly runs over Stewie in the Stop N Shop parking lot, so Lois puts the boy on a leash. Brian gets to hold the other end, and the power goes to his head.
 23|9|B|He drags Stewie around until the neighborhood's leashed dogs let him know what they think of it. Brian realizes that he has become the kind of owner he has always hated.
 23|9|B|Brian does the right thing and unclips the leash. Stewie is promptly run over by Caitlyn Jenner.
 23|9|A|The guys find out that Elle is cheating, because Quagmire has never satisfied her. The great ladies' man confesses that he does not really know how.
@@ -829,7 +829,7 @@ const STORIES_4_RAW = String.raw`
 24|11|B|Peter makes a fake profile with pictures of Chris's bus driver, and Lois agrees to a date. She explains that she only wanted to feel attractive, just as he did, and they promise to compliment each other more.
 24|12|open|Peter, Joe, Cleveland, and Quagmire all have colonoscopies on the same day. They rent a cabin to get through the preparation together, and it has only one bathroom.
 24|12|A|The others get clean results, but Dr. Hartman finds a 1980s G.I. Joe figure inside Peter. Cleveland looks it up and learns that it is worth $100,000.
-24|12|B|Stewie's class visits an animal shelter with Brian as a helper, and a kitten starts to win him over. Then it startles him, and his instincts take over and he kills it.
+24|12|B|Stewie's class visits an animal shelter with Brian as a helper, and a kitten starts to win him over. Then it startles him, and his instincts take over. He is sure that he has killed it.
 24|12|B|Mayor Wild West announces that the kitten was his and swears to punish whoever took it. Stewie and Brian find a double among Elle Hitler's cats, and Brian attacks that one too.
 24|12|A|Peter will not share the money, so his friends take him to court. Chris studies the very specific law that applies and wins the case for his dad.
 24|12|A|At Chris Christie's auction house, Peter is about to be rich. He decides that no amount is worth losing his friends, and he swallows the toy.
@@ -856,7 +856,7 @@ const STORIES_4_RAW = String.raw`
 24|15|B|In the Civil War, Peter's Lincoln puts Brian's General Grant in charge. He also bumps an actor named John Wilkes Booth, played by Stewie, from a show, and Booth gets his revenge after the war is won.
 24|15|C|In World War II, Peter's Churchill begs Joe's Roosevelt for help and gets none until Pearl Harbor is bombed. Stewie plays Hitler, who is too busy fuming about the Von Trapp family to stop losing.
 24|15|C|The dying Roosevelt tells Truman, played by Chris, to make peace with Japan. Truman takes it the wrong way and drops the bomb.
-24|15|end|All along, the family has been guessing why Brian is teaching. He finally admits that it is community service, for a matter involving Jenna Ortega and some bed sheets.
+24|15|end|All along, the family has been guessing why Brian is teaching. He finally admits that it is community service, for a matter involving Jenna Ortega and some bedding.
 25|0|open|Stewie is invited to a Halloween masquerade ball on a yacht, and he brings Brian. On the way in, they see a swimmer drowning and decide that a rescue would ruin their tuxedos.
 25|0|A|A moment later, an SUV runs them both over. They wake up in Hell, where the Devil reads out a long list of the awful things they have done over the years.
 25|0|A|The Devil shows them around, and they are appalled by the conditions. They complain about everything and then organize the other dead people into a union.
