@@ -54,6 +54,10 @@ const CSS = `
 .hud.touch:has(.slot-question>.tq-banner:not([hidden])) .map{visibility:hidden}body:has(.hud.touch .slot-question>.tq-banner:not([hidden])) .drive.touch .tools{visibility:hidden}
 .hud.touch .slot-question:has(>.tq-banner:not([hidden]))>.docked{position:absolute;top:-50px;right:0;left:auto;width:auto;max-width:calc(100% - 172px);height:44px;margin:0}.hud.touch .slot-question:has(>.tq-banner:not([hidden]))>.docked:not(:has(.hs-take)) .mis-step{display:none}
 .hud.touch .slot-question:has(>.tq-banner:not([hidden]))>.docked:is(:has(.hs-take),:has(.mis-meter:not([hidden]))){left:172px}}
+/* the same for a phone held sideways: the strip runs to the right edge, and a mission's clock moves up into the row of small buttons */
+@media (orientation:landscape) and (max-height:520px){.hud.touch:has(.slot-question>.tq-banner:not([hidden])) .map{visibility:hidden}body:has(.hud.touch .slot-question>.tq-banner:not([hidden])) .drive.touch .tools{visibility:hidden}
+.hud.touch:has(.slot-question>.tq-banner:not([hidden])) .slot-question{left:calc(max(env(safe-area-inset-left),var(--u)*.8) + 158px);right:max(env(safe-area-inset-right),calc(var(--u)*.8))}.hud.touch:has(.slot-question>.tq-banner:not([hidden])) .slot-question>*{max-width:100%}
+.hud.touch:has(.slot-question>.tq-banner:not([hidden])) .mis-panel:not(.docked){top:calc(max(env(safe-area-inset-top),var(--u)*.8) + 50px)}.hud.touch:has(.slot-question>.tq-banner:not([hidden])) .mis-panel:not(.docked):not(:has(.hs-take)) .mis-step{display:none}}
 /* phones: big words stay off the answer arches while a question is up, and the cards at the left stay above the steering area when the car is slow */
 .hud.touch:has(.slot-question>.tq-banner:not([hidden])) .msg{top:54%;font-size:max(20px,calc(var(--u)*2.2))}
 @media (orientation:landscape) and (max-height:520px){.hud.touch:has(.slot-question>.tq-banner:not([hidden])) .msg{top:58%;max-width:min(40%,calc(100% - 420px))}}
