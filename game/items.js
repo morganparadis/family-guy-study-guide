@@ -2,7 +2,7 @@
 //   Getting one  - a right answer at an arch gives one about half the time (never two misses in a row), and yellow tackle boxes on some streets ask one quick question.
 //   Using one    - F, the right stick pressed in, or the picture on the screen.
 //   Alone        - items act on traffic, patrol cars, the poultry truck, things in the street, and coins.
-//   With friends - they also act on other players through ctx.friends: { active, players(), send(type, data), on(type, fn) }, message type 'item', { n, x, z, heading, target }.
+//   With friends - they also act on other players through ctx.friends: { active, players(), send(type, data), on(type, fn) }, message type 'item', { item: its place in WIRE, x, z, heading, target }. Only ever add to the end of WIRE.
 //                  Each player's own game decides whether that player was hit. A hit lasts at most 1.5 seconds, then nothing can hit you for 3, and nothing hits you during a question.
 // buildItems(ctx) returns { held, give(id), use(), hitMe(kind), clear(), boxes, state, update }. Off switch: play.save.options.items === false.
 import { circleBox } from './car-physics.js';
@@ -20,7 +20,7 @@ export const ITEMS = {
   crate: { name: 'Lobster crate', tip: 'A decoy behind you', last: 0 },
   magnet: { name: 'Coin magnet', tip: 'Pulls coins to you', last: 9 },
 };
-const IDS = Object.keys(ITEMS), SHARED = new Set(['spill', 'horn', 'barrel', 'suds', 'crate']), ROOM = { boxes: 6, barrels: 6, crates: 8, spills: 12, waves: 4 }, HORN_R = 34, SUDS_R = 42;
+const IDS = Object.keys(ITEMS), WIRE = ['spill', 'horn', 'barrel', 'suds', 'crate'], SHARED = new Set(WIRE), ROOM = { boxes: 6, barrels: 6, crates: 8, spills: 12, waves: 4 }, HORN_R = 34, SUDS_R = 42;
 const HIT = { spill: ['You slipped on chowder', 1.3], barrel: ['A barrel got you', 1.4], crate: ['It was a decoy', 1.3], horn: ['That was loud', .8] }, SAFE = 3, SLICK = 3;
 const CSS = `
 .drive .item{position:absolute;display:none;left:var(--l);bottom:var(--b);width:calc(var(--u)*8.6);min-width:84px;border-radius:calc(var(--u)*.9);background:#fff;padding:calc(var(--u)*.4);gap:calc(var(--u)*.15);text-align:center;font-size:max(12px,calc(var(--u)*1.1));line-height:1.05}
@@ -105,7 +105,7 @@ export const buildItems = ctx => {
     coffee: () => { ctx.feel?.addBoost(1); const v = ctx.feel ? 4 : 10; body.vx += Math.sin(body.heading) * v; body.vz += Math.cos(body.heading) * v; }, // a kick at once, and a full meter to burn
     ring: () => {}, magnet: () => { magT = 0; },
   };
-  const send = (n, at) => { const F = ctx.friends; if (!F?.active || !SHARED.has(n)) return; try { F.send('item', { n, x: +(at?.[0] ?? car.x).toFixed(2), z: +(at?.[1] ?? car.z).toFixed(2), heading: +car.heading.toFixed(3), target: null }); } catch (e) { console.warn('item was not sent', e); } };
+  const send = (n, at) => { const F = ctx.friends; if (!F?.active || !SHARED.has(n)) return; try { F.send('item', { item: WIRE.indexOf(n), x: +(at?.[0] ?? car.x).toFixed(2), z: +(at?.[1] ?? car.z).toFixed(2), heading: +car.heading.toFixed(3), target: '' }); } catch (e) { console.warn('item was not sent', e); } };
   const use = () => { if (!on || !held || blocked()) return false; if (play.busy === 'daily') { say('No items in the daily run'); return false; }
     const id = held, i = ITEMS[id]; held = ''; tellT = 0; if (i.last) stop(); const at = act[id](); if (i.last) { going.id = id; going.t = going.of = i.last; barAt = -1; } SOUND[id](); send(id, at); showSlot(); play.emit('item-used', { id }); return true; };
 
@@ -206,7 +206,7 @@ export const buildItems = ctx => {
     if (tellT > 0 && (tellT -= dt) <= 0) tell();
     if (held) { let down = false; for (const p of navigator.getGamepads?.() || []) if (p?.connected && p.buttons[11]?.pressed) down = true; if (down && !padWas) use(); padWas = down || blocked(); }
     showSlot(); if (going.t > 0 && !held) { const b = Math.ceil(going.t / going.of * 40); if (b !== barAt) { barAt = b; bar.style.transform = `scaleX(${b / 40})`; } }
-    if ((joinT -= dt) <= 0) { joinT = 1; const F = ctx.friends; if (F && F !== joined && F.on) { joined = F; F.on('item', heard); } }
+    if ((joinT -= dt) <= 0) { joinT = 1; const F = ctx.friends; if (F && F !== joined && F.on) { joined = F; F.on('item', d => heard({ ...d, n: WIRE[d?.item] })); } }
   };
   addEventListener('keydown', e => { const t = e.target; if (e.code !== 'KeyF' || e.repeat || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(t?.tagName) || t?.isContentEditable) return; use(); });
   btn.addEventListener('pointerdown', e => { e.stopPropagation(); if (e.pointerType === 'touch') { e.preventDefault(); use(); } }); btn.addEventListener('click', () => { use(); btn.blur(); });
