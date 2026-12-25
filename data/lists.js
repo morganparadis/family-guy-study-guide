@@ -591,7 +591,7 @@ const LISTS_RAW = String.raw`
 16|11|Ripped to shreds by Brian|The two of them carry his ashes up a mountain in Vermont.
 19|2|Revealed as Skippy|Stewie learns that he belonged to Chris first, under another name.
 20|13|Lost at sea|He falls off a boat in a storm, and Stewie dives in after him.
-21|8|Blown to pieces|Angry fans put a bomb on Stewie's Big Wheel, and Brian stitches him up.
+21|8|Blown to pieces|Angry fans put a bomb on Stewie's Big Wheel, and Brian stitches the bear back together.
 23|0|Brought to life|He takes Stewie's complaints about Brian as an order.
 23|11|Taken home to China|Stewie finds two factory workers and decides that they are his parents.
 23|15|Tempted by a unicorn|Stewie brings home a doll named Made In, and she gets along with him too well.
