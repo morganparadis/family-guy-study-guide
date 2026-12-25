@@ -1015,6 +1015,7 @@ const CUTAWAYS_RAW = String.raw`
 7|7|Christian Bale's outburst|Peter Griffin|Peter says Carter is nastier to him than Christian Bale, a gag swapped out after the first airing.|Christian Bale|terminator rant audio set yelling
 7|7|Danger in Cincinnati|Glenn Quagmire|Quagmire considers spending his cut of the money on making a film.||action movie heist trailer ohio
 7|7|Fjurg Van Der Ploeg's bakery|Peter Griffin|Peter claims Carter's vault holds more dough than a Swedish bakery.||bread pastry sweden baker rich
+7|7|Are You Smarter Than a Hispanic Maid?||Consuela is on a quiz show that asks whether people are smarter than she is.|Are You Smarter Than a 5th Grader?|game show trivia maid cleaning contestant
 7|8|Dragon's Lair|Peter Griffin|Peter tells Lois he's dependable, having come close to beating Dragon's Lair.|Dragon's Lair|arcade video game knight dirk castle
 7|8|Predicting Wild Hogs|Peter Griffin|Peter claims psychic instincts because he guessed how Wild Hogs would end.|Wild Hogs|motorcycle bikers movie travolta theater
 7|8|Disposing of 'Til Death|Peter Griffin|Peter promises Lois that his dead horse's remains have been dealt with.|'Til Death|sitcom brad garrett fox body

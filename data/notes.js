@@ -5400,6 +5400,7 @@ const NOTES_RAW = String.raw`
 7|10|L|Small facts|A pilot built on one gag|Peter and Chris base their whole first "Handi-Quacks" cartoon on a joke about a wood stove and a house of cards.
 7|12|L|Banned, cut, and changed|Venezuela took the show off the air|Officials in Venezuela objected to this episode's support for legal marijuana. In September 2009, they told channels to drop Family Guy or face fines.
 7|12|L|Behind the scenes|Stoner of the Year|High Times magazine named Brian its Stoner of the Year for 2009, a title that is said to have never gone to a cartoon character before.
+7|12|L|Small facts|The Evil Monkey joins the song|The Evil Monkey comes out of a portable toilet during the big musical number about marijuana.
 7|13|L|Behind the scenes|Elyse Keaton and Fred Flintstone|Meredith Baxter-Birney plays Elyse Keaton, her Family Ties role, and Jeff Bergman does the voice of Fred Flintstone.
 7|13|L|Behind the scenes|A watchdog's weekly pick|The Parents Television Council named this the worst show of its week, but in August 2009, when it was a rerun.
 7|15|L|Behind the scenes|Two Jaws stars, one parody|Richard Dreyfuss and Roy Scheider, who hunted the shark together in Jaws, play grown-up versions of the boys in the Stand by Me story.
@@ -5591,6 +5592,8 @@ const NOTES_RAW = String.raw`
 13|1|L|Behind the scenes|One of the year's worst, said one site|The A.V. Club put the crossover on its list of the worst television of 2014, in a category for crossovers.
 13|1|L|Behind the scenes|Neck and neck with The Simpsons|The season premiere of The Simpsons drew 8.53 million viewers the same night, just ahead of the crossover's 8.45 million.
 13|1|L|Behind the scenes|The making of the crossover|The season 13 DVD set has a short film about how this episode came together, called "On the Road to Springfield."
+13|1|L|Callbacks across seasons|Cleveland flies solo|Cleveland's crash in the Air Force cutaway plays out like his bathtub falls. It is also a joke about his own show being canceled.
+13|1|L|Callbacks across seasons|Homer takes Peter's line|During their big fight, Peter shouts Homer's "Woo-hoo!" Homer answers with a kick and Peter's own "Road House."
 13|2|R|People|Gene Shalit|The film critic turns up in a gag alongside an invented wife named JoAnne.
 13|2|R|Music|Runnin' Down a Dream|The Tom Petty and the Heartbreakers song kicks in when Brian feels his first runner's high.
 13|2|R|Music|Sirius|The Alan Parsons Project instrumental scores the laser-show introduction of the children's book The Hopeful Squirrel 2.
@@ -12051,6 +12054,7 @@ const NOTES_RAW = String.raw`
 15|15|L|Callbacks across seasons|Joe and Peter have fought over credit before|Peter grumbles about Joe's fame, but he once spiked Joe's drinks to help him win a decathlon, in "Ready, Willing, and Disabled."
 15|15|L|Callbacks across seasons|Three weeks of bad sports ideas|Stewie's football injury starts a run of sports stories. Chris is hurt at Meg's roller derby match in "Saturated Fat Guy," and Peter sulks through baseball camp in "Peter's Lost Youth."
 15|15|L|Deaths and returns|Among Adam West's last episodes|Mayor West praises Joe here in one of the last episodes shown while Adam West was alive. The actor died on June 9, 2017, less than three months later.
+15|15|R|TV|The Simpsons|The crime-fighting montage cuts to the Simpson family, who are sitting on their couch and looking out at the screen.
 16|4|R|Movies|All the President's Men|The title is a phrase that was popularized by this Watergate film, though here the money being followed is a single dollar.
 16|4|R|Movies|Twenty Bucks|This 1993 film also tracks one bill as it moves from owner to owner, much as Chris's dollar does in Quahog.
 16|4|R|Movies|Boogie Nights|The visit to Dr. Hartman's drug den, with its robbery gone wrong, is modeled on a tense scene in this film.
@@ -12141,6 +12145,7 @@ const NOTES_RAW = String.raw`
 9|18|L|Behind the scenes|A princess plays Mon Mothma|Angela fills the role of rebel leader Mon Mothma. Her voice is Carrie Fisher, who was Princess Leia in the original films.
 9|18|L|Small facts|Leia's message is still in there|R2-D2 has never erased the recording that Leia gave him in "Blue Harvest." It plays again while he is jumping rope.
 9|18|L|Small facts|The Emperor picks on Luke's voice|To make Luke lose his temper, the Emperor and Vader insult the career of Seth Green, the actor who plays both Luke and Chris.
+9|18|L|Small facts|Consuela runs the door|Jabba's palace has Consuela in charge of security, so getting inside means getting past her.
 11|5|R|TV|Star Trek|Quagmire has a private way of reading a stripper's mind to learn where Bobby Briggs lives, and he names it after the Vulcan mind meld.
 11|5|R|TV|Extreme Makeover: Home Edition|Bobby Briggs escapes a rooftop chase by hiding behind the bus from this renovation show just as the crowd is yelling for it to move.
 11|5|R|Brands & games|Pac-Man|When Peter talks about Briggs being shot in the legs, he adds the arcade game's sound for running into a ghost.
@@ -13778,6 +13783,7 @@ const NOTES_RAW = String.raw`
 14|3|L|Callbacks across seasons|Buffalo Bill helped create Chris|The show owes this movie villain a favor. Seth Green based Chris's voice on an impression of Buffalo Bill, a joke made plain in "Stew-Roids."
 14|3|L|Behind the scenes|Who plays the robots|Impressionist Josh Robert Thompson is credited as Stewie's robots, and Fred Tatasciore plays Buffalo Bill.
 14|3|L|Callbacks across seasons|Stewie's next homemade friend|Stewie tries again in "Bri, Robot," and this time he builds a robot version of Brian. Even the title is a second pun on "I, Robot."
+14|3|L|Callbacks across seasons|Peter comes clean about The Simpsons|A drunk Peter admits that his show took a lot from "The Simpsons."
 14|9|L|Small facts|Officially an accident|Joe tells Cleveland that the police consider the shooting an accident. That does not satisfy him, and he takes his case to television.
 14|9|L|Small facts|Orders from above|Joe does not want to arrest Peter at the fire. His superiors tell him to, hoping to calm the crowd.
 14|9|L|Small facts|The Griffins are shunned|After Cleveland's television appeal, the whole Griffin family becomes unwelcome around town.
@@ -14032,6 +14038,7 @@ const NOTES_RAW = String.raw`
 8|2|L|Quahog history|A checkup reveals Lois's roots|Lois learns about her Jewish background by accident. Her cancer test is clear, but the doctor spots the news in her family records.
 8|2|L|Small facts|A ghost changes Peter's mind|Peter is thrilled about the family's new religion until his dead father, Francis, pays him a visit and turns him against it.
 8|2|L|Small facts|Quagmire discovers the internet|Quagmire finds out that there is adult material online and stops leaving his house.
+8|2|L|Callbacks across seasons|Quagmire is tired of Conway Twitty|Quagmire takes a swipe at the show's Conway Twitty clips, then remembers that he is not the neighbor who is leaving for a spinoff.
 9|4|L|Small facts|Dozens of missing eggs|Lois learns of the plan to prank Quagmire when she catches Peter emptying the refrigerator of eggs.
 9|4|L|Small facts|Lois collects with interest|Lois marches Stewie to a bully's home to get his candy back, then frightens the boy's mother into handing over money as well.
 9|4|L|Small facts|Quagmire wins the prank war|Quagmire's kamikaze trance is an act. After a night of being tormented by Peter and Joe, he scares them worse than they ever scared him.
@@ -15325,6 +15332,8 @@ const NOTES_RAW = String.raw`
 3|9|L|Behind the scenes|Death's dog is Jimmy Kimmel|Jimmy Kimmel has three small parts, including Death's dog. His old "The Man Show" partner, Adam Carolla, is the voice of Death.
 3|10|L|Behind the scenes|A seven-week break|This aired on Wednesday, September 19, 2001. The show then vanished until November 8, when it came back on Thursdays with "Emission Impossible."
 3|11|L|Behind the scenes|Bertram's first voice|Wallace Shawn plays Bertram here and again in "Sibling Rivalry." Carol Kane voices Lois's sister, Carol.
+3|11|R|Movies|Star Wars|Stewie's battle inside Peter plays like the Millennium Falcon taking on the Empire's ships.
+3|11|L|Small facts|Peter delivers the baby|Dr. Hartman jabs himself with needles by mistake and passes out, so Peter has to deliver Carol's baby on his own.
 3|13|L|Behind the scenes|Bob Barker's first visit|Bob Barker voices himself here, four years before the game show scene in "The Fat Guy Strangler."
 3|13|L|Behind the scenes|A trailer legend reads the promo|Don LaFontaine, famous for his movie trailer voice, plays the Fox announcer.
 3|14|L|Behind the scenes|The smallest crowd of season three|Only about 4.25 million people saw this first run. That is the lowest figure for any episode in the first six seasons.
@@ -15631,6 +15640,7 @@ const NOTES_RAW = String.raw`
 24|8|L|Hidden details|Hamlet lives|Lois gives up on the full play and skips to the end. In this version, Hamlet simply beats up his uncle and wins.
 24|9|R|People|Melissa Fumero|The "Brooklyn Nine-Nine" star voices Carmen Perez, the food vendor Brian tries to impress.
 24|9|R|People|Alanna Ubach|She and Alfred Molina voice Carmen's parents, who lead the bread fight after Brian offends the whole wedding.
+24|9|L|Callbacks across seasons|Cleveland's tub falls again|Brian's attack on the house brings back an old gag, and Cleveland and his bathtub take another tumble.
 24|15|R|People|Howie Mandel|Mayor Wild West still remembers a wisecrack this talent show judge made about his violin act.
 24|15|R|TV|America's Got Talent|Mayor Wild West brings up this competition as the place where his violin playing was made fun of.
 24|15|R|People|Bob Hope|The Civil War segment gives the 20th century comedian a stage show in the 1860s.
