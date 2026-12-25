@@ -72,7 +72,8 @@ export const makeGates = (ctx, { calm = () => false } = {}) => {
   const bitPos = new Float32Array(BITS * 3), bitVel = new Float32Array(BITS * 3), bitCol = new Float32Array(BITS * 3), bitGeo = new THREE.BufferGeometry();
   bitGeo.setAttribute('position', new THREE.BufferAttribute(bitPos, 3)); bitGeo.setAttribute('color', new THREE.BufferAttribute(bitCol, 3));
   { const c = new THREE.Color(), pal = ['#d2161e', '#ffd60a', '#ffffff', '#1d4ed8', '#15803d']; for (let k = 0; k < BITS; k++) { c.set(pal[k % pal.length]); bitCol[k * 3] = c.r; bitCol[k * 3 + 1] = c.g; bitCol[k * 3 + 2] = c.b; } }
-  const bits = new THREE.Points(bitGeo, new THREE.PointsMaterial({ size: .34, vertexColors: true, toneMapped: false })); bits.frustumCulled = false; bits.visible = false; scene.add(bits);
+  const bitMat = new THREE.PointsMaterial({ size: .34, vertexColors: true, toneMapped: false }); bitMat.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace('#include <fog_vertex>', 'gl_PointSize = min(gl_PointSize, scale * .05);\n#include <fog_vertex>'); }; // a piece right at the camera stays small, so it never hides the road
+  const bits = new THREE.Points(bitGeo, bitMat); bits.frustumCulled = false; bits.visible = false; scene.add(bits);
   let bitT = 0;
   const burst = (x, y, z) => { if (calm()) return; for (let k = 0; k < BITS; k++) { const a = Math.random() * Math.PI * 2, v = 2 + Math.random() * 7; bitPos[k * 3] = x + (Math.random() - .5) * 2; bitPos[k * 3 + 1] = y + Math.random() * 2; bitPos[k * 3 + 2] = z + (Math.random() - .5) * 2; bitVel[k * 3] = Math.cos(a) * v; bitVel[k * 3 + 1] = 4 + Math.random() * 9; bitVel[k * 3 + 2] = Math.sin(a) * v; } bitT = 2.2; bits.visible = true; bitGeo.attributes.position.needsUpdate = true; };
 
