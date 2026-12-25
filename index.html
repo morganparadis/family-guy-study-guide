@@ -138,11 +138,11 @@
 </footer>
 <!-- big files the front page can open without. fgLate() loads them: right away for a link to an inner page, and a moment later on the front page (see need() in app.js) -->
 <script type="text/plain" data-late src="data/facts.js?v=512d7c6743"></script>
-<script type="text/plain" data-late src="data/hard.js?v=272d44dc69"></script>
-<script type="text/plain" data-late src="data/quiz-episodes.js?v=edd1bcc202"></script>
-<script type="text/plain" data-late src="data/quiz-cutaways.js?v=826c84bae0"></script>
-<script type="text/plain" data-late src="data/quiz-people.js?v=ac67ef3300"></script>
-<script type="text/plain" data-late src="data/quiz-lore.js?v=1735a6f904"></script>
+<script type="text/plain" data-late src="data/hard.js?v=92157fea06"></script>
+<script type="text/plain" data-late src="data/quiz-episodes.js?v=2913f5ee20"></script>
+<script type="text/plain" data-late src="data/quiz-cutaways.js?v=b4db4bcfef"></script>
+<script type="text/plain" data-late src="data/quiz-people.js?v=36f9977a5c"></script>
+<script type="text/plain" data-late src="data/quiz-lore.js?v=3b7b87942d"></script>
 <script type="text/plain" data-late src="data/notes.js?v=c873a0d403"></script>
 <script>fgLate = () => Promise.all([...document.querySelectorAll('[data-late]')].map(t => t.got ||= new Promise((ok, no) => { const s = document.createElement('script'); s.src = t.src; s.async = false; s.onload = ok; s.onerror = () => { t.got = null; no(new Error('not loaded')); }; document.head.append(s); }))); if (document.getElementById('v-explore').hidden) fgLate().catch(() => {});</script>
 <script src="data/episodes.js?v=5e264b7b4a"></script>
