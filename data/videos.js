@@ -1212,7 +1212,6 @@ const VIDEOS = [
   ['njKEBM6qxlE', 'December birthdays, rise up.', '23x0b', 'Three wise men, continued'],
   ['QA5NHDgEtfs', '"You don\'t get to complain"', '24x0', 'Peter came under protest'],
   ['vgpqXE0Mbz8', 'Couldn\'t have said it better.', '25x0', 'The Devil quits'],
-  ['DewEK6AOAQU', 'Catch Up: Nobody Likes Meg', '5x8'],
   ['nfVEvgWd4ek', 'Catch Up: Cool Whip', '5x8', 'Cool Whip'],
   ['5MXv46sKJLw', 'Catch Up: Lois Plays Golf', '13x13', 'Laundry and golf'],
   ['kzALbr-EoyQ', 'Guest Starring Rob Huebel', '14x20'],
