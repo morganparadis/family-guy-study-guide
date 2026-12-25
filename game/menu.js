@@ -77,6 +77,7 @@ export const buildMenu = ctx => {
   const places = (first, lead, extra = '') => { // one big button, a grid of equal ones, then a smaller last row
     const main = extra + big('go', 'Daily run', ctx.collect?.daily ? 'Running now. Choose to stop it' : dailyLine(), '', ctx.collect?.daily ? 'quit-daily' : 'daily')
       + big('open', 'Missions', missions().length ? `${medals()} of ${missions().length} with a medal` : 'Not ready yet', '', 'missions')
+      + (ctx.extras ? big('go', 'Odd jobs', save.extras?.shift?.jobs ? `Best shift: ${save.extras.shift.jobs} jobs` : 'Riders, crates, and a clock', '', 'shift') + big('go', 'Poultry feud', save.extras?.feud?.won ? `Won ${save.extras.feud.won}, lost ${save.extras.feud.lost}` : 'A truck holds a grudge', '', 'feud') : '')
       + big('open', 'Tape shelf', `${ctx.collect?.total?.() ?? 0} of ${tapes().length || 30} clips unlocked`, '', 'shelf')
       + big('open', 'Garage', `Spend your coins. ${save.cars.length} of ${ctx.car?.cars?.length || 1} cars`, '', 'garage')
       + big('open', 'Map of Quahog', 'Every place, and directions to it', '', 'map')
@@ -94,7 +95,7 @@ ${places(true, 'Drive')}
 <p class="dx-turns">${matchMedia('(pointer: coarse)').matches ? 'Tight corner? Hold <b>DRIFT</b> while you turn.' : 'Tight corner? Hold <b>Space</b> to whip around it, or <b>Shift</b> to drift and keep your speed.'}</p>
 <p class="via">A fan-made study game, not connected to the show or its makers. The town, cars, and missions are original. The show appears only as official clips. Google Analytics counts visits.</p>` }),
     pause: () => ({ title: 'Paused', back: false,
-      html: places(false, 'Keep driving', play.busy && play.busy !== 'daily' && ctx.missions?.quit ? big('go', 'Quit the mission', 'You keep your coins', '', 'quit-mission') : '') }),
+      html: places(false, 'Keep driving', play.busy && play.busy !== 'daily' && ctx.missions?.quit ? big('go', ctx.extras?.active === 'shift' ? 'End the shift' : ctx.extras?.active ? 'Call off the feud' : 'Quit the mission', 'You keep your coins', '', 'quit-mission') : '') }),
     missions: () => { const list = missions(), groups = new Map(); for (const m of list) groups.has(m.chapter) ? groups.get(m.chapter).push(m) : groups.set(m.chapter, [m]);
       return { title: 'Missions', html: list.length ? `<p>Every mission is a run of questions answered with the car. Medals need right answers, not only speed.</p>` + [...groups].map(([name, ms]) => `<section class="dx-chapter">${name ? `<h2>${esc(name)}</h2>` : ''}<ul class="dx-rows">${ms.map(m => `<li><div><h3>${esc(m.title)}</h3><p>${esc(m.brief)}</p><p class="meta"><span class="medal m${m.medal}"><i aria-hidden="true"></i>${MEDAL[m.medal]}</span>${m.best ? ` &nbsp; Best time ${clock(m.best)}` : ''}${m.type ? ` &nbsp; ${esc(m.type)}${m.questions ? ', ' + m.questions + ' questions' : ''}` : ''}${m.locked && m.why ? ` &nbsp; ${esc(m.why)}` : ''}</p></div>
 <button class="btn ${m.locked ? '' : 'go'}" data-act="mission" data-v="${esc(m.id)}" data-k="m:${esc(m.id)}"${m.locked ? ' aria-disabled="true"' : ''}>${m.locked ? 'Locked' : m.medal ? 'Play again' : 'Start'}<span class="sr">: ${esc(m.title)}</span></button></li>`).join('')}</ul></section>`).join('')
@@ -131,6 +132,7 @@ ${ctx.music ? `<fieldset><legend>Music</legend><div class="row" role="radiogroup
 <fieldset><legend>Graphics</legend><p>Automatic lowers the detail when the game runs slowly. Low is the fastest.</p><div class="row" role="radiogroup" aria-label="Graphics">${pick('graphics', 'auto', 'Automatic', !o.graphics || o.graphics === 'auto')}${pick('graphics', 'low', 'Low', o.graphics === 'low')}${pick('graphics', 'high', 'High', o.graphics === 'high')}</div></fieldset>
 <fieldset><legend>Camera</legend><div class="row" role="radiogroup" aria-label="Camera">${pick('view', '0', 'Far', !o.view)}${pick('view', '1', 'Close', o.view === 1)}</div></fieldset>
 <fieldset><legend>Question arches in free roam</legend><p>How often an arch with a question pops up while you are just driving around.</p><div class="row" role="radiogroup" aria-label="Question arches in free roam">${pick('gates', 'often', 'Often', o.gates === 'often')}${pick('gates', 'normal', 'Now and then', !o.gates || o.gates === 'normal')}${pick('gates', 'rare', 'Rarely', o.gates === 'rare')}</div></fieldset>
+${ctx.extras ? `<fieldset><legend>Surprise poultry feuds</legend><p>A poultry truck may pick a fight while you are just driving around.</p><div class="row" role="radiogroup" aria-label="Surprise poultry feuds">${pick('feud', 'on', 'On', o.feud !== false)}${pick('feud', 'off', 'Off', o.feud === false)}</div></fieldset>` : ''}
 <fieldset><legend>Reduced motion</legend><p>Turns off camera shake, the speed zoom, speed lines, and the turning car in the garage.</p><div class="row" role="radiogroup" aria-label="Reduced motion">${pick('calm', 'auto', 'Follow my device', o.calm == null)}${pick('calm', 'on', 'On', o.calm === true)}${pick('calm', 'off', 'Off', o.calm === false)}</div></fieldset>
 <fieldset><legend>Controls</legend><div class="dx-scroll" tabindex="0" role="region" aria-label="Controls table"><table class="dx-keys"><thead><tr><th scope="col">To do this</th><th scope="col">Keyboard</th><th scope="col">Gamepad</th><th scope="col">Touch</th></tr></thead><tbody>${CONTROLS.map(r => `<tr><th scope="row">${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</tbody></table></div></fieldset></div>` }; },
     results: d => { const daily = d.kind === 'daily', miss = (d.missed || []).map(q => ({ q, n: 1 })).filter(x => x.q?.q);
@@ -206,15 +208,15 @@ ${done ? `<p class="note" role="status"><b>${d.picked === q.answer ? 'Right!' : 
   const acts = {
     back, open: v => open(v),
     go: v => { if (v === 'title') return open('title'); close();
-      if (v === 'daily') ctx.collect?.startDaily?.(); else if (v === 'quit-daily') ctx.collect?.quitDaily?.(); else if (v === 'quit-mission') ctx.missions?.quit?.(); },
-    mission: v => { close(); try { ctx.collect?.quitDaily?.(); ctx.missions?.start?.(v); } catch (e) { console.warn('mission did not start', e); } },
+      if (v === 'daily') ctx.collect?.startDaily?.(); else if (v === 'quit-daily') ctx.collect?.quitDaily?.(); else if (v === 'quit-mission') ctx.extras?.quit?.() || ctx.missions?.quit?.(); else if (v === 'shift' || v === 'feud') { ctx.collect?.quitDaily?.(); if (ctx.extras?.active !== v) ctx.extras?.quit?.(); ctx.extras?.[v === 'shift' ? 'startShift' : 'startFeud']?.(); } },
+    mission: v => { close(); try { ctx.collect?.quitDaily?.(); ctx.extras?.quit?.(); ctx.missions?.start?.(v); } catch (e) { console.warn('mission did not start', e); } },
     tape: (v, el) => { if (el.hasAttribute('data-swap')) { stack[stack.length - 1].data = { id: v }; draw(el.dataset.k); } else open('tape', { id: v }); },
     retry: async v => { const r = await aside(() => ctx.collect.retry(v)); if (r?.right && stack.length) open('tape', { id: v }); },
     video: (v, el) => { const vid = panel.querySelector('video'); vid.paused ? vid.play().catch(() => {}) : vid.pause(); },
     car: v => { stack[stack.length - 1].data = { id: v }; draw('car:' + v); },
     'car-use': v => { ctx.car.setCar(v); save.car = v; play.keep(); play.emit('car', { id: v }); draw('car:' + v); tell('Now driving the ' + (ctx.car.cars.find(c => c.id === v)?.name || 'car')); },
     'car-buy': v => { const rule = GARAGE[v] || { level: 3, right: 20, price: 700 }; if (save.cars.includes(v) || rightAt(rule.level) < rule.right || !play.spend(rule.price)) return; save.cars.push(v); play.keep(); acts['car-use'](v); },
-    opt: (v, el) => { const k = el.dataset.o; if (k === 'music' && v === 'on') save.options.sound = true; setOption(k, k === 'sound' ? v === 'on' : k === 'view' ? +v : k === 'calm' ? (v === 'auto' ? null : v === 'on') : k === 'music' ? v === 'on' : v); draw(el.dataset.k); },
+    opt: (v, el) => { const k = el.dataset.o; if (k === 'music' && v === 'on') save.options.sound = true; setOption(k, k === 'sound' ? v === 'on' : k === 'view' ? +v : k === 'calm' ? (v === 'auto' ? null : v === 'on') : k === 'music' || k === 'feud' ? v === 'on' : v); draw(el.dataset.k); },
     music: () => { setOption('music', !musicOn()); draw('music'); tell('Music ' + (musicOn() ? 'on' : 'off')); },
     share: () => { navigator.share({ text: stack[stack.length - 1].data.share }).catch(() => {}); },
     copy: () => { const t = stack[stack.length - 1].data.share, out = panel.querySelector('#dx-shared'), fail = () => { out.textContent = t; }; try { navigator.clipboard.writeText(t).then(() => { out.textContent = 'Copied. Paste it anywhere.'; }, fail); } catch { fail(); } },

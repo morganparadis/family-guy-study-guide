@@ -290,8 +290,8 @@ const REFERENCES_RAW = String.raw`
 14|20|Movies|scene|The Darjeeling Limited|A local asks why Wes Anderson came to India to make this film.
 15|1|Books & stage|title|The Boys in the Band|The season 15 opener shares its name with this 1968 play.
 15|3|Movies|title|American Gigolo|An extra pair of letters turns this Richard Gere film into a Quagmire joke.
-15|7|Books & stage|plot|The Great Gatsby|The first of three classics Peter works through while hiding from the police.
-15|7|Books & stage|plot|Huckleberry Finn|The second of three classics Peter works through while hiding from the police.
+15|7|Books & stage|plot|The Great Gatsby|The first of three classics Peter works through while he is locked in a stranger's library.
+15|7|Books & stage|plot|Huckleberry Finn|The second of three classics Peter works through while he is locked in a stranger's library.
 15|7|Books & stage|plot|Of Mice and Men|The third of three classics Peter works through, as he is being arrested.
 15|9|Books & stage|title|How the Grinch Stole Christmas|The episode's name puts Peter in the place of this Dr. Seuss character.
 15|10|Movies|title|Passenger 57|The episode's name puts a weight joke into this Wesley Snipes film.
