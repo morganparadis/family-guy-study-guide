@@ -36,7 +36,7 @@ export const patchMaterials = THREE => {
         else if (skK.w > .5) { float id = floor(vSk.w), on = smoothstep(.08 + id * .03, .24 + id * .03, night) * step(id, 10.5); // each window has its own hour, and some stay dark
           vec3 e = totalEmissiveRadiance; if (abs(id - 7.) < .5) e = dot(e, vec3(.33)) * vec3(.42, .7, 1.25) * (.86 + .1 * sin(skA.w * 5.1 + vSk.x) + .08 * sin(skA.w * 13.7)); // somebody is watching TV
           diffuseColor.rgb *= 1. - .6 * on; totalEmissiveRadiance = e * on * .95; }
-        if (skA.z > .003 && skK.x > 0.) { float a = skA.z, small = sin(vSk.x * 3.1 + sin(vSk.z * 2.3) * 1.7) * sin(vSk.z * 3.7 + sin(vSk.x * 1.9) * 1.5);
+        if (skA.z > .003 && skK.x > 0. && up > .28) { float a = skA.z, small = sin(vSk.x * 3.1 + bump * 2.2) * sin(vSk.z * 3.7 - bump * 1.9); // walls and steep sides never hold any, so they skip all of this
           if (skK.x < .4) diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.84, .9, 1.), smoothstep(0., .6, a) * smoothstep(.4, .9, up) * skK.x * (.62 + .1 * small)); // a thin, even dusting on streets and cars
           else { // a drift with a clean edge, a little darker where it thins out. Roofs keep theirs longer than the ground, and steep sides stay bare
             float roof = step(1.05, skK.x), m = 1.2 - .72 * mix(a, min(1., a * 2.), roof), v = up + (bump * .1 + small * .05) * mix(1., .35, roof);
