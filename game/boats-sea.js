@@ -24,8 +24,8 @@ export const makeSea = (ctx, water, { calm }) => {
   for (const [u, v, hx, hz] of [[20, -33, 2.4, 7.4], [-15, -33, 1.4, 5], [6, -28, 1.4, 5], [-31, -28, 1.3, 3.4], [-31, -42, 1.3, 3.4], [1.5, -47, 1.3, 3.4], [-45.5, -37, 1.4, 5], [26, -83, 3.6, 1.3], [-17, -22, .9, 2], [30, -24, 2, .9]]) boxes.push(box(u, v, hx, hz, 2.2));
   { const [x, z] = local(-26, -77); rounds.push({ x, z, r: 1 }); water.ring(x, z, 1.1); }
   for (const [ix, iz, a, b, t] of [ISLES.light, ISLES.north]) for (let i = 0; i < 16; i++) { const q = i / 16 * TAU, u = Math.cos(q) * a * .92, v = Math.sin(q) * b * .92; water.ring(ix + u * Math.cos(t) + v * Math.sin(t), iz - u * Math.sin(t) + v * Math.cos(t), 2 + (i % 3) * .6); }
-  // docks: where the car stops, and where the boat ties up
-  const docks = [[41.7, -73.5, -85.5], [-7, -55.5, -67], [-39, -45.5, -57]].map(([u, v, w]) => { const [x, z] = local(u, v), [bx, bz] = local(u, w); return { x, z, bx, bz, out, home: harbor.rot }; });
+  // docks: where the car stops, where the boat comes and goes, and where it waits: to one side, clear of a car that goes off the end
+  const docks = [[41.7, -73.5, -85.5], [-7, -55.5, -67], [-39, -45.5, -57]].map(([u, v, w]) => { const [x, z] = local(u, v), [bx, bz] = local(u, w), [mx, mz] = local(u + (u < -20 ? -8.5 : 8.5), w + 5); return { x, z, bx, bz, mx, mz, out, home: harbor.rot }; });
 
   // ---- things that never move ----
   group.add(models.islands());
