@@ -1,7 +1,7 @@
 // Who knows whom, reworded from the Family Guy Wiki and Wikipedia (CC BY-SA).
 // slug|slug|kind (family, love, friends, work, enemies, knows)|how they know each other|episode, or blank
 const TIES_RAW = String.raw`
-peter|lois|love|They met while Peter was a towel boy working for Lois's aunt Marguerite. Carter offered him a million dollars not to marry her.|2x14
+peter|lois|love|They met while Peter was a towel boy working for Lois's aunt Marguerite. Carter offered him a million dollars not to marry her.|3x6
 peter|chris|family|Father and son.|1x1
 peter|meg|family|Father and daughter. He picks on her the way his own sister once picked on him.|14x6
 peter|stewie|family|Father and son, although one old film hints that somebody else could be the father.|9x9
@@ -9,7 +9,7 @@ peter|brian|friends|Brian was a stray washing windshields when Peter took him in
 peter|quagmire|friends|They met in the Navy, though a later trip to the 1980s shows them already acquainted.|3x6
 peter|cleveland|friends|They met in the 1970s, when Cleveland gave Peter a ride in his van after a breakup.|3x6
 peter|joe|friends|Joe was a new neighbor when Peter recruited him for the company softball team.|1x5
-peter|carter|enemies|Carter offered Peter a million dollars not to marry Lois and still cannot stand his son-in-law.|2x14
+peter|carter|enemies|Carter offered Peter a million dollars not to marry Lois and still cannot stand his son-in-law.|3x6
 peter|barbara|family|His mother-in-law, who puts up with him far better than Carter does.|3x22
 peter|francis|family|Francis raised Peter, who learned only as an adult that they were not related by blood.|5x10
 peter|thelma|family|Mother and son. She gave birth to him in Mexico and never filed the paperwork.|6x6
@@ -819,6 +819,149 @@ francis|meg|family|He raised her father, and he died at her birthday party.|5x10
 carol-west|patrick-pewterschmidt|family|They are brother and sister, and Lois is the third.|4x17
 carol-west|stewie|family|She is his aunt, and she keeps getting married.|9x15
 marguerite-pewterschmidt|stewie|family|She was his mother's great-aunt, and she left the family a mansion.|2x1
+stu-griffin|stewie|family|They are the same person, about 30 years apart.|4x30
+stu-griffin|lois|family|She is still his mother in the future.|4x30
+francois|bonnie|love|He courted her in Paris, but a call to Joe brought her home.|9x17
+francois|joe|enemies|He tried to win Joe's wife while Joe was home in Quahog.|9x17
+francois|lois|knows|She walked in and found him with Bonnie.|9x17
+daggermouth|peter|enemies|Peter hunted it for the reward and found out that it was a robot.|3x10
+daggermouth|salty|work|Salty built it to sell merchandise.|3x10
+daggermouth|seamus|knows|Seamus warned Peter about it.|3x10
+salty|peter|knows|He paid Peter $50,000 to keep quiet about the robot fish.|3x10
+hennessey|peter|enemies|He tormented Peter and gave him bad directions on purpose.|3x10
+black-knight|peter|enemies|Peter's childhood hero became his rival, and Peter beat him in a joust.|3x9
+black-knight|mort|enemies|Mort ran from their joust and then had his car towed.|3x9
+dallas-portland|tom-tucker|enemies|He took Tom's job at the news desk.|14x18
+shelby-jeweler|brian|love|He pretended to be rich to date her, and the lie bothered her most.|14x18
+shelby-jeweler|chris|knows|He swallowed the $10,000 ring that Brian bought at her store.|14x18
+gloria-ironbachs|peter|enemies|She sent him off to learn how to treat women.|2x8
+gloria-ironbachs|lois|enemies|They fought at a charity dinner after she insulted Lois's family.|2x8
+gloria-ironbachs|sarah-bennett|work|She was Sarah's lawyer in the case over Peter's joke.|2x8
+sarah-bennett|peter|enemies|She sued because of a joke he told at work.|2x8
+sarah-bennett|jonathan-weed|work|They both worked with Peter at the toy factory.|2x8
+boothbishop|peter|enemies|Pirate Peter attacked his car and stole his cargo.|6x12
+anna-vet-intern|chris|love|They dated until he followed Peter's advice and treated her badly.|6x12
+anna-vet-intern|peter|knows|His advice to Chris is what ended the romance.|6x12
+adrien-beaky|peter|friends|Peter stole him and became a pirate to match.|6x12
+jamie-handyman|lois|love|She had a crush on him and fought Meg for his attention.|20x18
+jamie-handyman|meg|knows|Meg went as far as stilts to impress him.|20x18
+jamie-handyman|stewie|knows|Stewie hid in the luggage of his twin brother.|20x18
+chase-stuntman|brian|enemies|He used Brian as Rover IV in stunts that had killed three earlier dogs.|21x18
+chase-stuntman|stewie|enemies|Stewie tried to trick him out of reward money.|21x18
+dennis-boyfriend|bruce|love|They met in Bermuda, and Bruce married him after Jeffrey's death.|25x0b
+dennis-boyfriend|jeffrey|knows|He met Jeffrey on the trip where Jeffrey was killed by sharks.|23x13
+bj-bruce-jeffrey|bruce|family|Bruce is his father.|25x0b
+bj-bruce-jeffrey|liza-baby|family|She is his sister.|25x0b
+bj-bruce-jeffrey|jeffrey|family|He is named in honor of Bruce's late husband.|25x0b
+the-devil|stewie|enemies|Stewie complained so much that he quit running Hell.|25x0
+the-devil|brian|enemies|He handed Hell over to Brian and Stewie when he quit.|25x0
+steve-bellows|joe|enemies|Joe jailed him, and he wanted revenge when Joe landed in the same prison.|3x4
+steve-bellows|peter|enemies|He planned to kill Peter along with the rest of Joe's friends.|3x4
+eliza-pinchley|nigel-pinchley|family|He is her father.|3x4
+eliza-pinchley|stewie|friends|Stewie taught her proper speech to win a bet.|3x4
+eliza-pinchley|brian|knows|Brian bet against Stewie's speech lessons for her.|3x4
+amanda-rebecca|peter|knows|Peter could not stop watching her counseling tapes.|2x13
+amanda-rebecca|lois|enemies|Lois had to put herself on tape to win Peter back from her.|2x13
+luke-inmate|meg|love|They fell for each other by letter, and she went to jail for hiding him.|8x11
+luke-inmate|joe|enemies|Joe came after him when Peter gave him the tip.|8x11
+luke-inmate|peter|enemies|Peter turned him in.|8x11
+martha-hotline|brian|enemies|She turned him down, and he let his landlord frame her.|16x7
+martha-hotline|lou-spinazola|enemies|He hid drugs in her desk to help Brian.|16x7
+toby-kidney|meg|knows|He stole her kidney, and she made him finish the date anyway.|11x12
+mr-cow|peter|friends|Peter broke him out of the burger plant to be his star witness.|6x8
+mother-maggie|peter|friends|Peter adored her show and was heartbroken when it was canceled.|10x18
+mother-maggie|stewie|work|Stewie joined her cast while he was disguised as a girl.|8x13
+mother-maggie|julie-jolly-farm|work|Julie was one of the young actors on her show.|8x13
+randall-jolly-farm|julie-jolly-farm|love|He was her boyfriend, and he treated her badly.|8x13
+randall-jolly-farm|stewie|enemies|He made Stewie's time on the show miserable.|8x13
+prince-faisal|meg|love|He asked her to marry him, and she said yes.|10x20
+prince-faisal|stewie|enemies|Stewie shot him while trying to rescue Meg.|10x20
+mr-stone|peter|work|He hired Peter to warn people about smoking.|12x15
+mrs-wilson|peter|work|She was his third grade teacher twice, as a boy and as a grown man.|7x6
+omar-speller|peter|enemies|Peter beat him in the third grade spelling bee.|7x6
+omar-speller|mrs-wilson|work|He was in her class.|7x6
+flappy|meg|work|He gave her a job and believed her sad story.|2x5
+flappy|stewie|knows|He thought that Stewie was Meg's baby.|2x5
+leonard-cornfeathers|peter|enemies|He sent Peter on a made-up vision quest to test his story.|1x6
+leonard-cornfeathers|lois|knows|She lost the family car at his casino.|1x6
+snuffles|brian|knows|Brian mistook a photo of Snuffles for one of himself.|19x2
+snuffles|peter|family|Snuffles was one of the family dogs.|19x2
+rufus-griffin|peter|family|They are cousins.|2x9
+ulysses-griffin|peter|family|He is one of Peter's ancestors, and Peter tells his story.|2x18
+griffin-ancestors|peter|family|They are the relatives Peter brings up whenever he needs a good example.|2x8
+griffin-ancestors|ulysses-griffin|family|He is one more Griffin from the history books.|2x18
+james-the-cat|quagmire|friends|He was Quagmire's cat.|7x12
+james-the-cat|peter|enemies|Peter killed him by accident during a prank and then went after the reward.|7x12
+loka|chris|love|They were married by local custom because he danced with her.|4x13
+carrie-dog-lover|quagmire|love|They were engaged until he admitted that he hates dogs.|20x3
+carrie-dog-lover|brian|knows|Brian posed as Quagmire's pet and gave her the ring.|20x3
+dr-snelling|peter|work|He had Peter write a letter to Francis.|24x5
+dr-snelling|lois|work|He was her therapist, and he sent her some very unprofessional texts.|24x5
+commander-bensinger|meg|work|He picked her for a trip to Mars.|23x15
+commander-bensinger|seamus|knows|Seamus lost the Mars seat because of his wooden limbs.|23x15
+widow-lloyd|preston-lloyd|family|She is his mother.|23x0b
+widow-lloyd|peter|enemies|Peter broke in to steal back a brooch that had ended up with her.|23x0b
+widow-lloyd|lois|knows|She wound up with Lois's childhood brooch.|23x0b
+peter-hologram|peter|enemies|It took over his family and shut him in the basement.|21x6
+peter-hologram|lois|knows|It tried to take Peter's place as her husband.|21x6
+terminator-peter|stewie|enemies|Stewie designed it, and it came back to kill him.|19x13
+terminator-peter|brian|knows|An older Brian sent it, so it would not hurt him.|19x13
+terminator-peter|peter|friends|It wears his clothes and sings karaoke with him.|19x13
+terminator-peter|giant-chicken|enemies|It shot him and rode away on his motorcycle.|19x13
+baby-squirrel|chris|family|Chris raised it with Stewie.|19x3
+baby-squirrel|stewie|family|He and Chris were its parents for a little while.|19x3
+baby-squirrel|brian|enemies|Brian killed it.|19x3
+baby-squirrel|peter|enemies|Peter took a chainsaw to its home.|19x3
+zac-sawyer|stewie|family|He is Stewie in disguise.|6x8
+zac-sawyer|connie-damico|knows|She was fooled by the disguise.|6x8
+zac-sawyer|brian|friends|He delivered an apology for Brian, who was banned from the studio.|12x11
+lando-griffin|peter|family|He is Peter in disguise.|2x14
+lando-griffin|meg|friends|He dumped her for Connie and then made it up to her at the dance.|2x14
+lando-griffin|connie-damico|knows|He took her to the dance and embarrassed her there.|2x14
+no-trash-cougar|peter|family|He is Peter in a cougar suit.|4x3
+phil-and-candy-straight|bruce|family|He is their son.|19x6
+phil-and-candy-straight|meg|knows|She almost became their daughter-in-law.|19x6
+phil-and-candy-straight|lois|friends|Dinner with them changed her mind about the wedding.|19x6
+phil-and-candy-straight|jeffrey|family|He married their son at a wedding planned for somebody else.|19x6
+lonely-exterminator|peter|knows|He dreamed of a night out with Peter.|17x4
+lonely-exterminator|lois|knows|She and Peter were stuck with him because he would not leave.|17x4
+vernon-water-bear|stewie|friends|He took Stewie in, and Stewie drowned his village by mistake.|17x4
+vernon-water-bear|brian|friends|He helped Brian while Brian was too small to see.|17x4
+allen-stepfather|wild-west|family|He is Wild West's stepfather and carries his juice box.|21x12
+allen-stepfather|old-west|knows|He offered margaritas, and Old West said no.|21x12
+pope|peter|knows|Peter kidnapped him to win over Francis, and he took Peter's side.|2x2
+pope|francis|work|He gave Francis a job on his security team.|2x2
+santa-claus|stewie|enemies|Stewie went north to settle a score and ended up doing his job.|9x7
+santa-claus|brian|work|Brian helped to deliver his presents for one night.|9x7
+santa-claus|peter|enemies|He came to stop Peter's drunken run as a mall Santa.|15x9
+santa-claus|meg|friends|She searched the malls for him after meeting him once.|18x9
+cult-leader|meg|enemies|She nearly fell victim to his cult.|1x3
+cult-leader|stewie|enemies|Stewie mistook him for the Man in White and defeated him.|1x3
+cult-leader|jennifer-cult|work|She mixed the punch for his group.|1x3
+jennifer-cult|meg|friends|She is the friend who came with a deadly cult.|1x3
+human-brian|brian|knows|They are the same character from two different universes.|8x1
+human-brian|stewie|knows|Stewie met him on a tour of parallel worlds.|8x1
+happy-asking-panda|stewie|enemies|It was his new toy, and it was spying on the house.|20x10
+happy-asking-panda|peter|knows|Peter's tiny savings helped to put it out of business.|20x10
+shauna|brian|love|They dated while he campaigned to rename her school.|4x11
+shauna|peter|enemies|Peter fought the renaming that Brian had taken on for her.|4x11
+rabbi-goldberg|peter|knows|They crossed paths when Peter tried to make Chris Jewish.|3x22
+rabbi-goldberg|max-weinstein|knows|They both appear in the same two episodes about faith.|8x2
+seamus-son-woody|seamus|family|Seamus is his father, right down to the wooden limbs.|18x9
+sheila|stewie|knows|Stewie told her story to make a point about Meg.|11x7
+muddy-drawers|peter|knows|Jerome told Peter his story to set him straight about rock history.|20x2
+sujin|joe|knows|Joe came to Korea with the guys to see how her soap opera ended.|14x10
+sujin|cleveland|knows|Cleveland helped to sing the pop song that got Quagmire to leave her.|14x10
+dottie-airbnb|brian|knows|Brian and the kids played cornhole in the yard of her rental.|21x17
+lady-redbush|peter|knows|A psychic told Peter her story as part of his own past life.|7x16
+king-stewart|peter|knows|He is in the story a psychic told Peter about a past life.|7x16
+dr-kaplan|peter|knows|Peter helped to send Brian to him, and a water fight with Lois solved the case.|2x4
+charles-yamamoto|peter|knows|Peter was at the fat camp too, because he weighed even more than Chris.|10x16
+heddy-toothbrace|peter|knows|Peter plays Mac, the detective she hires.|20x9
+emma-vet-nurse|jesus|knows|Brian went back in time to change her religion by talking Jesus into comedy.|22x15
+amanda-barrington|carter|knows|Carter tried so hard to please her family that their club threw him out.|11x22
+ellie|peter|knows|Peter and the family saw Brian enter a dog show just to win her.|16x10
+anthony-boyfriend|peter|knows|Peter was so amazed that Meg had a boyfriend that he helped to show him off.|8x13
 `;
 // Episodes each character appears in, mostly from the wiki's cast lists. * means nearly every episode.
 // Plain mentions and scenes only on the DVD are left out, and the lists have gaps.
@@ -829,10 +972,10 @@ chris|*
 meg|*
 stewie|*
 brian|*
-quagmire|1x1,1x2,1x4,2x3,2x4,2x5,2x6,2x7,2x8,2x10,2x12,2x18,2x20,2x21,3x1,3x4,3x5,3x6,3x7,3x10,3x11,3x12,3x13,3x15,3x16,3x17,3x18,3x19,3x21,3x22,4x3,4x4,4x5,4x6,4x7,4x9,4x10,4x11,4x12,4x13,4x14,4x15,4x16,4x17,4x18,4x19,4x20,4x21,4x22,4x23,4x24,4x26,4x28,4x29,5x1,5x2,5x3,5x5,5x6,5x7,5x8,5x9,5x10,5x11,5x12,5x14,5x15,5x16,5x17,5x18,6x1,6x2,6x3,6x4,6x5,6x6,6x7,6x9,6x10,6x11,6x12,7x1,7x3,7x4,7x5,7x6,7x7,7x8,7x9,7x12,7x13,7x14,7x15,7x16,8x1,8x2,8x3,8x5,8x6,8x7,8x8,8x9,8x10,8x12,8x13,8x14,8x15,8x16,8x18,8x19,8x20,8x0,9x1,9x3,9x4,9x5,9x7,9x8,9x9,9x11,9x12,9x14,9x15,9x17,10x1,10x3,10x5,10x6,10x7,10x8,10x9,10x10,10x11,10x12,10x13,10x14,10x15,10x17,10x19,10x21,10x23,11x1,11x2,11x3,11x4,11x5,11x6,11x7,11x10,11x11,11x12,11x14,11x15,11x16,11x17,11x18,11x19,11x20,11x21,12x1,12x2,12x3,12x4,12x6,12x7,12x9,12x10,12x11,12x12,12x13,12x14,12x15,12x16,12x17,12x18,12x20,12x21,13x1,13x2,13x3,13x4,13x5,13x6,13x9,13x10,13x11,13x12,13x13,13x14,13x15,13x16,13x17,13x18,14x1,14x2,14x3,14x4,14x5,14x6,14x7,14x8,14x9,14x10,14x11,14x13,14x14,14x15,14x16,14x18,14x19,15x1,15x2,15x3,15x4,15x5,15x6,15x7,15x8,15x9,15x10,15x11,15x12,15x13,15x14,15x16,15x17,15x19,15x20,16x1,16x2,16x4,16x5,16x6,16x7,16x8,16x10,16x11,16x13,16x14,16x15,16x17,16x18,16x19,16x20,17x1,17x2,17x3,17x5,17x8,17x9,17x10,17x12,17x13,17x14,17x15,17x16,17x17,17x18,17x20,18x1,18x2,18x3,18x4,18x5,18x6,18x7,18x8,18x11,18x12,18x13,18x14,18x15,18x17,18x19,19x1,19x3,19x5,19x6,19x7,19x8,19x9,19x10,19x11,19x12,19x13,19x14,19x15,19x18,19x19,19x20,20x2,20x3,20x5,20x8,20x9,20x10,20x12,20x13,20x14,20x15,20x16,20x17,20x18,20x19,20x20,21x1,21x3,21x4,21x5,21x6,21x7,21x10,21x11,21x12,21x13,21x14,21x15,21x16,21x17,21x18,21x19,22x1,22x2,22x3,22x4,22x5,22x8,22x9,22x10,22x11,22x12,22x13,22x14,22x15,23x0,23x0b,23x1,23x2,23x3,23x5,23x6,23x7,23x8,23x9,23x10,23x12,23x13,23x14,23x15,23x16,23x17,24x0,24x0b,24x1,24x2,24x3,24x4,24x5,24x6,24x8,24x9,24x10,24x11,24x12,24x14,24x15
-cleveland|1x1,1x4,2x3,2x4,2x5,2x6,2x7,2x8,2x10,2x12,2x16,2x17,2x18,2x20,2x21,3x1,3x4,3x6,3x7,3x11,3x13,3x15,3x16,3x17,3x19,3x22,4x3,4x4,4x5,4x6,4x7,4x10,4x12,4x13,4x14,4x15,4x16,4x17,4x18,4x20,4x21,4x22,4x23,4x24,4x26,4x28,5x1,5x2,5x3,5x5,5x6,5x7,5x8,5x9,5x10,5x11,5x12,5x14,5x17,5x18,6x1,6x3,6x4,6x5,6x6,6x7,6x9,6x10,6x11,6x12,7x1,7x2,7x3,7x4,7x5,7x6,7x7,7x8,7x9,7x12,7x13,7x15,7x16,8x1,8x3,8x13,8x17,8x19,8x20,9x7,9x16,10x5,10x8,11x4,11x12,12x6,12x10,12x13,12x16,12x18,12x20,13x1,13x2,13x3,13x4,13x5,13x6,13x10,13x11,13x12,13x13,13x14,13x15,13x16,13x17,13x18,14x1,14x2,14x3,14x4,14x5,14x6,14x7,14x8,14x9,14x11,14x13,14x14,14x15,14x16,14x17,14x18,14x19,15x2,15x3,15x4,15x5,15x6,15x7,15x9,15x10,15x11,15x12,15x13,15x14,15x16,15x17,15x20,16x1,16x2,16x3,16x4,16x5,16x6,16x7,16x9,16x10,16x11,16x13,16x14,16x15,16x17,16x18,16x19,16x20,17x2,17x4,17x5,17x7,17x8,17x9,17x10,17x12,17x13,17x14,17x15,17x16,17x17,17x18,17x19,17x20,18x1,18x2,18x3,18x4,18x5,18x6,18x7,18x8,18x10,18x11,18x12,18x13,18x14,18x15,18x17,18x19,19x1,19x3,19x5,19x6,19x7,19x8,19x11,19x12,19x13,19x14,19x17,19x18,19x19,19x20,20x1,20x2,20x3,20x5,20x8,20x9,20x10,20x13,20x14,20x15,20x16,20x17,20x18,20x19,20x20,21x1,21x2,21x3,21x5,21x6,21x9,21x10,21x11,21x12,21x13,21x14,21x15,21x16,21x18,22x1,22x2,22x3,22x4,22x5,22x8,22x9,22x10,22x12,22x13,22x14,22x15,23x0,23x0b,23x1,23x2,23x3,23x4,23x5,23x6,23x7,23x8,23x9,23x10,23x12,23x13,23x14,23x16,23x17,24x0,24x0b,24x1,24x2,24x3,24x4,24x5,24x8,24x9,24x10,24x11,24x12,24x14,24x15
-joe|1x5,2x3,2x5,2x7,2x8,2x12,2x18,2x20,2x21,3x1,3x4,3x5,3x7,3x11,3x13,3x15,3x16,3x17,3x19,4x3,4x4,4x6,4x7,4x9,4x10,4x12,4x13,4x15,4x16,4x17,4x18,4x19,4x20,4x21,4x22,4x24,4x26,4x28,5x1,5x3,5x5,5x7,5x8,5x9,5x10,5x11,5x12,5x14,5x17,5x18,6x1,6x3,6x4,6x5,6x6,6x7,6x9,6x11,6x12,7x1,7x3,7x4,7x5,7x7,7x8,7x9,7x12,7x13,7x15,7x16,8x1,8x2,8x3,8x4,8x6,8x7,8x8,8x9,8x10,8x11,8x12,8x13,8x14,8x15,8x16,8x18,8x19,8x20,8x0,9x1,9x3,9x4,9x5,9x7,9x8,9x9,9x12,9x14,9x17,10x1,10x3,10x5,10x6,10x7,10x8,10x9,10x11,10x12,10x14,10x15,10x16,10x17,10x21,10x23,11x2,11x3,11x4,11x5,11x6,11x7,11x10,11x11,11x12,11x14,11x15,11x16,11x17,11x18,11x19,11x21,12x1,12x2,12x3,12x4,12x5,12x6,12x9,12x10,12x11,12x12,12x13,12x14,12x15,12x16,12x17,12x18,12x19,12x20,12x21,13x1,13x2,13x3,13x4,13x5,13x6,13x9,13x10,13x11,13x12,13x13,13x14,13x15,13x16,13x17,13x18,14x1,14x2,14x3,14x4,14x5,14x6,14x7,14x8,14x9,14x11,14x12,14x13,14x14,14x15,14x16,14x18,14x19,14x20,15x2,15x3,15x4,15x5,15x6,15x7,15x8,15x9,15x10,15x11,15x12,15x13,15x14,15x15,15x16,15x17,15x20,16x1,16x2,16x3,16x4,16x5,16x6,16x7,16x8,16x10,16x11,16x14,16x15,16x17,16x18,16x19,16x20,17x5,17x8,17x9,17x10,17x12,17x13,17x14,17x15,17x16,17x17,17x18,17x19,17x20,18x1,18x2,18x3,18x4,18x5,18x6,18x7,18x8,18x10,18x11,18x12,18x14,18x15,18x17,18x18,18x19,19x1,19x3,19x4,19x5,19x6,19x7,19x8,19x11,19x12,19x13,19x14,19x15,19x16,19x18,19x19,19x20,20x2,20x3,20x4,20x5,20x6,20x8,20x9,20x10,20x11,20x12,20x13,20x14,20x15,20x16,20x17,20x18,20x19,20x20,21x1,21x3,21x5,21x6,21x9,21x10,21x11,21x12,21x13,21x14,21x15,21x16,21x17,21x18,21x19,22x1,22x2,22x3,22x4,22x5,22x8,22x9,22x10,22x11,22x12,22x13,22x14,22x15,23x0,23x0b,23x1,23x2,23x3,23x5,23x6,23x7,23x8,23x9,23x10,23x12,23x13,23x14,23x16,23x17,23x18,24x0,24x0b,24x1,24x2,24x3,24x4,24x5,24x6,24x8,24x9,24x10,24x11,24x12,24x13,24x14,24x15
-bonnie|1x5,2x3,2x5,2x8,2x12,2x16,2x18,2x20,3x1,3x4,3x5,3x7,3x15,3x16,4x3,4x5,4x6,4x7,4x9,4x12,4x18,4x19,4x21,4x26,4x29,5x7,5x10,5x17,6x3,6x4,6x12,7x3,7x7,7x9,7x10,7x13,8x6,8x8,8x13,8x15,8x18,8x19,9x1,9x5,9x7,9x9,9x12,9x14,9x17,10x3,10x6,10x7,10x8,10x9,10x11,10x13,10x15,10x17,10x21,10x23,11x2,11x3,11x4,11x5,11x6,11x10,11x12,11x14,11x15,11x18,11x19,11x21,12x6,12x12,12x13,12x16,12x17,12x19,12x20,12x21,13x1,13x2,13x4,13x5,13x10,13x12,13x14,13x16,13x17,13x18,14x1,14x2,14x6,14x7,14x8,14x11,14x16,14x17,14x18,15x4,15x5,15x7,15x9,15x10,15x14,15x15,15x18,15x20,16x1,16x3,16x4,16x10,16x14,16x18,16x19,16x20,17x1,17x5,17x8,17x9,17x13,17x14,17x15,17x18,17x19,18x1,18x2,18x6,18x7,18x8,18x9,18x14,18x15,18x16,18x17,18x18,19x1,19x3,19x5,19x6,19x7,19x11,19x14,20x3,20x5,20x6,20x10,20x11,20x14,20x15,20x16,20x17,20x19,21x3,21x4,21x5,21x6,21x7,21x9,21x10,21x13,21x16,21x17,21x19,22x2,22x8,22x9,22x10,22x14,23x0,23x1,23x2,23x4,23x7,23x12,23x13,23x14,23x15,23x17,24x0,24x0b,24x1,24x2,24x5,24x8,24x13,24x14,24x15
+quagmire|1x1,1x2,1x4,2x3,2x4,2x5,2x6,2x7,2x8,2x10,2x12,2x18,2x20,2x21,3x1,3x4,3x5,3x6,3x7,3x10,3x11,3x12,3x13,3x15,3x16,3x17,3x18,3x19,3x21,3x22,4x3,4x4,4x5,4x6,4x7,4x9,4x10,4x11,4x12,4x13,4x14,4x15,4x16,4x17,4x18,4x19,4x20,4x21,4x22,4x23,4x24,4x26,4x28,4x29,5x1,5x2,5x3,5x5,5x6,5x7,5x8,5x9,5x10,5x11,5x12,5x14,5x15,5x16,5x17,5x18,6x1,6x2,6x3,6x4,6x5,6x6,6x7,6x9,6x10,6x11,6x12,7x1,7x3,7x4,7x5,7x6,7x7,7x8,7x9,7x12,7x13,7x14,7x15,7x16,8x1,8x2,8x3,8x5,8x6,8x7,8x8,8x9,8x10,8x12,8x13,8x14,8x15,8x16,8x18,8x19,8x20,8x0,9x1,9x3,9x4,9x5,9x7,9x8,9x9,9x11,9x12,9x14,9x15,9x17,10x1,10x3,10x5,10x6,10x7,10x8,10x9,10x10,10x11,10x12,10x13,10x14,10x15,10x17,10x19,10x21,10x23,11x1,11x2,11x3,11x4,11x5,11x6,11x7,11x10,11x11,11x12,11x14,11x15,11x16,11x17,11x18,11x19,11x20,11x21,12x1,12x2,12x3,12x4,12x6,12x7,12x9,12x10,12x11,12x12,12x13,12x14,12x15,12x16,12x17,12x18,12x20,12x21,13x1,13x2,13x3,13x4,13x5,13x6,13x9,13x10,13x11,13x12,13x13,13x14,13x15,13x16,13x17,13x18,14x1,14x2,14x3,14x4,14x5,14x6,14x7,14x8,14x9,14x10,14x11,14x13,14x14,14x15,14x16,14x18,14x19,15x1,15x2,15x3,15x4,15x5,15x6,15x7,15x8,15x9,15x10,15x11,15x12,15x13,15x14,15x16,15x17,15x19,15x20,16x1,16x2,16x4,16x5,16x6,16x7,16x8,16x10,16x11,16x13,16x14,16x15,16x17,16x18,16x19,16x20,17x1,17x2,17x3,17x5,17x8,17x9,17x10,17x12,17x13,17x14,17x15,17x16,17x17,17x18,17x20,18x1,18x2,18x3,18x4,18x5,18x6,18x7,18x8,18x11,18x12,18x13,18x14,18x15,18x17,18x19,19x1,19x3,19x5,19x6,19x7,19x8,19x9,19x10,19x11,19x12,19x13,19x14,19x15,19x18,19x19,19x20,20x2,20x3,20x5,20x8,20x9,20x10,20x12,20x13,20x14,20x15,20x16,20x17,20x18,20x19,20x20,21x1,21x3,21x4,21x5,21x6,21x7,21x10,21x11,21x12,21x13,21x14,21x15,21x16,21x17,21x18,21x19,22x1,22x2,22x3,22x4,22x5,22x8,22x9,22x10,22x11,22x12,22x13,22x14,22x15,23x0,23x0b,23x1,23x2,23x3,23x5,23x6,23x7,23x8,23x9,23x10,23x12,23x13,23x14,23x15,23x16,23x17,24x0,24x0b,24x1,24x2,24x3,24x4,24x5,24x6,24x8,24x9,24x10,24x11,24x12,24x14,24x15,25x0b
+cleveland|1x1,1x4,2x3,2x4,2x5,2x6,2x7,2x8,2x10,2x12,2x16,2x17,2x18,2x20,2x21,3x1,3x4,3x6,3x7,3x11,3x13,3x15,3x16,3x17,3x19,3x22,4x3,4x4,4x5,4x6,4x7,4x10,4x12,4x13,4x14,4x15,4x16,4x17,4x18,4x20,4x21,4x22,4x23,4x24,4x26,4x28,5x1,5x2,5x3,5x5,5x6,5x7,5x8,5x9,5x10,5x11,5x12,5x14,5x17,5x18,6x1,6x3,6x4,6x5,6x6,6x7,6x9,6x10,6x11,6x12,7x1,7x2,7x3,7x4,7x5,7x6,7x7,7x8,7x9,7x12,7x13,7x15,7x16,8x1,8x3,8x13,8x17,8x19,8x20,9x7,9x16,10x5,10x8,11x4,11x12,12x6,12x10,12x13,12x16,12x18,12x20,13x1,13x2,13x3,13x4,13x5,13x6,13x10,13x11,13x12,13x13,13x14,13x15,13x16,13x17,13x18,14x1,14x2,14x3,14x4,14x5,14x6,14x7,14x8,14x9,14x11,14x13,14x14,14x15,14x16,14x17,14x18,14x19,15x2,15x3,15x4,15x5,15x6,15x7,15x9,15x10,15x11,15x12,15x13,15x14,15x16,15x17,15x20,16x1,16x2,16x3,16x4,16x5,16x6,16x7,16x9,16x10,16x11,16x13,16x14,16x15,16x17,16x18,16x19,16x20,17x2,17x4,17x5,17x7,17x8,17x9,17x10,17x12,17x13,17x14,17x15,17x16,17x17,17x18,17x19,17x20,18x1,18x2,18x3,18x4,18x5,18x6,18x7,18x8,18x10,18x11,18x12,18x13,18x14,18x15,18x17,18x19,19x1,19x3,19x5,19x6,19x7,19x8,19x11,19x12,19x13,19x14,19x17,19x18,19x19,19x20,20x1,20x2,20x3,20x5,20x8,20x9,20x10,20x13,20x14,20x15,20x16,20x17,20x18,20x19,20x20,21x1,21x2,21x3,21x5,21x6,21x9,21x10,21x11,21x12,21x13,21x14,21x15,21x16,21x18,22x1,22x2,22x3,22x4,22x5,22x8,22x9,22x10,22x12,22x13,22x14,22x15,23x0,23x0b,23x1,23x2,23x3,23x4,23x5,23x6,23x7,23x8,23x9,23x10,23x12,23x13,23x14,23x16,23x17,24x0,24x0b,24x1,24x2,24x3,24x4,24x5,24x8,24x9,24x10,24x11,24x12,24x14,24x15,25x0b
+joe|1x5,2x3,2x5,2x7,2x8,2x12,2x18,2x20,2x21,3x1,3x4,3x5,3x7,3x11,3x13,3x15,3x16,3x17,3x19,4x3,4x4,4x6,4x7,4x9,4x10,4x12,4x13,4x15,4x16,4x17,4x18,4x19,4x20,4x21,4x22,4x24,4x26,4x28,5x1,5x3,5x5,5x7,5x8,5x9,5x10,5x11,5x12,5x14,5x17,5x18,6x1,6x3,6x4,6x5,6x6,6x7,6x9,6x11,6x12,7x1,7x3,7x4,7x5,7x7,7x8,7x9,7x12,7x13,7x15,7x16,8x1,8x2,8x3,8x4,8x6,8x7,8x8,8x9,8x10,8x11,8x12,8x13,8x14,8x15,8x16,8x18,8x19,8x20,8x0,9x1,9x3,9x4,9x5,9x7,9x8,9x9,9x12,9x14,9x17,10x1,10x3,10x5,10x6,10x7,10x8,10x9,10x11,10x12,10x14,10x15,10x16,10x17,10x21,10x23,11x2,11x3,11x4,11x5,11x6,11x7,11x10,11x11,11x12,11x14,11x15,11x16,11x17,11x18,11x19,11x21,12x1,12x2,12x3,12x4,12x5,12x6,12x9,12x10,12x11,12x12,12x13,12x14,12x15,12x16,12x17,12x18,12x19,12x20,12x21,13x1,13x2,13x3,13x4,13x5,13x6,13x9,13x10,13x11,13x12,13x13,13x14,13x15,13x16,13x17,13x18,14x1,14x2,14x3,14x4,14x5,14x6,14x7,14x8,14x9,14x11,14x12,14x13,14x14,14x15,14x16,14x18,14x19,14x20,15x2,15x3,15x4,15x5,15x6,15x7,15x8,15x9,15x10,15x11,15x12,15x13,15x14,15x15,15x16,15x17,15x20,16x1,16x2,16x3,16x4,16x5,16x6,16x7,16x8,16x10,16x11,16x14,16x15,16x17,16x18,16x19,16x20,17x5,17x8,17x9,17x10,17x12,17x13,17x14,17x15,17x16,17x17,17x18,17x19,17x20,18x1,18x2,18x3,18x4,18x5,18x6,18x7,18x8,18x10,18x11,18x12,18x14,18x15,18x17,18x18,18x19,19x1,19x3,19x4,19x5,19x6,19x7,19x8,19x11,19x12,19x13,19x14,19x15,19x16,19x18,19x19,19x20,20x2,20x3,20x4,20x5,20x6,20x8,20x9,20x10,20x11,20x12,20x13,20x14,20x15,20x16,20x17,20x18,20x19,20x20,21x1,21x3,21x5,21x6,21x9,21x10,21x11,21x12,21x13,21x14,21x15,21x16,21x17,21x18,21x19,22x1,22x2,22x3,22x4,22x5,22x8,22x9,22x10,22x11,22x12,22x13,22x14,22x15,23x0,23x0b,23x1,23x2,23x3,23x5,23x6,23x7,23x8,23x9,23x10,23x12,23x13,23x14,23x16,23x17,23x18,24x0,24x0b,24x1,24x2,24x3,24x4,24x5,24x6,24x8,24x9,24x10,24x11,24x12,24x13,24x14,24x15,25x0b
+bonnie|1x5,2x3,2x5,2x8,2x12,2x16,2x18,2x20,3x1,3x4,3x5,3x7,3x15,3x16,4x3,4x5,4x6,4x7,4x9,4x12,4x18,4x19,4x21,4x26,4x29,5x7,5x10,5x17,6x3,6x4,6x12,7x3,7x7,7x9,7x10,7x13,8x6,8x8,8x13,8x15,8x18,8x19,9x1,9x5,9x7,9x9,9x12,9x14,9x17,10x3,10x6,10x7,10x8,10x9,10x11,10x13,10x15,10x17,10x21,10x23,11x2,11x3,11x4,11x5,11x6,11x10,11x12,11x14,11x15,11x18,11x19,11x21,12x6,12x12,12x13,12x16,12x17,12x19,12x20,12x21,13x1,13x2,13x4,13x5,13x10,13x12,13x14,13x16,13x17,13x18,14x1,14x2,14x6,14x7,14x8,14x11,14x16,14x17,14x18,15x4,15x5,15x7,15x9,15x10,15x14,15x15,15x18,15x20,16x1,16x3,16x4,16x10,16x14,16x18,16x19,16x20,17x1,17x5,17x8,17x9,17x13,17x14,17x15,17x18,17x19,18x1,18x2,18x6,18x7,18x8,18x9,18x14,18x15,18x16,18x17,18x18,19x1,19x3,19x5,19x6,19x7,19x11,19x14,20x3,20x5,20x6,20x10,20x11,20x14,20x15,20x16,20x17,20x19,21x3,21x4,21x5,21x6,21x7,21x9,21x10,21x13,21x16,21x17,21x19,22x2,22x8,22x9,22x10,22x14,23x0,23x1,23x2,23x4,23x7,23x12,23x13,23x14,23x15,23x17,24x0,24x0b,24x1,24x2,24x5,24x8,24x13,24x14,24x15,25x0b
 mort|3x8,3x9,3x13,3x15,3x19,3x21,4x3,4x4,4x6,4x7,4x8,4x10,4x24,4x25,4x26,5x3,5x7,5x8,5x9,5x14,5x17,6x1,6x4,6x12,7x3,7x7,7x8,7x9,7x16,8x1,8x2,8x3,8x8,8x9,8x11,8x13,8x14,8x16,8x20,9x1,9x4,9x5,9x7,9x13,9x14,9x18,10x1,10x6,10x10,10x13,10x15,10x16,10x19,10x21,10x23,11x2,11x4,11x6,11x8,11x12,11x14,11x16,11x18,11x19,11x21,12x1,12x6,12x7,12x10,12x13,12x16,12x18,12x20,12x21,13x1,13x3,13x10,13x15,13x16,14x7,14x10,14x14,14x15,14x16,14x18,15x1,15x5,15x7,15x11,15x14,16x3,16x4,16x5,16x19,17x5,17x15,18x7,18x11,18x16,18x19,19x5,19x7,19x9,19x14,20x2,20x6,20x9,20x10,20x16,20x19,21x9,21x12,21x16,22x7,22x15,23x1,23x5,23x15,24x2,24x7,24x8,24x10
 carter|2x1,2x13,2x14,3x6,3x13,3x14,3x21,4x10,4x17,4x24,4x25,5x13,5x16,6x1,6x3,6x4,6x6,7x7,7x12,7x15,7x16,8x2,8x9,8x10,8x12,8x13,8x20,9x3,9x5,9x7,9x9,9x13,9x15,10x1,10x6,10x9,10x10,10x14,10x21,11x2,11x3,11x4,11x6,11x8,11x10,11x12,11x16,11x21,11x22,12x6,12x8,12x10,12x14,13x1,13x5,13x14,13x16,13x18,14x7,14x9,14x12,14x15,14x17,15x1,15x5,15x8,15x13,16x3,16x4,16x5,16x7,16x9,16x13,16x15,17x5,17x10,17x12,17x15,18x3,18x6,18x7,18x8,18x9,18x13,18x14,18x19,19x6,19x15,20x6,20x7,20x9,20x14,20x16,21x3,21x4,21x15,21x16,22x2,22x8,22x9,22x12,23x10,23x16,24x0b,24x6,24x8,24x10,24x14
 barbara|2x1,2x13,2x14,3x13,3x14,3x21,4x10,4x17,4x24,4x25,5x13,6x1,6x6,7x7,8x2,8x9,8x12,9x3,9x5,9x7,9x9,9x15,10x6,10x9,11x3,11x4,11x6,11x10,11x12,11x21,12x2,12x6,12x10,12x14,13x1,13x5,13x14,13x16,13x18,14x12,15x5,15x13,16x3,16x7,16x9,16x15,17x5,17x15,18x3,18x7,18x8,18x9,19x6,20x6,21x3,21x4,21x15,21x16,23x2,23x16
@@ -842,9 +985,9 @@ diane-simmons|1x1,1x2,1x7,2x2,2x3,2x4,2x5,2x6,2x7,2x9,2x10,2x12,2x14,2x15,2x18,2
 joyce-kinney|9x2,9x8,9x9,10x1,10x5,10x6,10x7,10x9,10x13,10x14,10x15,10x16,10x21,10x23,11x12,11x16,11x19,11x20,12x6,13x1,13x16,14x14,15x8,15x14,16x4,17x15,17x18,19x14,23x1
 tricia-takanawa|2x3,2x4,2x5,2x6,2x7,2x10,2x17,2x18,2x20,3x4,3x9,3x12,3x13,3x15,4x1,4x4,4x6,4x28,5x1,5x8,5x17,6x5,6x7,7x9,8x13,8x16,9x1,9x7,10x1,10x9,10x12,10x14,11x2,11x6,11x12,11x16,11x20,12x1,12x5,12x10,13x1,13x16,14x9,14x14,14x15,15x8,15x16,16x1,16x4,16x5,16x17,17x5,17x9,17x15,17x18,18x4,18x5,18x7,18x13,19x14,20x14
 ollie-williams|3x9,4x1,4x12,4x16,4x28,5x2,5x3,5x8,5x12,6x1,6x5,7x9,7x12,8x14,9x2,9x9,9x10,9x13,10x21,13x16,14x15,15x8,16x4,16x9,16x17,17x16,18x6,18x7,19x14,24x8
-hartman|2x6,2x7,2x16,2x17,2x21,3x8,3x11,3x15,3x17,3x21,4x3,4x5,4x7,4x17,4x22,4x25,5x1,5x6,5x10,5x11,5x14,5x17,6x3,6x7,6x8,7x7,7x9,7x11,7x15,8x2,8x10,8x13,8x18,8x19,8x20,8x0,9x1,9x5,9x7,9x8,9x10,9x13,10x3,10x6,10x12,10x15,10x18,10x19,10x21,11x2,11x3,11x4,11x7,11x8,11x10,11x11,11x12,11x16,11x18,11x19,11x22,12x1,12x2,12x4,12x6,12x9,12x15,13x1,13x3,13x8,13x9,13x10,13x12,13x15,13x16,14x1,14x2,14x8,14x9,14x15,14x19,15x4,15x6,15x12,15x13,15x14,15x16,16x1,16x4,16x5,16x15,16x19,16x20,17x2,17x5,17x6,17x10,17x13,17x15,17x19,18x1,18x6,18x7,18x17,18x19,18x20,19x2,19x3,19x6,19x9,19x10,19x12,19x14,19x15,20x1,20x2,20x7,20x9,20x11,20x14,20x15,20x17,21x8,21x11,21x14,21x19,22x1,22x3,22x4,22x9,22x14,23x1,23x9,24x7,24x8,24x9,24x10,24x12,24x13,24x14
+hartman|2x6,2x7,2x16,2x17,2x21,3x8,3x11,3x15,3x17,3x21,4x3,4x5,4x7,4x17,4x22,4x25,5x1,5x6,5x10,5x11,5x14,5x17,6x3,6x7,6x8,7x7,7x9,7x11,7x15,8x2,8x10,8x13,8x18,8x19,8x20,8x0,9x1,9x5,9x7,9x8,9x10,9x13,10x3,10x6,10x12,10x15,10x18,10x19,10x21,11x2,11x3,11x4,11x7,11x8,11x10,11x11,11x12,11x16,11x18,11x19,11x22,12x1,12x2,12x4,12x6,12x9,12x15,13x1,13x3,13x8,13x9,13x10,13x12,13x15,13x16,14x1,14x2,14x8,14x9,14x15,14x19,15x4,15x6,15x12,15x13,15x14,15x16,16x1,16x4,16x5,16x15,16x19,16x20,17x2,17x5,17x6,17x10,17x13,17x15,17x19,18x1,18x6,18x7,18x17,18x19,18x20,19x2,19x3,19x6,19x9,19x10,19x12,19x14,19x15,20x1,20x2,20x7,20x9,20x11,20x14,20x15,20x17,21x8,21x11,21x14,21x19,22x1,22x3,22x4,22x9,22x14,23x1,23x9,24x7,24x8,24x9,24x10,24x12,24x13,24x14,25x0b
 seamus|3x10,4x10,4x12,4x22,4x23,5x1,5x13,5x15,6x2,6x3,7x7,7x9,7x10,7x12,7x15,7x16,8x10,9x1,9x5,9x7,9x8,9x9,9x13,9x14,10x8,10x11,10x14,10x21,11x2,11x4,11x10,11x12,11x13,11x16,11x17,11x18,11x19,12x1,12x10,12x12,12x16,13x1,13x6,13x15,13x16,14x14,14x15,14x16,14x17,15x5,15x14,16x4,16x5,16x6,16x19,17x5,17x8,17x12,17x15,17x19,18x3,18x6,18x7,18x9,18x13,18x16,18x19,19x14,19x15,20x3,20x5,20x9,20x13,20x14,20x16,20x19,21x1,21x9,21x16,22x5,23x4,23x6,23x15,24x8,24x10,24x15
-bruce|1x3,2x7,3x9,4x5,4x11,4x19,4x23,4x25,4x26,4x27,5x8,5x10,5x15,5x16,6x1,6x4,6x5,6x8,7x4,7x6,7x9,7x10,7x14,8x1,8x8,8x12,8x13,8x19,8x20,9x5,9x7,9x10,9x13,10x1,10x12,10x17,10x18,10x21,11x2,11x8,11x12,11x16,11x19,12x1,12x10,12x20,12x21,13x1,13x16,14x3,14x4,14x14,15x2,15x16,16x5,16x13,16x17,17x1,17x2,17x3,17x15,17x17,18x5,18x7,18x16,18x18,18x19,19x2,19x3,19x5,19x6,19x7,19x14,20x6,20x7,20x8,20x14,20x15,20x16,21x1,21x10,21x14,21x15,21x17,22x1,22x3,22x9,23x1,23x3,23x5,23x9,23x10,23x13,23x17,23x18,24x0,24x0b,24x2,24x10,24x14,24x15
+bruce|1x3,2x7,3x9,4x5,4x11,4x19,4x23,4x25,4x26,4x27,5x8,5x10,5x15,5x16,6x1,6x4,6x5,6x8,7x4,7x6,7x9,7x10,7x14,8x1,8x8,8x12,8x13,8x19,8x20,9x5,9x7,9x10,9x13,10x1,10x12,10x17,10x18,10x21,11x2,11x8,11x12,11x16,11x19,12x1,12x10,12x20,12x21,13x1,13x16,14x3,14x4,14x14,15x2,15x16,16x5,16x13,16x17,17x1,17x2,17x3,17x15,17x17,18x5,18x7,18x16,18x18,18x19,19x2,19x3,19x5,19x6,19x7,19x14,20x6,20x7,20x8,20x14,20x15,20x16,21x1,21x10,21x14,21x15,21x17,22x1,22x3,22x9,23x1,23x3,23x5,23x9,23x10,23x13,23x17,23x18,24x0,24x0b,24x2,24x10,24x14,24x15,25x0b
 loretta|1x4,2x3,2x5,2x7,2x8,2x12,3x1,3x4,3x6,3x8,3x15,3x19,4x3,4x5,4x25,7x1,18x17
 jerome|8x7,11x19,12x1,12x6,12x11,12x15,12x18,13x1,13x4,13x6,13x14,13x16,14x1,14x14,14x15,14x18,14x19,15x11,15x14,16x1,16x4,16x6,16x8,16x15,16x17,17x9,17x13,17x15,18x4,18x7,18x10,18x14,18x15,18x16,19x7,19x8,19x14,19x18,19x20,20x2,20x6,20x9,20x14,20x16,20x17,20x18,21x5,21x10,21x16,22x2,22x8,23x1,23x3,23x8,23x16,24x4,24x5,24x7,24x8,24x10,24x14
 francis|2x2,4x12,4x18,4x25,4x30,5x10,8x2,18x17,23x7
@@ -883,7 +1026,7 @@ consuela|6x3,6x5,7x7,8x8,8x11,8x19,8x20,9x1,9x7,9x9,9x18,10x4,10x9,10x19,10x21,1
 death|2x6,2x20,3x6,3x9,3x21,4x6,4x12,4x21,5x18,9x10,10x9,11x17,12x13
 giant-chicken|2x3,4x3,5x16,5x18,7x9,8x10,8x13,8x20,9x13,9x18,10x23,11x4,11x12,14x15,15x4,16x4,17x11,18x17,18x19,19x7,19x10,19x13,20x9,21x12,23x5,24x6,24x10,24x15
 james-woods|4x11,6x9,8x15,8x20,9x1,10x13,13x1,15x4
-jesus|1x3,2x2,3x13,4x1,4x3,4x16,5x1,5x15,7x2,8x2,8x13,8x16,9x17,11x1,12x6,12x13,13x6,15x8,15x9,15x14,16x4,16x14,17x16,18x19,19x14,20x11,22x15,23x0b,23x11,23x14
+jesus|1x3,2x2,3x13,4x1,4x3,4x16,5x1,5x15,7x2,8x2,8x13,8x16,9x17,11x1,12x6,12x13,13x6,15x8,15x9,15x14,16x4,16x14,17x16,18x19,19x14,20x11,22x15,23x0b,23x11,23x14,25x0b
 god|1x1,2x7,2x9,2x12,3x8,4x3,4x10,4x16,4x27,6x4,7x2,7x11,8x5,8x13,8x0,10x13,11x1,11x8,11x11,12x13,12x15,13x6,13x7,16x17,16x18,16x20,18x19,19x5,19x15,22x15,24x6
 greased-up-deaf-guy|3x1,4x1,4x2,4x10,4x29,9x8,11x4,15x4,19x9
 ida-davis|8x18,10x6,11x12,12x3,12x6,13x16,14x2,14x7,15x10,16x4,16x14,16x17,16x19,17x13,18x2,18x8,19x7,19x14,19x15,20x3,20x5,20x15,21x5,24x8
@@ -930,7 +1073,7 @@ big-fat-paulie|2x16,18x17
 principessa|11x5,11x18,11x21,19x7,20x15
 nigel-pinchley|3x4,18x17
 jeffrey|12x1,13x16,14x14,19x6,20x7,20x16,22x1,23x13
-elle-hitler|4x26,6x2,18x5,18x11,19x7,19x14,19x19,20x7,21x4,21x5,21x16,22x9,22x14,23x4,23x5,23x9,24x12,24x13
+elle-hitler|4x26,6x2,18x5,18x11,19x7,19x14,19x19,20x7,21x4,21x5,21x16,22x9,22x14,23x4,23x5,23x9,24x12,24x13,25x0b
 fjurg-van-der-ploeg|7x1,7x6,7x7,18x3,24x15
 holden-caulfield|3x8,3x19,8x20,17x15,18x9,19x8
 eddie-the-ostrich|7x7,9x18,15x4,15x20,16x1,16x4,16x17,17x15,19x7,23x2
@@ -1046,4 +1189,66 @@ vivienne-tycoon|24x10
 guillermo-softball|1x5,2x7,2x12
 dr-kaplan|2x4,2x13,3x1
 meredith-nanny|20x7
+stu-griffin|4x29,4x30
+francois|9x17
+daggermouth|3x10
+salty|3x10
+hennessey|3x10
+black-knight|3x9
+dallas-portland|14x18
+shelby-jeweler|14x18
+gloria-ironbachs|2x8
+sarah-bennett|2x8
+boothbishop|6x12,17x8
+anna-vet-intern|6x12
+adrien-beaky|6x12
+jamie-handyman|20x18
+chase-stuntman|21x18
+dennis-boyfriend|23x13,24x2,25x0b
+bj-bruce-jeffrey|25x0b
+the-devil|25x0
+steve-bellows|3x4
+eliza-pinchley|3x4
+amanda-rebecca|2x13,4x14
+luke-inmate|8x11
+martha-hotline|16x7
+toby-kidney|11x12
+mr-cow|6x8
+mother-maggie|8x13,10x18
+randall-jolly-farm|8x13
+prince-faisal|10x20
+mr-stone|12x15
+mrs-wilson|7x6,18x17
+omar-speller|7x6
+flappy|2x5
+leonard-cornfeathers|1x6
+snuffles|19x2
+rufus-griffin|2x9
+ulysses-griffin|2x18
+griffin-ancestors|2x8,2x4,2x17,3x14,4x13,4x28,10x7,14x11
+james-the-cat|7x12
+loka|4x13
+carrie-dog-lover|20x3
+dr-snelling|24x5
+commander-bensinger|23x15
+widow-lloyd|23x0b
+peter-hologram|21x6
+terminator-peter|19x13
+baby-squirrel|19x3
+zac-sawyer|6x8,12x11,18x4
+lando-griffin|2x14
+no-trash-cougar|4x3,15x4,17x18
+phil-and-candy-straight|19x6
+lonely-exterminator|17x4
+vernon-water-bear|17x4
+allen-stepfather|21x12
+pope|2x2,3x20
+santa-claus|3x16,9x7,7x13,15x9,18x9,23x0b
+cult-leader|1x3
+jennifer-cult|1x3
+human-brian|8x1
+happy-asking-panda|20x10
+shauna|4x11
+rabbi-goldberg|3x22,8x2
+seamus-son-woody|18x9
 `;

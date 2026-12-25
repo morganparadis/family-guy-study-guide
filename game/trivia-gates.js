@@ -181,5 +181,5 @@ export const makeGates = (ctx, { calm = () => false } = {}) => {
     prevAlong = along; prevLat = lat; prevX = car.x; prevZ = car.z;
     return hit;
   };
-  return { group, find, raise, pin, mark, lower, hideNow, update, zones, info, get active() { return state === 'up'; }, get standing() { return state !== 'off'; }, get spot() { return spot; }, lanes };
+  return { group, find, okAt, raise, pin, mark, lower, hideNow, update, zones, info, get active() { return state === 'up'; }, get standing() { return state !== 'off'; }, get spot() { return spot; }, lanes };
 };

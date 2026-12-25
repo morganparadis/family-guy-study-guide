@@ -45,6 +45,7 @@ export const buildTrivia = ctx => {
   // ---- the study record ----
   const missed = [], stats = { get right() { return rec.right; }, get wrong() { return rec.wrong; }, get best() { return rec.best; }, topics: rec.topics };
   const multiplierOf = n => 1 + Math.min(4, Math.floor(n / 3)) * .5;
+  const hash = s => { let n = 2166136261; for (let i = 0; i < s.length; i++) n = Math.imul(n ^ s.charCodeAt(i), 16777619); return (n >>> 0).toString(36); };
   const slim = q => ({ id: q.id, q: q.q, options: q.options, answer: q.answer, why: q.why, reason: q.reason, notes: q.notes, link: q.link, level: q.level, topic: q.topic });
   // a fault in saving must never lose an answer
   const safely = (what, fn) => { try { return fn(); } catch (e) { console.warn('trivia: ' + what + ' failed', e); } };
@@ -52,6 +53,7 @@ export const buildTrivia = ctx => {
   const settle = (q, picked, time, o = {}) => {
     const right = o.right ?? picked === q.answer, skipped = !right && picked < 0 && !!o.optional; let coins = 0;
     if (!skipped) {
+      if (right && q.id) (save.right ||= {})[hash(q.q)] = 1; // the site adds these to its count of questions gotten right
       const t = rec.topics[q.topic || 'Other'] ||= { right: 0, wrong: 0 };
       if (right) { streak++; rec.right++; t.right++; rec.best = Math.max(rec.best, streak); downs = 0; if (++ups >= 3 && q.level >= level) { ups = 0; level = Math.min(5, level + 1); }
         const m = rec.missed[q.id]; if (m && --m.n <= 0) delete rec.missed[q.id]; }

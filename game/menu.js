@@ -17,6 +17,7 @@ const CONTROLS = [
   ['Drift and keep your speed', 'Hold Shift while turning', 'Hold B while turning', 'Hold DRIFT while turning'],
   ['Boost', 'Hold E', 'Hold X', 'Hold BOOST'],
   ['Answer a question', 'Drive through an arch, or press 1 to 4 on a card', 'Drive through an arch, or pick on a card', 'Drive through an arch, or tap an answer'],
+  ['Use an item', 'F', 'Press the right stick', 'Tap its picture'],
   ['Look back', 'B or Q', 'Right bumper', ''],
   ['Honk', 'H', 'Left bumper', 'Horn button'],
   ['Camera', 'C', 'Y', 'Camera button'],
@@ -25,7 +26,7 @@ const CONTROLS = [
   ['Map of the town', 'M', 'In the pause menu', 'Tap the round map'],
   ['Garage (spend coins)', 'G', 'In the pause menu', 'Tap the next car, under the coins'],
   ['Music', 'N', 'In the options', 'In the options and on the pause screen'],
-  ['Pause and menu', 'P or Escape', 'Press either stick', 'Pause button, top left'],
+  ['Pause and menu', 'P or Escape', 'Press the left stick', 'Pause button, top left'],
   ['In the menus', 'Arrows or Tab to move, Enter to choose, Escape to go back', 'D-pad or stick to move, A to choose, B to go back', 'Tap'],
 ];
 
@@ -81,7 +82,9 @@ export const buildMenu = ctx => {
     const main = extra + big('go', 'Daily run', ctx.collect?.daily ? 'Running now. Choose to stop it' : dailyLine(), '', ctx.collect?.daily ? 'quit-daily' : 'daily')
       + big('open', 'Missions', missions().length ? `${medals()} of ${missions().length} with a medal` : 'Not ready yet', '', 'missions')
       + (ctx.extras ? big('go', 'Odd jobs', save.extras?.shift?.jobs ? `Best shift: ${save.extras.shift.jobs} jobs` : 'Riders, crates, and a clock', '', 'shift') + big('go', 'Poultry feud', save.extras?.feud?.won ? `Won ${save.extras.feud.won}, lost ${save.extras.feud.lost}` : 'A truck holds a grudge', '', 'feud') : '')
+      + (ctx.races ? big('open', 'Races and stunts', ctx.races.line(), '', 'races') : '')
       + big('open', 'Tape shelf', `${ctx.collect?.total?.() ?? 0} of ${tapes().length || 30} clips unlocked`, '', 'shelf')
+      + (ctx.life?.sights?.list ? big('open', 'Sights', ctx.life.sights.line(), '', 'sights') : '')
       + big('open', 'Garage', `Cars, paint, plates, and horns. ${save.cars.length} of ${ctx.car?.cars?.length || 1} cars`, '', 'garage')
       + big('open', 'Map of Quahog', 'Every place, and directions to it', '', 'map')
       + big('open', 'Study record', 'Your answers by topic', '', 'record');
@@ -91,6 +94,7 @@ export const buildMenu = ctx => {
   const map = makeMap(ctx, esc);
   const screens = {
     map: map.screen(() => close()),
+    sights: () => ctx.life.sights.screen(esc),
     title: () => ({ back: false, head: `<div class="dx-brand"><img src="../header-logo.webp" width="1100" height="270" alt="Family Guy Study Guide"></div>`,
       html: `<div class="dx-name"><h1 id="dx-h">The Driving Exam</h1><p class="tag">Study the show by driving. Every answer is a turn of the wheel.</p></div>
 <ul class="dx-facts"><li><b>${num(save.coins)}</b> coins</li><li><b>${num(rightAt(1))}</b> right answers</li><li><b>${ctx.collect?.total?.() ?? 0}</b> of ${tapes().length || 30} tapes</li></ul>
@@ -98,7 +102,8 @@ ${places(true, 'Drive')}
 <p class="dx-turns">${matchMedia('(pointer: coarse)').matches ? 'Tight corner? Hold <b>DRIFT</b> while you turn.' : 'Tight corner? Hold <b>Space</b> to whip around it, or <b>Shift</b> to drift and keep your speed.'}</p>
 <p class="via">A fan-made study game, not connected to the show or its makers. The town, cars, and missions are original. The show appears only as official clips. Google Analytics counts visits.</p>` }),
     pause: () => ({ title: 'Paused', back: false,
-      html: places(false, 'Keep driving', play.busy && play.busy !== 'daily' && ctx.missions?.quit ? big('go', ctx.extras?.active === 'shift' ? 'End the shift' : ctx.extras?.active ? 'Call off the feud' : 'Quit the mission', 'You keep your coins', '', 'quit-mission') : '') }),
+      html: places(false, 'Keep driving', play.busy && play.busy !== 'daily' && ctx.missions?.quit ? big('go', ctx.extras?.active === 'shift' ? 'End the shift' : ctx.extras?.active ? 'Call off the feud' : ctx.races?.active ? 'Quit the race' : 'Quit the mission', 'You keep your coins', '', 'quit-mission') : '') }),
+    races: () => ctx.races.screen(),
     missions: () => { const list = missions(), groups = new Map(); for (const m of list) groups.has(m.chapter) ? groups.get(m.chapter).push(m) : groups.set(m.chapter, [m]);
       return { title: 'Missions', html: list.length ? `<p>Every mission is a run of questions answered with the car. Medals need right answers, not only speed.</p>` + [...groups].map(([name, ms]) => `<section class="dx-chapter">${name ? `<h2>${esc(name)}</h2>` : ''}<ul class="dx-rows">${ms.map(m => `<li><div><h3>${esc(m.title)}</h3><p>${esc(m.brief)}</p><p class="meta"><span class="medal m${m.medal}"><i aria-hidden="true"></i>${MEDAL[m.medal]}</span>${m.best ? ` &nbsp; Best time ${clock(m.best)}` : ''}${m.type ? ` &nbsp; ${esc(m.type)}${m.questions ? ', ' + m.questions + ' questions' : ''}` : ''}${m.locked && m.why ? ` &nbsp; ${esc(m.why)}` : ''}</p></div>
 <button class="btn ${m.locked ? '' : 'go'}" data-act="mission" data-v="${esc(m.id)}" data-k="m:${esc(m.id)}"${m.locked ? ' aria-disabled="true"' : ''}>${m.locked ? 'Locked' : m.medal ? 'Play again' : 'Start'}<span class="sr">: ${esc(m.title)}</span></button></li>`).join('')}</ul></section>`).join('')
@@ -142,6 +147,7 @@ ${ctx.music ? `<fieldset><legend>Music</legend><div class="row" role="radiogroup
 <fieldset><legend>Camera</legend><div class="row" role="radiogroup" aria-label="Camera">${pick('view', '0', 'Far', !o.view)}${pick('view', '1', 'Close', o.view === 1)}</div></fieldset>
 <fieldset><legend>Question arches in free roam</legend><p>How often an arch with a question pops up while you are just driving around.</p><div class="row" role="radiogroup" aria-label="Question arches in free roam">${pick('gates', 'often', 'Often', o.gates === 'often')}${pick('gates', 'normal', 'Now and then', !o.gates || o.gates === 'normal')}${pick('gates', 'rare', 'Rarely', o.gates === 'rare')}</div></fieldset>
 ${ctx.extras ? `<fieldset><legend>Surprise poultry feuds</legend><p>A poultry truck may pick a fight while you are just driving around.</p><div class="row" role="radiogroup" aria-label="Surprise poultry feuds">${pick('feud', 'on', 'On', o.feud !== false)}${pick('feud', 'off', 'Off', o.feud === false)}</div></fieldset>` : ''}
+${ctx.items ? `<fieldset><legend>Street items</legend><p>Right answers and yellow tackle boxes give you things to use on the road. With this off, other players' items cannot hit you.</p><div class="row" role="radiogroup" aria-label="Street items">${pick('items', 'on', 'On', o.items !== false)}${pick('items', 'off', 'Off', o.items === false)}</div></fieldset>` : ''}
 <fieldset><legend>Reduced motion</legend><p>Turns off camera shake, the speed zoom, speed lines, and the turning car in the garage.</p><div class="row" role="radiogroup" aria-label="Reduced motion">${pick('calm', 'auto', 'Follow my device', o.calm == null)}${pick('calm', 'on', 'On', o.calm === true)}${pick('calm', 'off', 'Off', o.calm === false)}</div></fieldset>
 <fieldset><legend>Controls</legend><div class="dx-scroll" tabindex="0" role="region" aria-label="Controls table"><table class="dx-keys"><thead><tr><th scope="col">To do this</th><th scope="col">Keyboard</th><th scope="col">Gamepad</th><th scope="col">Touch</th></tr></thead><tbody>${CONTROLS.map(r => `<tr><th scope="row">${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</tbody></table></div></fieldset></div>` }; },
     results: d => { const daily = d.kind === 'daily', miss = (d.missed || []).map(q => ({ q, n: 1 })).filter(x => x.q?.q);
@@ -217,8 +223,9 @@ ${done ? `<p class="note" role="status"><b>${d.picked === q.answer ? 'Right!' : 
   const acts = {
     back, open: v => open(v),
     go: v => { if (v === 'title') return open('title'); close();
-      if (v === 'daily') ctx.collect?.startDaily?.(); else if (v === 'quit-daily') ctx.collect?.quitDaily?.(); else if (v === 'quit-mission') ctx.extras?.quit?.() || ctx.missions?.quit?.(); else if (v === 'shift' || v === 'feud') { ctx.collect?.quitDaily?.(); if (ctx.extras?.active !== v) ctx.extras?.quit?.(); ctx.extras?.[v === 'shift' ? 'startShift' : 'startFeud']?.(); } },
-    mission: v => { close(); try { ctx.collect?.quitDaily?.(); ctx.extras?.quit?.(); ctx.missions?.start?.(v); } catch (e) { console.warn('mission did not start', e); } },
+      if (v === 'daily') ctx.collect?.startDaily?.(); else if (v === 'quit-daily') ctx.collect?.quitDaily?.(); else if (v === 'quit-mission') ctx.races?.quit?.() || ctx.extras?.quit?.() || ctx.missions?.quit?.(); else if (v === 'shift' || v === 'feud') { ctx.collect?.quitDaily?.(); ctx.races?.quit?.(); if (ctx.extras?.active !== v) ctx.extras?.quit?.(); ctx.extras?.[v === 'shift' ? 'startShift' : 'startFeud']?.(); } },
+    race: v => { close(); try { ctx.collect?.quitDaily?.(); ctx.extras?.quit?.(); ctx.missions?.quit?.(); ctx.races.go(v); } catch (e) { console.warn('race did not start', e); } },
+    mission: v => { close(); try { ctx.races?.quit?.(); ctx.collect?.quitDaily?.(); ctx.extras?.quit?.(); ctx.missions?.start?.(v); } catch (e) { console.warn('mission did not start', e); } },
     tape: (v, el) => { if (el.hasAttribute('data-swap')) { stack[stack.length - 1].data = { id: v }; draw(el.dataset.k); } else open('tape', { id: v }); },
     retry: async v => { const r = await aside(() => ctx.collect.retry(v)); if (r?.right && stack.length) open('tape', { id: v }); },
     video: (v, el) => { const vid = panel.querySelector('video'); vid.paused ? vid.play().catch(() => {}) : vid.pause(); },
@@ -230,7 +237,7 @@ ${done ? `<p class="note" role="status"><b>${d.picked === q.answer ? 'Right!' : 
     'mod-buy': v => { const [kind, item] = v.split(':'), x = KINDS[kind]?.list.find(x => x.id === item); if (!x?.price || ownsMod(save, kind, item) || rightAt(x.level) < x.right || !play.spend(x.price)) return; modsOf(save).own.push(v); play.keep(); acts.mod(v); },
     'car-use': v => { ctx.car.setCar(v); save.car = v; play.keep(); play.emit('car', { id: v }); draw('car:' + v); tell('Now driving the ' + (ctx.car.cars.find(c => c.id === v)?.name || 'car')); },
     'car-buy': v => { const rule = GARAGE[v] || { level: 3, right: 20, price: 700 }; if (save.cars.includes(v) || rightAt(rule.level) < rule.right || !play.spend(rule.price)) return; save.cars.push(v); play.keep(); acts['car-use'](v); },
-    opt: (v, el) => { const k = el.dataset.o; if (k === 'music' && v === 'on') save.options.sound = true; setOption(k, k === 'sound' ? v === 'on' : k === 'view' ? +v : k === 'calm' ? (v === 'auto' ? null : v === 'on') : k === 'music' || k === 'feud' ? v === 'on' : v); draw(el.dataset.k); },
+    opt: (v, el) => { const k = el.dataset.o; if (k === 'music' && v === 'on') save.options.sound = true; setOption(k, k === 'sound' ? v === 'on' : k === 'view' ? +v : k === 'calm' ? (v === 'auto' ? null : v === 'on') : k === 'music' || k === 'feud' || k === 'items' ? v === 'on' : v); draw(el.dataset.k); },
     music: () => { setOption('music', !musicOn()); draw('music'); tell('Music ' + (musicOn() ? 'on' : 'off')); },
     share: () => { navigator.share({ text: stack[stack.length - 1].data.share }).catch(() => {}); },
     copy: () => { const t = stack[stack.length - 1].data.share, out = panel.querySelector('#dx-shared'), fail = () => { out.textContent = t; }; try { navigator.clipboard.writeText(t).then(() => { out.textContent = 'Copied. Paste it anywhere.'; }, fail); } catch { fail(); } },
@@ -314,12 +321,12 @@ ${done ? `<p class="note" role="status"><b>${d.picked === q.answer ? 'Right!' : 
   hud.onMap = toMap; addEventListener('keydown', e => { if ((e.code !== 'KeyM' && e.code !== 'KeyT') || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return; toMap(); });
   play.on('coins', d => { if (d?.n > 0 && !save.options.coinTip && !play.busy && !stack.length) { save.options.coinTip = true; play.keep(); hud.message('Coins buy new cars!', 3200); } });
   const tickGoal = () => { const hide = !!(play.busy || stack.length || ctx.trivia?.busy); if (goals.hidden !== hide) goals.hidden = hide; if (!hide && --goalT <= 0) { goalT = 15; drawGoal(); drawQuest(); } };
-  // while driving: pressing a stick opens the pause menu
+  // while driving: pressing the left stick opens the pause menu
   // early in the first drive, once: how to get round a corner
   let drove = 0, wasAt = 0;
   const turnTip = () => { const now = performance.now(), dt = Math.min(.1, (now - wasAt) / 1000); wasAt = now; if (save.options.turnTip || stack.length || play.busy || ctx.trivia?.active) return;
     if ((ctx.car?.state?.speed || 0) > 5) drove += dt; if (drove > 14) { save.options.turnTip = true; play.keep(); hud.message(matchMedia('(pointer: coarse)').matches ? 'Tight corner? Hold DRIFT while you turn' : 'Tight corner? Hold SPACE, or SHIFT to drift', 6000); } };
-  const update = dt => { tickGoal(); turnTip(); map.update(dt || 0); const p = [...(navigator.getGamepads?.() || [])].find(p => p?.connected), on = !!(p && (p.buttons[10]?.pressed || p.buttons[11]?.pressed)); if (on && !padWas && !stack.length) open('pause'); padWas = on; held.s = on; held.a = !!p?.buttons[0]?.pressed; held.b = !!p?.buttons[1]?.pressed; };
+  const update = dt => { tickGoal(); turnTip(); map.update(dt || 0); const p = [...(navigator.getGamepads?.() || [])].find(p => p?.connected), on = !!(p && p.buttons[10]?.pressed); if (on && !padWas && !stack.length) open('pause'); padWas = on; held.s = on; held.a = !!p?.buttons[0]?.pressed; held.b = !!p?.buttons[1]?.pressed; };
 
   // the pause button and the P key belong to the HUD; its pause becomes this menu
   ctx.el.addEventListener('game-pause', e => { if (e.detail?.paused) { if (!stack.length && !ctx.trivia?.asking) open('pause'); } else if (stack.length && !hidden) close(); });
