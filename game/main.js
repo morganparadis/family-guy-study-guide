@@ -43,6 +43,8 @@ look.hud.coins(play.save.coins);
 window.game = ctx;
 let last = performance.now(), paused = false, frames = 0;
 const begun = new Set([car, look]); // the first turn of a system costs more than the rest, so when a drive begins they join in over a few frames
+// The car has been put somewhere new behind the menu: make the land, buildings, and fences there in small pieces, let the picture catch up, and have every system join in one after another.
+ctx.settle = async () => { const s = car.state, wait = ms => new Promise(ok => setTimeout(ok, ms)); await wait(40); for (const part of [world, town, scenery]) await part.ready?.(s.x, s.z); await wait(90); begun.clear(); begun.add(car); begun.add(look); };
 const step = now => {
   requestAnimationFrame(step);
   const dt = Math.min(.05, (now - last) / 1000) * (ctx.feel?.pace(now) ?? 1); last = now; // feel.js holds time for a blink on a big hit
