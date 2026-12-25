@@ -39,6 +39,7 @@ const mend = (fresh, had) => { const out = { ...fresh, ...(had && typeof had ===
 // Screen readers miss words that are put on the page together with the box that holds them, like the right answer to a question.
 // So anything drawn with data-told is also said here, once, in a line that is always on the page. data-told="wait" is for lists that change with every letter typed.
 let toldAt, toldLast = ''; const aloud = (t, wait) => { const p = document.getElementById('aloud'); if (!p || !t || (wait && t === toldLast)) return; clearTimeout(toldAt); p.textContent = ''; toldAt = setTimeout(() => { toldLast = t; p.textContent = t; }, wait ? 900 : 120); };
+const wordsIn = box => { const c = box.cloneNode(true), l = []; c.querySelectorAll('figure,button,details,.row,.ct-clock').forEach(x => x.remove()); c.querySelectorAll('li strong').forEach(x => x.append(':')); c.querySelectorAll('h1,h2,.meta,.end-pay,li').forEach(x => { if (!/[.!?:]\s*$/.test(x.textContent)) x.append('.'); }); for (const w = document.createTreeWalker(c, 4); w.nextNode();) l.push(w.currentNode.data.trim()); return l.filter(Boolean).join(' ').replace(/ (?=[.,:])/g, ''); }; // what a box says, without its buttons
 
 const startPlay = h => {
   const { esc, plural, shuffle, faceOf, person, people, facts, store, save, calm, clips, playClip, epHref, byCode, pickNote, factQ, eps } = h;
@@ -162,7 +163,7 @@ const startPlay = h => {
     if (!done) g.from = performance.now();
     el().onclick = e => {
       const p = e.target.closest('[data-pick]'), n = e.target.closest('[data-next]');
-      if (p && g.pick == null) { g.pick = +p.dataset.pick; g.secs += (performance.now() - g.from) / 1000; mark(q.q, q.opts[g.pick] === q.a); if (q.opts[g.pick] === q.a) g.right++; else (g.miss ||= []).push(q); g.marks = (g.marks || '') + (q.opts[g.pick] === q.a ? '1' : '0'); g.keep?.(); ask(g, over); el().querySelector('[data-next]').focus({ preventScroll: true }); }
+      if (p && g.pick == null) { g.pick = +p.dataset.pick; g.secs += (performance.now() - g.from) / 1000; mark(q.q, q.opts[g.pick] === q.a); if (q.opts[g.pick] === q.a) g.right++; else (g.miss ||= []).push(q); g.marks = (g.marks || '') + (q.opts[g.pick] === q.a ? '1' : '0'); g.keep?.(); ask(g, over); const go = el().querySelector('[data-next]'); go.focus({ preventScroll: true }); inView(go); }
       else if (n) { g.i++; g.pick = null; if (g.i >= g.qs.length) { el().onclick = null; n.disabled = true; over(g); land(); } else { ask(g, over); el().querySelector('[data-pick]').focus({ preventScroll: true }); } }
     };
   };
@@ -324,8 +325,9 @@ const startPlay = h => {
   const barClip = (id, alt) => `<figure class="bar-clip"><video src="https://media.giphy.com/media/${id}/giphy.mp4" poster="https://media.giphy.com/media/${id}/480w_s.jpg" aria-label="${alt}" muted loop playsinline${calm.matches ? '' : ' autoplay'}></video></figure>`;
   const LAUGH = ['HyHyk6Ny0NNAAvJAgk', 'The guys laughing over their beers'], CHEER = ['CvLkfARa6hgwansIgv', 'Joe, Peter, and Cleveland dancing at the bar'];
   const sit = (mugs, sheet, foot = '') => { el().innerHTML = `<div class="on-table">${mugs}<div class="placemat">${sheet}</div>${foot}</div>`; };
+  const inView = box => { if (matchMedia('(min-width:761px)').matches) box.scrollIntoView({ block: 'nearest' }); }; // the button at the end of a sheet can sit below the screen
   const seated = o => (game = o); seated.is = o => game === o;
-  let tables = null; const online = () => fgScores.on && typeof startTables === 'function' ? tables ||= startTables({ el, esc, plural, facts, sit, mugArt, bottleArt, barClip, LAUGH, CHEER, mark, win, party, seated, scores: fgScores, home: () => clam(), done: () => { F.clamDone = 1; save(); punches(); } }) : null;
+  let tables = null; const online = () => fgScores.on && typeof startTables === 'function' ? tables ||= startTables({ el, esc, plural, facts, sit, mugArt, bottleArt, barClip, LAUGH, CHEER, mark, win, party, seated, inView, scores: fgScores, home: () => clam(), done: () => { F.clamDone = 1; save(); punches(); } }) : null;
   const clam = code => {
     document.getElementById('clam-bar').innerHTML = '<div class="booth"><img src="https://i.ytimg.com/vi/_FjpNoSbsoo/maxresdefault.jpg" alt="Peter, Quagmire, Cleveland, and Joe across the table from you in their booth at the Drunken Clam"></div><div class="bar-top"><a class="btn" href="#play">Leave the bar</a></div>';
     if (code && online()) { online().arrive(code); return; }
@@ -342,7 +344,7 @@ const startPlay = h => {
     const easy = shuffle(facts.filter(x => x.level < 4 && x.wrong.length === 3)), hard = shuffle(facts.filter(x => x.level > 3 && x.wrong.length === 3)), rules = shuffle(HOUSE), friends = !seats.some(s => s.bot); let turn = 0, dealt = 0, asked = 0; const last = seats.length * 5, me = game = { bar: 1 };
     const you = s => s.name === 'You', sipsLine = (s, n) => `${esc(s.name)} ${you(s) ? 'take' : 'takes'} ${plural(n, 'sip')}.`;
     const tab = () => `<ul class="mugs-row" style="--n:${seats.length}">${seats.map((s, i) => `<li class="${i === turn % seats.length && turn < last ? 'up' : ''}">${mugArt(Math.max(0, 1 - s.sips / 12))}<strong>${esc(s.name)}</strong><small>${plural(s.sips, 'sip')}</small></li>`).join('')}</ul>`, retab = () => { el().querySelector('.mugs-row').outerHTML = tab(); };
-    const show = html => { sit(tab(), html, `<p class="fine">Round ${Math.min(5, Math.floor(turn / seats.length) + 1)} of 5</p>`); land(true); };
+    const show = html => { sit(tab(), html, `<p class="fine">Round ${Math.min(5, Math.floor(turn / seats.length) + 1)} of 5</p>`); land(true); inView(el().querySelector('.placemat')); }, tellAll = () => aloud(wordsIn(el().querySelector('.placemat')));
     const names = (skip, cls = '') => seats.map((x, i) => x === skip ? '' : `<button class="btn${cls}" data-sip="${i}">${esc(x.name)}</button>`).join('');
     const next = () => {
       if (game !== me) return;
@@ -358,17 +360,17 @@ const startPlay = h => {
           if (!ok) g.sips += n; else if (n > 1) { const rest = seats.filter(x => x !== g), t = rest[Math.floor(Math.random() * rest.length)]; t.sips += 2; say = `Got a top shelf one right. ${you(t) ? 'Two sips for you.' : `Two sips for ${esc(t.name)}.`}`; }
           lines.push(`<li>${faceOf(g.bot)}<div><strong>${esc(g.name)}</strong><span>${say}</span></div></li>`); turn++;
         }
-        show(`<h2>Across the table</h2><ul class="across">${lines.join('')}</ul><button class="btn go" data-on>${turn < last ? 'Your turn' : 'Settle up'}</button>`); el().querySelector('[data-on]').focus({ preventScroll: true }); el().onclick = e => { if (e.target.closest('[data-on]')) next(); }; return;
+        show(`<h2>Across the table</h2><ul class="across">${lines.join('')}</ul><button class="btn go" data-on>${turn < last ? 'Your turn' : 'Settle up'}</button>`); el().querySelector('[data-on]').focus({ preventScroll: true }); tellAll(); el().onclick = e => { if (e.target.closest('[data-on]')) next(); }; return;
       }
-      if (friends && turn && turn % 5 === 0 && dealt < turn) { dealt = turn; show(`<h2>House rule</h2><p class="q">${esc(rules[(turn / 5) % rules.length])}</p><p>Who has to sip?</p><div class="row">${names()}<button class="btn go" data-on>Done</button></div>`); el().onclick = e => { const b = e.target.closest('[data-sip]'); if (b) { seats[+b.dataset.sip].sips++; b.classList.add('sipped'); retab(); } else if (e.target.closest('[data-on]')) next(); }; return; }
+      if (friends && turn && turn % 5 === 0 && dealt < turn) { dealt = turn; show(`<h2>House rule</h2><p class="q">${esc(rules[(turn / 5) % rules.length])}</p><p>Who has to sip?</p><div class="row">${names()}<button class="btn go" data-on>Done</button></div>`); el().onclick = e => { const b = e.target.closest('[data-sip]'); if (b) { const x = seats[+b.dataset.sip]; x.sips++; b.classList.add('sipped'); retab(); aloud(`${x.name}: ${plural(x.sips, 'sip')}.`); } else if (e.target.closest('[data-on]')) next(); }; return; }
       show(`<h2>${you(s) ? 'What' : `${esc(s.name)}, what`} are you having?</h2><div class="orders"><button data-pour="1">${mugArt(1)}<strong>House pour</strong><span>Miss it, one sip.</span></button><button data-pour="2">${bottleArt}<strong>Top shelf</strong><span>Harder. Two sips, theirs or yours.</span></button></div>`);
       el().onclick = e => {
         const o = e.target.closest('[data-pour]'); if (!o) return; const n = +o.dataset.pour, q = factQ((n > 1 ? hard : easy)[asked++ % 200]);
         show(`<p class="meta">${you(s) ? 'Yours' : esc(s.name)}, for ${plural(n, 'sip')}</p><p class="q">${esc(q.q)}</p><div class="ans">${q.opts.map((x, i) => `<button data-pick="${i}">${esc(x)}</button>`).join('')}</div>`); el().querySelector('[data-pick]').focus({ preventScroll: true });
         el().onclick = e => {
           const b = e.target.closest('[data-pick]'); if (!b) return; const ok = q.opts[+b.dataset.pick] === q.a, give = ok && n > 1; mark(q.q, ok); if (!ok) s.sips += n;
-          const at = turn; show(`${ok ? '' : barClip(...LAUGH)}<h2>${ok ? 'Right.' : `Nope. The answer: ${esc(q.a)}.`}</h2>${q.extra ? `<p>${esc(q.extra)}</p>` : ''}${give ? `<p><b>Hand out two sips.</b></p><div class="row">${names(s)}</div>` : `<p><b>${ok ? (you(s) || !friends ? 'No sip for you.' : `No sip for ${esc(s.name)}.`) : sipsLine(s, n)}</b></p><button class="btn go" data-on>${friends ? 'Pass it on' : 'Next'}</button>`}`); turn = at + 1; let left = 2; el().querySelector('[data-on]')?.focus({ preventScroll: true });
-          el().onclick = e => { const g = e.target.closest('[data-sip]'); if (g) { seats[+g.dataset.sip].sips++; if (!--left) next(); else { g.classList.add('sipped'); retab(); } } else if (e.target.closest('[data-on]')) next(); };
+          const at = turn; show(`${ok ? '' : barClip(...LAUGH)}<h2>${ok ? 'Right.' : `Nope. The answer: ${esc(q.a)}.`}</h2>${q.extra ? `<p>${esc(q.extra)}</p>` : ''}${give ? `<p><b data-left>Hand out two sips.</b></p><div class="row">${names(s)}</div>` : `<p><b>${ok ? (you(s) || !friends ? 'No sip for you.' : `No sip for ${esc(s.name)}.`) : sipsLine(s, n)}</b></p><button class="btn go" data-on>${friends ? 'Pass it on' : 'Next'}</button>`}`); turn = at + 1; let left = 2; el().querySelector('[data-on]')?.focus({ preventScroll: true }); tellAll();
+          el().onclick = e => { const g = e.target.closest('[data-sip]'); if (g) { seats[+g.dataset.sip].sips++; if (!--left) next(); else { g.classList.add('sipped'); retab(); const p = el().querySelector('[data-left]'); p.textContent = 'One more sip to hand out.'; aloud(`${seats[+g.dataset.sip].name} takes one. ${p.textContent}`); } } else if (e.target.closest('[data-on]')) next(); };
         };
       };
     }; next();

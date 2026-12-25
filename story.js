@@ -125,18 +125,19 @@ const drawStory = (() => {
       if (kind === 'mouse' && e.target.dataset.n && !pinned) { location.hash = 'story/' + ARCS[+e.target.dataset.n].id; return; }
       show(null);
     });
-    card.addEventListener('click', e => { if (e.target.closest('.st-x')) { show(null); weave.focus({ preventScroll: true }); } });
+    let left = null; const shut = () => { left = cur; show(null); weave.focus({ preventScroll: true }); }; // the arrow keys pick up again at the knot that was closed
+    card.addEventListener('click', e => { if (e.target.closest('.st-x')) { shut(); } });
     const say = k => { $('.st-live').textContent = `${k.a.name}. ${kit.label(k.b)}. ${k.b.say}`; };
     loom.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && cur) { show(null); weave.focus({ preventScroll: true }); return; }
+      if (e.key === 'Escape' && cur) { shut(); return; }
       if (e.target !== weave || e.ctrlKey || e.metaKey || e.altKey) return;
       const dir = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
       if (dir) {
         e.preventDefault(); let [i, l] = dir, k; if (tall) [i, l] = [l, i];
-        if (!cur) k = knots.find(k => lane[k.n] === 0);
+        if (!cur) k = (left && knots.find(k => k.n === left.n && k.i === left.i)) || knots.find(k => lane[k.n] === 0);
         else if (i) k = knots.find(k => k.n === cur.n && k.i === cur.i + i) || cur;
         else { const to = (lane[cur.n] + l + ARCS.length) % ARCS.length, t = order.get(cur.b.ep); k = knots.filter(k => lane[k.n] === to).sort((a, b) => Math.abs(order.get(a.b.ep) - t) - Math.abs(order.get(b.b.ep) - t))[0]; }
-        show(k); say(k);
+        if (k === cur) { $('.st-live').textContent = ''; setTimeout(() => { $('.st-live').textContent = `${k.i ? 'End' : 'Start'} of this string: ${k.a.name}.`; }, 60); } else { show(k); say(k); }
         const b = weave.getBoundingClientRect(), y = b.top + k.y; if (y < 90 || y > innerHeight - (tall ? 330 : 90)) scrollBy({ top: y - innerHeight * .4, behavior: h.calm.matches ? 'auto' : 'smooth' });
       } else if (e.key === 'Enter' && cur) { e.preventDefault(); show(cur, true); card.querySelector('li a').focus({ preventScroll: true }); }
     });
