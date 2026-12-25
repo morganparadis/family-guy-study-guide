@@ -37,6 +37,7 @@ export const makeMap = (ctx, esc) => {
     hits = []; const taken = [], free = b => taken.every(t => b[0] > t[2] || b[2] < t[0] || b[1] > t[3] || b[3] < t[1]), small = view.k < .45;
     const m = me(), [mx, my] = at(m.x, m.y); taken.push([mx - 15, my - 15, mx + 15, my + 15]);
     if (!play.busy) for (const s of ctx.missions?.spots || []) { const [x, y] = at(s.x + O.x, s.z + O.z); star(x, y, small ? 7 : 10, '#ffd60a'); }
+    if (!play.busy) for (const s of ctx.chases?.spots || []) if (s.show) { const [x, y] = at(s.x + O.x, s.z + O.z); star(x, y, small ? 8 : 12, '#ff8a1f'); }
     const order = [...places].sort((a, b) => (b.slug === sel) - (a.slug === sel) || (b.slug === goal?.slug) - (a.slug === goal?.slug) || (b.slug === 'griffin') - (a.slug === 'griffin') || a.home - b.home);
     for (const p of order) { const [x, y] = at(p.x, p.y); if (x < -80 || y < -30 || x > cw + 80 || y > ch + 30) continue; const on = p.slug === sel; p.sx = x; p.sy = y; hits.push(p);
       g.beginPath(); g.arc(x, y, on ? 9 : small ? 5 : 6.5, 0, 6.2832); g.lineWidth = 4; g.strokeStyle = '#111'; g.stroke(); g.fillStyle = on ? '#ffd60a' : p.home ? '#ffffff' : '#d2161e'; g.fill(); taken.push([x - 7, y - 7, x + 7, y + 7]); }
