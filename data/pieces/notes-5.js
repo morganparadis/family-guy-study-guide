@@ -714,4 +714,5 @@
 5|18|L|Behind the scenes|It started with Cleveland|The first idea was about newly single Cleveland and a jealous Peter.
 5|10|L|Behind the scenes|The drinking song was up for an Emmy|"My Drunken Irish Dad" was nominated in 2007 for the Emmy for original music and lyrics.
 5|10|L|Behind the scenes|High on MacFarlane's list|Seth MacFarlane has named this as one of his favorites, along with "PTV" and "Road to Rhode Island."
+5|15|L|Small facts|Super Devil|A Texas newscast warns of a new threat called Super Devil. He is at least six inches taller than the regular one, he rides a flying motorcycle, and his jar of marmalade is said to lead people into adultery.
 `;

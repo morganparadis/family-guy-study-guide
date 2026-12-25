@@ -734,6 +734,7 @@ const finish = async page => {
   await need(page.split('/')[0]);
 };
 let finishing = Promise.resolve();
+let place = 0, goTo = 0; // this page's place in the history, and how far down to open the next one
 const soon = f => window.requestIdleCallback ? requestIdleCallback(f) : setTimeout(f, 30);
 const route = () => {
   let rest, sub; [view, rest, sub] = location.hash.slice(1).split('/'); if (!Object.hasOwn(views, view)) view = 'explore'; const at = location.hash, page = rest ? view + '/' + rest + (sub === 'quiz' ? '/quiz' : '') : view, early = (page === 'trivia' && putAway(), !ready(page) && sketch(page)), open = view === 'explore' || early || ready(page);
@@ -747,7 +748,7 @@ const route = () => {
   shorten(rest);
   if (view === 'explore') run($('screen').querySelector('.vid'));
   const name = view === 'ep' ? byCode(rest || '')?.title : view === 'cut' ? byCode(rest || '')?.cuts.find(c => cutSlug(c.title) === sub)?.title : view === 'song' ? SONGS.find(rest, sub)?.title : view === 'who' ? person.get(rest)?.name : (view === 'story' && ARCS.find(a => a.id === rest)?.name) || (view === 'town' && (TOWN.by.get(rest) || TOWN.AWAY.find(a => a.slug === rest))?.name) || (view === 'catalog' && CAT().by.get(rest)?.name) || (view === 'ontv' && (ONTV.find(rest)?.name || (Object.hasOwn(ONTV_KINDS, rest || '') && ONTV_KINDS[rest][0] + ' on TV in Quahog'))) || (view === 'guests' && guestData(kit).bySlug.get(rest)?.name) || (view === 'lists' && topLists(kit).find(l => l.id === rest)?.title) || NAMES[view];
-  document.title = name ? name + ' - Family Guy Study Guide' : 'Family Guy Clips, Lore, References, and Cutaways | Family Guy Study Guide'; scrollTo(0, 1); scrollTo(0, 0); /* Chrome is about to jump to the box named like the page (#play, #cards), and only a scroll that moves stops it */ PLAY.visit(view, rest, sub);
+  document.title = name ? name + ' - Family Guy Study Guide' : 'Family Guy Clips, Lore, References, and Cutaways | Family Guy Study Guide'; scrollTo(0, 1); scrollTo(0, 0); /* Chrome is about to jump to the box named like the page (#play, #cards), and only a scroll that moves stops it */ PLAY.visit(view, rest, sub); if (goTo) { scrollTo(0, goTo); goTo = 0; }
   if (early && !epQuizAt(page)) finishing = finish(page).then(() => { if (view === 'ep') fillEp(); if ($('tally-in')) $('tally-in').outerHTML = PLAY.tallyBox(); }, () => { if (view === 'ep') fillEp('rest'); });
   if (document.querySelector('main > section:not([hidden]) [data-wait]')) finishing.then(() => need('quiz')).then(PLAY.fill, PLAY.fill);
   // after a link is followed, the keyboard and screen readers start at the new page, not back at the menu
@@ -780,8 +781,10 @@ const adopt = s => { for (const k of ['box', 'best', 'seen', 'caught', 'asked', 
   // redraw what is showing, without counting it as a visit, jumping to the top, or taking away a name being typed or a scene being watched
   if (((view === 'play' && $('wait').hidden && !PLAY.busy()) || view === 'explore') && !document.activeElement?.closest('#play form') && !document.querySelector('#results iframe')) { const at = location.hash.slice(1).split('/').slice(1); views[view](...at); shorten(at[0]); } };
 addEventListener('storage', e => { if (e.key === KEY && !e.newValue) location.reload(); /* signed out in another tab: this one must not write the old progress back */ else if (e.newValue) try { if (e.key === KEY) adopt(JSON.parse(e.newValue)); else if (e.key === 'fg-real-or-fake' && fgLate.has('fake')) Object.assign(fakeRec, JSON.parse(e.newValue)); } catch { /* keep what this tab has */ } });
-history.scrollRestoration = 'manual'; // every page opens at its top
-addEventListener('hashchange', () => { arrived = true; route(); });
+history.scrollRestoration = 'manual'; // every page opens at its top, except that Back and Forward return to where you were on it
+const spots = new Map(), mark = () => { place = history.state?.spot || 0; if (!place) history.replaceState({ ...history.state, spot: place = Date.now() + Math.random() }, ''); };
+mark(); addEventListener('scroll', () => { if (!goTo) spots.set(place, scrollY); }, { passive: true });
+addEventListener('hashchange', () => { arrived = true; mark(); goTo = spots.get(place) || 0; route(); });
 addEventListener('keydown', e => {
   if (!$('wait').hidden || e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.target.matches('input,select,a,nav button')) return;
   if (view === 'cards') {

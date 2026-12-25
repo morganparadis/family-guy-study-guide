@@ -23,7 +23,7 @@
 25|0|L|Small facts|Peter drops in on Hell|Most of the Griffins sit this one out after the opening, though Peter turns up in Hell for a quick joke.
 25|0|L|Behind the scenes|Announced at Comic-Con|Showrunner Rich Appel revealed the title and the Devil's guest star at the show's San Diego Comic-Con panel in July 2026.
 25|0|L|Behind the scenes|Written by Travis Bowe|Joe Vaux directed from a script by Travis Bowe, under production code RACX16. Bowe also wrote the first Hulu Halloween special, "Peter, Peter, Pumpkin Cheater."
-25|0|L|Behind the scenes|The season starts on Hulu|Season 25 opened with this special on October 5, 2026, months ahead of the regular episodes planned for Fox in 2027.
+25|0|L|Behind the scenes|The season starts on Hulu|Season 25 opened with this special on October 5, 2026. The regular episodes are not due on Fox until February 21, 2027.
 25|0|L|Small facts|Who was driving|The people who run over Stewie and Brian are socialites from reality television.
 25|0|L|Behind the scenes|Three Halloweens in a row|This is Hulu's third straight Halloween special from the show, after "Peter, Peter, Pumpkin Cheater" in 2024 and "A Little Fright Music" in 2025.
 25|0|L|Behind the scenes|An Oscar winner in Hell|Kieran Culkin had won an Academy Award for "A Real Pain" before he took on the Devil.
@@ -35,7 +35,7 @@
 25|0b|R|History & news|Jesus|He tells Brian that risking his health for a good performance is a form of charity.
 25|0b|R|History & news|Santa Claus|Peter and Cleveland both want to play him at the Quahog Christmas Festival, and only one of them can.
 25|0b|L|Hidden details|A clause in the title|The title swaps Santa's last name for the legal word "clause," much like the Tim Allen movie "The Santa Clause."
-25|0b|L|Small facts|Cleveland beats Peter|Peter and Cleveland both try out for Santa, and Cleveland wins. Peter tells himself that the choice was not fair.
+25|0b|L|Small facts|Cleveland beats Peter|Peter and Cleveland both try out for Santa, and Cleveland wins. Peter tells himself that it must have been nepotism.
 25|0b|L|Small facts|Quagmire leaves the line|Quagmire wants to be Santa too, until the mall supervisor mentions background checks. He is out the door right away.
 25|0b|L|Small facts|Two men in one chimney|Peter tries to wreck Cleveland's big moment at the tree lighting, and both of them end up stuck in the chimney.
 25|0b|L|Small facts|Why Cleveland wanted the part|Cleveland tells Peter that Santa gave him hope when he was a boy, and he hoped to do the same for somebody else.
@@ -62,4 +62,6 @@
 25|0b|L|Callbacks across seasons|Peter has worn the suit before|Peter was already a mall Santa in "How the Griffin Stole Christmas" and "Christmas Is Coming." This time, he does not get the job.
 25|0b|L|Small facts|It starts with a flyer|Peter and the guys see a flyer about Santa auditions for the Quahog Christmas Festival, and they decide to try out.
 25|0b|L|Hidden details|The new Santa works at the library|Elle Hitler, who ends up with the Santa job, is Quahog's librarian. Alex Borstein, who plays Lois, does her voice as well.
+25|0|L|Callbacks across seasons|The Devil and Peter go way back|The show had a Devil long before this one. In "A Picture Is Worth 1,000 Bucks," Peter offers him his soul, and he finds out that Peter has already sold it.
+25|0b|L|Small facts|Three carolers|Brian, Stewie, and Chris go caroling together, and Chris gets to pick the first song.
 `;

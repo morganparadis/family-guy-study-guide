@@ -365,7 +365,7 @@
 24|14|L|Behind the scenes|Written by Matt McElaney|The script is by Matt McElaney, with Mike Kim directing. It carries production code RACX08.
 24|14|L|Behind the scenes|The smallest audience of season 24|About 0.62 million people watched on May 10, 2026, fewer than for any other episode that season.
 24|15|R|Brands & games|Starbucks|Chris suggests that Brian is being punished for taking other customers' mobile orders from the coffee chain.
-24|15|R|People|Jenna Ortega|Brian's community service turns out to be for bringing blankets to the actress in person.
+24|15|R|People|Jenna Ortega|Brian's community service turns out to be for bringing bed sheets to the actress in person.
 24|15|R|People|Baz Luhrmann|King Louis XVI bankrupts France with lavish parties in the film director's style.
 24|15|R|People|Maximilien Robespierre|The revolutionary drums up support with scare stories about immigrants who will not come for a few hundred years.
 24|15|R|People|Georges Danton|Danton helps to stir up fear of future immigrants in order to win people over to the revolution.
@@ -382,7 +382,7 @@
 24|15|R|Books & stage|V-J Day in Times Square|The famous photo of a sailor's kiss appears, with a remark that the woman had not consented.
 24|15|L|Small facts|Stewie worries about the warranty|Stewie hints at a romantic evening with Rupert on the time machine and wonders whether it voided the warranty.
 24|15|L|Small facts|Why is Brian reading history|Stewie guesses that Brian must be doing community service, since he sees no other reason for him to read a history book to them.
-24|15|L|Small facts|Peter blames a grocery robot|Peter's explanation for Brian's community service is that he assaulted a robot at the supermarket.
+24|15|L|Small facts|The grocery robot theory|One guess about Brian's community service is that he assaulted a robot at the supermarket.
 24|15|L|Hidden details|The mystery of Brian's sentence|The family offers rival theories about Brian's community service, from stolen coffee to a robot attack, before the ending explains it.
 24|15|L|Small facts|What the king finds exciting|Louis XVI says that nothing appeals to him more than a row of women doing high kicks.
 24|15|L|Small facts|Chris defends his range|Chris keeps breaking in to say that he has more to offer than one type of crude joke, though he concedes that he still enjoys them.
@@ -431,7 +431,7 @@
 24|10|L|Small facts|A shop to pay for costumes|Kitt and Dog Holloway open the wet goods store because their stage outfits need repairs. The store flops.
 24|10|L|Deaths and returns|Vivienne goes down with the gang|Vivienne comes after his stolen cash himself, and the rockslide flattens him along with Burp's old partners.
 24|10|L|Places and things|From schoolhouse to disco|Studio One is built inside Golden Stream's schoolhouse, the place where Lucy used to teach.
-24|9|L|Places and things|The Quahog Havana Club|Brian and Carmen's first date is at the Quahog Havana Club. The loud band and the cigar smoke give him a migraine, and he faints.
+24|9|L|Places and things|The Quahog Havana Club|Brian and Carmen's first date is at the Quahog Havana Club. The loud band and the smoke give him a migraine, and he faints.
 24|9|L|Places and things|Dinner at Proietto's|Peter and Lois get along famously with Crystal and Clay Duffy over a double date at Proietto's.
 24|9|L|Small facts|Brian was the backup date|Carmen already had plans with somebody else. Brian gets his chance only because the man is suddenly deported.
 24|9|L|Hidden details|Brian's accent has a medical name|Brian is not doing an impression. He has foreign accent syndrome, and he avoids Carmen because he fears she will think he is making fun of her.
@@ -447,7 +447,7 @@
 24|13|R|Brands & games|People magazine|A celebrity couple in its pages gets Stewie thinking about a wedding of his own.
 24|13|R|History & news|NAACP Image Award|Peter and Lois win one for their tape, but only because viewers took it as a message about body positivity.
 24|13|L|Places and things|A bachelor party at The Dancing Clam|Stewie's bachelor party is held at The Dancing Clam. Brian spends it running errands while the others have fun.
-24|13|L|Small facts|Chris marries the harpist|With a ceremony all set up and nobody to use it, Chris marries Elle, who was only hired to play the harp.
+24|13|L|Small facts|Chris marries the harpist|With a ceremony all set up and a deposit to lose, Chris marries Elle, who was only hired to play the harp.
 24|13|L|Small facts|Elle's wedding ends in handcuffs|Elle has no idea how old Chris is when she marries him, and she is arrested. A later movie about it makes her the villain.
 24|13|L|Small facts|The courthouse says no|Brian finally agrees to marry Stewie to seal their friendship, but the courthouse refuses to perform the wedding.
 24|11|L|Small facts|Lois says yes to the bus driver|Peter's fake profile works better than his real one. Lois agrees to a date with the man in the pictures.
@@ -623,4 +623,15 @@
 24|0b|L|Small facts|Lois gets the job and gives it up|Carter is fired, and Lois finally becomes the head of Big Pie. She misses Peter so much that she soon quits.
 24|0b|L|Behind the scenes|Who made the holiday movie spoof|Mark Hentemann wrote the special, and Steve Robertson directed it. The production code is PACX20.
 24|11|L|Small facts|A profile with no face|Peter wonders why nobody likes his dating profile. He did not put a picture of himself on it.
+24|6|L|Small facts|Pioneer Peter's excuse|Peter has a reason ready when he throws a Native family out of their home. They never invented guns, he says.
+24|8|L|Small facts|A ghost with a to-do list|Hamlet's dead father wants more than revenge. He also asks his son to take down some posters.
+24|8|L|Hidden details|Familiar faces in the balcony|Donna, Ollie Williams, Preston Lloyd, and Brick Baker are among the people sitting in the shaky balcony.
+24|14|L|Small facts|The band is gone|Peter's saxophone used to belong to the band at Adam West High, which no longer has one.
+24|15|L|Hidden details|Nazis with familiar faces|Stewie's Hitler argues about the Von Trapps with three of his men. They are played by Ernie the Giant Chicken, Principal Shepherd, and Seamus.
+24|15|L|Small facts|Shepherd has bad news for the king|Principal Shepherd plays the adviser who tells the French royals that they are broke.
+24|15|L|Small facts|Chris runs two countries|Chris starts the episode as King Louis XVI and ends it as President Truman. Neither country is better off for it.
+24|15|L|Small facts|Brian needs a favor|Brian finishes by asking viewers to open an email from the Quahog County Courthouse and fill out a short web form about his community service.
+24|15|L|Small facts|The missing jogging bras|Lois is asking Chris and Meg what happened to her jogging bras when Brian barges in with the Civil War.
+24|15|R|People|Abbott and Costello|General Lee's name leads to a mix-up in the style of this comedy team. The World War II lesson does it again with Stalin's.
+24|15|R|Books & stage|Our American Cousin|Lincoln is shot at this play, as he was in real life, but here it is performed for a live studio audience.
 `;
