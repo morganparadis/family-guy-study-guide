@@ -26,6 +26,7 @@
   .meta a,.facts a{overflow-wrap:anywhere;white-space:normal}
   /* a link inside a sentence takes taps from a little above and below it, without moving the lines apart */
   main :is(p,small,.meta,.miss li,.so-group li>div,.gs-spots span)>a:not(.btn):not(.lk):not(:has(img)),footer p a{padding-block:9px}
+  main .card .miss li>a:not(.btn):not(.lk):not(:has(img)){padding-block:12px}
   .grid b{font-size:12px;letter-spacing:-.04em}
 }
 @media(max-width:640px){
