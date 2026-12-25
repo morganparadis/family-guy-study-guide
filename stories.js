@@ -37,6 +37,6 @@ const plotGame = h => {
   rack({ key: 'plot', more: ['Next story', 'Try another story'], deal: run => {
     const want = deal().map(x => ({ ...x, brief: plotBrief(x.text) }));
     return { want, after: `<a class="btn" href="${epHref(ep)}">Read the whole story</a>`, pic: () => '', note: x => STORY_KIND[x.kind],
-      top: () => `<div class="row spread"><b>Put the story in order</b><b>${run ? `${run} in a row` : F.best.plot ? `Best run: ${F.best.plot}` : 'The start goes at the top'}</b></div><div class="pl-ep">${scene(ep) || faceOf('peter')}<div><h2>${esc(ep.title)}</h2><p>${ep.code}. Put these five moments in the order they happen, with the first at the top. Use the arrows, or drag them.</p></div></div>` };
+      top: () => `<div class="row spread"><b>Put the story in order</b><b>${run ? `${run} in a row` : F.best.plot ? `Best run: ${F.best.plot}` : 'The start goes at the top'}</b></div><div class="pl-ep">${scene(ep) || faceOf('peter')}<div><h2>${esc(ep.title)}</h2><p>${ep.code}. Put these five moments in order, with the first at the top. Drag them, or use the arrows. Getting it right pays 4 points, and more when you do it several times in a row.</p></div></div>` };
   } });
 };

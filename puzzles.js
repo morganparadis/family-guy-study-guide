@@ -134,7 +134,7 @@ const startPuzzles = h => {
   };
   const order = () => rack({ key: 'order', more: ['Next four', 'Try four more'], deal: run => ({
     want: deal(run).sort((a, b) => place.get(a.ep) - place.get(b.ep)),
-    top: run => `<div class="row spread"><b>What came first?</b><b>${run ? `${run} in a row` : F.best.order ? `Best run: ${F.best.order}` : 'Oldest at the top'}</b></div><p>Put these in the order the episodes aired, with the oldest at the top. Drag them, or use the arrows.</p>`,
+    top: run => `<div class="row spread"><b>What came first?</b><b>${run ? `${run} in a row` : F.best.order ? `Best run: ${F.best.order}` : 'Oldest at the top'}</b></div><p>Put these in the order the episodes aired, with the oldest at the top. Drag them, or use the arrows. Getting it right pays 4 points, and more when you do it several times in a row.</p>`,
     pic: x => `<a class="or-pic" href="${epHref(x.ep)}" tabindex="-1" aria-hidden="true">${scene(x.ep) || faceOf(x.who)}</a>`,
     note: x => `<a href="${epHref(x.ep)}">${esc(x.ep.title)}</a>, ${x.ep.code}, ${new Date(x.ep.date + 'T12:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}` }) });
   return { sort, order, plot: () => plotGame({ ...h, rack }), done: () => F.sortNow?.day === day() && F.sortNow.n === todays() && isDone(F.sortNow) };
