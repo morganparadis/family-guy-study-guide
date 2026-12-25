@@ -13799,6 +13799,7 @@ const NOTES_RAW = String.raw`
 17|20|R|People|Chip and Joanna Gaines|The home makeover couple unveils the school's new name and bickers through the ceremony.
 17|20|R|People|James Woods|The actor's name comes off the high school, and the episode takes a few shots at his Twitter posts.
 17|20|R|People|Sean Hannity|The show gets a laugh from a picture of the news host's face.
+17|20|L|Small facts|Peter's tribute to Peter|Peter's memorial video for Mayor West drifts into footage of Peter himself making trick basketball shots.
 18|6|R|TV|MTV Beach House|Carter sends the whole gang to this 1990s party spot so that Peter can be caught in a trap.
 18|6|L|Small facts|Tom Tucker was Carter's choice|By the time Peter is ready to propose, Lois is already engaged to Tom Tucker, because her father pushed for it.
 18|6|L|Small facts|Peter's mix tape|Peter uses a very 1990s method to win Lois back. He makes her a mix tape.
@@ -14619,6 +14620,7 @@ const NOTES_RAW = String.raw`
 16|5|L|Places and things|The Griffins' lighthouse|In the Wes Anderson version, the family lives in a lighthouse. When the brewery is no longer available, they put on Peter's play right outside it.
 16|5|L|Hidden details|Lois pans the whole thing|At the end of the Michael Bay segment, Peter asks Lois to pick her favorite of the three stories. She admits that she did not like the episode.
 17|14|L|Small facts|Three friends, no results|After the brewery flood, Peter's friends agree to help him get in shape. Ordinary diet and exercise go nowhere, which is why Quagmire turns to the basement.
+17|14|L|Small facts|The weight goes, the skin stays|Quagmire's plan works on Peter's weight, but he is left with a lot of loose skin afterward.
 19|1|L|Hidden details|A resort with a view of the view|Lois goes to calm down at a place called Vista Del Vista. Since "vista" means "view" in Spanish, the fancy name goes in a circle.
 19|1|L|Small facts|Nobody begs Lois to stay|When Lois suggests going away to a resort, the family is quick to support her. They have realized that they will get the house to themselves.
 19|1|L|Small facts|Lois stands by her word|Lois's classmates at the resort are horrified by the curse she picks to center herself. Rather than choose another, she defends it and leaves.

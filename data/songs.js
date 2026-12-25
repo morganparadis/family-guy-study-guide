@@ -618,6 +618,7 @@ const SONGS_RAW = String.raw`
 24|6|Kokomo, at the volcano|played|The Beach Boys|Gollum complains that this is no music to die to.|"The Lord of the Rings"|fantasy gollum volcano
 24|7|She Bangs|played|Ricky Martin|It is on the radio as Meg and Brian plan her list, and returns for their trip.||bucket list travel
 24|12|You Oughta Know|cover|Dr. Hartman|The doctor sings an angry breakup song in a music video game.|Alanis Morissette|rock band video game
+24|12|Torn|played|Natalie Imbruglia|It is on Joe's playlist for bathroom emergencies, and it plays through the daydream that helps Peter keep his friends.||joe playlist nineties friendship
 24|13|As Gentle as Silence|cover|Elle|Elle seems to be playing this hymn on the harp at Stewie and Rupert's wedding.|The modern hymn|harp wedding elle hitler
 24|14|Careless Whisper|cover|Peter Griffin|Peter shops for a used saxophone and tries the solo.|George Michael|saxophone store
 24|15|Lady Marmalade at the French court|played|Labelle|The nobles dance to a disco hit.||history france dance

@@ -435,6 +435,7 @@ const REFERENCES_RAW = String.raw`
 15|7|Books & stage|plot|Huckleberry Finn|The second of three classics Peter works through while he is locked in a stranger's library.
 15|7|Books & stage|plot|Of Mice and Men|The third of three classics Peter works through, as he is being arrested.
 15|9|Books & stage|title|How the Grinch Stole Christmas|The episode's name puts Peter in the place of this Dr. Seuss character.
+15|9|Brands & games|scene|GoPro|The family wears these small head cameras for a sled ride on an antique table, so the crash plays out in six frames at once.
 15|10|Movies|title|Passenger 57|The episode's name puts a weight joke into this Wesley Snipes film.
 15|15|Movies|title|Cop and a Half|Peter helps Joe solve cases in an episode named like this Burt Reynolds comedy.
 15|17|Music|scene|Centerfield|Walter Murphy's score for the baseball story is meant to put viewers in mind of this John Fogerty song.
@@ -465,6 +466,7 @@ const REFERENCES_RAW = String.raw`
 16|14|TV|scene|The Last Ship|Eric Dane notices that the guys' caps show the made-up ship from this series.
 16|16|TV|scene|South Park|Peter's invented show history includes nineteen cancellations, two assassination attempts, and some teasing from this cartoon.
 16|16|People|scene|Doodles Weaver|In the 1956 version of the show, Brian's real name turns out to belong to this comedian from Spike Jones's band.
+16|18|Music|scene|Coachella|Hammer teaches Peter about this desert music festival as part of his lessons in being young.
 16|20|Books & stage|title|Are You There God? It's Me, Margaret|The episode's name puts Peter into this Judy Blume novel.
 17|1|TV|title|Married... with Children|The season 17 opener makes this Fox sitcom's name much darker.
 17|2|Movies|title|Dead Man Walking|Brian lets himself go in an episode named like this death row drama.
@@ -474,6 +476,8 @@ const REFERENCES_RAW = String.raw`
 17|7|Brands & games|scene|GoldenEye 007|Meg and Peter escape a firing squad in the style of this shooter.
 17|8|Movies|scene|Guardians of the Galaxy|Herbert is regrown from a small piece of himself, like this film's tree creature.
 17|9|Music|scene|Ebony and Ivory|A piano-playing pair gets hired only because a shareholder loves this Paul McCartney and Stevie Wonder duet.
+17|9|TV|scene|Friends|Peter works the opening song from this New York sitcom into his eulogy for Angela.
+17|9|TV|scene|Billy on the Street|Peter turns up as a guest on this Eichner street show and objects to all the yelling at strangers.
 17|11|History & news|plot|Donald Trump|Peter moves the family to Washington to work as this president's press secretary.
 17|11|TV|scene|Jeopardy!|The family gets home in time to see Peter on this quiz show.
 17|11|Brands & games|scene|Diet Coke|A button on Donald Trump's desk is based on the real one that he pressed to order this drink.
@@ -509,6 +513,7 @@ const REFERENCES_RAW = String.raw`
 19|5|Movies|plot|The Godfather|Asked to do an honor for Joe's daughter, Peter starts acting like a mob boss.
 19|5|Movies|scene|Fargo|Lois puts Brian into a wood chipper.
 19|5|Movies|scene|Apollonia Vitelli|Chris's bride has a name and a fate that echo those of Michael's doomed first wife in "The Godfather."
+19|6|TV|scene|Wheel of Fortune|One of the jokes about Peter's tiny arms makes him a contestant on this game show.
 19|8|Movies|scene|Metropolis|A spooky clerk pops up behind the couch to recommend this Fritz Lang film.
 19|9|Books & stage|scene|How the Grinch Stole Christmas|A jealous Lois sneaks home on Christmas Eve to steal the presents and the tree.
 19|11|Movies|scene|Fast Times at Ridgemont High|The guys finish wrecking a borrowed sports car the way this film did.
@@ -600,6 +605,8 @@ const REFERENCES_RAW = String.raw`
 23|18|People|scene|Luke the Evangelist|A Gospel author is the earliest writer that Brian and Stewie visit in the time machine.
 24|0|People|scene|Andie MacDowell|This romantic comedy star tells Lois that her career matters less than she thinks.
 24|3|History & news|scene|Fleet Week|The Clam fills up with sailors because the town is holding its own version of this Navy event.
+24|3|People|scene|Bowen Yang|The big joke in the drag show's song is this comedian's name.
+24|3|History & news|scene|Success Kid|The child from this internet picture is one of the familiar faces that show up once Stewie falls for memes.
 24|4|People|scene|Matt Lauer|When the missing dinner guests turn up locked in storage, suspicion falls on this former morning show host.
 24|6|Books & stage|plot|The Lord of the Rings|A quest to destroy Chris's old earring in the fires of a volcano.
 24|8|Books & stage|plot|To Kill a Mockingbird|The first of three stage productions, performed sloppily by the cast.
@@ -609,6 +616,10 @@ const REFERENCES_RAW = String.raw`
 24|10|Movies|plot|Western films|Peter leads a band of gunslingers guarding a rich man's train journey in an episode-long spoof of this genre.
 24|12|Brands & games|scene|G.I. Joe|Dr. Hartman finds a childhood action figure somewhere surprising.
 24|12|People|scene|Chris Christie|Peter takes his unusual find to an auction house owned by this former New Jersey governor.
+24|12|Music|scene|Torn|Joe has this 1990s ballad on a very specific playlist, and it later scores the fantasy that helps Peter save his friendships.
+24|12|People|scene|Natalie Imbruglia|Joe's playlist for bathroom emergencies includes this singer's biggest hit.
+24|12|People|scene|Sarah McLachlan|Brian brings up this singer while he is at the animal shelter.
+24|12|Music|scene|Milkshake|Stewie borrows a line from this Kelis hit of the early 2000s.
 24|14|People|scene|Alex Guerrero|Tom Brady's health guru explains why Joe's sleep medicine gives him a second personality.
 24|15|History & news|plot|French Revolution|Chris is the king and Meg is his queen in one of Brian's history lessons.
 24|15|Movies|scene|Moulin Rouge!|The royal parties borrow their music from this Baz Luhrmann film.
