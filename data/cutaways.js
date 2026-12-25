@@ -258,7 +258,7 @@ const CUTAWAYS_RAW = String.raw`
 3|5|Peter's stupid calls|Peter Griffin|Peter knows about dumb phone calls, having once lied to Lois that he was at work.||telephone excuse fib caught
 3|5|Stewie performs "Rocket Man"|Stewie Griffin|Stewie offers Meg lessons in cool with a spoken-word "Rocket Man" in the style of William Shatner.|"Rocket Man"; William Shatner|elton john smoking stool performance
 3|5|Meg stays at Mr. Berler's|Meg Griffin|Meg visits Mr. Berler's home overnight and leaves with the answers to a test.||teacher school exam cheating
-3|5|Mom has her ways|Lois Griffin|Lois has an unexplained talent for obtaining things, such as the plans to the DiMico home.||blueprints house spy break in
+3|5|Mom has her ways|Lois Griffin|Lois has an unexplained talent for obtaining things, such as the plans to the D'Amico home.||blueprints house spy break in
 3|5|Jesus and Moses with guns||A history film at the National Gun Association shows Jesus and Moses beating the Romans with firearms.|National Rifle Association|nra bible propaganda movie weapons
 3|6|Peter's anniversary gift|Meg Griffin|Meg brings up an earlier present that Peter gave Lois for their anniversary.||marriage terrible romantic wrapped
 3|6|Peter fails simple tasks|Lois Griffin|Lois complains that even the easiest job is beyond Peter, and gives an example.||errand chore incompetent husband
@@ -906,7 +906,7 @@ const CUTAWAYS_RAW = String.raw`
 6|7|Meg and the aliens|Peter Griffin|Peter swears off treating Meg as though she were from outer space.|Aliens|extraterrestrial sci-fi monster daughter
 6|7|Richer than Bob Saget|Stewie Griffin|Stewie promises Brian that their coming wealth will top Bob Saget's.|Bob Saget|full house money comedian flipping
 6|7|I'm Rich and You're Poor, But Let's Dance Together|Lois Griffin|Peter brings Meg to a movie about dancers from opposite sides of the tracks.|Step Up / Save the Last Dance|teen romance film theater class
-6|7|Peter confronts Connie DiMico|Meg Griffin|Meg can hardly believe that Peter took her side against Connie DiMico.||school popular girl bully defend
+6|7|Peter confronts Connie D'Amico|Meg Griffin|Meg can hardly believe that Peter took her side against Connie D'Amico.||school popular girl bully defend
 6|7|The Flintstones see a marriage counselor|Peter Griffin|Peter fears Michael Milano might turn out as rotten a husband as Fred Flintstone.|The Flintstones|wilma bedrock therapy couple cartoon
 6|7|Jodie Foster, bad man|Peter Griffin|Peter suspects Michael Milano of being a bad man and names Jodie Foster as another.|Jodie Foster|actress boyfriend gender suspicion
 6|7|72 virgins in Heaven|Peter Griffin|Peter finds Meg and Michael a lovelier sight than the virgins awaiting a suicide bomber.||afterlife paradise terrorist martyr
@@ -918,7 +918,7 @@ const CUTAWAYS_RAW = String.raw`
 6|8|Will Smith's nice clean rap|Stewie Griffin|Stewie thinks he's more popular at the high school than Will Smith's family-friendly hip-hop.|Will Smith|fresh prince music lyrics no cursing
 6|8|Helen Hunt's offer|Peter Griffin|Peter prefers free McBurgertown burgers to an advance he once got from Helen Hunt.|Helen Hunt|actress mad about you fast food
 6|8|Old married couple|Stewie Griffin|Stewie tells Connie they'll soon be bickering like longtime spouses.||elderly husband wife arguing relationship
-6|8|Robin Williams' jumping-off point|Stewie Griffin|Peter says suing a burger chain is easier than feeding Robin Williams ideas to riff on.|Robin Williams|improv comedian impressions props stand-up
+6|8|Robin Williams' jumping-off point|Peter Griffin|Peter says suing a burger chain is easier than feeding Robin Williams ideas to riff on.|Robin Williams|improv comedian impressions props stand-up
 6|9|Foghorn Leghorn at KFC|Cleveland Brown|Cleveland swore off KFC because of how Colonel Sanders treated Foghorn Leghorn.|Looney Tunes / KFC|chicken rooster fried bucket
 6|9|Peter's other family|Peter Griffin|Peter says there's a second family that values him just as he is.||secret wife kids double life
 6|9|Peter loses his wallet|Peter Griffin|With his wallet gone, Peter can't pay for a haircut, a traffic ticket, or a movie rental.||montage money barber cop video store

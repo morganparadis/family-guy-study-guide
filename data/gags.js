@@ -176,7 +176,7 @@ const GAGS_RAW = String.raw`
 8x20|He is a creature in the asteroid cave
 19x2|He helps Stewie with a photo collage
 19x7|He joins an animal sing-along
-# Greased-Up Deaf Guy|who|A slippery man who can never be caught.
+# Greased-Up Deaf Guy|who|A slippery man whom hardly anybody can catch.
 3x1|He is a contest at the company picnic
 4x1|He is back when the show returns
 4x2|He runs through a school movie parody
@@ -249,7 +249,7 @@ const GAGS_RAW = String.raw`
 3x6|Peter helps him get a date
 3x9|He brings his dog to collect Brian
 3x21|Young Peter laughs in his face
-4x6|He sings backup in a song about Peter
+4x6|He sings backup in a song about Peter that was cut
 4x12|He warns the guys about a giant wave
 4x21|He comes to Quagmire's fake funeral
 5x18|He sends Peter back to 1984
@@ -406,7 +406,7 @@ const GAGS_RAW = String.raw`
 4x8|Peter, Brian, Chris, and Stewie drink ipecac to see who can hold out longest
 4x19|Brian's retching reuses the sounds from the ipecac contest
 5x8|Brian gets sick after kissing Meg and blames the booze
-5x14|Stewie feeds a rat a bottle of sauce to get more on his steak
+5x14|Stewie feeds a rat a bottle of sauce, and it comes back up on a steak
 5x15|Too much Communion wine makes Stewie sick, and the town suspects Satan
 8x17|Stewie loses it while he and Brian are locked in a bank vault
 11x4|The ipecac contest runs in reverse as time flows backward
@@ -777,7 +777,7 @@ const GAGS_RAW = String.raw`
 4x5|Peter asks Cleveland to explain the S on Superman's chest
 4x21|Mayor West gets rid of Alex Trebek with the backward name trick
 4x30|Stewie feels as invincible as Superman, which cues a Wonder Woman gag
-6x4|The police search the Fortress of Solitude and find Consuela cleaning
+6x5|The police search the Fortress of Solitude and find Consuela cleaning
 11x2|Peter regrets never seeing Clark Kent and Lois Lane get together
 11x16|Carl spots that a land-grab scheme is lifted from the 1978 movie
 14x6|Quagmire compares Karen's strength to Superman on a date
@@ -820,7 +820,6 @@ const GAGS_RAW = String.raw`
 4x30|Stewie asks his future self whether Walt was ever unfrozen
 5x17|Brian doubts Lois can connect with people, cueing a gag about Disney cows
 6x2|Peter takes Brian's ticket and goes to Disney on Ice with Jillian
-6x4|A fourth Aladdin movie sends Jafar for an eye exam
 6x5|Stewie bans cheap sequels, including one where Jafar needs glasses
 6x12|Peter remembers Michael J. Fox being miscast as Zorro
 8x1|One universe turns everyone into classic Disney-style animation
@@ -1175,7 +1174,7 @@ const GAGS_RAW = String.raw`
 4x26|A DVD gag salutes the cast that nobody remembers
 5x8|Garrett Morris shouts the news for the hard of hearing again
 5x17|Peter meant to bring back John Belushi and got somebody else
-6x4|Tom Tucker signs off like Dennis Miller
+6x5|Tom Tucker signs off like Dennis Miller
 9x14|Quagmire rates women as if they were sketches
 12x11|Jim Breuer does his Joe Pesci
 16x9|Peter dances the Chippendales audition with a ghost
@@ -1547,7 +1546,7 @@ const GAGS_RAW = String.raw`
 2x16|Lois knows what a mob boss owes on a wedding day
 4x22|Christopher Moltisanti helps Stewie dig
 4x27|Peter admits that he never liked "The Godfather"
-6x4|The screen goes black, and Stewie complains
+6x5|The screen goes black, and Stewie complains
 12x6|A Sopranos actor voices the family's new dog
 13x7|Stewie tells the wrong joke near Tony Sirico
 15x2|Frank Sinatra Jr. tries out his Don Corleone
@@ -2887,7 +2886,7 @@ const GAGS_RAW = String.raw`
 4x1|Peter pretends to be him, then steals his Passion follow-up
 5x6|His apology makes things worse
 5x16|Stewie had to speak right after the Braveheart speech
-6x4|Peter borrows a line from Lethal Weapon 2, and Brian objects
+6x5|Peter borrows a line from Lethal Weapon 2, and Brian objects
 9x15|Peter shouts into a phone the way he does in Ransom
 15x5|The Griffins bring their own copy of Braveheart to a theater
 22x6|Braveheart makes Boston Stewie cry

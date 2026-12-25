@@ -739,7 +739,7 @@ const ARCS = [
     beats: [
       { ep: '3x8', kind: 'start', name: 'Meet the Goldmans', say: 'Mort and Muriel arrive as the parents of the boy who will not leave Meg alone.' },
       { ep: '3x15', kind: 'turn', name: 'Robbed during a song', say: 'Mort sings to himself while Peter helps himself to the steroids.' },
-      { ep: '4x8', kind: 'turn', name: 'Paid in Meg', say: 'Peter owes him $34,000, so Mort accepts a daughter, and Lois has to trick her way out of the deal.' },
+      { ep: '4x8', kind: 'turn', name: 'Paid in Meg', say: 'Peter owes him $34,000, so Mort accepts a daughter, and Lois sets a trap to get her out of the deal.' },
       { ep: '8x14', kind: 'callback', name: 'The stand-in', say: 'Peter pays him to be his substitute with Angela, then remembers at the bar that Mort is still there.' },
       { ep: '9x1', kind: 'turn', name: 'Muriel is murdered', say: 'She walks in on Diane planting evidence, and Mort goes home alone.' },
       { ep: '10x15', kind: 'payoff', name: 'Burn it down', say: 'Muriel was the one who kept the store going, so without her he is broke, and arson looks like a business plan.' },

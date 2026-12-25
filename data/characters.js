@@ -13,7 +13,7 @@ const CHARACTERS_RAW = String.raw`
 - He studied trombone at junior college and still had the chops to play at Chris's school open house.|4x2
 - Violin lessons from Mr. Washee Washee made him brilliant and so traumatized that he smashed the instrument and quit for good.|15x13
 - He once hid balloons, confetti, and a victory banner in the ceiling and waited 15 years to win an argument with Lois.|4x14
-- An IQ test placed him below the threshold for intellectual disability, and he took the news badly behind the wheel.|4x6
+- An IQ test placed him below the threshold for intellectual disability, and he took the news badly.|4x6
 - His bulk gives him his own gravity: Brian tossed household objects at him and they settled into orbit.|4x17
 - Thirty burgers in one sitting gave him a stroke. Three months of symptoms vanished after five minutes at a stem cell lab.|6x8
 - The years of picking on Meg trace back to his own childhood, when his sister Karen did the same things to him.|14x6
@@ -613,7 +613,7 @@ const CHARACTERS_RAW = String.raw`
 # nate-griffin|Nate Griffin|Nathaniel Griffin|Peter's ancestor||3x14
 > Peter found him in the library records, and nothing about the family tree was simple after that.
 - He was enslaved by the Pewterschmidts, and Peter collected reparations for it from Carter.|3x14
-- Peter spent that money on turning his house into a copy of the Pee-wee's Playhouse set.|3x14
+- Peter spent that money on his own copy of the Pee-wee's Playhouse set at home.|3x14
 - He eloped with a Pewterschmidt daughter, so the two families were joined long before Peter and Lois.|4x27
 - He founded the Department of Motor Vehicles for the specific purpose of annoying white people.|4x27
 - His original name is said to have been Richard Bachman, and he picked Nate Griffin as his American name.|
@@ -886,7 +886,7 @@ const CHARACTERS_RAW = String.raw`
 # jonathan-weed|Mr. Weed|Jonathan Weed|Peter's toy factory boss|Carlos Alazraqui|1x1
 > He built a happy little toy empire, then lost a fight with a dinner roll.
 - He owns and manages the Happy-Go-Lucky Toy Factory, which makes him Peter's boss in the early episodes.|1x1
-- He was born Jonathan Bermudagrass, and the shorter name was handed to his grandfather on arrival in America.|3x9
+- His first name is Jonathan. His grandfather was born a Bermudagrass and got the shorter name on arrival in America.|3x9
 - Peter once threw a broken-off piece of Michelangelo's David through his window, and Weed named it Eduardo and kept it.|1x1
 - He roots against the New York Yankees as a loyal Boston Red Sox fan.|3x3
 - Alongside a sensitivity instructor, he decided that Peter needed women's sensitivity training.|2x8
@@ -1145,7 +1145,7 @@ const CHARACTERS_RAW = String.raw`
 - Chris suggested that divorce would be simpler, and she turned the idea down.|4x2
 - She killed her husband herself by hiding a bear in his oatmeal.|4x2
 - She was last seen at a motel with the bear and remains a fugitive.|4x2
-- She makes a cameo during the song about how slow Peter is.|4x6
+- She was in a song about how slow Peter is, but it was cut from the episode.|4x6
 # derek-wilcox|Derek Wilcox|Derek Wilcox|Jillian's annoyingly perfect husband|John Viener|7x14
 > Brian looked very hard for a flaw and only made himself feel worse.
 - He married Brian's former girlfriend Jillian.|7x14
@@ -1179,7 +1179,7 @@ const CHARACTERS_RAW = String.raw`
 - Peter owed the mob a favor, and the price was spending an evening with Paulie.|2x16
 - He was a man whom absolutely nobody could stand.|2x16
 - He got attached to Peter and wanted to spend all of his time with him.|2x16
-- He misread a complaint from Lois and put a hit out on her.|2x16
+- He misread a complaint about Lois and put a hit out on her.|2x16
 - He was shot dead before he could call the hit off.|2x16
 - His supposed grave is found later, in the family's movie.|
 - He appears on the cruise ship of dead characters that Peter hallucinates.|18x17

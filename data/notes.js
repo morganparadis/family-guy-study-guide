@@ -60,7 +60,7 @@ const NOTES_RAW = String.raw`
 1|1|L|Behind the scenes|Quagmire sounds like old radio ads|Quagmire's patter imitates the rapid-fire pitchmen of 1950s radio commercials, while Brian is simply MacFarlane's everyday voice.
 1|1|L|Behind the scenes|Lois's voice began on a stage|Alex Borstein based Lois on a cousin and had already used the voice for a redheaded mother in a Los Angeles stage show. MacFarlane asked her to speed it up.
 1|1|L|Behind the scenes|Borstein signed on blind|Borstein was working on MADtv when she recorded for the pilot, and she had neither met MacFarlane nor seen a single drawing.
-1|1|L|Behind the scenes|The first Meg went uncredited|Lacey Chabert voiced Meg for the first 15 episodes produced, but a contract arrangement kept her name off the credits.
+1|1|L|Behind the scenes|The first Meg went uncredited|Lacey Chabert voiced Meg in season 1 and most of the episodes made along with it, but a contract arrangement kept her name off the credits.
 1|1|L|Behind the scenes|Why Meg changed voices|Lacey Chabert left because school and her part on Party of Five took up her time. Mila Kunis of That '70s Show took over as Meg.
 1|2|R|TV|Looney Tunes|Peter gives Wile E. Coyote a lift through the desert, and the two of them flatten the Road Runner.
 1|2|R|Brands & games|Raisin Bran|The cereal's sun mascot tips two scoops of enormous raisins onto Quahog.
@@ -267,7 +267,7 @@ const NOTES_RAW = String.raw`
 2|2|R|People|Rosie O'Donnell|Peter points to her role in a 1992 baseball film as an example of bonding with a dad.
 2|2|R|Places|Harvard University|Peter tries to convince the Pope they are in Boston by passing off a barn as the famous college.
 2|2|R|Places|Yale University|When the Pope says he sees only a barn, Peter teases him as a graduate of Harvard's rival.
-2|2|L|Behind the scenes|Pulled off the air after this one|Weak ratings led Fox to take the show off its schedule after this episode. The remaining season 2 episodes started in March.
+2|2|L|Behind the scenes|Pulled off the air after this one|Weak ratings led Fox to take the show off its schedule after this episode. Apart from a one-night return in December, the rest of season 2 waited until March.
 2|2|L|Hidden details|The banquet hall's sales pitch|A sign outside the Quahog Mariners Banquet Hall proudly announces that the place no longer smells of urine.
 2|2|L|Callbacks across seasons|Another church scene from the pilot|The scene of Peter in church was first animated for the show's original pilot.
 2|2|L|Behind the scenes|Joe's voice actor is Superman too|Patrick Warburton voices Superman here. He had already played the hero with Jerry Seinfeld in a commercial for American Express.
@@ -313,7 +313,7 @@ const NOTES_RAW = String.raw`
 2|4|L|Behind the scenes|The first episode on Adult Swim|When Cartoon Network's Adult Swim picked up Family Guy, this was the first episode it showed.
 2|4|L|Hidden details|The dream is about growing old|Brian describes the Logan's Run dream on a psychiatrist's couch, where it reveals how worried he is about dying.
 2|4|L|Places and things|A candy bar called Middlefingers|The candy bar Peter has his eye on is named Middlefingers.
-2|4|L|Quahog history|Brian starts falling for human women|This is noted as the first episode where Brian shows romantic interest in human women.
+2|4|L|Quahog history|Brian's crush takes over the story|Brian had already shown feelings for Lois in "Peter, Peter, Caviar Eater." Here, his crush on a human woman drives a whole episode for the first time.
 2|4|L|Hidden details|Lois wears the unlucky sweater|Lois is later seen in the same light blue sweater that Stewie had an accident on earlier in the episode.
 2|4|L|Hidden details|Who is tending the Clam?|Horace is not behind the bar at The Drunken Clam. The bartender is a bald man with glasses who is a background extra in other episodes.
 2|4|L|Contradictions and retcons|What color was Peter's wedding suit?|The new wedding photo on the wall has Peter in black, but most flashbacks show blue. The photo turns blue in "The Kiss Seen Around the World," then "Peter & Lois' Wedding" returns to black.
@@ -337,7 +337,7 @@ const NOTES_RAW = String.raw`
 2|6|R|Books & stage|Entertainment Weekly|Death asks for a copy of the magazine because his own picture is in it.
 2|6|R|Brands & games|DuMont Television Network|Death says the Griffins' television is old enough to pick up this long-gone network.
 2|6|R|TV|The Simpsons|Its later Halloween segment "Reaper Madness" uses a similar plot, with Homer forced to fill in for Death.
-2|6|R|TV|The Norm Show|Norm Macdonald, the first voice of Death, had this CBS sitcom on the same night as Fox's lineup.
+2|6|R|TV|The Norm Show|Norm Macdonald, the first voice of Death, had this sitcom on ABC at the time.
 2|6|R|Movies|Titanic|With Death out of action, Jack floats in the freezing ocean and simply will not die.
 2|6|R|Music|I Don't Want to Wait|Paula Cole's theme for Dawson's Creek plays as Peter considers the show's cast.
 2|6|R|TV|Dawson's Creek|Peter has to deal with the young cast of the teen drama as part of his duties as Death.
@@ -347,7 +347,7 @@ const NOTES_RAW = String.raw`
 2|6|L|Small facts|Tom Snyder outlived the joke|The talk show host Death was sneaking up on lived another seven years. He died on July 29, 2007, from complications of leukemia.
 2|6|L|Hidden details|Fox has DuMont in its family tree|Fox grew from the Metromedia stations, which themselves came from DuMont. The dead network Death jokes about is a distant ancestor of the one airing the show.
 2|6|L|Small facts|The Simpsons had the same idea later|Homer also kills Death and has to do his job in "Reaper Madness," a 2003 Simpsons Halloween segment. Al Jean said he learned about the Family Guy version only after it aired.
-2|6|L|Behind the scenes|What Fox was showing that Wednesday|When the episode aired, Fox had Beverly Hills, 90210 on against Dawson's Creek, followed by Get Real.
+2|6|L|Behind the scenes|What Fox had against Dawson's Creek|That season, Dawson's Creek was on The WB on Wednesday nights, and Fox had Beverly Hills, 90210 on against it.
 2|6|L|Small facts|Tom goes after Diane with a chainsaw|With nobody able to die, Tom Tucker takes a chainsaw to Diane Simmons on the air. Death switches off the set before viewers see what happens.
 2|6|L|Quahog history|Dr. Hartman and Death debut|Dr. Elmer Hartman, the family's hopeless physician, first appears here, as does Death. Adam Carolla voices Death in every later appearance.
 2|6|L|Hidden details|Stewie's email address|Stewie's Yahoo address announces his plans for his mother: loismustdie@yahoo.com.
@@ -949,7 +949,7 @@ const NOTES_RAW = String.raw`
 3|20|R|People|Ricky Martin|The Latin pop singer is named in Brian and Stewie's musical number.
 3|20|R|People|Marquis de Sade|Brian and Stewie work the French writer's name into their traveling song.
 3|20|R|TV|Late Night with Conan O'Brien|The road song mentions Triumph, the Insult Comic Dog, a puppet made famous on this talk show.
-3|20|R|Movies|Road to Morocco|This 1941 comedy inspired the episode, and Brian and Stewie again sing their own version of its title song.
+3|20|R|Movies|Road to Morocco|This 1942 comedy inspired the episode, and Brian and Stewie again sing their own version of its title song.
 3|20|R|People|Phylicia Rashad|The actress gets a mention in the song Brian and Stewie sing on their trip.
 3|20|L|Small facts|The second Road to trip|This is Brian and Stewie's second road trip episode, following "Road to Rhode Island."
 3|20|L|Behind the scenes|It was almost "European Road Show"|The episode was called "European Road Show" before it became "Road to Europe."
@@ -1075,7 +1075,7 @@ const NOTES_RAW = String.raw`
 4|1|L|Places and things|The Park Barrington Hotel|This made-up Manhattan hotel is where Peter and Lois steal Mel Gibson's film.
 4|1|L|Behind the scenes|The Pinocchio joke came from Mom|The Geppetto and Pinocchio cutaway grew out of an off-color joke Seth MacFarlane heard his mother tell her friends when he was a child.
 4|1|L|Behind the scenes|Why the original Flint was hired|Seth Green explained that the cast did not imitate Flint themselves because having the original actor gives the cameo more weight.
-4|2|R|Books & stage|Nineteen Eighty-Four|Mrs. Lockheart teaches her class about this George Orwell novel.
+4|2|R|Books & stage|Nineteen Eighty-Four|Mrs. Lockhart teaches her class about this George Orwell novel.
 4|2|R|People|Mark Twain|Brian dresses as the author to teach, and complains about the short presidency of James Garfield.
 4|2|R|Brands & games|Cap'n Crunch|Chris sees Brian's Mark Twain costume and takes him for the cereal mascot.
 4|2|R|People|James Garfield|Brian, playing Mark Twain, calls the president's brief time in office corrupt.
@@ -1093,7 +1093,7 @@ const NOTES_RAW = String.raw`
 4|2|R|TV|The View|Stewie describes a dream in which he hatched from an egg belonging to Elisabeth Hasselbeck, a co-host of this talk show.
 4|2|R|TV|MADtv|Guest starring in the sketch show's 12th season, Seth MacFarlane used a scene from this episode in a skit about two failed early versions of Family Guy.
 4|2|L|Hidden details|The opening credits promise too much|The Greased-up Deaf Guy is seen in the opening credits but never turns up in the episode itself.
-4|2|L|Hidden details|"1984" could be a Van Halen clue|Mrs. Lockheart's book shares its name with the Van Halen album that includes "Hot for Teacher." That song's video features a stripping teacher, which suits this plot.
+4|2|L|Hidden details|"1984" could be a Van Halen clue|Mrs. Lockhart's book shares its name with the Van Halen album that includes "Hot for Teacher." That song's video features a stripping teacher, which suits this plot.
 4|2|L|Quahog history|Buddy Cianci Junior High's last bell|This is the final episode in which Buddy Cianci Junior High School appears.
 4|2|L|Contradictions and retcons|Brian gets the rap coasts wrong|Brian says Biggie and Tupac both stood for the West side. Both came from the East, and only Tupac represented the West.
 4|2|L|Hidden details|The police officer understands Stewie|Not everyone can follow what Stewie says, but the police officer in this episode clearly does.
@@ -1136,14 +1136,14 @@ const NOTES_RAW = String.raw`
 4|4|R|People|Jimmy Fallon|Peter beats up the comedian for laughing and staring into the camera during his "Saturday Night Live" sketches.
 4|4|R|TV|The Carol Burnett Show|Peter says that the star of this variety show laughed on camera too, but that she had earned it.
 4|4|R|Music|Counting Crows|The band seems to be the musical guest, standing with Peter and the cast as he waves good night.
-4|4|R|People|Chevy Chase|Peter ends his hosting turn by sending good thoughts to "Chevy," presumably meaning this comedian.
+4|4|R|People|Chevy Chase|Peter ends the "Saturday Night Live" visit by sending good thoughts to "Chevy," presumably meaning this comedian.
 4|4|R|TV|Showtime at the Apollo|The variety show starts once the "Saturday Night Live" ending is over, matching the order in which NBC stations used to run them.
 4|4|L|Hidden details|Craig Hoffman is a real name|The character Craig Hoffman shares his name with the man who was supervising producer for the first three seasons.
 4|4|L|Callbacks across seasons|Gene Simmons returns|Gene Simmons had already appeared in "Road to Europe," which revealed his past with Lois.
 4|4|L|Behind the scenes|Meg's singing voice is Tara Strong|Mila Kunis calls herself a terrible singer and asked not to sing in this period, so Tara Strong performed Meg's songs.
 4|4|L|Small facts|Brian first says how he votes|Brian mentions voting Democratic for the first time in this episode.
 4|4|L|Hidden details|Horatio Sanz is the odd one out|Peter wants to meet Horatio Sanz along with John Belushi, Gilda Radner, Chris Farley, and Phil Hartman. Only Sanz was still alive.
-4|4|L|Contradictions and retcons|Jimmy Fallon had not hosted yet|Jimmy Fallon is shown as the "Saturday Night Live" host. When the episode aired, he had not yet come back to the show in that role.
+4|4|L|Contradictions and retcons|Jimmy Fallon had not hosted yet|Jimmy Fallon is back on "Saturday Night Live" here. In real life, he had left the cast in 2004 and had not yet returned as a host.
 4|4|L|Small facts|The real cast that season|"Saturday Night Live" had wrapped its 30th season only weeks earlier. That cast included Tina Fey, Amy Poehler, Seth Meyers, Maya Rudolph, Will Forte, and Horatio Sanz.
 4|4|L|Small facts|Two of its cast joined "The Cleveland Show"|Will Forte and Jason Sudeikis, on "Saturday Night Live" at the time, later had parts in the spinoff. "Once Upon a Tyne in New York" features them as themselves.
 4|4|L|Quahog history|Meet Patty, Esther, and Ruth|The rest of Meg's circle of friends, Patty, Esther, and Ruth, make their debut here.
@@ -1197,7 +1197,7 @@ const NOTES_RAW = String.raw`
 4|6|L|Behind the scenes|Timer's first voice could not return|Seth MacFarlane tried to hire Lennie Weinrib, the original voice of the public service cartoon character Timer. Weinrib was elderly and did not remember the role. He died a year after the episode aired.
 4|6|L|Behind the scenes|Lois was not always feeding him easy questions|Peter's simple Trivial Pursuit questions were pure luck in the first draft. Executive producer David A. Goodman suggested having Lois choose them for him.
 4|6|L|Banned, cut, and changed|Peter's cut stunts|Dropped gags about Peter excusing his bad behavior included a test of how loudly he could yell. In another, he tackled a player about to score at a New England Patriots game.
-4|6|L|Banned, cut, and changed|A bulldozer replaced a wet-pants joke|Peter was first going to wet himself to answer his test results. Censors objected, so he has a drunk driver bulldoze half of the house.
+4|6|L|Banned, cut, and changed|A bulldozer replaced a wet-pants joke|Peter was first going to wet himself to answer his test results. Censors objected, so half of the house gets bulldozed instead.
 4|6|L|Banned, cut, and changed|Brian's swearing is on the DVD|Brian's crude gloating over Peter's test result was bleeped on TV and on the DVD's censored track. The uncensored track lets it play.
 4|6|L|Banned, cut, and changed|A whole song was thrown out|The orchestra had recorded a song in which Quahog spreads the news of Peter's diagnosis. Censors felt that it repeated one offensive word too often.
 4|6|L|Banned, cut, and changed|The kids nearly went to three homes|When Peter loses custody, the children were first going to be split up among Mort, Cleveland, and Quagmire. The show was not allowed to air that sequence.
@@ -1420,7 +1420,7 @@ const NOTES_RAW = String.raw`
 4|14|L|Behind the scenes|The writers bargained with Fox|Writers and network censors traded jokes, such as giving up a body part reference to keep a swear word. The staff missed what they lost but liked the finished episode.
 4|14|L|Behind the scenes|The opening filled a three-minute gap|The episode was three minutes too short, so the opening sequence was added late. Seth MacFarlane is especially proud of it.
 4|14|L|Behind the scenes|The montage was edited from DVDs|Dan Povenmire copied the montage clips from DVDs so nobody had to redraw them. Fox objected to two, even though both had already aired.
-4|14|L|Behind the scenes|DVD release and a festival showing|The episode was shown at the William S. Paley Television Festival. The three-disc DVD set came out in the United States on November 16, 2006, after its release in Europe and Australia.
+4|14|L|Behind the scenes|DVD release and a festival showing|The episode was shown at the William S. Paley Television Festival. The three-disc DVD set came out in the United States on November 14, 2006, after its release in Europe and Australia.
 4|14|L|Behind the scenes|The full cast and extra guests|All of the main cast members take part, with guests Keith Ferguson, Maurice LaMarche, Hunter Gomez, Stacey Scowley, and Wally Wingert. Walter Murphy composed the FCC song, titled "The Freakin' FCC."
 4|14|L|Small facts|What critics of the FCC said|Jim Dyke of the group Television Watch described the episode as a satire of the government reaching further and further into people's homes.
 4|15|R|Music|Heart's on Fire|John Cafferty's song from "Rocky IV" plays while Brian trains.
@@ -1530,7 +1530,7 @@ const NOTES_RAW = String.raw`
 4|18|L|Banned, cut, and changed|Stewie's crucifix line was removed|As Francis hangs a crucifix in the kitchen, Stewie makes a sarcastic remark about how it helps the appetite. Fox and syndicated versions cut it for religious reasons.
 4|18|L|Behind the scenes|Paula Abdul sang her song again|The crew could not separate Paula Abdul's voice from the old recording to remove MC Skat Kat. She came in and sang the song again so that Peter could take his place.
 4|18|L|Behind the scenes|The commentary gave away a death|A cast member on the DVD commentary spoke of the vaudeville duo as though they had died. "Saving Private Brian" had aired only nine days before the discs came out.
-4|18|L|Behind the scenes|Danny Smith is the Francis writer|Danny Smith wrote this episode, and he had written every Francis episode up to then, beginning with "Holy Crap."
+4|18|L|Behind the scenes|Danny Smith is the Francis writer|Danny Smith wrote this episode, and he had also written "Holy Crap," the first story about Francis.
 4|18|L|Banned, cut, and changed|Stewie's New Orleans joke was replaced|Stewie complains about his diaper from inside a quarantine box. The line first mentioned New Orleans, but it was written before Hurricane Katrina, so it was changed to a joke about Brian Dennehy.
 4|18|L|Banned, cut, and changed|Who kept the crucifix line|Cartoon Network, TBS, and the DVDs left in Stewie's crucifix joke, although Fox did not. A joke from Peter about the word "taint" was cut everywhere.
 4|18|L|Banned, cut, and changed|The Fonz could not hang on a cross|The statue in Peter's church was going to show the Fonz on a cross, but broadcast standards refused.
@@ -2040,7 +2040,7 @@ const NOTES_RAW = String.raw`
 5|2|L|Hidden details|A name out of order|Anne-Michelle Seiler's name is in the wrong alphabetical spot in the closing credits.
 5|2|L|Banned, cut, and changed|Not quite uncensored|The DVD case promises an uncensored show, but the topless guest on Brian and Stewie's radio program is still covered up.
 5|2|L|Behind the scenes|Prestige singers, silly noises|Performers who have sung at events like the Academy Awards recorded the "Weenie and the Butt" sound effects one by one. It took longer than planned because early takes did not sound polished.
-5|2|L|Behind the scenes|Gore Vidal plays himself|The author Gore Vidal voiced his own cameo. Phyllis Diller returned as Thelma, and Tamera Mowry made her third appearance on the show.
+5|2|L|Behind the scenes|Gore Vidal plays himself|The author Gore Vidal voiced his own cameo. Phyllis Diller plays Thelma, and Tamera Mowry made her third appearance on the show.
 5|2|L|Banned, cut, and changed|Thelma's line about Tom's Emmy|Thelma praises Tom's local Emmy with a word for disabled people that Fox normally banned. It aired anyway and drew anger from mental health advocates.
 5|2|L|Banned, cut, and changed|The secret of Jake's face|A scene explaining why Jake Tucker's face is upside down was written to follow Tom's apology to Peter, but it was dropped.
 5|2|L|Behind the scenes|The Peanuts gag came from another episode|The bleak "Peanuts" reunion was made for "Patriot Games" and moved here when that episode ran long. A studio employee found it depressing.
@@ -2354,7 +2354,7 @@ const NOTES_RAW = String.raw`
 5|10|L|Small facts|Robert Loggia goes viral in 2026|The airport cutaway with Robert Loggia found a new audience in 2026, when it became a popular joke on social media.
 5|11|R|Brands & games|Saints Row|Guest star Michael Clarke Duncan and Mila Kunis both voiced members of the same gang in this video game.
 5|11|R|Music|The Lonely Goatherd|As a bully, Peter dangles Joe from ropes like a puppet and performs this song from "The Sound of Music."
-5|11|R|Movies|Brokeback Mountain|Brian receives a film that tells this story from the viewpoint of the horses, one of which looks into the tent.
+5|11|R|Movies|Brokeback Mountain|Brian receives a script that tells this story from the viewpoint of the horses, one of which looks into the tent.
 5|11|R|People|Eartha Kitt|The tanned Stewie compares himself to the singer, then imitates her purr and her confrontation with President Johnson over Vietnam.
 5|11|R|History & news|Vietnam War|Stewie's Eartha Kitt impression includes her famous White House criticism of this war.
 5|11|R|Music|Kokomo|Stewie sings this Beach Boys song as he lies in his tanning bed.
@@ -2486,7 +2486,7 @@ const NOTES_RAW = String.raw`
 5|14|R|Music|U Can't Touch This|M.C. Escher's rap video spoofs MC Hammer's hit, with lyrics about going up, down, and sideways on stairs.
 5|14|R|Brands & games|Backrooms|Years later, JomJom412 used a remix of the Escher rap in a song that also samples Kane Parsons' web horror series.
 5|14|L|Callbacks across seasons|The sleazy salesman sells pajamas|The slick salesman who sells Peter flannel pajamas is a regular. He also turns up in "There's Something About Paulie," "Hell Comes to Quahog," "Model Misbehavior," and Stewie Griffin: The Untold Story.
-5|14|L|Small facts|Peter notices his own outfit|Peter jokes about his green shirt and tan pants, the first time the show points out that everyone always wears the same clothes.
+5|14|L|Small facts|Peter notices his own outfit|Peter jokes about the clothes he has on, the first time the show points out that everyone always wears the same clothes.
 5|14|L|Callbacks across seasons|Closets full of identical clothes|Earlier episodes hinted at the wardrobe joke. Lois folds a pile of matching outfits in "Brian in Love," and Stewie finds a row of matching shirts and pants in "Emission Impossible."
 5|14|L|Small facts|A birthday episode for Mike Henry|Mike Henry, the voice of Cleveland and the writer of this episode, turned 43 on the day it aired.
 5|14|L|Small facts|Rats cannot do that|Stewie feeds a rat a bottle of sauce until it throws up on a customer's steak. Real rats are not able to vomit.
@@ -2722,13 +2722,13 @@ const NOTES_RAW = String.raw`
 6|2|L|Hidden details|The pattern in Carl's movie list|Three of the movies Chris and Carl discuss star Elisabeth Shue and two star Jennifer Connelly. Event Horizon is the odd one out.
 6|2|L|Banned, cut, and changed|Chris's insult has two versions|Chris insults Brian at the end of the episode. The uncensored version uses a stronger word than the TV version.
 6|2|L|Behind the scenes|The end of the Jillian arc|The staff called Brian's romance "the Jillian arc." John Viener wrote its final chapter and Cyndi Tang directed.
-6|2|L|Behind the scenes|Praise for Drew Barrymore|Producer David A. Goodman admired Drew Barrymore's work as Jillian and was sorry that this was her last episode.
+6|2|L|Behind the scenes|Praise for Drew Barrymore|Producer David A. Goodman admired Drew Barrymore's work as Jillian and was sorry to see her regular run end here.
 6|2|L|Behind the scenes|Credits saved for the end|The executive producer credits run at the end here, a first at the time. Seth MacFarlane wanted a sad, old-fashioned finish.
 6|2|L|Banned, cut, and changed|Who Jillian almost moved in with|In the first draft, Jillian ends up living with Quagmire. The writers changed that to Jesus and finally to Mayor West.
 6|2|L|Behind the scenes|MacFarlane fought for the Simpsons gag|Fox called the gag too personal and said it wanted to end a feud. Seth MacFarlane said there was no feud and that executives were just afraid of James L. Brooks.
 6|2|L|Behind the scenes|The two shows were told to stop|Simpsons producers James L. Brooks and Al Jean were reportedly upset by the gag. Fox then told both shows to quit making fun of each other.
 6|2|L|Banned, cut, and changed|Where the Simpsons gag did air|Fox cut the gag, so the first act ended without a joke. It was still shown on Adult Swim, on Global in Canada, and on the DVD.
-6|3|R|Music|Short Shorts|Joe sings this song in a future retirement home in "Stu & Stewie's Excellent Adventure," once he has Bonnie's legs.
+4|30|R|Music|Short Shorts|Joe sings this song in the retirement home of the future, once he has Bonnie's legs.
 6|3|R|Books & stage|Spider-Man|He catches Cleveland when he falls while rock climbing, and Peter says everybody gets one.
 6|3|R|TV|The Flintstones|Barney Rubble appears, drawn with white in his eyes instead of the plain dots of his own show.
 6|3|R|TV|Life Goes On|The guys see an ad for a fake dating show about Corky, the son played by Chris Burke on this 1989 to 1993 drama.
@@ -2787,9 +2787,9 @@ const NOTES_RAW = String.raw`
 6|4|L|Behind the scenes|Idol judges play themselves|Simon Cowell, Randy Jackson, and Paula Abdul guest star with Patrick Stewart and Phil LaMarr across the two-parter.
 6|4|L|Behind the scenes|A Star Trek cliffhanger, years in the planning|Trek fans Seth MacFarlane and David A. Goodman always wanted the music from "The Best of Both Worlds" for their 100th episode. The ending copies its style.
 6|4|L|Behind the scenes|The composer copies himself|Paramount would not license the Star Trek music. Ron Jones, who wrote the original for "The Best of Both Worlds," composed something new in its place.
-6|4|L|Banned, cut, and changed|A longer American Dad! crossover on DVD|On the Volume 6 DVD, Brian and Stewie first run into Stan Smith and Avery Bullock in a CIA restroom before the big confrontation.
+6|5|L|Banned, cut, and changed|A longer American Dad! crossover on DVD|On the Volume 6 DVD, Brian and Stewie first run into Stan Smith and Avery Bullock in a CIA restroom before the big confrontation.
 6|4|L|Callbacks across seasons|The judge has had enough|The judge begs the courtroom to stop saying "Oh no!" because it keeps bringing in the Kool-Aid Man, who backs out in shame.
-6|4|L|Hidden details|A dig at Disney sequels|The gag about a fourth Aladdin movie, in which Jafar gets an eye exam, mocks the uneven quality of Disney's direct-to-video follow-ups.
+6|5|L|Hidden details|A dig at Disney sequels|The gag about a fourth Aladdin movie, in which Jafar gets an eye exam, mocks the uneven quality of Disney's direct-to-video follow-ups.
 6|5|R|Books & stage|Superman|Police hunting Stewie search the Fortress of Solitude, where Consuela works as Superman's maid.
 6|5|R|TV|Saturday Night Live|Tom Tucker signs off with Dennis Miller's closing line from Weekend Update and scribbles on his papers like him.
 6|5|R|Movies|Rambo III|Lois wears John Rambo's battle outfit from this film for her final fight with Stewie.
@@ -7312,7 +7312,7 @@ const NOTES_RAW = String.raw`
 18|16|R|Brands & games|Cap'n Crunch|The episode jokes about how the cereal cuts up the roof of your mouth.
 18|16|R|Music|Ode to My Family|Peter cannot bear this song by the Cranberries.
 18|16|R|Music|The Secret of My Success|The Night Ranger song from the film plays briefly over a magazine showing Principal Shepherd and Bruce.
-18|16|L|Callbacks across seasons|Cap'n Crunch and the sore mouth|The joke that the cereal scrapes your mouth goes back to "Wasted Talent," where the Captain put out a hit on Count Chocula for spreading it.
+18|16|L|Callbacks across seasons|Cap'n Crunch and the sore mouth|The joke that the cereal scrapes your mouth goes back to "Wasted Talent," where it was part of a mob feud between the Captain and Count Chocula.
 18|16|L|Hidden details|The poker reflection goof|In the poker gag, Peter's opponent reads things in a reflection with no trouble, though the writing should appear backward.
 18|16|L|Behind the scenes|Written by Daniel Peck|John Holmquist directed from a script by Daniel Peck, under production code JACX16.
 18|16|R|People|Zach Braff|The actor's crowdfunded movie gives Brian, Stewie, and Chris the idea of raising money online for a film of their own.
@@ -10557,8 +10557,8 @@ const NOTES_RAW = String.raw`
 2|21|R|Sports|Pele|Cleveland Jr. kicks a golf ball around with his feet while singing that he is this Brazilian soccer star.
 2|21|R|People|Daniel Boone and Pat Boone|Cleveland Jr. plays the frontiersman with a stick, and when it breaks in two he switches to being the 1950s pop singer.
 2|21|R|Brands & games|Honeycomb|The hyperactive Cleveland Jr. breaks into the jingle for this breakfast cereal, one of the episode's musical numbers.
-2|21|L|Small facts|Cleveland Jr.'s last lines here|This is the last Family Guy episode in which Cleveland Jr. speaks. He returns in The Cleveland Show redesigned as a heavy, calm 14-year-old.
-2|21|L|Callbacks across seasons|The Evil Monkey returns|The monkey living in Chris's world makes his second appearance here, after debuting in "Dammit Janet!"
+2|21|L|Small facts|Cleveland Jr.'s last lines here|This is the last time that the small, hyperactive Cleveland Jr. speaks on Family Guy. In The Cleveland Show, he is redesigned as a heavy, calm 14-year-old.
+2|21|L|Callbacks across seasons|The Evil Monkey returns|The monkey living in Chris's world makes his second appearance here, after debuting in "Dammit Janet."
 2|21|L|Places and things|The Fuzzy Clam|Quagmire takes Chris to a strip club called the Fuzzy Clam, where a dancer persuades Chris to give Peter another chance.
 2|21|L|Hidden details|Quagmire's foot fetish|This episode is where the show reveals that Quagmire has a thing for feet.
 2|21|L|Hidden details|Quagmire's car repairs itself|Quagmire wraps his 1957 Chevrolet around a pole, yet the car looks perfectly fine on the later drive to the beach.
@@ -10598,7 +10598,7 @@ const NOTES_RAW = String.raw`
 3|14|L|Callbacks across seasons|Peter had another Black relative|The news should not have shocked Peter so much: a Black relative, Rufus Griffin, had already appeared in "If I'm Dyin', I'm Lyin'."
 3|14|L|Callbacks across seasons|Nate comes back|Nate Griffin, who appears to Peter in the bathroom here, turns up once more in "Untitled Griffin Family History."
 3|14|L|Banned, cut, and changed|A spoof saved for the movie|According to DVD commentary, the Ferris Bueller parody in Stewie Griffin: The Untold Story was first planned for the cheerleaders' cafeteria scene here.
-3|14|L|Small facts|Reparations in snack form|The descendants who once enslaved Cleveland's ancestors have since become poor, so all they can offer him is a tray of Rice Krispies Treats.
+3|14|L|Small facts|Reparations in snack form|The family that enslaved Cleveland's ancestors has since become poor, so all they can offer him is a tray of Rice Krispies Treats.
 3|14|L|Places and things|Buddy Cianci Junior High|The cheerleaders Stewie studies belong to a junior high named for Buddy Cianci, where the episode's basketball game takes place.
 3|14|L|Hidden details|A see-through museum|In the outside shot of the Museum of Irish Heritage, part of the building is transparent enough to show the tree behind it.
 8|14|R|Movies|Close Encounters of the Third Kind|When Richard Dreyfuss walks into the bathroom, Peter turns the title of the actor's alien film into a toilet joke.
@@ -11932,7 +11932,7 @@ const NOTES_RAW = String.raw`
 4|12|L|Hidden details|The disappearing chin graffiti|Peter, Joe, and Cleveland write a misspelled word on Quagmire's chin after he passes out. It is gone by the time everyone reaches the deck.
 4|12|L|Hidden details|Too many shells in the shotgun|Peter loads four shells into a double-barreled gun and then fires five times at the Portuguese fishermen.
 4|12|L|Small facts|Stewie can say Cool Whip|Stewie pronounces the dessert topping's name normally here. In "Barely Legal," he famously leans on the letter H.
-4|12|L|Small facts|Seamus gives a fishing tip|Peter's catch is so poor that he lets Santos and Pasqual go. Seamus then points him toward Pelican's Reef, which leads straight into the hurricane.
+4|12|L|Small facts|Seamus gives a fishing tip|Peter's catch is so poor that he lets Santos and Pasquel go. Seamus then points him toward Pelican's Reef, which leads straight into the hurricane.
 4|12|L|Behind the scenes|Written by John Viener|John Viener wrote this episode and James Purdum directed it.
 4|12|L|Behind the scenes|Viener's first script|This was the first episode written by John Viener. He followed it with "The Griffin Family History."
 10|13|R|Movies|Tucker: The Man and His Dream|The episode borrows this film's full title, needing only to put "Tom" in front of the matching last name.
@@ -12647,7 +12647,7 @@ const NOTES_RAW = String.raw`
 2|4|L|Small facts|The car wash clue|Dr. Kaplan cracks the case when Brian mentions that his latest accident came after he saw Lois and Peter splashing each other as they washed the car.
 2|4|L|Small facts|Stewie's blackmail material|Stewie secretly watches Brian try to charm Lois on the couch during the news, and he uses it to blackmail him.
 2|4|L|Hidden details|Peter insults himself|Not knowing that Brian means Lois, Peter guesses that the woman will wind up married to an idiot. The next scene shows Peter being one on the golf course.
-2|4|L|Behind the scenes|Mila Kunis's first recorded Meg|Going by the order in which episodes were made, this is where Mila Kunis begins voicing Meg.
+2|4|L|Behind the scenes|Mila Kunis's first recorded Meg|This is the first episode of the second batch made for the show, and Mila Kunis is Meg from the start of it.
 3|9|R|Brands & games|Hyundai|The Black Knight loses his focus, and the joust, when he hears that his car of this make is being towed.
 3|9|L|Small facts|Mort's revenge by tow truck|Mort runs away from his joust with the Black Knight before the horses even get close. He pays the bully back by having his car towed.
 3|9|L|Deaths and returns|The dinner roll that killed Mr. Weed|Brian chokes on a roll when he hears about Peter's promotion. Peter and Lois squeeze it loose, and it flies straight into Mr. Weed's throat.
@@ -12965,7 +12965,7 @@ const NOTES_RAW = String.raw`
 6|5|L|Small facts|Saved by a merman|Lois survives going overboard because a merman pulls her out and nurses her back to health.
 6|5|L|Small facts|A bottle to the head brings it all back|Lois discovers that her new boyfriend is a white supremacist and speaks up at his convention. Somebody hits her with a bottle, and her memory returns.
 6|5|L|Behind the scenes|Patrick Stewart runs the CIA|Avery Bullock, the American Dad! boss at the CIA, is voiced by Patrick Stewart. He had already been Captain Picard in "Peter's Got Woods."
-6|5|L|Callbacks across seasons|Jeffrey is just a name here|Bruce calls out to a man named Jeffrey, who is never seen. He finally turns up many seasons later, as a victim in "The Fat Lotus."
+6|5|L|Callbacks across seasons|Jeffrey is just a name here|Bruce calls out to a man named Jeffrey, who is never seen. He gets a face later on, and he marries Bruce in "Meg's Wedding."
 6|5|L|Callbacks across seasons|Jafar gets another sequel|The Aladdin joke is picked up again in "Foreign Affairs." By part five, Jafar has moved on from his eyesight to the census.
 11|9|R|Places|Kennedy Space Center|Chris's camp is held at this real launch site, which is how the Griffins get near a working shuttle.
 11|9|L|Small facts|Consuela takes the house|The Griffins get home from orbit and find that Consuela has tried to make off with their house. It is no longer where they left it.
@@ -15352,7 +15352,7 @@ const NOTES_RAW = String.raw`
 4|4|L|Behind the scenes|Music people as themselves|Record producer Jimmy Iovine and Gene Simmons of KISS both voice themselves. Simmons also plays a prisoner.
 4|4|L|Behind the scenes|Made third, shown fourth|The production codes put this one before "Blind Ambition," but Fox held it until June 5, 2005. Gene Laufenberg wrote it and Sarah Frost directed.
 4|5|L|Behind the scenes|Three episodes with a longer wait|The three parts of the "Stewie Griffin" movie have codes 05, 06, and 07, just ahead of this episode's 08. This one aired in June 2005, and those did not air until May 2006.
-4|5|L|Behind the scenes|New actors for an old witch show|Mariam Flynn plays Samantha and Jane Carr plays Endora in the "Bewitched" scene. Fred Tatasciore is wrestler Randy Savage.
+4|5|L|Behind the scenes|New actors for an old witch show|Miriam Flynn plays Samantha and Jane Carr plays Endora in the "Bewitched" scene. Fred Tatasciore is wrestler Randy Savage.
 4|5|R|Sports|Annika Sorenstam|Stewie has a rude question for the golf champion when they share a course.
 4|5|R|People|John Edward|The TV psychic's show gets a cutaway.
 4|5|L|Callbacks across seasons|Mike Henry wrote both ends|Mike Henry wrote the end of Cleveland's marriage here. He also wrote "Love, Blactually," in which Cleveland finds new love and Loretta returns.
@@ -15372,7 +15372,7 @@ const NOTES_RAW = String.raw`
 4|9|L|Behind the scenes|Devanney comes back|After this first script, Tom Devanney's next scripts were "Mother Tucker" and "Airport '07."
 4|10|L|Behind the scenes|Callaghan and Frost|Steve Callaghan wrote this one and Sarah Frost directed it. It was the last new episode of summer 2005, and the show returned that September.
 4|10|L|Behind the scenes|Frost and the makeovers|Sarah Frost also directed "Don't Make Me Over," in which Meg is the one who gets a new look.
-4|13|L|Behind the scenes|Loca's voice|Argentine actress Mia Maestro plays Loca, Chris's wife from the village.
+4|13|L|Behind the scenes|Loka's voice|Argentine actress Mía Maestro plays Loka, Chris's wife from the village.
 4|13|R|Movies|Dazed and Confused|The older students' hunt for freshmen to paddle comes from this 1993 film about the last day of school.
 4|13|L|Behind the scenes|Jay Mohr as Joe Pesci|Comedian Jay Mohr has a guest role as actor Joe Pesci.
 4|13|L|Behind the scenes|Nicole Sullivan as Sandy Duncan|Nicole Sullivan voices Sandy Duncan in the cutaway about the actress's eye.
@@ -15426,7 +15426,7 @@ const NOTES_RAW = String.raw`
 5|13|L|Callbacks across seasons|Barnaby and Phineas are back|The old-time strongmen, who first showed up in "He's Too Sexy for His Fat," return when Peter tries to get in shape. Wally Wingert voices Barnaby.
 5|13|L|Callbacks across seasons|This time it is the real Chuck E. Cheese's|Season 1 needed a made-up pizza place called Cheesie Charlie's for "Chitty Chitty Death Bang." Here the show uses the actual name.
 5|13|L|Behind the scenes|Polcino's next stop was space|Dominic Polcino directed this in season 5 and then opened season 6 with "Blue Harvest," the show's first Star Wars hour.
-5|13|L|Small facts|The student outlasts the teacher|The toilet training video is meant for Stewie. Brian is the one who ends up in diapers.
+5|13|L|Small facts|The older student fails|Stewie and Brian study the toilet training video together. Brian is the one who ends up in diapers.
 5|14|L|Behind the scenes|Ben Stiller's secret part|Ben Stiller voices himself here, but the credits do not mention him.
 5|16|L|Behind the scenes|The storyboards also won an Emmy|Steve Fonti's boards for this episode earned a Primetime Emmy for individual achievement in animation as well as an Annie.
 5|17|L|Behind the scenes|Lowest of the season|About 7.22 million people watched this Mother's Day broadcast, fewer than for any other season 5 episode.

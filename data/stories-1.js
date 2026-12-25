@@ -209,7 +209,7 @@ const STORIES_1_RAW = String.raw`
 2|21|B|Stewie believes every word that Brian says. Feverish and frightened, he begins to hallucinate and fights to stay awake.
 2|21|A|A dancer at the club listens to Chris and persuades him to give Peter another chance. Peter has grown jealous of Quagmire and wants his son back, too.
 2|21|end|Cleveland Jr. runs off after a golf ball, and that is the end of his career. Peter and Chris make up, and Peter admits that he should have been watching his own boy.
-3|1|open|Brian's therapist suggests volunteering, and Brian starts by helping blind and elderly people. Meanwhile, Peter wins a week off at the company picnic by catching a greased-up runner.
+3|1|open|Brian's therapist suggests volunteering, and Brian starts by helping blind and elderly people. Meanwhile, Peter wins a week off at the company picnic, where the big contest is to catch a greased-up runner.
 3|1|A|Joe sees how good Brian's nose is and recruits him to sniff out drugs at the airport. Brian finds a suitcase of cocaine on his first shift and inhales some by accident.
 3|1|A|He becomes an addict and turns mean, snapping at everybody and staying out all night. The Griffins sit him down for an intervention, and he agrees to get help.
 3|1|A|Rehab costs so much that the family has to give up its cruise. Peter sees how luxurious the clinic is, pretends to have a drug problem, and checks in for a free vacation.

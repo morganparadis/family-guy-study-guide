@@ -40,7 +40,7 @@ peter|buzz-killington|knows|Buzz deflated a drinking party that Peter attended, 
 peter|conway-twitty|knows|Peter introduces the singer's old footage when he needs a distraction.|7x9
 peter|kool-aid-man|knows|He crashed into the courtroom during Peter's first trial.|1x1
 peter|carl|knows|Carl gave Peter free gas to avoid a lawsuit.|7x4
-peter|jasper|knows|Peter once brought Jasper home as a replacement family dog.|2x18
+peter|jasper|knows|Peter once brought Jasper home as a new family dog.|2x18
 peter|new-brian|knows|Peter got him because he thought the first Brian was growing old.|7x5
 peter|vinny|knows|The family found Vinny at a pet shop after Brian's death, and Peter made him a drinking buddy.|12x6
 peter|cleveland-jr|knows|Peter shot him by mistake while he was climbing into his own house.|14x9

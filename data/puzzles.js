@@ -226,7 +226,7 @@ Fast food|.|McDonald's; Arby's; Taco Bell; KFC
 
 Middle names of the Griffins|Griffin|Löwenbräu; Patrice; Gilligan; Harvey Oswald~^Meg.*middle names are Harvey
 Last names left behind|born/real surname|Quagglechek; Seidelman; Chevapravatdumrong; Bermudagrass
-First names you rarely hear|.|Elmer~Full name: Dr. Elmer; Dignified; Jonathan^2~born Jonathan Bermudagrass; Mortimer
+First names you rarely hear|.|Elmer~Full name: Dr. Elmer; Dignified; Jonathan^2~first name is Jonathan; Mortimer
 False names somebody has used|as a teenager named/calling/calling him/knew him as|Lando; Noah~calling himself Noah; Ernesto?3; American Johnny
 
 Lois has done it|Lois/She|Learned Klingon~learned Klingon; Tae-Jitsu; Olympic diving~Olympic diving; Mandolin?2
@@ -390,7 +390,7 @@ Quagmire's family|Quagmire/Glenn|Ida Davis; Brenda Quagmire; Crystal Quagmire; C
 Makes a living from the law|judge/lawyer/police|Joe; Nora; Judge Blackman; Brick Baker
 
 Shared the womb with a twin|twin|Tom Tucker^4; Chris^3; Meg^23; Stewie
-Was born with, or used to have, another name|.|Quagmire~born Glenn Quagglechek; Rallo~given name is Montclair; Elle Hitler~librarian named Joanna; Mr. Weed~born Jonathan Bermudagrass
+Was born with, or used to have, another name|.|Quagmire~born Glenn Quagglechek; Rallo~given name is Montclair; Elle Hitler~librarian named Joanna; Mr. Weed~was born a Bermudagrass
 Goes to high school in Quahog|school|Neil; Connie; Ruth; Pam
 Quahog 5 News|anchor/report|Joyce Kinney^2; Diane Simmons^2; Ollie Williams; Tricia Takanawa
 
@@ -485,7 +485,7 @@ You would find it at the Griffins'|.|A panic room~Trapped in the panic room; A t
 Mayor West's business|.|A life raft in his stomach~a life raft, and a magazine; A gold cereal frog~gold cereal frog; A hunt for a water thief~stealing his water; Graves sealed with cement~graves sealed
 
 Meg fell for him|.|Eli~falls in love with a local boy named Eli; Kent~Kent, the boy she adores; Seymour~charming crook, Seymour; Tom Brady~Tom Brady hires Meg
-Chris fell for her, or she fell for him|.|Mrs. Lockhart~Chris has a crush on new teacher Mrs; Lindsey~Chris dates Lindsey; Isabella~girlfriend Isabella; Ana~named Ana takes a liking to Chris
+Chris fell for her, or she fell for him|.|Mrs. Lockhart~Chris has a crush on new teacher Mrs; Lindsey~Chris dates Lindsey; Isabella~girlfriend Isabella; Anna~named Anna takes a liking to Chris
 Brian fell for her|.|Jess~Brian falls for Jess; Carmen~food vendor Carmen; Ellie~show dog named Ellie; Rita~older woman, Rita
 Stewie fell for her|.|Janet~girl named Janet; Liddane?3~babysitter Liddane; Olivia~child star Olivia; Penelope~Stewie meets Penelope
 

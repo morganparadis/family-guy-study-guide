@@ -1249,7 +1249,7 @@ const SPOTS_RAW = String.raw`
 - Peter wins a weekend at Red Sox fantasy camp in a church raffle, and Lois turns out to be the better player.|15x17
 - Peter's hit is tiny and his hamstrings are torn, but he scores because the third baseman drops from a heart attack.|15x17
 - Boston Stewie lives under the bleachers.|22x6
-- The ballpark in one early season 4 story looks like a new Fenway that was planned but never built.|4x16
+- The ballpark in one season 4 story looks like a new Fenway that was planned but never built.|4x16
 - Stewie says no to a great seat behind home plate.|15x14
 = 15x17|How Peter scores at last
 = 22x6|Boston Stewie's life story

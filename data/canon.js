@@ -25,11 +25,11 @@ Quahog's founder was already married|Griffin Peterson has a wife named Megan bef
 # pewterschmidts|Lois and the Pewterschmidts|Money, secrets, and the relatives that Carter hoped nobody would find.
 Lois and her children are Jewish by birth|A medical file reveals that Barbara was born a Hebrewberg. She hid it so that Carter could belong to his country club.|8x2|lois,barbara,carter
 Barbara did not grow up rich|Her family came from the plain beach town of Weekapaug. She leaves Carter for a while because she misses being an ordinary person.|18x3|barbara,carter
-Lois has a brother her parents erased|Patrick was sent to a mental hospital as a boy, and Lois was never told. She finds out while looking through old family material.|4x17|patrick-pewterschmidt,lois
+Lois has a brother her parents erased|Patrick was sent to a mental hospital as a boy, and Lois was never told. She finds out when an old family photo breaks open.|4x17|patrick-pewterschmidt,lois
 Patrick is the Fat Guy Strangler|Seeing his mother with Jackie Gleason left him with a hatred of large men. He is caught, but he comes back in a later episode.|4x17,10x16|patrick-pewterschmidt,barbara
 Lois's sister Carol marries constantly|Her ninth husband has just walked out when she meets Mayor West, which makes the mayor number ten.|9x15|carol-west,mayor-west,lois
 Peter met Lois as a towel boy|He was working for her rich Aunt Marguerite when he caught her eye. Carter offered him $1 million to go away, and Peter turned it down.|2x14,3x6|peter,lois,carter
-Lois dated Gene Simmons|Peter learns before a KISS concert that his wife once went out with the band's bassist, and he is thrilled.|3x20|lois,peter
+Lois dated Gene Simmons|At a KISS concert, Peter is crushed that his wife does not know the songs. Then it comes out that she once dated the band's bassist, and he is thrilled.|3x20|lois,peter
 Lois made an adult film in college|Joyce Kinney reveals it on the news as payback for a cruel high school prank. Lois answers by owning the story in public.|9x9|lois,joyce-kinney
 Lois has been to prison for stealing|Joe has to arrest his own neighbor after her shoplifting gets out of hand. Peter later breaks her out.|4x9|lois,joe
 Carter lost his fortune once|Peter's romance novels lead to a lawsuit that ruins Carter, who had paid for them. Barbara leaves and marries Ted Turner, then returns with part of his money.|4x24|carter,barbara,peter
@@ -51,7 +51,7 @@ Quagmire's mother is Crystal|She saw a long line of men while he was growing up 
 Cleveland was once an auctioneer|He talked at top speed until a totem pole hit him on the head. That is why he speaks so slowly now.|4x3|cleveland
 Herbert's first name is John|Viewers waited many seasons to hear it. It comes out while he helps Chris win over his grandniece.|11x12|herbert,chris
 Herbert was a prisoner of war|He recognizes Franz as the Nazi who ran the camp where he was held. Their fight on the porch is very slow and ends with Franz dead.|9x11|herbert,franz-gutentag
-Bruce got his name five years after his voice|He appeared behind counters from the first season. An episode in Season 5 is the first to call him Bruce.|1x3,5x16|bruce
+Bruce got his name years after his voice|He appeared behind counters from the first season. An episode in Season 5 is the first to call him Bruce.|1x3,5x16|bruce
 Tom Tucker has a twin brother|Tom made up a brother in an early season. Years later, a real one named Tim turns up, and he reads the news in Washington, D.C.|17x11|tom-tucker
 Joyce Kinney went to school with Lois|She used another name then and was the victim of a prank. She took Diane's chair at Quahog 5 and waited for her moment.|9x9,9x2|joyce-kinney,lois
 Joe got his father back for a while|Bud Swanson hated people with disabilities because he was afraid of becoming disabled himself. He admits it, and the two of them make peace.|14x2|joe,bud-swanson
