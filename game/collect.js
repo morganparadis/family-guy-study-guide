@@ -230,7 +230,7 @@ export const buildCollect = ctx => {
         if (!c.on) { if ((c.back -= dt) < 0 && (c.x - car.x) ** 2 + (c.z - car.z) ** 2 > (60 + Math.abs(car.speed || 0) * 4) ** 2) { c.on = true; c.line.left++; } else continue; }
         else if ((c.x - car.x) ** 2 + (c.z - car.z) ** 2 < 4.4 && Math.abs(c.y - car.y - .6) < 2.4) {
           c.on = false; c.back = 90; touched = true; const line = c.line, gain = ctx.trivia?.multiplier ?? 1; play.earn(gain, 'coin'); pop(1320 + (line.n - line.left) * 60);
-          if (--line.left === 0 && line.n >= 3) { play.earn(line.n * gain, 'line'); say(`Whole line! +${Math.round(line.n * gain)}`, 1500); }
+          if (--line.left === 0 && line.n >= 3) { play.earn(line.n * gain, 'line'); if (!ctx.trivia?.active) say(`Whole line! +${Math.round(line.n * gain)}`, 1500); }
         }
         setCoin(c, spin);
       } }
