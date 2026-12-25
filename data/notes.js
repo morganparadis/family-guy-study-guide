@@ -15707,7 +15707,6 @@ const NOTES_RAW = String.raw`
 23|14|L|Callbacks across seasons|Peter had this title first|Season 10's "Cool Hand Peter" made the same movie pun. That one fit better, since the guys really did land in a prison.
 3|21|L|Small facts|Your hosts for the evening|Brian and Stewie introduce the three stories, which come from viewers' ideas and do not count as part of the show's history.
 3|21|L|Callbacks across seasons|A tune borrowed from Communists|The music for Peter's happy skip through a shopping spree was first heard in "Dammit Janet," in the cutaway about TV Communists.
-13|17|L|Small facts|What Quagfest is for|Quagmire holds Quagfest to celebrate conquest number 1,000, who turns out to be a largemouth bass.
 13|17|L|Behind the scenes|Neeson really could box|Peter picked a bad target. Liam Neeson started boxing lessons at age nine and won several regional titles before quitting at 17.
 13|17|L|Small facts|Stewie tries the truth|All of Stewie's schemes against Landon fail. He finally breaks down and tells Lois that he is jealous, and she says that he will always be her baby.
 15|3|L|Behind the scenes|The season's second-biggest crowd|About 3.68 million people watched on October 16, 2016. Only "Passenger Fatty-Seven" drew more in season 15.
