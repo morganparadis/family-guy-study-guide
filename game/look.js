@@ -19,10 +19,10 @@ const STEPS = [
   { ratio: 2, shadow: 2048, view: 620, reach: 60 },
   { ratio: 1.5, shadow: 2048, view: 520, reach: 56 },
   { ratio: 1, shadow: 1024, view: 400, reach: 48 },
-  { ratio: .75, shadow: 1024, view: 300, reach: 42 },
-  { ratio: .6, shadow: 512, view: 240, reach: 36 },
-  { ratio: .5, shadow: 0, view: 170, reach: 30 }, // no shadows from here down
-  { ratio: .4, shadow: 0, view: 110, reach: 30 },
+  { ratio: .75, shadow: 1024, view: 310, reach: 42 },
+  { ratio: .6, shadow: 512, view: 260, reach: 36 },
+  { ratio: .5, shadow: 0, view: 210, reach: 30 }, // no shadows from here down
+  { ratio: .4, shadow: 0, view: 165, reach: 30 },
 ];
 // Material recipe for each name. Anything not listed is a plain matte surface with its painted picture.
 const KIND = {
@@ -54,14 +54,15 @@ export const makeLook = ctx => {
   const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
 
   // ---- quality ----
-  const quality = { level: -1, pixelRatio: 1, shadowSize: 2048, viewDistance: 620, shadowReach: 75, fps: 60, locked: false, capped: false, software, choice: 'auto',
+  const quality = { level: -1, pixelRatio: 1, shadowSize: 2048, viewDistance: 620, shadowReach: 75, haze: .3, thin: 0, fps: 60, locked: false, capped: false, software, choice: 'auto',
     get reducedMotion() { return reduced(); },
     set(level) { level = Math.max(0, Math.min(STEPS.length - 1, level | 0)); if (level === quality.level) return; const s = STEPS[level]; quality.level = level;
       quality.pixelRatio = Math.min(devicePixelRatio || 1, s.ratio); quality.viewDistance = s.view; quality.shadowReach = s.reach;
       sun.castShadow = s.shadow > 0;
       if (s.shadow && (quality.shadowSize !== s.shadow || !sun.shadow.map)) { quality.shadowSize = s.shadow; sun.shadow.mapSize.set(s.shadow, s.shadow); sun.shadow.map?.dispose(); sun.shadow.map = null; }
       const c = sun.shadow.camera; c.left = c.bottom = -s.reach; c.right = c.top = s.reach; c.updateProjectionMatrix();
-      scene.fog.near = s.view * .3; scene.fog.far = s.view * .97; size.w = 0; },
+      quality.thin = Math.max(0, Math.min(1, (520 - s.view) / 320)); quality.haze = .3 + .3 * quality.thin; // a short view starts its haze later and lets bad weather take less of it
+      scene.fog.near = s.view * quality.haze; scene.fog.far = s.view * .97; size.w = 0; },
     choose(v) { quality.choice = v === 'low' || v === 'high' ? v : 'auto'; slow = good = drops = acc = frames = 0; warm = 1; quality.capped = quality.locked = tried = done = false; quality.set(v === 'low' ? FLOOR - 1 : v === 'high' ? 0 : START); } };
 
   // ---- light ----
