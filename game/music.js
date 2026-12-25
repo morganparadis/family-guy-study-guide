@@ -3,7 +3,8 @@
 // A question card gets a quiet vamp, the title screen has its own theme, and answers, missions, tapes, and new cars get short stings.
 // Songs change on a beat with a cross-fade. Notes are scheduled a third of a second ahead by a timer, so a slow frame never makes the band stumble.
 // Options: ctx.play.save.options.music (on unless false) and .musicVolume (0 to 1, default MUSIC_VOLUME). The sound switch (V) silences it too. N turns the music on and off, Shift+N skips to the next song.
-import { makeSynth } from './music-synth.js';
+import { makeSynth, makeStock } from './music-synth.js';
+import { inTurn, inTurnNow } from './car-audio.js';
 import { song, sting, ROAM, IDS, STING_IDS } from './music-songs.js';
 
 export const MUSIC_VOLUME = .25;
@@ -72,12 +73,25 @@ export const buildMusic = ctx => {
     if (f !== toneSet) tone.frequency.setTargetAtTime(toneSet = f, now, .15);
     const d = soft ? 1 : duck; if (Math.abs(d - duckSet) > .015) duckG.gain.setTargetAtTime(duckSet = d, now, .25);
   };
+  // The drums, strings, and room are made ahead of time, a piece at a time, starting while the title is up. What the first songs need comes first.
+  let stock = null, starting = false;
+  const ready = (sr, then) => {
+    if (stock?.sr !== sr) stock = makeStock(sr); const k = stock, had = new Set(), line = then ? inTurnNow : inTurn;
+    const parts = id => song(id).bars.flatMap(b => b.events).filter(e => !k.has(e.i, e.n) && !had.has(e.i + e.n) && had.add(e.i + e.n)).map(e => () => k.make(e.i, e.n));
+    const first = ['title', ROAM[roam]], rest = ['think', 'chase', ...ROAM.filter(id => id !== ROAM[roam])];
+    line(() => k.room(), () => k.hiss(), ...first.map(id => () => song(id)), () => { line(...first.flatMap(parts), ...(then ? [then] : [])); inTurn(...rest.map(id => () => song(id)), () => inTurn(...rest.flatMap(parts))); });
+  };
+  if (on && opts.sound !== false) ready(48000); // nearly every sound device runs at this rate, and start() checks
   const start = () => {
-    if (synth || !on || !touched) return;
+    if (synth || starting || !on || !touched) return; starting = true;
+    const shared = ctx.car?.audio?.context; ready(shared?.sampleRate || stock?.sr || 48000, () => { starting = false; begin(); });
+  };
+  const begin = () => {
+    if (synth || !on) return;
     try {
       const shared = ctx.car?.audio?.context || ctx.car?.fx?.context;
       own = !(shared && typeof shared.createGain === 'function'); ac = own ? new (window.AudioContext || window.webkitAudioContext)() : shared;
-      synth = makeSynth(ac); tone = ac.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = toneSet = 20000; outG = ac.createGain(); outG.gain.value = 0; duckG = ac.createGain();
+      synth = makeSynth(ac, stock?.sr === ac.sampleRate ? stock : undefined); tone = ac.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = toneSet = 20000; outG = ac.createGain(); outG.gain.value = 0; duckG = ac.createGain();
       synth.out.connect(tone); tone.connect(outG); outG.connect(duckG); duckG.connect((!own && ctx.car?.audio?.master) || ac.destination); // under the sound switch
       decks = [synth.makeDeck(), synth.makeDeck(), synth.makeDeck()]; stingDeck = synth.makeDeck();
       timer = setInterval(tick, EVERY); tick();
