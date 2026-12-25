@@ -55,6 +55,9 @@ export const buildTown = ctx => {
     if (!SKIP.test(m)) { const mat = mats[m] || plain, c = mat.color || { r: 1, g: 1, b: 1 }; t = [c.r, c.g, c.b]; const img = mat.map?.image;
       if (img && img.width) try { const cv = document.createElement('canvas'); cv.width = cv.height = 8; const g = cv.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0, 8, 8); const d = g.getImageData(0, 0, 8, 8).data, lin = v => Math.pow(v / 255, 2.2); let r = 0, gr = 0, b = 0; for (let i = 0; i < d.length; i += 4) { r += lin(d[i]); gr += lin(d[i + 1]); b += lin(d[i + 2]); } t = [t[0] * r / 64, t[1] * gr / 64, t[2] * b / 64]; } catch (e) { /* keep the plain color */ } }
     tints.set(m, t); return t; };
+  const boardTints = new Map(), farSign = (m, uv) => { const key = m + uv; let t = boardTints.get(key); if (t !== undefined) return t; t = null; const img = mats[m]?.map?.image;
+    if (img && img.width) try { const cv = document.createElement('canvas'); cv.width = cv.height = 8; const g = cv.getContext('2d', { willReadFrequently: true }); g.drawImage(img, uv[0] * img.width, (1 - uv[3]) * img.height, (uv[2] - uv[0]) * img.width, (uv[3] - uv[1]) * img.height, 0, 0, 8, 8); const d = g.getImageData(0, 0, 8, 8).data, sum = [0, 0, 0]; for (let i = 0; i < 256; i += 4) for (let c = 0; c < 3; c++) sum[c] += Math.pow(d[i + c] / 255, 2.2) / 64; t = sum; } catch (e) { /* left out */ }
+    boardTints.set(key, t); return t; };
   AWNINGS.forEach((c, i) => { mats['awning' + i] = look.mat('awning', { color: c }); });
   DOORS.forEach((c, i) => { mats['door' + i] = look.mat('door', { color: c }); });
   mats.decal = plain.clone(); mats.decal.vertexColors = false; mats.decal.map = atlas.tex; mats.decal.name = 'town-decal';
@@ -126,7 +129,7 @@ export const buildTown = ctx => {
   const one = (i, full) => { // the building on lot i, in its far or full form
     const l = lots[i], r = random(hash(l) + 17), side = l.drive?.side ?? (r() < .5 ? -1 : 1), b = l.block, L = b.lv[full], before = k.tris();
     k.setChunk(b.key + (full ? 'n' : 'f'), full ? (l.x - b.i * CH > CH / 2 ? 1 : 0) + (l.z - b.j * CH > CH / 2 ? 2 : 0) : 0); // the full form's biggest mesh is cut in four, so less of it is drawn when only part is in view
-    k.setFar(!full, farTint); k.peak(true); walls = b.solid ? null : b.walls; S.xmas = mats.xmas && full ? [1, 2, 3, 4, 1, 2, 0][(hash(l) >>> 0) % 7] : 0;
+    k.setFar(!full, farTint, farSign); k.peak(true); walls = b.solid ? null : b.walls; S.xmas = mats.xmas && full ? [1, 2, 3, 4, 1, 2, 0][(hash(l) >>> 0) % 7] : 0;
     try { k.at(l.x, 0, l.z, l.rot || 0, () => { if (l.slug && !HOME[l.slug] && l.kind !== 'house') landmark(l, r, side, i); else if (l.kind === 'shop') shop(l, r, side, i); else house(l, r, side, i); }); }
     catch (e) { console.warn('buildings: lot', i, l.slug || l.kind, e); }
     const n = k.tris() - before; if (full) { l.tris = n; l.top = k.peak(); if (l.slug) lift?.(l); } l.built = true; L.tris += n; stats.triangles += n; stats.built[full]++; walls = null;

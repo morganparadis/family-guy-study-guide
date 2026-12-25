@@ -11,7 +11,7 @@ export const makeKit = (THREE, chunked = new Set(), TS = .25) => {
   const tint = (h, f) => { const c = col(h); return [c[0] * f, c[1] * f, c[2] * f]; };
   // Everything is kept apart per map chunk. The materials in `chunked` (the big ones) are split again by the part of the chunk they are in.
   // In far mode everything goes into one plain mesh per chunk, painted with each material's own average color (farTint), and what has none is left out.
-  let f0 = 1, f1 = 1, f2 = 1, farTint = () => null;
+  let f0 = 1, f1 = 1, f2 = 1, farTint = () => null, farSign = null; // farSign gives the average color of one sign, so a far one is not a blank black board
   const get = m => { let name = m; f0 = f1 = f2 = 1;
     if (far) { const t = farTint(m); if (!t) return null; f0 = t[0]; f1 = t[1]; f2 = t[2]; name = 'far'; }
     const k = chunk, key = (chunked.has(name) ? k + ':' + part : k) + '|' + name; let b = buckets.get(key); if (!b) buckets.set(key, b = { m: name, k, p: [], n: [], u: [], c: [], i: [], count: 0 }); return b; };
@@ -59,6 +59,7 @@ export const makeKit = (THREE, chunked = new Set(), TS = .25) => {
   // A flat picture facing +z at depth z; uv = [u0, v0, u1, v1].
   const panel = (m, x0, y0, x1, y1, z, color, uv = [0, 0, 1, 1]) => {
     const wide = m.startsWith('window') ? (q => { const v = Math.abs(Math.sin(q[0] * 12.9 + q[1] * 37.7 + q[2] * 78.2) * 43758.5); return Math.floor((v - Math.floor(v)) * 16); })(toWorld((x0 + x1) / 2, (y0 + y1) / 2, 0)) : 0;
+    if (far && farSign && (m === 'boards' || m === 'signs')) { const c = farSign(m, uv); if (c) poly('trim', [[x0, y0, z + .1], [x1, y0, z + .1], [x1, y1, z + .1], [x0, y1, z + .1]], c); return; }
     if (far) { if (!/^(window|door)/.test(m) || (x1 - x0) * (y1 - y0) * T.s * T.s < .5) return; flat = true; pane = m.startsWith('window') ? 64 + wide : 0; poly(m, [[x0, y0, z + .1], [x1, y0, z + .1], [x1, y1, z + .1], [x0, y1, z + .1]], color); flat = false; pane = 0; return; }
     let [u0, v0, u1, v1] = uv; if (m.startsWith('window')) { u0 = wide + Math.max(.003, u0); u1 = wide + Math.min(.997, u1); } poly(m, [[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]], color, T.f && (m === 'decal' || m === 'signs') ? [[u1, v0], [u0, v0], [u0, v1], [u1, v1]] : [[u0, v0], [u1, v0], [u1, v1], [u0, v1]]);
   };
@@ -153,5 +154,5 @@ export const makeKit = (THREE, chunked = new Set(), TS = .25) => {
       (typeof group === 'function' ? group(b.k) : group).add(mesh); out.push(mesh); }
     buckets.clear(); return out;
   };
-  return { glow: v => { pane = v; }, peak: reset => { const h = peak; if (reset) peak = -1e9; return h; }, poly, polyO, up, box, panel, beam, blob, ball, raw, orb, tube, torus, at, toWorld, localY, heading, col, tint, meshes, setChunk: (c, p = 0) => { chunk = c; part = p; }, setFar: (on, tint) => { far = !!on; if (tint) farTint = tint; }, flipped: () => T.f, scale: () => T.s, tris: () => tris };
+  return { glow: v => { pane = v; }, peak: reset => { const h = peak; if (reset) peak = -1e9; return h; }, poly, polyO, up, box, panel, beam, blob, ball, raw, orb, tube, torus, at, toWorld, localY, heading, col, tint, meshes, setChunk: (c, p = 0) => { chunk = c; part = p; }, setFar: (on, tint, sign) => { far = !!on; if (tint) farTint = tint; if (sign) farSign = sign; }, flipped: () => T.f, scale: () => T.s, tris: () => tris };
 };
