@@ -1,74 +1,86 @@
-// Skid marks, tire smoke, grass dust, and impact sparks, all from fixed pools. Sound lives in car-audio.js.
+// Skid marks, tire smoke, grass dust, kicked-up leaves, and impact sparks, all from fixed pools. Sound lives in car-audio.js.
 
 export const makeFx = (ctx) => {
   const { THREE, scene } = ctx;
   const heightAt = (x, z) => ctx.world && ctx.world.heightAt ? ctx.world.heightAt(x, z) : 0;
+  const calm = () => !!ctx.look?.reducedMotion;
 
-  // ---- skid marks: a ring of flat strips, the oldest is reused ----
-  const QUADS = 420, mp = new Float32Array(QUADS * 12), mc = new Float32Array(QUADS * 16);
+  // ---- skid marks: a ring of flat strips, the oldest is reused. Only the strips that changed are sent to the card. ----
+  const QUADS = 900, mp = new Float32Array(QUADS * 12), mc = new Float32Array(QUADS * 16);
   const markGeo = new THREE.BufferGeometry(), mIdx = [];
   for (let q = 0; q < QUADS; q++) mIdx.push(q * 4, q * 4 + 1, q * 4 + 2, q * 4 + 1, q * 4 + 3, q * 4 + 2);
-  markGeo.setAttribute('position', new THREE.BufferAttribute(mp, 3).setUsage(THREE.DynamicDrawUsage));
-  markGeo.setAttribute('color', new THREE.BufferAttribute(mc, 4).setUsage(THREE.DynamicDrawUsage));
-  markGeo.setIndex(mIdx);
+  const mpA = new THREE.BufferAttribute(mp, 3).setUsage(THREE.DynamicDrawUsage), mcA = new THREE.BufferAttribute(mc, 4).setUsage(THREE.DynamicDrawUsage);
+  markGeo.setAttribute('position', mpA); markGeo.setAttribute('color', mcA); markGeo.setIndex(mIdx);
   const marks = new THREE.Mesh(markGeo, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3, side: THREE.DoubleSide }));
   marks.frustumCulled = false; marks.renderOrder = 2; scene.add(marks);
-  let nextQuad = 0; const trail = [null, null, null, null];
+  let nextQuad = 0; const trail = Array.from({ length: 4 }, () => ({ on: false, s: 0, p: new Float32Array(6) })), edge = new Float32Array(6);
   // Call once per wheel per frame. strength 0 ends that wheel's strip.
   const mark = (w, x, z, heading, strength, dirt) => {
-    const t = trail[w];
-    if (strength <= 0.02) { trail[w] = null; return; }
-    const rx = -Math.cos(heading) * 0.105, rz = Math.sin(heading) * 0.105;
-    const a = [x - rx, heightAt(x - rx, z - rz) + 0.035, z - rz, x + rx, heightAt(x + rx, z + rz) + 0.035, z + rz];
-    if (!t) { trail[w] = { p: a, s: strength }; return; }
-    const d = Math.hypot(x - (t.p[0] + t.p[3]) / 2, z - (t.p[2] + t.p[5]) / 2);
-    if (d < 0.3) return;
-    if (d < 4) {
-      const q = nextQuad; nextQuad = (nextQuad + 1) % QUADS;
-      mp.set(t.p, q * 12); mp.set(a, q * 12 + 6);
-      const col = dirt ? [0.33, 0.23, 0.12] : [0.07, 0.07, 0.08], al = [t.s, t.s, strength, strength];
-      for (let k = 0; k < 4; k++) mc.set([col[0], col[1], col[2], Math.min(0.62, al[k] * 0.62)], q * 16 + k * 4);
-      markGeo.attributes.position.needsUpdate = true; markGeo.attributes.color.needsUpdate = true;
+    const t = trail[w]; if (strength <= 0.02) { t.on = false; return; }
+    if (t.on) { const mx = x - (t.p[0] + t.p[3]) / 2, mz = z - (t.p[2] + t.p[5]) / 2; if (mx * mx + mz * mz < 0.09) return; }
+    const half = 0.09 + 0.035 * Math.min(1, strength), rx = -Math.cos(heading) * half, rz = Math.sin(heading) * half;
+    edge[0] = x - rx; edge[1] = heightAt(x - rx, z - rz) + 0.035; edge[2] = z - rz; edge[3] = x + rx; edge[4] = heightAt(x + rx, z + rz) + 0.035; edge[5] = z + rz;
+    if (t.on && Math.hypot(x - (t.p[0] + t.p[3]) / 2, z - (t.p[2] + t.p[5]) / 2) < 4) {
+      const q = nextQuad, o = q * 16; nextQuad = (nextQuad + 1) % QUADS; mp.set(t.p, q * 12); mp.set(edge, q * 12 + 6);
+      for (let k = 0; k < 4; k++) { const c = o + k * 4; if (dirt) { mc[c] = 0.33; mc[c + 1] = 0.23; mc[c + 2] = 0.12; } else { mc[c] = mc[c + 1] = 0.05; mc[c + 2] = 0.06; } mc[c + 3] = Math.min(0.66, (k < 2 ? t.s : strength) * 0.66); }
+      mpA.addUpdateRange(q * 12, 12); mcA.addUpdateRange(o, 16); mpA.needsUpdate = mcA.needsUpdate = true;
     }
-    trail[w] = { p: a, s: strength };
+    t.p.set(edge); t.s = strength; t.on = true;
   };
 
-  // ---- puffs and sparks: one cloud of points ----
-  const N = 150, pp = new Float32Array(N * 3), pc = new Float32Array(N * 4), ps = new Float32Array(N), parts = [];
-  for (let i = 0; i < N; i++) { parts.push({ life: 0, max: 1, vx: 0, vy: 0, vz: 0, size: 1, grow: 0, grav: 0, r: 1, g: 1, b: 1, a: 1 }); pp[i * 3 + 1] = -999; }
-  const pGeo = new THREE.BufferGeometry();
-  pGeo.setAttribute('position', new THREE.BufferAttribute(pp, 3).setUsage(THREE.DynamicDrawUsage));
-  pGeo.setAttribute('tint', new THREE.BufferAttribute(pc, 4).setUsage(THREE.DynamicDrawUsage));
-  pGeo.setAttribute('size', new THREE.BufferAttribute(ps, 1).setUsage(THREE.DynamicDrawUsage));
+  // ---- puffs, sparks, and leaves: one cloud of points, one draw call, not drawn at all when nothing is flying ----
+  const PUFF = 0, SPARK = 1, LEAF = 2;
+  const N = 260, pp = new Float32Array(N * 3), pc = new Float32Array(N * 4), ps = new Float32Array(N), pk = new Float32Array(N * 2), parts = [];
+  for (let i = 0; i < N; i++) { parts.push({ life: 0, max: 1, vx: 0, vy: 0, vz: 0, size: 1, grow: 0, grav: 0, drag: 1.5, a: 1, turn: 0 }); pp[i * 3 + 1] = -999; }
+  const pGeo = new THREE.BufferGeometry(), at = (name, arr, n) => { const a = new THREE.BufferAttribute(arr, n).setUsage(THREE.DynamicDrawUsage); pGeo.setAttribute(name, a); return a; };
+  const aPos = at('position', pp, 3), aTint = at('tint', pc, 4), aSize = at('size', ps, 1), aKind = at('kind', pk, 2);
   const pMat = new THREE.ShaderMaterial({
     transparent: true, depthWrite: false, uniforms: { scale: { value: 600 } },
-    vertexShader: 'attribute vec4 tint; attribute float size; varying vec4 vTint; uniform float scale; void main(){ vTint = tint; vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_PointSize = size * scale / max(0.1, -mv.z); gl_Position = projectionMatrix * mv; }',
-    fragmentShader: 'varying vec4 vTint; void main(){ vec2 d = gl_PointCoord - 0.5; float r = length(d); if (r > 0.5) discard; float rim = smoothstep(0.5, 0.36, r); float lit = 0.82 + 0.18 * smoothstep(0.1, -0.35, d.y + d.x * 0.4); gl_FragColor = vec4(vTint.rgb * lit, vTint.a * rim); }',
+    vertexShader: 'attribute vec4 tint; attribute float size; attribute vec2 kind; varying vec4 vTint; varying vec2 vKind; uniform float scale; void main(){ vTint = tint; vKind = kind; vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_PointSize = min(420., size * scale / max(0.1, -mv.z)); gl_Position = projectionMatrix * mv; }',
+    // a puff has a lumpy edge and a shaded belly; a spark is a hot dot; a leaf is a turning sliver
+    fragmentShader: `varying vec4 vTint; varying vec2 vKind; void main(){ vec2 d = gl_PointCoord - 0.5; float r = length(d);
+      if (vKind.x > 1.5) { float c = cos(vKind.y), s = sin(vKind.y); vec2 q = vec2(d.x * c - d.y * s, (d.x * s + d.y * c) * 2.6); if (length(q) > 0.46) discard; gl_FragColor = vec4(vTint.rgb * (abs(q.y) < 0.08 ? 0.78 : 1.0), vTint.a); return; }
+      if (vKind.x > 0.5) { if (r > 0.5) discard; gl_FragColor = vec4(mix(vTint.rgb, vec3(1.0, 0.98, 0.85), smoothstep(0.3, 0.08, r)), vTint.a * smoothstep(0.5, 0.3, r)); return; }
+      float a = atan(d.y, d.x), e = 0.455 - 0.022 * (sin(a * 5.0 + vKind.y) + sin(a * 3.0 - vKind.y * 1.7)); if (r > e) discard;
+      float lit = 0.74 + 0.26 * smoothstep(0.3, -0.3, d.y + d.x * 0.35 + 0.05 * sin(a * 4.0 + vKind.y)); gl_FragColor = vec4(vTint.rgb * lit, vTint.a * smoothstep(e, e - 0.15, r)); }`,
   });
   const cloud = new THREE.Points(pGeo, pMat); cloud.frustumCulled = false; cloud.renderOrder = 3; scene.add(cloud);
-  let nextPart = 0;
-  const spawn = (x, y, z, o) => { const p = parts[nextPart], i = nextPart; nextPart = (nextPart + 1) % N; Object.assign(p, o); p.life = p.max; pp[i * 3] = x; pp[i * 3 + 1] = y; pp[i * 3 + 2] = z; };
+  let nextPart = 0, live = 0, warm = 3;                                                  // drawn for its first frames whatever happens, so its shader is ready before the first skid
   const rnd = () => Math.random() - 0.5;
-  const smoke = (x, y, z, vx, vz, k = 1) => spawn(x + rnd() * 0.2, y + 0.12, z + rnd() * 0.2, { max: 0.7 + Math.random() * 0.5, vx: vx * 0.12 + rnd() * 0.8, vy: 0.7 + Math.random() * 0.7, vz: vz * 0.12 + rnd() * 0.8, size: 0.32 + Math.random() * 0.2, grow: 1.15, grav: 0, r: 0.96, g: 0.96, b: 0.97, a: 0.36 * k });
-  const dust = (x, y, z, vx, vz, k = 1) => spawn(x + rnd() * 0.3, y + 0.1, z + rnd() * 0.3, { max: 0.6 + Math.random() * 0.5, vx: vx * 0.2 + rnd() * 1.2, vy: 0.9 + Math.random(), vz: vz * 0.2 + rnd() * 1.2, size: 0.3 + Math.random() * 0.22, grow: 1.1, grav: 1.2, r: 0.74, g: 0.6, b: 0.38, a: 0.42 * k });
-  const sparks = (x, y, z, nx, nz, power) => {
-    const n = Math.min(10, 3 + Math.round(power * 0.5));
-    for (let i = 0; i < n; i++) spawn(x, y + 0.35 + Math.random() * 0.4, z, { max: 0.25 + Math.random() * 0.3, vx: nx * (2 + Math.random() * 4) + rnd() * 5, vy: 1.5 + Math.random() * 4, vz: nz * (2 + Math.random() * 4) + rnd() * 5, size: 0.11 + Math.random() * 0.07, grow: -0.1, grav: 12, r: 1, g: 0.82 + Math.random() * 0.18, b: 0.25, a: 1 });
+  const spawn = (kind, x, y, z, max, vx, vy, vz, size, grow, grav, drag, r, g, b, a) => {
+    const i = nextPart, p = parts[i]; nextPart = (nextPart + 1) % N; if (p.life <= 0) live++;
+    p.life = p.max = max; p.vx = vx; p.vy = vy; p.vz = vz; p.size = size; p.grow = grow; p.grav = grav; p.drag = drag; p.a = a; p.turn = kind === LEAF ? rnd() * 16 : rnd() * 1.6;
+    pp[i * 3] = x; pp[i * 3 + 1] = y; pp[i * 3 + 2] = z; pc[i * 4] = r; pc[i * 4 + 1] = g; pc[i * 4 + 2] = b; pk[i * 2] = kind; pk[i * 2 + 1] = Math.random() * 6.28; aKind.needsUpdate = true;
   };
+  // tire smoke billows out low and wide, then lifts
+  const smoke = (x, y, z, vx, vz, k = 1) => { const c = 0.93 + Math.random() * 0.06; spawn(PUFF, x + rnd() * 0.25, y + 0.14, z + rnd() * 0.25, 0.85 + Math.random() * 0.75, vx * 0.16 + rnd() * 1.5, 0.5 + Math.random() * 0.9, vz * 0.16 + rnd() * 1.5, 0.34 + Math.random() * 0.22, 1.5, -0.35, 1.9, c, c, c + 0.01, 0.4 * k); };
+  const dust = (x, y, z, vx, vz, k = 1) => { const c = 0.9 + Math.random() * 0.14; spawn(PUFF, x + rnd() * 0.3, y + 0.1, z + rnd() * 0.3, 0.7 + Math.random() * 0.6, vx * 0.22 + rnd() * 1.4, 0.9 + Math.random() * 1.1, vz * 0.22 + rnd() * 1.4, 0.32 + Math.random() * 0.24, 1.35, 1, 1.5, 0.74 * c, 0.6 * c, 0.38 * c, 0.42 * k); };
+  const GREENS = [[0.36, 0.6, 0.2], [0.5, 0.72, 0.26], [0.28, 0.47, 0.18], [0.72, 0.62, 0.24], [0.48, 0.34, 0.18]];
+  const leaf = (x, y, z, vx, vz) => { const c = GREENS[Math.floor(Math.random() * 5)]; spawn(LEAF, x + rnd() * 0.5, y + 0.08, z + rnd() * 0.5, 0.7 + Math.random() * 0.7, vx * 0.3 + rnd() * 3, 2 + Math.random() * 3, vz * 0.3 + rnd() * 3, 0.13 + Math.random() * 0.1, 0, 7, 1.3, c[0], c[1], c[2], 1); };
+  const sparks = (x, y, z, nx, nz, power) => {
+    const n = Math.min(calm() ? 6 : 22, 3 + Math.round(power * 0.9)), v = 1 + Math.min(1, power / 20);
+    for (let i = 0; i < n; i++) spawn(SPARK, x, y + 0.3 + Math.random() * 0.5, z, 0.25 + Math.random() * 0.4, (nx * (2 + Math.random() * 4) + rnd() * 6) * v, (1.2 + Math.random() * 4) * v, (nz * (2 + Math.random() * 4) + rnd() * 6) * v, 0.1 + Math.random() * 0.09, -0.08, 13, 0.8, 1, 0.68 + Math.random() * 0.3, 0.2, 1);
+  };
+  // gray smoke from a knocked-about hood (dark 0..1), and a sparkle for a car that has just been put right
+  const steam = (x, y, z, vx, vz, dark) => { const c = 0.82 - 0.5 * dark; spawn(PUFF, x + rnd() * 0.4, y, z + rnd() * 0.3, 0.8 + Math.random() * 0.6, vx * 0.45 + rnd() * 0.5, 1.4 + Math.random(), vz * 0.45 + rnd() * 0.5, 0.24 + Math.random() * 0.15, 1.1, -0.4, 1.1, c, c, c + 0.02, 0.38); };
+  const twinkle = (x, y, z) => { for (let i = 0; i < 16; i++) { const a = i / 16 * 6.283; spawn(SPARK, x + Math.cos(a) * 1.3, y + 0.5 + Math.random() * 0.8, z + Math.sin(a) * 1.3, 0.5 + Math.random() * 0.3, Math.cos(a) * 1.2, 1.5 + Math.random() * 1.5, Math.sin(a) * 1.2, 0.17, -0.1, 0.5, 1, 1, 0.86, 0.25, 1); } };
+  const ring = (x, y, z, n, k = 1) => { for (let i = 0; i < n; i++) { const a = i / n * 6.283; spawn(PUFF, x + Math.cos(a) * 0.9, y + 0.12, z + Math.sin(a) * 0.9, 0.5 + Math.random() * 0.35, Math.cos(a) * 5 * k, 0.5 + Math.random() * 0.5, Math.sin(a) * 5 * k, 0.4, 1.3, 0, 3.2, 0.86, 0.81, 0.7, 0.45); } };
+
   const update = (dt, camera) => {
+    if (!live) { if (warm > 0) { warm--; return; } cloud.visible = false; return; }
+    cloud.visible = true;
     const h = ctx.look && ctx.look.renderer ? ctx.look.renderer.domElement.height : (ctx.el ? ctx.el.clientHeight : 600) * (window.devicePixelRatio || 1);
     pMat.uniforms.scale.value = h / (2 * Math.tan((camera.fov * Math.PI / 180) / 2));
     for (let i = 0; i < N; i++) {
-      const p = parts[i];
-      if (p.life <= 0) { if (ps[i] !== 0) { ps[i] = 0; pc[i * 4 + 3] = 0; pp[i * 3 + 1] = -999; } continue; }
-      p.life -= dt; p.vy -= p.grav * dt; p.vx *= 1 - 1.5 * dt; p.vz *= 1 - 1.5 * dt;
-      pp[i * 3] += p.vx * dt; pp[i * 3 + 1] += p.vy * dt; pp[i * 3 + 2] += p.vz * dt;
-      const f = Math.max(0, p.life / p.max);
-      ps[i] = p.size + p.grow * (1 - f); pc[i * 4] = p.r; pc[i * 4 + 1] = p.g; pc[i * 4 + 2] = p.b; pc[i * 4 + 3] = p.a * Math.min(1, f * 1.6);
+      const p = parts[i]; if (p.life <= 0) continue;
+      p.life -= dt; if (p.life <= 0) { live--; ps[i] = 0; pc[i * 4 + 3] = 0; pp[i * 3 + 1] = -999; continue; }
+      const slow = Math.max(0, 1 - p.drag * dt), f = p.life / p.max; p.vy -= p.grav * dt; p.vx *= slow; p.vz *= slow;
+      pp[i * 3] += p.vx * dt; pp[i * 3 + 1] += p.vy * dt; pp[i * 3 + 2] += p.vz * dt; pk[i * 2 + 1] += p.turn * dt;
+      ps[i] = Math.max(0, p.size + p.grow * (1 - f * f)); pc[i * 4 + 3] = p.a * Math.min(1, f * 1.7);
     }
-    pGeo.attributes.position.needsUpdate = pGeo.attributes.tint.needsUpdate = pGeo.attributes.size.needsUpdate = true;
+    aPos.needsUpdate = aTint.needsUpdate = aSize.needsUpdate = aKind.needsUpdate = true;
   };
-  const clearTrails = () => { trail[0] = trail[1] = trail[2] = trail[3] = null; };
+  const clearTrails = () => { for (const t of trail) t.on = false; };
 
-  return { mark, smoke, dust, sparks, update, clearTrails, marks, cloud };
+  return { mark, smoke, dust, leaf, sparks, steam, twinkle, ring, update, clearTrails, marks, cloud, get live() { return live; } };
 };

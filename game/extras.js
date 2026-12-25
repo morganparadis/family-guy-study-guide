@@ -116,17 +116,20 @@ export const buildExtras = ctx => {
   // ==== the chain ====
   const css = document.createElement('style'); css.textContent = `.hud .chain{position:absolute;left:50%;bottom:24%;transform:translateX(-50%);text-align:center;font-size:calc(var(--u)*1.9);line-height:1.1;color:#fff;opacity:0;transition:opacity .2s;white-space:nowrap}.hud .chain.on{opacity:1}.hud .chain b{display:block;font-weight:400;font-size:calc(var(--u)*2.6);color:#ffd60a}.hud .chain.bad b{color:#ff8a7a}@media (prefers-reduced-motion:reduce){.hud .chain{transition:none}}`; document.head.append(css);
   const cEl = document.createElement('div'); cEl.className = 'chain ink'; cEl.setAttribute('aria-hidden', 'true'); hud.el.append(cEl);
-  const ch = { pts: 0, tricks: 0, idle: 0, kind: '', kindT: 0, was: 0, hide: 0, shown: '' };
+  const ch = { pts: 0, tricks: 0, row: 0, soft: 0, say: '', sayT: 0, idle: 0, kind: '', kindT: 0, was: 0, hide: 0, shown: '' };
   const label = (a, b, bad) => { const t = a + '|' + b; if (t === ch.shown) return; ch.shown = t; cEl.innerHTML = `<b>${b}</b>${a}`; cEl.classList.add('on'); cEl.classList.toggle('bad', !!bad); };
-  const over = () => { ch.pts = ch.tricks = ch.idle = ch.kindT = 0; ch.kind = ''; };
-  const chain = dt => { const v = Math.abs(car.speed), lost = ch.was - v, hit = lost > 5.5 && lost / Math.max(dt, .016) > 70; ch.was = v; if (ch.hide > 0 && (ch.hide -= dt) <= 0) { cEl.classList.remove('on'); ch.shown = ''; }
+  const over = () => { ch.sayT = ch.row = ch.pts = ch.tricks = ch.idle = ch.kindT = 0; ch.kind = ''; };
+  const chain = dt => { const v = Math.abs(car.speed), lost = ch.was - v, hit = lost > 5.5 && lost / Math.max(dt, .016) > 70 && !(ch.soft > 0); ch.was = v; ch.soft -= dt; ch.sayT -= dt; if (ch.hide > 0 && (ch.hide -= dt) <= 0) { cEl.classList.remove('on'); ch.shown = ''; }
     if (T()?.cardOpen || car.frozen) { if (ch.pts) over(), cEl.classList.remove('on'), ch.shown = ''; return; }
     if (hit && ch.pts > 0) { if (ch.pts >= 40) { label('Hit something', 'Chain lost', true); ch.hide = 1.4; } else { cEl.classList.remove('on'); ch.shown = ''; } over(); return; }
     const kind = car.airborne ? 'Air' : car.drifting && v > 7 ? 'Drift' : '';
     if (kind) { if (kind !== ch.kind) { ch.kind = kind; ch.kindT = 0; } const before = ch.kindT; ch.kindT += dt; const long = kind === 'Air' ? .4 : .5; if (before < long && ch.kindT >= long) ch.tricks++; if (ch.kindT >= long) { ch.pts += (kind === 'Air' ? 55 : v * 1.5) * dt; ch.idle = 0; } } else { ch.kind = ''; if (ch.pts) ch.idle += dt; }
     if (!ch.pts || !ch.tricks) return; const mult = Math.min(6, ch.tricks);
     if (ch.idle > 2.2) { const n = Math.min(90, Math.round(ch.pts * mult / 22 * (T()?.multiplier ?? 1))); if (n >= 3) { play.earn(n, 'chain'); const best = n > (mine.chain || 0); if (best) { mine.chain = n; play.keep(); } label(best && n > 15 ? 'Your best chain yet' : 'Chain cashed in', `+${n}`); ch.hide = 1.8; } else { cEl.classList.remove('on'); ch.shown = ''; } over(); return; }
-    ch.hide = 0; label(ch.kind || 'Keep it going', `${Math.round(ch.pts)} \u00d7${mult}`); };
+    ch.hide = 0; label(ch.sayT > 0 ? ch.say : ch.kind || 'Keep it going', `${Math.round(ch.pts)} \u00d7${mult}`); };
+  // a trick from somewhere else (a near miss, a smash) joins the same chain. `big` counts toward the multiplier.
+  const trick = (words, pts, big = true) => { if (T()?.cardOpen || car.frozen) return; ch.pts += pts; if (big || !ch.tricks) ch.tricks++; ch.idle = 0; ch.say = words; ch.sayT = 1.1; };
+  play.on('smash', () => { ch.soft = .12; if (Math.abs(car.speed) < 4) return; const n = ++ch.row; trick(n > 1 ? `Smash \u00d7${n}` : 'Smash', 8, n % 4 === 1); }); // the little speed lost to a smash does not break the chain
   play.on('answer', e => { if (e?.right && ch.pts > 0) { ch.tricks++; ch.idle = 0; } });
 
   // ==== every frame ====
@@ -134,5 +137,5 @@ export const buildExtras = ctx => {
   const update = dt => { drawFeathers(dt); chain(dt); if (active === 'feud') feud(dt); else if (active === 'shift') shift(dt);
     else if (free()) { if (Math.abs(car.speed) > 5) roamT += dt; if (roamT > wait && save.options.feud !== false && (tryT -= dt) <= 0) { tryT = 3; if (place(60)) startFeud(); } } };
   const quit = () => { if (active === 'feud') { endFeud('', true); say('Feud called off', 1600); return true; } if (active === 'shift') { endShift(true); say('Shift over', 1600); return true; } return false; };
-  return { get active() { return active; }, startShift, startFeud, quit, get best() { return mine; }, stops, truck, state: { k, sh, ch }, update };
+  return { get active() { return active; }, startShift, startFeud, quit, trick, get row() { return ch.row; }, get best() { return mine; }, stops, truck, state: { k, sh, ch }, update };
 };

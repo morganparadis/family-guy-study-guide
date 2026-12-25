@@ -86,7 +86,7 @@ export const makeHud = (ctx, { reduced }) => {
   addEventListener('keydown', e => { if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return; if (e.code === 'KeyP' || e.code === 'Escape') { e.preventDefault(); hud.togglePause(); } else hintEl.classList.contains('off') || (clearTimeout(hintTimer), hintTimer = setTimeout(() => hintEl.classList.add('off'), 2500)); });
   const touch = matchMedia('(pointer: coarse)').matches;
   const fit = () => el.classList.toggle('touch', touch || !!host.querySelector('.drive.touch')); fit(); setTimeout(fit, 0); setTimeout(fit, 1500); addEventListener('resize', fit); // on-screen driving controls own the bottom of the screen
-  hud.hint(touch ? 'Steer and drive with the on-screen controls. Hold DRIFT for tight turns. Collect coins to buy new cars!' : '<b>W A S D</b> or <b>arrow keys</b> to drive &nbsp; hold <b>Space</b> for tight turns &nbsp; hold <b>Shift</b> to drift &nbsp; <b>C</b> camera &nbsp; <b>R</b> reset &nbsp; <b>M</b> map &nbsp; <b>P</b> pause &nbsp; <b>G</b> garage', 10000);
+  hud.hint(touch ? 'Steer and drive with the on-screen controls. Hold DRIFT for tight turns. Collect coins to buy new cars!' : '<b>W A S D</b> or <b>arrow keys</b> to drive &nbsp; hold <b>Space</b> for tight turns &nbsp; hold <b>Shift</b> to drift &nbsp; hold <b>E</b> to boost &nbsp; <b>C</b> camera &nbsp; <b>R</b> reset &nbsp; <b>M</b> map &nbsp; <b>P</b> pause &nbsp; <b>G</b> garage', 10000);
 
   // ---- minimap: the streets round the car are drawn onto a square of map, a round window follows the car, and the square is redrawn when the car nears its edge ----
   const SCALE = .62, HALF = 320, roads = ctx.city?.roads || [], A = ctx.AREA || { x0: 0, z0: 0, x1: 1, z1: 1 }, O = ctx.ORIGIN || { x: 0, z: 0 }, MW = ctx.city?.W, MH = ctx.city?.H;
@@ -148,7 +148,7 @@ export const makeHud = (ctx, { reduced }) => {
     const mph = Math.abs(s.speed || 0) * MPH, shown = Math.round(mph);
     if (shown !== shownMph) { shownMph = shown; mphEl.textContent = shown; }
     needle.setAttribute('transform', `rotate(${(-120 + Math.min(1.04, mph / TOP) * 240).toFixed(1)})`);
-    if (!reduced()) { const f = Math.max(0, Math.min(1, (mph - 58) / 45)); spin = (spin + dt * 220) % 7; linesEl.style.opacity = (f * .5).toFixed(2); if (f) linesEl.style.transform = `rotate(${spin.toFixed(2)}deg) scale(1.25)`; } else linesEl.style.opacity = 0;
+    if (!reduced()) { const f = Math.max(0, Math.min(1, (mph - 58) / 45) * .8 + (ctx.feel?.push || 0) * .75); spin = (spin + dt * 220) % 7; linesEl.style.opacity = (f * .55).toFixed(2); if (f) linesEl.style.transform = `rotate(${spin.toFixed(2)}deg) scale(1.25)`; } else linesEl.style.opacity = 0;
     if ((mapT -= dt) <= 0) { mapT = 1 / 24; drawMap(s); }
   };
   return hud;
