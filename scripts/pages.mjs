@@ -6,7 +6,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 
 import vm from 'node:vm';
 
 const root = new URL('../', import.meta.url), SITE = 'https://familyguystudyguide.com/', read = f => readFileSync(new URL(f, root), 'utf8');
-const NAMES = ['EPISODES', 'SUMMARIES_RAW', 'REFERENCES_RAW', 'CUTAWAYS_RAW', 'LORE_RAW', 'NOTES_RAW', 'STILLS', 'CLIPS', 'CHARACTERS_RAW', 'TIES_RAW', 'REFPICS', 'ARCS', 'VIDEOS', 'FRAMES', 'GAGS_RAW', 'PLACES', 'PLACE_CLIPS', 'SPOTS_RAW', 'GUIDES_RAW', 'CANON_KIND', 'readCanon', 'readStories', 'storyPanels'];
+const NAMES = ['tFaces', 'EPISODES', 'SUMMARIES_RAW', 'REFERENCES_RAW', 'CUTAWAYS_RAW', 'LORE_RAW', 'NOTES_RAW', 'STILLS', 'CLIPS', 'CHARACTERS_RAW', 'TIES_RAW', 'REFPICS', 'ARCS', 'VIDEOS', 'FRAMES', 'GAGS_RAW', 'PLACES', 'PLACE_CLIPS', 'SPOTS_RAW', 'GUIDES_RAW', 'CANON_KIND', 'readCanon', 'readStories', 'storyPanels'];
 const D = vm.runInNewContext(['episodes', 'summaries', 'references', 'cutaways', 'lore', 'notes', 'stills', 'clips', 'characters', 'ties', 'refpics', 'arcs', 'videos', 'frames', 'gags', 'places', 'guides', 'spots', 'canon', 'stories-1', 'stories-2', 'stories-3', 'stories-4'].map(f => read(`data/${f}.js`)).join('\n;\n') + '\n;' + read('pics.js') + '\n;' + read('stories.js') + `\n;({ ${NAMES.join(', ')}, makePics })`);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const lines = s => s.trim().split(/\r?\n/).filter(Boolean), plural = (n, w, many = w + 's') => `${n} ${n === 1 ? w : many}`;
@@ -123,6 +123,9 @@ const mainQuiz = (pic, up) => dare(pic, 'Think you know Family Guy?', 'Pick a le
 const whoCards = (l, up) => cards(l, p => { const q = pics.who(p.slug); return q ? { ...q, tag: '' } : sceneFor(p); }, p => `<h3><a href="${up}characters/${p.slug}/">${esc(p.name)}</a></h3><p>${esc(p.role)}</p>`, new Set(), ' mini');
 const gags = lines(D.GAGS_RAW).reduce((a, l) => { const p = l.split('|'); if (l[0] === '#') a.push({ name: p[0].slice(2), slug: slug(p[0]), kind: p[1], about: p[2], at: [] }); else a.at(-1).at.push({ ep: at.get(p[0].replace('x', '|')), note: p[1].replace(/\.$/, '') }); return a; }, []);
 
+const face = p => { const [id, kind = 'medium_portrait', x = 50, y = 12, z = 1] = PIC[p.slug] || [], g = FACE[p.slug], c = g && (typeof g[1] === 'string' ? [0, g[1]] : D.CLIPS.filter(q => q[0] === p.slug)[g[1]]);
+  if (id) { const src = kind === 'yt' ? `https://i.ytimg.com/vi/${id}.jpg` : `https://static.tvmaze.com/uploads/images/${kind}/${Math.floor(id / 2500)}/${id}.jpg`; return { src, html: `<span class="face" style="--x:${x}%;--y:${y}%;--z:${z}"><img src="${src}" alt="${esc(p.name)}" loading="lazy"></span>` }; }
+  return c ? { src: `https://media.giphy.com/media/${c[1]}/480w_s.jpg`, html: `<span class="face" style="--x:${g[2]}%${g[4] ? `;--y:${g[3]}%;--z:${g[4]}` : ''}"><img src="https://media.giphy.com/media/${c[1]}/480w_s.jpg" alt="${esc(p.name)}" loading="lazy"></span>` } : null; };
 const stories = D.readStories();
 const epPages = () => eps.forEach((x, i) => {
   const path = `episodes/${x.slug}/`, img = still(x, 'original_untouched'), prev = eps[i - 1], next = eps[i + 1], up = '../../', shown = new Set(); // one list for the page, so its sections do not repeat a picture
@@ -134,7 +137,7 @@ const epPages = () => eps.forEach((x, i) => {
   const on1 = (name, href, say, y) => ({ name, href, say, y });
   const onward = [on1(`Season ${x.s}`, `../season-${x.s}/`, 'Every episode of the season, with what kept coming back.', other(eps.filter(q => q.s === x.s))), ...pen.map(([n, l]) => on1(`More by ${n}`, `../../writers/${slug(n)}/`, `All ${l.length} episodes credited to them.`, other(l))), ...lists.map(g => on1(g.name, `../../watch/${g.id}/`, g.say, other(g.eps)))].slice(0, 8);
   const tale = stories.get(x.key);
-  const body = parts([['plot', 'The whole story', tale && D.storyPanels(tale, pics.beats(x, tale.map(b => b.text), shown), esc, picture)],
+  const body = parts([['plot', 'The whole story', tale && D.storyPanels(tale, pics.beats(x, tale.map(b => b.text), shown), esc, picture, t => D.tFaces(pics.cast(t, x).map(c => face(person.get(c))?.html)))],
     ['videos', 'Longer scenes from this episode', videosIn(x).length && tubes(videosIn(x), up, true) + TUBE_NOTE, 'Videos'],
     ['cutaways', plural(x.cuts.length, 'cutaway'), x.cuts.length && cards(x.cuts, cutPic, c => `<h3><a href="../../cutaways/${c.slug}/">${esc(c.title)}</a></h3><p>${esc(c.text)}</p>${c.ref ? `<p class="meta">Spoofs ${topicLink(c.ref, up)}</p>` : ''}`, shown)],
     ['references', plural(x.refs.length, 'reference'), x.refs.length && cards(x.refs, (q, u) => refPic(x, q, u), q => `<h3>${topicLink(q.title, up)}</h3><p>${esc(q.text)}</p>`, shown)],
@@ -203,9 +206,6 @@ files.set('cutaways/index.html', shell({ up: '../', path: 'cutaways/', title: `E
 
 // ---- characters ----
 const sceneFor = p => { const x = [p.first, ...p.facts.flatMap(f => f.eps)].find(x => x && pics.scene(x)) || eps[0]; return { ...pics.scene(x), tag: 'From ' + x.title }; };
-const face = p => { const [id, kind = 'medium_portrait', x = 50, y = 12, z = 1] = PIC[p.slug] || [], g = FACE[p.slug], c = g && (typeof g[1] === 'string' ? [0, g[1]] : D.CLIPS.filter(q => q[0] === p.slug)[g[1]]);
-  if (id) { const src = kind === 'yt' ? `https://i.ytimg.com/vi/${id}.jpg` : `https://static.tvmaze.com/uploads/images/${kind}/${Math.floor(id / 2500)}/${id}.jpg`; return { src, html: `<span class="face" style="--x:${x}%;--y:${y}%;--z:${z}"><img src="${src}" alt="${esc(p.name)}" loading="lazy"></span>` }; }
-  return c ? { src: `https://media.giphy.com/media/${c[1]}/480w_s.jpg`, html: `<span class="face" style="--x:${g[2]}%${g[4] ? `;--y:${g[3]}%;--z:${g[4]}` : ''}"><img src="https://media.giphy.com/media/${c[1]}/480w_s.jpg" alt="${esc(p.name)}" loading="lazy"></span>` } : null; };
 const spread = (l, n) => l.length <= n ? l : Array.from({ length: n }, (_, i) => l[Math.floor(i * l.length / n)]);
 const peoplePages = () => people.forEach((p, i) => {
   const path = `characters/${p.slug}/`, up = '../../', f = face(p), told = cuts.filter(c => c.by.includes(p.name)), rich = told.filter(c => !isThin(c)), some = spread(rich.length > 11 ? rich : told, 12), next = people[(i + 1) % people.length], shots = D.CLIPS.filter(c => c[0] === p.slug);

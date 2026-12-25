@@ -11,10 +11,12 @@ const readStories = () => {
 };
 const STORY_KIND = { open: 'Opening scene', A: 'Main story', B: 'Second story', C: 'Third story', end: 'The end' };
 // shots: one picture or null for each beat, from pics.beats
-const storyPanels = (beats, shots, esc, draw) => `<ol class="tale">${beats.map((b, i) => `<li class="t-${b.kind}${shots[i] ? ' has' : ''}">${shots[i] ? `<div class="t-pic">${draw(shots[i])}</div>` : ''}<div class="t-say"><b>${STORY_KIND[b.kind]}</b><p>${esc(b.text)}</p></div></li>`).join('')}</ol>`;
+// faces: for a beat, small portraits of the people in it
+const storyPanels = (beats, shots, esc, draw, faces = () => '') => `<ol class="tale">${beats.map((b, i) => `<li class="t-${b.kind}${shots[i] ? ' has' : ''}">${shots[i] ? `<div class="t-pic">${draw(shots[i])}</div>` : ''}<div class="t-say"><b>${STORY_KIND[b.kind]}</b><div class="t-in">${shots[i] ? '' : faces(b.text)}<p>${esc(b.text)}</p></div></div></li>`).join('')}</ol>`;
+const tFaces = l => { const x = l.filter(Boolean); return x.length ? `<span class="t-who">${x.join('')}</span>` : ''; };
 const storyStrip = (ep, h, used) => {
   const beats = STORIES.get(ep.s + 'x' + ep.n); if (!beats) return '';
-  return `<section aria-labelledby="tale-h"><h2 id="tale-h">The whole story</h2>${storyPanels(beats, h.pics.beats(ep, beats.map(b => b.text), used), h.esc, p => p.clip ? h.play(p.clip) : h.showPic(p))}</section>`;
+  return `<section aria-labelledby="tale-h"><h2 id="tale-h">The whole story</h2>${storyPanels(beats, h.pics.beats(ep, beats.map(b => b.text), used), h.esc, p => p.clip ? h.play(p.clip) : h.showPic(p), t => tFaces(h.pics.cast(t, ep).map(h.faceOf)))}</section>`;
 };
 
 // ---- put the story in order ----
