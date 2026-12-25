@@ -7,6 +7,7 @@ import { buildProps } from './props.js';
 import { buildScenery } from './scenery.js';
 import { makeCar } from './car.js';
 import { makePlay } from './play.js';
+import { makeWarm } from './warm.js';
 
 if (core.software || new URLSearchParams(location.search).has('nocard')) { // stop before building anything, so a slow computer never locks up
   window.loading?.done();
@@ -41,14 +42,14 @@ for (const [name, file, build] of [['music', './music.js', 'buildMusic'], ['triv
 }
 look.hud.coins(play.save.coins);
 window.game = ctx;
-let last = performance.now(), paused = false, frames = 0;
+let last = performance.now(), paused = false, frames = 0, warm = makeWarm(ctx);
 const step = now => {
   requestAnimationFrame(step);
   const dt = Math.min(.05, (now - last) / 1000) * (ctx.feel?.pace(now) ?? 1); last = now; // feel.js holds time for a blink on a big hit
   if (paused) return;
   for (const part of look.hud.paused ? [car, look] : [car, world, town, props, scenery, ...systems, look]) part.update?.(dt, car.state);
   look.render(car.camera);
-  if (frames < 3 && ++frames === 2) window.loading?.done(); // the town is on screen
+  if (warm && ++frames >= 2) { let ready = true; try { ready = warm(car.camera); } catch (e) { console.warn('warm:', e.message); } if (ready) { warm = null; window.loading?.done(); } } // the town is on screen, and so has been one of everything else
 };
 document.addEventListener('visibilitychange', () => { paused = document.hidden; last = performance.now(); });
 requestAnimationFrame(step);
