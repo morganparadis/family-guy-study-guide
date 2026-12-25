@@ -1,5 +1,5 @@
 /* The two games in whogame.js: "Casting call" and "Whose number is it?" */
-#play .wg-board,#play .wg-told,#play .wg-real{max-width:860px;width:100%;margin-inline:auto;box-sizing:border-box}#play .wg-h{max-width:860px;width:100%;margin-inline:auto}
+#play .wg-board,#play .wg-told,#play .wg-real{max-width:860px;width:100%;margin-inline:auto;box-sizing:border-box}#play .wg-h{max-width:860px;width:100%;margin-inline:auto}#play>.wg-h.wg-h+p{margin-inline:auto}
 .wg-intro.card{display:grid;grid-template-columns:260px minmax(0,1fr);gap:26px;align-items:center}.wg-art{border:4px solid var(--k);aspect-ratio:16/10;overflow:hidden}
 div.wg-board:not(.card){display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:20px}
 .wg-stars,.wg-parts{display:grid;gap:10px;align-content:start}
