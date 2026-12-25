@@ -6,8 +6,8 @@
 // buildTrivia(ctx) returns:
 //   question({ level, about, kind, avoid, short })  -> { id, q, options, answer, why, link, level, kind, topic, short, ep, place }
 //       about: a character slug, a season number, an episode (3x12), or a place slug. stay: true returns null rather than leave the subject. short: true asks for one that fits on the arches.
-//   gates({ question, at, seconds, title, optional, coins })  -> Promise of { right, picked, time, coins, streak }
-//       Resolves once the answer has been read. `at` is { x, z }; without it the arches rise on the street ahead.
+//   gates({ question, at, seconds, title, optional, coins, note })  -> Promise of { right, picked, time, coins, streak }
+//       note(result) gives the line under the answer in place of the coins and the streak. Resolves once the answer has been read. `at` is { x, z }; without it the arches rise on the street ahead.
 //       picked is -1 for no answer (missed every arch, drove off, or ran out of time). The 'answer' event fires at the moment of the answer.
 //   card({ question, title, seconds })  -> the same result, on a card (keys 1 to 4, gamepad, touch). The car is held still.
 //   reveal({ question, right, picked, shown })  -> Promise: records an answer given some other way and shows the answer and why.
@@ -91,7 +91,7 @@ export const buildTrivia = ctx => {
   const lost = t => ({ right: false, picked: -1, time: t || 0, coins: 0, streak, canceled: true });
   const done = (j, result) => { if (job === j) job = null; play.pins.delete('gates'); play.gateRoute = null; j.resolve(result); if (queued && !job) { const n = queued; queued = null; n(); } };
   const startRead = (j, result, why) => { // the answer and the reason stay up until read; no timer runs meanwhile
-    j.phase = 'read'; j.result = result; j.readAll = j.read = readTime(j.shown || j.q, j.shownPick ?? result.picked) * (result.skipped ? .75 : 1); result.note = noteOf(result);
+    j.phase = 'read'; j.result = result; j.readAll = j.read = readTime(j.shown || j.q, j.shownPick ?? result.picked) * (result.skipped ? .75 : 1); result.note = j.o.note ? j.o.note(result) : noteOf(result);
     ui.banner.result(j.shown || j.q, { right: result.right, picked: j.shownPick ?? result.picked, note: result.note }, headOf(result, why)); if (!result.skipped) chime(result.right);
   };
   const endRead = j => { ui.banner.hide(); arches.lower(); done(j, j.result); };
@@ -103,7 +103,7 @@ export const buildTrivia = ctx => {
     const t0 = performance.now(); let result = null;
     if (!parent) { session?.shown(q.id); play.emit('question', { id: q.id, level: q.level }); }
     ui.card.show(q, { title: o.title || 'Pop quiz', tag: streakText(), seconds: o.seconds > 0 && !parent ? o.seconds : 0, next: o.next,
-      onPick: i => { result = settle(q, i, j.t + (performance.now() - t0) / 1000, o); chime(result.right); j.phase = 'read'; return { right: result.right, picked: i, note: noteOf(result), head: headOf(result, 'time') }; },
+      onPick: i => { result = settle(q, i, j.t + (performance.now() - t0) / 1000, o); chime(result.right); j.phase = 'read'; return { right: result.right, picked: i, note: o.note ? o.note(result) : noteOf(result), head: headOf(result, 'time') }; },
       onClose: () => { if (hold) c.freeze(false); done(j, result || lost(j.t)); } });
   };
   // the way to the arches, for the map; returns how many meters it is by road

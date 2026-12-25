@@ -1,5 +1,6 @@
 // Paint, plates, and horns: what coins buy between cars. Right answers unlock each one, then coins pay for it.
 // A few are prizes for holiday questions instead: they come from the rows of holidays.js, cost nothing, and have `event` in place of a price.
+// One has `prize` instead: what to do for it, in words (the hot seat gives it, see hotseat-run.js).
 // Everything here is ours: the names are nods for fans, and every horn is a sound made up in code.
 import { EVENTS } from './holidays.js';
 const gifts = kind => EVENTS.filter(e => e.gift.kind === kind).map(e => ({ ...e.gift, event: e }));
@@ -23,6 +24,7 @@ export const PLATES = [
   { id: 'cutaway', name: 'CUTAWAY', text: 'CUTAWAY', level: 3, right: 10, price: 80 },
   { id: 'petoria', name: 'PETORIA', text: 'PETORIA', level: 3, right: 20, price: 100 },
   { id: 'custom', name: 'Write your own', text: '', level: 3, right: 30, price: 250 },
+  { id: 'hotseat', name: 'HOTSEAT', text: 'HOTSEAT', prize: 'Get all ten questions right in the hot seat' },
   ...gifts('plate'),
 ];
 // Horn notes: [start, length, from Hz, to Hz, wave, loudness]
