@@ -112,8 +112,8 @@ export const buildCollect = ctx => {
   // a tape can be grabbed any time but during a mission. In a chase, a pop quiz, or the daily run, its question waits its turn.
   const waiting = [], mustWait = () => !!(asking || (play.busy && play.busy !== 'first') || ctx.trivia?.active || ctx.trivia?.cardOpen || (ctx.cops?.stars || 0) > 0);
   const askNow = async t => {
-    const r = await quiz(t, `Tape ${t.n} of ${tapes.length} found`);
-    if (r?.right) { say(`Tape unlocked! ${total()} of ${tapes.length}`, 2600); setTimeout(() => ctx.menu?.open?.('shelf', { play: t.id }), 900); }
+    const r = await quiz(t, `You found tape ${t.n}`);
+    if (r?.right) { say(`Tape unlocked! ${total()} of ${tapes.length} on your shelf`, 2800); } // the card has just shown the clip and its story, so the shelf does not open on top of it
     else say('The tape is on your shelf. Try it again there.', 3200);
   };
   // from the shelf: another go at a tape that is found but still locked
