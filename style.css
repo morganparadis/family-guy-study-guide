@@ -131,3 +131,14 @@ nav>a.drive{min-height:0;padding:7px 16px;margin-right:8px;background:var(--sun)
 .page .turn a{display:grid;place-items:center;min-height:48px;padding:6px 16px;background:#fff;color:var(--k);border:3px solid var(--k);font-weight:800;text-decoration:none}.page .turn a:hover{background:var(--sun)}.page p.all{margin-top:18px;font-weight:800}
 .cards.mini{grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:22px 18px}
 @media(max-width:520px){.page .cards:not(.mini){grid-template-columns:minmax(0,1fr);gap:0}.page .cards:not(.mini) .pcard{display:flow-root;padding:16px 0;border-top:3px solid var(--k)}.page .cards:not(.mini) .pcard:first-child{border-top:0;padding-top:0}.page .cards:not(.mini) .shot{float:left;width:42%;aspect-ratio:4/3;margin:0 14px 6px 0}.page .cards:not(.mini) .shot:has(iframe,video){float:none;width:100%;aspect-ratio:16/9;margin-right:0}.page .cards:not(.mini) h3{margin-top:0;font-size:18px}.page .cards:not(.mini) p{font-size:15.5px}.cards.mini{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.dare{grid-template-columns:minmax(0,1fr)}.page .dare .shot{border-width:0 0 4px;height:auto;aspect-ratio:16/9}.page .turn a{width:100%}.page .turn>span{display:none}.trail ol{font-size:14px}}
+
+/* on phones, held either way: text that can be read, and room for fingers. Padding on a link inside a line makes it easier to hit without moving anything */
+@media(max-width:760px),(max-height:500px){.meta,.meta a,.meta .lk,.faces p,.pcard p,.page .cards:not(.mini) p,.shots p,.roll span,.filters label,.wall figcaption,.cap .meta,.clash .now b,.trail ol,.tubes p.meta{font-size:16px}
+.via,.wall small,.cutaway figcaption,.lead figcaption{font-size:15px}.credit{font-size:14px!important}.shot .tag,.clash .ck{font-size:14px}
+.shot .tag{white-space:normal;max-width:100%;line-height:1.2}.seasons a{font-size:14px}
+.canon-nav a{min-height:44px;font-size:16px}.page header nav a{font-size:16px}.trail a{padding:12px 0}.trail li+li::before{margin:0 7px}.trail li:not(:last-child) a{min-width:30px}
+a.credit{display:flex;align-items:center;min-height:44px;line-height:1.2}.meta a.credit{display:inline-flex}
+.page h2>a,.page h3>a,.meta>a:only-child,p>a:only-child:not(.btn),dd>a:only-child{padding-block:12px}
+.names li{padding:10px 0}.names a{padding-block:12px}}
+/* the row of canon and guest star pages slides sideways, so the page itself starts sooner */
+@media(max-width:760px){.top>.canon-nav{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*max(4vw,16px));padding:4px max(4vw,16px)}.top>.canon-nav a{flex:none}.top>.canon-nav [aria-current]{order:-1}}

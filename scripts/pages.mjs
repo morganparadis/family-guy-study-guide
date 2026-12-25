@@ -298,7 +298,7 @@ for (const [p, l] of big) { const path = `clips/${p.slug}/`; page(path, { title:
 page('clips/', { title: `Family Guy Clips: ${D.CLIPS.length} Official Clips by Character and Episode`, about: `${D.CLIPS.length} official Family Guy clips, sorted by character, with the episode most of them come from. Peter, Stewie, Brian, Quagmire, and more.`, image: `https://media.giphy.com/media/${big[0][1][0][1]}/480w_s.jpg`, trail: [['Clips', 'clips/']], lead: pics.clip(big[0][1][0], '', true),
   data: [listed('clips/', 'Family Guy clips', big.map(([p]) => [`${p.name} clips`, `clips/${p.slug}/`]))],
   main: `<div class="top"><div><h1>Family Guy clips</h1><p>${D.CLIPS.length} official clips, by character. Click one to play it, or <a href="../">describe the moment</a> you are looking for.</p></div></div>
-<div class="body">${big.map(([p, l], i) => `<h2${i ? ' class="sec"' : ''}><a href="${p.slug}/">${esc(p.name)} clips</a></h2>${tiles(l.slice(0, 6), '../')}<p><a href="${p.slug}/">All ${l.length} ${esc(p.name)} clips</a></p>`).join('\n')}<h2 class="sec">Everyone else</h2>${tiles(few, '../')}${via}</div>${PLAY}` });
+<div class="body"><nav class="jump toc" aria-label="On this page">${big.map(([p]) => `<a href="#${p.slug}">${esc(p.name)}</a>`).join('')}<a href="#others">Everyone else</a></nav>${big.map(([p, l], i) => `<h2 id="${p.slug}"${i ? ' class="sec"' : ''}><a href="${p.slug}/">${esc(p.name)} clips</a></h2>${tiles(l.slice(0, 6), '../')}<p><a href="${p.slug}/">All ${l.length} ${esc(p.name)} clips</a></p>`).join('\n')}<h2 id="others" class="sec">Everyone else</h2>${tiles(few, '../')}${via}</div>${PLAY}` });
 
 // ---- longer scenes on the show's official YouTube channels ----
 const vidPage = l => l.length ? tubes(l, '../../') : '', perSeason = seasons.map(s => [s, D.VIDEOS.filter(v => v[2]?.startsWith(s + 'x'))]).filter(q => q[1].length), mixes = D.VIDEOS.filter(v => !v[2]);
@@ -326,7 +326,7 @@ ${kin.length ? `<h2 class="sec">Often in the same episodes</h2>${gagCard(kin, '.
 page('gags/', { title: `Family Guy Running Gags: ${gags.length} Recurring Jokes and Every Episode`, about: `${gags.length} Family Guy running gags, recurring characters, and themes, each with the episodes it appears in and what happens every time.`, trail: [['Running gags', 'gags/']], lead: gagLead(gags[0]),
   data: [listed('gags/', 'Family Guy running gags', gags.map(g => [g.name, `gags/${g.slug}/`]))],
   main: `<div class="top"><div><h1>Family Guy running gags</h1><p>${gags.length} jokes, visitors, and themes that keep coming back, with the episodes for each. You can also <a href="../#gags">see them all on one map</a>.</p></div></div>
-<div class="body">${Object.entries(GAG).map(([k, [name, say]], i) => `<h2${i ? ' class="sec"' : ''}>${name}</h2><p>${say}</p>${gagCard(gags.filter(g => g.kind === k), '')}`).join('\n')}</div>` });
+<div class="body"><nav class="jump toc" aria-label="On this page">${Object.entries(GAG).map(([k, [name]]) => `<a href="#${k}">${name}</a>`).join('')}</nav>${Object.entries(GAG).map(([k, [name, say]], i) => `<h2 id="${k}"${i ? ' class="sec"' : ''}>${name}</h2><p>${say}</p>${gagCard(gags.filter(g => g.kind === k), '')}`).join('\n')}</div>` });
 
 // ---- places in Quahog ----
 const allClips = new Map([...D.CLIPS, ...D.PLACE_CLIPS].map(c => [c[1], c])), entryAt = new Map();
@@ -351,8 +351,8 @@ ${(x => x ? quizEp(x, '../../', 'Know the episode?') : '')(p.facts.flatMap(f => 
 <div class="turn"><a href="../">All places</a><a href="../${next.slug}/">Next: ${esc(next.name)}</a></div></div>${PLAY}` }); });
 page('places/', { title: `Family Guy Places: ${spots.length + further.length} Locations in Quahog and Beyond`, about: `${spots.length + further.length} Family Guy places, from the Griffin house and the Drunken Clam to the Pawtucket Brewery, with clips, scenes, and stories from each.`, trail: [['Places', 'places/']], lead: spotPic(spots[0]),
   data: [listed('places/', 'Family Guy places', [...spots, ...further].map(p => [p.name, `places/${p.slug}/`]))],
-  main: `<div class="top"><div><h1>Places in Quahog</h1><p>${spots.length + further.length} spots in town and beyond, with what happened at each. Visit them all on the <a href="../#town">town map</a>, or <a href="../game/">drive there yourself</a>.</p></div></div>
-<div class="body">${cards(spots, spotPic, p => `<h3><a href="${p.slug}/">${esc(p.name)}</a></h3><p>${esc(short(p.say, 150))}</p>`)}${further.length ? `<h2 class="sec">More places</h2>${cards(further, furtherPic, p => `<h3><a href="${p.slug}/">${esc(p.name)}</a></h3><p>${esc(short(p.say, 150))}</p><p class="meta">${esc(p.kind)}, ${esc(p.where)}</p>`)}` : ''}</div>` });
+  main: `<div class="top"><div><h1>Places in Quahog</h1><p>${spots.length + further.length} spots in town and beyond, with what happened at each. Visit them all on the <a href="../#town">town map</a>, or <a href="../game/">drive there yourself</a>.${further.length ? ` Or skip to the <a href="#more">${further.length} places beyond the main ones</a>.` : ''}</p></div></div>
+<div class="body">${cards(spots, spotPic, p => `<h3><a href="${p.slug}/">${esc(p.name)}</a></h3><p>${esc(short(p.say, 150))}</p>`)}${further.length ? `<h2 id="more" class="sec">More places</h2>${cards(further, furtherPic, p => `<h3><a href="${p.slug}/">${esc(p.name)}</a></h3><p>${esc(short(p.say, 150))}</p><p class="meta">${esc(p.kind)}, ${esc(p.where)}</p>`)}` : ''}</div>` });
 
 // ---- seasons ----
 const seasonPath = s => `episodes/season-${s}/`, tops = (l, n) => { const m = new Map(); for (const k of l) m.set(k, (m.get(k) || 0) + 1); return [...m].filter(q => q[1] > 1).sort((a, b) => b[1] - a[1]).slice(0, n); };
