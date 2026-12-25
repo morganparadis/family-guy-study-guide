@@ -1169,7 +1169,6 @@ const ARCS = [
       { ep: '2x12', kind: 'start', name: 'Replaced as herself', say: 'The Griffins get a reality show, she quits, and somebody else is cast as Meg.' },
       { ep: '3x8', kind: 'turn', name: 'A kiss for the whole town', say: 'Neil gets one pity kiss out of her, and he puts it on the news.' },
       { ep: '4x4', kind: 'payoff', name: 'Saturday Night Live', say: 'A new look makes her popular, and one night of live TV takes it back.' },
-      { ep: '13x9', kind: 'turn', name: 'Hired from the ankles down', say: 'She is thrilled to be a model until she learns which part they want.' },
       { ep: '17x7', kind: 'payoff', name: 'Olympian', say: 'She really is good at the biathlon, and she only wants to surprise her family.' },
       { ep: '17x19', kind: 'turn', name: 'Refrigerator Meg', say: 'Thousands of fans watch her eat, and it costs her both feet.', pic: 'TIjzZTqX75nBE5zx7P' },
       { ep: '21x14', kind: 'turn', name: 'A star who needs insults', say: 'She plays brilliant basketball as long as Peter is yelling at her.', pic: 'JuxKkUPP5zDTg3PJMC' },
