@@ -15751,4 +15751,44 @@ const NOTES_RAW = String.raw`
 23|8|L|Behind the scenes|Six weeks, two scripts|Writer Steve Callaghan was back six weeks later with "The Fat Lotus."
 18|8|L|Small facts|The wrong crime|The plan is to be caught stealing packages from doorsteps. Peter is arrested for getting much too friendly with a neighbor's garden gnome instead.
 18|8|L|Small facts|Definitely not cops|Joe joins a prison gang whose members describe themselves as "definitely not cops."
+20|6|L|Small facts|A cause close to home|Stewie does not suffer quietly. He sets out to raise awareness of cooties and to make peace with the end, while Brian refuses to take any of it seriously.
+23|0|L|Small facts|Rupert hears it all from Stewie|Rupert is an ordinary toy again by the end. Stewie gets him back from the dryer and tells him everything that he missed.
+23|0|L|Small facts|Brian tries to trade up|Brian walks out on Stewie on Halloween and looks for new friends. He comes back and admits that he does not have any others.
+24|0b|L|Places and things|Cityopolis, the other half of the joke|Townsville is not the only place with a lazy name. The big city where Lois works is called Cityopolis.
+24|0b|L|Small facts|Big Pie cannot stand second place|Carter wants the recipe because a tiny shop, Aunt Maude's Pies, keeps finishing ahead of his giant company in the pie rankings.
+24|0b|L|Small facts|The town mechanic also bakes|Peter fixes cars and owns Aunt Maude's Pies, so the man repairing Lois's car is also the man she came to rob.
+24|0b|L|Small facts|Lois gets the job and gives it up|Carter is fired, and Lois finally becomes the head of Big Pie. She misses Peter so much that she soon quits.
+24|0b|L|Behind the scenes|Who made the holiday movie spoof|Mark Hentemann wrote the special, and Steve Robertson directed it. The production code is PACX20.
+9|8|L|Small facts|Peter's friends give bad medical advice|Joe and Quagmire are the ones who talk Peter into skipping a dialysis treatment. They promise that missing just one cannot hurt, and he ends up back in the hospital.
+9|8|L|Small facts|Lois volunteers first|Lois is ready to give Peter one of her kidneys, but she is not a match. She turns down Dr. Hartman's idea of using one of the kids instead.
+9|8|L|Small facts|A playground hideout|Stewie takes Brian to the local playground to keep him from the operation, and he plans for the two of them to stay there for good.
+9|8|L|Small facts|How Brian gets free|Brian wins Stewie over by telling him that a boy can get along without a dog, but not without a father.
+15|10|L|Small facts|A gun with no bullets|Joe gets his gun out of the cargo hold and finds that it is useless. He packed the bullets in his carry-on bag.
+15|10|L|Small facts|Peter nearly makes a friend|Peter and a hijacker are close to making peace on the landing gear when Cleveland knocks the man off the plane.
+15|10|R|Places|Lake Mead|Quagmire brings the damaged airliner down on this reservoir near Las Vegas, and all of the passengers live.
+15|10|R|Places|Yosemite National Park|The plane is passing over this California park during the fight on the landing gear.
+19|9|L|Small facts|Lois on lookout|Lois uses binoculars at the motel to keep an eye on her family. She expects to see them fall apart.
+21|19|L|Small facts|One talk too many|Letting go of an old grudge puts Lois in the mood to work on her marriage, too. Peter will do anything to get out of that talk.
+24|11|L|Small facts|A profile with no face|Peter wonders why nobody likes his dating profile. He did not put a picture of himself on it.
+8|13|L|Small facts|Brian reads about the tryouts|Stewie only hears about the American "Jolly Farm" because Brian remembers seeing a story about it in the local paper.
+8|13|L|Small facts|Karina's life story is a lie|Stewie wins over the producers at his audition by telling them a personal story, and he makes up every bit of it.
+8|13|L|Small facts|Julie's mother has the last word|Stewie does not get to explain himself to Julie. After the big reveal, her mother will not let the two of them talk.
+9|10|L|Small facts|A 30-day sentence|The judge does not send Peter and Brian to jail for the trouble at the movies. They have to go to meetings for 30 days.
+9|10|L|Small facts|Why Peter and Brian bring beer|Peter and Brian decide that the other people at the meetings have nowhere to drink without being judged, so they show up with cases of beer.
+10|7|L|Small facts|Vandals with good manners|The Amish leave the words "Ye Suck" on the Griffins' house. They also do all of the outdoor chores while they are there.
+10|7|L|Small facts|The fathers part as friends|Peter and Ezekiel go from a fistfight to a truce, and they even talk about visiting each other.
+11|8|L|Small facts|An ornament starts it all|Peter tells his Nativity story because Meg comes across a manger ornament while the family is trimming the tree.
+11|8|L|Small facts|Star or airplane?|The wise men follow a light in the sky, but they cannot agree on what it is. One idea is that it might be an airplane.
+11|8|L|Small facts|The wise men tip off Herod|The wise men only stop at King Herod's palace for some water. While they are there, they tell him all about the baby.
+12|7|L|Small facts|The duo starts with a houseguest|Peter and Quagmire find their sound only because Quagmire is staying with the Griffins. He is hiding from somebody he locked eyes with at a bar.
+13|2|L|Small facts|Joe's pen name|The name on the cover of "The Hopeful Squirrel" is David Chicago. Joe picks it to keep his job and his writing apart.
+13|2|L|Small facts|A squirrel a lot like Joe|The hero of Joe's book, "The Hopeful Squirrel," cannot use its legs, either.
+13|2|L|Small facts|The itch bites back|Stewie teases Brian about how much his ankle will itch inside the cast. Then Stewie's own ankle starts to itch.
+13|17|L|Behind the scenes|A phone call from a movie set|Seth MacFarlane was making "A Million Ways to Die in the West" when he called Jaydi Samuels and asked for a script. She did not know then that Fox would call it number 250.
+13|17|L|Behind the scenes|She found the job on Facebook|Jaydi Samuels landed her first job at the show, in 2008, by sending Facebook messages to people who worked there.
+15|11|L|Small facts|Why the bees get steroids|Brian and Stewie sell all of their first honey and make good money. The steroids are Stewie's way of filling the shelves again.
+16|11|R|People|Paul Walker|Rupert drives off into the stars beside the late "Fast and the Furious" actor. Producer Rich Appel said that it was meant as a sincere tribute.
+16|11|L|Behind the scenes|The writer ranked the movies herself|Stewie's order for the "Fast and the Furious" movies is the real opinion of Cherry Chevapravatdumrong, who wrote the script. The other writers left it alone.
+16|11|L|Behind the scenes|Harmony for one|Seth MacFarlane recorded Brian's half of the duet first and then sang along with himself as Stewie. Nobody had written the harmony down for him.
+16|11|L|Small facts|Stewie chooses to believe|Stewie decides that the bear from the toy store is the same old Rupert, back from the great beyond.
 `;
