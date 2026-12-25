@@ -1,11 +1,10 @@
-// How the driving feels: the boost, near misses, dents, hit-stop, and the small words that go with them.
+// How the driving feels: the boost, near misses, hit-stop, and the small words that go with them.
 // buildFeel(ctx) returns:
 //   addBoost(amount)   put 0 to 1 of a full meter in. Any feature may call it: ctx.feel?.addBoost(.2)
 //   boost, boosting    how full the meter is (0 to 1), and whether it is burning right now
 //   say(words, small)  a short callout over the road; it keeps quiet while a question is up
-//   damage, heal()     how knocked about the player's car looks (0 to 1; looks only), and putting it right
 // car.js calls drive() before it moves the car and hit() when it runs into something; main.js asks pace() how fast time runs.
-import { makeDents, makeFlames, makeStreaks, makeSwell } from './feel-parts.js';
+import { makeFlames, makeStreaks, makeSwell } from './feel-parts.js';
 
 const BURN = 3.4;                                                         // seconds of boost in a full meter
 const FILL = { answer: .5, drift: .08, near: .12, jump: .14, smash: .035, crash: .03, row: .1 };
@@ -34,7 +33,7 @@ export const buildFeel = ctx => {
   const { play } = ctx, car = ctx.car, state = car.state, body = car.physics.s, fx = car.fx, hud = ctx.look.hud, traffic = ctx.traffic, doc = document;
   const calm = () => !!ctx.look?.reducedMotion, T = () => ctx.trivia, asking = () => !!(T()?.busy || T()?.cardOpen), heightAt = (x, z) => { const h = ctx.world.heightAt(x, z); return h === h ? h : 0; };
   const mine = play.save.feel ||= {}; mine.row ||= 0;
-  const flames = makeFlames(ctx, car.group), streaks = makeStreaks(ctx, car.group), swell = makeSwell(car), dents = makeDents(car);
+  const flames = makeFlames(ctx, car.group), streaks = makeStreaks(ctx, car.group), swell = makeSwell(car);
 
   // ---- the screen: a yellow ring round the speedometer, the key that burns it, and one line of words ----
   { const s = doc.createElement('style'); s.textContent = CSS; doc.head.append(s); }
@@ -64,10 +63,10 @@ export const buildFeel = ctx => {
 
   // ---- what fills it ----
   let budget = .2, lastRow = 0;
-  play.on('answer', a => { if (!a?.right) return; addBoost(FILL.answer); if (dents.damage > 0) heal(); });
+  play.on('answer', a => { if (!a?.right) return; addBoost(FILL.answer); });
   play.on('jump', j => addBoost(FILL.jump + Math.min(.2, (j?.far || 0) * .004)));
   play.on('smash', e => { if (state.speed < 4) return; if (e?.x === e?.x && e?.x !== undefined && !calm()) fx.pop(e.x, state.y + .9, e.z); const n = Math.min(budget, FILL.smash); budget -= n; addBoost(n);
-    const row = ctx.extras?.row || 0; if (row !== lastRow && (row === 5 || row === 10 || (row > 10 && row % 10 === 0))) { addBoost(FILL.row); say(row > mine.row && mine.row >= 5 ? `${row} smashes, your best` : `${row} smashes`); } lastRow = row; if (row > mine.row) { mine.row = row; play.keep(); } });
+    const row = ctx.extras?.row || 0; if (row !== lastRow && (row === 5 || row === 10 || (row > 10 && row % 10 === 0))) { addBoost(FILL.row); const n = ctx.damage?.bonus() || 0; say((row > mine.row && mine.row >= 5 ? `${row} smashes, your best` : `${row} smashes`) + (n ? `, +${n} coins` : '')); } lastRow = row; if (row > mine.row) { mine.row = row; play.keep(); } });
 
   // ---- a hit on another car: it hops, spins, and shows it. ----
   const hurt = []; let honkT = 0, honker = null, wreckT = 0;
@@ -85,10 +84,9 @@ export const buildFeel = ctx => {
       c.tipV = (c.tipV || 0) + (-70 * c.tip - 7 * (c.tipV || 0)) * dt; c.tip += c.tipV * dt; if (c.steam > 0) { c.steam -= dt; if (Math.random() < dt * 9) fx.steam(c.x + Math.sin(c.heading) * c.hz * .7, c.y + 1, c.z + Math.cos(c.heading) * c.hz * .7, 0, 0, .15); }
       if (!c.on || (!c.hop && !c.hopV && Math.abs(c.tip) + Math.abs(c.tipV) < .01 && !(c.steam > 0))) { c.hop = c.hopV = c.tip = c.tipV = 0; hurt[i] = hurt[hurt.length - 1]; hurt.pop(); } } };
 
-  // ---- a hit on the player's car: a blink of held time on the big ones, and dents that a right answer or the garage puts right ----
-  const hit = e => { const now = performance.now(); if (e.power > 10 && !calm() && now - lastStop > 900) { lastStop = now; stopAt = now + Math.min(70, 34 + e.power * 1.6); } if (e.power > 6.5) dents.add(e, state); };
-  const heal = quiet => { if (!(dents.damage > 0)) return; dents.heal(); if (quiet) return; fx.twinkle(state.x, state.y, state.z); say('Good as new'); };
-  play.on('garage', () => { heal(true); hush(); });
+  // ---- a hit on the player's car: a blink of held time on the big ones. What it does to the car is in damage.js ----
+  const hit = e => { const now = performance.now(); if (e.power > 10 && !calm() && now - lastStop > 900) { lastStop = now; stopAt = now + Math.min(70, 34 + e.power * 1.6); } ctx.damage?.hit(e); };
+  play.on('garage', () => hush());
 
   // ---- near misses: a car that was ahead is now behind, and hardly any air went between ----
   let nearCool = 0;
@@ -111,18 +109,17 @@ export const buildFeel = ctx => {
   const slide = dt => { if (!state.drifting || state.speed < 8 || state.airborne || state.surface !== 'road') { slideT = 0; return; } slideT += dt; if (slideT < .35 || calm() || (spitT -= dt) > 0) return; spitT = .035;
     const s = Math.sin(state.heading), k = Math.cos(state.heading), c = HEAT[slideT < 1 ? 0 : slideT < 2 ? 1 : 2]; for (const side of [-.8, .8]) fx.spit(state.x - s * 1.5 + k * side, state.y + .12, state.z - k * 1.5 - s * side, body.vx, body.vz, c); };
 
-  let step = 0, driven = 0, smokeT = 0, padT = 0, keyName = 'E';
+  let step = 0, driven = 0, padT = 0, keyName = 'E';
   const update = dt => {
     step = dt; budget = Math.min(.2, budget + dt * .15); wreckT -= dt; if (lastRow && !ctx.extras?.row) lastRow = 0;
     if (state.drifting && state.speed > 7 && !state.airborne) m = Math.min(1, m + FILL.drift * dt * (.6 + Math.min(1, state.speed / 25)));
     if (gotT > 0 && (gotT -= dt) <= 0) dial.classList.remove('got');
     drawMeter(); flames.update(push, dt, calm()); streaks.update(push, dt, calm()); slide(dt); swell.update(push, state.speed); passing(dt); jets(); tidy(dt);
     if (hurt.length) shaken(dt); if (honkT > -9) { const was = honkT; honkT -= dt; if (was > 0 && honkT <= 0 && honker?.on) { traffic.honk?.(honker); honker = null; } }
-    dents.watch(); if (dents.damage > .5 && (smokeT -= dt) <= 0) { smokeT = .32 - .2 * dents.damage; const s = Math.sin(state.heading), k = Math.cos(state.heading), z = (car.model.length || 4.4) * .34; fx.steam(state.x + s * z, state.y + 1, state.z + k * z, body.vx, body.vz, dents.damage); }
     if (sayT > 0) { sayT -= dt; if (sayT <= 0 || asking()) { sayT = 0; words.classList.remove('on'); } }
     if ((padT -= dt) <= 0) { padT = 2; if (car.input.el.classList.contains('touch')) hud.el.classList.add('touch'); let pad = false; try { for (const p of navigator.getGamepads?.() || []) if (p?.connected) pad = true; } catch { /* no gamepads here */ } const n = pad ? 'X' : 'E'; if (n !== keyName) { keyName = n; tag.firstChild.textContent = n; } }
     if (!mine.told) { if (state.speed > 5) driven += dt; if (driven > 24 && m >= .25 && !asking() && !play.busy && !ctx.menu?.screen) { mine.told = true; play.keep(); hud.message(`Hold ${hud.el.classList.contains('touch') ? 'BOOST' : keyName} to boost. Right answers fill it fastest`, 5200); } }
   };
   drawMeter();
-  return { update, drive, hit, heal, say, addBoost, pace: now => now < stopAt ? .04 : 1, get push() { return push; }, get boost() { return m; }, get boosting() { return on; }, get damage() { return dents.damage; }, get hurt() { return hurt.length; } };
+  return { update, drive, hit, say, addBoost, pace: now => now < stopAt ? .04 : 1, get push() { return push; }, get boost() { return m; }, get boosting() { return on; }, get hurt() { return hurt.length; } };
 };

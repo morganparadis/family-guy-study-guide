@@ -273,9 +273,9 @@ export const makePhysics = ({ heightAt, surfaceAt, solids, spawn, spec, lane }) 
     if (thr > 0) {
       if (vf < -0.6) { aL += P.brake * sfGrip * thr; s.braking = true; }
       else {
-        const r = clamp(vf / P.topSpeed, 0, 1);
+        const top = P.topSpeed * (s.worn || 1), r = clamp(vf / top, 0, 1);                 // worn: a badly beat-up car (damage.js)
         aL += P.accel * thr * sfPower * (1 - r * r) * (hb ? 0.5 : 1);
-        if (bo) { const q = clamp(vf / (P.topSpeed * 1.2), 0, 1); aL += (6 + P.accel * 0.6) * (0.6 + 0.4 * sfPower) * (1 - q * q * q); }
+        if (bo) { const q = clamp(vf / (top * 1.2), 0, 1); aL += (6 + P.accel * 0.6) * (0.6 + 0.4 * sfPower) * (1 - q * q * q); }
       }
     }
     if (hb) s.braking = true;
