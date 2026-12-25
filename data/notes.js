@@ -6885,7 +6885,7 @@ const NOTES_RAW = String.raw`
 17|14|L|Behind the scenes|Written by Anthony Blasucci|The script is by Anthony Blasucci, with Mike Kim directing. It carries production code HACX12.
 17|14|L|Small facts|Why Peter takes the stairs|Peter avoids the brewery elevator because he does not want to ride with a certain coworker. He cannot make the climb, and Joe fails to rescue him.
 17|14|L|Small facts|A fire alarm and a scolding|Stuck on the stairs, Peter sets off the fire alarm by accident. Bert and Sheila reprimand him for the water damage and for being too heavy to climb.
-17|14|L|Small facts|Lois's suspicious short story|Brian reads a piece Lois wrote for her creative writing club. One character sounds like Horatio, a Stop & Shop worker, and he and Stewie suspect an affair.
+17|14|L|Small facts|Lois's suspicious short story|Brian reads a piece Lois wrote for her creative writing club. One character sounds like Horatio, a Stop N Shop worker, and he and Stewie suspect an affair.
 17|14|R|Brands & games|Stop & Shop|Horatio, the man Brian and Stewie think Lois is seeing, works at this New England supermarket chain.
 17|14|L|Behind the scenes|A toy with a voice|Ross Marquand is credited as Slinky.
 17|15|R|Brands & games|Speedboat crash video|The boat ride scene takes its inspiration from a speedboat accident clip that circulated on YouTube.
@@ -7458,7 +7458,7 @@ const NOTES_RAW = String.raw`
 19|3|L|Callbacks across seasons|Meg's history with squirrels|Meg is keen to photograph the flattened squirrels. In "Friends Without Benefits," she spoke of showing Chris how to poison them.
 19|3|L|Contradictions and retcons|Peter's yearly pants|Peter says he gets new pants only at Christmas, but "Vestigial Peter" showed him buying clothes at Sears.
 19|3|L|Callbacks across seasons|Sears jokes return|The squirrel's portrait session pokes fun at Sears shutting down, a target the show had already hit in "Vestigial Peter."
-19|3|L|Contradictions and retcons|Chris's lost paper route|Chris says he is a paperboy, although he was let go from that job in "Movin' Out (Brian's Song)."
+19|3|L|Contradictions and retcons|Chris's lost paper route|Chris says he is a paperboy, although Stewie had taken over that route back in "Movin' Out (Brian's Song)."
 19|3|L|Contradictions and retcons|Carter pays for the house again|The show changes its mind often about who owns the Griffin home. This episode agrees with "Throw It Away" that Carter pays for it.
 19|3|L|Small facts|A hint about Peter and Lois|One cutaway suggests that Peter and Lois have another adult joining them in the bedroom.
 19|3|L|Callbacks across seasons|Stewie says "wheat" wrong|Stewie gives the word "wheat" an odd pronunciation at couples therapy, like his other mangled words.
@@ -9213,7 +9213,7 @@ const NOTES_RAW = String.raw`
 22|1|L|Behind the scenes|Written by Maggie Mull|Julius Wu directed from a script by Maggie Mull, under production code NACX01.
 22|2|R|Music|Bitch Better Have My Money|The credit card company's whole letter to the overdrawn Griffins is the title phrase of this song.
 22|2|R|People|Joe Biden|Peter faults Delaware's loose banking rules for his debt, and Chris uses the nickname "Sleepy Joe" to blame Biden.
-22|2|R|Brands & games|Stop & Shop|Peter works at the local Stop 'N Shop, where the assistant manager volunteers that he is not a spy sent to block a union.
+22|2|R|Brands & games|Stop & Shop|Peter works at the local Stop N Shop, where the assistant manager volunteers that he is not a spy sent to block a union.
 22|2|R|Movies|Star Wars|Peter thinks he is using the Force when the supermarket's automatic doors slide open.
 22|2|R|Brands & games|Burger King|Joe meets a murder victim's parents with a paper crown from lunch still on, then has an emergency on their lawn.
 22|2|R|People|Betty White|Betty White appears in the memorial reel at the Grocery Store Oscars, next to a woman with her own bags and a man with exact change.
@@ -9951,7 +9951,7 @@ const NOTES_RAW = String.raw`
 23|9|L|Small facts|Cleveland's sleeping tricep|Joe punches Cleveland's arm and leaves a deep dent, which Cleveland blames on a tricep that does not work.
 23|9|L|Small facts|The husbands live through Quagmire|Being married, Peter, Joe, and Cleveland rely on Quagmire's dating stories for a taste of single life.
 23|9|L|Small facts|Quagmire takes the back door|Quagmire slips out of the rear of the Clam to avoid a homeless man yelling at the front.
-23|9|L|Places and things|Stop 'N Shop will not admit Brian|Brian walks and talks like a person, but the supermarket still turns him away because he is a dog.
+23|9|L|Places and things|Stop N Shop will not admit Brian|Brian walks and talks like a person, but the supermarket still turns him away because he is a dog.
 23|9|L|Small facts|Stewie runs for ripe mangoes|Word that the mangoes are perfectly ripe sends Stewie sprinting into the supermarket.
 23|9|L|Small facts|Dr. Hartman's off-duty record|Dr. Hartman can say that he has never killed a person anywhere except at work.
 23|9|L|Small facts|Joe's stakeout distraction|While the guys are trailing Quagmire, Joe loses focus because of a rally for monster truck wheelchairs.
@@ -13304,7 +13304,7 @@ const NOTES_RAW = String.raw`
 18|19|L|Small facts|Lois avoids Cleveland|Lois leaves the room to look for food, spots Cleveland, and hurries right back in.
 18|19|L|Small facts|All he wants is an umbrella|In Chris's future as a night guard, a man asks about a lost umbrella, and Chris looks for the answer in his Bible.
 19|8|R|People|Fritz Lang|The clerk's movie suggestion at the end is one of this director's films.
-19|8|L|Places and things|Quahog Historical Society|Brian digs through the town founder's papers here, watched over by an unsettling clerk.
+19|8|L|Places and things|Quahog Historical Society|Brian digs through the brewery founder's papers here, watched over by an unsettling clerk.
 19|8|L|Small facts|Stewie keeps catching him|Brian gets desperate for a real scoop because Stewie shows up the flaws in everything he writes.
 19|8|L|Small facts|The Narragansett calm the town|A brawl over the statue is about to begin when the Narragansett step in and say that there are larger problems to worry about.
 19|8|L|Small facts|Honored where nobody looks|The statue is pulled from the river and put in the local museum, which the show treats as the perfect place to hide it.
@@ -14300,7 +14300,7 @@ const NOTES_RAW = String.raw`
 21|20|L|Small facts|Chris is missing from his yearbook|Chris searches the whole Adam West High yearbook without finding himself. He never joined anything, so nobody took his picture.
 21|20|L|Small facts|A scare leads to a proposal|Ivan decides to marry Meg after a short scare about her health convinces him that he cannot be without her.
 21|20|L|Callbacks across seasons|Meg was left in Russia|The story continues directly from the episode before it, which ended with Meg choosing to stay in Russia with Ivan.
-24|2|L|Small facts|Bonnie's nose cracks the case|The police have no suspects, but Bonnie needs only a sniff. She bumps into Lois at the Stop 'N Shop and recognizes the spice.
+24|2|L|Small facts|Bonnie's nose cracks the case|The police have no suspects, but Bonnie needs only a sniff. She bumps into Lois at the Stop N Shop and recognizes the spice.
 24|2|L|Small facts|Bonnie's price for silence|Bonnie promises not to talk as long as the lattes keep coming. She then tells several other women, who all want some.
 24|2|L|Places and things|The garage speakeasy|Lois turns the Griffin garage into a secret coffee bar, and she has to keep robbing Starbucks to stay in stock.
 24|2|L|Small facts|Lois leaves a footprint|A footprint at the break-in is the clue that sinks Lois. Joe matches it to her with some expert help from Quagmire.

@@ -162,7 +162,7 @@ const CHARACTERS_RAW = String.raw`
 - He lost a kidney to an organ thief on Valentine's Day and was mostly amused about who might receive it.|11x12
 - His opening line in one episode suggests that his mother Cookie has died, which an earlier short had hinted at.|18x15,19x13
 - Mike Henry based the voice on a man he had met whose pronunciation of Maryland stuck with him.|
-- Mike Henry was still heard in a few leftover episodes after Arif Zahir had taken over the role.|20x1,20x2,20x3,20x5
+- Mike Henry was still credited in a few leftover episodes after Arif Zahir had taken over the role.|20x1,20x2,20x3,20x5
 # joe|Joe Swanson|Joseph Swanson|Police officer and neighbor|Patrick Warburton|1x5
 > The toughest cop in Quahog told everyone a heroic lie about his injury for years. The real story had fewer Christmas villains.
 - He said he was paralyzed fighting the Grinch on an orphanage roof one Christmas.|1x5
@@ -716,7 +716,7 @@ const CHARACTERS_RAW = String.raw`
 > A family man, a sore loser, and the cause of more property damage than any storm in Rhode Island.
 - He and Peter once forgot why they were fighting and went out to dinner, then came to blows over the check.|5x16
 - His wife is named Nicole, and she supplied his first name at that dinner.|5x16
-- Nicole later left him for a larger chicken who is also called Ernie, though they seem to have reunited since.|19x10,23x5
+- Nicole later left him for a larger chicken, though they seem to have reunited since.|19x10,23x5
 - One battle landed on Stewie's time pad and carried on through several periods of history.|10x23
 - Another fight plays entirely in reverse because time itself was running backward.|11x4
 - Peter revived him from his hospital deathbed because life without the feud felt empty.|19x10
@@ -831,7 +831,7 @@ const CHARACTERS_RAW = String.raw`
 > He rode in to visit, rode out as mayor, and never once looked hurried.
 - He is the late Mayor Adam West's cousin and came to Quahog only for a visit.|19x7
 - Peter persuaded him to run for mayor, then turned on him when Lois became smitten.|19x7
-- Peter burned down the library to frame him, but he rescued the librarian and won the election.|19x7
+- Peter tried to frame him and burned down the library by accident, but he rescued the librarian and won the election.|19x7
 - He made peace with Peter by giving him a basket of baby mustaches.|19x7
 - Brian drunkenly destroyed his hand-carved nativity scene, and he used it to teach a Christmas lesson.|20x10
 - Peter first knew him as the cowboy in a cigar commercial.|19x7
@@ -2937,7 +2937,7 @@ const CHARACTERS_RAW = String.raw`
 - She peeled off her face at the end, and she was Meg, thrilled that the episode had been hers all along.|17x8
 # horatio|Horatio|Horatio|Lois's friend from the grocery store||17x14
 > Brian thought that he had uncovered an affair. He had uncovered a kind deed.
-- He works at the local Stop & Shop.|17x14
+- He works at the local Stop N Shop.|17x14
 - He matched the hero of a romance that Lois wrote for her writing group, and that made Brian suspicious.|17x14
 - Brian and Stewie followed Lois one night and saw her pick him up.|17x14
 - He has learning disabilities and lives in a group home.|17x14

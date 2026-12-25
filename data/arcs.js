@@ -325,7 +325,7 @@ const ARCS = [
       { ep: '10x2', kind: 'callback', name: 'Meg reads the list', say: 'Shoplifting, drugs, a film, a president, and Gene Simmons, all in one breath.' },
       { ep: '18x10', kind: 'turn', name: 'Suspect', say: 'She threatens a student in public, and then the student turns up dead, sort of.', pic: 'LnEh8hh0vnuhKysn1m' },
       { ep: '18x12', kind: 'payoff', name: 'The honeymoon waitress', say: 'Peter admits that Lois once killed a woman, and that he picked her.' },
-      { ep: '19x15', kind: 'turn', name: 'Third time inside', say: 'She kidnaps two people over a coffee shop award and does six months.' },
+      { ep: '19x15', kind: 'turn', name: 'Third time inside', say: 'She kidnaps three people over a coffee shop award and does six months.' },
       { ep: '20x16', kind: 'turn', name: 'The painkillers', say: 'Brian\'s prescription becomes hers, and he locks her in his own crate.', pic: 'IClZ0m5WLlnNbVheLy' },
       { ep: '24x2', kind: 'callback', name: 'The latte ring', say: 'She and Meg rob a coffee shop and start a bootleg empire in the garage.' }
     ] },
@@ -799,7 +799,7 @@ const ARCS = [
       { ep: '15x8', kind: 'turn', name: 'Babs is put away', say: 'He swaps her for Tricia Takanawa, and the family agrees that she will be back when she is needed.' },
       { ep: '16x3', kind: 'callback', name: 'She sends help', say: 'Babs does not trust Peter and Lois with the children, so she hires a nanny who happens to kill people.', pic: 'xT9IgD9GGECNkMKD0k' },
       { ep: '18x3', kind: 'payoff', name: 'She was never fancy', say: 'Peter finds out that Babs grew up plain and near the beach, and she walks out to be herself.' },
-      { ep: '20x7', kind: 'callback', name: 'The nanny he loved', say: 'Lois learns on the way to a funeral that her father had another affair. Babs has been kidnapped, so she misses it.' },
+      { ep: '20x7', kind: 'callback', name: 'The nanny he loved', say: 'Lois learns at a funeral that her father had another affair. Babs has been kidnapped, so she misses it.' },
       { ep: '21x15', kind: 'end', name: 'A replacement daughter', say: 'He dotes on an orphan and admits that Babs was jealous of Lois as a newborn, which explains a lot.' }
     ] },
   { id: 'stewie-brian', name: 'Stewie and Brian, best friends',

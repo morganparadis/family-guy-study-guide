@@ -506,7 +506,7 @@ const SPOTS_RAW = String.raw`
 - Meg learns on a visit that running a Luke Perry fan club is not enough to get her in.|2x19
 - Brian goes back for the degree he never finished, with Stewie along for the ride.|4x15
 - Brian cheats on one test, then fails the last one honestly.|4x15
-- Principal Shepherd's fake application gets Meg accepted.|19x18
+- A fake application from Peter and Lois gets Meg accepted.|19x18
 - Peter finds a spare bed in Meg's room and stays.|19x18
 - Told to prove her made-up achievements, Meg passes test after test until windsurfing over a waterfall defeats her.|19x18
 = 2x19|Memories of Brown

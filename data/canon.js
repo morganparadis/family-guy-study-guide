@@ -36,7 +36,7 @@ Carter lost his fortune once|Peter's romance novels lead to a lawsuit that ruins
 Barbara divorced Carter over an affair|Peter blurts out the secret he was using for blackmail. She lets Carter move back in, but at the end of that story she refuses to marry him again.|9x3|barbara,carter,peter
 Carter adopted a daughter|He takes in Tatum for good publicity and turns out to love her, to the disgust of Lois, who never got that version of him. It does not last: his dinner table is so long that he cannot hear her, and he decides that she has to go.|21x15|carter,tatum-orphan,lois
 Barbara almost married somebody else|Carter disappeared during the war, and she came very close to a wedding with another man before he turned up.|9x3|barbara,carter
-Carter had an affair with Lois's nanny|He fired the woman afterward. Lois only finds out on the way to the nanny's funeral, and the nanny was the one who had noticed her as a child.|20x7|lois,carter
+Carter had an affair with Lois's nanny|He fired the woman afterward. Lois only finds out at the nanny's funeral, and the nanny was the one who had noticed her as a child.|20x7|lois,carter
 Lois went to a very fancy high school|It was Fancingtons Academy for Insufferable Girls, and the mascot was a woman shouting at a parking attendant.|20x12|lois
 Lois sold ten of her eggs in 1997|A fertility clinic paid her for them. Nobody wanted nine, and the tenth became Boston Stewie.|22x6|lois,boston-stewie
 Carter did not learn Lois's name until she was eight|She complains about it to his face, along with every trip to the zoo that he skipped.|21x15|carter,lois
@@ -117,7 +117,7 @@ Bobby Briggs bled to death in the Rio Grande|Joe only meant to shoot him in the 
 Pearl Burton died happy|Brian gave her a whole married life in virtual reality, and then she was ready to go.|3x17|pearl-burton,brian
 Nigel Pinchley was hanged in England|He burned down the Drunken Clam and let the guys take the blame.|3x4|nigel-pinchley,horace
 Aunt Marguerite dropped dead on the front step|She had come to visit, and she left Lois a mansion instead.|2x1|marguerite-pewterschmidt,lois
-Lois's old nanny is gone too|The Griffins go to Meredith's funeral, which is where Lois learns why she really left.|20x7|meredith-nanny,lois,carter
+Lois's old nanny is gone too|Lois and Carter go to Meredith's funeral, which is where Lois learns why she really left.|20x7|meredith-nanny,lois,carter
 Gonzo choked on matzo|The macaw had already lived for 80 years, in spite of the company he kept.|21x16|gonzo-parrot,peter
 # deaths-undone|Deaths that did not stick|How each one was reversed, using only the show's own explanation.
 Brian was brought back by time travel|He was killed by a car, and the family adopted Vinny. Stewie took a return pad from his own past self and pushed Brian out of the way.|12x6,12x8|brian,stewie,vinny
