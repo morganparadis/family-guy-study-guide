@@ -213,7 +213,6 @@ const NOTES_RAW = String.raw`
 1|7|L|Hidden details|Peter's fan mail has a typo|The envelope Peter sends to MacGyver has the hero's name spelled wrong.
 1|7|L|Behind the scenes|A future Avatar creator directs|Michael Dante DiMartino, who had come from King of the Hill, directed this episode. He later co-created Avatar: The Last Airbender with Bryan Konietzko.
 1|7|L|Behind the scenes|Gary Janetti's first script|This was the first Family Guy episode written by Gary Janetti.
-1|7|L|Behind the scenes|The Eight Is Enough dad joins in|Dick Van Patten is in the guest cast of an episode that opens on Eight Is Enough. Mary Scheer and Rachael MacFarlane also have parts.
 1|7|L|Small facts|Brian's pre-show ritual|Before the dog show, Brian uses eye drops, waves his hands, and announces "Showtime," copying Joe Gideon's routine in All That Jazz.
 2|1|R|Brands & games|Löwenbräu|Peter turns out to share his middle name with this German beer.
 2|1|R|Music|Do You Love Me|The Contours' hit is playing the first time Lois and Peter dance together.
@@ -1164,7 +1163,7 @@ const NOTES_RAW = String.raw`
 4|5|R|Books & stage|Andre the Giant Has a Posse|The wrestler's face on Peter's chapel ceiling nods to this street art sticker campaign.
 4|5|L|Banned, cut, and changed|The barbershop number that drew protests|Several AIDS service organizations objected to the scene in which Peter and a quartet sing a patient's diagnosis to him.
 4|5|L|Quahog history|Laying the ground for The Cleveland Show|Loretta's affair ends her marriage to Cleveland and sets him on the path to his own spin-off. She does not return until "Love, Blactually" in season 7.
-4|5|L|Behind the scenes|Two brothers wrote Cleveland's divorce|Mike Henry, then the voice of Cleveland, wrote this episode with his brother Patrick. Its director, James Purdum, had previously worked on "Futurama."
+4|5|L|Behind the scenes|Two brothers wrote Cleveland's divorce|Mike Henry, then the voice of Cleveland, wrote this episode with his brother Patrick, who has not written another. Its director, James Purdum, had previously worked on "Futurama."
 4|5|L|Hidden details|The tattoo that gives Quagmire away|Peter and Brian only see Loretta's lover from behind, where he has a phone number tattooed. Spotting the same number on Quagmire solves the mystery.
 4|5|L|Small facts|Quagmire hides with Mayor West|Peter stashes Quagmire at Mayor West's mansion to protect him from Cleveland. The mayor's strange behavior is so unbearable that Quagmire goes home and faces his friend.
 4|5|L|Banned, cut, and changed|A chicken fight was moved out|Ernie the Giant Chicken was due to return in this episode. It already had a long fight and ran over time, so his comeback moved to "Blind Ambition."
@@ -1801,9 +1800,6 @@ const NOTES_RAW = String.raw`
 4|25|L|Small facts|Chris burns the signatures|Chris joins the Young Republicans because he likes a girl named Alyssa. Trying to impress her, he sets fire to Brian's first petition.
 4|25|L|Hidden details|Popeye gets bad news|Dr. Hartman tells Popeye that his famous forearms are full of tumors and that a stroke is the reason he talks that way.
 4|25|L|Behind the scenes|Two deep voices on mushrooms|Kevin Michael Richardson voices Chris on mushrooms, and Michael Clarke Duncan voices a boy in the same gag.
-4|25|L|Behind the scenes|Duncan was back in three weeks|Michael Clarke Duncan guests here and again as the stork in "Stu and Stewie's Excellent Adventure," which aired on May 21, 2006.
-4|25|L|Behind the scenes|The girl Chris wants to impress|Chad Morgan is the guest voice of Alyssa, the Young Republican.
-4|25|L|Behind the scenes|A critic picks the dogs' wedding|Bob Sassone of TV Squad singled out the wedding of the two dogs and the giant gold cereal frog as things he enjoyed.
 4|25|L|Small facts|What changes Lois's mind|Lois drops her objection after a talk with her own parents. They admit that they do not love each other, and nobody ever tried to ban their marriage.
 4|26|R|People|Carrot Top|The prop comic plays himself when the Griffins track the stolen skull to his mansion.
 4|26|R|Brands & games|McDonald's|The frightening clown at the foot of Chris's bed is Ronald McDonald, who shapes the Golden Arches with his hands.
@@ -4359,7 +4355,6 @@ const NOTES_RAW = String.raw`
 9|10|L|Hidden details|Mister Booze comes from a Rat Pack film|Peter's recovery group performs "Mister Booze," a number taken from the 1964 movie Robin and the 7 Hoods.
 9|10|L|Hidden details|What the title means|"Friends of Bill W." is a quiet way for members of Alcoholics Anonymous to identify one another. The title swaps in Peter's name.
 9|10|L|Behind the scenes|Up against the Grammys|The episode drew 5.99 million viewers, well down from the week before, largely because it aired opposite the 53rd Grammy Awards. It still beat every other show in Fox's animation lineup.
-9|10|L|Behind the scenes|Critics split on the message|Rowan Kaiser of The A.V. Club gave the episode a D and found its message vaguely offensive. Jason Hughes of TV Squad enjoyed the musical number and Adam Carolla's Death.
 9|10|L|Small facts|Why Peter and Brian go to meetings|The two are ordered to attend Alcoholics Anonymous after a drunken disturbance at a movie theater.
 9|10|L|Small facts|Death shows two futures|After Peter crashes his car while drunk, Death shows him his life if he keeps drinking heavily and his life if he had never had a drink. The lesson is moderation.
 9|10|R|People|Kiefer Sutherland|Peter's sarcastic line about drink ruining his TV show is a jab at this actor, the star of 24.
@@ -4526,9 +4521,6 @@ const NOTES_RAW = String.raw`
 10|3|L|Behind the scenes|Kaitlin Olson plays Brenda|Kaitlin Olson voices Quagmire's sister, Brenda, and Ralph Garman voices Jeff. Alexandra Breckenridge and Jennifer Tilly are also heard.
 10|3|L|Behind the scenes|A storm of criticism|News outlets and commentators attacked the episode for how it showed domestic violence, which it treats seriously, unlike most of the show's subjects.
 10|3|L|Behind the scenes|Compared with the banned episodes|Nando Di Fino of Mediaite suggested the episode might have been better off shelved, like the two that Fox had declined to air.
-10|3|L|Behind the scenes|A C-plus, with praise for Olson|Kevin McFarland of The A.V. Club gave the episode a C+ and argued that a serious story undercuts the show's strengths. He liked Kaitlin Olson's performance as Brenda.
-10|3|L|Behind the scenes|The ratings on Halloween eve|The episode aired on October 30, 2011, to 5.97 million viewers. That was a sharp drop from the week before, though it beat Allen Gregory and The Cleveland Show.
-10|3|L|Behind the scenes|1.26 million in Britain|The episode's first showing on BBC Three in the United Kingdom was watched by 1.26 million people.
 10|3|L|Small facts|How the fishing trip ends|Peter and Joe go to collect Quagmire for a fishing trip and find him unconscious at home. Brenda's visit to the hospital brings him out of his coma.
 10|3|L|Small facts|The intervention backfires|Quagmire tells Brenda at an intervention that he wants his sister back. Jeff walks in, and Brenda announces that they are engaged and she is pregnant.
 10|3|L|Small facts|Joe changes his mind|Joe at first refuses to help kill Jeff because he is a police officer. He agrees after seeing Jeff hit Brenda for changing the television channel.
@@ -4770,8 +4762,6 @@ const NOTES_RAW = String.raw`
 10|19|L|Behind the scenes|Who made Mr. and Mrs. Stewie|Gary Janetti, on staff since writing "Brian: Portrait of a Dog" in the first season, wrote this one too. It was the first Family Guy episode directed by Joe Vaux.
 10|19|L|Behind the scenes|Cate Blanchett is Penelope|Cate Blanchett provides the voice of Penelope, the baby genius who proves to be Stewie's equal.
 10|19|L|Behind the scenes|Joe Vaux's first time directing|This was Joe Vaux's first directing credit on the show. Writer Gary Janetti had been with it since season 1 and had also written "Stewie Goes for a Drive" that season.
-10|19|L|Behind the scenes|5.63 million and a B-plus|The audience rose from the previous episode to 5.63 million. Kevin McFarland of The A.V. Club gave it a B+, enjoying Brian and Stewie while disliking Peter's story and the treatment of Meg.
-10|19|L|Behind the scenes|Not quite a chicken fight|Carter Dotson of TV Fanatic rated the episode three out of five. He found Stewie and Penelope's fight entertaining but shorter than Peter's battles with the giant chicken.
 10|19|L|Small facts|Twin beds change everything|Lois buys twin beds, and Peter and Quagmire respond by taking their friendship to a new level.
 10|19|R|People|Jonathan Franzen|Brian tries to pick up a creative writing student at a reading by this novelist, and Stewie keeps him in line with a spray bottle.
 10|20|R|Music|California Gurls|Stewie, in disguise, dances to this Katy Perry hit when he is put up for bidding at the auction.
@@ -5106,7 +5096,6 @@ const NOTES_RAW = String.raw`
 12|1|R|People|Anderson Cooper|Peter's bedroom suggestion to Lois is a joke about this news anchor, who had come out publicly in 2012.
 12|1|L|Behind the scenes|Lea Thompson is Lorraine again|Lea Thompson voices Lorraine McFly in the cutaway, repeating her role from the Back to the Future movies.
 12|1|L|Behind the scenes|Written by Mike Desilets and Anthony Blasucci|John Holmquist directed from a script by Mike Desilets and Anthony Blasucci, under production code BACX01.
-12|1|L|Behind the scenes|5.23 million on premiere night|About 5.23 million people watched the first U.S. broadcast on September 29, 2013.
 12|2|R|Music|I Hate Myself for Loving You|Dr. Hartman spends his break rocking out to this Joan Jett and the Blackhearts song.
 12|2|R|Brands & games|Sorry!|Stewie and Brian pass the time with this board game while Peter is in surgery.
 12|2|L|Quahog history|Peter's weight|Peter claims to weigh 293 pounds and insists that he has not gained any since grade school.
@@ -5115,20 +5104,16 @@ const NOTES_RAW = String.raw`
 12|2|L|Callbacks across seasons|Meg had a twin like this too|A conjoined twin runs in the family, since Meg lost one of her own in "Valentine's Day in Quahog."
 12|2|L|Banned, cut, and changed|No end credits on the DVD|The DVD version skips the closing credits. It goes straight to the 20th Century Fox Television logo with a remixed jingle.
 12|2|L|Behind the scenes|Written by Brian Scully|The script is by Brian Scully, with Julius Wu directing. It carries production code BACX02.
-12|2|L|Behind the scenes|5.20 million on premiere night|On October 6, 2013, the Fox premiere drew roughly 5.20 million viewers.
 12|3|R|Music|Bon Iver|This indie folk act was the original target of the dog whistle cutaway before Adam Levine replaced it.
 12|3|L|Callbacks across seasons|Another kidnapping plot|Quagmire is held captive much as Meg nearly was in "Leggo My Meg-O," the first time the show used the idea.
 12|3|L|Small facts|Late for Halloween|The Griffins are getting ready for Halloween, but the episode did not air until a few days after the holiday.
 12|3|L|Hidden details|Count the stars in the gym|The American flag hanging in the gym at James Woods Regional High School has only 39 stars.
 12|3|L|Behind the scenes|Adam Levine was a second choice|According to the DVD commentary, the gag about a voice only dogs can hear was first written about Bon Iver.
 12|3|L|Behind the scenes|Written by Cherry Chevapravatdumrong|Cherry Chevapravatdumrong wrote the script and Pete Michels directed it. The production code is BACX03.
-12|3|L|Behind the scenes|4.87 million on premiere night|About 4.87 million people watched the first U.S. broadcast on November 3, 2013.
 12|3|L|Behind the scenes|Pete Michels signs off|This was the last episode directed by Pete Michels, who had worked on the show since it began.
 12|3|L|Behind the scenes|MacFarlane's sister plays Sonja|Rachael MacFarlane voices Sonja, the woman who first befriends Quagmire and then holds him captive.
 12|3|L|Small facts|Rupert has a rival|Stewie finds an old toy named Oscar and starts to question his loyalty to Rupert.
 12|3|L|Small facts|The search party|When Quagmire is abducted, the people who go looking for him are Peter, Joe, and his parent Ida.
-12|3|L|Behind the scenes|A B-plus, mostly for the bear|Eric Thurm of The A.V. Club gave the episode a B+ and judged the story of Stewie, Brian, and Rupert to be its best part, while disliking the main plot.
-12|3|L|Behind the scenes|Second on Animation Domination|With 4.87 million viewers by this count, the episode beat American Dad! and Bob's Burgers that night and lost only to The Simpsons.
 12|4|R|TV|The Transformers|Peter secretly had his newborn daughter registered as Megatron, the name of the villain from this toy-based cartoon.
 12|4|R|People|Dr. Seuss|Stewie imagines a contraption in the style of this children's author, and Meg later rides away on it.
 12|4|R|People|Greg Louganis|Brian's earlier shaving scene led into a cutaway that poked fun at this Olympic diver.
@@ -5139,10 +5124,7 @@ const NOTES_RAW = String.raw`
 12|4|L|Callbacks across seasons|Brian gets shaved again|Brian also lost his fur in "Breaking Out Is Hard to Do," which used it to set up a cutaway about a swimmer.
 12|4|L|Quahog history|Patty has two moms|The episode reveals that Meg's friend Patty is being raised by a lesbian couple.
 12|4|L|Behind the scenes|Written by Dominic Bianchi and Joe Vaux|Joe Vaux directed from a script by Dominic Bianchi and Joe Vaux, under production code AACX22. The AACX prefix belongs to the production run that mostly aired in season 11.
-12|4|L|Behind the scenes|4.18 million on premiere night|On November 10, 2013, the Fox premiere drew roughly 4.18 million viewers.
 12|4|R|Movies|Three O'Clock High|Meg's dread of a scheduled fight with a school bully is modeled on this 1987 teen comedy.
-12|4|L|Behind the scenes|A D from The A.V. Club|Eric Thurm graded the episode a D. He liked the side story with Brian and Peter but found the steady mockery of Meg distasteful and unfunny.
-12|4|L|Behind the scenes|A near tie with The Simpsons|The episode drew 4.18 million viewers, just behind the 4.20 million who watched The Simpsons the same night.
 12|4|L|Small facts|Brian's revenge for the nudity|In the second story, Brian gets back at Peter for walking around naked.
 12|5|R|TV|Futurama|Bender from this science fiction cartoon is one of the characters Stewie turns into when Peter plays with the remote.
 12|5|R|TV|Allen Gregory|The title character of this short-lived Fox cartoon appears for an instant during Stewie's quick transformations.
@@ -5155,9 +5137,6 @@ const NOTES_RAW = String.raw`
 12|5|L|Hidden details|Peter greets people with salad|Peter calls out "insalata caprese" to Vincenzo while riding a bicycle. It is the name of a tomato and mozzarella salad.
 12|5|L|Hidden details|An endless Italian phone number|Brian gives Stewie an Italian phone number that goes on for 29 digits, beginning with 195 and ending with 52.
 12|5|L|Behind the scenes|Written by Wellesley Wild|The script is by Wellesley Wild, with Mike Kim directing. It carries production code BACX04.
-12|5|L|Behind the scenes|4.46 million on premiere night|About 4.46 million people watched the first U.S. broadcast on November 17, 2013.
-12|5|L|Behind the scenes|It beat The Simpsons|The Italy episode was the most-watched show on Fox's animation block that night, ahead of The Simpsons, which had 4.08 million viewers.
-12|5|L|Behind the scenes|Forgettable, said the critic|The A.V. Club's Eric Thurm gave the episode a C-minus, saying it failed to blend the show's chaos with its stock sitcom plotting.
 12|5|L|Small facts|Peter wants to stay in Italy|The family goes to Italy on vacation. Peter, bored with life in America, decides he would like to stay for good.
 12|6|R|Music|Girls Just Want to Have Fun|This Cyndi Lauper hit plays, decades too early, in the cutaway about the 1920 election.
 12|6|R|TV|The Sopranos|Seth MacFarlane is a fan of this mob drama and suggested casting Tony Sirico, whose personality shaped Vinny.
@@ -5175,7 +5154,6 @@ const NOTES_RAW = String.raw`
 12|6|L|Behind the scenes|Vinny was built around Tony Sirico|The new dog was written to suit Tony Sirico's voice and manner. Steve Callaghan said he was not worried about a backlash because he trusted longtime fans to have faith in the show.
 12|6|L|Behind the scenes|MacFarlane did not expect such anger|In January 2014, Seth MacFarlane said that the team had predicted a small fuss over Brian's death. The fury surprised them, though they were pleased that people still cared so much.
 12|6|L|Behind the scenes|Written by Alex Carter|Alex Carter wrote the script and Joseph Lee directed it. The production code is BACX05.
-12|6|L|Behind the scenes|4.58 million on premiere night|On November 24, 2013, the Fox premiere drew roughly 4.58 million viewers.
 12|6|L|Behind the scenes|Why a replacement dog|Steve Callaghan said the show was conceived as parents, children, and a dog. Losing Brian left a gap in the comedy and in the relationships that the writers felt had to be filled.
 12|7|R|TV|Conan|Peter and Quagmire's act breaks up live on this talk show when Quagmire smashes Peter's guitar.
 12|7|R|Brands & games|YouTube|Mort posts the duo's library performance on JewTube, his own version of this site, and it earns them a festival spot.
@@ -5183,10 +5161,8 @@ const NOTES_RAW = String.raw`
 12|7|L|Small facts|A bee starts the band|Peter and Quagmire learn that they can harmonize when a bee scares them both into screaming in tune.
 12|7|L|Small facts|A guitar pick ends it|The duo falls apart mid-song after Peter drops his pick inside his guitar. They make up on Thanksgiving, when both ask forgiveness.
 12|7|L|Behind the scenes|Written by Julius Sharpe|Brian Iles directed from a script by Julius Sharpe, under production code BACX06.
-12|7|L|Behind the scenes|5.36 million on premiere night|About 5.36 million people watched the first U.S. broadcast on December 8, 2013.
-12|7|L|Behind the scenes|A B-minus and a dark ending|Alasdair Wilkins of The A.V. Club gave the episode a B-minus. He was struck that it ends on Peter's apparent suicide as a punchline only two weeks after Brian's death was played seriously.
+12|7|L|Behind the scenes|A dark ending, two weeks after Brian|One critic was struck that the episode ends on Peter's apparent suicide as a punchline, only two weeks after the show had played Brian's death seriously.
 12|7|L|Behind the scenes|The middle of a three-part story|This is the second chapter of the arc that covers Brian's death, his replacement, and his return.
-12|7|L|Behind the scenes|5.36 million without Brian|The episode was second on Fox's animation block for the night. The Simpsons led with 6.85 million viewers.
 12|8|R|TV|The Year Without a Santa Claus|This Rankin/Bass holiday special gets a parody title that adds one more thing Santa has gone without.
 12|8|R|Movies|Home Alone|The show imagines a version of this Christmas comedy in which the burglars are good at their job.
 12|8|R|Movies|A Christmas Story|The restaurant waiters from this film's Christmas dinner scene show up at the Quahog Mall.
@@ -5200,10 +5176,7 @@ const NOTES_RAW = String.raw`
 12|8|L|Behind the scenes|The Stewie and Vinny musical that never came|Commentary hinted at an all-musical episode in which Stewie and Vinny would become friends. Vinny did return in "The Boys in the Band," but he and Stewie have no contact there.
 12|8|L|Behind the scenes|One line led to a whole episode|When Brian gives him a present, Stewie asks whether they are expecting. The DVD commentary says that the joke inspired "Stewie Is Enceinte."
 12|8|L|Behind the scenes|Written by Patrick Meighan|The script is by Patrick Meighan, with Greg Colton directing. It carries production code BACX07.
-12|8|L|Behind the scenes|6.37 million on premiere night|On December 15, 2013, the Fox premiere drew roughly 6.37 million viewers. That was the biggest audience of season 12.
-12|8|L|Behind the scenes|Delayed viewing added millions|DVR playback added 2.21 million viewers to the live audience of 6.37 million, for a total of 8.58 million.
-12|8|L|Behind the scenes|The critic approved of the experiment|Eric Thurm of The A.V. Club gave the episode a B+. He found the three-part story somewhat forced but was glad the show had tried something different.
-12|8|L|Behind the scenes|Runner-up to a huge Simpsons night|The episode was second on Fox's animation block. The Simpsons drew 8.48 million viewers the same evening.
+12|8|L|Behind the scenes|The biggest audience of season 12|About 6.37 million people watched on December 15, 2013, more than for any other episode that season.
 12|9|R|Music|Back in Black|Peter drives a forklift around the brewery to this AC/DC song.
 12|9|R|History & news|COBRA|After being fired, Peter calls about this real federal program that lets people keep their health coverage when they lose a job.
 12|9|R|Movies|The Lion King|Peter shows off his forklift skills by raising a lion cub into the air like the opening of this Disney film.
@@ -5215,9 +5188,6 @@ const NOTES_RAW = String.raw`
 12|9|L|Small facts|Peter's replacement was an audience|While Peter was out of work, Angela had filled his position with a studio audience. She lets them all go when he comes back.
 12|9|L|Behind the scenes|Marlee Matlin is in the cast|Marlee Matlin is credited as a guest voice in this episode, playing Stella.
 12|9|L|Behind the scenes|Written by Teresa Hsiao|Teresa Hsiao wrote the script and Bob Bowen directed it. The production code is BACX08.
-12|9|L|Behind the scenes|5.76 million on premiere night|About 5.76 million people watched the first U.S. broadcast on January 5, 2014.
-12|9|L|Behind the scenes|A D for predictability|Eric Thurm of The A.V. Club graded the episode a D, calling the plot predictable and too long, with little room left for jokes.
-12|9|L|Behind the scenes|Third on a big night for The Simpsons|The episode drew 5.76 million viewers and finished behind Bob's Burgers and The Simpsons, which had 12.04 million.
 12|9|L|Small facts|Lois has to find work|Peter is fired from the brewery, so Lois looks for a job. Peter then becomes impotent and asks his friends for help.
 12|10|R|Books & stage|Rumpelstiltskin|Quagmire plays a crude version of this name-guessing fairy tale character and is also seen at Cinderella's ball.
 12|10|R|Books & stage|Little Boy Blue|Cleveland's off-screen part is a pun that combines this nursery rhyme character with his own last name.
@@ -5243,9 +5213,6 @@ const NOTES_RAW = String.raw`
 12|10|L|Contradictions and retcons|The wrong year for Athens|A line about Gal Fridman's gold medal refers to the 2000 Olympics in Athens. The Athens Games were actually held in 2004.
 12|10|L|Banned, cut, and changed|The prince and Cinderella's unlucky song|In the uncensored version, the couple decides that the next tune will be theirs. Cleveland's orchestra then strikes up the theme from The Cleveland Show.
 12|10|L|Behind the scenes|Written by Alec Sulkin|Joe Vaux directed from a script by Alec Sulkin, under production code BACX09.
-12|10|L|Behind the scenes|5.22 million on premiere night|On January 12, 2014, the Fox premiere drew roughly 5.22 million viewers.
-12|10|L|Behind the scenes|Top of the block|The fairy tale episode drew 5.22 million viewers and was the most-watched show on Fox's animation block that night, ahead of The Simpsons.
-12|10|L|Behind the scenes|The critic missed the cutaways|Eric Thurm of The A.V. Club gave the episode a C-minus. He felt three rushed stories left little room for cutaways, and liked the Red Riding Hood segment best.
 12|11|R|Music|Here I Go Again|Zac Sawyer storms out of the television studio to this Whitesnake anthem.
 12|11|R|TV|Saturday Night Live|Jim Breuer was best known on this sketch show for imitating Joe Pesci, and performs the impression again here.
 12|11|R|People|Joe Pesci|The actor is portrayed by comedian Jim Breuer, whose impression was already famous from sketch comedy.
@@ -5256,9 +5223,6 @@ const NOTES_RAW = String.raw`
 12|11|L|Behind the scenes|The slip that spoiled Brian's death|This episode was cited in the DVD feature "Brian Griffin: In Memoriam" as a major mistake in trying to convince viewers that Brian was gone for good.
 12|11|L|Contradictions and retcons|Saving Private Ryan without interruptions|An announcer welcomes viewers back to Saving Private Ryan after a break. In reality, the film was notable for being televised without any commercials.
 12|11|L|Behind the scenes|Written by Chris Sheridan|The script is by Chris Sheridan, with Jerry Langford directing. It carries production code BACX10.
-12|11|L|Behind the scenes|4.11 million on premiere night|About 4.11 million people watched the first U.S. broadcast on January 26, 2014.
-12|11|L|Behind the scenes|DVR lifted it to 5.83 million|The episode had 4.11 million live viewers and led Fox's animation block for the night. Delayed viewing raised the total to 5.83 million.
-12|11|L|Behind the scenes|Hard to believe, said the review|Eric Thurm of The A.V. Club gave the episode a C-minus. He did not find Brian's turn from bad parent to good one convincing enough to carry a story short on jokes.
 12|11|L|Small facts|Brian uses his son's fame|Dylan comes back as a teenage television star. Brian treats the reunion as a way to get his own writing noticed.
 12|11|L|Small facts|Joe has to pick a side|Peter shoots Quagmire by accident on a hunting trip. The two fall out, and Joe is caught between them.
 12|12|R|Music|No More Mr. Nice Guy|This Alice Cooper song accompanies the cutaway about dramatic garage door reveals.
@@ -5271,10 +5235,7 @@ const NOTES_RAW = String.raw`
 12|12|L|Callbacks across seasons|Brian talks Stewie back again|Brian steps in to keep Stewie from harming himself, as he had previously done in "Killer Queen."
 12|12|L|Hidden details|Stewie's religious reading list|Searching for answers about death, Stewie goes through the Bible, the Quran, the Torah, and Dianetics.
 12|12|L|Behind the scenes|Written by Ted Jessup|Ted Jessup wrote the script and John Holmquist directed it. The production code is BACX11.
-12|12|L|Behind the scenes|4.56 million on premiere night|On March 9, 2014, the Fox premiere drew roughly 4.56 million viewers.
 12|12|L|Behind the scenes|Lauren Bacall's last television role|Lauren Bacall voices Evelyn, the friend of Peter's mother who comes to comfort him and kisses him. She did no television work after it.
-12|12|L|Behind the scenes|Uneven, with a good side story|Eric Thurm of The A.V. Club gave the episode a C+. He found its tone inconsistent and preferred the Brian and Stewie story to the main one.
-12|12|L|Behind the scenes|It beat two Simpsons episodes|With 4.56 million viewers, the episode led Fox's animation block on a night when The Simpsons aired twice.
 12|12|L|Deaths and returns|A stroke takes Thelma|Peter's mother, Thelma Griffin, dies of a stroke in this episode.
 12|13|R|TV|Modern Family|After an edgy cutaway, Peter tells viewers that this sitcom would have won awards for the same joke.
 12|13|R|History & news|Emmy Awards|Peter scolds the audience directly because Family Guy still has not received one of these television honors.
@@ -5288,7 +5249,6 @@ const NOTES_RAW = String.raw`
 12|13|L|Callbacks across seasons|Cleveland's last trip as a visitor|This is the last of three guest adventures for Cleveland, after "Cool Hand Peter" and "The Splendid Source," before he moved back to the show for good.
 12|13|L|Banned, cut, and changed|The map gag most viewers missed|The line tracing the flight to Nashville on a map bursts into flames. Most American stations did not show this shot in the first broadcast.
 12|13|L|Behind the scenes|Written by Alec Sulkin|Bob Bowen directed from a script by Alec Sulkin, under production code AACX17. The AACX prefix belongs to the production run that mostly aired in season 11.
-12|13|L|Behind the scenes|4.62 million on premiere night|About 4.62 million people watched the first U.S. broadcast on March 16, 2014.
 12|14|R|Music|Hit Me with Your Best Shot|This Pat Benatar song plays in the cutaway about people who share a bond without speaking.
 12|14|R|People|Nathan Lane|The show jokes that Peter once had a wedding with this Broadway actor, an earlier example of his odd marriages.
 12|14|R|Movies|Annie Hall|Peter wraps up the story with a voice-over modeled on the end of this Woody Allen romance.
@@ -5296,9 +5256,6 @@ const NOTES_RAW = String.raw`
 12|14|L|Small facts|Why Carter picks Chris|Chris nurses Carter's broken leg and refuses to be paid. Carter is so impressed that he makes him sole heir, and Chris's lack of interest in the money only raises his opinion.
 12|14|L|Small facts|Chris saw through Peter|Peter spends the episode courting Chris's future fortune. Chris reveals that he always knew it was about money and went along because he wanted time with his dad.
 12|14|L|Behind the scenes|Written by Steve Callaghan|The script is by Steve Callaghan, with Mike Kim directing. It carries production code BACX13.
-12|14|L|Behind the scenes|4.38 million on premiere night|On March 23, 2014, the Fox premiere drew roughly 4.38 million viewers.
-12|14|L|Behind the scenes|A D for the central joke|Eric Thurm of The A.V. Club graded the episode a D. He thought a decent story was buried in it, but that the repeated incest jokes dragged it down.
-12|14|L|Behind the scenes|First on the block with 4.38 million|The episode was the most-watched show on Fox's animation block the night it aired.
 12|14|L|Small facts|An injury prompts the will|Carter hurts himself and afterward names his grandson Chris as heir to his fortune.
 12|15|R|Books & stage|Who's on First?|An owl ruins this Abbott and Costello routine, because "Who?" is its answer to everything Costello asks.
 12|15|R|Brands & games|YouTube|Peter claims to have watched every video on this site and says he did not find a single bad one.
@@ -5309,8 +5266,6 @@ const NOTES_RAW = String.raw`
 12|15|L|Hidden details|How to get rid of Lois|Lois leaves Dr. Hartman alone in exchange for Vicodin. After the clinic visit to help Peter quit smoking, she suggests buying some wine.
 12|15|L|Behind the scenes|Peter Dinklage's vanished role|Fox announced Peter Dinklage as Mr. Stone, but John Viener voices the part. Commentary on "Christmas Guy" says an unnamed big star was replaced that season because the reading did not work out.
 12|15|L|Behind the scenes|Written by Dave Ihlenfeld and David Wright|Dave Ihlenfeld and David Wright wrote the script and Julius Wu directed it. The production code is BACX12.
-12|15|L|Behind the scenes|4.17 million on premiere night|About 4.17 million people watched the first U.S. broadcast on March 30, 2014.
-12|15|L|Behind the scenes|Praised for tight plotting|Eric Thurm of The A.V. Club gave the episode a B. He noted that it starts its main story almost at once, which is unusual for the show.
 12|15|L|Small facts|The wrong spokesman|Peter is asked to be the face of an anti-smoking campaign at the very time he has started smoking.
 12|15|L|Small facts|Stewie helps with the bullies|In the second story, Stewie helps Chris deal with the kids who pick on him at school.
 12|16|R|Movies|The Wizard of Oz|Dorothy appears in the ruby slippers that this film made famous.
@@ -5323,8 +5278,6 @@ const NOTES_RAW = String.raw`
 12|16|L|Hidden details|Brian promotes his book on Facebook|Look at Brian's Facebook page. The cover photo is the front of his own book, Wish It, Want It, Do It.
 12|16|L|Callbacks across seasons|A familiar flight attendant|The crew member who will not take orders from Quagmire had already appeared in a cutaway in "Internal Affairs."
 12|16|L|Behind the scenes|Written by Andrew Goldberg|Greg Colton directed from a script by Andrew Goldberg, under production code BACX16.
-12|16|L|Behind the scenes|4.77 million on premiere night|On April 6, 2014, the Fox premiere drew roughly 4.77 million viewers.
-12|16|L|Behind the scenes|Run-of-the-mill, said the critic|Eric Thurm of The A.V. Club gave the episode a C-minus. He usually liked Brian and Stewie stories best but found this one dull despite its shock premise.
 12|16|L|Small facts|The fight for the booth|Another group of men takes over the guys' regular booth at the Drunken Clam, and Peter and his friends fight to get it back.
 12|17|R|People|Bruce Helford|Tomik says that he is working with this sitcom producer on a new comedy for CBS.
 12|17|R|Music|I've Been Everywhere|Peter's travel montage is set to the Johnny Cash version of this list of place names.
@@ -5345,11 +5298,9 @@ const NOTES_RAW = String.raw`
 12|17|L|Hidden details|A cutaway with an earlier life|The gag about a grandparent crossing the country appears in the table read of "Yug Ylimaf" on the Volume 12 DVDs, right after Stewie learns that he is about to be unborn.
 12|17|L|Contradictions and retcons|The Tucson Philharmonic is made up|Peter jokes that the Tucson Philharmonic puts on contests involving chocolate milk. The city has no orchestra by that name.
 12|17|L|Behind the scenes|Written by Tom Devanney|The script is by Tom Devanney, with Joseph Lee directing. It carries production code BACX14.
-12|17|L|Behind the scenes|4.39 million on premiere night|About 4.39 million people watched the first U.S. broadcast on April 13, 2014.
 12|17|L|Behind the scenes|Ron Jones's last score|This was the final episode with music by Ron Jones. Walter Murphy handled the scoring for the seasons that followed.
 12|17|L|Small facts|The wrong baby|Peter takes Stewie to the park and brings home someone else's child. Lois calls him an idiot, and he sets out to prove he is a responsible adult.
 12|17|L|Small facts|Four cities make a new Peter|Business trips to Chicago, New York City, San Francisco, and St. Louis turn Peter into a cultured, intelligent man.
-12|17|L|Behind the scenes|Better in the second half|Eric Thurm of The A.V. Club gave the episode a B+. He found the second half very funny and the first half too fond of pointing out its own lazy jokes.
 12|18|R|TV|ThunderCats|In a hallucination, Quagmire sees Joe as Cheetara, a feline heroine from this cartoon.
 12|18|R|TV|iCarly|Peter is caught having recorded episodes of this children's sitcom on the DVR.
 12|18|R|People|The Jerky Boys|Cleveland says that his friends' prank calls are worse than those of this comedy group.
@@ -5363,8 +5314,6 @@ const NOTES_RAW = String.raw`
 12|18|L|Hidden details|Peter's head injury looks serious|After Peter hits his head, blood comes from his ear. In real life, that can be a sign of dangerous pressure on the brain.
 12|18|L|Contradictions and retcons|Jerome's double standard|Jerome objects to Chris dating Pam because Chris is white. Jerome himself used to go out with Lois, who is also white.
 12|18|L|Behind the scenes|Written by Kevin Biggins and Travis Bowe|Kevin Biggins and Travis Bowe wrote the script and Brian Iles directed it. The production code is BACX15.
-12|18|L|Behind the scenes|4.02 million on premiere night|On April 27, 2014, the Fox premiere drew roughly 4.02 million viewers.
-12|18|L|Behind the scenes|A D-plus from The A.V. Club|Eric Thurm thought the episode seemed to want to say something interesting about race and fell flat, mainly because it was not funny.
 12|18|L|Small facts|Fathers on the trail|Chris falls for Jerome's daughter, Pam, and Jerome disapproves. When the teenagers run away, Peter and Jerome search for them together.
 12|19|R|Movies|Willy Wonka & the Chocolate Factory|Meg knows her father well enough to say that he loves this film's Augustus Gloop and cannot stand Mike Teavee.
 12|19|R|Music|Love in an Elevator|This Aerosmith song plays as a spider lures flies by offering them free tickets to the band's concert.
@@ -5378,8 +5327,6 @@ const NOTES_RAW = String.raw`
 12|19|L|Small facts|Lois's Yiddish insult|Lois describes Meg as the family's "designated schmendrick," using a Yiddish word for a foolish person.
 12|19|L|Callbacks across seasons|Meg has the last word again|Meg narrates the ending, as she did for the first time in "A Fistful of Meg."
 12|19|L|Behind the scenes|Written by Danny Smith|Bob Bowen directed from a script by Danny Smith, under production code BACX17.
-12|19|L|Behind the scenes|4.40 million on premiere night|About 4.40 million people watched the first U.S. broadcast on May 4, 2014.
-12|19|L|Behind the scenes|Compared to Road to Rupert|Eric Thurm of The A.V. Club gave the episode a B. He called it a big improvement on "A Fistful of Meg" and said its Meg and Peter story recalled "Road to Rupert."
 12|19|L|Small facts|A skunk sends Brian into the wild|Brian is sprayed by a skunk and has to learn to live outdoors. Meg, meanwhile, becomes the life of a party during a college visit.
 12|20|R|Music|Slow Ride|A bored Peter flushes the toilet along with this Foghat song.
 12|20|R|TV|Magnum, P.I.|Tom Selleck and Roger E. Mosley from this detective series are included in Peter's memories of his friendship with Cleveland.
@@ -5397,8 +5344,6 @@ const NOTES_RAW = String.raw`
 12|20|L|Contradictions and retcons|Lois was not always against spanking|Lois opposes spanking here. She had told Peter to spank Chris in "Stuck Together, Torn Apart," and she spanked Stewie herself in "Peter's Two Dads."
 12|20|L|Small facts|Punishment by floor|Lois disciplines her family by making them sleep farther down in the house. Peter is sent to the couch and learns that Chris has been put in the basement.
 12|20|L|Behind the scenes|Written by Julius Sharpe|The script is by Julius Sharpe, with Steve Robertson directing. It carries production code BACX19.
-12|20|L|Behind the scenes|4.16 million on premiere night|On May 11, 2014, the Fox premiere drew roughly 4.16 million viewers.
-12|20|L|Behind the scenes|Cynical but effective|Eric Thurm of The A.V. Club gave Cleveland's return a B-minus. He thought the sentimental montage of Peter and Cleveland worked, and that the race jokes were weak.
 12|20|L|Small facts|The wives fall out|Back in Quahog, Cleveland and Peter find their friendship strained when Donna and Lois argue about how to raise children.
 12|21|R|Music|Barracuda|Brian's phone has this Heart song as its ringtone.
 12|21|R|Brands & games|Snickers|Peter wishes for one of these candy bars and it instantly appears, in a joke about shameless product placement.
@@ -5412,276 +5357,153 @@ const NOTES_RAW = String.raw`
 12|21|L|Hidden details|A recycled tantrum|The sound of Stewie crying during his tantrum is the same clip heard in "Peter's Two Dads."
 12|21|L|Hidden details|Cadwallider is not an English name|The show treats its aristocrats' surname as typically English, but Cadwaladr is an ancient Welsh name.
 12|21|L|Behind the scenes|Written by Artie Johann and Shawn Ries|Artie Johann and Shawn Ries wrote the script and Joe Vaux directed it. The production code is BACX18.
-12|21|L|Behind the scenes|3.88 million on premiere night|About 3.88 million people watched the first U.S. broadcast on May 18, 2014. That was the smallest audience of season 12.
-12|21|L|Behind the scenes|Tight, but missing Brian|Eric Thurm of The A.V. Club gave the finale a B-minus. He called it one of the most focused recent episodes, though Stewie's story suffered with Brian mostly absent.
 12|21|L|Small facts|Ruined television time|Stewie's plan to erase his own birth begins when Peter and Chris spoil his time in front of the TV.
 12|21|L|Behind the scenes|A finale that still won its block|The season ended with 3.88 million viewers, the lowest of the season, yet the episode was the most-watched on Fox's animation block that night.
-7|1|L|Behind the scenes|Just behind The Simpsons|About 9.1 million people watched this season premiere, a hair fewer than saw The Simpsons open its own season the same night. King of the Hill was well behind both.
-7|1|L|Behind the scenes|A premiere that split the critics|IGN's Ahsan Haque scored it 8.9 out of 10 and Steve Heisler of The A.V. Club gave it a B+. Robin Pierson of The TV Critic went as low as 29 out of 100.
-7|2|L|Behind the scenes|Fox's biggest show that night|With about 8.4 million viewers, the Jesus episode was the most-watched program on Fox the evening it premiered.
-7|2|L|Behind the scenes|Critics preferred the bird to Jesus|IGN gave it 7 out of 10 and wanted more from a guest as big as Jesus. The A.V. Club's Steve Heisler also liked the "Surfin' Bird" half better.
 7|2|L|Behind the scenes|A writer plays Jesus|Jesus is voiced by staff writer Alec Sulkin, not by one of the visiting celebrities.
-7|3|L|Behind the scenes|A 9.6 for the trip to Germany|IGN's Ahsan Haque gave the episode 9.6 out of 10 and called it one of the best in years. TV Guide's Alex Rocha found it average.
 7|3|L|Behind the scenes|A sound editing nomination|Bob Newlan's team was up for a Golden Reel Award for the episode's sound editing. The prize went to Star Wars: The Clone Wars.
-7|3|L|Behind the scenes|Nine million for a Road trip|About 9 million people watched the premiere, which made it the top show in Fox's animation block that night.
-7|4|L|Behind the scenes|The biggest audience of season 7|Almost 10 million people watched on November 2, 2008. No other episode that season drew as many.
-7|4|L|Behind the scenes|Popular with viewers, not with critics|The season's most-watched episode got a C from Steve Heisler of The A.V. Club, and IGN's Ahsan Haque ranked it among the show's weakest in years.
+7|4|L|Behind the scenes|Popular with viewers, not with critics|Almost 10 million people watched, more than for any other episode of season 7. Reviewers were far less happy, and IGN's Ahsan Haque ranked it among the show's weakest in years.
 7|4|L|Banned, cut, and changed|Two different last lines|On television, the closing exchange has Cleveland mention his spinoff. The DVD ends with Quagmire swearing in frustration instead.
 7|4|L|Behind the scenes|Carl is in the cast|Joe Flaherty and Jacob Pressman have small parts, while H. Jon Benjamin returns as Carl, the convenience store clerk.
 7|4|R|Movies|Home Alone|A family leaves on vacation without its youngest member, the same setup as this 1990 comedy.
 7|4|R|People|Bob Hope|Stewie looks at Quagmire and takes him for this old-time comedian.
-7|4|L|Behind the scenes|Third opinion, same as the second|Robin Pierson of The TV Critic joined the unhappy reviewers, though he admitted that some of the jokes entertained him.
-7|4|L|Behind the scenes|A very self-aware half hour|Steve Heisler of The A.V. Club said he had not seen an episode this busy joking about being a show in a long time.
-7|4|L|Behind the scenes|Wu's first of the season|Julius Wu had directed "Believe It or Not, Joe's Walking on Air" the year before. This was his first episode of season 7.
 7|4|L|Callbacks across seasons|McBurgertown forgives the Griffins|Stewie briefly works at McBurgertown, the chain that Peter fought in "McStroke" ten months earlier.
 7|4|L|Contradictions and retcons|Stewie and his diaper|Stewie gets out of his diaper with no trouble here. In "Brian & Stewie," he tells Brian that he cannot.
 7|5|L|Behind the scenes|Dominic Bianchi's first episode|This was Dominic Bianchi's debut as a director on the show. Later work includes "Brian & Stewie" and "Back to the Pilot."
-7|5|L|Behind the scenes|New Brian got an A-minus|Genevieve Koski of The A.V. Club gave the episode an A-minus and liked the New Brian story far more than the Jackass setup. IGN scored it 7.5 out of 10.
-7|5|L|Behind the scenes|8.5 million met New Brian|About 8.5 million people watched the premiere, the largest audience in Fox's animation block that night.
-7|6|L|Behind the scenes|8.5 out of 10 for third grade|IGN's Ahsan Haque enjoyed the tangled plot and gave the episode 8.5 out of 10. The A.V. Club gave it a B, and about 8.5 million people watched.
 7|6|L|Behind the scenes|Who is who in the guest cast|Debbie Reynolds plays Mrs. Wilson, Chace Crawford is Omar, Elisha Cuthbert is New Bedford, and Kaylee DeFer is Dakota.
 7|6|L|Hidden details|The duet has its own name|The song that Brian and Frank Sinatra Jr. perform at the end goes by the title "Take Me Out to Place Tonight."
 7|6|L|Behind the scenes|Langford's earlier cartoons|Director Jerry Langford had worked on "Mission Hill" and "The Oblongs" before he came to Family Guy.
-7|6|L|Behind the scenes|One reviewer saw no plot|Robin Pierson of The TV Critic laughed more than usual but thought that the story just wandered.
 7|6|L|Behind the scenes|Gone until February|After this episode, the show did not air a new one until "Ocean's Three and a Half" on February 15, 2009. That is a wait of 13 weeks.
 7|6|L|Deaths and returns|Mrs. Wilson's last lesson|Peter's third grade teacher is seen again in "Coma Guy," among the dead.
 7|7|R|People|Don LaFontaine|The famous movie trailer announcer is heard as himself. LaFontaine died in September 2008, about five months before the episode aired.
 7|7|L|Behind the scenes|Frank Welker plays Megatron again|Frank Welker, the voice of Megatron in the original Transformers cartoon, performs the robot's voice here.
-7|7|L|Behind the scenes|Second only to Desperate Housewives|Among adults under 50, the episode finished second in the ratings that night. ABC's Desperate Housewives was first.
 7|7|L|Behind the scenes|The papers noticed the Bale gag|The Los Angeles Times, the New York Post, and The Guardian all wrote about the Christian Bale scene, which aired soon after the real tape leaked.
-7|8|L|Behind the scenes|IGN and The A.V. Club disagree|IGN gave the episode 7.9 out of 10. Steve Heisler of The A.V. Club gave it a C-minus and thought it was too pleased with itself.
-7|8|L|Behind the scenes|7.1 million for the gene test|About 7.1 million people watched the first broadcast on March 8, 2009, down from 7.4 million for "Ocean's Three and a Half."
-7|9|L|Behind the scenes|A middling score for the lost episode|IGN's Ahsan Haque scored it 5.5 out of 10 and Steve Heisler of The A.V. Club gave it a C+. Both had doubts about the dated references.
-7|9|L|Behind the scenes|It still led the block|Reviews were cool, but about 7.3 million people watched, more than for any other show in Fox's animation block that night.
-7|10|L|Behind the scenes|Top of the Fox block|About 7.3 million people watched on March 22, 2009. The episode was the leader of Fox's animation block that evening.
-7|10|L|Behind the scenes|One A.V. Club B, one shrug|Steve Heisler of The A.V. Club gave it a B and thought it was the show's best in a long while. TV Guide's Alex Rocha found it mostly dull.
 7|10|R|People|Al Gore|The former vice president appears in the Fox News story, voiced by The Office's Ed Helms.
 7|10|R|Movies|Willy Wonka & the Chocolate Factory|Lois runs home with her contract the way Charlie does with his golden ticket in this 1971 film.
 7|10|R|Brands & games|FedEx|The shipping company is in a cutaway about a man who talks extremely fast. Speed talker John Moschitta Jr. is in the cast.
 7|10|R|TV|Law & Order|Peter gives a good performance on this crime drama until he has to scratch.
 7|10|L|Behind the scenes|Fleckenstein's return|Matt Fleckenstein had written one earlier episode, "Brian Goes Back to College," in season 4.
-7|10|L|Behind the scenes|IGN liked the cartoon best|Ahsan Haque of IGN had his fun with "Handi-Quacks," the cartoon that Peter and his friends dream up.
-7|11|L|Behind the scenes|The Star Trek half won the reviews|IGN found the episode refreshing and praised the Star Trek scenes. Steve Heisler of The A.V. Club gave it a C and was tired of how the show used Meg.
-7|11|L|Behind the scenes|8.1 million beamed in|The Next Generation reunion drew about 8.1 million viewers, the best audience for the show since before the winter break.
 7|12|L|Banned, cut, and changed|Venezuela took the show off the air|Officials in Venezuela objected to this episode's support for legal marijuana. In September 2009, they told channels to drop Family Guy or face fines.
 7|12|L|Behind the scenes|Stoner of the Year|High Times magazine named Brian its Stoner of the Year for 2009, a title that is said to have never gone to a cartoon character before.
-7|12|L|Behind the scenes|Strong scores for the marijuana episode|IGN gave it 8.5 out of 10 and Genevieve Koski of The A.V. Club gave it a B. Both singled out the big musical number for praise.
-7|13|L|Behind the scenes|Chris's half was the favorite|IGN scored the episode 8.2 out of 10, mostly for Chris's story. Steve Heisler of The A.V. Club gave it a C because the plots felt too short.
 7|13|L|Behind the scenes|Elyse Keaton and Fred Flintstone|Meredith Baxter-Birney plays Elyse Keaton, her Family Ties role, and Jeff Bergman does the voice of Fred Flintstone.
 7|13|L|Behind the scenes|A watchdog's weekly pick|The Parents Television Council named this the worst show of its week, but in August 2009, when it was a rerun.
-7|14|L|Behind the scenes|Conrad's night on top|About 6.6 million people watched the Lauren Conrad episode, more than for any other show in Fox's animation block that evening.
-7|14|L|Behind the scenes|The talk show clips won over critics|IGN gave the episode 8 out of 10 and admired how the live-action footage was blended in. The A.V. Club's Steve Heisler gave it a B-minus.
 7|15|L|Behind the scenes|Two Jaws stars, one parody|Richard Dreyfuss and Roy Scheider, who hunted the shark together in Jaws, play grown-up versions of the boys in the Stand by Me story.
-7|15|L|Behind the scenes|Misery was the reviewers' pick|Steve Heisler of The A.V. Club gave the episode a B-minus and liked the Misery part best. IGN scored it 8.4 out of 10.
 7|15|L|Behind the scenes|The smallest audience of season 7|About 6.4 million people watched, the season's lowest count. It still beat The Simpsons, American Dad!, and King of the Hill that night.
-7|16|L|Behind the scenes|A finale with a D|Emily St. James of The A.V. Club gave the season finale a D, while Robin Pierson of The TV Critic called it good fun. About 7.4 million people watched.
 8|1|L|Behind the scenes|An Emmy for the storyboards|Director Greg Colton won a 2010 Primetime Emmy for individual achievement in animation, for storyboarding this episode.
 8|1|L|Behind the scenes|The only audience above 10 million|About 10.1 million people watched the season 8 premiere, more than for The Simpsons that night. No later episode that season reached 10 million.
-8|1|L|Behind the scenes|Rated the best of them all|Tom Eames of Digital Spy put this first on a list of the best Family Guy episodes. IGN gave it 9.6 out of 10 and The A.V. Club gave it a B+.
+8|1|L|Behind the scenes|Rated the best of them all|Tom Eames of Digital Spy put this first on a list of the best Family Guy episodes.
 8|2|L|Behind the scenes|First in its batch|The production code, 7ACX01, marks this as the first episode of its production run, although "Road to the Multiverse" was shown a week earlier.
-8|2|L|Behind the scenes|A C-minus and a "worst" label|The A.V. Club gave the episode a C-minus, and the Parents Television Council named it the week's worst show. The Toronto Star recommended it.
-8|3|L|Behind the scenes|Critics liked the stars more than the improv|The A.V. Club gave the episode a B and praised Chevy Chase and Dan Aykroyd. IGN gave it 7.7 out of 10, and both were bored by Peter's improv story.
 8|3|L|Behind the scenes|Two old sitcom faces|Gary Cole plays Mike Brady and Henriette Mantel plays Alice, the parts they had in the 1990s Brady Bunch movies.
-8|4|L|Behind the scenes|Beaten by the episode after it|Fox showed this and "Hannah Banana" on the same night. This one drew about 7.3 million viewers and the later one drew 8 million.
-8|4|L|Behind the scenes|A B and a 6.5|The A.V. Club gave the episode a B for having more story than usual. IGN's Ahsan Haque gave it 6.5 out of 10 and saw a missed chance.
-8|5|L|Behind the scenes|The best number of a MacFarlane night|About 8 million people watched, more than for The Cleveland Show, Seth MacFarlane's comedy special, or the other new Family Guy that evening.
-8|5|L|Behind the scenes|Goodbye to the monkey, mixed reviews|IGN gave the episode 8.5 out of 10. The A.V. Club gave it a C-minus, and TV Squad felt that the Evil Monkey lost some mystery once Chris got to know him.
 8|6|L|Behind the scenes|Marty McFly's bully has a part|Tom Wilson, who played Biff in Back to the Future, voices a character called First Step. Brittany Snow plays Candy, and Christine Lakin plays a receptionist.
-8|6|L|Behind the scenes|8.5 million for Quagmire's daughter|About 8.5 million people watched. Only The Simpsons drew more among Fox's cartoons that night.
-8|7|L|Behind the scenes|Quagmire's speech got the good reviews|IGN gave the episode just 6.4 out of 10, but its critic and The A.V. Club's both enjoyed Quagmire's rant about why he cannot stand Brian.
-8|7|L|Behind the scenes|A new friend, a winning night|About 7.5 million people met Jerome, more than watched The Simpsons, The Cleveland Show, or American Dad! that evening.
 8|8|L|Behind the scenes|An award from animal lovers|The episode won a 2010 Genesis Award, which honors work that raises concern for animals. Its prize, for comedy, was named after Sid Caesar.
 8|8|L|Behind the scenes|PETA was not laughing|A staff member at PETA criticized the episode for showing so many cartoon dogs dying violently. It later won an award for its message about animals.
 8|8|L|Behind the scenes|A cable news host visits|Chris Matthews of MSNBC plays himself for the first time on the series, and Fred Tatasciore does an impression of Kurtwood Smith.
-8|9|L|Behind the scenes|Jokes for insiders|The A.V. Club gave the episode a B-minus and felt that its story was mostly an excuse for gags. TV Squad enjoyed the inside jokes and the Scooby-Doo chase.
-8|10|L|Behind the scenes|A D for Peter's amnesia|The A.V. Club gave the episode a D for a thin plot. TV Squad liked Dwayne Johnson's scene with the toys.
 8|10|L|Behind the scenes|Adrianne Palicki is Tiffani Thiessen|Adrianne Palicki, later a lead on Seth MacFarlane's The Orville, voices the actress Tiffani Thiessen.
 8|11|L|Behind the scenes|The smallest Fox audience of season 8|About 6.2 million people watched Meg's prison story, the season's lowest count on Fox. It still beat The Simpsons among younger adults.
 8|11|L|Behind the scenes|Praised for its story, attacked for its violence|IGN and TV Squad liked how well the plot held together. The Parents Television Council named it the worst show of the week for its violence.
 8|12|L|Behind the scenes|An Emmy nomination for Chris's song|Chris's musical number was up for the 2010 Emmy for original music and lyrics. It lost to a song from the detective series Monk.
-8|12|L|Behind the scenes|Shown on Valentine's Day|Chris's date story had a fitting air date, February 14, 2010. About 6.4 million people watched.
+8|12|L|Behind the scenes|Shown on Valentine's Day|Chris's date story had a fitting air date, February 14, 2010.
 8|12|L|Behind the scenes|MacFarlane sang it live|Seth MacFarlane performed the episode's Emmy-nominated song for fans at San Diego Comic-Con in 2010.
-8|12|L|Behind the scenes|Better when Chris is on screen|The A.V. Club gave the episode a B-minus and liked Chris's story best. IGN gave it 7.7 out of 10 and called the plot uneven.
 8|13|L|Behind the scenes|Lockerbie families objected|Relatives of people who died in the 1988 bombing over Scotland criticized the Jolly Farm rhyme about it.
-8|13|L|Behind the scenes|Three critics, three verdicts|IGN gave the episode 6 out of 10. The A.V. Club was pleasantly surprised by Stewie's story, and TV Squad liked its quieter character scenes.
-8|14|L|Behind the scenes|Mostly cool reviews|IGN thought that the two stories should have been separate episodes, though its critic praised Carrie Fisher. About 6.7 million people watched.
 8|15|L|Behind the scenes|A nomination for model work|Four artists were nominated at the Visual Effects Society Awards for the models in this episode's space battle.
-8|15|L|Behind the scenes|A split over Brian's television dream|TV Squad praised both stories, but IGN did not find Brian's funny. About 7.3 million people watched, and the episode beat The Simpsons among younger adults.
 8|16|L|Behind the scenes|Francine Smith slips in|Wendy Schaal has an uncredited part as Francine from American Dad!, her regular role on that show.
-8|16|L|Behind the scenes|Beat The Simpsons, not the critics|About 7 million people watched, and the episode beat The Simpsons among younger adults. IGN and The A.V. Club were both lukewarm, while TV Squad enjoyed Peter's attempts to bond.
 8|17|L|Behind the scenes|Two names on the complaint list|The Parents Television Council named the vault episode the worst show of its week and asked the FCC to look into it.
 8|17|L|Behind the scenes|Critics could not agree on the vault|Ken Tucker of Entertainment Weekly found the episode tedious. MTV's Adam Rosenberg and IGN's Ramsey Isler admired its serious side.
 8|17|L|Behind the scenes|Made after two later episodes|The production code, 7ACX20, comes after those of "Quagmire's Dad" and "The Splendid Source," although both were shown later.
 8|18|L|Behind the scenes|GLAAD raised concerns|The LGBTQ media group GLAAD objected to parts of the episode, and Brent Hartinger of AfterElton called it insensitive.
-8|18|L|Behind the scenes|On one list of the ten best|Tom Eames of Digital Spy ranked the episode tenth among the show's best. About 7.2 million people watched the premiere.
 8|19|L|Behind the scenes|The story first ran in a magazine|Richard Matheson's tale about the hidden source of dirty jokes was published in Playboy in May 1956, more than 50 years before this version.
-8|19|L|Behind the scenes|Great idea, weaker ending|John Teti of The A.V. Club and Ramsey Isler of IGN both loved the premise and were let down by where it went. About 7.7 million people watched.
 8|20|L|Behind the scenes|A win for the sound editors|Bob Newlan and the sound team won a Golden Reel Award for this Star Wars parody, in the category for work released straight to video.
 8|20|L|Behind the scenes|A code from two seasons back|Its production codes, 6ACX21 and 6ACX22, belong to the run that supplied season 7. Fox did not show it until the end of season 8.
 8|20|L|Behind the scenes|6.3 million had waited|The parody had been on DVD for five months, yet about 6.3 million people tuned in when Fox showed it on May 23, 2010.
-8|0|L|Behind the scenes|A million British viewers|About 1 million people saw the premiere on BBC Three, a small number next to a normal Fox audience of 6 million or more.
-8|0|L|Behind the scenes|Kinder reviews than expected|The Associated Press reviewer laughed in spite of the subject, a critic at Salon praised the show for taking it on, and IGN gave it 7 out of 10.
+8|0|L|Behind the scenes|Kinder reviews than expected|The Associated Press reviewer laughed in spite of the subject, and a critic at Salon praised the show for taking it on.
 9|1|L|Behind the scenes|An Emmy nomination for the score|Walter Murphy's music for the murder mystery was nominated for a 2011 Primetime Emmy for dramatic scoring.
-9|1|L|Behind the scenes|Over nine million at the mansion|About 9.1 million people watched the season premiere. Emily St. James of The A.V. Club gave it a B+.
 9|1|L|Behind the scenes|Best of its season, said one list|A 2019 Screen Rant article that named the best episode of each season gave the season 9 spot to this one.
-9|2|L|Behind the scenes|A D for the Limbaugh episode|Rowan Kaiser of The A.V. Club gave it a D and could not see the point. TV Squad's Jason Hughes was glad that Rush Limbaugh took part.
 9|2|L|Behind the scenes|Politics reviewed from both sides|Entertainment Weekly thought that the jokes were fairly balanced. A writer at the conservative National Review was uneasy about the whole team-up.
 9|3|L|Behind the scenes|The real Lipnicki took it well|Jonathan Lipnicki said afterward that the joke about growing up was all in fun.
-9|3|L|Behind the scenes|Seven million for Carter's affair|About 7 million people watched, enough to beat The Simpsons among younger adults. Rowan Kaiser of The A.V. Club gave it a C.
 9|4|L|Behind the scenes|A sports channel played the wrong clip|SportsNet New York used audio from this episode in a Mets broadcast on April 1, 2011. The channel later said that one employee had made a very bad call.
-9|4|L|Behind the scenes|Eight million trick-or-treaters|About 8 million people watched on November 7, 2010. The special beat The Simpsons, American Dad!, and The Cleveland Show among younger adults.
-9|4|L|Behind the scenes|A good Halloween, a bad prank|Emily St. James of The A.V. Club gave the episode a C+. She enjoyed Stewie and Brian's night and disliked the prank war.
 9|4|L|Behind the scenes|Patrick Stewart as Dick Pump|Patrick Stewart's part in this one is a character called Dick Pump. Nana Visitor plays Justin's mother.
-9|5|L|Behind the scenes|A B for Lois's boxing career|Emily St. James of The A.V. Club gave the episode a B, the second-best grade in her roundup that night. About 7 million people watched.
-9|6|L|Behind the scenes|Good story, odd panel|The A.V. Club gave the episode a B but thought that the Bill Maher scene fell flat. TV Squad liked its jokes about self-help books.
 9|7|L|Behind the scenes|A Grammy nomination for Christmas|"Christmastime Is Killing Us" was nominated for a Grammy as the best song written for visual media. MacFarlane, Ron Jones, and Danny Smith shared the credit.
 9|7|L|Behind the scenes|Four award nominations in all|Three Emmy nominations and one Grammy nomination came out of this special. The sound mixing Emmy was the one it won.
-9|7|L|Behind the scenes|An A-minus from The A.V. Club|Emily St. James gave the special an A-minus for its songs and its grim North Pole. Kate Moon of TV Fanatic thought that it was too gory.
 9|8|L|Behind the scenes|The biggest audience of season 9|About 9.3 million people watched on January 9, 2011. That topped even the season's hour-long premiere.
-9|8|L|Behind the scenes|Best grade of the evening|Rowan Kaiser of The A.V. Club gave the episode a B, the highest mark in that night's roundup of Fox cartoons.
-9|9|L|Behind the scenes|A C-minus for the twist|Rowan Kaiser of The A.V. Club gave the episode a C-minus and thought that the reveal of Joyce's past cheated. About 7.1 million people watched.
-9|11|L|Behind the scenes|A D-minus for Herbert's war|Rowan Kaiser of The A.V. Club gave the episode a D-minus, objecting to Herbert as a lead character. Jason Hughes of TV Squad enjoyed the final fight.
-9|12|L|Behind the scenes|Third out of four|Rowan Kaiser of The A.V. Club gave the episode a C+ and placed it third of the four Fox cartoons that night. It led them among younger adults.
-9|13|L|Behind the scenes|Kinder to the kids than usual|The A.V. Club gave the episode a B for letting Chris and Meg do more than get picked on. About 6.6 million people watched.
 9|15|L|Behind the scenes|Another recast for Carol|Carol Kane first played Lois's sister Carol. Julie Hagerty took over the part with this episode.
-9|15|L|Behind the scenes|Like a modern Simpsons|Rowan Kaiser of The A.V. Club gave the episode a B and compared it to a recent Simpsons story, good but not a classic.
-9|16|L|Behind the scenes|6.5 million went back in time|About 6.5 million people watched on May 8, 2011, two weeks before the season ended.
 9|17|L|Behind the scenes|First script for a new team|Anthony Blasucci and Mike Desilets earned their first Family Guy writing credit here, with Pete Michels directing. They later wrote "Finders Keepers."
 9|18|L|Behind the scenes|Another Golden Reel win|Bob Newlan's sound team won a Golden Reel Award for this one, just as it had for "Something, Something, Something, Dark Side."
 9|18|L|Behind the scenes|First made in widescreen, not first seen|This was the first episode produced in high definition. "And Then There Were Fewer" has a later production code but aired first.
 9|18|L|Behind the scenes|The smallest audience of season 9|About 5.8 million people watched the last Star Wars parody on Fox. It had already been on sale on DVD and Blu-ray for months.
-10|1|L|Behind the scenes|A premiere below the last one|About 7.7 million people watched, down from season 9's 9.1 million. Kevin McFarland of The A.V. Club gave it a C and wanted more jokes.
-10|2|L|Behind the scenes|A D-plus for Meg's big day|Kevin McFarland of The A.V. Club gave the episode a D+, and the site Ology gave it 4.5 out of 10. Neither was convinced by the ending.
-10|2|L|Behind the scenes|The best of the hurricane night|About 7 million people watched, and it had the top rating of the three storm episodes.
 10|2|L|Behind the scenes|A leftover from the run before|Its code, 8ACX20, shows that it was made with season 9. "Screams of Silence" and "Amish Guy" came from the same earlier batch.
-10|4|L|Behind the scenes|Too little Ryan Reynolds|Kevin McFarland of The A.V. Club gave the episode a C-minus and wanted more from its guest star. About 5.8 million people watched.
 10|4|L|Behind the scenes|How the news got out|Ryan Reynolds's guest role was announced to television critics at their summer press tour in 2011.
-10|5|L|Behind the scenes|A favorite with critics|The A.V. Club gave the episode an A-minus, and Tom Eames of Digital Spy ranked it second among the show's best.
 10|5|L|Behind the scenes|The September 11 jokes drew notice|Writers at Time and Deadline questioned whether the show had gone too far with its altered version of the attacks.
-10|6|L|Behind the scenes|A C or a 9|Kevin McFarland of The A.V. Club gave the episode a C and thought that the war debate was bland. Terren R. Moore of Ology gave it 9 out of 10.
-10|6|L|Behind the scenes|Thanksgiving's 6 million|About 6 million people watched, more than for The Simpsons or American Dad! that night, even with the American Music Awards on ABC.
-10|7|L|Behind the scenes|Praise by comparison|Kevin McFarland of The A.V. Club gave the episode a B-minus and said that it handled a Simpsons-style family trip well. About 5.5 million people watched.
 10|7|R|Music|Highway to Hell|Peter picks this AC/DC song when he tries to introduce young Ezekiel to rock music.
-10|8|L|Behind the scenes|More than seven million|About 7.1 million people watched the road trip, the best number since the season premiere. Kevin McFarland of The A.V. Club gave it a C.
 10|9|L|Behind the scenes|Used as a stand-in a year later|When "Jesus, Mary and Joseph!" was pulled in December 2012, Fox filled the hole with a repeat of this episode.
-10|9|L|Behind the scenes|A C-plus for Carter's old age|Kevin McFarland of The A.V. Club gave the episode a C+. About 6.1 million people watched on December 11, 2011.
-10|10|L|Behind the scenes|One hated it, one loved it|Kevin McFarland of The A.V. Club gave the episode a D. TV Fanatic gave the same episode 4.5 out of 5.
-10|10|L|Behind the scenes|Tom Devanney and Joseph Lee's episode|Tom Devanney wrote it and Joseph Lee directed it. The production code is 9ACX03, and about 6.2 million people watched.
+10|10|L|Behind the scenes|Tom Devanney and Joseph Lee's episode|Tom Devanney wrote it and Joseph Lee directed it. The production code is 9ACX03.
 10|11|L|Behind the scenes|The biggest audience of season 10|More than 8 million people watched on January 15, 2012. No other episode that season reached 8 million.
-10|11|L|Behind the scenes|Near the top of the season|Kevin McFarland of The A.V. Club gave the episode a B+ and preferred only "Back to the Pilot" among that season's stories so far.
 10|11|L|Behind the scenes|Who made The Blind Side|Cherry Chevapravatdumrong wrote it and Bob Bowen directed it. The production code is 9ACX06.
 10|11|L|Behind the scenes|Kate and her mother|Sara Fletcher voices Kate, Brian's blind girlfriend, and Nana Visitor plays Kate's mother.
 10|11|L|Behind the scenes|Sookie is a future Ted star|Jessica Barth voices Sookie Stackhouse from True Blood. She also played Tami-Lynn in Seth MacFarlane's movie Ted later that year.
-10|12|L|Behind the scenes|Who made Livin' on a Prayer|Danny Smith wrote it and Pete Michels directed it. The production code is 9ACX09, and about 5.9 million people watched.
-10|12|L|Behind the scenes|Better on religion, said the critic|Kevin McFarland of The A.V. Club gave the episode a B-minus and thought that it treated faith more thoughtfully than earlier ones. TV Fanatic gave it 4.3 out of 5.
+10|12|L|Behind the scenes|Who made Livin' on a Prayer|Danny Smith wrote it and Pete Michels directed it. The production code is 9ACX09.
 10|12|R|Movies|Thelma & Louise|One guest part belongs to Louise Sawyer, half of this 1991 road movie's runaway pair, with Nicole Sullivan as the voice.
 10|12|L|Behind the scenes|The boy who plays Scotty|Max Burkholder voices Scotty Jennings, the sick boy. He had already played various children on the show.
-10|14|L|Behind the scenes|A C-minus for the dolphin|Kevin McFarland of The A.V. Club gave the episode a C-minus. About 5.5 million people watched the first broadcast.
 10|14|L|Behind the scenes|Julius Wu in the director's chair|Julius Wu directed this one, coded 9ACX11, the director's second of the season after "Stewie Goes for a Drive."
-10|15|L|Behind the scenes|Insurance fraud by the numbers|About 5.3 million people watched on March 4, 2012. Kevin McFarland of The A.V. Club gave the episode a C.
 10|15|L|Callbacks across seasons|The pharmacy opens again|Mort's shop stays closed after the fire here until its grand reopening, which starts the story of "Tea Peter."
-10|16|L|Behind the scenes|A hot dog contest wins the night|About 5.7 million people watched, the best number in Fox's animation block that evening. Kevin McFarland of The A.V. Club gave it a B.
 10|16|L|Behind the scenes|Who took over as Patrick|Oliver Vaquer voices Patrick Pewterschmidt in place of Robert Downey Jr., and Robert Wu plays the eating champion Charles Yamamoto.
-10|17|L|Behind the scenes|Brian Iles directs a town with no people|Brian Iles directed the episode, which has the production code 9ACX14. About 5.6 million people watched.
-10|18|L|Behind the scenes|A D on April Fools' Day|The episode aired on April 1, 2012, to about 5.1 million viewers. Kevin McFarland of The A.V. Club gave it a D.
+10|17|L|Behind the scenes|Brian Iles directs a town with no people|Brian Iles directed the episode, which has the production code 9ACX14.
 10|18|L|Behind the scenes|Who made Peter's kids' show|Julius Sharpe wrote the episode and Bob Bowen directed it. The production code is 9ACX15.
-10|20|L|Behind the scenes|Too much Taken?|Kevin McFarland of The A.V. Club gave the episode a B-minus and liked the action. Carter Dotson of TV Fanatic thought that it leaned too hard on the film.
 10|21|L|Behind the scenes|The smallest audience of season 10|About 4.9 million people watched. It ran against the last episode of Desperate Housewives on ABC and lost to it among younger adults.
-10|21|L|Behind the scenes|A C-plus for the politics|Kevin McFarland of The A.V. Club gave the episode a C+, enjoying its cutaways more than its thin plot. TV Fanatic gave it 2.7 out of 5.
 10|21|L|Behind the scenes|More voices in the crowd|Christine Lakin voices Joyce Kinney, Fred Tatasciore plays a priest, and Alexandra Breckenridge has an uncredited part as a talking key.
-10|22|L|Behind the scenes|Three stories, three grades|The A.V. Club graded each part separately. The British story got an A-minus, "Fatman and Robin" a C, and Stewie's point of view a B-minus.
 10|22|L|Behind the scenes|A familiar idea, said Yahoo|Tucker Cummings of Yahoo! TV thought that the show was leaning on an idea from 2002, but liked the British and Stewie segments as concepts.
 10|23|L|Behind the scenes|Who made Internal Affairs|Wellesley Wild wrote the season finale and Julius Wu directed it. The production code is 9ACX20.
-10|23|L|Behind the scenes|A B and a 1.5|Kevin McFarland of The A.V. Club gave the finale a B. TV Fanatic gave it only 1.5 out of 5. About 5.4 million people watched.
-11|1|L|Behind the scenes|A season that opened with a C|Kevin McFarland of The A.V. Club gave the premiere a C for reusing old ideas. Carter Dotson of TV Fanatic gave it 3.5 out of 5.
-11|1|L|Behind the scenes|6.55 million on premiere night|About 6.55 million people watched on September 30, 2012, more than a million fewer than had watched the season 10 premiere.
 11|1|L|Behind the scenes|The Fishman family's voices|Chris Cox plays Lois's old boyfriend Ross Fishman, Elizabeth Banks is Ross's wife Pam, and Martin Spanjers is their son Ben.
 11|1|L|Behind the scenes|Made with season 10|The production code, 9ACX21, belongs to the previous season's batch. "Ratings Guy" was the first episode of the new run.
-11|2|L|Behind the scenes|The night's most-watched cartoon|About 6.7 million people watched the ratings episode, the top show in Fox's animation block that evening.
-11|2|L|Behind the scenes|A strong start, a weaker middle|Kevin McFarland of The A.V. Club gave the episode a B-minus and felt that it lost its way in the second act.
-11|3|L|Behind the scenes|Funniest of the season so far|Kevin McFarland of The A.V. Club gave the episode a B and called it the funniest that season had offered up to then.
 11|3|L|Behind the scenes|Star Trek's Q has a corporate job|John de Lancie, famous as Q on Star Trek: The Next Generation, voices an executive at Pewterschmidt Industries.
 11|3|L|Behind the scenes|Who made the cancer cure episode|Mike Desilets and Anthony Blasucci wrote it and Brian Iles directed it. The code, 9ACX22, is the last of the season 10 batch.
-11|3|L|Behind the scenes|Just behind The Simpsons again|About 5.1 million people watched, second in Fox's animation block to the 5.5 million who watched The Simpsons.
-11|4|L|Behind the scenes|A split over the backward episode|TV Fanatic's Carter Dotson gave the episode 4 out of 5 for its focused story. Sonia Saraiya of The A.V. Club gave it a C.
-11|4|L|Behind the scenes|John Holmquist runs it backward|John Holmquist directed the milestone from a Mark Hentemann script. About 5.6 million people watched.
+11|4|L|Behind the scenes|John Holmquist runs it backward|John Holmquist directed the milestone from a Mark Hentemann script.
 11|4|L|Behind the scenes|Meg's first voice, once more|Lacey Chabert is credited as Meg, the part she left after the first season. Chris Cox plays Ferris Bueller.
 11|5|L|Behind the scenes|Bob Bowen directs a manhunt|Bob Bowen directed from a script by Julius Sharpe. The production code is AACX03, one before the backward episode that aired a week earlier.
-11|5|L|Behind the scenes|Four stars for Joe|Carter Dotson of TV Fanatic gave Joe's story 4 out of 5, and The A.V. Club gave it a B.
-11|6|L|Behind the scenes|A B-minus for Lois's second youth|Kevin McFarland of The A.V. Club gave the episode a B-minus. The plot seemed familiar, the review said, but better built than others that season.
 11|6|L|Behind the scenes|Danny Smith and Joe Vaux's episode|Danny Smith wrote the script and Joe Vaux directed it. Hunter Gomez does the voice of Justin Bieber.
 11|7|L|Behind the scenes|Jerry Langford directs Meg's crush|Cherry Chevapravatdumrong wrote it and Jerry Langford directed it. The code, AACX02, makes it the second episode of its run.
-11|7|L|Behind the scenes|A big gap between critics|The A.V. Club gave the episode a B. TV Fanatic gave it only 2.5 out of 5. About 5.6 million people watched.
-11|8|L|Behind the scenes|Nearly tied with a repeat|About 5.5 million people watched on December 23, 2012. A Simpsons rerun drew only slightly more.
-11|8|L|Behind the scenes|Too gentle for one critic|Kevin McFarland of The A.V. Club gave the Nativity spoof a C because it was so mild. Carter Dotson of TV Fanatic thought that delaying it was wise.
 11|9|L|Behind the scenes|The biggest audience of season 11|About 7.2 million people watched on January 6, 2013, the best number of the season. Only The Simpsons beat it that night.
 11|9|L|Behind the scenes|Who made Space Cadet|Alex Carter wrote the script and Pete Michels directed it. The production code is AACX06.
 11|9|R|People|Brian Williams|The NBC news anchor of the time plays himself in the episode.
 11|9|L|Behind the scenes|Python gave its permission|Terry Gilliam, the animator behind the original Monty Python titles, said that the show had permission for the spoof. Gilliam had no hand in making it.
 11|9|L|Behind the scenes|Principal Shepherd's voice|Gary Cole plays Principal Shepherd, who calls Peter and Lois in to talk about Chris's schoolwork.
-11|9|L|Banned, cut, and changed|Two voices left on Earth|John O'Hurley recorded a character named Zardan and Mae Whitman played an astronaut's date. Both can be found only in deleted scenes.
-11|9|L|Behind the scenes|A crowded flight, said the critic|Kevin McFarland of The A.V. Club gave the episode a B-minus. In that review, the cutaways got in the way of Chris's story.
-11|10|L|Behind the scenes|An A-minus for Brian's envy|Kevin McFarland of The A.V. Club gave the episode an A-minus, the best grade that The A.V. Club gave the show that season.
-11|10|L|Behind the scenes|First in the block|About 6 million people watched. The episode beat The Simpsons and every other Fox cartoon that night.
+11|9|L|Banned, cut, and changed|Three voices left on Earth|John O'Hurley recorded a character named Zardan, Mae Whitman played an astronaut's date, and Nicole Sullivan had a part too. All three can be heard only in deleted scenes.
 11|10|R|People|Alan Bennett|The English playwright voices himself among the famous writers in New York. Bennett's published diary describes recording the part in London.
 11|10|L|Behind the scenes|Two characters from the stage|Jackson Rathbone is credited as Stanley Kowalski from A Streetcar Named Desire, and Lucas Grabeel as Seymour from Little Shop of Horrors.
 11|11|R|TV|The Good Wife|The episode's title swaps Quagmire's catchphrase into the name of this CBS legal drama.
 11|11|L|Behind the scenes|Sofía Vergara sells flowers|The Modern Family star voices a flower seller. Megan Hilty of Smash plays Helen Keller's teacher.
 11|11|L|Behind the scenes|Who made The Giggity Wife|Andrew Goldberg wrote it and Brian Iles directed it. The production code is AACX09.
-11|11|L|Behind the scenes|Number one with viewers, not critics|About 5.6 million people watched, the best in Fox's animation block. The A.V. Club gave it a C-minus and TV Fanatic gave it 2 out of 5.
 11|12|L|Behind the scenes|The 200th to air had the smallest crowd|This was the 200th episode broadcast, yet its 4.7 million viewers were the fewest of season 11.
 11|12|L|Behind the scenes|Jessica Biel and other valentines|Jessica Biel voices Brooke, Drew Barrymore is back as Jillian, Keir Gilchrist is Toby, and Cheryl Tiegs plays herself.
-11|12|L|Behind the scenes|The highest score from TV Fanatic|Carter Dotson gave the episode 4.5 out of 5. Kevin McFarland of The A.V. Club gave it a B and liked how it mocked star-filled romance movies.
-11|13|L|Behind the scenes|Anne Murray saved it|TV Fanatic gave the episode 1.5 out of 5 and called Anne Murray its funniest part. Alasdair Wilkins of The A.V. Club gave it a C.
 11|13|L|Behind the scenes|Who made Chris Cross|Anthony Blasucci and Mike Desilets wrote it and Jerry Langford directed it. The production code is AACX10.
-11|13|L|Behind the scenes|4.9 million and first place|About 4.9 million people watched, more than for any other cartoon in Fox's lineup that night, The Simpsons included.
 11|14|L|Behind the scenes|John Holmquist takes the call|John Holmquist directed from a script by Wellesley Wild. The production code is AACX12.
-11|14|L|Behind the scenes|A wasted idea or a solid one|Kevin McFarland of The A.V. Club gave the episode a C-minus and thought it wasted its premise. TV Fanatic gave it 3.5 out of 5.
 11|15|R|People|Bob Costas|The veteran sportscaster is one of the guest stars and voices himself.
-11|15|L|Behind the scenes|A D for old-fashioned jokes|Kevin McFarland of The A.V. Club gave the episode a D and said that it felt about ten years out of date.
 11|15|L|Behind the scenes|Omid Abtahi is Mahmoud|Omid Abtahi voices Peter's new friend Mahmoud. Artie Johann and Shawn Ries wrote the episode, and Joe Vaux directed it.
 11|16|R|People|Padma Lakshmi|The host of Top Chef is one of the guest stars and plays herself.
 11|16|L|Behind the scenes|The judge has a long name|Phil LaMarr voices the judge, who is credited as Dignified Q. Blackman.
-11|16|L|Behind the scenes|A jury that beat The Simpsons|About 5.2 million people watched, the top number in Fox's animation block that night. Kevin McFarland of The A.V. Club gave it a B-minus.
 11|17|L|Behind the scenes|Mike Judge is Hank Hill|Mike Judge, who created King of the Hill, voices Hank in the opening. Wendy Schaal, Rachael MacFarlane, and Scott Grimes play the Smiths.
 11|17|R|People|Bill Maher|The talk show host plays himself, as in the live-action scene from "Brian Writes a Bestseller."
-11|17|L|Behind the scenes|Too hard on Meg|Kevin McFarland of The A.V. Club gave the episode a C, partly because of how much it picks on Meg. About 5 million people watched.
 11|17|L|Behind the scenes|Brian Scully and Julius Wu go wild|Brian Scully wrote the episode and Julius Wu directed it. The production code is AACX15.
 11|18|L|Behind the scenes|Kristin Long and Joseph Lee's episode|Kristin Long wrote the script and Joseph Lee directed it. The production code is AACX16.
-11|18|L|Behind the scenes|From C-minus to a rave|The A.V. Club gave the episode a C-minus. Mark Trammell of TV Equals had not laughed so much at the show in a while.
-11|18|L|Behind the scenes|4.9 million and the top spot|About 4.9 million people watched, which made it the leading show in Fox's animation block that night.
 11|19|R|People|Tim Gunn|The fashion expert from Project Runway plays himself in this episode.
 11|19|L|Behind the scenes|One actor, two very different voices|Fred Tatasciore is credited both as actress Kathleen Turner and as football player Archie Manning.
 11|19|L|Behind the scenes|A future Better Call Saul star|Rhea Seehorn has a small part as the friend of a female baseball player, about two years before Better Call Saul began.
-11|19|L|Behind the scenes|Beaten by a sister show|About 4.8 million people watched. American Dad! was the only Fox cartoon to do better that night.
-11|19|L|Behind the scenes|More laughs than in months|Kevin McFarland of The A.V. Club gave the episode a B. The review disliked its stereotypes but found more laughs than in the previous few months.
 11|20|L|Behind the scenes|Who made Farmer Guy|Patrick Meighan wrote it and Mike Kim directed it. The production code is AACX19.
-11|20|L|Behind the scenes|Mother's Day on top|The episode aired on Mother's Day, May 12, 2013, to about 4.8 million viewers, and led Fox's five cartoons. The A.V. Club gave it a B.
-11|21|L|Behind the scenes|Second-best grade of the season|Kevin McFarland of The A.V. Club gave the trip a B+, a mark topped that season only by the A-minus for "Brian's Play."
-11|21|L|Behind the scenes|5.3 million on finale night|About 5.3 million people watched, a little more than stayed for "No Country Club for Old Men" right after it.
 11|22|L|Behind the scenes|Two British stars as decorations|Tom Hiddleston voices a statue of Peter's ancestor and Sean Bean voices a portrait of him.
 11|22|L|Behind the scenes|The Barringtons' famous voices|Hank Azaria, a longtime voice on The Simpsons, plays Reginald Barrington. Emma Roberts plays Amanda Barrington.
 11|22|R|People|Nick Cannon|The host of America's Got Talent at the time plays himself when Peter tries out for the show.
-11|22|L|Behind the scenes|A weak finish, said TV Fanatic|Carter Dotson gave the finale 1.5 out of 5, matching the lowest score of the season. Kevin McFarland of The A.V. Club gave it a C+.
-12|2|L|Behind the scenes|Behind only The Simpsons|The episode was second in Fox's animation block, ahead of American Dad! and Bob's Burgers. Eric Thurm of The A.V. Club gave it a C+.
 12|4|R|People|Jeff Daniels|The star of The Newsroom and Dumb and Dumber plays himself in this episode.
 12|4|L|Behind the scenes|The bully is Steve Smith's voice|Scott Grimes, who is Steve on American Dad! and Kevin Swanson here, plays the bully Mike Pulaski.
 12|6|L|Behind the scenes|The petition to save Brian|A fan in Alabama started an online petition to bring Brian back. It gained tens of thousands of names within a few days.
-12|6|L|Behind the scenes|An A-minus for a sad goodbye|Eric Thurm of The A.V. Club gave the episode an A-minus, the best grade of the season, and was moved by Brian's last scene.
 12|7|L|Behind the scenes|An Emmy nomination without Brian|Seth MacFarlane was nominated for a 2014 Emmy for character voice work in this episode. Brian, one of the parts that MacFarlane usually plays, is not in it.
 12|8|L|Behind the scenes|A role borrowed from Home Alone|Lucas Van Wormer voices Kevin McCallister, the boy from Home Alone.
 12|11|L|Behind the scenes|The girls on the teen show|Ashley Benson plays Dakota and Emily Osment plays Cheyenne. Lucas Grabeel, from High School Musical, is Cameron.
 12|12|L|Behind the scenes|Ariana Grande has a small part|Ariana Grande is credited as an Italian daughter. The singer was only 20 when the episode aired.
 12|13|R|Sports|Buffalo Bills|C.J. Spiller and Mario Williams, who both played for this football team at the time, voice themselves.
 12|13|L|Behind the scenes|Adam Carolla as Death|Adam Carolla returns as Death, the part first played by Norm Macdonald. Emily Osment voices Carrie Underwood.
-12|13|L|Behind the scenes|A B with a complaint|Kevin McFarland of The A.V. Club gave the episode a B. The review liked more of its cutaways than usual but found the travel scenes mean.
 12|15|L|Behind the scenes|Cary Elwes is Dr. Watson|Cary Elwes plays Sherlock Holmes's friend Dr. Watson, and Dee Bradley Baker plays an owl. Marlee Matlin and Carrie Fisher are back as Stella and Angela.
 12|16|R|People|Bryan Cranston|The Breaking Bad star appears as himself in a live-action scene.
 12|16|L|Behind the scenes|Patrick Stewart narrates|Patrick Stewart is the narrator of one cutaway, and Freddy Rodriguez plays Handy Manny.
 12|17|L|Banned, cut, and changed|Two and a Half Men left out|Jon Cryer and Ashton Kutcher recorded lines as Alan and Walden, their characters on Two and a Half Men. Both are only in deleted scenes.
 12|18|L|Behind the scenes|Keke Palmer is Pam|Keke Palmer voices Jerome's daughter Pam. Kevin Michael Richardson returns as Jerome, and Cedric Yarbrough plays a lobster.
-12|18|L|Behind the scenes|First place with 4 million|About 4 million people watched, a small crowd for the show, but it still led Fox's animation block that night.
-12|19|L|Behind the scenes|The night's top cartoon|With 4.4 million viewers, the episode beat American Dad!, Bob's Burgers, and The Simpsons.
 12|20|L|Behind the scenes|Donna comes along|Sanaa Lathan returns as Donna, Cleveland's wife, the part that she played on The Cleveland Show.
 12|21|L|Behind the scenes|A very British guest list|David Thewlis plays the father, with Isaac Hempstead-Wright of Game of Thrones and Aaron Taylor-Johnson as the sons. Cary Elwes is Nigel.
 13|1|R|TV|The Tracey Ullman Show|The Simpsons began on this variety series and had not been so fully featured on any other show since.
@@ -5740,12 +5562,9 @@ const NOTES_RAW = String.raw`
 13|2|L|Small facts|Bono explains his sunglasses|One week after this episode aired, Bono told the public that he wears dark glasses because he has glaucoma.
 13|2|L|Contradictions and retcons|Al Harrington shuffles his store name|Al Harrington calls his business a "Warehouse and Emporium" here. In his other appearances those two words come in the opposite order.
 13|2|L|Behind the scenes|Written by Mike Desilets|The script is by Mike Desilets, with Mike Kim directing. It carries production code CACX01.
-13|2|L|Behind the scenes|3.63 million on premiere night|On October 5, 2014, the Fox premiere drew roughly 3.63 million viewers.
-13|2|L|Behind the scenes|Second only to The Simpsons|The episode had the lowest audience in its time slot but was Fox's second most-watched show that night. TV Fanatic gave it three and a half stars out of five.
 13|2|L|Small facts|Peter takes over Joe's book|Peter sets out to help Joe realize his dream of being published and ends up doing the writing himself. Brian, meanwhile, becomes obsessed with exercise.
 13|2|L|Behind the scenes|Maya Rudolph plays a made-up wife|Maya Rudolph voices JoAnne, the wife the show invents for film critic Gene Shalit.
 13|2|L|Behind the scenes|Blake Walker's voice|Glenn Howerton of "It's Always Sunny in Philadelphia" voices Blake Walker, the man who tells Brian who really writes Stephen King's books.
-13|2|L|Behind the scenes|A low score from Bubbleblabber|John Schwarz of Bubbleblabber gave this episode 3 out of 10. He enjoyed Joe reading to the children but found the story easy to predict.
 13|3|R|People|George Foreman|Peter and Lois discuss the boxer's career, his famous grill, and how well he has held up over the years.
 13|3|R|People|Muhammad Ali|Peter and Lois are surprised that George Foreman is in better shape than the man who beat him.
 13|3|R|History & news|The Rumble in the Jungle|The Foreman and Ali chat points back to their 1974 title fight, in which Ali regained the heavyweight belt.
@@ -5753,12 +5572,10 @@ const NOTES_RAW = String.raw`
 13|3|L|Behind the scenes|The plain working title|The script went through production under the much more literal name "Peter and Lois Open a Store."
 13|3|L|Callbacks across seasons|Stewie has been drunk before|Stewie getting drunk here follows an earlier bout with alcohol in "Stewie B. Goode."
 13|3|L|Behind the scenes|It began as a card shop|According to the commentary on "Into Harmony's Way," the first version of this story had Peter opening a shop that sold greeting cards for men.
-13|3|L|Behind the scenes|Mark Hentemann says goodbye for a while|Longtime writer and executive producer Mark Hentemann left after finishing this episode so that he could run his own animated series, Bordertown.
+13|3|L|Behind the scenes|Mark Hentemann says goodbye for a while|Longtime writer and executive producer Mark Hentemann left after finishing this episode so that he could run his own animated series, Bordertown. He came back as a writer with "The Unkindest Cut."
 13|3|L|Behind the scenes|Connie Britton plays herself|Connie Britton recorded her own voice for the gag in which Peter eats her hair. Producer Steve Callaghan credited her look on Friday Night Lights as the inspiration.
 13|3|L|Behind the scenes|Written by Mark Hentemann|Mark Hentemann wrote the script and Jerry Langford directed it. The production code is BACX20. The BACX prefix belongs to the production run that mostly aired in season 12.
-13|3|L|Behind the scenes|4.74 million on premiere night|About 4.74 million people watched the first U.S. broadcast on October 19, 2014.
 13|3|L|Behind the scenes|Emily Osment on the hotel TV|Emily Osment has a small part here as a girl in bed on television. She is better known on the show as Meg's friend Ruth.
-13|3|L|Behind the scenes|Fourth on Fox that night|The Simpsons, Brooklyn Nine-Nine, and the football wrap-up show The OT all had bigger audiences on Fox the evening this first aired.
 13|4|R|Movies|Short Circuit|Peter comes back as Johnny 5, the robot hero of the 1980s comedy, after Lois sends him away.
 13|4|R|Music|When You're Smiling|Frank Sinatra's recording plays under a montage of Brian.
 13|4|R|Music|You Sexy Thing|The Hot Chocolate hit plays as a newly confident Brian parks his car.
@@ -5771,9 +5588,7 @@ const NOTES_RAW = String.raw`
 13|4|L|Callbacks across seasons|The dumb beaver returns twice|The dim beaver first seen in "The Juice Is Loose" pops up two separate times in this episode.
 13|4|L|Hidden details|Jason Voorhees gets a view|Brian's real estate clients include Jason Voorhees, who buys a house overlooking a camp, just like the one he haunts in the Friday the 13th films.
 13|4|L|Behind the scenes|Written by Steve Marmel|John Holmquist directed from a script by Steve Marmel, under production code BACX21. The BACX prefix belongs to the production run that mostly aired in season 12.
-13|4|L|Behind the scenes|3.63 million on premiere night|On November 9, 2014, the Fox premiere drew roughly 3.63 million viewers.
 13|4|L|Behind the scenes|Jerome's mother has a famous voice|Yvette Nicole Brown of "Community" plays Jerome's mom.
-13|4|L|Behind the scenes|Four stars, third place|TV Fanatic's Narsimha Chintaluri gave the episode four stars out of five. It was Fox's third most-watched show that night, behind The Simpsons and Brooklyn Nine-Nine.
 13|5|R|Brands & games|Instagram|Peter runs an account full of photos of Brian passed out, and the account can be visited in real life.
 13|5|R|Movies|Evan Almighty|Peter brings up this comedy, the follow-up to Bruce Almighty.
 13|5|R|Music|The Stars and Stripes Forever|Peter plays the John Philip Sousa march on a tuba.
@@ -5786,8 +5601,6 @@ const NOTES_RAW = String.raw`
 13|5|L|Callbacks across seasons|Peter never wanted a tie|The gag about a Father's Day tie follows "Long John Peter," where Peter had already said he did not want one.
 13|5|L|Behind the scenes|A road trip before it was Thanksgiving|The commentary says the writers began with a road trip story for Peter and only later decided to set it at Thanksgiving.
 13|5|L|Behind the scenes|Written by Cherry Chevapravatdumrong|The script is by Cherry Chevapravatdumrong, with Julius Wu directing. It carries production code CACX02.
-13|5|L|Behind the scenes|4.46 million on premiere night|About 4.46 million people watched the first U.S. broadcast on November 16, 2014.
-13|5|L|Behind the scenes|Third on Fox for Thanksgiving week|The Simpsons and Brooklyn Nine-Nine outdrew the episode on Fox, and Bob's Burgers trailed it. TV Fanatic's Amanda Wolf gave it three and a half stars.
 13|6|R|People|Mary Magdalene|The prostitute friend that Jesus hints at is meant to be this follower from the Bible.
 13|6|R|Music|There She Goes|Lois comes down the stairs to the Sixpence None the Richer cover of this song by the La's.
 13|6|R|Music|Both Sides Now|Stewie is listening to the Joni Mitchell song as the episode closes.
@@ -5796,11 +5609,9 @@ const NOTES_RAW = String.raw`
 13|6|L|Hidden details|Complaints go to the Pacific|Viewers are told to mail complaints to a Family Television Council on North Harbor Boulevard. The crew carefully chose a number that no building has and that would land far out at sea.
 13|6|L|Contradictions and retcons|Jesus goes back to his old look|Jesus is drawn with the design he had before "I Dream of Jesus," and later episodes stuck with it.
 13|6|L|Behind the scenes|Written by Ted Jessup|Ted Jessup wrote the script and Joseph Lee directed it. The production code is CACX03.
-13|6|L|Behind the scenes|4.44 million on premiere night|On December 7, 2014, the Fox premiere drew roughly 4.44 million viewers.
 13|6|R|TV|2000 Year Old Man|Half of the title comes from this comedy routine about a man who has lived for two millennia.
 13|6|L|Behind the scenes|The writers expected complaints|Before the season, executive producer Steve Callaghan told Entertainment Weekly that the episode contains a joke admitting it will probably annoy some viewers.
 13|6|L|Small facts|Jesus's yearly lie|The plot turns on a tradition: each year Jesus falsely tells a friend that he is still a virgin. This time the friend is Peter.
-13|6|L|Behind the scenes|Second on Fox that night|Only The Simpsons' Christmas episode had a larger audience on Fox the evening this aired.
 13|6|L|Behind the scenes|Jeff Garlin sits in as himself|Comedian Jeff Garlin supplies the real voice for the gag about his massage chair.
 13|6|L|Behind the scenes|Carrie Underwood's voice|Emily Osment is credited both as Carrie Underwood and as a girl in a Santa hat.
 13|6|L|Behind the scenes|The massage chair salesman's voice|Glenn Howerton is credited as the massage chair guy. It is his second guest part of the season, after "The Book of Joe."
@@ -5826,12 +5637,9 @@ const NOTES_RAW = String.raw`
 13|7|L|Quahog history|A Harpington aboard the Titanic|One of the officers directing people to the lifeboats is an ancestor of Mr. Harpington. He is made up, although Murdoch and Lightoller really did help lead the evacuation.
 13|7|L|Banned, cut, and changed|The third act was set in Greece|The last act was first planned without the Titanic. Stewie and Brian would have taken Chris to ancient Greece to meet Socrates, with a much darker result.
 13|7|L|Behind the scenes|The Titanic was teased early|Before the season began, Steve Callaghan told Entertainment Weekly that Chris would split off from the others and end up on the Titanic.
-13|7|L|Behind the scenes|5.53 million on premiere night|About 5.53 million people watched the first U.S. broadcast on January 4, 2015.
-13|7|L|Behind the scenes|Four stars from TV Fanatic|Orrin Konheim of TV Fanatic gave the episode four stars out of five. It was Fox's third most-watched show of the night.
 13|7|L|Small facts|A history exam is the reason|Stewie and Brian take Chris into the past so that he can do well on a history test.
 13|7|L|Behind the scenes|A Simpsons star on the Titanic|Hank Azaria voices Nigel Harpington, the ship's officer. Azaria had been in "The Simpsons Guy" earlier the same season.
 13|7|L|Behind the scenes|Watch it before the color|The season 13 DVD set includes an animatic of this whole story, a rough moving version made before the finished animation.
-13|7|L|Behind the scenes|Praise for act one only|Tommy North of Bubbleblabber liked the first act best and thought the time travel stops went by too quickly.
 13|8|R|Brands & games|Amazon|Brian's flop of a novel has its own page on the store, complete with odd shopping suggestions.
 13|8|R|Movies|That's My Boy|Peter and Brian sit watching the DVD menu of this Adam Sandler comedy.
 13|8|R|Movies|Black Swan|A joke nods to the ballet thriller because Mila Kunis, the voice of Meg, was in it.
@@ -5846,12 +5654,11 @@ const NOTES_RAW = String.raw`
 13|8|L|Hidden details|The worst sales pitch on Amazon|The listing for Brian's novel admits that the book cannot even be given away, warns that the opening sentence is painful, and suggests that readers deserve payment.
 13|8|L|Banned, cut, and changed|Still blurred in the uncensored cut|The uncensored version pulls back further in the last scene to reveal more of Peter's double anatomy, but the blur remains in every release.
 13|8|L|Behind the scenes|Written by Aaron Lee|The script is by Aaron Lee, with John Holmquist directing. It carries production code CACX05.
-13|8|L|Behind the scenes|4.12 million on premiere night|On January 11, 2015, the Fox premiere drew roughly 4.12 million viewers.
 13|8|L|Behind the scenes|An Emmy nomination for the voices|Seth MacFarlane's performance in this episode was nominated for Outstanding Character Voice-Over Performance at the 67th Primetime Emmy Awards.
 13|8|L|Small facts|A tumor explains it|Brian does badly on the SAT and the family doubts his intelligence. The cause turns out to be a brain tumor, and Stewie wants it removed so the old Brian returns.
 13|8|L|Behind the scenes|Second on Fox that night|The episode trailed only The Simpsons among Fox's shows on the evening it aired.
 13|8|L|Behind the scenes|Two guests in Lincoln's cabinet|Bruce McGill and Glenn Howerton both voice members of Abraham Lincoln's cabinet in the cutaway.
-13|8|L|Behind the scenes|DJ Qualls plays the centipede|The centipede who lives among millipedes is voiced by DJ Qualls.
+13|8|L|Behind the scenes|A centipede and a millipede|DJ Qualls voices the centipede who lives among millipedes. Chris Diamantopoulos plays one of the millipedes.
 13|8|L|Behind the scenes|One actor, a cosmonaut and a Hulk|Fred Tatasciore voices both the Russian astronaut and the Hulk in this episode.
 13|9|R|Music|She Works Hard for the Money|Meg asks for the Donna Summer song to be played along with "Freeze-Frame."
 13|9|R|Music|Freeze-Frame|The J. Geils Band song is one of two that Meg wants mixed together.
@@ -5871,8 +5678,6 @@ const NOTES_RAW = String.raw`
 13|9|L|Hidden details|Hearing without ears|Peter loses both ears, yet he can still hear Lois talking to him.
 13|9|L|Behind the scenes|Stewie takes a gap year|Steve Callaghan described the premise before the season: Stewie feels life slipping by, decides he has earned a gap year, and goes with Brian to a festival.
 13|9|L|Behind the scenes|Written by Kristin Long|Kristin Long wrote the script and Brian Iles directed it. The production code is CACX06.
-13|9|L|Behind the scenes|3.19 million on premiere night|About 3.19 million people watched the first U.S. broadcast on January 25, 2015.
-13|9|L|Behind the scenes|Reviewed at 3.8 stars|Narsimha Chintaluri of TV Fanatic rated the episode 3.8 out of 5. It was second on Fox for the night, behind The Simpsons.
 13|10|R|Places|Newport County, Rhode Island|A birth certificate places the fictional town of Quahog inside this real county.
 13|10|L|Callbacks across seasons|A set of Quagmire family titles|The title completes a trio with "Quagmire's Baby" and "Quagmire's Dad."
 13|10|L|Hidden details|Jolly Farm at the party|The television at Peter's party is showing Jolly Farm Revue.
@@ -5886,7 +5691,6 @@ const NOTES_RAW = String.raw`
 13|10|L|Banned, cut, and changed|A formal indecency complaint|Four days after the broadcast, the Parents Television Council filed an indecency complaint over the episode's explicit dialogue and its jokes about Quagmire's crime.
 13|10|L|Quahog history|Peter's birthplace is on paper|Peter's birth certificate says that he was born in Newport County, Rhode Island, which conflicts with stories that place his birth in Mexico.
 13|10|L|Behind the scenes|Written by Tom Devanney|Greg Colton directed from a script by Tom Devanney, under production code CACX07.
-13|10|L|Behind the scenes|2.81 million on premiere night|On February 8, 2015, the Fox premiere drew roughly 2.81 million viewers.
 13|10|L|Behind the scenes|Emily Osment plays Kira|Emily Osment is credited as Kira here, one of several different parts the actress had during season 13.
 13|11|R|Music|Hot Blooded|The Foreigner song plays as Chris poses as a fireman for a photo shoot.
 13|11|R|Music|Raindrops Keep Fallin' on My Head|The B.J. Thomas song plays over the montage in the park.
@@ -5898,7 +5702,7 @@ const NOTES_RAW = String.raw`
 13|11|L|Hidden details|Peter's missing line|The animators left out a small anatomical detail on Peter's bare backside in the shot where he changes masks.
 13|11|L|Hidden details|The title only covers act one|Peter's detective agency is finished after the first act, and Chris's story takes over. "Long John Peter" moved on from its title in a similar way.
 13|11|L|Behind the scenes|Written by Lew Morton|The script is by Lew Morton, with Jerry Langford directing. It carries production code CACX08.
-13|11|L|Behind the scenes|2.51 million on premiere night|About 2.51 million people watched the first U.S. broadcast on February 15, 2015. That was the smallest audience of season 13.
+13|11|L|Behind the scenes|The smallest audience of season 13|About 2.51 million people watched on February 15, 2015, fewer than for any other episode that season.
 13|11|L|Behind the scenes|Worst of the Week, again|The Parents Television Council, a longtime critic of the show, named this its "Worst of the Week." It was the second episode in a row to get that label.
 13|11|L|Behind the scenes|Janney returns in a new part|Allison Janney was Quagmire's mother in the previous episode. A week later the actress was back as a dominatrix who comes home with Chris.
 13|11|L|Behind the scenes|The villain who faces Jet Li|Nat Faxon voices the villain in the gag about writing dialogue for Jet Li.
@@ -5919,9 +5723,7 @@ const NOTES_RAW = String.raw`
 13|12|L|Banned, cut, and changed|The longer Obama gag|A bonus scene has President Obama praising his health care law and naming "Rayleen Griffin," Stewie's alias, as someone it helps. Stewie sits next to Michelle Obama and complains about the accommodations.
 13|12|L|Behind the scenes|Last stop on Adult Swim|This was the last episode Adult Swim premiered to its audience during the show's first run on that channel.
 13|12|L|Behind the scenes|Written by Gary Janetti|Gary Janetti wrote the script and Steve Robertson directed it. The production code is CACX09.
-13|12|L|Behind the scenes|3.98 million on premiere night|On March 8, 2015, the Fox premiere drew roughly 3.98 million viewers.
 13|12|L|Behind the scenes|Harvey Fierstein gives Buster Keaton a voice|The joke about silent star Buster Keaton finally talking uses the famously gravelly voice of Harvey Fierstein.
-13|12|L|Behind the scenes|One out of ten|Tommy North of Bubbleblabber gave the episode 1 out of 10, the lowest score the critic had ever given on that site. The human and dog babies were the main complaint.
 13|13|R|Movies|Dr. T & the Women|The title puts Cleveland's initial into the name of this 2000 film about a doctor and his patients.
 13|13|R|Brands & games|Beanie Babies|Meg tries to pay for the prom by selling her collection of these stuffed animals.
 13|13|R|Brands & games|Transportation Security Administration|Meg takes a job with this airport security agency and is taught to be rude to travelers.
@@ -5932,7 +5734,6 @@ const NOTES_RAW = String.raw`
 13|13|L|Contradictions and retcons|Mayor West may be acting crazy|During therapy, Cleveland concludes that Mayor West's odd behavior is a cover for a sociopath. West agrees, mentions having killed several people, and leaves with ducks on his feet.
 13|13|L|Quahog history|Cleveland hides in his old deli|The guys find Cleveland in the abandoned delicatessen he used to run, which he calls one of his failures.
 13|13|L|Behind the scenes|Written by Travis Bowe|Mike Kim directed from a script by Travis Bowe, under production code CACX10.
-13|13|L|Behind the scenes|3.45 million on premiere night|About 3.45 million people watched the first U.S. broadcast on March 15, 2015.
 13|14|R|Places|Niagara Falls|Joe leads his friends on a wild road trip that ends here, where they learn how unhappy he is.
 13|14|R|Music|Barbie Girl|The guys invent a friendship song together, and Peter wipes it from their memory by singing this Aqua hit.
 13|14|R|Movies|Back to the Future|Lea Thompson is credited as a guest voice in the role of Lorraine McFly, her character from this film.
@@ -5940,7 +5741,6 @@ const NOTES_RAW = String.raw`
 13|14|L|Small facts|Why Joe walks out on everything|Seeing Peter honored while his own years on the force go unnoticed, Joe quits his job and leaves Bonnie. Saving his friends from the river restores his sense of worth.
 13|14|L|Small facts|Joe gets his job back easily|Joe has no trouble rejoining the police. He explains that nobody else applied for low-paid work with a good chance of getting shot.
 13|14|L|Behind the scenes|Written by Artie Johann and Shawn Ries|The script is by Artie Johann and Shawn Ries, with Julius Wu directing. It carries production code CACX11.
-13|14|L|Behind the scenes|3.11 million on premiere night|On April 12, 2015, the Fox premiere drew roughly 3.11 million viewers.
 13|14|L|Behind the scenes|Lea Thompson was not in the studio|The Lea Thompson credit in this episode is for old film footage and not for a new recording.
 13|15|R|Movies|Carlito's Way|A picture of a curly-haired Sean Penn is taken from this crime film.
 13|15|R|TV|Game of Thrones|Neil Goldman likens Chris and himself to Daenerys Targaryen and her loyal follower Jorah Mormont.
@@ -5949,7 +5749,6 @@ const NOTES_RAW = String.raw`
 13|15|L|Callbacks across seasons|Brian gives in on hwhip|Stewie again puts an extra "h" sound in "whip." This time Brian lets it go.
 13|15|L|Small facts|Meg's nickname is Gutter Ball|Meg stamps on a pigeon to protect her lunch and licks the bowls left behind after home economics. Her nickname at school is "gutter ball."
 13|15|L|Behind the scenes|Written by Anthony Blasucci|Anthony Blasucci wrote the script and Joseph Lee directed it. The production code is CACX12.
-13|15|L|Behind the scenes|3.30 million on premiere night|About 3.30 million people watched the first U.S. broadcast on April 19, 2015.
 13|15|L|Behind the scenes|A Karate Kid name in the credits|Chris Hardwick guest stars as Johnny Lawrence, which is also the name of the rival in "The Karate Kid."
 13|16|R|TV|The Dean Martin Celebrity Roast|The infomercial copies the set of this show closely, though the lineup of roasters for Sammy Davis Jr. is not the one from 1975.
 13|16|R|People|Sammy Davis Jr.|The infomercial that inspires Peter shows a roast of the entertainer, whose real one took place on April 24, 1975.
@@ -5961,7 +5760,6 @@ const NOTES_RAW = String.raw`
 13|16|L|Behind the scenes|A joke about the writers' room|After Peter says guys are better than women, a card compares the number of men writing for the show with its one woman at the time, Cherry Chevapravatdumrong.
 13|16|L|Callbacks across seasons|Marlon Johnson's catchphrase|Cleveland and Jerome quote the catchphrase of Marlon Johnson from "Secondhand Spoke."
 13|16|L|Behind the scenes|Written by Andrew Goldberg|Joe Vaux directed from a script by Andrew Goldberg, under production code CACX13.
-13|16|L|Behind the scenes|3.17 million on premiere night|On April 26, 2015, the Fox premiere drew roughly 3.17 million viewers.
 13|16|L|Behind the scenes|One guest, two women|Cristin Milioti of "How I Met Your Mother" voices both Karen and Andrea.
 13|16|L|Behind the scenes|The voice of the volcano|T.J. Miller voices the volcano in the gag about an eruption that comes too soon.
 13|17|R|Sports|Notre Dame Fighting Irish|The title borrows the nickname used by the teams of this university in Indiana.
@@ -5974,9 +5772,6 @@ const NOTES_RAW = String.raw`
 13|17|L|Behind the scenes|Better than the sequel|Steve Callaghan joked to Entertainment Weekly that Neeson's work in this episode was on the level of Taken, though perhaps not of Taken 2.
 13|17|L|Callbacks across seasons|Neeson was mocked before he guested|John Viener impersonated Liam Neeson in "Prick Up Your Ears" to tease his American accent. The real Neeson then had a small part in "Brian's a Bad Father."
 13|17|L|Behind the scenes|Written by Jaydi Samuels|The script is by Jaydi Samuels, with Brian Iles directing. It carries production code CACX15.
-13|17|L|Behind the scenes|3.68 million on premiere night|About 3.68 million people watched the first U.S. broadcast on May 3, 2015.
-13|17|L|Behind the scenes|Top of Fox, bottom of the slot|The episode was Fox's most-watched show of the night while also having the smallest audience in its time slot.
-13|17|L|Behind the scenes|IGN credits the guest star|Jesse Schedeen of IGN found the episode ordinary and overloaded with cutaways, but thought Liam Neeson lifted it by happily mocking his own fame.
 13|17|L|Small facts|Peter becomes Neeson's servant|Liam Neeson hears about Peter's drunken boasts and agrees not to beat him up, provided Peter works as his personal servant.
 13|17|L|Small facts|Stewie's rival for Lois|In the second story, Stewie is jealous of the attention Lois pays to another little boy.
 13|18|R|Music|The Tide Is High|The Blondie song plays while the couples swap partners in a montage.
@@ -5987,9 +5782,6 @@ const NOTES_RAW = String.raw`
 13|18|L|Behind the scenes|The plane crash is real footage|The crash clip Peter uses is archive film from Getty Images, showing an experimental aircraft and dated January 1, 1915.
 13|18|L|Small facts|What Bonnie puts in the food|Joe says that Bonnie slips ground glass into his meals, one more sign of how she feels about the marriage.
 13|18|L|Behind the scenes|Mae Whitman as Kimi|Mae Whitman guest stars as Kimi, who is dating Quagmire. Kevin Biggins wrote the episode, and John Holmquist directed it.
-13|18|L|Behind the scenes|2.85 million on premiere night|On May 17, 2015, the Fox premiere drew roughly 2.85 million viewers.
-13|18|L|Behind the scenes|A finale that won the night|The season finale ranked 31st among all shows that week, and it beat The Simpsons and Bob's Burgers to be Fox's most-watched program of the evening.
-13|18|L|Behind the scenes|IGN's harsh send-off|Jesse Schedeen of IGN gave the finale 4.7 out of 10, saying it summed up a season weighed down by unlikable characters, shock humor, and recycled conflicts.
 13|18|L|Small facts|The vacation is really counseling|Lois books a trip to the Bahamas for herself and Peter. Only on arrival does Peter learn that it is a marriage counseling program.
 13|18|L|Small facts|Carter babysits|Carter looks after the Griffin children and is frustrated that they only want their electronics and not old-fashioned games.
 13|18|L|Behind the scenes|The team behind the finale|Richard Appel, Steve Callaghan, Danny Smith, and Seth MacFarlane were the executive producers, with Dominic Bianchi and James Purdum as supervising directors.
@@ -6004,11 +5796,8 @@ const NOTES_RAW = String.raw`
 14|1|L|Behind the scenes|The other 250th episode|This was the 250th episode to be broadcast. "Fighting Irish" holds the same number when episodes are counted by production order.
 14|1|L|Behind the scenes|An Emmy for Seth MacFarlane|Seth MacFarlane won the 2016 Emmy for character voice work with his performance here.
 14|1|L|Behind the scenes|Written by Hayes Davenport|Jerry Langford directed from a script by Hayes Davenport, under production code CACX17. The CACX prefix belongs to the production run that mostly aired in season 13.
-14|1|L|Behind the scenes|2.87 million on premiere night|About 2.87 million people watched the first U.S. broadcast on September 27, 2015.
 14|1|R|Movies|Killing Them Softly|The episode's title swaps one letter in the name of this 2012 crime film.
 14|1|R|TV|Iron Chef|IGN's review singled out the episode's send-up of this cooking competition as one of its stronger spoofs.
-14|1|L|Behind the scenes|Fourth on Fox that night|The premiere ranked fourth among Fox's shows that evening, behind Brooklyn Nine-Nine, The Last Man on Earth, and The Simpsons, and ahead of Bob's Burgers.
-14|1|L|Behind the scenes|IGN's verdict on the premiere|Jesse Schedeen of IGN scored the episode 7.9 out of 10 and called it a promising start after a couple of creatively rough years.
 14|1|R|People|Ani DiFranco|Quagmire reaches for this folk singer's name to describe how bad a Korean taco tastes.
 14|1|L|Behind the scenes|The voice of Javier Bardem|Comedian Jon Daly plays Javier Bardem in the haircut cutaway.
 14|2|R|Movies|Big|Tom Cruise makes a wish on Zoltar, the fortune-telling machine from this Tom Hanks comedy.
@@ -6018,13 +5807,11 @@ const NOTES_RAW = String.raw`
 14|2|L|Callbacks across seasons|Mickey McFinnigan gets a mention|Mickey McFinnigan, the Irishman revealed as Peter's real father, comes up in conversation.
 14|2|L|Quahog history|Joe's school and favorite pie|Joe went to William Windsor Elementary School, and his favorite kind of pie is rhubarb.
 14|2|L|Behind the scenes|Written by Danny Smith|The script is by Danny Smith, with Steve Robertson directing. It carries production code CACX18. The CACX prefix belongs to the production run that mostly aired in season 13.
-14|2|L|Behind the scenes|3.56 million on premiere night|On October 4, 2015, the Fox premiere drew roughly 3.56 million viewers.
 14|2|L|Small facts|Peter stands in for Joe|The guys track down Joe's estranged father, Bud, for Father's Day. Bud turns out to despise disabled people, so Peter offers to pose as Joe.
 14|2|L|Small facts|Stewie's adult height|Stewie is crushed to learn that he will only grow to five foot one, which is why he bonds with a miniature Tom Cruise.
 14|2|L|Small facts|Tom Cruise will not go away|After one afternoon together, Stewie comes home early complaining that the tiny Tom Cruise now follows him everywhere.
 14|2|L|Small facts|A ride-along for Bud|While posing as Joe, Peter takes Joe's father along on police duty, and Bud enjoys watching him abuse the badge.
 14|2|L|Behind the scenes|Cary Elwes as Charles Dickens|Cary Elwes voices Charles Dickens in this episode. The actor came back later in the season as a singer and as an inventor's helper.
-14|2|L|Behind the scenes|A middling start to the fall|Tommy North of Bubbleblabber gave the episode 7 out of 10 but worried that the season was off to a weak start.
 14|3|R|Movies|The Silence of the Lambs|Meg finds herself in an extended gag based on the captive scenes from this thriller.
 14|3|R|TV|Bob's Burgers|Carl's comedy club act includes an impression of Bob Belcher, and the same actor voices both men.
 14|3|R|TV|Archer|Carl also does the lead character of this spy cartoon, a third role belonging to H. Jon Benjamin.
@@ -6038,7 +5825,6 @@ const NOTES_RAW = String.raw`
 14|3|L|Small facts|Brian steals Stewie's tweets|Brian's political material flops at the comedy club, so he reads out Stewie's Twitter posts and gets big laughs. The theft is why Stewie builds a robot friend.
 14|3|L|Small facts|The robot outgrows its maker|Lyle becomes so clever that he builds companions named Ted R. and Ted B. and informs Stewie that he is not smart enough for them. Brian stops all three with a hose.
 14|3|L|Behind the scenes|Written by Chris Regan|Chris Regan wrote the script and Mike Kim directed it. The production code is DACX02.
-14|3|L|Behind the scenes|2.79 million on premiere night|About 2.79 million people watched the first U.S. broadcast on October 11, 2015.
 14|3|L|Small facts|A fight leads to the robot|Stewie builds his robot companion after falling out with Brian.
 14|3|L|Small facts|The mattress errand|In the second story, Lois makes Peter go out and buy a new mattress.
 14|4|R|Books & stage|Peter and Wendy|Captain Hook and other pirates were written into the script before being dropped.
@@ -6047,7 +5833,6 @@ const NOTES_RAW = String.raw`
 14|4|L|Behind the scenes|The late arrival of a B story|The first draft had no second plot. When the writers added the one about glasses, they first meant for Stewie to wear them.
 14|4|L|Behind the scenes|Albert's fate was rewritten|Albert was originally a murder victim and nothing more. Rewrites gave him a shady history and left what happens to him unclear.
 14|4|L|Behind the scenes|Written by Chris Sheridan|Greg Colton directed from a script by Chris Sheridan, under production code CACX16. The CACX prefix belongs to the production run that mostly aired in season 13.
-14|4|L|Behind the scenes|3.85 million on premiere night|On October 25, 2015, the Fox premiere drew roughly 3.85 million viewers.
 14|4|L|Small facts|Research at an abandoned asylum|A bad horror sequel convinces the guys they can do better. They break into an empty asylum for ideas, kill a man by accident, and try to pin it on someone else.
 14|4|L|Small facts|Stewie against the glasses|Brian starts wearing glasses and acts more pretentious than ever. Stewie finally knocks them off his face with a baseball bat.
 14|4|L|Small facts|The Jan Itter pun|Lois reads in the paper that her college roommate, Jan Itter, has died. Peter stops to ask whether the show is really going through with that joke.
@@ -6067,7 +5852,6 @@ const NOTES_RAW = String.raw`
 14|5|L|Contradictions and retcons|Mumford & Sons are not family|The gag treats Mumford & Sons as a father and his boys. Marcus Mumford's bandmates are really his own age, and none are related to him.
 14|5|L|Hidden details|Brian has not read Portnoy|Brian the novelist gets Portnoy's Complaint badly wrong. The Philip Roth book follows a young Jewish man and his sexual hang-ups.
 14|5|L|Behind the scenes|Written by Patrick Meighan|The script is by Patrick Meighan, with Joe Vaux directing. It carries production code DACX03.
-14|5|L|Behind the scenes|2.58 million on premiere night|About 2.58 million people watched the first U.S. broadcast on November 8, 2015.
 14|5|L|Small facts|A tape among the old magazines|Peter goes back to his late mother's house for his adult magazine collection and finds a videotape of his younger self. Watching it convinces him that he is a failure.
 14|5|L|Small facts|Brian as a role model|Afraid Chris will turn out the way he did, Peter makes Chris spend time with Brian.
 14|6|R|Music|Celebration|The Kool & the Gang party song plays, with heavy irony, over Meg's memories of being mistreated.
@@ -6083,7 +5867,6 @@ const NOTES_RAW = String.raw`
 14|6|L|Banned, cut, and changed|A Thanksgiving cleanse was cut|Brian and Stewie were meant to have a side story about a Thanksgiving "cleanse." It was removed for length and saved for another episode.
 14|6|L|Behind the scenes|Jack Skellington nearly went stop-motion|The crew thought about making the Jack Skellington gag in real stop-motion, like The Nightmare Before Christmas, but it would have cost too much.
 14|6|L|Behind the scenes|Written by Tom Devanney|Tom Devanney wrote the script and John Holmquist directed it. The production code is DACX04.
-14|6|L|Behind the scenes|2.91 million on premiere night|On November 15, 2015, the Fox premiere drew roughly 2.91 million viewers.
 14|6|L|Small facts|Karen the wrestler|Peter's estranged sister Karen, a professional wrestler, comes for Thanksgiving. Meg sees that Karen bullies Peter in the same way Peter bullies her.
 14|6|L|Small facts|Peter enters the women's ring|Peter decides to become a female wrestler so that he can beat his sister in a match.
 14|6|L|Behind the scenes|A second guest beside McKinnon|Belita Moreno, known from "George Lopez," is credited as Rosario Vargas.
@@ -6092,7 +5875,6 @@ const NOTES_RAW = String.raw`
 14|7|L|Small facts|Both Quagmire parents in one episode|Quagmire's parents, Ida and Crystal, appear in the same episode here and nowhere else.
 14|7|L|Hidden details|Peter and Lois get along|Episodes such as "Dr. C and the Women" show the marriage under strain. This one breaks the pattern, with Peter and Lois plainly in love and free of sniping.
 14|7|L|Behind the scenes|Written by Aaron Lee|Steve Robertson directed from a script by Aaron Lee, under production code DACX06.
-14|7|L|Behind the scenes|3.37 million on premiere night|About 3.37 million people watched the first U.S. broadcast on November 22, 2015.
 14|7|L|Small facts|The call Peter was not meant to hear|Quagmire tells Ida that he is in love with Lois while his phone is accidentally dialing Peter. Lois has to try to patch things up between the two men.
 14|8|R|Music|Walk Like a Man|Peter's phone rings with this song by Frankie Valli and the Four Seasons.
 14|8|R|Movies|Backdraft|Joe names this firefighter drama as his favorite film.
@@ -6104,7 +5886,6 @@ const NOTES_RAW = String.raw`
 14|8|L|Small facts|Brian's tracker saves him|Brian poses as an ordinary pet to carry on an affair, and the husband chains him up in the yard. Stewie finds him through a tracking device in his neck.
 14|8|L|Behind the scenes|Joe Buck calls the trapped game|Real sportscaster Joe Buck is credited as a sports announcer in this episode, and Alexandra Breckenridge voices Brian's girlfriend, Tori.
 14|8|L|Behind the scenes|Written by Ted Jessup|The script is by Ted Jessup, with Julius Wu directing. It carries production code DACX07.
-14|8|L|Behind the scenes|3.63 million on premiere night|On December 6, 2015, the Fox premiere drew roughly 3.63 million viewers.
 14|8|L|Small facts|Running with the bulls|The guys decide to try a bull run, and Joe is hurt so badly that he is left quadriplegic.
 14|8|L|Small facts|Brian plays the family dog|Brian sleeps with Tori, whose husband Vic is a Navy SEAL. To stay out of trouble, Brian acts like an ordinary pet the couple has just adopted.
 14|8|R|People|Osama bin Laden|Vic, the Navy SEAL whose wife Brian sleeps with, is bitter that he never got credit for killing this terrorist leader.
@@ -6117,8 +5898,6 @@ const NOTES_RAW = String.raw`
 14|9|L|Small facts|Peter forgets Donna's name|Peter cannot remember what Donna is called and guesses "Latisha."
 14|9|L|Hidden details|What Carter means by my people|The writers wanted Carter's phrase "my people" to come across as racist. Peter assumes he means the family and gets tangled up trying to respond.
 14|9|L|Behind the scenes|Written by Mike Desilets|Mike Desilets wrote the script and Brian Iles directed it. The production code is DACX05.
-14|9|L|Behind the scenes|3.74 million on premiere night|About 3.74 million people watched the first U.S. broadcast on December 13, 2015.
-14|9|L|Behind the scenes|Third on Fox, two stars from TV Fanatic|On its delayed air date the episode was Fox's third most-watched show of the night. Lisa Basic of TV Fanatic rated it two stars out of five.
 14|9|L|Behind the scenes|What aired in its place|When this episode was pulled the first time, Fox ran "Peter's Sister." The second time, "Brokeback Swanson" filled the gap.
 14|10|R|Places|Lake Havasu|The episode ends with Mayor West boasting about a trip here with Mort and Tom Tucker, all of them badly sunburned.
 14|10|R|Places|Busan|Quagmire was posted to this South Korean port as a sailor when he became a television heartthrob.
@@ -6129,7 +5908,6 @@ const NOTES_RAW = String.raw`
 14|10|L|Small facts|Why Quagmire leaves Sujin|Quagmire plans to stay in Korea until Sujin's grandparents, aunts, uncles, and cousins move in as well. He catches up with the guys at the airport.
 14|10|L|Deaths and returns|Donna's mother is gone|Dee Dee Tubbs, a recurring character from "The Cleveland Show," is revealed in this episode to have died.
 14|10|L|Behind the scenes|Written by Cherry Chevapravatdumrong|Joseph Lee directed from a script by Cherry Chevapravatdumrong, under production code DACX01. It is number 1 in its production run but aired tenth in the season.
-14|10|L|Behind the scenes|3.26 million on premiere night|On January 3, 2016, the Fox premiere drew roughly 3.26 million viewers.
 14|10|L|Small facts|The hunt for the last tape|The guys learn that Quagmire once acted in a South Korean soap opera. They cannot find the final episode at home, so they fly to South Korea for it.
 14|10|L|Small facts|Can Cleveland say giggity?|When Quagmire fails to use his catchphrase in Korea, Cleveland silently debates whether anyone else is allowed to, then tries it out loud.
 14|10|L|Behind the scenes|Soap stars played by TV regulars|Sung Kang of the "Fast & Furious" films and C.S. Lee of "Dexter" voice actors in Quagmire's Korean soap opera.
@@ -6144,7 +5922,7 @@ const NOTES_RAW = String.raw`
 14|11|L|Small facts|Stewie sabotages his own career|After Brian warns him about how fame has gone for other child actors, Stewie wrecks an orange juice shoot on purpose, and the director fires him.
 14|11|L|Small facts|Two metal detectors and Mayor West|Peter digs up a metal detector with his metal detector. Switching both on sends him to a white void, where Mayor West is waiting.
 14|11|L|Behind the scenes|Written by Artie Johann|The script is by Artie Johann, with Greg Colton directing. It carries production code DACX08.
-14|11|L|Behind the scenes|3.92 million on premiere night|About 3.92 million people watched the first U.S. broadcast on January 10, 2016. That was the biggest audience of season 14.
+14|11|L|Behind the scenes|The biggest audience of season 14|About 3.92 million people watched on January 10, 2016, more than for any other episode that season.
 14|11|L|Small facts|Stage parents|The Griffins put Stewie in a peanut butter commercial because money is short. Peter and Lois then get hooked on making him a child star, and Brian questions their motives.
 14|12|R|Brands & games|Kelsey Grammer falling off a stage|Peter is fond of this clip, which shows the actor's tumble at a private event before a Disney hotel in Anaheim opened.
 14|12|R|Music|All Star|The Smash Mouth song plays when Brian collects Patty from school.
@@ -6153,7 +5931,6 @@ const NOTES_RAW = String.raw`
 14|12|R|People|Anthony Anderson|Carter insists on speaking to the actor, who was starring in the sitcom Black-ish at the time.
 14|12|L|Small facts|No Chris this week|Chris is nowhere to be seen in this episode.
 14|12|L|Behind the scenes|Written by Ray James|Ray James wrote the script and Jerry Langford directed it. The production code is DACX09.
-14|12|L|Behind the scenes|3.40 million on premiere night|On January 17, 2016, the Fox premiere drew roughly 3.40 million viewers.
 14|12|L|Small facts|An email scam sends them to Africa|Peter and Carter both lose money to an email swindle and fly to Africa to get it back.
 14|12|L|Small facts|Brian chases Patty|Brian starts pursuing Meg's friend Patty once he notices that she has an unexpectedly attractive figure.
 14|12|R|History & news|Kwanzaa|Carter threatens to cancel this holiday unless the villagers obey. Peter asks what it is, and Carter takes that as proof it is not real.
@@ -6164,7 +5941,7 @@ const NOTES_RAW = String.raw`
 14|13|L|Contradictions and retcons|Brian has played tennis before|Brian says he has never tried tennis, although he is on the court in "Brian: Portrait of a Dog."
 14|13|L|Banned, cut, and changed|Which way the trophy points|The trophy in Stewie's x-ray sits at a different angle in the uncensored cut. The book Inside Family Guy says the crew argued with the censors at length over which position could suggest that it had been swallowed.
 14|13|L|Behind the scenes|Written by Anthony Blasucci|Mike Kim directed from a script by Anthony Blasucci, under production code DACX12.
-14|13|L|Behind the scenes|2.57 million on premiere night|About 2.57 million people watched the first U.S. broadcast on February 14, 2016. That was the smallest audience of season 14.
+14|13|L|Behind the scenes|The smallest audience of season 14|About 2.57 million people watched on February 14, 2016, fewer than for any other episode that season.
 14|13|L|Small facts|A hand-me-down phone|Peter clogs his phone with apps, buys a new one, and gives Chris the old one. Chris sends a girl an explicit photo and ends up a registered sex offender.
 14|13|L|Small facts|Thrown out of the tennis club|Brian and Stewie join a tennis club and enter its tournament. They are expelled after Stewie threatens an official.
 14|13|R|Music|Around the World|The guys argue over the name of a song until Cleveland identifies it with his phone as this Daft Punk track.
@@ -6188,7 +5965,6 @@ const NOTES_RAW = String.raw`
 14|14|L|Contradictions and retcons|Peter gets younger|Mayor West says Peter is 42. He had been 43 back in "The Tan Aquatic with Steve Zissou" and has celebrated another birthday since, in "Baby, You Knock Me Out."
 14|14|L|Contradictions and retcons|Quagmire could have bought the beer|Quagmire is 61, the same age given in "FOX-y Lady." That makes him old enough to buy alcohol legally under the town's new limit.
 14|14|L|Behind the scenes|Written by Shawn Ries|The script is by Shawn Ries, with Joseph Lee directing. It carries production code DACX13.
-14|14|L|Behind the scenes|2.72 million on premiere night|On February 21, 2016, the Fox premiere drew roughly 2.72 million viewers.
 14|14|L|Small facts|The drinking age goes to 50|Mayor West raises the legal drinking age to 50 after one more of Peter's drunken incidents. Counted in dog years, Brian is the only friend old enough to buy beer.
 14|14|L|Small facts|Community service for two|Peter has Brian buy his beer for him. Both are caught breaking the new law and sentenced to community service.
 14|14|L|Small facts|Do not whistle without a car|Peter whistles for Brian, who arrives wagging his tail and expecting a car ride. Told it is only a question, Brian says never to do that again.
@@ -6208,7 +5984,6 @@ const NOTES_RAW = String.raw`
 14|15|L|Hidden details|A chain of swapped costumes|The people lined up outside the house are dressed as each other in a chain: Seamus as Mayor West, Tom as Seamus, Herbert as Tom, the Giant Chicken as Herbert, and so on through Mort as Jerome.
 14|15|L|Callbacks across seasons|Brian's scream is recycled|Brian lets out the same scream that he gave in "Quagmire's Dad."
 14|15|L|Behind the scenes|Written by Steve Callaghan|Steve Callaghan wrote the script and Joe Vaux directed it. The production code is DACX11.
-14|15|L|Behind the scenes|2.74 million on premiere night|About 2.74 million people watched the first U.S. broadcast on March 6, 2016.
 14|15|L|Small facts|A nightmare about the theme song|One of Stewie's bad dreams is about flubbing his line in the show's own opening number.
 14|15|L|Small facts|The attic becomes a man cave|Stewie's nightmares keep him out of his own bed, and Peter responds by turning the attic into a hideout for himself.
 14|15|L|Small facts|Brian goes into the dream|Stewie builds a device that lets Brian enter his dreams and help him face what frightens him.
@@ -6223,7 +5998,6 @@ const NOTES_RAW = String.raw`
 14|16|L|Quahog history|Bonnie turns 46|The party in this episode celebrates Bonnie's 46th birthday.
 14|16|L|Callbacks across seasons|Brian has explained his panting before|Back in "Mind Over Murder," Brian had to assure a woman in the stands that his panting was not perverted.
 14|16|L|Behind the scenes|Written by Lew Morton|Brian Iles directed from a script by Lew Morton, under production code DACX14.
-14|16|L|Behind the scenes|2.98 million on premiere night|On March 13, 2016, the Fox premiere drew roughly 2.98 million viewers.
 14|16|L|Small facts|The kiss that breaks up the Swansons|Brian kisses Bonnie at her birthday party, and she leaves Joe for a short time as a result.
 14|16|L|Small facts|Meg robs the retirement home|Meg volunteers at a home for the elderly, is treated badly by the residents, and begins stealing from them.
 14|16|L|Small facts|Assigned, not chosen|Meg lands at the retirement home because Principal Shepherd announces a community service requirement and tells students they cannot pick their jobs.
@@ -6234,7 +6008,6 @@ const NOTES_RAW = String.raw`
 14|17|L|Places and things|Peter's bachelor address|Before he got married, Peter lived at 1111 S. Grove Ave. in Quahog. The zip code is given as 02555.
 14|17|L|Banned, cut, and changed|What happened to the servants|On television, Stewie says the mansion's unseen staff are dancing out back. The DVD line instead makes a harsh joke about Arnold Schwarzenegger.
 14|17|L|Behind the scenes|Written by Kevin Biggins|The script is by Kevin Biggins, with John Holmquist directing. It carries production code DACX15.
-14|17|L|Behind the scenes|2.93 million on premiere night|About 2.93 million people watched the first U.S. broadcast on April 17, 2016.
 14|17|L|Small facts|Lois joins the post office|Lois takes a job as a postal worker to cover the cost of Stewie's school. On the job she finds a letter Peter once wrote to an old girlfriend.
 14|17|L|Small facts|Stewie's new friend Chadley|At school, Stewie befriends a classmate named Chadley and ropes Brian into helping him make a good impression.
 14|17|L|Small facts|Cleveland arranges the interview|Cleveland, who works for the postal service, offers to get Lois an interview there.
@@ -6248,7 +6021,6 @@ const NOTES_RAW = String.raw`
 14|18|L|Hidden details|Two endings about honesty|Brian's story ends much like Stewie's in "Take a Letter," one week earlier. Shelby tells him that the facts do not bother her as much as his lying about them.
 14|18|L|Contradictions and retcons|The wrong city for a train crash|The list of accidents puts the collision of January 4, 1987, in Boston. It really took place in Chase, Maryland.
 14|18|L|Behind the scenes|Written by Travis Bowe|Travis Bowe wrote the script and Steve Robertson directed it. The production code is DACX16.
-14|18|L|Behind the scenes|2.76 million on premiere night|On May 8, 2016, the Fox premiere drew roughly 2.76 million viewers.
 14|18|L|Small facts|A night in the mall|Peter's family leaves him behind at the mall, and he wanders it lost until morning.
 14|18|L|Small facts|Brian the fake millionaire|Brian tries to win a woman over by passing himself off as a millionaire.
 14|18|L|Behind the scenes|Dallas Portland's voice|Ken Marino of "Party Down" voices Dallas Portland, the good-looking newsman who takes over for Tom Tucker.
@@ -6265,13 +6037,11 @@ const NOTES_RAW = String.raw`
 14|19|L|Hidden details|Peter's social media is real|The Twitter handle on Peter's feed belongs to an actual account, though it had been quiet since 2012. His Instagram page was still active.
 14|19|L|Contradictions and retcons|The disappearing book|Brian's book is on the arm of the couch before a commercial break and is gone when the scene picks up again.
 14|19|L|Behind the scenes|Written by Damien Fahey|Julius Wu directed from a script by Damien Fahey, under production code DACX17.
-14|19|L|Behind the scenes|2.65 million on premiere night|About 2.65 million people watched the first U.S. broadcast on May 15, 2016.
 14|19|L|Small facts|A homecoming prank|Chris is voted homecoming king, and Meg finds out that the popular kids chose him as a joke.
 14|19|L|Small facts|Losing Cleveland to Jerome|Cleveland starts spending his time with Jerome. Peter and the others are jealous and scheme to win him back.
 14|19|R|People|George W. Bush|Stewie says Chris was elected out of pity, and Brian compares it to the election of this president. Stewie is too tired to argue.
 14|19|L|Behind the scenes|Half of One Direction shows up|Liam Payne and Louis Tomlinson voice themselves in the camping gag. Simon Cowell, who put the band together, is a guest too.
 14|19|L|Behind the scenes|MacFarlane says sorry|Seth MacFarlane apologized on Twitter for the takedown of the original Double Dribble video. Fox blamed an automatic system that hunts for stolen clips.
-14|19|L|Behind the scenes|Second on Fox that night|Only The Simpsons drew more viewers on Fox the evening this first aired.
 14|19|L|Behind the scenes|Jeff Garlin stayed on the cutting room floor|Jeff Garlin is heard as himself in deleted scenes, without a credit.
 14|20|R|People|Tom Brady|Peter's "happy place" is a photo of the quarterback.
 14|20|R|Books & stage|GQ|The Tom Brady picture that calms Peter down comes from this magazine.
@@ -6282,7 +6052,6 @@ const NOTES_RAW = String.raw`
 14|20|L|Contradictions and retcons|Peter has played bingo before|Peter says bingo is new to him, yet he had a game in "Grumpy Old Man."
 14|20|L|Behind the scenes|The eighth Road episode|This is number eight in the "Road to" series. Greg Colton had directed four of the others, and Danny Smith had already written "Road to the North Pole."
 14|20|L|Hidden details|Ganesha does a rimshot|Stewie makes a weak pun on New Delhi and "deli." The Hindu god Ganesha answers with a drum sting.
-14|20|L|Behind the scenes|2.59 million on premiere night|On May 22, 2016, the Fox premiere drew roughly 2.59 million viewers.
 14|20|L|Small facts|In love with tech support|Brian falls for a woman he knows only as a voice on a tech support line, and he and Stewie go to India to find her.
 14|20|L|Small facts|Peter, king of bingo night|Joe brings Peter along to bingo, where Peter ends up the center of attention.
 14|20|L|Small facts|A three-way children's game|On arriving in India, Stewie points out local children playing a version of cowboys and Indians that includes both meanings of the word.
@@ -6291,7 +6060,6 @@ const NOTES_RAW = String.raw`
 14|20|L|Behind the scenes|Padma's voice, and a tapeworm's|Sheetal Sheth voices Padma, the woman Brian travels to meet. The same actress also plays a tapeworm.
 14|20|L|Behind the scenes|The voice of Jeb Bush|Comedian Dan Nainan plays Jeb Bush in the cutaway.
 14|20|L|Behind the scenes|Fox's top show of the night|The season finale was the highest-rated program on Fox the evening it aired.
-14|20|L|Behind the scenes|Critics did not agree|IGN's Jesse Schedeen scored the finale 4.4 out of 10 and disliked the bingo story. Lisa Babick of TV Fanatic found the whole thing very funny.
 15|1|R|Music|The Wiggles|The Turtlenecks look a lot like this Australian children's group, down to having four members in matching tops.
 15|1|R|Music|Tubthumping|The Chumbawamba anthem plays as Chris races to the airport.
 15|1|L|Behind the scenes|In memory of Doug Lackey|The episode carries a dedication to Doug Lackey, who worked on the show as a music editor.
@@ -6303,14 +6071,10 @@ const NOTES_RAW = String.raw`
 15|1|L|Contradictions and retcons|Chris has no job|Chris usually works at the Quahog Mini-Mart, but this episode treats him as unemployed.
 15|1|L|Behind the scenes|Another voice acting Emmy|Seth MacFarlane received the Emmy for character voice work with this episode.
 15|1|L|Behind the scenes|Written by Chris Regan|Joseph Lee directed from a script by Chris Regan, under production code EACX01.
-15|1|L|Behind the scenes|2.80 million on premiere night|About 2.80 million people watched the first U.S. broadcast on September 25, 2016.
-15|1|L|Behind the scenes|Last in its slot, second on Fox|The season 15 premiere had the smallest audience in its time slot across the networks, yet only The Simpsons did better on Fox that night.
-15|1|L|Behind the scenes|IGN liked the premiere|IGN's Jesse Schedeen gave the episode 8.1 out of 10 and said the season had started on solid footing.
 15|1|R|Movies|Willy Wonka & the Chocolate Factory|Lois walks in on Brian and Stewie watching a supposed director's cut of this film that makes its candy maker far more sinister.
 15|1|L|Behind the scenes|The voice of the Turtlenecks|Nolan North, the voice of Nathan Drake in the "Uncharted" games, plays the children's group the Turtlenecks.
 15|1|L|Behind the scenes|Airport security with a familiar voice|Comedian Nicole Byer voices the airport security worker.
 15|1|L|Behind the scenes|Drake was cut|Phil LaMarr played the rapper Drake in scenes that were deleted from the episode.
-15|1|L|Behind the scenes|Eight out of ten from Bubbleblabber|Jake Beamer of Bubbleblabber gave the premiere 8 out of 10 and compared the music act to the one in "Into Harmony's Way."
 15|2|R|Brands & games|Capitol Records|The song about the restaurant mentions the label that Frank Sinatra left.
 15|2|R|Brands & games|Reprise Records|The restaurant song also names the label Frank Sinatra started so that he could control his own recordings.
 15|2|R|Music|Centerfield|The John Fogerty baseball song plays while Chris pitches.
@@ -6319,7 +6083,6 @@ const NOTES_RAW = String.raw`
 15|2|L|Behind the scenes|The director changed along the way|Writer Daniel Peck shared a script on Twitter with Mike Kim named as director. Jerry Langford has the credit on the finished episode.
 15|2|L|Hidden details|Peter quotes the theme song|Peter slips words from the show's own theme song into a conversation with Lois, breaking the fourth wall.
 15|2|L|Banned, cut, and changed|Peter's Hulk experiment|Lois worries about Chris's temper. On the DVD, Peter suggests making it worse in case Chris becomes the Hulk.
-15|2|L|Behind the scenes|3.47 million on premiere night|On October 2, 2016, the Fox premiere drew roughly 3.47 million viewers.
 15|2|L|Small facts|Betting on his own son|Chris's temper leads his parents to find out he is a gifted pitcher. Peter and his friends bet on the games, and Peter ends up needing Chris to lose the title game.
 15|2|L|Small facts|Free meals sink the restaurant|Brian and Stewie open an Italian restaurant with Frank Sinatra Jr. It loses money because Frank keeps giving the food away.
 15|2|L|Behind the scenes|Recorded before March 2016|Frank Sinatra Jr. had finished his lines before he died in March 2016, and this was his last appearance on the show.
@@ -6337,7 +6100,6 @@ const NOTES_RAW = String.raw`
 15|3|L|Small facts|Meg only plays|Meg does not say a word in this episode.
 15|3|L|Banned, cut, and changed|A trip to the carnival|An extra scene on the DVD has Stewie and the day laborers finish work early and spend what is left of the day at a carnival.
 15|3|L|Behind the scenes|Written by Chris Sheridan|Chris Sheridan wrote the script and Mike Kim directed it. The production code is DACX19. The DACX prefix belongs to the production run that mostly aired in season 14.
-15|3|L|Behind the scenes|3.68 million on premiere night|About 3.68 million people watched the first U.S. broadcast on October 16, 2016.
 15|3|L|Small facts|A pilots' strike grounds Quagmire|Local airline pilots walk off the job, so Quagmire needs other work. When his clients will not pay, Peter steps in as his manager.
 15|3|L|Small facts|Brian at the hardware store|Peter drops Brian from his health insurance, so Brian takes a job at a hardware store. Stewie tries to get him fired and ends up operating on him to save his life.
 15|3|L|Callbacks across seasons|The catchphrase man books a date|The man known for saying "Who else but Quagmire?" walks up. Peter waits for the line, but he only wants to hire Quagmire for the next evening.
@@ -6356,7 +6118,6 @@ const NOTES_RAW = String.raw`
 15|4|L|Callbacks across seasons|The nickels hit familiar scenes|Some shots of Peter being hit with a bag of nickels look like outtakes from "Save the Clam," "Peter Problems," and "Long John Peter."
 15|4|L|Contradictions and retcons|James Woods works with David Spade|In "Back to the Woods," James Woods swore he would never work with David Spade. Here he hosts the episode in which Spade is the new Peter.
 15|4|L|Behind the scenes|Written by Andrew Goldberg|Joe Vaux directed from a script by Andrew Goldberg, under production code DACX20. The DACX prefix belongs to the production run that mostly aired in season 14.
-15|4|L|Behind the scenes|2.49 million on premiere night|On October 23, 2016, the Fox premiere drew roughly 2.49 million viewers.
 15|4|R|TV|8 Simple Rules|Peter's replacement by David Spade echoes this sitcom, which Spade joined after its father character left the series.
 15|4|L|Small facts|Peter pitches his own show|After he is replaced on the series, Peter goes to Fox with an idea for a show of his own.
 15|4|L|Behind the scenes|Real network bosses in the story|Gary Newman and Dana Walden, who ran Fox's television business at the time, play themselves.
@@ -6369,7 +6130,6 @@ const NOTES_RAW = String.raw`
 15|5|L|Callbacks across seasons|The Anne Murray break-in|Stewie's comment about breaking into Anne Murray's home refers to what he and Brian got up to in "Chris Cross."
 15|5|L|Hidden details|Stewie has a real Twitter handle|The account "@StewGriff3" really exists. Brent Crowe, an associate producer in animation, set it up around October 2015.
 15|5|L|Behind the scenes|Written by Artie Johann|The script is by Artie Johann, with Brian Iles directing. It carries production code EACX02.
-15|5|L|Behind the scenes|2.60 million on premiere night|About 2.60 million people watched the first U.S. broadcast on November 6, 2016.
 15|5|R|People|Taylor Swift|The pop star agrees to go to homecoming with Chris, then wrecks the romance on purpose so she can write a song about it.
 15|5|R|Brands & games|Uber|Peter signs up to drive for this ride service in the episode's second story.
 15|5|L|Small facts|Chris forgives the breakup song|Chris is a kind and charming date, but Taylor Swift ends things badly to get material about being mistreated. Chris comes to accept it.
@@ -6382,18 +6142,15 @@ const NOTES_RAW = String.raw`
 15|6|L|Callbacks across seasons|Nobody remembers Mexico|Meg mentions Peter's Mexican birth from "Padre de Familia." Peter interrupts to say that everyone has forgotten about it.
 15|6|L|Callbacks across seasons|Stewie against adult braces|Stewie complains about talking to a grown-up with braces. He had already made fun of a man with them in "Road to Rhode Island."
 15|6|L|Behind the scenes|Written by David A. Goodman|David A. Goodman wrote the script and John Holmquist directed it. The production code is EACX03.
-15|6|L|Behind the scenes|3.58 million on premiere night|On November 13, 2016, the Fox premiere drew roughly 3.58 million viewers.
 15|6|L|Small facts|A measles outbreak in Quahog|Peter and Lois refuse vaccines because they fear autism for Stewie. Their campaign leads to a measles epidemic in town.
 15|6|R|TV|Game of Thrones|When Lois announces her campaign, Stewie groans that it will be a Lois episode and tells the audience this HBO series is on.
 15|6|L|Behind the scenes|Sean Penn is really Sean Penn|The actor recorded his own voice for the part in which he brings vaccines to Quahog.
-15|6|L|Behind the scenes|A critic's early favorite|Jake Beamer of Bubbleblabber gave this one 9 out of 10 and called it the best of the season up to that point.
 15|7|R|Books & stage|Adventures of Huckleberry Finn|Peter, as Huck, stabs a pig played by Brian as part of a plan to fake his own death.
 15|7|R|Music|Photograph|The Def Leppard song plays during an affair between Peter's Tom and Bonnie's Myrtle.
 15|7|L|Small facts|No cutaways at all|The episode tells its three stories without a single cutaway gag.
 15|7|L|Callbacks across seasons|Joe's legs, then Brian's life|"Three Kings" ruins Joe's legs in every segment. This book-themed trio does the same with Brian's life, and he complains about it to the audience as it goes on.
 15|7|L|Callbacks across seasons|Huck worries about a name|Huck is not sure he can say the name the novel gives Jim, because it includes a slur. A gag in "I Am Peter, Hear Me Roar" raised the same problem years earlier.
 15|7|L|Behind the scenes|Written by Ted Jessup|Steve Robertson directed from a script by Ted Jessup, under production code EACX04.
-15|7|L|Behind the scenes|2.74 million on premiere night|About 2.74 million people watched the first U.S. broadcast on November 20, 2016.
 15|7|L|Small facts|A car crash sends Peter to the library|Peter drives into a house, and the owner locks him in the library until the police come. Passing the time there is what gets him reading the three novels.
 15|7|L|Behind the scenes|Books that get assigned and banned|The three novels were chosen because American high schools teach them so often, and because some schools have pulled them from the shelves.
 15|7|L|Small facts|The car swap gets called out|In the Gatsby segment, Tom proposes that everyone drive somebody else's car, and describes it as pointless confusion that will matter later.
@@ -6408,7 +6165,6 @@ const NOTES_RAW = String.raw`
 15|8|L|Hidden details|Peter was looking for a new mom|Peter enjoys Tricia's strict discipline and later realizes that he was using her to replace his late mother, Thelma.
 15|8|L|Small facts|IPDE works by accident|Stewie's driving lessons consist of shouting "IPDE." Brian gets his license because the examiner spills hot coffee on himself while looking up what it means.
 15|8|L|Behind the scenes|Written by Patrick Meighan|The script is by Patrick Meighan, with Mike Kim directing. It carries production code EACX05.
-15|8|L|Behind the scenes|3.45 million on premiere night|On December 4, 2016, the Fox premiere drew roughly 3.45 million viewers.
 15|8|L|Small facts|Carter buys the brewery|Carter takes over the Pawtucket brewery and plans to save money with toxic chemicals in the beer. Peter tips off Tricia Takanawa.
 15|8|L|Small facts|Brian's license runs out|Brian's driver's license expires, and he needs Stewie's help to get it renewed.
 15|8|R|Brands & games|Uber|Joe takes Brian's expired license and will not drive him home, so Brian has to order a car from this service.
@@ -6418,7 +6174,6 @@ const NOTES_RAW = String.raw`
 15|9|L|Behind the scenes|The real little drummer|The drumming in the Little Drummer Boy gag was performed by session player Bernie Dresel.
 15|9|L|Small facts|Jesus at two ages|Jesus is in two of the cutaways. In one he is a grown man on a sled, and in the other he is the baby listening to the drummer.
 15|9|L|Behind the scenes|Written by Aaron Lee|Aaron Lee wrote the script and Julius Wu directed it. The production code is EACX06.
-15|9|L|Behind the scenes|3.05 million on premiere night|About 3.05 million people watched the first U.S. broadcast on December 11, 2016.
 15|9|L|Small facts|The real Santa steps in|Peter takes a job as a mall Santa, finds he can get away with anything in the suit, and starts drinking. The real Santa comes to stop him.
 15|9|L|Small facts|Party crashers|Stewie and Brian spend the holidays slipping into other people's Christmas parties for the free food and the chance to meet women.
 15|9|L|Behind the scenes|David Lynch comes down the chimney|Director David Lynch plays himself in a gag that puts Lynch in Santa's place on Christmas Eve.
@@ -6435,8 +6190,7 @@ const NOTES_RAW = String.raw`
 15|10|L|Quahog history|Donna's sister has a timeshare|The women had plans to visit a timeshare that belongs to Donna's sister. Donna's sister Janet appeared on The Cleveland Show.
 15|10|L|Hidden details|The fighter jets are Hornets|The jets sent up to shoot down the plane are modeled on the F/A-18C Hornet built by McDonnell Douglas.
 15|10|L|Behind the scenes|Written by Alex Carter|Greg Colton directed from a script by Alex Carter, under production code EACX07.
-15|10|L|Behind the scenes|4.00 million on premiere night|On January 8, 2017, the Fox premiere drew roughly 4.00 million viewers. That was the biggest audience of season 15.
-15|10|L|Behind the scenes|Third for the night|The audience grew from the previous episode, and only Son of Zorn and The Simpsons drew more viewers on Fox that evening.
+15|10|L|Behind the scenes|The biggest audience of season 15|About 4.00 million people watched on January 8, 2017, more than for any other episode that season.
 15|10|L|Behind the scenes|Stephen Curry plays himself|Basketball star Stephen Curry voices himself. The guys are visiting San Francisco, across the bay from where Curry's team played at the time.
 15|11|R|Music|Sadeness (Part I)|The moody Enigma track plays during a kinky scene that involves the drone.
 15|11|R|Music|Turn Down for What|The DJ Snake and Lil Jon song is playing at the first of Gronk's noisy night parties.
@@ -6447,10 +6201,7 @@ const NOTES_RAW = String.raw`
 15|11|L|Small facts|How the house came up for sale|A hawk carries Peter's new drone to the house behind his. When he goes to get it back, he finds that the owner has died, and a football star soon buys the place.
 15|11|L|Small facts|Steroid honey gets Gronk suspended|Stewie doses his bees with steroids to raise production. Gronk eats their honey, fails a drug test, and is suspended, so he throws a bus through the Griffins' roof.
 15|11|L|Behind the scenes|Written by Cherry Chevapravatdumrong|The script is by Cherry Chevapravatdumrong, with Jerry Langford directing. It carries production code EACX08.
-15|11|L|Behind the scenes|3.55 million on premiere night|About 3.55 million people watched the first U.S. broadcast on January 15, 2017.
-15|11|L|Behind the scenes|Behind The Mick and The Simpsons|Viewership slipped from the week before, leaving the episode third on Fox for the night.
 15|11|L|Behind the scenes|All in the family|Rob Gronkowski is joined by the whole clan. His brothers Chris, Dan, and Glenn and their father, Gordon, all voice themselves.
-15|11|L|Behind the scenes|Nine out of ten from a football skeptic|John Schwarz of Bubbleblabber is not much of a football fan but gave this 9 out of 10, mostly because of the bees.
 15|12|R|Brands & games|Def Jam Recordings|The title plays on the name of the hip-hop label.
 15|12|R|People|Flea|The Red Hot Chili Peppers bassist appears and insists on being given his correct age.
 15|12|R|Music|The Gambler|The Kenny Rogers song leads off the mix that Peter creates by accident at the Drunken Clam.
@@ -6464,7 +6215,7 @@ const NOTES_RAW = String.raw`
 15|12|L|Behind the scenes|Flea improvised about his age|Flea came up with his own line correcting his age from 50 to 54.
 15|12|L|Callbacks across seasons|The closing theme is a remix|The usual end music is swapped for a mix of old lines, including "Butt scratcher," Lois's chowder question in "8 Simple Rules for Buying My Teenage Daughter," and Cleveland's cries as his bathtub falls.
 15|12|L|Behind the scenes|Written by Anthony Blasucci|Anthony Blasucci wrote the script and Joe Vaux directed it. The production code is EACX09.
-15|12|L|Behind the scenes|1.86 million on premiere night|On February 12, 2017, the Fox premiere drew roughly 1.86 million viewers. That was the smallest audience of season 15.
+15|12|L|Behind the scenes|The smallest audience of season 15|About 1.86 million people watched on February 12, 2017, fewer than for any other episode that season.
 15|12|L|Small facts|From podcast to DJ booth|The guys try to start a podcast, which leads to arguments and to Peter becoming a DJ. The loud music costs him his hearing.
 15|12|L|Small facts|Lois develops an allergy|Lois becomes allergic to Brian, and he has to move into Stewie's room.
 15|12|L|Small facts|Meg's buzz cut|Meg strolls in with her head shaved, mentions a wild couple of days, and gets no interest at all from Chris.
@@ -6480,7 +6231,6 @@ const NOTES_RAW = String.raw`
 15|13|L|Quahog history|Ruth's last name|Meg's friend Ruth has the surname Cochamer.
 15|13|L|Callbacks across seasons|Brian does Muttley again|Brian mutters his way into Stewie's room like the cartoon dog Muttley. His previous Muttley impression was in "April in Quahog."
 15|13|L|Behind the scenes|Written by Shawn Ries|Joseph Lee directed from a script by Shawn Ries, under production code EACX10.
-15|13|L|Behind the scenes|2.26 million on premiere night|About 2.26 million people watched the first U.S. broadcast on February 19, 2017.
 15|13|L|Small facts|Peter is cut from the quartet|The four friends form a string quartet, and the other three throw Peter out.
 15|13|L|Small facts|Brian guides Carter|In the second story, Brian serves as a seeing eye dog for Carter Pewterschmidt.
 15|13|L|Small facts|Surgery made it worse|Carter needs a guide dog because his cataract surgery, which Lois had urged, has left him unable to see anything.
@@ -6496,11 +6246,9 @@ const NOTES_RAW = String.raw`
 15|14|L|Small facts|No Meg and no Chris|Both of the older Griffin children are missing from this episode.
 15|14|L|Deaths and returns|Fox's first tribute to Adam West|Fox put an "In Loving Memory" card for Adam West ahead of a repeat of this episode on June 18, 2017. "Adam West High" later paid a fuller tribute.
 15|14|L|Behind the scenes|Written by Tom Devanney|The script is by Tom Devanney, with Brian Iles directing. It carries production code EACX11.
-15|14|L|Behind the scenes|2.48 million on premiere night|On March 5, 2017, the Fox premiere drew roughly 2.48 million viewers.
 15|14|R|Brands & games|Tinder|Quagmire discovers this dating app and gets so hooked that his friends have to step in.
 15|14|L|Small facts|Stewie's scoliosis|Stewie is diagnosed with scoliosis and, for a short while, enjoys the perks of being treated as disabled.
 15|14|L|Behind the scenes|A queen with a sitcom past|Christina Pickles, who was the mother of Ross and Monica on "Friends," voices Queen Elizabeth II.
-15|14|L|Behind the scenes|A critic was not charmed|Looking back on season 15, John Schwarz of Bubbleblabber singled this episode out as weak for leaning on phone apps that would soon look dated.
 15|15|R|People|Arnold Schwarzenegger|The guys watch a program at the bar whose running joke has this actor searching for a new housekeeper to romance.
 15|15|R|Sports|National Football League|Chris starts to explain the danger of concussions, but this league's logo, loud music, and cheerleaders cover him up.
 15|15|R|Music|No Sleep till Brooklyn|A montage in this episode is set to this Beastie Boys song.
@@ -6509,7 +6257,6 @@ const NOTES_RAW = String.raw`
 15|15|L|Small facts|Joe finally solves one alone|With Peter and Carl held hostage at the mini-mart, Joe skips the call for backup and rescues them himself, which gives him his confidence back.
 15|15|L|Behind the scenes|A cast full of guest voices|Guests include Nat Faxon as Stewie's football coach, Mae Whitman as the jingle singers and a kidnapped woman, and Will Sasso as the doctor in the Larry gag.
 15|15|L|Behind the scenes|Written by Ray James|Ray James wrote the script and John Holmquist directed it. The production code is EACX12.
-15|15|L|Behind the scenes|2.51 million on premiere night|About 2.51 million people watched the first U.S. broadcast on March 12, 2017.
 15|15|L|Small facts|Stewie's concussion|Stewie gets a concussion playing football, and Brian and Chris are left to look after him.
 15|15|L|Small facts|Joe's desk duties|Before Peter starts helping, Joe's police work consists of lining pantry shelves, caring for the office gerbil, and editing bathroom breaks out of body camera footage.
 15|16|R|Music|La Cucaracha|Peter's food truck has a novelty horn that plays this folk song about a cockroach.
@@ -6522,7 +6269,6 @@ const NOTES_RAW = String.raw`
 15|16|L|Small facts|One of Peter's complaints|Peter is annoyed when performers in adult films use condoms.
 15|16|L|Hidden details|Peter's math turns into celebrities|Peter tries to work out some math in thought bubbles, but the numbers give way to live-action celebrities, each with their own song.
 15|16|L|Behind the scenes|Written by Damien Fahey|Steve Robertson directed from a script by Damien Fahey, under production code EACX13.
-15|16|L|Behind the scenes|2.34 million on premiere night|On March 19, 2017, the Fox premiere drew roughly 2.34 million viewers.
 15|16|L|Small facts|Peter's food truck|Peter opens a food truck to rebel against Lois's healthy meals and to earn some money. Eating his own junk food leaves him morbidly obese.
 15|16|L|Small facts|Meg takes up roller derby|Chris warns Meg that roller derby is too dangerous. She joins a team anyway and gets hurt.
 15|16|L|Behind the scenes|The rich athlete's voice|Neil Brown Jr. voices the athlete in the gag about having too much money.
@@ -6535,7 +6281,6 @@ const NOTES_RAW = String.raw`
 15|17|L|Behind the scenes|Almost Centerfield|Composer Walter Murphy wrote music that is supposed to make viewers think of John Fogerty's "Centerfield."
 15|17|L|Callbacks across seasons|Joe pays up with a Discman|In "Cop and a Half-wit," Peter blackmails Joe for a murdered jogger's Discman. In this episode, Joe hands one over.
 15|17|L|Behind the scenes|Written by Danny Smith|The script is by Danny Smith, with Julius Wu directing. It carries production code EACX14.
-15|17|L|Behind the scenes|2.17 million on premiere night|About 2.17 million people watched the first U.S. broadcast on March 26, 2017.
 15|17|L|Small facts|Lois outplays Peter|At a Boston Red Sox fantasy camp, Lois turns out to be the better ballplayer, and Peter is jealous.
 15|17|L|Small facts|Stewie runs away over a timeout|Meg puts Stewie in a timeout, and he leaves home in protest.
 15|17|L|Behind the scenes|Boston comedian on the field|Lenny Clarke, a comedian from the Boston area, voices one of the fantasy baseball camp coaches. Carl Reiner plays another.
@@ -6547,7 +6292,6 @@ const NOTES_RAW = String.raw`
 15|18|L|Hidden details|Donna joins the opening titles|Starting with this episode, Donna takes Jillian's place in the opening title sequence.
 15|18|L|Hidden details|What blocks Brian's pizza route|The band holding up Brian's delivery in New Orleans is a second line, a street parade tradition often tied to funerals.
 15|18|L|Behind the scenes|Written by Steve Callaghan|Steve Callaghan wrote the script and Greg Colton directed it. The production code is EACX16.
-15|18|L|Behind the scenes|2.42 million on premiere night|On April 30, 2017, the Fox premiere drew roughly 2.42 million viewers.
 15|18|L|Small facts|Meg uses the principal's office|Peter fills in as high school principal, and Meg sees his authority as her chance to get even with the kids who bully her.
 15|18|L|Small facts|The bed and breakfast problem|Brian and Stewie open a bed and breakfast and find that it mostly attracts prostitutes.
 15|18|R|Movies|Raiders of the Lost Ark|Bullies promise Meg a day off, then rig her locker with the relic from this adventure film, and it melts her face.
@@ -6559,11 +6303,9 @@ const NOTES_RAW = String.raw`
 15|19|L|Small facts|Chris becomes a stand-in father|When his girlfriend Isabella is deported to Mexico, Chris takes over the care of her baby twins. His parents and Quagmire later join him on a trip to bring her back.
 15|19|L|Small facts|Isabella is Consuela's niece|Chris's girlfriend has a family connection to the Griffins' stubborn cleaning lady, Consuela, who is her aunt.
 15|19|L|Behind the scenes|Written by Mike Desilets|Jerry Langford directed from a script by Mike Desilets, under production code EACX17.
-15|19|L|Behind the scenes|2.14 million on premiere night|About 2.14 million people watched the first U.S. broadcast on May 21, 2017.
 15|19|L|Behind the scenes|Half of a one-hour finale night|Season 15 ended with two episodes shown back to back on May 21, 2017. This was the first, followed by "A House Full of Peters."
 15|19|R|Movies|Lady and the Tramp|Chris wanted to copy this film's spaghetti dinner in an alley on his date with Isabella, and the restaurant said no.
 15|19|L|Behind the scenes|Isabella's voice|Aimee Garcia, known from "Dexter," voices Isabella, the girl Chris follows to Mexico.
-15|19|L|Behind the scenes|A critic wanted more Isabella|John Schwarz of Bubbleblabber named Chris's romance one of the better ideas of season 15 and hoped that the show would return to it.
 15|20|R|TV|Orphan Black|Meg is killed by her own clone in a nod to this Canadian science fiction thriller.
 15|20|L|Behind the scenes|Based on a rejected sperm donor|The book Inside Family Guy traces the plot to a friend of Chris Sheridan. The friend was turned away as a donor after learning that he had already fathered many children.
 15|20|L|Contradictions and retcons|Orville's grandson, not his son|The gag calls Orville Redenbacher's companion his son. The young man in the real popcorn commercials was his grandson Gary.
@@ -6574,7 +6316,6 @@ const NOTES_RAW = String.raw`
 15|20|L|Small facts|Stewie's German half brother understands him|Peter's German son can follow what Stewie says and talk with him.
 15|20|L|Hidden details|Bonnie's other voice|Bonnie puts on a different voice to make a prank call to Joe.
 15|20|L|Behind the scenes|Written by Chris Sheridan|The script is by Chris Sheridan, with Joseph Lee directing. It carries production code EACX19.
-15|20|L|Behind the scenes|2.14 million on premiere night|On May 21, 2017, the Fox premiere drew roughly 2.14 million viewers.
 15|20|L|Behind the scenes|The second half of the finale hour|Fox closed season 15 with a double bill on May 21, 2017, and this episode followed "Dearly Deported."
 15|20|L|Small facts|A son who wants Peter's place|Lois learns that Peter donated sperm when he was young. Many of the resulting children turn up at the house, and one of them sets out to replace Peter as her husband.
 15|20|L|Behind the scenes|Who does Bonnie's prank voice|When Bonnie disguises her voice for a prank call, the sound comes from Portia de Rossi.
@@ -6586,12 +6327,9 @@ const NOTES_RAW = String.raw`
 16|1|L|Contradictions and retcons|Who really voices Shonda Rhimes|The Shonda Rhimes character says that a white actor is doing her voice. The performer is actually Frances Callier, a Black actress who played Cookie Brown on The Cleveland Show.
 16|1|L|Behind the scenes|The show already had Emmys|Peter's hunt for an Emmy ignores the seven that Family Guy had already won, for music and lyrics, animation, sound mixing, and voice acting.
 16|1|L|Behind the scenes|Written by Aaron Lee|James Purdum, Dominic Bianchi, and Peter Shin directed from a script by Aaron Lee, under production code FACX06. It is number 6 in its production run but aired first in the season.
-16|1|L|Behind the scenes|2.80 million on premiere night|About 2.80 million people watched the first U.S. broadcast on October 1, 2017.
 16|1|R|People|Bill Maher|The talk show host gives Peter the tip that shows him how awards campaigns really work.
 16|1|R|TV|Transparent|Peter reshapes his own show to resemble this Amazon series, one of several Emmy favorites he copies.
 16|1|L|Behind the scenes|A long guest list|Guest voices include Louis C.K., Jonathan Kite, Bill Maher, Miriam Margolyes, and Christina Pickles, plus Ty Burrell, Julie Bowen, and Sofia Vergara of Modern Family.
-16|1|L|Behind the scenes|Strongest in its first two acts|IGN's Jesse Schedeen gave the premiere 7.6 out of 10. He preferred it to that night's Simpsons premiere but found the third act weaker than the first two.
-16|1|L|Behind the scenes|Fourth on Fox for the night|Ghosted, The Simpsons, and Bob's Burgers all drew bigger audiences on Fox the evening the season opened.
 16|1|L|Behind the scenes|A showrunner comes back|Alec Sulkin took over from Steve Callaghan as showrunner with this season, working beside Richard Appel. Sulkin had been away for two seasons.
 16|1|L|Behind the scenes|The voice of Alec Baldwin|Jonathan Kite of "2 Broke Girls" does the Alec Baldwin impression.
 16|1|L|Behind the scenes|The man who shot the chicken fight|James R. Bagdonas, a cinematographer who worked on "Modern Family," directed the live-action chicken fight.
@@ -6599,11 +6337,10 @@ const NOTES_RAW = String.raw`
 16|2|R|Music|Pump Up the Jam|Peter has the Technotronic song playing when he picks up a call from Stryker.
 16|2|R|People|George Clooney|Peter meets the 1997 edition of this actor at a loft party, a clue that none of it is really happening.
 16|2|L|Callbacks across seasons|Second person to pose as Lois|Meryl Streep is the second celebrity to impersonate Lois. Mr. Rogers did it first in "Brian in Love."
-16|2|L|Callbacks across seasons|The sack of nickels returns|Peter's flight finishes with him being hit by a sack of nickels, as he was again and again in "Inside Family Guy."
+16|2|L|Callbacks across seasons|The sack of nickels returns|Peter's flight finishes with him being hit by a sack of nickels, as he was again and again in "Inside Family Guy." Andrew Goldberg wrote both episodes.
 16|2|L|Hidden details|Stryker Foxx never existed|The guys reveal that Peter has been in a coma since hitting his head in the ladies' room. His friendship with the daredevil paramedic, and the man's death, were all in his mind.
 16|2|L|Behind the scenes|The writer left to make Big Mouth|This is the last episode written by Andrew Goldberg, who went on to create "Big Mouth" for Netflix.
 16|2|L|Behind the scenes|Written by Andrew Goldberg|The script is by Andrew Goldberg, with Brian Iles directing. It carries production code EACX20. The EACX prefix belongs to the production run that mostly aired in season 15.
-16|2|L|Behind the scenes|3.05 million on premiere night|On October 8, 2017, the Fox premiere drew roughly 3.05 million viewers.
 16|2|L|Small facts|How Peter meets Stryker|Peter hits his head on a counter in the women's restroom of a restaurant. Stryker Foxx is the paramedic who treats him.
 16|2|L|Small facts|Peter drops his friends|Stryker's friendship swells Peter's ego so much that he abandons the guys, then finds he lacks the strength for the things Stryker likes to do.
 16|2|L|Small facts|Samurai or geishas|The hibachi restaurant labels its restrooms with themed figures instead of words. Peter cannot tell which one is meant for him, which is how he ends up in the wrong room.
@@ -6629,7 +6366,6 @@ const NOTES_RAW = String.raw`
 16|3|L|Contradictions and retcons|A desert near Rhode Island?|Peter changes a tire in what looks like high desert, which is nowhere near Quahog and much too far for a weekend drive.
 16|3|L|Behind the scenes|Alex Borstein's Emmy|Alex Borstein won an Emmy for this episode, in which she plays Lois, Barbara Pewterschmidt, and Natalia.
 16|3|L|Behind the scenes|Written by Tom Devanney|Tom Devanney wrote the script and Steve Robertson directed it. The production code is FACX02.
-16|3|L|Behind the scenes|2.54 million on premiere night|About 2.54 million people watched the first U.S. broadcast on October 15, 2017.
 16|3|L|Small facts|Babs hires the nanny|Barbara Pewterschmidt dislikes how the Griffin children are being looked after and pays for a nanny. The free time nearly breaks up Peter and Lois.
 16|3|L|Small facts|The nanny is an assassin|Natalya is secretly a killer from Belarus. She protects Stewie when rival spies shoot up the Griffin house.
 16|3|R|Movies|An American Tail|The nanny tells Stewie she was sent to eliminate Fievel Mousekewitz, the mouse hero of this animated film.
@@ -6651,7 +6387,6 @@ const NOTES_RAW = String.raw`
 16|4|L|Contradictions and retcons|Seamus has Peter's number|Seamus can be reached at (917) 555-0112. In "Nanny Goats," Peter gives out the same seven digits as his own.
 16|4|L|Callbacks across seasons|A reunion of odd arms|The "funny arms" group includes the tyrannosaurus from "12 and a Half Angry Men," a waving tube man, the claw machine guy from "Brokeback Swanson," and the long-armed man from "Stuck Together, Torn Apart," now in green.
 16|4|L|Behind the scenes|Written by Kevin Biggins|Mike Kim directed from a script by Kevin Biggins, under production code EACX15. The EACX prefix belongs to the production run that mostly aired in season 15.
-16|4|L|Behind the scenes|2.69 million on premiere night|On October 22, 2017, the Fox premiere drew roughly 2.69 million viewers.
 16|4|L|Small facts|A misprinted dollar from Carter|The bill the story follows is a birthday present to Chris from Carter. A printing error makes it extremely valuable, and Chris loses it.
 16|4|L|Small facts|Lois fights the chicken's wife|While the dollar is missing, Lois gets into a fight of her own with the wife of Peter's old enemy, the giant chicken.
 16|4|L|Small facts|Peter's drive-through order|At a place called McBurgertown, Peter asks for the easiest food to eat in a car and settles on huevos rancheros and an orange soda with no lid.
@@ -6686,11 +6421,9 @@ const NOTES_RAW = String.raw`
 16|5|L|Banned, cut, and changed|RJ was the shooter|In an earlier version, RJ was the one who shot Peter.
 16|5|L|Banned, cut, and changed|Meg's landmark was cut|Chris likes the Hagia Sophia and Stewie likes Machu Picchu. Lois was going to add that Meg liked the Pyramids of Giza, but that line was dropped.
 16|5|L|Behind the scenes|Written by Travis Bowe|The script is by Travis Bowe, with Joe Vaux directing. It carries production code EACX18. The EACX prefix belongs to the production run that mostly aired in season 15.
-16|5|L|Behind the scenes|2.31 million on premiere night|About 2.31 million people watched the first U.S. broadcast on November 5, 2017.
 16|5|L|Behind the scenes|A year and a half of work|TVLine reported that the episode took 18 months to make.
 16|5|L|Behind the scenes|The Tarantino part was bloodier|Steve Callaghan said that early versions of the Tarantino section were more violent. It took several talks with the network's standards department to get it on the air.
 16|5|L|Behind the scenes|A fib in the introduction|Peter says that the producers asked the three directors to take part. Steve Callaghan admitted that this is not quite true, since the writers expected to be turned down.
-16|5|L|Behind the scenes|An eight from Bubbleblabber|David Kaldor of Bubbleblabber gave this 8 out of 10. The critic found it easy to follow even for people who do not know the three directors.
 16|5|L|Behind the scenes|A sound nomination|The episode was nominated for a 2018 Emmy for sound mixing. The nominees were Jim Fitzpatrick, Patrick S. Clark, and Aaron Diecker.
 16|6|R|Music|Pac-Man Fever|The Buckner & Garcia novelty song plays as Brian moves out of the Griffin house.
 16|6|R|Music|Runaway Train|Brian hums and sings a bit of the Soul Asylum song at the pharmacy.
@@ -6701,7 +6434,6 @@ const NOTES_RAW = String.raw`
 16|6|L|Callbacks across seasons|Brian admits to a kiss|Yelling at the angry crowd, Brian brings up having kissed a transgender person.
 16|6|L|Callbacks across seasons|The booing gag from The Cleveland Show|The gag in which Brian is booed was used before. Cleveland got the same treatment over Donna's sister Janet in "Another Bad Thanksgiving," an episode of The Cleveland Show.
 16|6|L|Behind the scenes|Written by Artie Johann|Artie Johann wrote the script and Julius Wu directed it. The production code is FACX03.
-16|6|L|Behind the scenes|3.11 million on premiere night|On November 12, 2017, the Fox premiere drew roughly 3.11 million viewers.
 16|6|R|TV|Baywatch|Brian's tweet about this lifeguard franchise and a comedy sequel is judged racist and spreads across the internet.
 16|6|R|Movies|Ride Along 3|Brian's viral tweet involves this imagined third film in the Kevin Hart and Ice Cube series.
 16|6|L|Small facts|Deleting everything does not help|Brian removes the tweet and closes all his social media accounts. Quahog shuns the whole family anyway, and they ask him to move out until it passes.
@@ -6719,7 +6451,6 @@ const NOTES_RAW = String.raw`
 16|7|L|Behind the scenes|Iwan Rheon plays two Beatles|Iwan Rheon voices both George Harrison and John Lennon, along with the ring announcer at the boxing match.
 16|7|L|Small facts|Brian's hotline job ends badly|Rejected by his co-worker Martha, Brian lets his landlord plant drugs in her desk. She apologizes just as the police arrive, then attacks him, and he breaks a leg on the stairs.
 16|7|L|Behind the scenes|Written by Anthony Blasucci|Mike Kim directed from a script by Anthony Blasucci, under production code FACX04.
-16|7|L|Behind the scenes|2.08 million on premiere night|About 2.08 million people watched the first U.S. broadcast on November 19, 2017.
 16|7|R|People|Kristen Bell|The actress voices Martha, the suicide hotline coworker Brian falls for.
 16|7|L|Small facts|Rent money for Lou|Brian takes the hotline job because he has moved out and owes rent to his landlord, Lou Spinazola.
 16|7|R|Brands & games|Starz|Bored in Russia, Peter asks Putin about his television package. Putin has this premium channel and not HBO.
@@ -6728,11 +6459,10 @@ const NOTES_RAW = String.raw`
 16|8|R|Music|Party All the Time|The Eddie Murphy song plays as Peter and Meg go drinking in a montage.
 16|8|R|Brands & games|Taco Bell|A bag from the chain convinces Lois and Peter that Meg has been out drinking.
 16|8|L|Small facts|What Meg's fake ID says|The fake ID lists Meg as 4'8" tall with a weight of 160.
-16|8|L|Contradictions and retcons|Is Principal Shepherd divorced?|Shepherd spoke of a divorce in "Once Bitten," and "The Peter Principal" called the woman his ex-wife. In this episode they appear to be married still.
+16|8|L|Contradictions and retcons|When did Shepherd's wife leave?|Shepherd spoke of a divorce in "Once Bitten," and "The Peter Principal" called the woman his ex-wife. In this later episode, her leaving him is the answer to the mystery.
 16|8|L|Hidden details|Peter's Usual Suspects spoiler|Peter's twist about the ending of The Usual Suspects is really a remark about its star, Kevin Spacey, who had come out as gay amid a sexual harassment allegation.
 16|8|L|Quahog history|The principal's first name|Principal Shepherd's first name is John.
 16|8|L|Behind the scenes|Written by Mike Desilets|The script is by Mike Desilets, with Greg Colton directing. It carries production code FACX05.
-16|8|L|Behind the scenes|2.59 million on premiere night|On December 3, 2017, the Fox premiere drew roughly 2.59 million viewers.
 16|8|L|Small facts|It picks up from the week before|The story continues from "Petey IV." Brian is laid up with the leg injury he got there, which is why he spends the episode watching the neighbors.
 16|8|L|Small facts|Meg's party personality|Meg starts drinking at a high school party and becomes far more outgoing. Peter is worried and delighted at the same time.
 16|9|R|Books & stage|A Christmas Carol|Peter loses his holiday spirit and is shown his past, present, and future by a ghost, following this Charles Dickens story.
@@ -6744,7 +6474,6 @@ const NOTES_RAW = String.raw`
 16|9|L|Hidden details|Stewie understands German|Stewie can follow German but not speak it. He credits a German great-great-grandmother and the fact that most of the Pewterschmidts speak the language.
 16|9|L|Behind the scenes|A younger Thelma has Lois's voice|Peter's mother appears as a young woman in this Christmas story, and Alex Borstein, not Phyllis Diller, provides the voice.
 16|9|L|Behind the scenes|Written by Danny Smith|Danny Smith wrote the script and Jerry Langford directed it. The production code is FACX07.
-16|9|L|Behind the scenes|2.98 million on premiere night|About 2.98 million people watched the first U.S. broadcast on December 10, 2017.
 16|9|R|People|Patrick Swayze|The late actor's ghost is Peter's guide on a Christmas tour of Quahog.
 16|9|L|Behind the scenes|Norm Macdonald was there at the start|Norm Macdonald plays himself here. Back in the early seasons, the comedian was the first voice of Death.
 16|9|L|Behind the scenes|Jay Pharoah's holiday part|Jay Pharoah of "Saturday Night Live" guest stars as Kanye Canes. Pharoah was back a season later to play Kanye West.
@@ -6756,7 +6485,6 @@ const NOTES_RAW = String.raw`
 16|10|L|Small facts|Lois's confession|Thinking that Chris cannot respond, Lois tells him that she killed a jaywalker.
 16|10|L|Banned, cut, and changed|Censors rejected several angles|The book Inside Family Guy says the network kept turning down shots of Max and Ellie mating. The version shown from Ellie's point of view was finally approved.
 16|10|L|Behind the scenes|Written by Steve Callaghan|Brian Iles directed from a script by Steve Callaghan, under production code FACX09.
-16|10|L|Behind the scenes|3.40 million on premiere night|On January 7, 2018, the Fox premiere drew roughly 3.40 million viewers.
 16|10|L|Small facts|The prize at the dog show|Brian falls for a show dog named Ellie. He enters a dog show because the winner will be the one chosen to breed with her.
 16|10|L|Small facts|Killing off Arthur Valentine|Peter and Lois cannot convince Chris that "Arthur Valentine" is made up, so they kill the character off. Chris sinks into depression.
 16|10|L|Behind the scenes|Amanda Seyfried is Ellie|Amanda Seyfried voices Ellie, the show dog Brian falls for.
@@ -6767,7 +6495,7 @@ const NOTES_RAW = String.raw`
 16|11|R|People|Snoop Dogg|Rupert calls Brian by a crude version of the rapper's old name, Snoop Doggy Dogg.
 16|11|L|Behind the scenes|The 300th episode|This was the 300th episode written. No earlier milestone had matched the broadcast count, which treats double-length specials like the Star Wars parodies as single episodes.
 16|11|L|Behind the scenes|Written by Cherry Chevapravatdumrong|The script is by Cherry Chevapravatdumrong, with John Holmquist directing. It carries production code FACX01. It is number 1 in its production run but aired eleventh in the season.
-16|11|L|Behind the scenes|4.10 million on premiere night|About 4.10 million people watched the first U.S. broadcast on January 14, 2018. That was the biggest audience of season 16.
+16|11|L|Behind the scenes|The biggest audience of season 16|About 4.10 million people watched on January 14, 2018, more than for any other episode that season.
 16|11|R|Brands & games|Boo Berry|Peter meets the ghost mascot of his favorite cereal and then refuses to wash the hand that shook his.
 16|11|R|Places|Vermont|Brian and Stewie drive to this New England state to scatter what is left of Rupert.
 16|11|L|Small facts|Jealousy costs Rupert his stuffing|Brian shreds Rupert because he is jealous of the bear, and the damage puts his friendship with Stewie in doubt.
@@ -6796,7 +6524,6 @@ const NOTES_RAW = String.raw`
 16|12|L|Behind the scenes|A runny nose became a showpiece|The script said only that Stewie sings "Alexander Hamilton" while his nose runs. Director Joe Vaux built that short instruction into a tense and emotional performance.
 16|12|L|Behind the scenes|Too good to trim|Writers usually shorten a script after the table read. This one went over so well that Fox executive Jonathan Gabay proposed dropping the ads, and it ran for 25 minutes.
 16|12|L|Behind the scenes|Approved with no sponsor lined up|Fox chairman Gary Newman agreed to run the episode without the usual breaks whether or not an advertiser could be found.
-16|12|L|Behind the scenes|2.24 million on premiere night|On March 18, 2018, the Fox premiere drew roughly 2.24 million viewers.
 16|12|L|Behind the scenes|Two nominations, no wins|Seth MacFarlane was up for an Emmy and Gary Janetti for a Writers Guild Award. MacFarlane lost to castmate Alex Borstein, and Janetti lost to a writer from The Simpsons.
 16|12|L|Behind the scenes|It was a week late|The episode was first planned for March 11, 2018, and ended up airing on March 18.
 16|12|L|Behind the scenes|A harsher ending was considered|Gary Janetti thought about having Stewie go to Dr. Pritchfield's apartment and kill him. In the end, Stewie simply refuses to fetch his heart medicine.
@@ -6816,7 +6543,6 @@ const NOTES_RAW = String.raw`
 16|13|L|Contradictions and retcons|The Brute's right hands|The Scottish Brute is supposed to have two right hands. In the prison escape and again at Moriarty's unmasking, he is drawn with one of each.
 16|13|L|Banned, cut, and changed|Herbert's lost scene|The uncensored cut has a brief scene on the train with Herbert as a professor.
 16|13|L|Behind the scenes|Written by David A. Goodman|Joseph Lee directed from a script by David A. Goodman, under production code FACX08. It is number 8 in its production run but aired 13th in the season.
-16|13|L|Behind the scenes|1.91 million on premiere night|About 1.91 million people watched the first U.S. broadcast on March 25, 2018.
 16|13|L|Small facts|Watson nearly says Stewie|Warning Holmes about a gunman, Brian's Watson starts to call him Stewie, corrects himself, and grumbles that keeping the names straight will be a chore.
 16|13|L|Behind the scenes|A Holmes fan wrote it|Writer David A. Goodman has loved Sherlock Holmes for years, and Richard Appel described the episode as a tribute to those stories.
 16|13|L|Behind the scenes|The devil plays Oscar Wilde|Tom Ellis, the star of "Lucifer," voices writer Oscar Wilde.
@@ -6833,7 +6559,6 @@ const NOTES_RAW = String.raw`
 16|14|L|Hidden details|Fictitious or fictional?|Eric Dane calls the ship from his series "fictitious." That word usually suggests a deception, and "fictional" would have been the better choice.
 16|14|L|Contradictions and retcons|Sub-Mariner can command fish|Sub-Mariner denies being able to talk to fish. In the comics, he can give them orders.
 16|14|L|Behind the scenes|Written by Patrick Meighan|The script is by Patrick Meighan, with John Holmquist directing. It carries production code FACX11.
-16|14|L|Behind the scenes|2.05 million on premiere night|On April 1, 2018, the Fox premiere drew roughly 2.05 million viewers.
 16|14|R|Places|USS Nathan James|Peter's veteran act begins when he buys a cap bearing the name of this warship.
 16|14|R|History & news|United States Coast Guard|Peter, Joe, and Cleveland are sentenced to serve in this branch for posing as veterans.
 16|14|L|Small facts|Frat boys with a bomb|During their forced service, the fake veterans have to stop a bombing planned by four fraternity brothers.
@@ -6851,7 +6576,6 @@ const NOTES_RAW = String.raw`
 16|15|L|Hidden details|The show keeps breaking its own rules|Brian's teleprompter fails and the crew tells him to improvise. Quagmire also refers to minding the Drunken Clam for Jerome as the "B story."
 16|15|L|Hidden details|The bull and the belt|Peter cinches a belt around a sensitive part of the bull, and chaos follows. Animal rights activists say rodeos do this to make bulls buck, while rodeo supporters say the strap never touches that area.
 16|15|L|Behind the scenes|Written by Alex Carter|Alex Carter wrote the script and Steve Robertson directed it. The production code is FACX12.
-16|15|L|Behind the scenes|1.93 million on premiere night|About 1.93 million people watched the first U.S. broadcast on April 8, 2018.
 16|15|L|Small facts|Brian keeps the dog meat stock|Stewie teaches Brian to play the stock market. Brian learns that the product he has invested in contains dog meat and holds on to his shares anyway.
 16|15|R|People|Michael Vick|Brian, caged at the plant that turns dogs into protein shakes, hopes for a gentle end and panics when this quarterback walks in.
 16|15|L|Small facts|Why Jerome is away|Jerome leaves the bar for a month to look after his mother on Long Island, and Peter says running a bar has always been his dream.
@@ -6870,7 +6594,6 @@ const NOTES_RAW = String.raw`
 16|16|L|Small facts|Peter introduces the vault|Peter hosts the special from the Museum of Television and Broadcasting, where the supposed classic episodes are stored.
 16|16|L|Hidden details|Herbert insists he is not Roy|In each era, Herbert introduces himself to the Griffins and denies being Roy Mitchell, a man accused of misdeeds in another town, which only makes him look more suspicious.
 16|16|L|Behind the scenes|Written by Chris Sheridan|Julius Wu directed from a script by Chris Sheridan, under production code FACX13.
-16|16|L|Behind the scenes|2.00 million on premiere night|On April 22, 2018, the Fox premiere drew roughly 2.00 million viewers.
 16|17|L|Hidden details|A flipped phrase|The title swaps the words of "flip the switch," which suits a story about swapped bodies.
 16|17|L|Small facts|Meg does not speak|Meg appears but has no lines.
 16|17|L|Hidden details|Stewie explains the voices|Stewie tells the audience to pay close attention, because everyone who switches bodies will keep their own voice.
@@ -6880,7 +6603,6 @@ const NOTES_RAW = String.raw`
 16|17|L|Hidden details|Peter notices the car seat|While stuck in Stewie's body, Peter points out that the car seat was never fastened properly.
 16|17|L|Contradictions and retcons|Why was Lois spared?|Lois avoids the body swap because she is off in Weekapaugh when Brian crashes the car. Yet distance does not stop Brian from ending up in Peter's body.
 16|17|L|Behind the scenes|Written by Kevin Biggins|The script is by Kevin Biggins, with Mike Kim directing. It carries production code FACX14.
-16|17|L|Behind the scenes|2.26 million on premiere night|About 2.26 million people watched the first U.S. broadcast on April 29, 2018.
 16|17|L|Small facts|It starts as a plan to fix Brian|Stewie first uses his invention to trade places with Brian so that he can straighten out Brian's life. The swapping then spreads around Quahog.
 16|17|L|Small facts|The news team swaps too|Tricia Takanawa and weatherman Ollie Williams trade bodies on the air, and Tricia finds herself giving the forecast as him.
 16|17|L|Small facts|Chris gives his weight|Brian, in Chris's body, complains about hauling 230 pounds up a ladder. Chris objects that he weighs 215.
@@ -6898,12 +6620,10 @@ const NOTES_RAW = String.raw`
 16|18|L|Contradictions and retcons|The taxi driver gets better|The cab driver is gray and nearly dead when he is introduced. He has a healthy color again in the next scene, where he is behind the wheel.
 16|18|L|Callbacks across seasons|Meg's rice advice|Meg had previously told Chris about drying a wet phone in rice, in "An App a Day."
 16|18|L|Behind the scenes|Written by Damien Fahey|Damien Fahey wrote the script and Greg Colton directed it. The production code is FACX15.
-16|18|L|Behind the scenes|1.92 million on premiere night|On May 6, 2018, the Fox premiere drew roughly 1.92 million viewers.
 16|18|L|Small facts|Marketing to millennials|Peter takes up a millennial lifestyle to promote the brewery, and a powerful Silicon Valley executive takes notice.
 16|18|R|TV|The Defenders|A TV spot advertises a Marvel-style team show whose lineup is made up of celebrities accused of misconduct.
 16|18|L|Small facts|Peter floods the server farm|Peter mistakes a room full of servers for a bathroom. When the mainframe starts failing, he pulls the fire alarm to flush.
 16|18|L|Behind the scenes|The Silicon Valley boss|Chris Diamantopoulos voices tech executive Parker Stanton. The actor also played a loud tech billionaire on the HBO comedy "Silicon Valley."
-16|18|L|Behind the scenes|A standout for one critic|In a review of the whole season, Jesse Bereta of Bubbleblabber named this one of the stories that showed the series could still reach younger viewers.
 16|19|R|People|Paul Ryan|Ida had a backup plan for the body part she offers Quagmire: the Speaker of the House would get it.
 16|19|R|People|Aaron Sorkin|Dr. Hartman injects something he calls "Sorkin genius juice" after he finishes his script, a joke about the screenwriter.
 16|19|L|Small facts|Another silent turn for Meg|Meg is not given a single line here.
@@ -6911,7 +6631,6 @@ const NOTES_RAW = String.raw`
 16|19|L|Small facts|Ida has Crohn's disease|The episode reveals that Ida suffers from Crohn's disease.
 16|19|L|Contradictions and retcons|Ida's story has changed|Ida says that what her surgery removed was saved in a freezer. In "Quagmire's Dad," she explained that doctors had reshaped it instead.
 16|19|L|Behind the scenes|Written by Mark Hentemann|Jerry Langford directed from a script by Mark Hentemann, under production code FACX16.
-16|19|L|Behind the scenes|2.15 million on premiere night|About 2.15 million people watched the first U.S. broadcast on May 13, 2018.
 16|19|L|Small facts|A shark attack at sea|Quagmire loses his most prized body part to a shark while out on a boat with his friends, and Ida helps him cope.
 16|19|L|Small facts|A reward for finding Mort|Brian and Stewie go looking for Mort after learning that the FBI is offering a reward for him over a drug scam.
 16|19|L|Behind the scenes|The voice of Pitbull|Ignacio Serricchio plays the rapper Pitbull in this episode.
@@ -6920,7 +6639,7 @@ const NOTES_RAW = String.raw`
 16|20|R|Music|Tequila|The Champs instrumental is the tune on Peter's Russian language album.
 16|20|L|Callbacks across seasons|Another couch in the doorway|Peter and Chris struggle to fit a couch through a door, almost exactly as they did in "Blue Harvest."
 16|20|L|Behind the scenes|Written by Travis Bowe|The script is by Travis Bowe, with Joseph Lee directing. It carries production code FACX17.
-16|20|L|Behind the scenes|1.83 million on premiere night|On May 20, 2018, the Fox premiere drew roughly 1.83 million viewers. That was the smallest audience of season 16.
+16|20|L|Behind the scenes|The smallest audience of season 16|About 1.83 million people watched on May 20, 2018, fewer than for any other episode that season.
 17|1|R|Brands & games|Toblerone|A montage of Brian and Jess completing her bedroom bucket list finds a role for this triangular chocolate bar.
 17|1|R|TV|Peanuts|When Jess turns out to be alive, Brian bursts into tears in the style of a character from these cartoons.
 17|1|L|Deaths and returns|Jess dies and sits back up|Jess chokes at a restaurant while Brian hesitates to help. At her funeral she rises from the coffin and announces that she is fine, so the marriage continues.
@@ -6929,7 +6648,6 @@ const NOTES_RAW = String.raw`
 17|1|L|Behind the scenes|Casey Wilson plays the bride|"Happy Endings" star Casey Wilson voices Jess, whose story carries over into the next episode, "Dead Dog Walking."
 17|1|L|Small facts|Brian's landlord gets a catchphrase|Building manager Lou Spinazola lets Brian's new wife move in, and by now he has picked up a sitcom-style catchphrase.
 17|1|L|Behind the scenes|Written by Aaron Lee|Mike Kim directed from a script by Aaron Lee, under production code HACX02.
-17|1|L|Behind the scenes|2.57 million on premiere night|About 2.57 million people watched the first U.S. broadcast on September 30, 2018.
 17|1|R|TV|9-1-1|When Brian yells for someone to call the emergency number, an on-screen promo for this Fox drama pops up over the scene.
 17|1|R|TV|Empire|Brian complains that Fox is using a tragic moment to grow its media holdings, and a promo for this music-business drama appears.
 17|1|L|Behind the scenes|Kanye West is an impression|Jay Pharoah, who played Kanye West on "Saturday Night Live," does the voice for the cutaway.
@@ -6942,7 +6660,6 @@ const NOTES_RAW = String.raw`
 17|2|L|Hidden details|A very broad definition|The dictionary entry for "dick" includes a definition that covers absolutely anything.
 17|2|L|Callbacks across seasons|Brian remembers the outcry|When Brian mentions the internet freaking out, he is talking about how viewers reacted to his death in "Life of Brian."
 17|2|L|Behind the scenes|Written by Chris Sheridan|The script is by Chris Sheridan, with Julius Wu directing. It carries production code HACX03.
-17|2|L|Behind the scenes|2.69 million on premiere night|On October 7, 2018, the Fox premiere drew roughly 2.69 million viewers.
 17|2|L|Small facts|Brian lets himself go|On Peter's advice, Brian stops looking after himself once he is married. He becomes obese and gets hip dysplasia, and Jess decides to have him put down.
 17|2|L|Small facts|Chris and Stewie take up vaping|The two brothers go to a party and come away with a vaping habit.
 17|3|R|People|Tony Robbins|Lois brings Peter to a seminar led by this motivational speaker, who refuses to let him become his first failure.
@@ -6953,11 +6670,9 @@ const NOTES_RAW = String.raw`
 17|3|L|Small facts|Brian hid the party invitation|Stewie gasses the guests at Hudson's birthday party before learning that he had been invited after all. Brian had thrown the invitation away.
 17|3|L|Small facts|Peter's coach lives in his trunk|A lightning bolt seems to fuse the motivational speaker with Peter's car. After Peter gets his raise, he learns that the man had been living in the trunk.
 17|3|L|Behind the scenes|Written by John Viener and Matt Pabian|John Viener and Matt Pabian wrote the script and Brian Iles directed it. The production code is FACX18. The FACX prefix belongs to the production run that mostly aired in season 16.
-17|3|L|Behind the scenes|1.99 million on premiere night|About 1.99 million people watched the first U.S. broadcast on October 14, 2018.
 17|3|L|Small facts|Hudson brings out a nicer Stewie|Stewie turns sunny after befriending Hudson, a boy his own age. He swings back to his dark side when he believes Hudson left him out of a birthday party.
 17|3|L|Small facts|A seminar makes Peter pushy|Peter becomes more assertive after going with Lois to a Tony Robbins self-empowerment seminar.
 17|3|L|Behind the scenes|The man in the Murphy bed|The Eddie Murphy in the fold-down bed is an impression by comedian Aries Spears.
-17|3|L|Behind the scenes|One critic had seen it before|In a look back at season 17, Jesse Bereta of Bubbleblabber said this episode mostly repeated themes the show had already covered.
 17|4|R|Movies|Kickboxer|The Jean-Claude Van Damme footage in the episode comes from this martial arts movie.
 17|4|R|Music|Feeling So Good Today|The Paul Hertzog song is heard in the Kickboxer clip.
 17|4|R|People|Patrick Stewart|Among the tiny water bears that Stewie and Brian meet is one version of this distinguished British actor.
@@ -6967,12 +6682,10 @@ const NOTES_RAW = String.raw`
 17|4|L|Small facts|A shrink ray born from teasing|Brian mocks Stewie for being small, so Stewie builds a machine to shrink him. It goes wrong and leaves both of them microscopic.
 17|4|L|Small facts|A vacuum makes everything worse|A rat attacks shrunken Brian, so Stewie shrinks himself to help. They are sucked into a vacuum, dumped in the trash outside, and then get even smaller.
 17|4|L|Behind the scenes|Written by Dominic Bianchi and Joe Vaux|Joe Vaux directed from a script by Dominic Bianchi and Joe Vaux, under production code FACX19. The FACX prefix belongs to the production run that mostly aired in season 16.
-17|4|L|Behind the scenes|2.57 million on premiere night|On October 21, 2018, the Fox premiere drew roughly 2.57 million viewers.
 17|4|L|Small facts|The lonely exterminator|While Stewie and Brian are shrunk, Peter and Lois are stuck dealing with an exterminator who just wants company.
 17|4|L|Behind the scenes|Written by two of its directors|Dominic Bianchi and Joe Vaux, both longtime directors on the show, share the writing credit, and Vaux directed as well.
 17|4|L|Small facts|The button that says tiny|The shrinking goes wrong because of a mix-up between the machine's smallest button and the one labeled "tiny." Brian pressed the labeled one.
 17|4|L|Behind the scenes|The famous guests are real|Patrick Stewart plays the water bear version of himself, and Gilbert Gottfried supplies the sound of the dog whistle.
-17|4|L|Behind the scenes|Praise for thinking small|Jesse Bereta of Bubbleblabber named this one of the more creative episodes of season 17.
 17|5|R|Movies|Steel|Shaquille O'Neal is furious that his pancakes have no Superman "S," a nod to this 1997 superhero film in which he starred.
 17|5|R|Books & stage|The Death of Superman|This comics storyline introduced Steel, the hero Shaquille O'Neal later played, as one of Superman's stand-ins.
 17|5|R|People|Tom Segura|Peter cannot believe that the comedian was given a Netflix special.
@@ -6987,12 +6700,10 @@ const NOTES_RAW = String.raw`
 17|5|L|Hidden details|Meg has a theme|Every idea Meg has for making Carter mean again relies on a surprise revealed after sex.
 17|5|L|Contradictions and retcons|Is Chris adopted?|Peter says he found Lois's gun along with adoption papers for Chris. Earlier episodes, such as "He's Too Sexy for His Fat," treat Chris as the couple's own child.
 17|5|L|Behind the scenes|Written by Alex Carter|The script is by Alex Carter, with Greg Colton directing. It carries production code HACX04.
-17|5|L|Behind the scenes|2.60 million on premiere night|About 2.60 million people watched the first U.S. broadcast on November 4, 2018.
 17|5|L|Small facts|A gun for Lois's birthday|Carter surprises Lois with a gun as a birthday present. After an accident, the Griffins have to look after him.
 17|5|R|Places|Antarctica|Babs is away on this continent, which is why Carter's care falls to the Griffins.
 17|5|R|Brands & games|Vine|Lois tells Chris that he bought this short-video app and shut it down, and the exchange repeats again and again like one of its looping clips.
 17|5|L|Behind the scenes|Not the real Shaquille O'Neal|Aries Spears does the angry Shaquille O'Neal at breakfast.
-17|5|L|Behind the scenes|A score helped by the jokes|Jesse Bereta of Bubbleblabber gave the episode 7 out of 10 and was glad to see plenty of quick cutaways again.
 17|6|R|Books & stage|Romeo and Juliet|Meg has a part in the Shakespeare play.
 17|6|R|Books & stage|Hair|Meg performs in the 1960s counterculture musical.
 17|6|R|Books & stage|Oklahoma!|Meg sings "The Farmer and the Cowman" from this Rodgers and Hammerstein show.
@@ -7002,11 +6713,9 @@ const NOTES_RAW = String.raw`
 17|6|L|Small facts|Stewie and the grape|Stewie chokes on a whole grape, a familiar worry for parents, though some believe the danger is exaggerated.
 17|6|L|Contradictions and retcons|Chris is Jewish by descent|Chris says that he is not Jewish. According to "Family Goy," he has Jewish ancestry through Lois.
 17|6|L|Behind the scenes|Written by Billy Domineau|Billy Domineau wrote the script and Jerry Langford directed it. The production code is HACX05.
-17|6|L|Behind the scenes|2.29 million on premiere night|On November 11, 2018, the Fox premiere drew roughly 2.29 million viewers.
 17|6|L|Small facts|Chris tries trade school|Principal Shepherd suggests a vocational school for Chris, and Chris enrolls.
 17|6|L|Small facts|Shepherd keeps score|Principal Shepherd tricks Peter with a "say what?" joke during a meeting about Chris's grades and chalks up a point for himself on the board.
 17|6|L|Behind the scenes|Kevin Swanson's voice|Scott Grimes, who also starred on Seth MacFarlane's series "The Orville," voices Joe's son, Kevin.
-17|6|L|Behind the scenes|Half marks|Jesse Bereta of Bubbleblabber gave this one 5 out of 10. The critic's favorite part was Stewie signing Meg up for every role in the school play.
 17|7|R|People|Lacey Chabert|The original voice of Meg is represented by a character called Throwback Meg.
 17|7|R|People|Tara Lipinski|Stewie's story about speed skaters is told to the Olympic figure skating champion.
 17|7|R|People|Gloria Allred|The lawyer is seen in a real press conference clip, with Chris's face covering her client's.
@@ -7023,7 +6732,6 @@ const NOTES_RAW = String.raw`
 17|7|L|Hidden details|Meg shouts her old actor's name|When Meg charges into battle, she yells "Lacey Chabert!," the name of the first performer to voice her.
 17|7|L|Contradictions and retcons|Too much kick in the rifle|Meg's rifle jumps when she fires. A real biathlon rifle hardly moves at all.
 17|7|L|Behind the scenes|Written by Artie Johann|Steve Robertson directed from a script by Artie Johann, under production code HACX01. It is number 1 in its production run but aired seventh in the season.
-17|7|L|Behind the scenes|2.66 million on premiere night|About 2.66 million people watched the first U.S. broadcast on November 18, 2018.
 17|7|L|Small facts|Meg makes the Olympic team|Meg qualifies for the U.S. team as a biathlete, hoping to surprise her family.
 17|7|R|Places|North Korea|Meg's Winter Games go off course when Peter ends up in this country.
 17|7|L|Behind the scenes|Garth Brooks and Ron Howard impressions|Ross Marquand of "The Walking Dead" voices Garth Brooks, and Jim Meskimen voices Ron Howard.
@@ -7034,7 +6742,6 @@ const NOTES_RAW = String.raw`
 17|8|L|Callbacks across seasons|Clips in Herbert's number|Herbert's musical number is filled with clips of him and Chris from "Brian the Bachelor," "Play It Again, Brian," "Chris Cross," and "The Courtship of Stewie's Father."
 17|8|L|Behind the scenes|A fifth Emmy for MacFarlane|Seth MacFarlane's voice work here won him the fifth Primetime Emmy of his career.
 17|8|L|Behind the scenes|Written by Mark Hentemann|The script is by Mark Hentemann, with Brian Iles directing. It carries production code HACX07.
-17|8|L|Behind the scenes|2.72 million on premiere night|On December 2, 2018, the Fox premiere drew roughly 2.72 million viewers.
 17|8|L|Small facts|Two con men, one heiress|Stewie agrees to help Brian charm a rich widow, and then finds that Quagmire is working the very same scheme on her.
 17|8|L|Small facts|Herbert picks the wrong Griffin|Peter shows Chris how to mow lawns, and Herbert takes Peter for another chubby boy. Chris is jealous of the attention.
 17|8|L|Behind the scenes|Three voices from Newport|Christine Baranski, Christina Pickles, and Wendy Schaal all voice wealthy Newport heiresses.
@@ -7051,7 +6758,6 @@ const NOTES_RAW = String.raw`
 17|9|L|Contradictions and retcons|Pete, Pat, or the Patriot?|The mascot of Pawtucket Patriot Ale is wrongly called "Pawtucket Pat" at one point. Pat was the man who used to own the brewery.
 17|9|L|Contradictions and retcons|Brian is no beagle|Brian calls his fame "Beaglemania." Seth MacFarlane has said that Brian is a white Lab, and "Road to the Multiverse" shows it.
 17|9|L|Behind the scenes|Written by Chris Regan|Chris Regan wrote the script and John Holmquist directed it. The production code is FACX20. The FACX prefix belongs to the production run that mostly aired in season 16.
-17|9|L|Behind the scenes|3.50 million on premiere night|About 3.50 million people watched the first U.S. broadcast on December 9, 2018.
 17|9|L|Small facts|Demoted to recycling|The brewery's new bosses, the married couple Bert and Sheila, move Peter down to the recycling job before making him the face of the beer.
 17|9|R|Brands & games|Spuds MacKenzie|Brian starts as Peter's sidekick in the beer ads and outshines him as a party dog in the mold of this 1980s Bud Light mascot.
 17|9|L|Small facts|Two bosses, one sentence|Bert and Sheila introduce themselves to the brewery staff by speaking alternate words of the same sentence.
@@ -7070,7 +6776,6 @@ const NOTES_RAW = String.raw`
 17|10|L|Small facts|Dr. Hartman plans to marry|Dr. Hartman says he is getting married and will take his husband's last name, Ramirez.
 17|10|L|Hidden details|Stewie burns dinner, too|Stewie overcooks a pizza at the end, which echoes the meal that Doris Billingsly burned.
 17|10|L|Behind the scenes|Written by Mike Desilets|Joseph Lee directed from a script by Mike Desilets, under production code HACX08.
-17|10|L|Behind the scenes|2.42 million on premiere night|On January 6, 2019, the Fox premiere drew roughly 2.42 million viewers.
 17|10|L|Small facts|White hair from a ghost hunt|A ghost hunt goes wrong and turns Peter's hair white. The new look gets him a job as a local news anchor.
 17|10|L|Small facts|Fake news at Channel 5|As an anchor, Peter reports made-up stories and feuds with Tom Tucker.
 17|10|R|Brands & games|Zillow|Joe asks the guys whether they ever browse this real estate site. Quagmire starts to shut him down, and Stewie wants to hear more.
@@ -7088,10 +6793,9 @@ const NOTES_RAW = String.raw`
 17|11|L|Behind the scenes|Michael Flynn became Roger Stone|Former national security adviser Michael Flynn was supposed to appear. The writers felt he was old news by late in production, so Roger Stone took his place.
 17|11|L|Behind the scenes|The gag that nearly died in paperwork|Patrick Meighan tossed out the Sleepy Hollow joke at random, Richard Appel recalled. Getting permission for the footage was so much trouble that the gag was almost cut.
 17|11|L|Behind the scenes|Written by Patrick Meighan|The script is by Patrick Meighan, with Joe Vaux directing. It carries production code HACX09.
-17|11|L|Behind the scenes|4.04 million on premiere night|About 4.04 million people watched the first U.S. broadcast on January 13, 2019. That was the biggest audience of season 17.
+17|11|L|Behind the scenes|The biggest audience of season 17|About 4.04 million people watched on January 13, 2019, more than for any other episode that season.
 17|11|L|Behind the scenes|The first full Trump episode|The show had mocked Donald Trump and other Republicans before, but this was the first episode built around him.
 17|11|L|Behind the scenes|Trouble before it aired|A joke about Trump and his daughter Ivanka at the end of "Hefty Shades of Gray" stirred up controversy a week before this episode was shown.
-17|11|L|Behind the scenes|Poor reviews, big audience|Critics reviewed the episode negatively. It was last in its time slot but third on Fox for the night.
 17|11|L|Small facts|Peter joins the White House|The story picks up from "Hefty Shades of Gray." Trump invites Peter to be his press secretary.
 17|11|L|Small facts|Two days a week|Touring the White House, Peter says it is so nice that he understands why Trump spends two days a week there.
 17|11|L|Behind the scenes|One story grew into two|Richard Appel said this began with the previous episode's plot about Peter inventing news. The writers decided that President Trump would like such a person, and a second part was born.
@@ -7112,7 +6816,6 @@ const NOTES_RAW = String.raw`
 17|12|L|Hidden details|What the robot says about Brian|Brian has a fling with his own robot copy, which later goes to the marina to meet men. Stewie had said the robot would do nothing that Brian would not do.
 17|12|L|Contradictions and retcons|Cleveland and Joe understand Stewie|Cleveland and Joe talk about fashion with Stewie, so both must be able to understand him.
 17|12|L|Behind the scenes|Written by Patrick Meighan|Patrick Meighan wrote the script and John Holmquist directed it. The production code is HACX10.
-17|12|L|Behind the scenes|1.81 million on premiere night|On February 10, 2019, the Fox premiere drew roughly 1.81 million viewers.
 17|12|L|Small facts|A birthday crisis for Brian|After his birthday, Brian is depressed that he has never written his life story. Stewie offers to help and then builds a robot double of Brian instead.
 17|12|L|Small facts|The massage parlor raid|A new massage parlor opens and Peter is eager to go. He finds out it is a front for prostitution when Joe and the police raid it.
 17|12|R|Brands & games|Raisin Bran|Stewie offers a mock slogan for the Post version of this cereal that ranks it below the Kellogg's one.
@@ -7126,12 +6829,10 @@ const NOTES_RAW = String.raw`
 17|13|L|Callbacks across seasons|Ida sets Peter straight|Quagmire's parent Ida, a transgender woman, comes to Peter's rescue after he exploits a false identity for benefits at work. Peter finally sees that he behaved badly.
 17|13|L|Small facts|Quagmire gets the last punch|Peter wakes from the operation that undoes his mix-up, and Quagmire immediately runs in and hits him.
 17|13|L|Behind the scenes|Written by Wellesley Wild|Steve Robertson directed from a script by Wellesley Wild, under production code HACX11.
-17|13|L|Behind the scenes|2.23 million on premiere night|About 2.23 million people watched the first U.S. broadcast on February 17, 2019.
 17|13|L|Small facts|A misunderstanding at the ballpark|Peter uses the transgender restroom at a baseball game and is taken for transgender. He keeps up the act because Bert and Sheila reward it at work.
 17|13|L|Small facts|The low ceiling fan club|An accident at a club with low ceiling fans puts Peter in a coma. While he is out, Bert and Sheila arrange gender reassignment surgery for him.
 17|13|L|Small facts|Ice cream in an athletic cup|At the ballpark, Joe eats ice cream out of an athletic cup because the stand has run out of the usual souvenir batting helmets.
 17|13|L|Small facts|Peter screams at a mouse|Meg heads for the ladies' room saying it cannot be that bad. A high-pitched scream follows, and it is Peter who comes out, having seen a mouse.
-17|13|L|Behind the scenes|A surprise eight|Jesse Bereta of Bubbleblabber gave the episode 8 out of 10. The critic thought the writers handled a touchy subject with care and praised the jokes in the background.
 17|13|L|Behind the scenes|An uncredited Conan O'Brien|Maurice LaMarche does a Conan O'Brien impression here without being listed in the credits.
 17|14|R|People|James Franco|Peter, stuck on the stairs, pretends to be the actor in a joke about his reputation.
 17|14|R|Music|Faith|Peter embarrasses himself by missing the silent moment in this George Michael song.
@@ -7142,7 +6843,6 @@ const NOTES_RAW = String.raw`
 17|14|L|Hidden details|A spin-off as a reward|Caught in Quagmire's basement, Peter promises a spin-off to whichever friend frees him first. He then rules out Cleveland, who has already had one.
 17|14|L|Hidden details|Quahog beer in a cutaway|A can of Pawtucket Patriot Ale is on the TV tray of the recently divorced man in the gag.
 17|14|L|Behind the scenes|Written by Anthony Blasucci|The script is by Anthony Blasucci, with Mike Kim directing. It carries production code HACX12.
-17|14|L|Behind the scenes|2.10 million on premiere night|On March 3, 2019, the Fox premiere drew roughly 2.10 million viewers.
 17|14|L|Small facts|Why Peter takes the stairs|Peter avoids the brewery elevator because he does not want to ride with a certain coworker. He cannot make the climb, and Joe fails to rescue him.
 17|14|L|Small facts|A fire alarm and a scolding|Stuck on the stairs, Peter sets off the fire alarm by accident. Bert and Sheila reprimand him for the water damage and for being too heavy to climb.
 17|14|L|Small facts|Lois's suspicious short story|Brian reads a piece Lois wrote for her creative writing club. One character sounds like Horatio, a Stop & Shop worker, and he and Stewie suspect an affair.
@@ -7164,7 +6864,6 @@ const NOTES_RAW = String.raw`
 17|15|L|Callbacks across seasons|Quahog changes its mind on John Mayer|In "Brian the Bachelor," Chris spray-painted a garage to say the world had heard enough John Mayer. Here Peter tags a rock asking for more.
 17|15|L|Callbacks across seasons|Giggity as a paternity test|Quagmire works out a family tie from the word "giggity," just as he did with Anna Lee in "Quagmire's Baby."
 17|15|L|Behind the scenes|Written by Kevin Biggins|Kevin Biggins wrote the script and Julius Wu directed it. The production code is HACX13.
-17|15|L|Behind the scenes|2.25 million on premiere night|About 2.25 million people watched the first U.S. broadcast on March 10, 2019.
 17|15|R|People|Mandy Moore|The singer and actress voices Courtney, the prom-goer who turns out to be Quagmire's daughter.
 17|15|L|Small facts|Prom chaperones|Quagmire meets Courtney because the guys volunteer to supervise the high school prom. He confirms the family link with a DNA kit he keeps for emergencies.
 17|15|L|Small facts|A camping trip for fathers and daughters|Quagmire takes being a parent seriously and brings Courtney along with Peter and Meg on a camping trip that goes wrong.
@@ -7198,7 +6897,6 @@ const NOTES_RAW = String.raw`
 17|16|L|Behind the scenes|New Phone, Who Dis? without commentary|The Season 17 DVD includes the made-up episode as an extra, playable without the characters talking over it.
 17|16|L|Behind the scenes|Old jokes finally get used|The DVD commentary says most of the cutaway and television jokes here were leftovers saved from earlier scripts.
 17|16|L|Behind the scenes|Written by Damien Fahey|Greg Colton directed from a script by Damien Fahey, under production code HACX14.
-17|16|L|Behind the scenes|2.01 million on premiere night|On March 24, 2019, the Fox premiere drew roughly 2.01 million viewers.
 17|16|L|Small facts|Lois walks out of the recording|During the commentary, Lois learns that Peter was once married to Sarah Paulson. She declares the marriage finished and leaves the booth.
 17|16|L|Small facts|The cast breaks the news|Seth MacFarlane and the other voice actors join the family and tell them they are fictional. Lois comes back and decides to make the best of it.
 17|16|L|Behind the scenes|Two soundtracks to juggle|The story in the booth and the story on the screen run at the same time. Director Greg Colton had to make sure that both of them still made sense.
@@ -7216,7 +6914,6 @@ const NOTES_RAW = String.raw`
 17|17|R|Brands & games|Margaritaville|The trash island contains heaps of discarded margarita machines from Jimmy Buffett's brand.
 17|17|L|Small facts|Bruce takes out the trash|Bruce picks up yet another job, this time in waste management, to go with his very long resume.
 17|17|L|Behind the scenes|Written by Steve Callaghan|The script is by Steve Callaghan, with Jerry Langford directing. It carries production code HACX06. It is number 6 in its production run but aired 17th in the season.
-17|17|L|Behind the scenes|2.15 million on premiere night|About 2.15 million people watched the first U.S. broadcast on March 31, 2019.
 17|17|L|Small facts|A tricycle in the trash|Peter throws away Stewie's tricycle, and Stewie sets off for Garbage Island to get it back.
 17|17|L|Small facts|Brian wants to stay|Brian goes along to Garbage Island and likes its easy way of life so much that he decides not to leave.
 17|17|L|Behind the scenes|Two voices from Archer|Judy Greer voices the Luna Bar lover, and Chris Parnell voices Doug. The two also work together on "Archer."
@@ -7248,7 +6945,6 @@ const NOTES_RAW = String.raw`
 17|18|L|Small facts|Chris may not be able to read|Chris cannot make out the note Lois leaves, which suggests that he never learned to read.
 17|18|L|Hidden details|The corn website is real|The address shown in the "Internet corn" cutaway worked in real life and sent visitors to the official Family Guy site.
 17|18|L|Behind the scenes|Written by Cherry Chevapravatdumrong|Cherry Chevapravatdumrong wrote the script and Brian Iles directed it. The production code is HACX15.
-17|18|L|Behind the scenes|1.95 million on premiere night|On April 28, 2019, the Fox premiere drew roughly 1.95 million viewers.
 17|18|L|Small facts|Tricia's book starts it|Lois gets the idea from "Throw It Away," a book Tricia Takanawa promotes on Joyce Kinney's show The Flow.
 17|18|L|Small facts|Lois throws out the family|Lois takes the purge so far that she evicts her husband and children along with their things. Left with nothing, she becomes depressed.
 17|18|L|Behind the scenes|An Emmy nomination for Borstein|Alex Borstein was nominated for the 2019 character voice Emmy for this episode. Castmate Seth MacFarlane won it for "Con Heiress."
@@ -7267,13 +6963,12 @@ const NOTES_RAW = String.raw`
 17|19|L|Callbacks across seasons|Beatles songs still cost too much|The joke about unaffordable Beatles music continues from the episode before. American Dad! had made the same joke in "Top of the Steve" about two months earlier.
 17|19|L|Callbacks across seasons|Brian's recycled scream|As the Hummer flings Brian and Stewie over the horizon, Brian's yell is the same recording heard in "Quagmire's Dad."
 17|19|L|Behind the scenes|Written by Chris Regan|Joe Vaux directed from a script by Chris Regan, under production code HACX17.
-17|19|L|Behind the scenes|1.72 million on premiere night|About 1.72 million people watched the first U.S. broadcast on May 5, 2019. That was the smallest audience of season 17.
+17|19|L|Behind the scenes|The smallest audience of season 17|About 1.72 million people watched on May 5, 2019, fewer than for any other episode that season.
 17|19|L|Small facts|Refrigerator Meg|After a family trip to a convention for online stars, Meg finds fame as "Refrigerator Meg." Her junk food lifestyle costs her both feet to type 2 diabetes.
 17|19|L|Small facts|Brian wrecks the Prius|Brian nods off at the wheel and crashes his Toyota Prius. The body shop lends him a Hummer, and he likes the feeling of power too much to give it back.
 17|19|R|People|Denis Leary|The comedian voices the body shop owner who puts Brian in a loaner Hummer.
 17|19|R|People|Sam Elliott|The gravel-voiced actor narrates parts of Brian's Hummer story.
 17|19|R|Brands & games|Hummer|Brian trades his hybrid for one of these oversized trucks and does not want to return it.
-17|19|L|Behind the scenes|Meg's big year|Jesse Bereta of Bubbleblabber gave the episode 6.5 out of 10 and was struck by how many season 17 stories belonged to Meg.
 17|20|R|TV|Batman|A touch of the 1960s show's theme is worked into the closing credits music as a salute to West.
 17|20|R|Movies|Navajo Joe|The Western's theme plays when Brian notices Quagmire's campaign posters.
 17|20|R|Music|Right Here Waiting|The Richard Marx ballad plays over the clip reel remembering Mayor West.
@@ -7293,7 +6988,6 @@ const NOTES_RAW = String.raw`
 17|20|L|Callbacks across seasons|Tribute clip of Adam We|The tribute revives the "Adam We" line from "Breaking Out Is Hard to Do," in which the mayor's name is cut short.
 17|20|L|Callbacks across seasons|Tribute clip with Stratego|In a second clip from "You May Now Kiss the...Uh...Guy Who Receives," the mayor throws up pieces from the board game Stratego.
 17|20|L|Behind the scenes|Written by Artie Johann|The script is by Artie Johann, with Joseph Lee directing. It carries production code HACX16.
-17|20|L|Behind the scenes|1.78 million on premiere night|On May 12, 2019, the Fox premiere drew roughly 1.78 million viewers.
 17|20|L|Small facts|Brian's petition|It is Brian who successfully petitions to have James Woods High School renamed for the late mayor.
 17|20|L|Small facts|Quagmire runs out of spite|Brian enters the race for mayor, and Quagmire becomes a candidate only to oppose him. He sabotages Brian at the debate.
 17|20|L|Small facts|The campaign bus on the cliff|Brian confronts Quagmire on his campaign bus and knocks out the driver by accident. The crash leaves the two rivals trapped in a bus hanging over a cliff.
@@ -7314,7 +7008,6 @@ const NOTES_RAW = String.raw`
 18|1|L|Hidden details|Chad disappears without a word|Meg's potential boyfriend Chad is simply gone once the Griffins get home, and nobody explains it.
 18|1|L|Small facts|Nick Viall's birthday episode|Guest star Nick Viall turned 39 on the day this episode first aired.
 18|1|L|Behind the scenes|Written by Travis Bowe|John Holmquist directed from a script by Travis Bowe, under production code HACX18. The HACX prefix belongs to the production run that mostly aired in season 17.
-18|1|L|Behind the scenes|1.88 million on premiere night|About 1.88 million people watched the first U.S. broadcast on September 29, 2019.
 18|1|R|Movies|The Poseidon Adventure|The second half follows this 1972 disaster film: a rogue wave flips the cruise ship and the survivors climb toward the hull.
 18|1|L|Small facts|Layoffs at the brewery|Cutbacks mean one male employee has to go, and it comes down to Peter and one other man. Peter blacks out from stress, and Dr. Hartman prescribes yacht rock.
 18|1|L|Small facts|Brian travels as cargo|When the group boards the Yacht Rock Cruise, Brian is put in a dog crate and stowed below deck. The others find him again on their climb to the hull.
@@ -7324,7 +7017,6 @@ const NOTES_RAW = String.raw`
 18|1|L|Behind the scenes|A later time slot|Family Guy moved to 9:30 on Sunday nights with this season, because Fox had put newer cartoons earlier in the evening.
 18|1|L|Behind the scenes|Alan Parsons sails along|Musician Alan Parsons is a guest here as himself, on the same cruise as Kenny Loggins.
 18|1|L|Behind the scenes|Chad's voice|Lucas Grabeel of "High School Musical" voices Chad, the boy who gets close to Meg.
-18|1|L|Behind the scenes|Too many deep cuts?|Jesse Bereta of Bubbleblabber gave the premiere 6 out of 10. The critic said some of the soft rock jokes are so obscure that viewers may have to look them up.
 18|2|R|People|Darryl Tait|The wheelchair backflip clip shows a real stunt performed by this athlete.
 18|2|R|People|Jerry Seinfeld|Quagmire says the comedian's name as "Steinfeld" and gives him the wrong catchphrase.
 18|2|R|People|Steve Martin|The catchphrase that Quagmire credits to Seinfeld is a nod to this comedian's "excuse me" routine.
@@ -7342,24 +7034,21 @@ const NOTES_RAW = String.raw`
 18|2|L|Contradictions and retcons|Not every teammate is a child|Quagmire claims to be the only adult on the kids' team, but teammates Meg and Kevin Swanson are 18 and 25.
 18|2|L|Contradictions and retcons|Brian had a real publisher|Quagmire mocks Brian as merely self-published. However, Penguin put out Wish It, Want It, Do It in "Brian Writes a Bestseller."
 18|2|L|Behind the scenes|Written by Tom Devanney|The script is by Tom Devanney, with Steve Robertson directing. It carries production code HACX19. The HACX prefix belongs to the production run that mostly aired in season 17.
-18|2|L|Behind the scenes|2.31 million on premiere night|On October 6, 2019, the Fox premiere drew roughly 2.31 million viewers.
 18|2|L|Small facts|The lost million-dollar idea|The guys wake up hung over, sure they had a brilliant business idea the night before and unable to recall it. They start wearing police-grade body cameras on nights out.
 18|2|L|Small facts|The footage is already public|Joe lets slip that everything the body cameras record goes straight online, including Quagmire's night with a stranger. Ida sees the video.
 18|2|L|Small facts|Brian and Ida try a relationship|Brian runs into Ida at a hotel bar and they spend another night together. This time they decide to date, and Quagmire objects fiercely.
 18|2|L|Behind the scenes|A real Shark|Robert Herjavec, an investor on "Shark Tank," plays himself in the guys' forgotten sales pitch.
-18|2|L|Behind the scenes|Hardly any cutaways|Jesse Bereta of Bubbleblabber gave this 5 out of 10 and counted only about five cutaways in the first two episodes of season 18.
+18|2|L|Behind the scenes|Hardly any cutaways|A reviewer for Bubbleblabber counted only about five cutaways in the first two episodes of season 18.
 18|3|R|Brands & games|The Minister's Cat|The characters play this Victorian parlor game, in which players clap in rhythm and describe a cat alphabetically.
 18|3|L|Small facts|Silent friends at the fire|Peter's buddies are present for the fire and what follows, but not one of them speaks.
 18|3|L|Small facts|Peter's aw, shucks pun|Peter's "Aw, shucks!" is a play on words about shucking oysters.
 18|3|L|Behind the scenes|Written by Mark Hentemann and Ted Jessup|Mark Hentemann and Ted Jessup wrote the script and Mike Kim directed it. The production code is HACX20. The HACX prefix belongs to the production run that mostly aired in season 17.
-18|3|L|Behind the scenes|1.82 million on premiere night|About 1.82 million people watched the first U.S. broadcast on October 13, 2019.
 18|3|L|Small facts|A shelf of participation awards|Brian points out that Stewie's race medal is only for taking part. Stewie then sees that every medal and trophy he owns is the same kind.
 18|3|L|Small facts|Stewie burns the house down|Furious about his awards, Stewie accidentally sets the Griffin house on fire. The family has to move in with Carter and Babs for a while.
 18|3|L|Small facts|Fifth place still counts|Stewie enters a pie contest to win something real and comes in fifth. He cheers up when Brian explains that only a few entrants go home with a ribbon.
 18|3|L|Small facts|Babs was not born rich|Hiding in the garage from Lois's high-society mood, Peter learns from Babs that she comes from a modest background, as he does.
 18|3|L|Small facts|Carter goes undercover as a trucker|Babs leaves Carter and goes back to her hometown. Peter dresses Carter as a trucker to win her back, and she ends up saving Carter from a fight.
 18|3|R|People|Colin Kaepernick|At Stewie's race, a child with a name based on this quarterback kneels for the anthem. Peter boos, then complains when the boy stands and blocks his view.
-18|3|L|Behind the scenes|Rescued by a cereal gag|Jesse Bereta of Bubbleblabber scored the episode 5 out of 10 but had kind words for its cutaways, including the one about German cereal.
 18|4|R|Books & stage|Bible|Unemployable Neck-Tattoo Guy's ink cites Isaiah 58:11, a verse promising guidance and strength in dry lands.
 18|4|R|Music|Pennsylvania 6-5000|Joe sings over the Glenn Miller tune to close the episode.
 18|4|L|Small facts|No lines for Meg|Meg does not say a word in the entire episode.
@@ -7371,14 +7060,13 @@ const NOTES_RAW = String.raw`
 18|4|L|Contradictions and retcons|Working out grown-up Chris's age|Chris says Joe and Peter were best friends for 20 years. Chris was 13 when the two met in "A Hero Sits Next Door," making him about 33 in the spinoff.
 18|4|L|Contradictions and retcons|The Hollywood sign keeps its D|The BoJack Horseman spoof shows a complete Hollywood sign, although that series is missing the final letter for most of its run.
 18|4|L|Behind the scenes|Written by Kirker Butler|Greg Colton directed from a script by Kirker Butler, under production code JACX02.
-18|4|L|Behind the scenes|2.64 million on premiere night|On October 20, 2019, the Fox premiere drew roughly 2.64 million viewers. That was the biggest audience of season 18.
+18|4|L|Behind the scenes|The biggest audience of season 18|About 2.64 million people watched on October 20, 2019, more than for any other episode that season.
 18|4|L|Small facts|Three pilots for the focus group|The reboots tested are "Lois!", with Lois after a brewery promotion, "The Q", a teen mystery about Meg's murder, and "Family Guy Again", built on unpopular characters.
 18|4|L|Small facts|The Q's young detectives|In the teen drama reboot, Chris, Ruth, Patty, and Neil are the leads who have to work out who killed Meg.
 18|4|L|Small facts|A spin-off nobody asked for|"Family Guy Again" is led by Chris, Joe, and Tricia Takanawa, on the idea that they are the show's least popular characters.
 18|4|R|Brands & games|Netflix|After the three pilots, Peter comes in with more ideas, among them a version of the show made for this streaming service.
 18|4|L|Behind the scenes|The Fox bosses return|Gary Newman and Dana Walden play themselves again. The two network executives were also in "Inside Family Guy."
 18|4|L|Behind the scenes|Smarmy J. Tiestraightener III|Chris Parnell voices a character with this grand name.
-18|4|L|Behind the scenes|The high point of the season|Jesse Bereta of Bubbleblabber, who was cool toward season 18 as a whole, picked this as its highlight.
 18|5|R|Movies|Ghostbusters|Peter traps the mayor's ghost with a proton pack and proposes keeping him until a replacement mayor is found.
 18|5|R|Books & stage|Guns, Germs, and Steel|Peter brings up the book at camp while discussing how Christianity spread around the world.
 18|5|R|Music|Fernando|The ABBA song accompanies the gag involving a moose head.
@@ -7391,7 +7079,6 @@ const NOTES_RAW = String.raw`
 18|5|L|Callbacks across seasons|Office Depot repeats the Target joke|Stewie's Office Depot cutaway has the same structure as the Target one in "Island Adventure."
 18|5|L|Contradictions and retcons|Stewie gets Diana's outfit wrong|Stewie's landmine-walk look is not accurate. Princess Diana wore a white shirt with a protective vest that day.
 18|5|L|Behind the scenes|Written by Steve Callaghan|The script is by Steve Callaghan, with Jerry Langford directing. It carries production code JACX03.
-18|5|L|Behind the scenes|1.61 million on premiere night|About 1.61 million people watched the first U.S. broadcast on November 3, 2019.
 18|5|L|Small facts|The Barista Cats|Quagmire wants a hobby apart from his love life and opens a cat cafe by that name. Brian protests until it is shut down.
 18|5|L|Small facts|An emotional-support dog|Brian breaks his leg during the feud, and Quagmire nurses him. They make peace, and Brian offers to be Quagmire's support animal.
 18|5|L|Small facts|Christian camp for Meg and Chris|Lois takes Meg and Chris to a Christian camp after they get into trouble at school.
@@ -7420,13 +7107,11 @@ const NOTES_RAW = String.raw`
 18|6|L|Callbacks across seasons|Kimi at the bachelor party|Kimi, a character from "Take My Wife," can be seen at Peter's bachelor party.
 18|6|L|Hidden details|Peter's files need no WiFi|Peter pulls up adult videos of men while the WiFi is down, a hint that they are saved on the computer.
 18|6|L|Behind the scenes|Written by Mark Hentemann|Mark Hentemann wrote the script and Joe Vaux directed it. The production code is JACX05.
-18|6|L|Behind the scenes|2.19 million on premiere night|On November 10, 2019, the Fox premiere drew roughly 2.19 million viewers.
 18|6|L|Small facts|No Wi-Fi, so a story|Peter and Lois tell the tale of their wedding only because the home internet has gone down.
 18|6|R|People|Daisy Fuentes|In the 1990s flashback, Carter hires this television host to lure Peter away from Lois.
 18|6|R|Places|Fenway Park|Peter and Lois are married at this Boston ballpark in the story they tell.
 18|6|R|Brands & games|Blockbuster|In the 1990s story, Quagmire announces a promotion at this video rental chain, and his friends applaud in the style of a sitcom theme.
 18|6|L|Behind the scenes|Beavis and Butt-Head are really them|Mike Judge, who created Beavis and Butt-Head and voices both, plays the pair in this trip back to the 1990s.
-18|6|L|Behind the scenes|A pleasant surprise for one critic|Jesse Bereta of Bubbleblabber listed the wedding story among the best episodes of season 18 because of its 1990s mood.
 18|7|R|Brands & games|Facebook|Meg likes the check-in that Peter and Lois post there from an adult bookstore.
 18|7|R|Music|Smash Mouth|The band has a gig lined up at the adult bookstore where Peter and Lois go shopping.
 18|7|R|Books & stage|Achilles|Stewie plays the Trojan War hero from Greek myth who is known for his vulnerable heel.
@@ -7447,7 +7132,6 @@ const NOTES_RAW = String.raw`
 18|7|L|Callbacks across seasons|Meg did the light switch scene first|Meg had already spoofed the lamp-flicking moment from Fatal Attraction in "Barely Legal."
 18|7|L|Small facts|The film's child was a daughter|Stewie fills the role of the couple's child, but in Fatal Attraction the Gallaghers have a girl named Ellen.
 18|7|L|Behind the scenes|Written by Matt Pabian and Matt McElaney|Steve Robertson directed from a script by Matt Pabian and Matt McElaney, under production code JACX10.
-18|7|L|Behind the scenes|1.92 million on premiere night|About 1.92 million people watched the first U.S. broadcast on November 17, 2019.
 18|7|L|Small facts|An anniversary anthology|The three love stories are staged because it is Peter and Lois's wedding anniversary.
 18|7|R|Brands & games|Costco|Juliet kisses Romeo hoping for leftover poison and tastes only a hot dog from this warehouse store.
 18|8|R|Music|At Last|The Etta James classic plays as Stewie marries inmate Clint Beltran.
@@ -7467,14 +7151,12 @@ const NOTES_RAW = String.raw`
 18|8|L|Small facts|Bonnie has a sister|Bonnie turns out to have a sister, whose husband is disabled just as Joe is.
 18|8|L|Callbacks across seasons|Joe can do voices|Joe reveals a gift for impressions, much as Cleveland did in "Ocean's Three and a Half."
 18|8|L|Behind the scenes|Written by Alex Carter|The script is by Alex Carter, with Brian Iles directing. It carries production code JACX04.
-18|8|L|Behind the scenes|2.28 million on premiere night|On November 24, 2019, the Fox premiere drew roughly 2.28 million viewers.
 18|8|L|Small facts|Jailed to dodge the in-laws|Peter gets himself and his three friends arrested so they can skip a Thanksgiving dinner with all of Lois's relatives.
 18|8|L|Small facts|The other Chalmers|The arresting officer is a police superintendent named Chalmers, said to be the twin of the school superintendent on The Simpsons.
 18|8|L|Small facts|Too many people had the same idea|So many others got arrested to avoid the holiday that the local jail is full. The guys are sent to the state penitentiary instead.
 18|8|L|Small facts|Peter's initiation|In prison each of the four joins a different gang. The only one that will take Peter says he must stab Cleveland to get in.
 18|8|L|Behind the scenes|One voice, two Chalmerses|Hank Azaria is the voice of Superintendent Chalmers on The Simpsons, so the police superintendent of the same name sounds just like him.
 18|8|L|Behind the scenes|Danny Trejo goes to prison|Danny Trejo voices Clint Beltran. The actor had been on the show as himself in "Dog Bites Bear."
-18|8|L|Behind the scenes|An odd setting for Thanksgiving|Jesse Bereta of Bubbleblabber gave the episode 7 out of 10 and thought the prison was a strange place for a holiday story that works anyway.
 18|9|R|Movies|Paul Blart: Mall Cop|Meg causes a scene at another mall and is thrown out under a ban in this security guard's name.
 18|9|R|People|Jimmy Connors|This tennis champion makes a guest appearance as himself.
 18|9|L|Hidden details|The real Santa works every mall|Meg finally finds the Santa she met at the first mall. He is the genuine article, who drops in on every mall at least once a year.
@@ -7483,7 +7165,6 @@ const NOTES_RAW = String.raw`
 18|9|L|Small facts|Peter owns a fancy vomit hat|When Brian explains what upset Meg at the mall, a sickened Stewie makes use of a dress hat that Peter keeps for just that purpose.
 18|9|L|Quahog history|Seamus has a son named Woody|The episode introduces the wooden fisherman's boy, who has the same peg arms and legs as his father.
 18|9|L|Behind the scenes|Written by Travis Bowe|Travis Bowe wrote the script and John Holmquist directed it. The production code is JACX06.
-18|9|L|Behind the scenes|2.30 million on premiere night|About 2.30 million people watched the first U.S. broadcast on December 15, 2019.
 18|9|R|Movies|Moana|Brian explains Meg's reaction to Santa using the titles of two Disney films, saying he has to be careful now that Disney owns the show.
 18|9|L|Behind the scenes|A Sunday recap show|In spring 2020, Fox and the streaming service Caffeine ran The AniDom Beyond Show, a live recap hour hosted by Andy Richter. Its Family Guy installment on May 10, 2020, featured Richard Appel and Seth Green.
 18|9|L|Behind the scenes|The Subway manager|Chris Parnell voices the manager in the Subway gag.
@@ -7496,11 +7177,9 @@ const NOTES_RAW = String.raw`
 18|10|L|Small facts|Peter can stop time|Peter calls a time-out on his marriage by freezing everything, a trick he says he picked up at wizard school.
 18|10|L|Small facts|Connie's campaign against Lois|After her third offense gets her expelled, Connie makes fake Facebook groups in Lois's name, sticks false bumper stickers on her car, and buys every paper towel in the store.
 18|10|L|Behind the scenes|Written by Kevin Biggins|Joseph Lee directed from a script by Kevin Biggins, under production code JACX08.
-18|10|L|Behind the scenes|1.85 million on premiere night|On January 5, 2020, the Fox premiere drew roughly 1.85 million viewers.
 18|10|L|Small facts|Lois becomes a murder suspect|Lois threatens Connie in public, and then Connie is reported killed in a crash caused by tampered brakes. Lois is the main suspect.
 18|10|L|Small facts|How Connie faked her death|Joe reveals that Connie is alive. She had put a blonde wig on a body and left it in her car to fool the police.
 18|10|L|Small facts|Peter's failed investigation|Realizing he would have to look after himself with Lois locked up, Peter tries to prove she is innocent and gets nowhere.
-18|10|L|Behind the scenes|Credit for a good twist|Jesse Bereta of Bubbleblabber gave this 7 out of 10 for being hard to predict, though the ending felt rushed.
 18|11|R|Brands & games|Volkswagen Karmann Ghia|Brian spots one of these German cars, whose body was styled by the Italian firm Ghia.
 18|11|R|Music|Hava Nagila|The Jewish party song in this episode borrows the tune of this folk classic.
 18|11|R|TV|Seinfeld|Stewie pictures the sitcom moved to Chicago, poking fun at how many recent shows were set there.
@@ -7516,7 +7195,6 @@ const NOTES_RAW = String.raw`
 18|11|L|Hidden details|Brian describes himself by accident|Brian says Shredder was hard to know because of the drinking and constant chasing of dates. Stewie's agreement hints that the same is true of Brian.
 18|11|L|Contradictions and retcons|Donna's real hair|Cleveland says he has never seen what is under Donna's wig, although he saw it several times on The Cleveland Show.
 18|11|L|Behind the scenes|Written by Kirker Butler|The script is by Kirker Butler, with Julius Wu directing. It carries production code JACX11.
-18|11|L|Behind the scenes|1.65 million on premiere night|About 1.65 million people watched the first U.S. broadcast on February 16, 2020.
 18|11|L|Small facts|A rich old friend|Brian thinks about getting neutered after catching up with an old friend who has become wealthy.
 18|11|L|Small facts|The haircut Peter hates|Lois comes home with a new hairstyle, and Peter dislikes it enough to take a stand.
 18|11|L|Behind the scenes|Brian's rich friend has a TV detective's voice|Christopher Meloni of "Law & Order: Special Victims Unit" voices George Townshend.
@@ -7535,7 +7213,6 @@ const NOTES_RAW = String.raw`
 18|12|L|Hidden details|The clinic sign's shaky Spanish|The sign on the Mexican doctor's donkey is meant to promise speed, but "andale" is closer to "come on" than "fast."
 18|12|L|Hidden details|What really happened to Uncle Reggie|Cleveland says his uncle Reggie was properly buried. When Peter bursts through the Clam's floor, Cleveland mistakes him for Reggie and apologizes for dumping him in a pond.
 18|12|L|Behind the scenes|Written by Mike Desilets|Mike Desilets wrote the script and Greg Colton directed it. The production code is JACX13.
-18|12|L|Behind the scenes|1.57 million on premiere night|On February 23, 2020, the Fox premiere drew roughly 1.57 million viewers.
 18|12|L|Small facts|Secret credit cards|Short of cash for a round, Peter learns that Joe and Cleveland each keep a credit card their wives do not know about. He gets one, is caught, and Lois grounds him.
 18|12|L|Small facts|A tunnel to the Drunken Clam|Grounded, Peter digs his way out of the house and comes up at the bar. A cave-in then traps all four friends, and only Brian telling Lois can save them.
 18|12|L|Small facts|Peter chose Lois's victim|Expecting to die, Peter admits that Lois once killed a woman and that he picked the target. It was a honeymoon waitress, chosen because the chef would not make him a chocolate chip gumball pizza.
@@ -7553,7 +7230,6 @@ const NOTES_RAW = String.raw`
 18|13|L|Contradictions and retcons|Brian's wrong Sinatra trivia|Brian says that Spiro Agnew's birthday was also the date of Frank Sinatra Jr.'s death, which is not correct.
 18|13|L|Hidden details|A cigar for dead Peter|Stewie passes cigars around with enough for the whole group, and that includes Peter, who is supposedly dead.
 18|13|L|Behind the scenes|Written by Chris Sheridan|Brian Iles directed from a script by Chris Sheridan, under production code JACX12.
-18|13|L|Behind the scenes|1.55 million on premiere night|About 1.55 million people watched the first U.S. broadcast on March 1, 2020.
 18|13|L|Time travel and other universes|Fifty years ahead|Most of the episode is set 50 years in the future. Stewie is wealthy and living in California when Brian arrives to say Peter is dying.
 18|13|L|Small facts|The deathbed was a scam|Stewie rebuilds the run-down house on a promise to the dying Peter. Peter then recovers, and the family laughs about having conned him.
 18|13|L|Small facts|Stewie saw it coming|Stewie knew about the trick and left the gas running. The house explodes behind him when Chris lights a cigar.
@@ -7573,7 +7249,6 @@ const NOTES_RAW = String.raw`
 18|14|L|Callbacks across seasons|Three Peters during the anthem|Peter can be seen three times in one shot during the anthem as he heads for the restroom. He was similarly duplicated in the jury box of "12 and a Half Angry Men."
 18|14|L|Contradictions and retcons|Peter's "first" cigarette|Peter says he has never smoked until he tries it to settle his stomach. He has smoked many times, notably in "Secondhand Spoke."
 18|14|L|Behind the scenes|Written by Maggie Mull|The script is by Maggie Mull, with Joe Vaux directing. It carries production code JACX15.
-18|14|L|Behind the scenes|1.45 million on premiere night|On March 8, 2020, the Fox premiere drew roughly 1.45 million viewers.
 18|14|L|Small facts|Peter did not mean to kneel|Peter, a coach for Quahog's minor league team, drops to one knee before a game because of stomach trouble. The crowd reads it as a protest against police violence.
 18|14|L|Small facts|Peter comes clean and steps down|Peter admits the kneel was not a protest but says he does care about injustice. He gives up his promotion to manager.
 18|14|L|Small facts|Meg is traded to another show|As manager, Peter trades Meg to "American Dad!" She arrives to find that Stan Smith and Roger do not want her.
@@ -7589,20 +7264,17 @@ const NOTES_RAW = String.raw`
 18|15|L|Small facts|Meg keeps her head|Apart from Stewie, Meg is the only Griffin who shows any smarts in the escape room.
 18|15|L|Small facts|Everything Stewie turns into|Brian's button pushing makes Stewie a turtle, a caveman, a spider, assorted blobs, a pile of poop, and half a body at a time before he returns to normal.
 18|15|L|Behind the scenes|Written by Artie Johann|Artie Johann wrote the script and Jerry Langford directed it. The production code is JACX14.
-18|15|L|Behind the scenes|1.68 million on premiere night|About 1.68 million people watched the first U.S. broadcast on March 15, 2020.
 18|15|L|Small facts|Brian takes the credit|The families go to an escape room because Quagmire is on medication and cannot drink. Brian lets Stewie solve the puzzles and then claims the glory.
 18|15|L|Small facts|The Rubik's Cube video|Brian shows Stewie a clip of baby Chris solving a Rubik's Cube and says puberty wiped out his brains. Run the other way, the tape shows Chris eating the cube.
 18|15|R|Movies|Splice|Brian hopes this film will tell him how to fix Stewie, but Peter has recorded over it.
 18|15|L|Time travel and other universes|Brian drowns his future self|Brian goes back to the moment before the machine is finished and admits the prank. Stewie's price is that Brian must drown his later self to repair the timeline.
 18|15|L|Behind the scenes|Judy Greer in two gags|Judy Greer voices the client of Bozo the tax accountant and also the assistant to Sylvester Stallone.
-18|15|L|Behind the scenes|A better revenge plot|Jesse Bereta of Bubbleblabber gave this 5 out of 10 and wished that Stewie had only been pretending to be an ordinary baby.
 18|16|R|Brands & games|Cap'n Crunch|The episode jokes about how the cereal cuts up the roof of your mouth.
 18|16|R|Music|Ode to My Family|Peter cannot bear this song by the Cranberries.
 18|16|R|Music|The Secret of My Success|The Night Ranger song from the film plays briefly over a magazine showing Principal Shepherd and Bruce.
 18|16|L|Callbacks across seasons|Cap'n Crunch and the sore mouth|The joke that the cereal scrapes your mouth goes back to "Wasted Talent," where the Captain put out a hit on Count Chocula for spreading it.
 18|16|L|Hidden details|The poker reflection goof|In the poker gag, Peter's opponent reads things in a reflection with no trouble, though the writing should appear backward.
 18|16|L|Behind the scenes|Written by Daniel Peck|John Holmquist directed from a script by Daniel Peck, under production code JACX16.
-18|16|L|Behind the scenes|1.58 million on premiere night|On April 19, 2020, the Fox premiere drew roughly 1.58 million viewers.
 18|16|R|People|Zach Braff|The actor's crowdfunded movie gives Brian, Stewie, and Chris the idea of raising money online for a film of their own.
 18|16|R|Brands & games|Kickstarter|The trio's campaign on this crowdfunding site is meant to cover a store bill, but it brings in $1.5 million and they have to make the film.
 18|16|L|Small facts|A keyboard return wrecks the store|Brian goes to an electronics store to return a keyboard with Stewie and Chris along. They destroy the place, and Brian is handed the bill.
@@ -7629,7 +7301,6 @@ const NOTES_RAW = String.raw`
 18|17|L|Callbacks across seasons|Another coma for Peter|This is not the first time he has been out cold. "Are You There God? It's Me, Peter" spent a whole episode inside one of his comas.
 18|17|L|Contradictions and retcons|Peter says he never reads|Peter says he has never read a book, but he reads three stories in "Three Kings" and three more in "High School English."
 18|17|L|Behind the scenes|Written by Patrick Meighan|The script is by Patrick Meighan, with Steve Robertson directing. It carries production code JACX07. It is number 7 in its production run but aired 17th in the season.
-18|17|L|Behind the scenes|1.54 million on premiere night|About 1.54 million people watched the first U.S. broadcast on April 26, 2020.
 18|17|R|Music|1984 (Van Halen album)|Told to read a book, Peter is handed this rock record by mistake in place of the novel with the same title, and becomes hooked on the band.
 18|17|L|Small facts|A squirrel causes the crash|Peter is racing the giant chicken when a squirrel distracts him. The wreck puts him in the coma.
 18|17|L|Small facts|No Wi-Fi in the afterlife|Peter's coma dreams end on a cruise ship crowded with dead characters. He flees, and wakes up, once he learns the ship has no Wi-Fi.
@@ -7659,11 +7330,9 @@ const NOTES_RAW = String.raw`
 18|18|L|Callbacks across seasons|What do you mean, over?|Brian is happy that things are over, and Stewie asks by walkie-talkie what he means. The pair did the same routine in "Peter's Daughter."
 18|18|L|Hidden details|Meg Middle Name Griffin|The program at Meg's funeral prints her name as "Meg Middle Name Griffin," as if nobody filled in the form.
 18|18|L|Behind the scenes|Written by Emily Towers|Emily Towers wrote the script and Anthony Agrusa directed it. The production code is JACX17.
-18|18|L|Behind the scenes|1.39 million on premiere night|On May 3, 2020, the Fox premiere drew roughly 1.39 million viewers.
 18|18|L|Small facts|A barrel in a Meg hat|Meg does not know it is Cut Classes Day. Her family goes out for fun with a barrel wearing her hat, and she spends her birthday bowling alone.
 18|18|L|Small facts|Bruce's mix-up kills Meg on paper|Bruce hands Meg's driver's license to the wrong person, and she is wrongly reported dead. Seeing that nobody much minds, she starts over as Natalee Hallway.
 18|18|L|Behind the scenes|The raccoon and the priest|Chris Parnell voices both the priest and the father raccoon.
-18|18|L|Behind the scenes|A premise 18 years in coming|Jesse Bereta of Bubbleblabber gave this 7 out of 10 and was surprised that the show had not built an episode around a faked death for Meg before.
 18|19|R|People|Michael Caine|The hurricane outside is named for the actor.
 18|19|R|People|Dean Cain|A hurricane with his name is rated 100 times less impressive than Hurricane Michael Caine.
 18|19|R|Books & stage|Harry Potter|Lois dismisses the Bible as a version of this series for stupid people.
@@ -7682,22 +7351,19 @@ const NOTES_RAW = String.raw`
 18|19|L|Contradictions and retcons|Peter misreports Noah's family|Peter says that Noah's sons married relatives. In the Bible they board with wives, and nothing suggests they were related.
 18|19|L|Contradictions and retcons|Paul and Luke were not disciples|Peter counts Paul and Luke among Jesus's Twelve. Neither man was one, and Paul converted only after the crucifixion.
 18|19|L|Behind the scenes|Written by Cherry Chevapravatdumrong|Julius Wu directed from a script by Cherry Chevapravatdumrong, under production code JACX01. It is number 1 in its production run but aired 19th in the season.
-18|19|L|Behind the scenes|1.29 million on premiere night|About 1.29 million people watched the first U.S. broadcast on May 10, 2020. That was the smallest audience of season 18.
+18|19|L|Behind the scenes|The smallest audience of season 18|About 1.29 million people watched on May 10, 2020, fewer than for any other episode that season.
 18|19|L|Small facts|A hurricane and a motel Bible|The family is riding out a hurricane in a motel. They fill the time by reading the Bible left in the room, which sets up the three stories.
 18|19|R|TV|NCIS|The motel television is tuned to CBS, billed as the loudest channel, and a recap of this crime drama blasts the family backward.
 18|19|L|Behind the scenes|The wombat is a warrior|Liam McIntyre, who starred in "Spartacus," voices the wombat.
 18|19|L|Behind the scenes|The hostess at dinner|Stephanie Beatriz of "Brooklyn Nine-Nine" voices the restaurant hostess.
-18|19|L|Behind the scenes|One critic loved the format|Jesse Bereta of Bubbleblabber gave this 7 out of 10 and said that several short stories suit the show better than one long one.
 18|20|R|Brands & games|Alexa|Principal Shepherd thinks he is talking to this voice assistant, but he is mocking Chris over the school loudspeaker.
 18|20|L|Small facts|How Shepherd ended up on the couch|After Lois demands action, the school board fires Principal Shepherd. The Griffins find him living in his car, take him in, and soon regret it.
 18|20|L|Small facts|Stewie wins the book lawsuit|Brian finds out that Stewie writes children's books starring a dim dog modeled on him. He sues for defamation, but Stewie makes him look foolish in court and wins.
 18|20|L|Small facts|The Griffins get detention at home|When the family tries to evict Principal Shepherd, he locks them in their own basement and calls it detention. Getting him rehired looks like the only way out.
 18|20|L|Behind the scenes|The season of Principal Shepherd|Shepherd appears in eight season 18 episodes, and one reviewer noted that he had more screen time this season than in the previous seven combined.
 18|20|L|Behind the scenes|Written by Danny Smith|The script is by Danny Smith, with Joseph Lee directing. It carries production code JACX18.
-18|20|L|Behind the scenes|1.51 million on premiere night|On May 17, 2020, the Fox premiere drew roughly 1.51 million viewers.
 18|20|L|Small facts|Chris reads the announcements|Chris misreads nearly every word of the school's morning announcements, and Principal Shepherd corrects him one word at a time.
 18|20|L|Small facts|An opera in Stewie's room|Stewie has a whole opera performed in his bedroom. When Brian asks how he can afford it, Stewie accuses him of envy.
-18|20|L|Behind the scenes|A finale that let a critic down|Jesse Bereta of Bubbleblabber gave the finale 5 out of 10. The critic wanted more of the court fight over Stewie's books, which goes by very quickly.
 19|1|R|TV|Curb Your Enthusiasm|Brian likens Stewie to Larry David, and the show's theme starts up.
 19|1|R|Music|Frolic|Luciano Michelini's tune, known from Curb Your Enthusiasm, plays when Brian compares Stewie to Larry David.
 19|1|R|People|Larry David|Brian says that Stewie's behavior reminds him of the comedian.
@@ -7712,7 +7378,6 @@ const NOTES_RAW = String.raw`
 19|1|L|Contradictions and retcons|Does Stewie still want Lois dead?|Because Stewie's second word is "Mommy," Brian proposes that he has given up on killing Lois. He waves the idea away as the scene falls into nonsense.
 19|1|L|Contradictions and retcons|Lois had heard "mommy" before|Lois had already understood Stewie calling for his mommy in "Stewie Loves Lois."
 19|1|L|Behind the scenes|Written by Patrick Meighan|Mike Kim directed from a script by Patrick Meighan, under production code JACX19. The JACX prefix belongs to the production run that mostly aired in season 18.
-19|1|L|Behind the scenes|1.86 million on premiere night|About 1.86 million people watched the first U.S. broadcast on September 27, 2020.
 19|1|L|Small facts|A cookie starts it|Stewie's bad morning ends with him being refused a cookie at church. He screams a curse, and the town turns on Lois.
 19|1|L|Small facts|Lois is the source|Lois blames television and then Peter before finding that Stewie learned the word from her. She goes to rehab and is scolded for using it as her mantra.
 19|1|L|Small facts|Peter's clean vocabulary|Lois waxes the stairs to make Peter fall and swear. He shouts only polite words, because he has been spending time with the father from Caillou.
@@ -7733,7 +7398,6 @@ const NOTES_RAW = String.raw`
 19|2|L|Hidden details|Chris's invisible nicotine patch|Brian asks if Chris has a nicotine patch on, yet none is drawn on him.
 19|2|L|Small facts|Chris's sleeping habit|Unpleasant memories of camp have left Chris sleeping with one eye open.
 19|2|L|Behind the scenes|Written by Gary Janetti|The script is by Gary Janetti, with Greg Colton directing. It carries production code JACX20. The JACX prefix belongs to the production run that mostly aired in season 18.
-19|2|L|Behind the scenes|1.36 million on premiere night|On October 4, 2020, the Fox premiere drew roughly 1.36 million viewers.
 19|2|L|Small facts|Why Stewie drops Rupert|Stewie rejects his bear on learning that Rupert once belonged to Chris. A new teddy bear and a toy giraffe both fail to replace him.
 19|2|R|Movies|The Talented Mr. Ripley|Stewie attacks Chris in a rowboat on a lake, as in this thriller, and the brothers argue over whether Alfred Hitchcock made it.
 19|2|L|Small facts|The nanny cam changes his mind|A camera Stewie had hidden inside Rupert shows that Chris meant to return the bear. Stewie pulls Chris out of the lake, and they agree to keep it secret.
@@ -7764,7 +7428,6 @@ const NOTES_RAW = String.raw`
 19|3|L|Banned, cut, and changed|Peter's true height goes unsaid|Publicity for the episode gave Peter's true height as 6 feet 5 inches, but nobody says so in the episode itself.
 19|3|L|Callbacks across seasons|Hartman's earlier back work|Dr. Hartman had done a back adjustment before. In "Friends of Peter G.," he mentioned performing one while drunk.
 19|3|L|Behind the scenes|Written by Steve Callaghan|Steve Callaghan wrote the script and Joe Vaux directed it. The production code is KACX02.
-19|3|L|Behind the scenes|1.48 million on premiere night|About 1.48 million people watched the first U.S. broadcast on October 11, 2020.
 19|3|L|Small facts|How the squirrel is orphaned|Peter fells a tree with a chainsaw and leaves a baby squirrel without a home. Chris and Stewie decide to bring it up together.
 19|3|L|Small facts|Insults make Peter shorter|Chiropractic treatment from Dr. Hartman makes Peter taller, which depresses him. Lois shrinks him back by berating him.
 19|3|L|Deaths and returns|Brian kills the squirrel|Chris and Stewie are filming the squirrel's first steps when Brian grabs it and mauls it to death.
@@ -7780,7 +7443,6 @@ const NOTES_RAW = String.raw`
 19|4|L|Hidden details|Lois has no ears|Peter points out that Lois has nowhere to hang earrings, since she is drawn without visible ears.
 19|4|L|Callbacks across seasons|Peter regrets a musical number|Peter says he is sorry that the show ever made "You Have AIDS," the barbershop number from "The Cleveland-Loretta Quagmire."
 19|4|L|Behind the scenes|Written by Patrick Meighan|Brian Iles directed from a script by Patrick Meighan, under production code KACX01.
-19|4|L|Behind the scenes|1.83 million on premiere night|On November 1, 2020, the Fox premiere drew roughly 1.83 million viewers.
 19|4|L|Time travel and other universes|The rules of Cutawayland|Two people starting a cutaway at once are pulled into the world where all cutaways live. Once there, one person can hop between them by setting up a new gag or naming an old one.
 19|4|L|Small facts|It starts at the beach|Peter and Lois spend a beach day trying to get some privacy and failing. Back home they both snap at the family and launch a cutaway together.
 19|4|L|Small facts|No alcohol at the beach|Peter is thrilled by everything the beach offers until he sees a sign banning alcohol. He then declares there is nothing to do there.
@@ -7796,7 +7458,6 @@ const NOTES_RAW = String.raw`
 19|5|L|Hidden details|Two dons vanish from the table|Don Duck and Don Key Kong can be seen in the opening overhead shot but are gone by Peter's joke.
 19|5|L|Contradictions and retcons|Lois's opinion of The Godfather|Lois says that she avoids mob movies. In "The Griffin Family History," she named The Godfather as a film she loves.
 19|5|L|Behind the scenes|Written by Alex Carter|The script is by Alex Carter, with John Holmquist directing. It carries production code KACX03.
-19|5|L|Behind the scenes|1.52 million on premiere night|About 1.52 million people watched the first U.S. broadcast on November 8, 2020.
 19|5|L|Small facts|The wrong kind of godfather|At Susie's christening in an Italian restaurant, Joe asks Peter to be her godfather. Peter thinks of the Mafia title and starts behaving like a crime boss.
 19|5|L|Small facts|Peter's crew|The frightened restaurant staff give Peter whatever he wants. He then signs up Joe, Quagmire, and Cleveland and runs rackets around Quahog until the real Mafia notices.
 19|5|L|Small facts|Karaoke blows the wire|Joe has Peter wear a wire to a meeting of mob bosses. Peter gives himself away when the dons propose a karaoke outing.
@@ -7820,7 +7481,6 @@ const NOTES_RAW = String.raw`
 19|6|L|Small facts|Peter has no veto|Peter forbids Meg to marry at 18, but as a legal adult she does not need his permission.
 19|6|L|Contradictions and retcons|Peter flips on Meg marrying young|Peter now thinks 18 is too young for a wedding. In "Peter's Daughter," he tried to have Meg married before she got there.
 19|6|L|Behind the scenes|Written by Mike Desilets|Mike Desilets wrote the script and Steve Robertson directed it. The production code is KACX05.
-19|6|L|Behind the scenes|1.79 million on premiere night|On November 15, 2020, the Fox premiere drew roughly 1.79 million viewers.
 19|6|L|Small facts|Bruce's parents push the proposal|Meg, without a date for a school dance, grows close to Bruce at the bowling alley. He proposes to her under pressure from his mother and father.
 19|6|L|Small facts|Peter performs the ceremony|Meg urges Bruce to be honest with his parents. He proposes to Jeffrey on the spot, the priest refuses to marry them, and Peter does it instead.
 19|6|L|Small facts|A dance about climate change|Principal Shepherd announces that the theme of the fall dance Meg cannot find a date for is climate change.
@@ -7834,7 +7494,6 @@ const NOTES_RAW = String.raw`
 19|7|L|Deaths and returns|Dead animals back for the ending|The final scene includes creatures thought dead, such as Adrien Beaky, 'Til Death, and the insect known as Mayor Bee.
 19|7|L|Behind the scenes|A married pair of West voices|Sam Elliott, who voices Wild West, is married to Katharine Ross, who voiced Adam West's mother in "The Heartbreak Dog."
 19|7|L|Behind the scenes|Written by Kirker Butler|Jerry Langford directed from a script by Kirker Butler, under production code KACX08.
-19|7|L|Behind the scenes|1.68 million on premiere night|About 1.68 million people watched the first U.S. broadcast on November 22, 2020.
 19|7|L|Small facts|A cousin from a cigar ad|Wild West is Adam West's cousin, a rugged cowboy Peter knows from a cigar commercial. He turns Peter down at first and then shows up on nomination day.
 19|7|L|Small facts|Lois calls Peter out|Lois is annoyed that Peter went looking for a candidate only because her own pick was a woman. Peter makes up for it with a trip to West's mustache farm.
 19|7|L|Small facts|West really can levitate|Wild West says he can levitate and nobody believes him. He proves it by floating the librarian out of the library after Peter accidentally sets it on fire.
@@ -7857,7 +7516,6 @@ const NOTES_RAW = String.raw`
 19|8|L|Hidden details|Peter hides in the mailbox|Peter tries to scare Cleveland to death by popping out of a mailbox, a prank that relies on Cleveland's job as a mail carrier.
 19|8|L|Small facts|Lois navigates by landmarks|Lois can find her way around only when she has landmarks to go by.
 19|8|L|Behind the scenes|Written by Alex Carter|The script is by Alex Carter, with Julius Wu directing. It carries production code KACX07.
-19|8|L|Behind the scenes|1.43 million on premiere night|On December 6, 2020, the Fox premiere drew roughly 1.43 million viewers.
 19|8|L|Small facts|Brian works for the Hog|Brian is hired by a news site called the Hog. Research for it leads him to the diary of Pawtucket Pat.
 19|8|L|Quahog history|The stolen recipe|Pat's diary says he took his famous beer recipe from the Narragansett people and killed them to keep it secret.
 19|8|L|Small facts|Brian's car is torn in half|Brian and Stewie try to tow the founder's statue away and rip Brian's car in two. The statue still ends up in the river.
@@ -7869,7 +7527,6 @@ const NOTES_RAW = String.raw`
 19|9|L|Small facts|Peter's lights expose Quagmire|Peter finally decorates the roof, and the lights are so bright that they reveal Quagmire's date next door, whom he had rated a three out of ten.
 19|9|L|Small facts|Lois never confesses|The Griffins welcome Lois home with a loving note and a clumsy handmade bowl. Her heart swells so much that she is hospitalized, and she does not admit that she was the thief.
 19|9|L|Behind the scenes|Written by Damien Fahey|Damien Fahey wrote the script and Joseph Lee directed it. The production code is KACX06.
-19|9|L|Behind the scenes|1.84 million on premiere night|About 1.84 million people watched the first U.S. broadcast on December 13, 2020.
 19|9|L|Small facts|Christmas shopping at a strip mall|Peter forgets to fill the gas tank, so the family's Christmas shopping trip gets no farther than a strip mall and they come home with nothing.
 19|9|L|Small facts|Peter saves Christmas in his sleep|Peter runs out to buy presents and a tree, falls asleep in the car, and only dreams that he rescued the holiday.
 19|9|L|Small facts|Lois watches from a motel|Lois never leaves town. She checks into a motel close to home and spies on the family while they try to manage Christmas without her.
@@ -7899,7 +7556,7 @@ const NOTES_RAW = String.raw`
 19|10|L|Small facts|Chris's dinner table mix-up|Chris bumps feet with Lois beneath the dinner table in an awkward sight gag.
 19|10|L|Hidden details|Stewie's numbers fall short|Stewie's breakdown of Brian's makeup reaches only 95 percent, leaving some of him unexplained.
 19|10|L|Behind the scenes|Written by Artie Johann|Mike Kim and Dominic Bianchi directed from a script by Artie Johann, under production code JACX09. The JACX prefix belongs to the production run that mostly aired in season 18.
-19|10|L|Behind the scenes|3.22 million on premiere night|On January 17, 2021, the Fox premiere drew roughly 3.22 million viewers. That was the biggest audience of season 19.
+19|10|L|Behind the scenes|The biggest audience of season 19|About 3.22 million people watched on January 17, 2021, more than for any other episode that season.
 19|10|L|Small facts|Peter the volunteer nurse|A flu outbreak hits every Griffin except Peter, so he volunteers at the hospital. There he finds the giant chicken dying.
 19|10|L|Small facts|Why Peter saves his enemy|The chicken refused a bird flu vaccine. Peter saves him because a nemesis makes life more exciting, and because he does not want sole blame for their destruction.
 19|10|R|Brands & games|23andMe|Brian takes this company's DNA test and is told he is one percent cat.
@@ -7921,7 +7578,6 @@ const NOTES_RAW = String.raw`
 19|11|L|Hidden details|Quagmire's German line, translated|Quagmire's part of the German ending is an expression of sympathy to Joe over his car.
 19|11|L|Hidden details|Joe's German line, translated|Joe's German reply waves off the loss of the car and asks what is keeping Jerome with the sausage.
 19|11|L|Behind the scenes|Written by Steve Callaghan|The script is by Steve Callaghan, with Mike Kim directing. It carries production code KACX09.
-19|11|L|Behind the scenes|1.31 million on premiere night|About 1.31 million people watched the first U.S. broadcast on February 21, 2021.
 19|11|L|Small facts|Holly and Kyle|Brian dates Holly, who works in a shoe store, and grows close to her young son Kyle while helping him build a pinewood derby car.
 19|11|L|Small facts|Next to last|Holly ends the romance. Brian reaches the derby too late and Kyle finishes second from the bottom, but Holly lets the two stay friends.
 19|11|L|Small facts|An inheritance with a condition|Joe's late uncle leaves him a classic sports car on the strict understanding that it is never driven. The guys take it out anyway, and Peter crashes it.
@@ -7938,7 +7594,6 @@ const NOTES_RAW = String.raw`
 19|12|L|Small facts|Peter's getaway bag|Peter has a bag of phony passports ready in case the family has to leave in a hurry.
 19|12|L|Hidden details|Cartoon wardrobes never change|Peter wants to know what Quagmire will wear. Joe answers that their clothes are basically fixed, a joke about cartoon characters always dressing the same.
 19|12|L|Behind the scenes|Written by Kevin Biggins|Kevin Biggins wrote the script and Brian Iles directed it. The production code is KACX10.
-19|12|L|Behind the scenes|1.45 million on premiere night|On February 28, 2021, the Fox premiere drew roughly 1.45 million viewers.
 19|12|L|Small facts|It starts with one baseball|Peter accidentally sells a ball to a fan at a game. That gives him and Chris the idea of selling fake sports memorabilia.
 19|12|L|Small facts|The hat that ends the scheme|The fakes sell well until Quagmire buys a hat he believes was worn by pilot Sully Sullenberger.
 19|12|L|Small facts|Stewie's plastic surgery|A museum ticket taker guesses that Stewie is three years old. Insulted, he has extensive plastic surgery to look younger.
@@ -7956,7 +7611,6 @@ const NOTES_RAW = String.raw`
 19|13|L|Callbacks across seasons|Cool Whip, now with Uber|Stewie puts odd stress on the first letter of "Uber," a fresh spin on his famous "Cool Whip" pronunciation.
 19|13|L|Hidden details|The Terminator's changing shotgun|Terminator Peter fires a pump-action shotgun at the house. In the canal and at the Tiki Motel, it has become a lever-action one.
 19|13|L|Behind the scenes|Written by Mark Hentemann|Joe Vaux directed from a script by Mark Hentemann, under production code KACX12.
-19|13|L|Behind the scenes|1.15 million on premiere night|About 1.15 million people watched the first U.S. broadcast on March 7, 2021.
 19|13|L|Small facts|It all starts with broccoli|Stewie wants revenge on Lois for making him eat broccoli. He draws up a killer robot shaped like Peter, then drops the plan as beyond present technology.
 19|13|L|Time travel and other universes|An Instagram comment ends the friendship|In the future, Stewie and Brian learn that an older Brian reprogrammed the robot to kill Stewie after a comment on Instagram ruined their friendship.
 19|13|L|Small facts|A kiss stops the robots|Robot copies of many Quahog residents chase Stewie and Brian in the present. The two end the takeover by kissing, which secures their friendship.
@@ -7971,7 +7625,6 @@ const NOTES_RAW = String.raw`
 19|14|L|Small facts|Chris wears a wire at breakfast|Police pressure Chris into recording Peter during their biggest buffet raid. Peter gets away, and Chris is the one sent to prison.
 19|14|L|Small facts|Meg shuts down Lois's jokes|Lois looks for approval for her jokes, and Meg flatly tells her off instead of playing along.
 19|14|L|Behind the scenes|Written by Travis Bowe|The script is by Travis Bowe, with Greg Colton directing. It carries production code KACX11.
-19|14|L|Behind the scenes|1.35 million on premiere night|On March 14, 2021, the Fox premiere drew roughly 1.35 million viewers.
 19|14|L|Small facts|A mail-order bride from Ukraine|Mort's wedding makes Stewie want to try marriage, so he has a bride sent from Ukraine. He likes the dull routine of married life and nothing more.
 19|14|L|Small facts|Brian and the bride|Stewie has no romantic interest in his wife, so her involvement with Brian turns out to be something the household can live with.
 19|15|R|Music|Black Betty|Brian bursts into the Ram Jam song during an undignified grooming session with Lois.
@@ -7989,7 +7642,6 @@ const NOTES_RAW = String.raw`
 19|15|L|Hidden details|The "sad" hospital ward|The hospital's "sad" ward, where Lois ends up, is where children are treated for cancer.
 19|15|L|Hidden details|Not a scary shed at all|Lois tells Kyle H. there is nothing frightening about the shed while an axe and goggles hang in plain sight behind her.
 19|15|L|Behind the scenes|Written by Artie Johann|Artie Johann wrote the script and John Holmquist directed it. The production code is KACX13.
-19|15|L|Behind the scenes|1.26 million on premiere night|About 1.26 million people watched the first U.S. broadcast on March 28, 2021.
 19|15|L|Small facts|House of Brews|Lois's favorite coffee shop gives out a Customer of the Week award. She befriends every barista to win it and is passed over twice.
 19|15|L|Small facts|A staged rescue goes wrong|Lois hides peanuts in an allergic barista's car so that she can save her. The woman has a reaction while driving and is hurt in a crash.
 19|15|L|Small facts|Three kidnappings|Parking lot cameras caught Lois, so she abducts a worker who saw her and then his two roommates, insisting all the while that she is a good person.
@@ -8013,7 +7665,6 @@ const NOTES_RAW = String.raw`
 19|16|L|Contradictions and retcons|Was Chris stolen from the Dutch?|Lois says that she and Peter took Chris from a Dutch family. Earlier episodes, such as "He's Too Sexy for His Fat," show her giving birth to him.
 19|16|L|Contradictions and retcons|Brian and Alpo|Brian is disgusted when Mr. Henderson offers him Alpo. In "McStroke," however, Peter complained about the gas that Alpo gives him.
 19|16|L|Behind the scenes|Written by Maggie Mull|Steve Robertson directed from a script by Maggie Mull, under production code KACX14.
-19|16|L|Behind the scenes|1.35 million on premiere night|On April 11, 2021, the Fox premiere drew roughly 1.35 million viewers.
 19|16|L|Small facts|Peter's barber dies|Peter will not get a haircut because Jerry, his regular barber, has died. His hair grows long enough to grab things.
 19|16|L|Small facts|Brian's microchip|After Brian is rescued from a drunken coma, a scan of his microchip shows an earlier owner: the Hendersons, a richer and smarter family than the Griffins.
 19|16|L|Small facts|Why Brian comes back|The Hendersons are condescending and religious, and they treat Brian as a pet. He decides he would rather be the smart one in a dumb family.
@@ -8033,7 +7684,6 @@ const NOTES_RAW = String.raw`
 19|17|L|Callbacks across seasons|The hurt knee gag in translation|An African man performs Peter's old knee-clutching routine, with a click consonant in place of the usual groan.
 19|17|L|Places and things|Quahog's own Coachella|The town's music festival is Quachella, a blend of Quahog and Coachella.
 19|17|L|Behind the scenes|Written by Emily Towers|The script is by Emily Towers, with Jerry Langford directing. It carries production code KACX15.
-19|17|L|Behind the scenes|1.21 million on premiere night|About 1.21 million people watched the first U.S. broadcast on April 18, 2021.
 19|17|L|Small facts|Mistaken for millennials|At an open house at Stewie's daycare, Peter and Lois are taken for young first-time parents. They move into a trendy apartment complex with Stewie to feel alive again.
 19|17|L|Small facts|The parking lot gives them away|Meg and Chris pose as a millennial couple to expose their parents. Peter and Lois crack at the festival, worn out by the walk from the parking lot.
 19|17|L|Small facts|Chris's side businesses|Chris sells chlorine and catamarans on the side. A chlorine contact tips him off about his parents, and Neil Goldman pushes him out of catamarans with a sale to Cleveland.
@@ -8049,7 +7699,7 @@ const NOTES_RAW = String.raw`
 19|18|L|Hidden details|Why Meg sings in Russian|The Russian song suits Meg's voice actor, Mila Kunis. She was born in Ukraine and spoke Russian first.
 19|18|L|Behind the scenes|A vaccine message followed|After this episode aired, the show released a public service announcement urging young people to get vaccinated against COVID-19.
 19|18|L|Behind the scenes|Written by Mike Desilets|Mike Desilets wrote the script and Joseph Lee directed it. The production code is KACX16.
-19|18|L|Behind the scenes|1.14 million on premiere night|On May 2, 2021, the Fox premiere drew roughly 1.14 million viewers. That was the smallest audience of season 19.
+19|18|L|Behind the scenes|The smallest audience of season 19|About 1.14 million people watched on May 2, 2021, fewer than for any other episode that season.
 19|18|R|Places|Brown University|Peter and Lois fake an application to get Meg into this Ivy League school in Providence, hoping she will support them in old age.
 19|18|L|Small facts|Peter lets the truth slip|Peter follows Meg to campus, irritates her, and blurts out that her application was fake. Meg then tries to do everything it claimed.
 19|18|L|Small facts|The last challenge|Meg manages every feat on the fake application except the final one, windsurfing over Providence Falls.
@@ -8071,7 +7721,6 @@ const NOTES_RAW = String.raw`
 19|19|L|Small facts|The cat parasite is real|The talk of toxoplasmosis letting cats steer human minds has some basis in actual research.
 19|19|L|Hidden details|Flegr's portrait on the wall|The toxoplasmosis researcher's picture turns up again, framed on a wall as Brian battles a pack of cats.
 19|19|L|Behind the scenes|Written by Artie Johann|Julius Wu directed from a script by Artie Johann, under production code KACX17.
-19|19|L|Behind the scenes|1.34 million on premiere night|About 1.34 million people watched the first U.S. broadcast on May 9, 2021.
 19|19|R|TV|HGTV|Peter and his three friends try to make their own home renovation show for this cable channel and leave a huge hole in the Griffin house.
 19|19|L|Small facts|A hole in the wall lets Pouncy in|The cat enters through damage left by the guys' failed renovation show and attaches herself to Meg. Brian is the only Griffin who distrusts her.
 19|19|L|Small facts|Pouncy's plan for Meg|Pouncy reveals to Brian that she can talk and that she means to turn Meg into a crazy cat lady.
@@ -8102,7 +7751,6 @@ const NOTES_RAW = String.raw`
 19|20|L|Small facts|Peter's fighting weight|Peter tips the scale at 370 pounds during his boxing weigh-in.
 19|20|L|Behind the scenes|Mike Henry's last time as Cleveland|Mike Henry voices Cleveland Brown for the final time in this episode.
 19|20|L|Behind the scenes|Written by Mark Hentemann|The script is by Mark Hentemann, with Joe Vaux and Peter Shin directing. It carries production code KACX04. It is number 4 in its production run but aired 20th in the season.
-19|20|L|Behind the scenes|1.16 million on premiere night|On May 16, 2021, the Fox premiere drew roughly 1.16 million viewers.
 19|20|L|Small facts|The cable is out|The guys invent sports stories because the Drunken Clam's cable has failed and the television gets only local channels.
 19|20|L|Small facts|Cleveland the Cuban ballplayer|In his tale, Cleveland defects from Cuba, joins the Toronto Blue Jays, and reacts violently to the Canadian weather.
 19|20|L|Small facts|Quagmire the tennis prodigy|Quagmire's story makes him a New York tennis star of the 1970s whose career fades and finally ends in 2001.
@@ -8128,7 +7776,6 @@ const NOTES_RAW = String.raw`
 20|1|L|Hidden details|The clocks at Doug's house disagree|The mantel clock in Doug's home shows 10:10 while the grandfather clock reads 2:02.
 20|1|L|Hidden details|An Archer reunion|Doug's perfect Archer impression comes from the show's star, H. Jon Benjamin. Doug's own voice, Chris Parnell, is his castmate there.
 20|1|L|Behind the scenes|Written by Kirker Butler|Steve Robertson directed from a script by Kirker Butler, under production code LACX02.
-20|1|L|Behind the scenes|1.56 million on premiere night|About 1.56 million people watched the first U.S. broadcast on September 26, 2021.
 20|1|L|Small facts|The house tour nobody needs|When Doug's parents visit, Lois leads his mother around the house while the men and boys are left sitting in awkward silence, as Stewie points out.
 20|2|R|People|Muddy Waters|Jerome plays a parody of the blues singer named Muddy Drawers, though publicity used the real name.
 20|2|R|Brands & games|Middle Class Fancy|The ordinary-looking white men in the record store come from this series of memes.
@@ -8146,7 +7793,6 @@ const NOTES_RAW = String.raw`
 20|2|L|Callbacks across seasons|More jokes about Sean Hannity|The show mocks Sean Hannity again, building on a bit from "Adam West High."
 20|2|L|Contradictions and retcons|An American tax form in England|Elton John's father discovers a W-2 beneath the bed. That is an American document, and a British worker would have a P60.
 20|2|L|Behind the scenes|Written by Matt McElaney|The script is by Matt McElaney, with Greg Colton directing. It carries production code KACX20. The KACX prefix belongs to the production run that mostly aired in season 19.
-20|2|L|Behind the scenes|1.28 million on premiere night|On October 3, 2021, the Fox premiere drew roughly 1.28 million viewers.
 20|3|R|TV|The Simpsons|Lois wears a Marge Simpson costume to give out Halloween candy.
 20|3|R|TV|Saturday Night Live|Peter appears dressed as Matt Foley, Chris Farley's character, but says he came straight from work.
 20|3|R|People|Chris Farley|Peter makes a dark remark that few people in Hollywood were surprised by the comedian's death.
@@ -8167,7 +7813,6 @@ const NOTES_RAW = String.raw`
 20|3|L|Callbacks across seasons|Quagmire and Stu share a magazine|Quagmire reads Parade, the same magazine that Stu had in "Stu & Stewie's Excellent Adventure."
 20|3|L|Callbacks across seasons|Wild West adds a The|Wild West calls the show "The Family Guy," a mistake the series keeps mocking.
 20|3|L|Behind the scenes|Written by Daniel Peck|Daniel Peck wrote the script and Mike Kim directed it. The production code is KACX18. The KACX prefix belongs to the production run that mostly aired in season 19.
-20|3|L|Behind the scenes|1.67 million on premiere night|About 1.67 million people watched the first U.S. broadcast on October 10, 2021.
 20|3|R|Movies|Borat|Lois does an impression of this comic character, and Wild West notes that the film is about 15 years old. Peter has never heard of it and finds her hilarious.
 20|4|R|People|Christopher Nolan|Peter says that he stops following a movie's story as soon as he hears this director's name.
 20|4|R|Movies|Sixteen Candles|Peter hands Chris this teen comedy as part of his 1980s dating lessons.
@@ -8184,7 +7829,6 @@ const NOTES_RAW = String.raw`
 20|4|L|Small facts|Doug's jungle gym history|Doug says that the playground's jungle gym was built in the 1930s, an era he claims did not care much about children's safety.
 20|4|L|Small facts|Peter samples other decades|Told to quit the 1980s, Peter tries the 1920s and 1910s for their legal cocaine, then sulks off to the 1970s, when it was nearly as available.
 20|4|L|Behind the scenes|Written by Patrick Meighan|John Holmquist directed from a script by Patrick Meighan, under production code LACX01.
-20|4|L|Behind the scenes|1.37 million on premiere night|On October 17, 2021, the Fox premiere drew roughly 1.37 million viewers.
 20|4|L|Small facts|The ghost of John Hughes|Peter gives up on life once he accepts that the 1980s have aged badly. The ghost of the decade's best-known teen filmmaker persuades him to move on.
 20|4|L|Small facts|The frisbee on the jungle gym|Stewie and Doug race up the jungle gym for a stranded frisbee. By the time they come down as friends, the children who were watching have been replaced by new ones who do not care.
 20|5|R|Brands & games|Hanes|Peter wears this underwear brand, while Quagmire the pilot wears a version called "Planes."
@@ -8206,7 +7850,6 @@ const NOTES_RAW = String.raw`
 20|5|L|Small facts|Who runs Peter's marriage|Quagmire asks why the dinner was not called off, and Peter confesses that he has no say in his marriage.
 20|5|L|Hidden details|Lois has few friends|Lois says that she is short on friends and adds that the show itself has a problem with this.
 20|5|L|Behind the scenes|Written by Travis Bowe|The script is by Travis Bowe, with Brian Iles directing. It carries production code KACX19. The KACX prefix belongs to the production run that mostly aired in season 19.
-20|5|L|Behind the scenes|1.38 million on premiere night|About 1.38 million people watched the first U.S. broadcast on October 24, 2021.
 20|5|L|Small facts|Mr. Velcro|Doug mocks Stewie for staring at his shoelaces. Stewie protests that he knows what laces are and has simply never seen black ones.
 20|6|R|Places|Burlington, Vermont|Stewie travels to this New England city to end his imagined suffering, and Brian follows to change his mind.
 20|6|L|Small facts|Doug delivers the diagnosis|Stewie believes he has fatal cooties after sharing modeling clay with a girl. His rival Doug, who is playing doctor, backs her up and says the case is terminal.
@@ -8214,7 +7857,6 @@ const NOTES_RAW = String.raw`
 20|6|L|Small facts|Peter has an affair with Bonnie's cooking|With Joe away on a stakeout, Bonnie feeds Peter, and he can no longer enjoy Lois's meals. He sneaks around as if cheating, but Lois mostly likes having less work.
 20|6|L|Small facts|Brian celebrates turning ten|The episode includes a party for Brian's 10th birthday. Joe leaves for a long stakeout right after it, which sets up Peter's secret dinners next door.
 20|6|L|Behind the scenes|Written by Maggie Mull|Maggie Mull wrote the script and Jerry Langford directed it. The production code is LACX03.
-20|6|L|Behind the scenes|1.57 million on premiere night|On November 7, 2021, the Fox premiere drew roughly 1.57 million viewers.
 20|6|L|Small facts|Happy birthday, dog|Brian's birthday banner has no name on it because Peter blanked on it at the party store. Peter then calls him Brent, yet has no trouble remembering Kevin Swanson.
 20|6|L|Small facts|Lois takes the confession well|When Peter finally admits to eating Bonnie's dinners, Lois says it lightens her load, though she is a little hurt.
 20|7|R|Books & stage|Dianetics|Chris reads the L. Ron Hubbard book during a bathroom visit.
@@ -8237,7 +7879,6 @@ const NOTES_RAW = String.raw`
 20|7|L|Contradictions and retcons|Dr. Hartman's change of heart|Dr. Hartman finishes the episode with the librarian. In "Hefty Shades of Gray," he was planning to marry a man and take his surname.
 20|7|L|Small facts|Jacqueline's temporary blindness|Jacqueline briefly loses her sight. It is a genuine medical condition called amaurosis fugax.
 20|7|L|Behind the scenes|Written by Matt Pabian|Joseph Lee directed from a script by Matt Pabian, under production code LACX04.
-20|7|L|Behind the scenes|1.11 million on premiere night|About 1.11 million people watched the first U.S. broadcast on November 14, 2021.
 20|8|R|Places|Disneyland|Peter and Chris feud over a stolen joke about the theme park.
 20|8|R|TV|The Simpsons|Stewie serves detention with Bart, whose chalkboard punishment is praising Disney as an employer.
 20|8|R|Movies|Mickey Mouse|Stewie begins to object to Bart's Disney praise, but Mickey's voice comes out and compliments the company.
@@ -8263,7 +7904,7 @@ const NOTES_RAW = String.raw`
 20|8|L|Callbacks across seasons|Peter and Asa Akira again|Asa Akira is not new to the show. Peter played a producer in a video with the adult film star in "Emmy-Winning Episode."
 20|8|L|Small facts|Why Peter gets his job back|Preston Lloyd rehires Peter because he is the worst worker there, which gives everyone else someone to feel superior to.
 20|8|L|Behind the scenes|Written by Mark Hentemann|The script is by Mark Hentemann, with Julius Wu directing. It carries production code LACX05.
-20|8|L|Behind the scenes|1.68 million on premiere night|On November 21, 2021, the Fox premiere drew roughly 1.68 million viewers. That was the biggest audience of season 20.
+20|8|L|Behind the scenes|The biggest audience of season 20|About 1.68 million people watched on November 21, 2021, more than for any other episode that season.
 20|8|L|Small facts|Detention with the big kids|Stewie lands in detention at the elementary school and is unnerved by classmates who have all their teeth and no pacifiers.
 20|9|R|Movies|Chinatown|The black-and-white mystery uses this film's love theme to help it feel like classic noir.
 20|9|R|History & news|Attack on Pearl Harbor|Mac and Heady choose December 7, 1941, the date of the attack, as their wedding day.
@@ -8289,7 +7930,6 @@ const NOTES_RAW = String.raw`
 20|9|L|Small facts|Mac's place in comedy history|Mac is credited with telling the world's first joke about divorce.
 20|9|L|Contradictions and retcons|Quahog or Boston?|The story keeps saying that it takes place in Quahog, but after Marion's arrest Ace talks as though they are in Boston.
 20|9|L|Behind the scenes|Written by Alex Carter|Alex Carter wrote the script and Joe Vaux directed it. The production code is LACX06.
-20|9|L|Behind the scenes|1.45 million on premiere night|About 1.45 million people watched the first U.S. broadcast on November 28, 2021.
 20|9|L|Small facts|The sideways wipe|A character in the noir story asks to move to the next scene with the kind of sideways wipe used in 1930s films, and gets a crude pun in reply.
 20|10|R|Music|Life Is a Highway|Joe is under the impression that this is a Christmas song.
 20|10|R|People|Vince Guaraldi|Brian's drunken tirade on Christmas music attacks the jazz pianist who scored the Peanuts specials.
@@ -8316,7 +7956,6 @@ const NOTES_RAW = String.raw`
 20|10|L|Small facts|Brian comes around on Hallmark|Brian eventually confesses that he adores the Hallmark Channel's Christmas movies.
 20|10|L|Hidden details|Chris picks up dog habits|Peter plays fetch with Chris using a tennis ball, and Chris later growls at Brian to guard one.
 20|10|L|Behind the scenes|Written by Steve Callaghan|Mike Kim directed from a script by Steve Callaghan, under production code LACX07.
-20|10|L|Behind the scenes|1.53 million on premiere night|On December 19, 2021, the Fox premiere drew roughly 1.53 million viewers.
 20|11|R|TV|Today|Peter credits the show for his gift idea, and Lois is glad that it came from the second hour, not the third.
 20|11|R|Brands & games|Peloton|Peter gives Lois a "Pedalton" exercise bike, a parody of the trendy brand.
 20|11|R|People|Hoda Kotb and Savannah Guthrie|Lois trusts Peter's gift because the tip came from these two hosts' hour of Today.
@@ -8346,7 +7985,6 @@ const NOTES_RAW = String.raw`
 20|11|L|Small facts|No divine help with the Emmys|Jesus says that winning Peter an Emmy is beyond him, and he will not bring it up with his father.
 20|11|L|Small facts|Jesus repeats the toenail myth|Jesus says that toenails grow after death. That is a widespread error, since the skin shrinks back and only makes nails look longer.
 20|11|L|Behind the scenes|Written by Artie Johann|The script is by Artie Johann, with Brian Iles directing. It carries production code LACX08.
-20|11|L|Behind the scenes|1.39 million on premiere night|About 1.39 million people watched the first U.S. broadcast on January 9, 2022.
 20|12|R|Books & stage|Outliers|Quagmire is seen reading the Malcolm Gladwell bestseller.
 20|12|R|Brands & games|The friends we made along the way|Quagmire reads a line from Outliers that is really this well-worn meme.
 20|12|R|Movies|Stand by Me|The friendship meme that Quagmire quotes is said to take inspiration from this film.
@@ -8368,7 +8006,6 @@ const NOTES_RAW = String.raw`
 20|12|L|Small facts|Why Shepherd is at the hotel|Principal Shepherd goes to the Newport Shores Hotel to use its business center, because he has no printer at home.
 20|12|L|Hidden details|Georgie and the sewer|The plan to push a character named Georgie into a sewer fits with Meg's mention of Pennywise, the clown from It.
 20|12|L|Behind the scenes|Written by Evan Waite|Evan Waite wrote the script and Greg Colton directed it. The production code is LACX09.
-20|12|L|Behind the scenes|1.26 million on premiere night|On February 27, 2022, the Fox premiere drew roughly 1.26 million viewers.
 20|13|R|Brands & games|Corona|Peter buys a hammock from the beer company, which is supposedly selling its commercial props after the pandemic hurt sales.
 20|13|R|TV|Jabberjaw|Meeting the cartoon shark is the top item on Peter's list of dreams.
 20|13|R|People|Colonel Sanders|Chris compares Peter's Southern gentleman voice to the fried chicken founder.
@@ -8419,7 +8056,6 @@ const NOTES_RAW = String.raw`
 20|13|L|Small facts|Peter cannot tie his shoes|Peter's friends reveal that he does not know how to tie shoelaces and simply tucks them inside.
 20|13|L|Behind the scenes|The rating changed before broadcast|Ads for the episode listed it as TV-PG-L, but it was shown with the stronger TV-14-DLSV rating.
 20|13|L|Behind the scenes|Written by Patrick Meighan|John Holmquist directed from a script by Patrick Meighan, under production code LACX10.
-20|13|L|Behind the scenes|1.31 million on premiere night|About 1.31 million people watched the first U.S. broadcast on March 6, 2022.
 20|14|R|People|Norman Fell|A kingdom on the fantasy map takes its name from the Three's Company actor.
 20|14|R|Places|West Hollywood|The map's "West Westeros" plays on gay districts with "West" in the name, this one above all.
 20|14|R|Places|Mykonos|The Greek island, a popular LGBT travel spot, shows up as a location on the fantasy map.
@@ -8460,7 +8096,7 @@ const NOTES_RAW = String.raw`
 20|14|L|Behind the scenes|Chris's voice actor on the beach|Seth Green, who voices Chris, turns up on screen while Chris runs along "Backstory Beach."
 20|14|L|Hidden details|Lois gets the smallest part|Lois expected a big role in Big Little Lies. She is annoyed to be handed Gordon, a minor part from that show's second season.
 20|14|L|Behind the scenes|Written by Travis Bowe|The script is by Travis Bowe, with Steve Robertson directing. It carries production code LACX11.
-20|14|L|Behind the scenes|1.03 million on premiere night|On March 13, 2022, the Fox premiere drew roughly 1.03 million viewers. That was the smallest audience of season 20.
+20|14|L|Behind the scenes|The smallest audience of season 20|About 1.03 million people watched on March 13, 2022, fewer than for any other episode that season.
 20|15|R|Music|We Are the World|A sign reading "VR the World" puns on the 1985 charity single as Peter tries the Marvel game.
 20|15|R|Movies|Hulk|Peter's Marvel game first pairs him with Eric Bana, who starred in Ang Lee's 2003 version.
 20|15|R|Movies|The Incredible Hulk|Edward Norton, the first Hulk of the Marvel Cinematic Universe, is the second one Peter meets in the game.
@@ -8490,7 +8126,6 @@ const NOTES_RAW = String.raw`
 20|15|L|Hidden details|Where the car chases happened|The thrilling getaways Meg pictures in her head really took place inside a car wash.
 20|15|L|Small facts|Peter tried to shoot Quagmire|Peter gives a muddled account of firing at Quagmire. He says the gun jammed, then lets slip that all six bullets hit.
 20|15|L|Behind the scenes|Written by Mike Desilets|Mike Desilets wrote the script and Jerry Langford directed it. The production code is LACX12.
-20|15|L|Behind the scenes|1.14 million on premiere night|About 1.14 million people watched the first U.S. broadcast on March 20, 2022.
 20|16|R|Places|Hofstra University|Brian says that he holds a Doctor of Letters degree from this New York school.
 20|16|R|Brands & games|A&W Cream Soda|The brand-name soda is one of the groceries Joe can't resist.
 20|16|R|Brands & games|Old El Paso|Joe is tempted by this company's taco shells because he likes name-brand food.
@@ -8514,7 +8149,6 @@ const NOTES_RAW = String.raw`
 20|16|L|Small facts|Stewie's Hemsworth audiobook|Stewie blocks out Lois with noise-canceling headphones and a recording titled Times We've Been Nude, credited to the three Hemsworth brothers.
 20|16|L|Small facts|Carter predicts Peter|During withdrawal, Lois has a nightmare that looks back to her father, who foretells that she will meet Peter.
 20|16|L|Behind the scenes|Written by Emily Towers|Joseph Lee directed from a script by Emily Towers, under production code LACX13.
-20|16|L|Behind the scenes|1.13 million on premiere night|On March 27, 2022, the Fox premiere drew roughly 1.13 million viewers.
 20|16|R|Brands & games|Netflix|With a free day ahead, Lois plans to watch The Office until this streaming service has to ask whether she is still alive, and it does.
 20|17|R|People|Mac Jones|The game on Peter's TV names him as the Patriots quarterback, which was right when the episode first aired.
 20|17|R|People|The Amazing Kreskin|Chris sarcastically likens Lois to this famous stage mentalist.
@@ -8541,7 +8175,6 @@ const NOTES_RAW = String.raw`
 20|17|L|Small facts|Lois shrugs off a compliment|Alana says that she has never seen love like Peter's for Lois. Lois tells her that she must not get out much.
 20|17|L|Small facts|Alana was no fan of Stewie|Once her plan falls apart, Alana confesses that she never cared for Stewie.
 20|17|L|Behind the scenes|Written by Danny Smith|The script is by Danny Smith, with Joe Vaux directing. It carries production code LACX15.
-20|17|L|Behind the scenes|1.05 million on premiere night|About 1.05 million people watched the first U.S. broadcast on May 1, 2022.
 20|17|L|Hidden details|Alana learns Lois's part|Stewie narrates that while the family was distracted, nobody noticed Alana at the piano rehearsing Lois's opening lines from the show's theme song.
 20|18|R|Sports|Washington Commanders|Chris's camp changes its offensive name twice and lands on Camp Washington Football Team, mocking this NFL club's slow rebranding.
 20|18|R|Brands & games|Curves|Stewie takes his treadmill from this women's gym, claiming the members mainly lie around on mats.
@@ -8571,7 +8204,6 @@ const NOTES_RAW = String.raw`
 20|18|L|Small facts|Peter's 25-year reunion|At his 25th high school reunion, Peter works to keep an old lie from coming apart.
 20|18|L|Hidden details|The gym gets an upgrade|A wall clock in the school flashback is gone by the reunion, with a modern basketball scoreboard hanging in its spot.
 20|18|L|Behind the scenes|Written by Travis Bowe|Travis Bowe wrote the script and Julius Wu directed it. The production code is LACX14.
-20|18|L|Behind the scenes|1.11 million on premiere night|On May 8, 2022, the Fox premiere drew roughly 1.11 million viewers.
 20|19|R|Brands & games|Pandora|Peter uses the streaming service as the soundtrack for the neighborhood block party.
 20|19|R|TV|The Good Wife|Commercials that run during this legal drama convince Stewie that he has gotten his period.
 20|19|R|Music|Elderly Woman Behind the Counter in a Small Town|This Pearl Jam song plays over Quagmire's flashback.
@@ -8618,7 +8250,6 @@ const NOTES_RAW = String.raw`
 20|19|L|Small facts|Peter's camping lesson|Peter sums up the trip by saying that nothing in life is worth having to sleep on the ground.
 20|19|L|Small facts|Peter's advice to young viewers|Peter tells children to avoid trying anything new, because they will just be punished for it.
 20|19|L|Behind the scenes|Written by Alex Carter|Mike Kim directed from a script by Alex Carter, under production code LACX16.
-20|19|L|Behind the scenes|1.09 million on premiere night|About 1.09 million people watched the first U.S. broadcast on May 15, 2022.
 20|20|R|Brands & games|Ruth's Chris Steak House|Heather's father made the family rich by owning several locations of this chain.
 20|20|R|People|Baz Luhrmann|The Australian director of the 1996 film version is listed as a co-writer of the school's Romeo and Juliet.
 20|20|R|Movies|Cedar Rapids|Joe describes this Ed Helms comedy a little too smoothly and gives away that he is quoting reviews.
@@ -8659,7 +8290,6 @@ const NOTES_RAW = String.raw`
 20|20|L|Small facts|Preston says he is on the spectrum|Preston mentions that he is on the autism spectrum while talking about how much he enjoys trains.
 20|20|L|Small facts|A body off the Jersey coast|Peter spots a body in the ocean with its hands and feet missing, and Preston identifies it as a Russian job.
 20|20|L|Behind the scenes|Written by Chris Regan|The script is by Chris Regan, with Brian Iles directing. It carries production code LACX17.
-20|20|L|Behind the scenes|1.13 million on premiere night|On May 22, 2022, the Fox premiere drew roughly 1.13 million viewers.
 21|1|R|Music|Two Princes|The Spin Doctors hit keeps coming back as a running joke in all parts of the episode.
 21|1|R|People|Sean Connery|Peter jokes about a costume designer whose name gets leftover applause from the late actor's memorial moment.
 21|1|R|Movies|The Great Ziegfeld|Peter's wheel is about to stop on this 1936 Best Picture winner until he nudges it to The Silence of the Lambs.
@@ -8691,7 +8321,6 @@ const NOTES_RAW = String.raw`
 21|1|L|Hidden details|Brian and Stewie as the two Jims|Brian and Stewie both play men named Jim. They stand in for American Beauty's neighbors, Jim Olmeyer and Jim Berkley.
 21|1|L|Small facts|Forrest passes on the shrimp business|Cleveland's Bubba asks for a squid boat. Peter's Forrest would rather open a gym for large white women.
 21|1|L|Behind the scenes|Written by Damien Fahey|Greg Colton directed from a script by Damien Fahey, under production code LACX18. The LACX prefix belongs to the production run that mostly aired in season 20.
-21|1|L|Behind the scenes|1.57 million on premiere night|About 1.57 million people watched the first U.S. broadcast on September 25, 2022.
 21|2|R|Brands & games|Euchre|Lois's explanation of this card game drives Peter to shoot himself, but Satan picks up the rules where she stopped.
 21|2|R|Brands & games|Domino's|For a homemade pizza night, Peter just lays one of this chain's pizzas over his own.
 21|2|R|Movies|Magic Mike|Stewie dares Brian to stand in Blockbuster and announce that this male stripper movie is good.
@@ -8739,7 +8368,6 @@ const NOTES_RAW = String.raw`
 21|2|L|Callbacks across seasons|The Hindenpeter|The list includes the Hindenpeter, the blimp Peter crashed in "The Cleveland-Loretta Quagmire." That accident is why Lois put him on pills.
 21|2|L|Banned, cut, and changed|A different song at Comic-Con|The drones' music was changed before broadcast. A Comic-Con preview of the season used "Jingle All the Way" in a country style.
 21|2|L|Behind the scenes|Written by Artie Johann|The script is by Artie Johann, with John Holmquist directing. It carries production code LACX19. The LACX prefix belongs to the production run that mostly aired in season 20.
-21|2|L|Behind the scenes|1.12 million on premiere night|On October 2, 2022, the Fox premiere drew roughly 1.12 million viewers.
 21|3|R|Brands & games|SkyMall|Carter chose a car for Peter and Lois from this in-flight catalog, which Quagmire calls a beginner's mistake.
 21|3|R|Music|Turning Japanese|Lois sings her own version of this song by The Vapors as she cleans dog mess from a pair of shoes.
 21|3|R|TV|Little House on the Prairie|Peter thinks he spots James Cromwell in this series, and the actor did appear in a two-part episode.
@@ -8760,7 +8388,6 @@ const NOTES_RAW = String.raw`
 21|3|L|Behind the scenes|Googling Norway|The narrator admits that the writers looked up their Norwegian references online. They got carried away and also found the Runeberg torte, named after a Finnish poet.
 21|3|L|Small facts|Peter is best at being pathetic|Lois finds Peter hopeless at bedroom role-play until he starts playing up how pathetic he is.
 21|3|L|Behind the scenes|Written by Steve Callaghan|Steve Callaghan wrote the script and Steve Robertson directed it. The production code is LACX20. The LACX prefix belongs to the production run that mostly aired in season 20.
-21|3|L|Behind the scenes|1.49 million on premiere night|About 1.49 million people watched the first U.S. broadcast on October 9, 2022.
 21|4|R|Brands & games|Instagram|Lois orders fettuccine alfredo to eat, plus a watercress salad that exists only to be photographed for this app.
 21|4|R|Places|Chateau Marmont|Stewie calls his tree house "Chateau Stewmont," a play on this famous Hollywood hotel.
 21|4|R|Brands & games|Viral video of a man on a Mexican water slide|A 2017 clip of a heavy man shooting down a slide stands in for a bedroom moment between Peter and Lois.
@@ -8791,7 +8418,6 @@ const NOTES_RAW = String.raw`
 21|4|L|Small facts|How to lure Brian to a tree house|To get Chris and Brian back into his tree house, Stewie promises them the finest tennis ball in the world.
 21|4|L|Small facts|The crossbow joke behind his back|Once Stewie is out of earshot, Brian and Chris laugh that a real Barnett would be like Thor's hammer, Mjolnir, beside his crossbow.
 21|4|L|Behind the scenes|Written by Mike Desilets|Joe Vaux directed from a script by Mike Desilets, under production code MACX05.
-21|4|L|Behind the scenes|1.01 million on premiere night|On October 16, 2022, the Fox premiere drew roughly 1.01 million viewers.
 21|5|R|Music|Turn Off the Lights|Cleveland and Donna mark his new job with this Teddy Pendergrass song, and both of them end up badly hurt.
 21|5|R|Brands & games|AOL|Cleveland still gets online with this company's free trial CDs, having saved up about ten years' worth.
 21|5|R|Brands & games|Zoom|Cleveland drops off a call when Donna pulls out the cable, and soon after he returns, a bird takes his laptop.
@@ -8841,7 +8467,6 @@ const NOTES_RAW = String.raw`
 21|5|L|Small facts|Cleveland's failed safety measure|Hoping to avoid a second bedroom injury, Cleveland tries a painful trick with a rubber band. It does not work.
 21|5|L|Hidden details|The union head seen twice|The postal union's "head" already appeared earlier in the episode, when Joe tried to convince Jerome that being disabled has an upside.
 21|5|L|Behind the scenes|Written by Matt McElaney and Matt Pabian|The script is by Matt McElaney and Matt Pabian, with Julius Wu directing. It carries production code MACX06.
-21|5|L|Behind the scenes|1.42 million on premiere night|About 1.42 million people watched the first U.S. broadcast on October 23, 2022.
 21|6|R|People|Harley Quinn|Roberta comes to the Halloween carnival as this DC Comics villain, and Cleveland catches Peter staring.
 21|6|R|People|Pauly Shore|Preston's Halloween costume is this comedian, though all it amounts to is a brightly colored cap.
 21|6|R|Brands & games|UNTUCKit|The carnival's "House of Unskippable Podcast Ads" tortures the Griffins with a commercial for this shirt company.
@@ -8906,7 +8531,6 @@ const NOTES_RAW = String.raw`
 21|6|L|Small facts|Stewie wants the credit|Beating the hologram with static was Stewie's plan, and he resents that no one mentions it.
 21|6|L|Small facts|Peter's modest promise|Peter pledges to be a better husband and father, aiming for half the quality of his hologram.
 21|6|L|Behind the scenes|Written by Evan Waite|Evan Waite wrote the script and Joseph Lee directed it. The production code is MACX03.
-21|6|L|Behind the scenes|1.53 million on premiere night|On October 30, 2022, the Fox premiere drew roughly 1.53 million viewers.
 21|7|R|Brands & games|Ben & Jerry's|Lois gets Peter to bid on a Vermont trip by dangling a visit to this ice cream maker.
 21|7|R|Brands & games|TED Talks|Brian says that he is preparing one of these lectures, but Stewie sees adult videos reflected in his eyes.
 21|7|R|Brands & games|Kibbles 'n Bits|Brian insists on first class to Paris, no male flight attendants, and this dog food with the kibbles taken out.
@@ -8935,7 +8559,7 @@ const NOTES_RAW = String.raw`
 21|7|L|Small facts|Brian's cover story|Brian hides his real motive for flying to Paris and credits Stewie's talent for hide-and-seek.
 21|7|L|Hidden details|The theme song on accordion|A Paris street performer can be heard playing the Family Guy theme on his accordion.
 21|7|L|Behind the scenes|Written by Travis Bowe|Mike Kim directed from a script by Travis Bowe, under production code MACX07.
-21|7|L|Behind the scenes|1.58 million on premiere night|About 1.58 million people watched the first U.S. broadcast on November 13, 2022. That was the biggest audience of season 21.
+21|7|L|Behind the scenes|The biggest audience of season 21|About 1.58 million people watched on November 13, 2022, more than for any other episode that season.
 21|7|L|Small facts|Vermont till Sunday|Peter and Lois are leaving for Vermont for the weekend, and Lois is in too much of a hurry to scold Chris for littering.
 21|8|R|TV|Don't Trust the B---- in Apartment 23|The plot of a fan befriending a difficult star closely resembles this sitcom, with Stewie in the roommate's position.
 21|8|R|Brands & games|CNN|Former Jolly Farm Revue child stars who didn't stay famous went broke, overdosed, or became clickbait mugshots on this site.
@@ -8990,7 +8614,6 @@ const NOTES_RAW = String.raw`
 21|8|L|Small facts|Stewie's square-headed disguise|To get Stewie away from the Walk of Fame unrecognized, Brian squashes his football-shaped head into a square.
 21|8|L|Small facts|The robot takes over for Peter|The Dad robot has been replacing Peter in more ways than playing catch. Lois has been sleeping with it.
 21|8|L|Behind the scenes|Written by Artie Johann|The script is by Artie Johann, with Jerry Langford directing. It carries production code MACX01.
-21|8|L|Behind the scenes|1.19 million on premiere night|On November 20, 2022, the Fox premiere drew roughly 1.19 million viewers.
 21|9|R|TV|Big Mouth|Amber's arm has a tattoo of the Hormone Monster from this animated comedy, whose interests she says match hers.
 21|9|R|Movies|Hidden Figures|Cleveland answers with this film to describe his son's dream job, a woman scientist at NASA, and gets the point.
 21|9|R|People|Adele|Chris names her as his favorite singer in the quiz, an answer his father does not come close to guessing.
@@ -9042,7 +8665,6 @@ const NOTES_RAW = String.raw`
 21|9|L|Small facts|The piano is still up there|Peter gives up on his first revenge plot, but he forgets to take down the piano that was part of it.
 21|9|L|Hidden details|Seamus wrote the whole thing|The ending reveals that everything in the episode comes from a script by Seamus, and that the script goes on to win him an award.
 21|9|L|Behind the scenes|Written by Steve Callaghan|Steve Callaghan wrote the script and Brian Iles directed it. The production code is MACX04.
-21|9|L|Behind the scenes|1.04 million on premiere night|About 1.04 million people watched the first U.S. broadcast on December 4, 2022.
 21|10|R|Music|Holiday Road|The song plays while the guys ride their scooter, although the show had been unable to use it in "Bend or Blockbuster."
 21|10|R|Movies|National Lampoon's Vacation|The guys' long scooter ride borrows this road trip comedy's theme song.
 21|10|R|History & news|January 6 Capitol attack|As the scooter passes through Washington, Peter wears the horns and fur of the riot's best-known participant.
@@ -9090,7 +8712,6 @@ const NOTES_RAW = String.raw`
 21|10|L|Small facts|Stewie was half an accident|Stewie hears from a silhouette of Chris that only one parent was surprised by him. The figure is really Peter in disguise.
 21|10|L|Small facts|How Stewie's classmates came to be|Seven in ten of Stewie's classmates had unmarried parents, and the rest were accidents. One boy simply appeared, and he lives in the classroom and sleeps in his cubby.
 21|10|L|Behind the scenes|Written by Mark Hentemann|John Holmquist directed from a script by Mark Hentemann, under production code MACX08.
-21|10|L|Behind the scenes|1.44 million on premiere night|On December 11, 2022, the Fox premiere drew roughly 1.44 million viewers.
 21|11|R|TV|Spectrum Originals|Joe reports that an internet search for this cable company's programming brand turned up nothing.
 21|11|R|Brands & games|Ambien|Peter was warned by a doctor against mixing this sleep medication with alcohol.
 21|11|R|People|Melanie Griffith|Peter can't remember for a moment whether his first love was this actress or Meg Ryan.
@@ -9138,7 +8759,6 @@ const NOTES_RAW = String.raw`
 21|11|L|Small facts|Peter coined another phrase|Meg Ryan gives Peter credit for being the first to use the line "So that happened."
 21|11|L|Hidden details|A laptop of its time|Peter's story comes with a period prop, a gigantic laptop of the kind sold in the 1990s.
 21|11|L|Behind the scenes|Written by Patrick Meighan|The script is by Patrick Meighan, with Steve Robertson directing. It carries production code MACX02. It is number 2 in its production run but aired eleventh in the season.
-21|11|L|Behind the scenes|1.24 million on premiere night|About 1.24 million people watched the first U.S. broadcast on January 8, 2023.
 21|12|R|People|Al Pacino|News of a scavenger hunt brings out Peter's "inner" version of this actor, shown as movie clips playing inside his mouth.
 21|12|R|Movies|Nomadland|Principal Shepherd's pedal bus is filthy because he has been living in it, in the style of this film.
 21|12|R|Brands & games|Goodwill|Cleveland Jr. and Meg each got their very first bra from this thrift store.
@@ -9190,7 +8810,6 @@ const NOTES_RAW = String.raw`
 21|12|L|Small facts|Allen's view of vaccines|Wild West's helper, Allen, is against vaccines.
 21|12|L|Small facts|Lois wants details|Peter says that the adventure taught him useful things about being a father. Lois asks what they were.
 21|12|L|Behind the scenes|Written by Artie Johann|Artie Johann wrote the script and Greg Colton directed it. The production code is MACX10.
-21|12|L|Behind the scenes|1.07 million on premiere night|On February 19, 2023, the Fox premiere drew roughly 1.07 million viewers.
 21|13|R|Brands & games|Nintendo Entertainment System|Peter finds his 30-year-old console after he and Lois divide their things in a fight, and he wants to share it with Chris.
 21|13|R|Brands & games|YETI|Quagmire chills his beer in this company's cooler and is ready to discuss it for 45 minutes.
 21|13|R|Brands & games|Amazon|Lois has set herself the goal of buying every single item the site sells.
@@ -9246,7 +8865,7 @@ const NOTES_RAW = String.raw`
 21|13|L|Small facts|Becky's wrong guess about Lois|When Becky first sees Lois, she takes her for Peter's mother.
 21|13|L|Small facts|Lois almost forgives Peter|Lois tells Peter that his apology comes close to covering all that he did, but doesn't quite get there.
 21|13|L|Behind the scenes|Written by Artie Johann|Jerry Langford directed from a script by Artie Johann, under production code MACX11.
-21|13|L|Behind the scenes|0.94 million on premiere night|About 0.94 million people watched the first U.S. broadcast on February 26, 2023.
+21|13|L|Behind the scenes|The first time under a million|About 0.94 million people watched the first broadcast. Every episode before it had drawn at least a million on its first night.
 21|14|R|Brands & games|Stouffer's|A student in the school scenes claims to belong to the Stouffer family, as in the frozen food label.
 21|14|R|Brands & games|YouTube|Stewie falls for YouTube completely and calls it the most glorious site ever made, which sets up his subplot.
 21|14|R|Brands & games|Costco|Stewie's proof that Brian is a boomer is that he hangs on to old issues of the Costco magazine.
@@ -9292,7 +8911,6 @@ const NOTES_RAW = String.raw`
 21|14|L|Small facts|Brian blames the missed naps|Brian thinks Stewie's collapse comes partly from going several days without a nap.
 21|14|L|Quahog history|Shepherd's pill problem|Principal Shepherd is shown to be dependent on Xanax while he coaches the team.
 21|14|L|Behind the scenes|Written by Emily Towers|The script is by Emily Towers, with Joe Vaux directing. It carries production code MACX09.
-21|14|L|Behind the scenes|0.85 million on premiere night|On March 5, 2023, the Fox premiere drew roughly 0.85 million viewers.
 21|15|R|TV|American Dad!|The story begins with a cold open before the titles, the way later seasons of American Dad! do.
 21|15|R|History & news|Sinking of the Titanic|Strapped into his high chair, Stewie uses his Return Pad to take himself and Brian to the sinking Titanic instead of hearing Lois's dream.
 21|15|R|TV|Bob's Burgers|Peter slips away from breakfast to the Bob's Burgers restaurant, where he runs into Bob.
@@ -9333,7 +8951,6 @@ const NOTES_RAW = String.raw`
 21|15|L|Contradictions and retcons|Carter leaves out two of his children|Carter says he and Babs had three other children who did not survive, but he never brings up Lois's living siblings, Patrick and Carol.
 21|15|L|Small facts|A table too long for talking|The Pewterschmidt dining table is so long that Carter, Babs, and Tatum can barely hear one another. Carter then announces that Tatum has to go.
 21|15|L|Behind the scenes|Written by Mark Hentemann|Mark Hentemann wrote the script and Julius Wu directed it. The production code is MACX13.
-21|15|L|Behind the scenes|1.05 million on premiere night|About 1.05 million people watched the first U.S. broadcast on March 12, 2023.
 21|16|R|Brands & games|Toyota Prius|Brian's Prius is the car Peter sabotages in his scheme to qualify for bereavement leave.
 21|16|R|Brands & games|Amazon|A librarian begs visitors to quit finding good books on her shelves and then buying them from Amazon.
 21|16|R|TV|The Muppet Show|Peter names his parrot Gonzo because he loves The Muppet Show.
@@ -9375,7 +8992,6 @@ const NOTES_RAW = String.raw`
 21|16|L|Behind the scenes|A dig at Seth MacFarlane's book|Asked whether Seth MacFarlane ever wrote a book, Stewie says signed copies sell for less than unsigned new ones.
 21|16|L|Deaths and returns|Gonzo's undignified burial|Peter drops the dead parrot Gonzo into a toilet he had not flushed first.
 21|16|L|Behind the scenes|Written by Julius Sharpe|Joseph Lee directed from a script by Julius Sharpe, under production code MACX12.
-21|16|L|Behind the scenes|0.86 million on premiere night|On April 16, 2023, the Fox premiere drew roughly 0.86 million viewers.
 21|17|R|Brands & games|Airbnb|Lois treats booking her first Airbnb as a major milestone in her life as a mother.
 21|17|R|People|James Taylor|The singer-songwriter James Taylor greets everyone who lands on Nantucket with a song.
 21|17|R|Music|Fire and Rain|James Taylor's welcome song for visitors to Nantucket borrows the melody of this 1970 hit.
@@ -9414,7 +9030,6 @@ const NOTES_RAW = String.raw`
 21|17|L|Small facts|Yogurt in the wedding dress|Lois confesses that she put on Dottie's wedding dress during the rental and ate yogurt in it.
 21|17|L|Small facts|James Taylor ignores Lois|Lois tries chatting with James Taylor on the ferry home, but he is not interested after the way she shouted at him.
 21|17|L|Behind the scenes|Written by Artie Johann|The script is by Artie Johann, with Mike Kim directing. It carries production code MACX14.
-21|17|L|Behind the scenes|0.92 million on premiere night|About 0.92 million people watched the first U.S. broadcast on April 16, 2023.
 21|18|R|Brands & games|Venmo|Preston makes everyone send James four dollars on Venmo to cover the snacks at the retirement party.
 21|18|R|Brands & games|AT&T|Stewie makes a bathroom pun on the phone company's name when Brian uses a pole, then saves it as a possible tweet.
 21|18|R|Sports|Oakland Athletics|Moses's portable TV always shows poorly attended Oakland A's games in the dead of night, which he says is true for every watchman.
@@ -9462,7 +9077,6 @@ const NOTES_RAW = String.raw`
 21|18|L|Small facts|Nobody unbuckled Joe|The helicopter crashes into the water before the guys remember that Joe is still strapped in.
 21|18|L|Small facts|Peter sacrifices Cleveland|Peter means to confess to taking the beer, but the moment he sees Preston he blames Cleveland.
 21|18|L|Behind the scenes|Written by Damien Fahey|Damien Fahey wrote the script and Brian Iles directed it. The production code is MACX15.
-21|18|L|Behind the scenes|0.90 million on premiere night|On April 23, 2023, the Fox premiere drew roughly 0.90 million viewers.
 21|19|R|Brands & games|Instagram|Brian applies for verification on this app, and the wrong color of check mark shows that he has been hacked.
 21|19|R|Places|Chelyabinsk|Meg traces Brian's hacker to this Russian city, home of a struggling man named Ivan.
 21|19|R|Places|Kuznetsov Tea Factory|Stewie is thrilled that the trip to Russia includes a chance to visit this company.
@@ -9472,7 +9086,6 @@ const NOTES_RAW = String.raw`
 21|19|L|Contradictions and retcons|The bully was a fan|Lois believes Stephanie once shoved her into a pool. Stephanie says it was an accident, that she always admired Lois, and that she named a scoliosis charity Scoli-Lois for her.
 21|19|L|Behind the scenes|Martha Plimpton dates Quagmire|Martha Plimpton is the guest voice of Stephanie, Quagmire's new girlfriend, who turns out to know Lois from middle school.
 21|19|L|Behind the scenes|Written by Polina Diaz|John Holmquist directed from a script by Polina Diaz, under production code MACX16.
-21|19|L|Behind the scenes|0.94 million on premiere night|About 0.94 million people watched the first U.S. broadcast on April 30, 2023.
 21|19|R|People|Zendaya|Brian admits that he has sent this actress some odd private messages that he would hate to see made public.
 21|19|L|Small facts|A foundation named for Lois|Stephanie has started a children's charity for scoliosis and named it "Scoli-Lois" in honor of the classmate she looked up to.
 21|19|L|Small facts|The second splash|At Joe's pool party, Stephanie knocks Lois into the water by accident while playing catch with Peter, which seems to confirm Lois's worst suspicions.
@@ -9503,7 +9116,7 @@ const NOTES_RAW = String.raw`
 21|20|L|Small facts|Chris meets an owl|Chris has a short conversation with an owl outside the building where the school board meets.
 21|20|L|Small facts|Shepherd pitches a video about Lois|Principal Shepherd proposes a video starring a character plainly based on Lois, then admits to Chris that most of his films feature a student's mother.
 21|20|L|Behind the scenes|Written by Matt Pabian|The script is by Matt Pabian, with Steve Robertson directing. It carries production code MACX17.
-21|20|L|Behind the scenes|0.76 million on premiere night|On May 7, 2023, the Fox premiere drew roughly 0.76 million viewers. That was the smallest audience of season 21.
+21|20|L|Behind the scenes|The smallest audience of season 21|About 0.76 million people watched on May 7, 2023, fewer than for any other episode that season.
 22|1|R|TV|The Flintstones|Peter bowls on tiptoe like Fred Flintstone while Bruce supplies the sound effects on a xylophone, plus an altered catchphrase to avoid legal trouble.
 22|1|R|Music|The Final Countdown|This Europe song scores the bowling duel between Stewie and William.
 22|1|R|Movies|The Seven Year Itch|Peter stands over the air from the ball return to copy Marilyn Monroe's famous billowing skirt moment.
@@ -9555,7 +9168,6 @@ const NOTES_RAW = String.raw`
 22|1|L|Small facts|Peter tries another drug|The scene with Lois's donated sweater also shows that Peter has moved on to fentanyl.
 22|1|L|Small facts|A nightclub lullaby|To get Liza to sleep, Jeffrey flicks the lights and Bruce keeps up a dance beat with his voice.
 22|1|L|Behind the scenes|Written by Maggie Mull|Julius Wu directed from a script by Maggie Mull, under production code NACX01.
-22|1|L|Behind the scenes|1.03 million on premiere night|About 1.03 million people watched the first U.S. broadcast on October 1, 2023.
 22|2|R|Music|Bitch Better Have My Money|The credit card company's whole letter to the overdrawn Griffins is the title phrase of this song.
 22|2|R|People|Joe Biden|Peter faults Delaware's loose banking rules for his debt, and Chris uses the nickname "Sleepy Joe" to blame Biden.
 22|2|R|Brands & games|Stop & Shop|Peter works at the local Stop 'N Shop, where the assistant manager volunteers that he is not a spy sent to block a union.
@@ -9595,7 +9207,6 @@ const NOTES_RAW = String.raw`
 22|2|L|Small facts|Exit by Mickeycopter|Having won Lois her shopping rights back, Peter flies away in something called the Mickeycopter.
 22|2|L|Small facts|Eight more chances for confidence|Preston forgives the man who drained the budget, granting eight further chances because he has long hair and self-assurance.
 22|2|L|Behind the scenes|Written by Joanna Quraishi|The script is by Joanna Quraishi, with Greg Colton directing. It carries production code MACX18. The MACX prefix belongs to the production run that mostly aired in season 21.
-22|2|L|Behind the scenes|0.86 million on premiere night|On October 8, 2023, the Fox premiere drew roughly 0.86 million viewers.
 22|2|R|TV|Curb Your Enthusiasm|A TV gag presents this HBO comedy as a show in which Jeff Garlin does nothing but loudly repeat whatever Larry David says.
 22|3|R|Movies|Coraline|Peter expects the flea market to be like the flea circus in Coraline and is let down when it is an ordinary sale.
 22|3|R|Music|I'm a Little Teapot|Stewie sings this nursery rhyme to check the quality of a teapot at Bruce's stall.
@@ -9628,7 +9239,6 @@ const NOTES_RAW = String.raw`
 22|3|L|Small facts|Peter's lesson about celebrities|Peter decides the moral is that famous people will do what is right if you shame them in public.
 22|3|L|Small facts|Meg is silent here|Meg can be seen in this episode, but she never speaks.
 22|3|L|Behind the scenes|Written by Travis Bowe|Travis Bowe wrote the script and Jerry Langford directed it. The production code is MACX19. The MACX prefix belongs to the production run that mostly aired in season 21.
-22|3|L|Behind the scenes|0.76 million on premiere night|About 0.76 million people watched the first U.S. broadcast on October 22, 2023.
 22|4|R|TV|L.A. Law|The made-up show Harold Goldfarb, Jetpack Lawyer uses the L.A. Law theme music.
 22|4|R|People|Whitney Houston|The post office magazines date from 2012, so Stewie takes Whitney Houston's death for recent news.
 22|4|R|People|Heidi Klum|An old magazine convinces Stewie that Heidi Klum and Seal have only just separated.
@@ -9671,7 +9281,6 @@ const NOTES_RAW = String.raw`
 22|4|L|Small facts|Who does what in Florida|A resident claims that Florida's police are armed strippers and its strippers are firefighters, which leaves him unsure who puts out fires.
 22|4|L|Hidden details|Joe planned the whole vacation|Joe sent Peter and Lois to Florida to get one of them to give up a pair of legs. When it fails, he sends Cleveland and takes his.
 22|4|L|Behind the scenes|Written by Evan Waite|Joe Vaux directed from a script by Evan Waite, under production code MACX20. The MACX prefix belongs to the production run that mostly aired in season 21.
-22|4|L|Behind the scenes|1.37 million on premiere night|On November 5, 2023, the Fox premiere drew roughly 1.37 million viewers.
 22|4|L|Small facts|Brian's bath trauma|Brian describes the one bath of his youth as a harrowing ordeal that began with what he thought would be a tummy rub.
 22|5|R|Brands & games|RealDoll|Peter keeps one of these life-size dolls in the house.
 22|5|R|People|Donald Sutherland|Asked what day it is, Peter first guesses that it is Donald Sutherland's birthday.
@@ -9717,7 +9326,6 @@ const NOTES_RAW = String.raw`
 22|5|L|Small facts|Cleveland on Peter's proportions|Cleveland observes that Peter's backside is small for such a large man.
 22|5|L|Small facts|Lois's terms for the marriage|Lois says the marriage will survive if both of them bear in mind that she is everything and Peter is nothing.
 22|5|L|Behind the scenes|Written by Danny Smith|The script is by Danny Smith, with Joseph Lee directing. It carries production code NACX02.
-22|5|L|Behind the scenes|1.20 million on premiere night|About 1.20 million people watched the first U.S. broadcast on November 12, 2023.
 22|5|L|Small facts|Seamus lends the boat|Peter's anniversary is rescued by Seamus, who lends him a boat for dinner at sea. The evening sours when Peter swims away from a dolphin he takes for a shark and leaves Lois behind.
 22|5|L|Small facts|The University of College|Stewie turns his room into a dorm around his found mini fridge, with a roommate named Guy and a claim that he has enrolled at the University of College.
 22|6|R|Movies|Alice in Wonderland|Meg wishes Chris a "Happy Unbirthday," an idea sung about in Disney's animated Alice.
@@ -9772,7 +9380,6 @@ const NOTES_RAW = String.raw`
 22|6|L|Hidden details|A mirror-image classroom globe|The globe in Stewie's classroom is drawn in reverse, so east and west have traded places.
 22|6|L|Small facts|Peter's two allergies|Peter says he is allergic to bacon and to cocaine.
 22|6|L|Behind the scenes|Written by Patrick Meighan|Patrick Meighan wrote the script and Mike Kim directed it. The production code is NACX03.
-22|6|L|Behind the scenes|0.98 million on premiere night|On November 19, 2023, the Fox premiere drew roughly 0.98 million viewers.
 22|6|R|Brands & games|Jell-O|Peter objects that the videos Meg is shooting have him sitting on a generic gelatin dessert and not this name brand.
 22|7|R|Brands & games|Dial|Lois returns a loofah to the pharmacy because she would rather use her bar of Dial soap directly.
 22|7|R|Movies|Beetlejuice|Peter tries to persuade his babysitter to let him watch Beetlejuice, which Lois has already ruled out.
@@ -9818,7 +9425,6 @@ const NOTES_RAW = String.raw`
 22|7|L|Small facts|Lois fights with her accessories|Lois beats the kidnappers by firing earrings through a straw and swinging a purse with a brick in it.
 22|7|L|Small facts|Stewie polices blueberry muffins|Stewie complains to restaurants whose muffins are short on blueberries and tells them to rename the item.
 22|7|L|Behind the scenes|Written by Travis Bowe|Brian Iles directed from a script by Travis Bowe, under production code NACX04.
-22|7|L|Behind the scenes|0.88 million on premiere night|About 0.88 million people watched the first U.S. broadcast on November 26, 2023.
 22|7|L|Small facts|A secret trip for two|Lois and Meg slip away on a mother-daughter trip from Quahog International Airport. Lois keeps Peter busy by hiring his favorite babysitter.
 22|8|R|TV|The View|The show jokes that cats in a party dress took Meghan McCain's seat on The View and few viewers noticed.
 22|8|R|TV|Chip 'n' Dale: Rescue Rangers|Peter and his friends once held a serious talk about how to tell Disney's two chipmunks apart.
@@ -9852,7 +9458,6 @@ const NOTES_RAW = String.raw`
 22|8|L|Deaths and returns|Mr. Fields dies laughing|Mr. Fields and everyone else in building 2105 let out an evil laugh and then die from a gas leak.
 22|8|L|Contradictions and retcons|Brian eats chocolate safely|Brian has Meg's chocolate chip cookies with no ill effects, though chocolate is toxic to dogs and killed him in "Stewie Griffin: The Untold Story."
 22|8|L|Behind the scenes|Written by Damien Fahey|The script is by Damien Fahey, with John Holmquist directing. It carries production code NACX05.
-22|8|L|Behind the scenes|1.26 million on premiere night|On December 3, 2023, the Fox premiere drew roughly 1.26 million viewers.
 22|8|R|People|Jamie Lee Curtis|The actress pops up in a commercial-style gag right after the kids discover that Meg can no longer cry.
 22|9|R|TV|Chicago Fire|Peter only likes shows on network television, and Chicago Fire is one of his favorites.
 22|9|R|People|Cedric the Entertainer|Peter defends network comedy because only there can you see Cedric make fun of how a white man walks, and Cleveland agrees.
@@ -9884,7 +9489,7 @@ const NOTES_RAW = String.raw`
 22|9|L|Small facts|Baker's Dozen is too good|Stewie and Brian think up a series apparently titled Baker's Dozen, decide that Kevin James does not deserve it, and go off to write it.
 22|9|L|Small facts|Meg in the nativity play|Meg has the part of the Virgin Mary in this year's nativity play.
 22|9|L|Behind the scenes|Written by Alex Carter|Alex Carter wrote the script and Greg Colton directed it. The production code is NACX07.
-22|9|L|Behind the scenes|1.44 million on premiere night|About 1.44 million people watched the first U.S. broadcast on December 17, 2023. That was the biggest audience of season 22.
+22|9|L|Behind the scenes|The biggest audience of season 22|About 1.44 million people watched on December 17, 2023, more than for any other episode that season.
 22|10|R|Brands & games|Reddit|Chris has arranged with somebody on Reddit to sell the water from Bonnie's wet swimsuit.
 22|10|R|People|Barbara Bush|A magazine called Dowdy says Kennebunkport is where the former first lady settled on a hairstyle for life.
 22|10|R|Places|Kennebunkport|This Maine town comes up in a magazine joke about where the Bush family matriarch found a lifelong haircut.
@@ -9922,7 +9527,6 @@ const NOTES_RAW = String.raw`
 22|10|L|Small facts|The chargers were left behind|Joe admits that they returned to help Peter in part because every one of them left a phone charger at the cabin.
 22|10|L|Quahog history|Preston's wife and the owl|Preston is married, and a barn owl once shoved his wife down some stairs.
 22|10|L|Behind the scenes|Written by Matt McElaney|Jerry Langford directed from a script by Matt McElaney, under production code NACX09.
-22|10|L|Behind the scenes|0.92 million on premiere night|On March 6, 2024, the Fox premiere drew roughly 0.92 million viewers.
 22|11|R|People|Marilyn Monroe|Lois wonders whether to add a beauty mark so that she looks more like Monroe.
 22|11|R|People|Cindy Crawford|Crawford is one of the famous women with a beauty mark whom Lois thinks about copying.
 22|11|R|People|Eva Mendes|Mendes is another star Lois has in mind when she considers wearing a beauty mark.
@@ -9947,7 +9551,6 @@ const NOTES_RAW = String.raw`
 22|11|L|Hidden details|Quagmire is painted into the bathroom|When Chris sneaks into the bathroom to photograph Lois, Quagmire is there already, hidden by body paint that matches the room.
 22|11|L|Small facts|What happens to Chris afterward|In an update after the story, Chris says that one of his cool friends has died, and that he married Elizabeth Hurley's son and took his surname.
 22|11|L|Behind the scenes|Written by Chris Regan|The script is by Chris Regan, with Steve Robertson directing. It carries production code NACX06.
-22|11|L|Behind the scenes|0.77 million on premiere night|About 0.77 million people watched the first U.S. broadcast on March 13, 2024.
 22|11|R|TV|Pam & Tommy|A TV gag retitles this Hulu miniseries so that the male lead is the stern actor Tommy Lee Jones, who wants no part of the silliness.
 22|12|R|Brands & games|Ozempic|Lap Band flees the mountains on a parachute advertising Ozempic, a joke about how much the brand paid to be there.
 22|12|R|People|Randy Newman|The spy spoof's opening title song is performed by Randy Newman.
@@ -9984,7 +9587,7 @@ const NOTES_RAW = String.raw`
 22|12|L|Small facts|The pantsless joke at dinner|Sergeant Maniac loses the pants again when he comes to Cleveland's house for a meal.
 22|12|L|Hidden details|Quagmire produced both stories|Cleveland's story finishes with the production logos seen after Quagmire's, and Quagmire cuts in to say he made the two of them.
 22|12|L|Behind the scenes|Written by Steve Callaghan|Steve Callaghan wrote the script and Joe Vaux directed it. The production code is NACX08.
-22|12|L|Behind the scenes|0.72 million on premiere night|On March 20, 2024, the Fox premiere drew roughly 0.72 million viewers. That was the smallest audience of season 22.
+22|12|L|Behind the scenes|The smallest audience of season 22|About 0.72 million people watched on March 20, 2024, fewer than for any other episode that season.
 22|13|R|TV|Abbott Elementary|A coffee shop owner is canceled for praising this sitcom on Twitter without using capital letters.
 22|13|R|People|Sam Elliott|Elliott narrates that, under hipster law, a coffee shop goes to whoever wins a contest for the best pun name.
 22|13|R|Music|Yakety Sax|Meg's slow-motion walk is staged as glamorous but set to this comic Boots Randolph tune.
@@ -10011,7 +9614,6 @@ const NOTES_RAW = String.raw`
 22|13|L|Hidden details|Peter's grim narration|As he makes up with Meg, Peter's voice-over says that nobody actually revived him, and that he now has to be fed and bathed.
 22|13|L|Small facts|Meg's lifeguard career ends|Meg gives up the lifeguard job when the weather becomes two degrees cooler.
 22|13|L|Behind the scenes|Written by Patrick Meighan|Julius Wu directed from a script by Patrick Meighan, under production code NACX10.
-22|13|L|Behind the scenes|0.76 million on premiere night|About 0.76 million people watched the first U.S. broadcast on March 27, 2024.
 22|14|R|People|Chris Christie|Peter plays the former New Jersey governor in a movie and claims that Christie got through 10,000 sandwiches.
 22|14|R|Brands & games|Jersey Mike's Subs|Peter's tall tale about Chris Christie is measured in sandwiches from this chain.
 22|14|R|People|Mike Myers|Brian cites Myers playing an Indian character as an example of offensive casting.
@@ -10053,7 +9655,6 @@ const NOTES_RAW = String.raw`
 22|14|L|Small facts|How the crew directed Peter|The filmmakers used peanut butter to hold Peter's attention so that he would not look into the lens.
 22|14|L|Quahog history|Peter and Lois both confess|Peter and Lois each own up to having been unfaithful while Christie was being made.
 22|14|L|Behind the scenes|Written by Mark Hentemann|The script is by Mark Hentemann, with Joseph Lee directing. It carries production code NACX11.
-22|14|L|Behind the scenes|0.78 million on premiere night|On April 10, 2024, the Fox premiere drew roughly 0.78 million viewers.
 22|15|R|People|Ed Sheeran|Peter wants to use Brian's new chip as a speaker for Sheeran's music, which he feels suits Brian's bland personality.
 22|15|R|People|Lizzo|Peter tries to play Lizzo through Brian's chip during a workout, not knowing that Brian is in 30 A.D.
 22|15|R|Sports|FIFA|Having the right place behind his ears scratched makes Brian picture a match-winning goal at a FIFA game.
@@ -10076,7 +9677,6 @@ const NOTES_RAW = String.raw`
 22|15|L|Time travel and other universes|Mort is calm in the other world|In the timeline where most people are Jewish, Mort's voice is deep and relaxed.
 22|15|L|Time travel and other universes|Joe can walk in the other world|Medicine is so far ahead in the mostly Jewish timeline that Joe has the use of his legs.
 22|15|L|Behind the scenes|Written by Alex Carter|Alex Carter wrote the script and Mike Kim directed it. The production code is NACX12.
-22|15|L|Behind the scenes|0.79 million on premiere night|About 0.79 million people watched the first U.S. broadcast on April 17, 2024.
 23|0|R|Music|Sonny & Cher|Stewie wants a duo costume with Brian and claims the Cher role because he says they wear the same size.
 23|0|R|People|Zac Efron|Stewie's plans for an upgraded, living Rupert include giving the bear abs modeled on Efron's.
 23|0|R|People|Jason Momoa|Momoa is one of the celebrities whose physical features Stewie wants to copy when he rebuilds Rupert.
@@ -10132,7 +9732,7 @@ const NOTES_RAW = String.raw`
 23|1|L|Deaths and returns|Iceman types that he is fine|The older Iceman talks by typing on a screen, says he is saving his voice for karaoke, and is dead by the very next scene.
 23|1|L|Deaths and returns|Iceman dies twice|Iceman comes back to save Maverick and Rooster, again claims to be healthy, and then dies for a second time.
 23|1|L|Behind the scenes|Written by Artie Johann|Greg Colton directed from a script by Artie Johann, under production code NACX16. The NACX prefix belongs to the production run that mostly aired in season 22.
-23|1|L|Behind the scenes|1.44 million on premiere night|About 1.44 million people watched the first U.S. broadcast on February 16, 2025. That was the biggest audience of season 23.
+23|1|L|Behind the scenes|The biggest audience of season 23|About 1.44 million people watched on February 16, 2025, more than for any other episode that season.
 23|1|L|Small facts|Thirty-five years of grieving|After Goose dies, Maverick resigns and spends 35 years grieving by acting out scenes from other Tom Cruise movies.
 23|1|L|Small facts|Charlie shoots them down|Lois's character, the instructor Charlie, is so bitter at being left out of the sequel story that she shoots down Maverick and Rooster and takes them prisoner.
 23|1|L|Small facts|A jump with Tiny Tom Cruise|The episode ends with Peter praising the box office of the real sequel while skydiving with Tiny Tom Cruise.
@@ -10159,7 +9759,6 @@ const NOTES_RAW = String.raw`
 23|2|L|Small facts|Meg is after a bus license|Meg needs six more supervised hours on the road before she can qualify for a Class B driver's license.
 23|2|L|Contradictions and retcons|Connie D'Amico is somehow back|Connie rides along on the Washington, D.C., trip as a student, which suggests that her earlier expulsion was undone.
 23|2|L|Behind the scenes|Written by Mike Desilets|The script is by Mike Desilets, with Brian Iles directing. It carries production code NACX13. The NACX prefix belongs to the production run that mostly aired in season 22.
-23|2|L|Behind the scenes|1.02 million on premiere night|On February 23, 2025, the Fox premiere drew roughly 1.02 million viewers.
 23|3|R|People|Jeff Bezos|Joe ends the tour by asking why the Amazon founder goes into space wearing a cowboy hat.
 23|3|R|People|Jennifer Connelly|Peter says he gets along with everyone in the world except the man married to this actress.
 23|3|R|People|Brett Kavanaugh|Peter is secretly fond of the Supreme Court justice, mostly because Lois cannot stand him.
@@ -10181,7 +9780,6 @@ const NOTES_RAW = String.raw`
 23|3|L|Small facts|Stewie's one line is a worry|Stewie speaks only once in the episode, and he sounds uneasy when he hears that the court will rule on gay marriage.
 23|3|L|Hidden details|The fraternity wall in Kavanaugh's office|The justice's office shows the Greek motto of Delta Kappa Epsilon beneath a picture of Donald Trump, but the crest has the wrong letters on it.
 23|3|L|Behind the scenes|Written by Julius Sharpe|Julius Sharpe wrote the script and John Holmquist directed it. The production code is NACX14. The NACX prefix belongs to the production run that mostly aired in season 22.
-23|3|L|Behind the scenes|0.72 million on premiere night|About 0.72 million people watched the first U.S. broadcast on March 2, 2025.
 23|4|R|Brands & games|Drano|Peter uses the drain cleaner as a substitute for mayonnaise, with dire results for everyone he feeds.
 23|4|L|Small facts|Lois is on parole|Lois is serving parole over a drug offense and makes Chris supply the samples she needs to pass her tests.
 23|4|L|Small facts|Stewie objects to "girls"|Each time Lois calls her friend group girls, Stewie changes it to women, on the grounds that they are all in their forties.
@@ -10204,7 +9802,6 @@ const NOTES_RAW = String.raw`
 23|4|L|Small facts|Hard seltzer is too light to hurt|The angry crowd's seltzer cans bounce off harmlessly, and Peter clears the room by insisting that they throw beer bottles.
 23|4|L|Small facts|Joe gets the special and fake laughs|After Lois flops, her slot goes to Joe, whose audience has been set up to cheer for every joke.
 23|4|L|Behind the scenes|Written by Evan Waite|Steve Robertson directed from a script by Evan Waite, under production code NACX15. The NACX prefix belongs to the production run that mostly aired in season 22.
-23|4|L|Behind the scenes|0.70 million on premiere night|On March 9, 2025, the Fox premiere drew roughly 0.70 million viewers.
 23|5|R|People|Bowen Yang|The dating show nearly rejects Meg because she has never retweeted the comedian. An apology gets her cast.
 23|5|R|Brands & games|Liberty Mutual|Meg carries her emergency fruit supply in a tote bag from the insurance company.
 23|5|R|People|Osama bin Laden|The show's helicopter pilot is a veteran who says he is the one who killed the terrorist leader.
@@ -10235,7 +9832,6 @@ const NOTES_RAW = String.raw`
 23|5|L|Hidden details|Meg may be covering up a killing|Meg kills Ernie just before announcing that Nugget is gay. Nobody mentions the death, which hints that her announcement was a lie.
 23|5|L|Deaths and returns|Meg kills Ernie the Giant Chicken|The end of Meg's romance with Nugget comes with the death of his father, Ernie, at her hands.
 23|5|L|Behind the scenes|Written by Emily Towers|The script is by Emily Towers, with Julius Wu directing. It carries production code NACX17. The NACX prefix belongs to the production run that mostly aired in season 22.
-23|5|L|Behind the scenes|0.63 million on premiere night|About 0.63 million people watched the first U.S. broadcast on March 16, 2025.
 23|6|R|TV|Jack Ryan|The spy series appears with John Krasinski playing its hero exactly as he played his old sitcom character.
 23|6|R|TV|The Office|Krasinski brings Jim Halpert's mannerisms into his action role, blending the workplace comedy with a spy drama.
 23|6|R|Brands & games|Apple|The Griffins have saved the box from every Apple device they ever bought because the packaging seems too good to discard.
@@ -10262,7 +9858,6 @@ const NOTES_RAW = String.raw`
 23|6|L|Hidden details|Quagmire strands his friends' supplies|The cargo held up by Quagmire's bad steering includes brewing hops for Peter, acne medicine for Joe, and hair dye for Cleveland.
 23|6|L|Small facts|Tom Tucker's hot mic scandal|An open microphone catches Tom Tucker offering to boost a camera operator's career in return for sex.
 23|6|L|Behind the scenes|Written by Steve Callaghan|Steve Callaghan wrote the script and Joseph Lee directed it. The production code is NACX18. The NACX prefix belongs to the production run that mostly aired in season 22.
-23|6|L|Behind the scenes|0.69 million on premiere night|On March 23, 2025, the Fox premiere drew roughly 0.69 million viewers.
 23|7|R|Brands & games|Sports Illustrated|Peter says he made the cover of the magazine's raccoon edition for his throwing.
 23|7|R|Brands & games|Pornhub|Quahog Stadium takes the adult website's name the day after Peter throws out the ceremonial first pitch.
 23|7|L|Places and things|Why the brewery throws Oktoberfest|The Pawtucket Brewery holds its fair to regain customers, blaming fentanyl for eating into its share of the market.
@@ -10279,7 +9874,6 @@ const NOTES_RAW = String.raw`
 23|7|L|Hidden details|Lois's cigarette hiding place|Lois stores a secret supply of cigarettes in the garage, tucked beneath her sun hat.
 23|7|L|Quahog history|Quahog's ball club becomes the Jacks|Along with new naming rights for Quahog Stadium, the local baseball team is rebranded as the Jacks.
 23|7|L|Behind the scenes|Written by Artie Johann|Mike Kim directed from a script by Artie Johann, under production code PACX01.
-23|7|L|Behind the scenes|0.72 million on premiere night|About 0.72 million people watched the first U.S. broadcast on March 30, 2025.
 23|8|R|Movies|The Butterfly Effect|The discarded working title was a crude play on the name of the time travel thriller.
 23|8|R|Books & stage|The Adventures of Tom Sawyer|Chris is supposed to report on Mark Twain's novel but lets a web search do the work.
 23|8|R|Music|Tom Sawyer|Chris hands in words from the Rush song because his search for the book turned that up instead.
@@ -10301,7 +9895,6 @@ const NOTES_RAW = String.raw`
 23|8|L|Small facts|Meg robs the piggy bank|Meg slips into Stewie's room after dark to help herself to the money in his piggy bank.
 23|8|L|Time travel and other universes|No rush when you own a time machine|Meg's injured face limits her to frozen treats. The boys eat some themselves, reasoning that time travelers never need to hurry.
 23|8|L|Behind the scenes|Written by Steve Callaghan|The script is by Steve Callaghan, with Brian Iles directing. It carries production code PACX02.
-23|8|L|Behind the scenes|0.75 million on premiere night|On April 6, 2025, the Fox premiere drew roughly 0.75 million viewers.
 23|9|R|Movies|Star Wars: The Force Awakens|Elle owns underwear with BB-8 on it, a print that Lois says is no longer made.
 23|9|R|Movies|Star Wars|Peter's underwear has R2-D2 on it, matching Elle's taste for droid prints.
 23|9|R|Brands & games|Cosmopolitan|Elle has studied the magazine's advice pages for 30 years and absorbed over four million bedroom tips.
@@ -10333,7 +9926,6 @@ const NOTES_RAW = String.raw`
 23|9|L|Small facts|Joe and Bonnie's arrangement|Joe says that he provides Bonnie with the romance, while other men are invited in for the physical side.
 23|9|L|Callbacks across seasons|Brian turns on Stewie this time|Brian's mistreatment of a Griffin male in the subplot echoes what happens in "Once Bitten."
 23|9|L|Behind the scenes|Written by Alex Carter|Alex Carter wrote the script and John Holmquist directed it. The production code is PACX03.
-23|9|L|Behind the scenes|0.68 million on premiere night|About 0.68 million people watched the first U.S. broadcast on April 13, 2025.
 23|10|R|Brands & games|Hulu|Peter thought the streaming service existed only to show Family Guy, and has just learned that the other tiles are programs too.
 23|10|R|History & news|Emmy Awards|Peter learns about the streaming service's other shows only when their stars pick up trophies on television.
 23|10|R|TV|Pam & Tommy|Peter says studio rules kept this miniseries from being spoofed, and The Bear took its place.
@@ -10355,7 +9947,6 @@ const NOTES_RAW = String.raw`
 23|10|L|Small facts|Two drops gets you fired|An employee makes Elizabeth's machine work using two drops of blood, and she fires him because the promise was one.
 23|10|L|Hidden details|Carmy's backstory is missing on purpose|Carmy cannot say why he came home to Chicago, because Peter has seen only the trailer for The Bear.
 23|10|L|Behind the scenes|Written by Matt Pabian|Steve Robertson directed from a script by Matt Pabian, under production code PACX04.
-23|10|L|Behind the scenes|0.71 million on premiere night|On April 27, 2025, the Fox premiere drew roughly 0.71 million viewers.
 23|11|R|TV|Yellowstone|The episode keeps spoofing the ranch drama while the writers confess that they have never seen it and are guessing.
 23|11|R|Books & stage|Harry Potter|Brian swaps dog words into the novels until they are legally his own, turning the school into "Dogwarts."
 23|11|R|TV|ER|Stewie records new dialogue over the hospital drama, replacing Western treatments with Eastern medicine to make Rupert feel at home.
@@ -10377,7 +9968,6 @@ const NOTES_RAW = String.raw`
 23|11|L|Small facts|Brian's escape plan is simpler|Stewie proposes a complicated scientific breakout from the prison camp. Brian just digs under the fence, as a dog would.
 23|11|L|Small facts|Chris is a natural as Richard Gere|Stewie and Brian assume Chris will be sent home once he is recognized, but he plays the part so well that the whole prison believes it.
 23|11|L|Behind the scenes|Written by Patrick Meighan|The script is by Patrick Meighan, with Joe Vaux directing. It carries production code PACX05.
-23|11|L|Behind the scenes|0.66 million on premiere night|About 0.66 million people watched the first U.S. broadcast on May 4, 2025.
 23|12|R|People|Jessica Chastain|Quagmire makes a sculpture of the actress out of 100 pounds of rice.
 23|12|R|Music|Take It on the Run|Brian describes a rumor passed from dog to dog, echoing the opening of the REO Speedwagon hit.
 23|12|R|Places|Guantanamo Bay detention camp|The shock collars put on Brian and Quagmire are hand-me-downs from the military prison.
@@ -10400,7 +9990,6 @@ const NOTES_RAW = String.raw`
 23|12|L|Small facts|One reason Chris loses on purpose|Chris had been counting on a friendship between Bonnie and Donna to turn racy. His disappointment helps him decide to throw the match.
 23|12|L|Small facts|The shock collars stay on|Quagmire and Brian's story simply stops, with both of them still wearing their shock collars.
 23|12|L|Behind the scenes|Written by Matt McElaney|Matt McElaney wrote the script and Greg Colton directed it. The production code is PACX06.
-23|12|L|Behind the scenes|0.78 million on premiere night|On May 11, 2025, the Fox premiere drew roughly 0.78 million viewers.
 23|13|R|Music|Kokomo|Joe's travel bucket list comes entirely from the places named in the Beach Boys song.
 23|13|R|Music|Hotel California|Joe mixes up his dream destination with the mysterious hotel from the Eagles song.
 23|13|R|Brands & games|Lotus Cars|The Bermuda resort takes its name from the sports car maker, not from the flower.
@@ -10419,7 +10008,6 @@ const NOTES_RAW = String.raw`
 23|13|L|Hidden details|Cheesecake sets up a death|Lois and Quagmire guiltily throw most of Peter's cheesecake into the bay. It draws in the sharks that go on to kill Jeffrey.
 23|13|L|Deaths and returns|Jeffrey needs two caskets|The shark attack leaves Jeffrey in two pieces, so he is sent home in a pair of small caskets.
 23|13|L|Behind the scenes|Written by Steve Callaghan|Brian Iles directed from a script by Steve Callaghan, under production code PACX11.
-23|13|L|Behind the scenes|0.67 million on premiere night|About 0.67 million people watched the first U.S. broadcast on May 18, 2025.
 23|14|R|Movies|The Lawnmower Man|Peter realizes too late that his tape of the film was still in the VCR when it was auctioned.
 23|14|R|People|Peter Mayhew|Peter employs a vacation butler whose sole duty is to tell him if the Chewbacca actor dies.
 23|14|R|Sports|Stanley Cup Finals|Meg drifts off at night with the audio of old championship hockey games in her ears.
@@ -10440,7 +10028,6 @@ const NOTES_RAW = String.raw`
 23|14|L|Small facts|Brian is canceled out of existence|Brian insists that an affair with a woman counts as cheating, and online outrage makes him start to disappear.
 23|14|L|Hidden details|Shepherd overcharges Bonnie|While Bonnie looks away, Shepherd scans one bottle three times at the store register, then has the nerve to request a donation.
 23|14|L|Behind the scenes|Written by Maggie Mull|The script is by Maggie Mull, with Jerry Langford directing. It carries production code PACX07.
-23|14|L|Behind the scenes|0.59 million on premiere night|On May 29, 2025, the Fox premiere drew roughly 0.59 million viewers.
 23|15|R|Books & stage|The Joy Luck Club|A technical fault at the concert replaces the music with the audiobook of the novel.
 23|15|R|People|Howard Stern|The radio host is, in the show's joke, the narrator of the audiobook that interrupts the concert.
 23|15|R|Music|Life on Mars?|The David Bowie song plays as Meg lines up with the others hoping to travel to Mars.
@@ -10456,7 +10043,6 @@ const NOTES_RAW = String.raw`
 23|15|L|Small facts|Meg's bathroom stall dream|Meg has long hoped to see an accessible bathroom stall named for her, and she asked Santa for it when she was little.
 23|15|L|Small facts|Lois shaves off 17 pounds|Lois gives her weight as 128 pounds, but the true figure is 145.
 23|15|L|Behind the scenes|Written by Matt Porter and Charlie Hankin|Matt Porter and Charlie Hankin wrote the script and Joseph Lee directed it. The production code is PACX08.
-23|15|L|Behind the scenes|0.46 million on premiere night|About 0.46 million people watched the first U.S. broadcast on June 5, 2025.
 23|15|L|Small facts|Nobody wants the second ticket|Meg has two tickets to a Dua Lipa laser show, and the whole family, Quagmire, and even Herbert turn her down. At the show she finds that Lois came with Bonnie and Donna.
 23|15|L|Small facts|Seamus loses on a technicality|Meg narrowly beats Seamus for the Mars seat because his wooden limbs disqualify him.
 23|15|L|Behind the scenes|Keith David runs the mission|Keith David is the guest voice of Commander Bensinger, who leads the local program to send one student to Mars.
@@ -10490,7 +10076,7 @@ const NOTES_RAW = String.raw`
 23|16|L|Hidden details|Smiles before the seasickness|Look closely as trouble starts on Brian's boat: the seasick women appear to be grinning in the frames just before they lean over the side.
 23|16|L|Hidden details|A cartoon reviewer joins the crowd|A background audience member at the game show is YouTuber ToonrificTariq, who later posted a video confirming the cameo.
 23|16|L|Behind the scenes|Written by Mike Desilets|Julius Wu directed from a script by Mike Desilets, under production code PACX09.
-23|16|L|Behind the scenes|0.43 million on premiere night|On July 3, 2025, the Fox premiere drew roughly 0.43 million viewers. That was the smallest audience of season 23.
+23|16|L|Behind the scenes|The smallest crowd of all|About 430,000 people watched on July 3, 2025, the night before a holiday. No other episode in the first 24 seasons had so few on its first night.
 23|17|R|TV|Hot Ones|Lois hands Brian bedtime story duty so that she can keep watching an episode of the spicy wing interview show.
 23|17|R|People|Jesse Plemons|Lois is glued to an interview in which the actor eats a chicken wing that landed on the floor.
 23|17|R|Books & stage|Hamilton|Joe has only now heard about the hit musical, years after everyone else.
@@ -10502,7 +10088,6 @@ const NOTES_RAW = String.raw`
 23|17|L|Contradictions and retcons|Lois forgets the earlier interventions|Lois says the house has never hosted an intervention, although "The Thin White Line," "The Heartbreak Dog," and "Screams of Silence: The Story of Brenda Q" all featured one.
 23|17|L|Contradictions and retcons|Brian was not self-published|Stewie teases Brian for publishing his own work, but Penguin released Wish It, Want It, Do It in "Brian Writes a Bestseller."
 23|17|L|Behind the scenes|Written by Evan Waite|The script is by Evan Waite, with Mike Kim directing. It carries production code PACX10.
-23|17|L|Behind the scenes|0.57 million on premiere night|About 0.57 million people watched the first U.S. broadcast on July 10, 2025.
 23|17|L|Small facts|Who rewrote the bedtime story|Brian finds Stewie's children's classic heavily revised, and Lois reveals that her parents' group, Mothers Invested in Literary Fixing, is responsible.
 23|17|L|Small facts|A flop becomes a bestseller|A Fox News interview twists Brian's protest, and the exposure turns his failed novel Faster Than the Speed of Love into a hit with a new audience.
 23|17|L|Small facts|Both sides agree on one thing|Brian's reading at a political convention draws protesters, but the two camps unite once they hear how bad the writing is and settle on banning only his book.
@@ -10518,7 +10103,6 @@ const NOTES_RAW = String.raw`
 23|18|L|Small facts|Three Griffins wait for the last scene|Peter, Lois, and Meg are held back until the closing scene, where none of them says a word.
 23|18|L|Behind the scenes|Peter's first silent appearance|Peter had spoken in every episode in which he appeared until this one, the last of the family to go without a line.
 23|18|L|Behind the scenes|Written by Julius Sharpe|Julius Sharpe wrote the script and Steve Robertson directed it. The production code is PACX13.
-23|18|L|Behind the scenes|0.51 million on premiere night|On July 17, 2025, the Fox premiere drew roughly 0.51 million viewers.
 23|18|L|Small facts|Why Brian wants a muse|Brian's writing teacher at the community college throws him out of class for having no fresh ideas, so Stewie offers a tour of great authors by time machine.
 23|18|L|Small facts|Authors on the tour|Before Mark Twain, Stewie's time machine takes Brian to see Luke the Evangelist, Charles Dickens, and Ernest Hemingway.
 23|18|L|Small facts|Brian borrows a classic|With Twain no longer writing, Brian hands in Twain's most famous novel as his own without updating its language. The class is offended, and he is expelled.
@@ -10587,7 +10171,6 @@ const NOTES_RAW = String.raw`
 24|1|L|Callbacks across seasons|Stewie's trip mirrors Brian's|Stewie's first hallucination resembles the nightmare Brian has in "Seahorse Seashell Party."
 24|1|L|Callbacks across seasons|Lois has tried edibles before|This is Lois's second experience with edibles. In "Island Adventure" she and Peter took them for a date at the aquarium.
 24|1|L|Behind the scenes|Written by Travis Bowe|John Holmquist directed from a script by Travis Bowe, under production code PACX12. The PACX prefix belongs to the production run that mostly aired in season 23.
-24|1|L|Behind the scenes|0.89 million on premiere night|About 0.89 million people watched the first U.S. broadcast on February 15, 2026.
 24|2|R|Brands & games|Starbucks|Brian works on a screenplay at the coffee chain, whose famous fall drink drives the whole story.
 24|2|R|Music|A Thousand Miles|The Vanessa Carlton song scores the dream Meg slips into after her first sip.
 24|2|R|TV|Virgin River|The romance drama's logo floats past as Meg and Lois swim through the latte dream.
@@ -10616,7 +10199,6 @@ const NOTES_RAW = String.raw`
 24|2|L|Deaths and returns|Quagmire turns to ash|Joe keeps rewording how he will question Lois, and the innuendo gets Quagmire so worked up that he bursts into ash and turns into an angel.
 24|2|L|Behind the scenes|Starbucks used the opening scene|Footage from the start of the episode was put into a Starbucks ad for its Pumpkin Spice Latte in the fall of 2026.
 24|2|L|Behind the scenes|Written by Polina Diaz|The script is by Polina Diaz, with Joe Vaux directing. It carries production code PACX14. The PACX prefix belongs to the production run that mostly aired in season 23.
-24|2|L|Behind the scenes|1.04 million on premiere night|On February 22, 2026, the Fox premiere drew roughly 1.04 million viewers.
 24|3|R|Movies|Barbie|Brian is writing a third film in the series because he assumes that somebody else has the second one covered.
 24|3|R|Brands & games|Wheat Thins|The crackers are half of the food supply Peter packs for the boat trip.
 24|3|R|Brands & games|Costco|Peter's only other food for the boat trip is a batch of the warehouse store's muffins.
@@ -10638,7 +10220,6 @@ const NOTES_RAW = String.raw`
 24|3|L|Small facts|Chris blames his generation|Chris explains that belonging to Generation Z means he owes loyalty to nobody.
 24|3|L|Small facts|Where banished memes go|Once the memes are thrown out, they land in the middle of a convention for dull aunts and uncles.
 24|3|L|Behind the scenes|Written by Travis Bowe|Travis Bowe wrote the script and Greg Colton directed it. The production code is PACX15. The PACX prefix belongs to the production run that mostly aired in season 23.
-24|3|L|Behind the scenes|0.84 million on premiere night|About 0.84 million people watched the first U.S. broadcast on February 22, 2026.
 24|4|R|Brands & games|IKEA|Stewie wants to live inside the furniture store, and Brian agrees once he sees its raised dog bowls.
 24|4|R|TV|Popeye|The sailor is among just six pop culture references that Tom Brady understands in the episode.
 24|4|R|Brands & games|Dunkin'|Peter and Lois meet Tom Brady at the doughnut shop only to steal his wedding ring and flee.
@@ -10657,7 +10238,6 @@ const NOTES_RAW = String.raw`
 24|4|L|Small facts|Stewie's guest list problem|Stewie worries that everyone at his party is white and relaxes when Josh arrives with a Black girlfriend.
 24|4|L|Small facts|Tom Brady's house rules|Tom Brady is in bed by 7:00 p.m. and avoids cheese, and nobody who lives with him may have any either.
 24|4|L|Behind the scenes|Written by Chris Regan|Jerry Langford directed from a script by Chris Regan, under production code PACX16. The PACX prefix belongs to the production run that mostly aired in season 23.
-24|4|L|Behind the scenes|1.05 million on premiere night|On March 1, 2026, the Fox premiere drew roughly 1.05 million viewers.
 24|4|L|Small facts|Meg's stadium job|Meg sells chowder at Gillette Stadium, which is how Peter and the guys get near Tom Brady's broadcast booth. Brady then starts using her to improve his commentary.
 24|4|L|Small facts|The mansion with no plumbing|Stewie passes the IKEA showroom off as a mansion for a dinner party. Nothing works without water or gas, and guests who catch on end up tied up in storage.
 24|4|L|Behind the scenes|Brady is an impression|Tom Brady does not play himself here. Josh Robert Thompson provides the voice.
@@ -10694,7 +10274,6 @@ const NOTES_RAW = String.raw`
 24|5|L|Small facts|Peter has questions for a ghost|Peter begins his letter to Francis by asking at length how it feels to be a ghost.
 24|5|L|Small facts|Peter leaves his pajamas at Quagmire's|Peter's banned Minions pajamas are forgotten at Quagmire's house after he stays there.
 24|5|L|Behind the scenes|Written by Matt Porter and Charlie Hankin|The script is by Matt Porter and Charlie Hankin, with Joseph Lee directing. It carries production code PACX17. The PACX prefix belongs to the production run that mostly aired in season 23.
-24|5|L|Behind the scenes|0.75 million on premiere night|About 0.75 million people watched the first U.S. broadcast on March 1, 2026.
 24|6|R|Brands & games|Call of Duty: Modern Warfare|The military shooter becomes a landscaping game in the title of Frodo's favorite pastime.
 24|6|R|Music|Holiday Road|The Lindsey Buckingham song replaces the expected score during a travel montage in the fantasy spoof.
 24|6|R|People|Steve Prefontaine|Peter agrees to leave Oregon only after the news features an ancestor of the runner, slightly renamed.
@@ -10714,7 +10293,6 @@ const NOTES_RAW = String.raw`
 24|6|L|Small facts|Peter heckles Quagmire's show|From somewhere off camera, Peter complains again and again that Quagmire explains every joke.
 24|6|L|Small facts|Quagmire casts his niece|Quagmire gives his niece a part in the dentist sketch as a favor to his brother, then has to ask the audience not to whistle at her.
 24|6|L|Behind the scenes|Written by Patrick Meighan|Patrick Meighan wrote the script and Julius Wu directed it. The production code is PACX18. The PACX prefix belongs to the production run that mostly aired in season 23.
-24|6|L|Behind the scenes|0.89 million on premiere night|On March 8, 2026, the Fox premiere drew roughly 0.89 million viewers.
 24|6|R|Brands & games|Spencer's|In Lois's fantasy narration, the powerful earring was forged in the fires of this mall novelty store.
 24|7|R|Brands & games|TV Guide|Joe keeps his subscription to the listings magazine, reasoning that television is still around.
 24|7|R|Places|Texas Christian University|Every one of the hospital's disease-sniffing dogs turns out to have graduated from here.
@@ -10735,7 +10313,6 @@ const NOTES_RAW = String.raw`
 24|7|L|Places and things|Chaz Inferno's restroom|The women's restroom at Chaz Inferno's is equipped with a changing table for adults that holds up to 500 pounds.
 24|7|L|Hidden details|Why the bra smelled of cancer|The cancer Brian detects is not Meg's. She gets her underwear from thrift stores, and the scent came with the bra.
 24|7|L|Behind the scenes|Written by Steve Callaghan|Brian Iles directed from a script by Steve Callaghan, under production code RACX01.
-24|7|L|Behind the scenes|0.82 million on premiere night|About 0.82 million people watched the first U.S. broadcast on March 8, 2026.
 24|8|R|Movies|American Hustle|Lois falsely says that she stood in for Amy Adams as a body double on the film.
 24|8|R|People|Amy Adams|Lois pads her acting resume by claiming to have been the star's body double.
 24|8|R|People|Stella Adler|Quagmire thanks the celebrated acting teacher in the program so that people will think he trained with her.
@@ -10766,7 +10343,6 @@ const NOTES_RAW = String.raw`
 24|8|L|Small facts|Ida has heard enough|Ida gets up and leaves the theater when the dialogue turns to Oscar's reused condom.
 24|8|L|Hidden details|Radios from the last play interrupt|Baseball reports keep breaking into the play, because the radios Peter placed for the previous production are still on.
 24|8|L|Behind the scenes|Written by Alex Carter|The script is by Alex Carter, with John Holmquist directing. It carries production code RACX02.
-24|8|L|Behind the scenes|0.73 million on premiere night|On March 15, 2026, the Fox premiere drew roughly 0.73 million viewers.
 24|9|R|Brands & games|Boar's Head|The guys have plans to attend the deli company's unveiling of a new cold cut on the night of the double date.
 24|9|R|People|Jenna Ortega|Brian has no interest in the wedding until he is told that the actress will be a guest.
 24|9|R|Books & stage|Harry Potter|Peter's jacket for the third date is a school blazer from the series with its Ravenclaw badge torn away.
@@ -10790,7 +10366,6 @@ const NOTES_RAW = String.raw`
 24|9|L|Hidden details|Chicken nuggets doom Brian's scheme|The nuggets Stewie orders bring in squirrels, which gnaw the wiring and make Brian's voice necklace break down.
 24|9|L|Small facts|Brian cannot dance|Stewie says Brian's dancing would have driven Carmen off anyway. He has video evidence, which Brian does not want to see.
 24|9|L|Behind the scenes|Written by Mike Desilets|Mike Desilets wrote the script and Joe Vaux directed it. The production code is RACX03.
-24|9|L|Behind the scenes|0.77 million on premiere night|About 0.77 million people watched the first U.S. broadcast on March 15, 2026.
 24|10|R|Places|Skidmore College|Burp waits nine years to read a letter from the school and learns that he made its overweight list.
 24|10|R|Movies|Butch Cassidy and the Sundance Kid|Characters keep remarking on how odd the Western's jazzy pop score was for its genre.
 24|10|R|People|Burt Bacharach|The composer's breezy music for a famous Western is a running topic among the characters.
@@ -10808,7 +10383,6 @@ const NOTES_RAW = String.raw`
 24|10|L|Small facts|Burp's wedding plans|Burp wants to marry Lucy at the wet goods store, with a friend from his high school posse as best man.
 24|10|L|Hidden details|A talking dog beats a dog show|Dog Holloway suggests raising money with a dog show. Kitt replies that a dog who talks is a better attraction than one who jumps through hoops.
 24|10|L|Behind the scenes|Written by Jordan Ramp|Greg Colton directed from a script by Jordan Ramp, under production code RACX04.
-24|10|L|Behind the scenes|0.71 million on premiere night|On April 12, 2026, the Fox premiere drew roughly 0.71 million viewers.
 24|10|L|Small facts|The improv duo's missing member|Kitt and Dog Holloway perform improv as a twosome because they had to fire John Wilkes Booth after the Lincoln assassination.
 24|10|L|Small facts|Lucy is the thief|Schoolteacher Lucy Stools took Vivienne's money to give to the families of soldiers hurt by his faulty saws. She gives herself away on her second date with Burp.
 24|10|L|Small facts|A rockslide saves the day|Kitt and Dog blast a cliff for gold, and the falling rock happens to crush the gang chasing Burp and Lucy. The pair use their gold to open a nightclub.
@@ -10824,7 +10398,6 @@ const NOTES_RAW = String.raw`
 24|11|L|Small facts|Quagmire's dating filter|Quagmire has his dating app set to show him only people below the age of 30.
 24|11|L|Small facts|Lois's bathroom confession|Lois admits to a bathroom habit that doctors generally advise against.
 24|11|L|Behind the scenes|Written by Hillman Hollister and Jack Stovitz|The script is by Hillman Hollister and Jack Stovitz, with Jerry Langford directing. It carries production code RACX05.
-24|11|L|Behind the scenes|0.79 million on premiere night|About 0.79 million people watched the first U.S. broadcast on April 12, 2026.
 24|11|L|Small facts|Where the height comes from|Stewie's growth spurt begins with the boots of a cowboy costume he wears to a party. He then buys Uncle Sam stilts, and Brian gets a pair too.
 24|11|L|Small facts|Brian drops the stilts|Stewie falls off his stilts and nearly drowns during a beach challenge. Brian takes his own off to save him and admits he hated being the short one.
 24|11|L|Small facts|Peter's fake profile|To catch Lois cheating, Peter builds a dating profile around Chris's school bus driver. Lois says she only wanted to feel noticed, and the two agree to compliment each other more.
@@ -10854,7 +10427,7 @@ const NOTES_RAW = String.raw`
 24|12|L|Time travel and other universes|Peter outlives his friends|Peter's narration says that 39 years later his friends have died. When the figure comes out of him again, he keeps all the money.
 24|12|L|Small facts|Consuela gives up on the cabin|The cabin's angry owner makes Peter supply a cleaner. He sends Consuela, who judges the place hopeless and throws the whole cabin away.
 24|12|L|Behind the scenes|Written by Damien Fahey|Damien Fahey wrote the script and Joseph Lee directed it. The production code is RACX06.
-24|12|L|Behind the scenes|1.07 million on premiere night|On April 26, 2026, the Fox premiere drew roughly 1.07 million viewers. That was the biggest audience of season 24.
+24|12|L|Behind the scenes|The biggest audience of season 24|About 1.07 million people watched on April 26, 2026, more than for any other episode that season.
 24|13|R|TV|Peanuts|Brian's dog magazine marvels at how fit Snoopy is at 75, his real age when the episode aired.
 24|13|R|Brands & games|Pringles|Peter dreams of a pizza topped with crushed chips but loses his nerve when Lois brings up a more daring idea.
 24|13|R|Brands & games|DoorDash|Chris can hardly read because his school dropped English in favor of teaching delivery work for the app.
@@ -10874,7 +10447,6 @@ const NOTES_RAW = String.raw`
 24|13|L|Quahog history|Dr. Hartman's botched delivery|Dr. Hartman delivered one or more of the Griffin children by a C-section that he performed badly.
 24|13|L|Small facts|Meg misses the wedding|Meg is not in this episode at all, not even as a wedding guest.
 24|13|L|Behind the scenes|Written by Polina Diaz|Julius Wu directed from a script by Polina Diaz, under production code RACX07.
-24|13|L|Behind the scenes|0.65 million on premiere night|About 0.65 million people watched the first U.S. broadcast on May 3, 2026.
 24|14|R|Music|Careless Whisper|Peter asks whether a used saxophone includes the solo from the George Michael song, then tries to play it.
 24|14|R|Places|Alcoholics Anonymous|Peter brings his saxophone to a meeting of the recovery group and plays for the members.
 24|14|R|Brands & games|The Home Depot|Joe dreams of returning a grass-covered mower to the store with no receipt.
@@ -10898,7 +10470,7 @@ const NOTES_RAW = String.raw`
 24|14|L|Small facts|Most of the Griffins sit this out|Brian, Stewie, Meg, and Chris are gone after the first two scenes, and Brian and Stewie do not say anything.
 24|14|L|Callbacks across seasons|Joe's favorite driving song|Joe's love of "Life Is a Highway" has become a running joke, after mentions in "Christmas Crime" and "The Woof of Wall Street."
 24|14|L|Behind the scenes|Written by Matt McElaney|The script is by Matt McElaney, with Mike Kim directing. It carries production code RACX08.
-24|14|L|Behind the scenes|0.62 million on premiere night|On May 10, 2026, the Fox premiere drew roughly 0.62 million viewers. That was the smallest audience of season 24.
+24|14|L|Behind the scenes|The smallest audience of season 24|About 0.62 million people watched on May 10, 2026, fewer than for any other episode that season.
 24|15|R|Brands & games|Starbucks|Chris suggests that Brian is being punished for taking other customers' mobile orders from the coffee chain.
 24|15|R|People|Jenna Ortega|Brian's community service turns out to be for bringing blankets to the actress in person.
 24|15|R|People|Baz Luhrmann|King Louis XVI bankrupts France with lavish parties in the film director's style.
@@ -10927,7 +10499,6 @@ const NOTES_RAW = String.raw`
 24|15|L|Hidden details|Stewie's second link to Booth|Stewie plays John Wilkes Booth here, an irony, since "A Few More Ways to Die in the West" made him a would-be actor and former colleague of Booth.
 24|15|L|Hidden details|Eleanor's friends move in|The women Eleanor Roosevelt goes out with later turn out to be living in the White House.
 24|15|L|Behind the scenes|Written by Patrick Meighan|Patrick Meighan wrote the script and Steve Robertson directed it. The production code is RACX09.
-24|15|L|Behind the scenes|0.75 million on premiere night|About 0.75 million people watched the first U.S. broadcast on May 17, 2026.
 2|21|R|TV|Little House on the Prairie|The episode opens with the family watching this frontier drama, in a bit where a blind daughter is pranked. The sequence is cut from censored versions.
 2|21|R|TV|Surfside 6|Stewie turns Brian's shredded books into a papier-mache model of the houseboat from this 1960s detective show, and its theme is among the musical numbers.
 2|21|R|TV|F Troop|One of Stewie's papier-mache creations is the fort from this post-Civil War sitcom of the 1960s, built out of Brian's ruined library.
@@ -11392,7 +10963,6 @@ const NOTES_RAW = String.raw`
 9|6|R|People|Christopher Hitchens|Brian is booked to discuss church and state with him on the talk show, but he cannot attend and other panelists fill in.
 9|6|R|People|Renee Zellweger|Brian spots the actress at the front of a restaurant and berates Stewie for not getting them a table up there.
 9|6|L|Small facts|A very bad finish on air|Trying to win back Bill Maher's respect, Brian panics and wets himself, and Maher chases him off the set with a newspaper.
-9|6|L|Banned, cut, and changed|The twin beds plot moved out|A side story about Peter and Lois getting separate beds was cut from this episode. It was saved for "Mr. and Mrs. Stewie," which Gary Janetti also wrote.
 10|16|R|Music|Sheer Heart Attack|The heart attack that kills the villain after Stewie shows him the Queen cover appears to nod to this Queen title.
 10|16|R|Music|Killer Queen|The Queen song that lends the episode its name plays as the credits roll.
 10|16|L|Small facts|Jason drops off his son|When Joe says a camper was murdered, everyone turns to Jason Voorhees, who explains that he is only there to sign up his boy, Justin.
@@ -11498,7 +11068,7 @@ const NOTES_RAW = String.raw`
 13|13|R|Books & stage|Amelia Bedelia|The storybook maid who takes every order literally is a character in this episode, voiced by Rachael MacFarlane.
 13|13|L|Behind the scenes|The boss works the checkpoint|Executive producer Steve Callaghan has a small part as one of the male TSA workers.
 13|13|L|Callbacks across seasons|What killed the deli|The empty shop where Cleveland hides has been closed since "Hell Comes to Quahog," when a giant superstore moved in and wiped out Quahog's small businesses.
-13|13|L|Callbacks across seasons|Cleveland keeps changing jobs|Therapy does not last. Cleveland becomes a mail carrier in "Take a Letter," then loses that job over a racy calendar in "Unzipped Code" and goes to work beside Peter.
+13|13|L|Callbacks across seasons|Cleveland always goes back to the mail|Therapy does not last. Cleveland becomes a mail carrier in "Take a Letter," loses that job in "Unzipped Code" and tries the brewery, then gets his mail route back.
 13|13|L|Callbacks across seasons|Counseling, round two|Peter hates getting marriage advice from Cleveland. Two months later, in "Take My Wife," Lois books a Bahamas vacation without telling him that it is really counseling.
 13|13|L|Small facts|Quagmire gets Meg hired|Meg has Quagmire, the airline pilot next door, to thank for getting her the airport job.
 13|13|L|Callbacks across seasons|Meg's popularity never lasts|The airport is not the first place where Meg is suddenly admired. A makeover did the same for her in "Don't Make Me Over," and that ended badly, too.
@@ -11598,8 +11168,6 @@ const NOTES_RAW = String.raw`
 20|6|L|Small facts|A made-up Bible verse|Peter backs the wand's power with a citation from Leviticus 26:12, but the real verse says nothing of the sort.
 20|6|L|Small facts|Chris gets sent upstairs|In a running gag, Lois repeatedly orders Chris to go pleasure himself, to his growing irritation.
 20|6|L|Small facts|The closing press conference|Peter fields questions about the episode as if after a ball game, and storms off when asked about the show's later time slot.
-20|6|L|Callbacks across seasons|Doug keeps causing trouble|Stewie's preschool rival Doug had been around since "Island Adventure."
-20|6|L|Behind the scenes|One of the better nights of the fall|The episode drew more viewers than "80's Guy" or "Brief Encounter," the two that aired before it.
 21|19|R|Books & stage|From Russia with Love|The episode borrows its title from the James Bond novel and film, sending Brian, Stewie, and Meg to Russia.
 21|19|R|Music|Everybody Have Fun Tonight|The Wang Chung song is used two separate times over the course of the episode.
 21|19|R|Music|Sarah McLachlan|A flashback shows that young Lois calmed panic attacks by lying in the dark and trying to play this singer, but chose the wrong song.
@@ -11669,10 +11237,8 @@ const NOTES_RAW = String.raw`
 3|5|L|Hidden details|Blind man, broad side of a barn|On the shooting range, a blind man manages to hit the broad side of a barn, acting out the old saying.
 3|5|L|Hidden details|Peter's endless ammunition|Peter has to reload after every shot when he fires his gun at home, yet fires repeatedly while writing his name in the snow.
 3|5|L|Small facts|A title pun on awards night|The title plays on the phrase a host says just before naming a winner.
-3|5|L|Behind the scenes|The Dammit Janet team again|Writers Mike Barker and Matt Weitzman and director Bert Ring had already made "Dammit Janet" together.
+3|5|L|Behind the scenes|Barker and Weitzman's busy season|Mike Barker and Matt Weitzman wrote this and two more season 3 episodes, "Peter Griffin: Husband, Father... Brother?" and "From Method to Madness." They later created American Dad! with Seth MacFarlane.
 3|5|L|Behind the scenes|One of nine leftovers|Nine of the episodes shown in season 3 were made as part of the season 2 order. The 2ACX22 code marks this as one of them.
-3|5|L|Behind the scenes|Two more scripts that season|Mike Barker and Matt Weitzman also wrote "Peter Griffin: Husband, Father... Brother?" and "From Method to Madness," both shown later in season 3.
-3|5|L|Callbacks across seasons|Connie's writers bring her back|Connie D'Amico first appeared in "Let's Go to the Hop," which Mike Barker and Matt Weitzman also wrote.
 3|5|L|Callbacks across seasons|Mr. Berler is still teaching|Mr. Berler, who teaches at Meg's school, had been introduced in "Let's Go to the Hop."
 3|5|L|Callbacks across seasons|Shatner by way of Stewie|Stewie's "Rocket Man" copies the way William Shatner performed it. The show had used Shatner as a character back in "I Never Met the Dead Man."
 3|5|L|Callbacks across seasons|Connie and Gina, together again|Connie and her friend Gina are both back in "A Fish Out of Water," the episode with the spring break trip.
@@ -11947,7 +11513,6 @@ const NOTES_RAW = String.raw`
 10|17|L|Small facts|Brian takes the bullet|Brian warns Peter that the others are arming themselves, then leaps in front of Joe's shot to save him.
 10|17|L|Small facts|Three minutes of peace|Stewie also runs his experiment on Lois, Meg, and Bonnie, who start fighting within three minutes without even learning one another's names.
 10|17|L|Behind the scenes|A writing award nomination|David A. Goodman's script earned a nomination for outstanding writing in animation at the 65th Writers Guild of America Awards.
-10|17|L|Behind the scenes|A mixed verdict from critics|Kevin McFarland of The A.V. Club gave the episode a C+, liking the throwaway jokes but doubting that the friendship question needed answering.
 12|1|R|Movies|It's a Mad, Mad, Mad, Mad World|The episode's plot, with a whole crowd racing each other to find hidden loot, is based on this 1963 comedy.
 12|1|R|Music|Little Bunny Foo Foo|The song Peter sings while digging for treasure is a parody of this children's tune.
 12|1|R|Brands & games|Suzuki Samurai|Peter uses his cutaway power to travel by way of a cheesy promo for this small vehicle, mocking it along the way.
@@ -11962,7 +11527,6 @@ const NOTES_RAW = String.raw`
 12|1|L|Small facts|Lois walks away|Peter fights everyone at the graveside, including Chris, and Lois abandons the hunt until he comes back to apologize.
 12|1|L|Small facts|The shrimp at the door|After the family settles back home, there is a knock, and Peter suspects a delivery of the shrimp that was once stuck in his mouth.
 12|1|L|Behind the scenes|Yvette Nicole Brown guests|The voice cast includes Yvette Nicole Brown, credited as Treasure, along with Lea Thompson as Lorraine McFly.
-12|1|L|Behind the scenes|A grade of C|Eric Thurm of The A.V. Club gave the season opener a C, praising some self-aware cutaways but finding the main story formulaic.
 12|1|L|Small facts|Lois solves the puzzle|After Peter apologizes, it is Lois who realizes that everyone has been digging in the wrong places and leads him to the Drunken Clam.
 12|1|L|Small facts|The guys turn him down|Peter cannot get his friends to join the hunt at first. They only care once he has found something.
 12|1|L|Small facts|A clue inside a coffin|The clue that points to Pawtucket is written on the underside of Timmy Musket's coffin lid.
@@ -12132,7 +11696,6 @@ const NOTES_RAW = String.raw`
 2|8|L|Hidden details|Brian misplaces his tail|As Lois comes over to discuss the women's retreat with Peter, the wide shots show Brian without a tail.
 2|8|L|Hidden details|Peter's quick change|When Gloria's suit is torn, a close-up shows Peter in his white shirt. In the following scene he is wearing his brown suit again.
 2|8|L|Hidden details|The cigarette that was already lit|Quagmire takes out a cigarette that seems to be burning. It becomes a fresh one just before he lights it.
-2|8|L|Small facts|7.62 million on premiere night|About 7.62 million people in the United States watched the episode. IGN's Ahsan Haque later rated it 8.5 out of 10.
 9|12|R|Brands & games|Raytheon|Stewie's elaborate creation at the park is a perfect copy of this defense company's executive headquarters in El Segundo, California, until a bully kicks sand at it.
 9|12|R|People|Rachel Maddow|Lois flatters Meg into helping Joe by saying Bonnie ranked her with this news host as a beauty. Meg has no idea who that is.
 9|12|R|People|Patrick Stewart|The actor supplies the thoughts of baby Susie, who breaks off to introduce the star by name and ask viewers how they like the show.
@@ -12172,7 +11735,6 @@ const NOTES_RAW = String.raw`
 10|20|L|Small facts|Ruth does not get off easy|Meg comes home with her memory wiped. Her friend Ruth is found alive too, but her tongue has been torn out.
 10|20|L|Small facts|Dodgeball sends Meg abroad|Connie D'Amico and other girls pelt Meg in gym class, which makes a semester in Paris with Ruth sound irresistible.
 10|20|L|Hidden details|Meg's blinking belly button|While the sheik is telling Meg about his son, her belly button disappears for a moment.
-10|20|L|Small facts|5.64 million on premiere night|About 5.64 million people watched on May 6, 2012, fewer than had tuned in for "Mr. and Mrs. Stewie" before it.
 12|14|R|Places|Vermont|Peter tells Chris that this state will let a father marry his son as long as both are men, so the two drive there for a wedding.
 12|14|L|Small facts|Peter's hidden twin|Peter secretly keeps a hairless twin brother shut away in the dark and pays him in eggshells and coffee grounds. The twin later breaks out with a gun.
 12|14|L|Small facts|Lessons for a billionaire|While Carter heals, Chris introduces him to ordinary teenage pleasures, including ordering pizza over the internet and playing in a garage band.
@@ -12237,7 +11799,7 @@ const NOTES_RAW = String.raw`
 15|11|L|Small facts|Tea leads to honey|Brian finds out about the beehives when Stewie makes him sit through a pretend tea party, and he suggests selling the honey at a farmers' market.
 15|11|L|Small facts|The hive goes over the fence|To be rid of the queen, Stewie hurls the whole hive into the next yard. It hits Gronk, who is scared off by a few bees.
 15|11|L|Small facts|Quagmire inspires the drone|Peter buys his drone after Quagmire brings up the flight training he had to do to fly one.
-15|11|L|Callbacks across seasons|Gronk is not the first Patriot in town|A decade before Gronkowski moved in, his teammate Tom Brady played himself in "Patriot Games," where Peter joined the team.
+15|11|L|Callbacks across seasons|Gronk is not the first Patriot in town|Eleven years before Gronkowski moved in, his teammate Tom Brady played himself in "Patriot Games," where Peter joined the team.
 15|11|L|Behind the scenes|One man, two Hulk jokes|Fred Tatasciore supplies Lou Ferrigno's voice. He had already played the Hulk himself in "Our Idiot Brian."
 15|11|L|Behind the scenes|Who buys the honey|Stewie's customers are Alexandra Breckenridge, Nicole Sullivan, and Mae Whitman. Breckenridge was Brian's married girlfriend, Tori, in "Brokeback Swanson."
 15|11|L|Callbacks across seasons|Peter's drones are trouble|Peter already had a drone in "Hot Shots," two months earlier, and he fitted it with knives and a gun to fight a bat.
@@ -12303,7 +11865,7 @@ const NOTES_RAW = String.raw`
 3|6|L|Hidden details|A misspelled club sign|As Loretta hauls Cleveland away, the sign at the country club ends in "CLUR." It was spelled correctly earlier in the episode.
 3|6|L|Hidden details|The van that drives itself|When Cleveland's van first pulls over to give Peter a ride, nobody is sitting behind the wheel.
 3|6|L|Hidden details|Carter loses his eyebrows|Carter's eyebrows are missing at the moment he names the million-dollar sum meant to get rid of Peter.
-3|6|L|Behind the scenes|A script by Cleveland's voice|Mike Henry wrote this episode and Rob Renzetti directed it. About 5.19 million people watched the first broadcast.
+3|6|L|Behind the scenes|A script by Cleveland's voice|Mike Henry wrote this episode and Rob Renzetti directed it.
 4|12|R|Movies|My Favorite Wife|The second half reworks this comedy's setup, in which a spouse believed lost at sea comes home years later to find that the other has remarried.
 4|12|R|TV|Captain Caveman|Stranded Peter gazes at a pocket watch holding a picture of this Hanna-Barbera hero, where the Cast Away character kept one of his sweetheart.
 4|12|R|Movies|Varsity Blues|Peter covers himself in whipped cream to win Lois back, much like a famous seduction scene in this high school football film.
@@ -12318,9 +11880,8 @@ const NOTES_RAW = String.raw`
 4|12|L|Hidden details|Too many shells in the shotgun|Peter loads four shells into a double-barreled gun and then fires five times at the Portuguese fishermen.
 4|12|L|Small facts|Stewie can say Cool Whip|Stewie pronounces the dessert topping's name normally here. In "Barely Legal," he famously leans on the letter H.
 4|12|L|Small facts|Seamus gives a fishing tip|Peter's catch is so poor that he lets Santos and Pasqual go. Seamus then points him toward Pelican's Reef, which leads straight into the hurricane.
-4|12|L|Behind the scenes|Nearly ten million watched|John Viener wrote this episode and James Purdum directed it. Its first broadcast reached about 9.59 million viewers.
+4|12|L|Behind the scenes|Written by John Viener|John Viener wrote this episode and James Purdum directed it.
 4|12|L|Behind the scenes|Viener's first script|This was the first episode written by John Viener. He followed it with "The Griffin Family History."
-4|12|L|Behind the scenes|One of the season's best|John Nigro of The Pitt News put this in his top three for the season.
 10|13|R|Movies|Tucker: The Man and His Dream|The episode borrows this film's full title, needing only to put "Tom" in front of the matching last name.
 10|13|R|Movies|Jurassic Park|Chris loses his temper with Lois and spits at her in the manner of this film's dilophosaurus.
 10|13|R|TV|NCIS|Posing as Tom's agent, Peter manages to get him a role on this crime drama during their stay in Hollywood.
@@ -12334,7 +11895,7 @@ const NOTES_RAW = String.raw`
 10|13|L|Hidden details|Tom's changing hamburger|Tom's burger grows and shrinks between shots while he has lunch with Peter at Sammy's Restaurant.
 10|13|L|Small facts|Tom lands on his feet|His second try at Hollywood goes nowhere, but Tom returns to Quahog and gets his anchor job back.
 10|13|L|Behind the scenes|Old Halloween footage|The guest list includes Danielle Harris through uncredited archive footage, and the character Jamie Lloyd is seen in the episode.
-10|13|L|Behind the scenes|Written by Alex Carter|Alex Carter wrote the script and Greg Colton directed it. About 5.03 million people watched the first broadcast.
+10|13|L|Behind the scenes|Written by Alex Carter|Alex Carter wrote the script and Greg Colton directed it.
 11|7|R|Movies|Diner|Quagmire's trick with a tub of popcorn at the theater is close to a notorious prank in this film.
 11|7|R|Books & stage|Peter, Peter, Pumpkin Eater|Peter's Twitter handle is built from this nursery rhyme, which had already supplied the title of "Peter, Peter, Caviar Eater."
 11|7|R|Brands & games|Kool-Aid|Meg mixes a sedative into this drink for Chris, then feels guilty and empties it into a potted plant.
@@ -12359,7 +11920,6 @@ const NOTES_RAW = String.raw`
 11|14|L|Small facts|Xerxes comes back to sing|The falcon rejoins the show in "Wild Wild West," taking part in a group performance of "Blue Shadows on the Trail."
 11|14|L|Hidden details|The vanishing front yard tree|The tree where Chris and Peter go to hang the birdhouse stands before the Griffin home, then disappears.
 11|14|L|Hidden details|The kitchen rearranges itself|After Xerxes attacks Quagmire, the coffee machine slides into the corner and a microwave takes its spot while the family is eating.
-11|14|L|Behind the scenes|Fox's animation winner that night|With about 5.27 million viewers, the first broadcast beat The Simpsons and every other cartoon in Fox's Sunday lineup.
 13|18|R|TV|Dead Like Me|Facing execution, Quagmire picks "moist" as his final word. The heroine of this series considers the word obscene.
 13|18|L|Small facts|The new couples|The counselor's swap puts Peter with Kimi, Lois with Cleveland, Joe with Donna, and Bonnie with Quagmire.
 13|18|L|Small facts|How the friends get caught|Cleveland is captured because he stops to scratch his back on a tree. Kimi's phone gives her and Peter away, and Quagmire is loud while urinating.
@@ -12418,7 +11978,6 @@ const NOTES_RAW = String.raw`
 15|6|L|Small facts|The bat's musical return|Bat Damon comes back in "Wild Wild West," where the show's animals and people sing "Blue Shadows on the Trail" together.
 15|6|L|Callbacks across seasons|Brian has changed his mind about shots|Brian is the one insisting on vaccines. In "Fore, Father," he had fun convincing Stewie that they were part of Lois's plan to control his mind.
 15|6|L|Behind the scenes|A second Penn|Sean Penn's son, Hopper, is in the voice cast as well. News before the broadcast said that he would play a cult leader in a gag.
-15|6|L|Behind the scenes|This John Goodman is a fake|Fred Tatasciore does the voice of John Goodman here. A year earlier, in "Peternormal Activity," the actor was a credited guest star.
 15|6|R|Brands & games|National Geographic|The episode opens with a parody of the nature brand, renamed "Rational Geographic."
 15|6|L|Small facts|Nobody comes to the rally|Peter and Lois hold a rally against vaccines, and they are the only two people there.
 15|15|R|Movies|The Naked Gun|Peter accidentally sends Joe's wheelchair tumbling down the steps of a baseball stadium, a gag taken from this police spoof.
@@ -12538,7 +12097,6 @@ const NOTES_RAW = String.raw`
 11|5|L|Hidden details|Lois's color-changing earrings|Lois has blue earrings on while the cat lies on her chest. They turn red for a moment and then go back to blue.
 11|5|L|Behind the scenes|A grand voice for a baby|Patrick Stewart supplies the inner thoughts of Joe's infant daughter, Susie. Will Sasso plays the villain, Bobby Briggs.
 11|5|L|Behind the scenes|Jim Parsons hijacks a plane|Jim Parsons is the guest voice behind the hijacker in the cutaway about Peter's last flight.
-11|5|L|Behind the scenes|First place among Fox cartoons|About 5.14 million people watched the premiere. It beat that night's episodes of The Simpsons, Bob's Burgers, and American Dad!
 11|5|L|Small facts|Why he is called "The Shirt"|Briggs is known as "The Shirt" for a very ordinary reason, since the news explains that he always wears one when he commits a crime.
 11|5|L|Small facts|Escape by open house|Briggs is back in custody only briefly. He gets away while the prison is holding an open house.
 11|5|L|Small facts|The clue in Peter's scrapbook|Peter keeps a phone number from Briggs's apartment as a trip souvenir. Joe recognizes the Juárez area code and works out where Briggs is headed.
@@ -12550,7 +12108,6 @@ const NOTES_RAW = String.raw`
 11|6|R|Music|Justin Bieber|Lois sneaks into the singer's dressing room to seduce him. Peter beats him up and then has to take his place on stage.
 11|6|L|Behind the scenes|Johnny Depp returns to the scissors|Johnny Depp is the guest voice of Edward Scissorhands in the cutaway about pretending to be somebody else.
 11|6|L|Behind the scenes|A president left on the shelf|Maurice LaMarche recorded a turn as Franklin D. Roosevelt, but the president ended up only in the deleted scenes.
-11|6|L|Behind the scenes|Second only to The Simpsons|About 5.77 million people watched the premiere. Among Fox's cartoons that night, only The Simpsons had more viewers.
 11|6|L|Small facts|A birthday poem backfires|Peter causes Lois's crisis himself. The poem he reads at her surprise party makes her feel even worse about getting older.
 11|6|L|Small facts|Peter still gets her age wrong|After winning Lois back, Peter tells her there is nothing wrong with being 35. She says she is 43, and he orders her out of the house.
 11|6|L|Hidden details|Lois's arm comes loose|In Bieber's dressing room, Lois shuts the door and puts a hand on her hip. Her upper arm is briefly drawn apart from her body.
@@ -12566,7 +12123,6 @@ const NOTES_RAW = String.raw`
 13|3|L|Small facts|Quagmire's giggity is rejected|Quagmire tries out his catchphrase after saying the word "up." Joe and Cleveland agree that he has not earned it.
 13|3|L|Small facts|Dr. Hartman's treat has to wait|Dr. Hartman tries to buy a cookie, but his mother makes him go back and finish his surgery first.
 13|3|L|Behind the scenes|The voices around the bakery|Carl Lumbly plays the loan officer at the bank, and Ana Ortiz voices Cinnamon, one of the shop's workers.
-13|3|L|Contradictions and retcons|Mark Hentemann did come back|Hentemann's departure after this episode was not permanent. He returned as a writer with "The Unkindest Cut," and he has written many more since.
 13|3|L|Small facts|Grandma's recipe|The cookies that start everything come from a recipe handed down by Lois's grandmother. Lois uses them to bribe Peter into giving blood.
 13|3|L|Callbacks across seasons|Quahog breaks bad with cookies twice|Almost ten years later, "Baking Sad" makes the same kind of pun on the same TV drama. That time, Meg's tears are the secret ingredient.
 13|3|L|Callbacks across seasons|Working together goes wrong again|Lois and Peter had already mixed work and marriage in "Whistle While Your Wife Works," when she took over his job at the brewery and he found it far too romantic.
@@ -13307,10 +12863,8 @@ const NOTES_RAW = String.raw`
 16|2|L|Hidden details|Up the pole|Peter's first days as a firefighter go wrong at the station's pole. He shoots up it and through the ceiling.
 16|2|L|Small facts|Trouble with a bird|Gliding in a wingsuit looks peaceful until a bird gets involved in Peter's flight.
 16|2|L|Behind the scenes|Not the real Meryl Streep|The Oscar winner guarding her private stall is an impression. Rachel Butera is credited with the voice.
-16|2|L|Callbacks across seasons|One writer behind both nickel gags|Andrew Goldberg wrote this episode and "Inside Family Guy," the two in which Peter gets hit by sacks of nickels.
 16|2|L|Callbacks across seasons|Season 16 has two Peter comas|A coma explains away this whole adventure. Another one lets Peter meet God in the season finale, "Are You There God? It's Me, Peter."
 16|2|L|Small facts|The other half of the necklace|Peter has half of a best friend necklace, and Stryker turns out to own the matching half. That is easier to believe once you know that Peter dreamed him up.
-16|2|L|Places and things|Nikada's Hibachi|This is the restaurant where the confusing restroom doors send Peter into the ladies' room.
 16|2|L|Behind the scenes|American Dad! went there first|A critic compared this story with "The American Dad After School Special," in which Stan has a personal trainer who exists only in his head.
 16|19|R|Places|Florida|Mort lies low at a motel in this state while the police, the mob, and two Griffins look for him.
 16|19|L|Small facts|The price on Mort's head|The reward for Mort is 10,000 dollars, which is enough to turn Brian and Stewie into bounty hunters.
@@ -13369,7 +12923,6 @@ const NOTES_RAW = String.raw`
 11|9|L|Hidden details|Peter takes his phone outside|Peter manages to go on a spacewalk and look at his smartphone at the same time.
 11|9|L|Behind the scenes|A Python who likes Family Guy|Terry Gilliam was a fan well before his titles were borrowed. In a 2009 interview with ABC News, he named Family Guy as a show he watched a lot.
 11|9|L|Callbacks across seasons|Meg went to space first|Two episodes before the real launch, Meg had a daydream about adventures in space with her crush in "Friends Without Benefits."
-11|9|L|Banned, cut, and changed|Credited but not heard|Nicole Sullivan is named in the credits, but the part that she recorded is found only in the deleted scenes.
 11|13|R|Music|You Needed Me|Stewie's own performance of this Anne Murray ballad is what turns Brian into a fan.
 11|13|L|Callbacks across seasons|Stewie mentions the break-in later|Stewie brings up his visit to Anne Murray's home again in "Chris Has Got a Date, Date, Date, Date, Date."
 11|13|L|Small facts|Peter's wallet is empty|Chris tries his father's wallet first and finds nothing in it. Lois's purse is his second choice, and that is when Meg catches him.
@@ -13533,7 +13086,7 @@ const NOTES_RAW = String.raw`
 11|10|R|People|Yasmina Reza|The French playwright is among the writers who have seen Brian's play and did not like it.
 11|10|L|Small facts|An American Marriage|This is the title of the script that Stewie shyly hands to Brian, and it is the best thing that either of them has written.
 11|10|L|Behind the scenes|Alan Bennett said yes twice|Bennett's diary says that the show first asked only to draw him. After he agreed to that, he was invited to play himself too.
-11|10|L|Behind the scenes|Family Guy against Family Guy|Seth MacFarlane, Alex Borstein, and Seth Green were all up for the same voice-over Emmy in 2013. Lily Tomlin beat all three.
+11|10|L|Behind the scenes|Family Guy against Family Guy|Seth MacFarlane was up for a 2013 Emmy for his voice work in this episode, against Alex Borstein as Lois. Lily Tomlin beat them both.
 11|10|L|Small facts|Stewie's harshest review|Stewie tells Brian that his play must be simple, because even Chris and Peter could follow the plot.
 11|16|L|Small facts|Herbert is the first to budge|Brian agrees to give in if he cannot win over a single juror. Herbert saves the debate by admitting that the mayor could be innocent.
 11|16|L|Small facts|Stuck at six to six|The jury starts out eleven to one against the mayor. At one point the vote is split exactly in half.
@@ -13774,8 +13327,6 @@ const NOTES_RAW = String.raw`
 13|16|L|Small facts|Brian speaks up for Lois|Brian urges Peter to defend his wife, but Peter keeps feeding the group more gossip to stay popular.
 13|16|L|Callbacks across seasons|Peter has fit in with women before|A women's retreat in "I Am Peter, Hear Me Roar" turned Peter gentle and sensitive. This time, the company of women brings out his mean side.
 13|16|L|Behind the scenes|The writer went on to "Big Mouth"|Andrew Goldberg, who wrote this episode, later helped create "Big Mouth" with a childhood friend, Nick Kroll. The show's two main boys are based on them.
-13|16|L|Behind the scenes|DJ Butcher and company|The credits also include Phil LaMarr as D.J. Butcher, H. Jon Benjamin as Carl, Johnny Brennan as Mort Goldman, and Gary Cole as Principal Shepherd.
-13|16|L|Behind the scenes|Jaimee's voice|Rachael MacFarlane plays a character named Jaimee in this episode.
 14|14|R|Places|Sambadrome|The Rio de Janeiro parade venue appears in real footage of samba dancers.
 14|14|R|People|Neil Patrick Harris|He is the last face in the guys' drinking gag, dressed only in underwear.
 14|14|L|Small facts|It began with hot sauce|Quagmire bets that Peter cannot down a shot glass of Cleveland's hot sauce. Peter wins and starts doing stunts for money.
@@ -14022,7 +13573,7 @@ const NOTES_RAW = String.raw`
 13|18|L|Small facts|Peter shoots down his rescue|Peter tries to signal a passing plane for help and accidentally brings it down.
 13|18|L|Small facts|Last couple standing|Peter and Lois are the final pair led away by the fake rebels, and they declare their love on the way out.
 13|18|L|Small facts|Lois regrets the retreat|Seeing Peter paired with Kimi makes Lois so jealous that she admits to booking a bad trip and insists on going home.
-13|18|L|Callbacks across seasons|Peter is bad luck for planes|The rescue plane is not the first aircraft that Peter has brought down. He played with the door in midair in "Bigfat," and that flight never reached Canada.
+13|18|L|Callbacks across seasons|Peter is bad luck for planes|The rescue plane is not the first aircraft that Peter has brought down. He played with the door in midair in "Bigfat," and that flight crashed in Canada.
 14|8|L|Small facts|Romance at the car wash|Brian meets Tori at a car wash, before he learns that she has a Navy SEAL for a husband.
 14|8|L|Hidden details|The culprit is put on guard|Vic suspects that somebody is seeing his wife, so he chains up a guard dog. He picks Brian, the very one he is looking for.
 14|8|L|Small facts|Stewie spots a familiar dog|On a trip to the park with Lois, Stewie sees Vic walking Brian on a leash. Brian brags about the arrangement.
@@ -14075,7 +13626,6 @@ const NOTES_RAW = String.raw`
 19|18|R|TV|Sesame Street|Meg's college application includes a fake letter of recommendation from Big Bird.
 19|18|L|Callbacks across seasons|Meg has seen Brown before|Meg visited this same university in "The Story on Page One," back in season 2.
 19|18|L|Behind the scenes|A rock singer in class|Patrick Stump, the lead singer of Fall Out Boy, voices a student.
-19|18|L|Behind the scenes|Two more names in the cast|Megan Hilty is credited as Grace, and Stephanie Beatriz is credited as Lola.
 19|18|L|Small facts|Peter tries every kind of student|Living on campus, Peter works his way through one college stereotype after another, until Meg calls him a fraud.
 16|20|L|Small facts|Peter gripes about the wait|Peter grumbles that the elevator is taking forever. That complaint is what gets God to admit where they are and what is being decided.
 16|20|L|Hidden details|A knowing word for Stewie|Peter's farewell to Stewie hints that he has noticed more about his son than he usually lets on.
@@ -14390,7 +13940,6 @@ const NOTES_RAW = String.raw`
 23|18|R|People|Mark Twain|Of all the writers on Stewie's time travel tour, he impresses Brian the most and is the only one invited home.
 23|18|R|Movies|Wayne's World|The title swaps Mark Twain into the name of this Mike Myers comedy.
 23|18|L|Behind the scenes|Sharpe's other season 23 script|Julius Sharpe also wrote "Drunk with Power," shown in March 2025.
-23|18|L|Behind the scenes|Robertson's third of the season|Director Steve Robertson had already done "Lois C.K." and "A Real Who's Hulu" that year.
 23|18|L|Behind the scenes|A July finale|Season 23 ended in the middle of summer. Its last three episodes aired on three Thursdays in a row in July 2025.
 24|7|L|Small facts|Brian's nose at the pharmacy|Brian first shows off his talent for smelling illness at Goldman's Pharmacy, where he diagnoses the people around him.
 24|7|L|Small facts|What really bothered Peter|Peter admits that Lois's secret number was not his main complaint. He was sore that he had done a dare and she had not.
@@ -14451,7 +14000,6 @@ const NOTES_RAW = String.raw`
 16|8|L|Small facts|Brian goes out the window|Principal Shepherd's visit to confront his spies ends with a swing of a baseball bat and Brian falling out the window, which adds to his injuries.
 16|8|L|Small facts|One hangover is enough|Meg's drinking days are short. Her first morning after, spent at sea with Peter, makes her give up alcohol.
 16|8|L|Behind the scenes|Ruth is in the cast|Emily Osment is credited as Meg's friend Ruth.
-16|8|L|Behind the scenes|Gary Cole does double duty|Besides playing Principal Shepherd, Gary Cole is credited with an extra part listed only as a man's voice.
 16|8|L|Callbacks across seasons|Shepherd falls further two seasons later|Here Shepherd is living alone and taking food from the school. By "Movin' In (Principal Shepherd's Song)," he has lost his job and is sleeping in his car.
 19|10|L|Small facts|Dr. Hartman shames Peter|Peter does not want the chicken as a patient, but Dr. Hartman makes him feel guilty enough to do the job.
 19|10|L|Small facts|A rough resuscitation|Ernie does die for a moment. Peter storms in and pounds on him so hard that he comes back to life.
@@ -14579,7 +14127,6 @@ const NOTES_RAW = String.raw`
 16|15|L|Small facts|Rupert joins the rescue|Brian nearly becomes an ingredient at the company he backed. Stewie shows up at the last second with Rupert at his side.
 16|15|R|Movies|The Wolf of Wall Street|The title gives this Martin Scorsese movie about a crooked stockbroker a dog's bark.
 16|15|L|Callbacks across seasons|Rupert forgives a lot|Earlier in the same season, Brian tore Rupert apart in "Dog Bites Bear." Here Rupert shows up to help rescue him anyway.
-16|15|L|Behind the scenes|Esther Ku guest stars|Esther Ku is credited as the secretary.
 16|15|L|Callbacks across seasons|The wood chipper comes later|Stewie saves Brian from being ground up at the plant. Nobody saves him in "La Famiglia Guy," when Lois puts him through a wood chipper.
 19|16|L|Small facts|Joe has to arrest his friend|Peter's raid on the Henderson house wins Brian back, but it is also a crime, and Joe is the officer who takes him in.
 19|16|L|Small facts|A break-in proves Peter's love|The Griffins try to adjust to life without Brian until Peter goes to fetch him by force. Brian is moved that anyone would go to that much trouble.
@@ -14748,7 +14295,7 @@ const NOTES_RAW = String.raw`
 12|15|L|Small facts|Fired for being ordinary|Mr. Stone drops Peter from the campaign when he realizes that his famous spokesman is not very special.
 12|15|L|Small facts|Peter gets the jitters|When Peter cannot get away for a cigarette, he turns twitchy and snaps at people.
 12|15|L|Small facts|Stewie forgives his kidnapper|Chris apologizes for locking Stewie in his backpack, and Stewie praises him for having the nerve to quit the race.
-12|15|L|Banned, cut, and changed|Death was cut|Adam Carolla recorded lines as Death for this episode two weeks after "3 Acts of God." They are only in the deleted scenes.
+12|15|L|Banned, cut, and changed|Death was cut|Adam Carolla recorded lines as Death for this episode, but they are only in the deleted scenes. Viewers had seen Death just two weeks before, in "3 Acts of God."
 17|11|L|Small facts|Both Tuckers read the news|Tom Tucker's twin is named Tim. He is a newscaster too, only in Washington, D.C.
 17|11|L|Small facts|A family outing gets interrupted|Ernie the Giant Chicken is showing his son around a museum when Peter and Donald Trump come brawling through.
 17|11|L|Small facts|Peter tries being nice|After he walks out on the White House, Peter swears he will be a kinder man. He cannot keep it going, and Donald Trump gloats about it.
@@ -14792,7 +14339,6 @@ const NOTES_RAW = String.raw`
 11|18|L|Small facts|Too sick to bowl|Peter is so set on his bowling tournament that he tries to walk out of the hospital. Only then does he ask Lois to take his spot.
 11|18|L|Hidden details|Quagmire's cat makes the credits|In the sitcom-style opening, look for Quagmire with Principessa, his Persian cat, in his arms.
 11|18|L|Small facts|Trying too hard|Peter does get another chance with the guys, but he is so jealous and needy that they shut him out.
-11|18|L|Behind the scenes|Carly Simon plays along|The singer voices herself in the gag that reveals whom her famous song was about.
 11|18|L|Places and things|The company that made Rupert|The recall comes from the New England Toy & Game Company, which is where Stewie and Brian take their tour.
 11|18|L|Callbacks across seasons|Modern Family comes up again|The sitcom copied in these titles gets a jealous mention in "3 Acts of God," where Peter complains about all the praise it receives.
 12|18|L|Small facts|Mort gets a call too|Cleveland is not the only target of the sleepless guys' prank calls. They ring Mort about his late wife as well.
@@ -14884,7 +14430,6 @@ const NOTES_RAW = String.raw`
 23|17|L|Small facts|Tears before beer|Peter cries when he gives in at his backward intervention. His old drinking buddies are there to welcome him back.
 23|17|L|Small facts|What the book group says it wants|Lois's group will rewrite any children's book it finds troubling, all in the name of keeping Quahog's kids innocent.
 23|17|R|Books & stage|Fahrenheit 451|The title crosses this Ray Bradbury novel about burning books with the slang name for a pushy complainer.
-23|17|L|Behind the scenes|Waite's second of the season|Evan Waite also wrote "Lois C.K.," another story with Lois at the center.
 23|17|L|Behind the scenes|Mike Kim's other one|Director Mike Kim had made "Pitch Imperfect" earlier in the season.
 24|13|L|Small facts|Brian is only the ring bearer|Brian expects better from Stewie's wedding. He is given the rings to carry, while Chris gets the best man job.
 24|13|L|Small facts|The ring from Rupert|Stewie shows off an engagement ring and says that it came from his teddy bear.
@@ -14909,7 +14454,6 @@ const NOTES_RAW = String.raw`
 13|8|L|Small facts|The nosebleed|Brian's strange new personality is explained only after he passes out with blood coming from his nose.
 13|8|L|Small facts|Dumb enough to be fooled|Brian does not want the operation. Stewie gets him into surgery by using his new stupidity to trick him.
 13|8|L|Small facts|A slow diagnosis|Lois has a hard time getting a straight answer from Dr. Hartman. In the end she learns that Brian's tumor is benign.
-13|8|L|Behind the scenes|The centipede's millipede|The gag about a centipede among millipedes has two guest voices. Chris Diamantopoulos plays a millipede opposite DJ Qualls.
 13|8|L|Behind the scenes|Black Widow is a MacFarlane|Rachael MacFarlane voices Black Widow in the gag about which Avenger is the least useful.
 13|8|L|Callbacks across seasons|Peter is the right teacher|Peter really does have the background to teach Brian about being dumb. In "Petarded," a test meant to prove him a genius proved the opposite.
 14|11|L|Small facts|Lois's ideas are ignored|Lois suggests sensible ways to raise college money. Peter goes with a metal detector.
@@ -14931,7 +14475,6 @@ const NOTES_RAW = String.raw`
 19|4|L|Small facts|The wish goes wrong|Peter and Lois wish to be with their children again. Instead of going home, they find the family stuck with them at Tom Brady's locker.
 19|4|L|Small facts|The bees get the last word|The dream is over, but Lois's day is not. She goes to put litter in a beach trash can, and bees swarm her.
 19|4|L|Small facts|Peter takes the gun|At Charlton Heston's funeral, Peter pries a gun out of the late actor's hands.
-19|4|L|Behind the scenes|Voices from other gags|Liam McIntyre is credited as an Australian man, and John Viener is credited as the "Big Brother" narrator.
 20|1|L|Small facts|Why Lois keeps faking|Lois's sight returns overnight, but she stays quiet because her new brand depends on her being blind.
 20|1|L|Small facts|Meg's idea for a sad Lois|The first video is Meg's suggestion. She wants her mother to talk about her feelings and cheer up.
 20|1|L|Small facts|An offer about some shoes|Doug's father ignores him to go and see his mistress. Chris and Brian each volunteer to use the man's shoes as a toilet.
@@ -14946,7 +14489,6 @@ const NOTES_RAW = String.raw`
 2|7|L|Small facts|Peter ends up as Anna|Diane walks out over the endless rewrites, so Peter takes the leading lady's part. Brian plays the king.
 3|6|L|Hidden details|The scavenger hunt is a cover|Lois's anniversary hunt looks romantic. Peter set it up to keep her busy while he plays golf at Barrington.
 3|6|L|Small facts|Death wants a favor|Death's advice about the marriage is not free. Peter has to help him get a date with a pet shop worker.
-3|6|L|Behind the scenes|Renzetti's other one|Rob Renzetti had earlier directed "E. Peterbus Unum," the one in which Peter starts his own country.
 6|5|L|Small facts|Lois's job at the camp|The weight-loss camp is in North Carolina. Lois is hired there to stop the hungry children from eating one another.
 6|5|L|Small facts|Two very small agents|Stewie and Brian get past security at CIA headquarters by pretending that they work there.
 6|5|L|Small facts|How Stewie takes over|Stewie becomes ruler of the world by seizing control of its power grid and threatening to shut off the electricity.
@@ -15098,7 +14640,7 @@ const NOTES_RAW = String.raw`
 14|13|L|Small facts|Practice loses to the bar crowd|Brian claims to be terrific at tennis so he can partner with Stewie, then keeps ditching practice to flirt. The lie only collapses once he has to pick up a racket.
 14|13|L|Hidden details|A Valentine's Day broadcast|This story about the worst possible way to flirt first aired on February 14, 2016.
 14|13|L|Callbacks across seasons|Reiner trades Hawaii for the ball field|Carl Reiner comes back in "Peter's Lost Youth" as one of the coaches at a Red Sox fantasy camp.
-14|13|L|Callbacks across seasons|Brian and Stewie's short partnerships|Tennis goes the way of their other ventures. They had a radio show in "Mother Tucker," and they would soon open a bed-and-breakfast in "The Peter Principal."
+14|13|L|Callbacks across seasons|Brian and Stewie's short partnerships|Tennis goes the way of their other ventures. They had a radio show in "Mother Tucker," and the next season they open a bed-and-breakfast in "The Peter Principal."
 15|13|L|Small facts|Carter moves on without Brian|Brian hopes the good times with Carter will last after the bandages come off. Carter brushes him aside as soon as he has no use for a guide.
 15|13|L|Small facts|Instant regret|Brian's sabotage of Carter's eyesight goes further than he planned. One look at the damage and he is apologizing and promising to help.
 15|17|L|Small facts|Why the guys stay home|Peter leaves his friends out of baseball camp partly to spare their feelings, on Brian's advice. The other reason is that they might play better than he does.
@@ -15173,7 +14715,6 @@ const NOTES_RAW = String.raw`
 9|15|R|TV|Augie Doggie|Carol's ex-husband Doggie Daddy is a cartoon dog from this segment, which aired inside The Quick Draw McGraw Show.
 9|15|L|Small facts|First kiss on the beach|Carol and Mayor West's romance moves at high speed. They have their first kiss at the beach, and he proposes when they get back to the Griffins' house.
 9|15|L|Small facts|Lois wins, then regrets it|Lois does persuade Carol to call off the engagement. With both of them miserable and Peter angry at her, she joins the dash to the airport.
-9|15|L|Contradictions and retcons|Where is Carol's baby?|Peter delivered Carol's son in "Emission Impossible." When she comes back to marry Mayor West, nobody mentions the child.
 10|13|R|People|Phylicia Rashad|She created the role of Clair Huxtable on The Cosby Show, but her former co-star Sanaa Lathan speaks for the character here.
 10|13|R|Books & stage|A Raisin in the Sun|Clair Huxtable's original actress and her voice in this episode, Phylicia Rashad and Sanaa Lathan, had both appeared in this drama.
 10|13|L|Deaths and returns|Fame saves James Woods|James Woods says that being a celebrity got him medical care good enough to undo his death. A young girl was sacrificed in the process.
@@ -15416,12 +14957,11 @@ const NOTES_RAW = String.raw`
 12|7|L|Behind the scenes|Springfield won the Emmy|The voice award that MacFarlane was up for with this episode went to Harry Shearer of The Simpsons.
 12|7|L|Behind the scenes|Nick Kroll steals the act|Comedian Nick Kroll voices Ricky, the slicker manager who lures the duo away from Mort.
 12|7|R|People|Conan O'Brien|He voices himself as the host who watches the duo fall apart. A joke about him in "Trans-Fat" uses Maurice LaMarche's impression instead.
-12|7|L|Hidden details|Nobody says Brian's name|The Griffins lost their dog one episode ago, yet Brian is never mentioned in this one.
 12|7|L|Hidden details|What the title is playing on|The name is a twist on the phrase "into harm's way," which turns out to be a fair warning about show business.
 12|7|L|Small facts|They only came in for paper|Mort becomes the duo's manager by luck. Peter and Quagmire stop at his pharmacy to buy paper for writing songs, and he starts talking about his past.
 12|7|L|Small facts|The first gig is at the library|Before the festival and the tour, the duo's career begins at the Quahog library's open mic.
 12|7|L|Small facts|Mort is dropped after one big show|The festival crowd loves the duo, a new manager makes an offer, and Mort is out of a job.
-12|7|L|Small facts|Lois says no to the tour|Lois wants Peter at home for Thanksgiving. He goes on the road anyway, and it is the holiday that brings him back.
+12|7|L|Small facts|Lois says no to the tour|Lois wants Peter at home for Thanksgiving. He goes on the road with Quagmire anyway.
 12|7|L|Small facts|Peter decides everything|On tour, Peter starts making choices for both of them. The strain has worn Quagmire down before they ever reach the TV studio.
 12|7|L|Small facts|A lesson about trains and boats|One of the duo's songs has Peter admitting that he learned the difference between a train and a boat only the day before.
 12|7|L|Callbacks across seasons|Peter's second folk act|Peter had already been half of a folk duo with Lois. He plays her one of their old songs in "Emission Impossible."
@@ -15432,7 +14972,6 @@ const NOTES_RAW = String.raw`
 14|4|R|Movies|The Blob|Peter mentions that he just saw this monster movie, then frightens himself with the thought of the Blob turning up.
 14|4|R|People|John Goodman|He is the star of "Cereal Killer," the horror movie that the guys make out of their night at the asylum.
 14|4|R|History & news|Ku Klux Klan|The caretaker whom the guys killed and buried turns out to have been a leader of this hate group.
-14|4|L|Hidden details|Captain Hook stayed on the cast list|The pirates were cut, but at least one published cast list still names Danny Smith as both Albert and Captain Hook.
 14|4|L|Behind the scenes|The writer plays a burglar|Chris Sheridan wrote the script and also has two small voice parts, a cat burglar and an agent.
 12|3|R|Brands & games|Apple Store|Quagmire takes his broken laptop here for repair, and that is where he meets Sonja.
 12|3|L|Behind the scenes|Two actors from very different shows|Chad L. Coleman of The Wire and Phil LaMarr, the voice of Green Lantern on Justice League, both have small parts.
@@ -15478,7 +15017,6 @@ const NOTES_RAW = String.raw`
 10|17|R|Movies|La Vie en Rose|This film about singer Edith Piaf is the other choice when Joe and Quagmire cannot agree on a movie.
 10|17|R|Brands & games|Laser tag|Peter breaks his promise of a family Sunday to play this with the guys, and he comes home with the top score.
 10|17|R|History & news|Bird flu|Peter says his laser tag win means the Griffins will no longer be known only for bringing this to Quahog.
-10|17|L|Callbacks across seasons|Peter turns off his favorite song|With his memory gone, Peter hears "Surfin' Bird" on the jukebox and finds it so annoying that he pulls the plug.
 11|4|R|History & news|Hindenburg disaster|The burning airship is one of the stops when Brian uses the time machine to impress his dates.
 11|4|R|History & news|Racial segregation in the United States|Brian takes one of his time travel dates to this unjust era of American history.
 11|4|R|Movies|Ferris Bueller's Day Off|Brian tries to roll back the time machine's year counter, much like the friends in this film try with a Ferrari.
@@ -15583,22 +15121,18 @@ const NOTES_RAW = String.raw`
 1|6|L|Behind the scenes|The smallest crowd of season one|This had the lowest audience of the seven season 1 episodes, though 11.2 million viewers would be a hit by the numbers of the next two seasons.
 1|6|L|Behind the scenes|Leonard Cornfeathers has a comic's voice|Stand-up comedian Bobby Slayton is the guest voice of Leonard Cornfeathers at the casino.
 1|6|L|Behind the scenes|The Fonz is an impression|Fred Tatasciore voices Fonzie, and Kevin Michael Richardson is Howard Cunningham.
-1|6|L|Behind the scenes|DVD Talk loved the vision quest|Aaron Beierle of DVD Talk listed this among the show's brightest moments, mostly for Peter's spirit guide scene.
 1|7|R|History & news|Plessy v. Ferguson|Brian tries to bring up this 1896 Supreme Court case on segregation while he speaks to the city council, but he does not get to finish.
 1|7|L|Behind the scenes|The end of a seven-episode season|This finale closed the shortest season of the show. It also ended the Sunday night run, and Fox did not make Sunday the show's regular home again until 2005.
-1|7|L|Behind the scenes|DiMartino's second try|Michael Dante DiMartino had already directed "I Never Met the Dead Man," the second episode of the season.
 1|7|L|Behind the scenes|Van Patten plays his old part|Dick Van Patten voices Tom Bradford, the father he played on "Eight Is Enough." Mary Scheer voices Mary Bradford.
-2|1|L|Behind the scenes|Three guests among the upper crust|Fairuza Balk voices Connie D'Amico, Gregory Jbara plays Jonathan, and Robin Leach appears as himself.
+2|1|L|Behind the scenes|Three guests among the upper crust|Robin Leach appears as himself and Gregory Jbara plays Jonathan. Fairuza Balk is in the guest cast too.
 2|1|L|Behind the scenes|A season opener left over from season one|The code 1ACX08 shows that this was made in the show's first batch, right after "Brian: Portrait of a Dog." Jeff Myers directed it.
 2|2|L|Behind the scenes|The first voices of Peter's parents|Charles Durning plays Francis and Florence Stanley plays Thelma. Phyllis Diller was the voice of Thelma by the time of "Mother Tucker."
 2|2|L|Behind the scenes|The pope is a guest star|Dwight Schultz supplies the voice of the pope. Olivia Hack is also in the cast, as Cindy Brady.
 2|2|L|Behind the scenes|A columnist objects|Conservative columnist L. Brent Bozell III used a column in October 1999 to accuse this episode of being anti-Catholic.
 2|3|L|Behind the scenes|The one Sunday episode of season two|Fox had taken the show off Sundays, but this special went out on Sunday, December 26, 1999. It drew 9.37 million viewers, the most of the season.
 2|3|L|Behind the scenes|Three months of silence|"Holy Crap" had aired on September 30, 1999. The show then left the schedule until this episode at the end of December, and disappeared again until March.
-2|3|L|Behind the scenes|A perfect score|IGN's Ahsan Haque gave the episode 10 out of 10. Digital Spy ranked it 16th on its list of the show's best.
 2|4|L|Behind the scenes|Brian's therapist is Sam Waterston|Sam Waterston, best known for "Law & Order," is the guest voice of Dr. Kaplan.
 2|4|L|Behind the scenes|First of the second batch|The code 2ACX01 makes this the first episode of the second production season. It was the eleventh to air. Gary Janetti wrote it and Jack Dyer directed.
-2|4|L|Behind the scenes|Jack Dyer's two weeks|Jack Dyer also directed "Love Thy Trophy," which aired one week later.
 2|5|L|Behind the scenes|One guest, two roles|Debra Wilson plays both Mrs. Kraner and Sandy Belford.
 2|6|L|Behind the scenes|DiMartino's third episode|Michael Dante DiMartino directed this after two in season 1, "I Never Met the Dead Man" and "Brian: Portrait of a Dog."
 2|7|L|Behind the scenes|One director, one busy night|Monte Young directed this and "I Am Peter, Hear Me Roar," the two new episodes that Fox ran on March 28, 2000.
@@ -15618,16 +15152,13 @@ const NOTES_RAW = String.raw`
 2|15|R|People|Kurt Cobain|A cutaway imagines how things might have gone if the Nirvana singer had quit.
 2|15|R|People|Colonel Sanders|Peter uses his free flights to go to Kentucky and meet the man from the fried chicken bucket.
 2|15|R|Books & stage|The Cat in the Hat|The mischievous Dr. Seuss visitor gets a cutaway of his own.
-2|15|L|Behind the scenes|Two weeks in a row|Mike Barker and Matt Weitzman also wrote "Let's Go to the Hop," which had aired just one week before.
 2|15|L|Callbacks across seasons|The monkey explains himself six seasons later|The Evil Monkey's side of the story finally comes out in "Hannah Banana."
-2|15|L|Callbacks across seasons|The same three made another one|Barker, Weitzman, and director Bert Ring worked together again on "And the Wiener Is..."
 2|16|L|Behind the scenes|The mob and a sitcom star|Alan King voices the Don, Robert Costanzo plays Biff and Louie, and Jon Cryer is Kevin.
 2|17|L|Behind the scenes|A second episode the same night|Fox aired this right alongside "There's Something About Paulie" on June 27, 2000. The two were made in different production seasons.
 2|17|L|Behind the scenes|Jay Mohr is Logan|Comedian Jay Mohr is the guest voice of Logan.
 2|18|L|Behind the scenes|Rob Renzetti's first|Rob Renzetti directed this one, and "Death Lives" a year later. Writers Neil Goldman and Garrett Donovan had also written "Mind Over Murder" and "Da Boom."
 2|18|L|Behind the scenes|A Wednesday broadcast|Most of season 2 ran on Tuesdays, but this one was shown on a Wednesday, July 12, 2000.
 2|19|L|Behind the scenes|Luke Perry plays along|Luke Perry voices himself in a story about Meg printing a false rumor about him.
-2|19|L|Behind the scenes|The same pair as before|Writer Craig Hoffman and director Gavin Dell had also made "A Picture Is Worth 1,000 Bucks" together.
 2|19|L|Behind the scenes|Hoffman's last script|Craig Hoffman wrote three episodes, all in season 2. This was the last, after "The King Is Dead" and "A Picture Is Worth 1,000 Bucks."
 2|19|L|Callbacks across seasons|Brian goes back to Brown|The university that Meg visits is Brian's old school. He returns to finish his degree in "Brian Goes Back to College."
 2|20|L|Behind the scenes|Two teams share the script|Dave Collard and Ken Goin came up with the story, and Mike Barker and Matt Weitzman turned it into the script.
@@ -15662,7 +15193,7 @@ const NOTES_RAW = String.raw`
 3|19|L|Behind the scenes|Jennifer Love Hewitt plays herself|She voices her own cartoon double in this episode. Mark Hentemann wrote it and Michael Dante DiMartino directed.
 3|21|L|Behind the scenes|A Valentine's Day goodbye|Fox showed this on February 14, 2002. The network canceled the show that spring, and its next new episode on Fox was more than two years away.
 3|21|L|Behind the scenes|Not the last one made|The code 3ACX12 comes just before the one for "Road to Europe," which aired a week earlier.
-3|21|L|Behind the scenes|A small farewell crowd|About 4.63 million people watched Fox's last new episode before the cancellation.
+3|21|L|Behind the scenes|From 22 million to under 5|The pilot had about 22 million viewers after the Super Bowl. When Fox showed its last new episode before the cancellation, about 4.63 million were watching.
 3|22|L|Behind the scenes|Disney's song publisher sues|Bourne Co., which owns "When You Wish Upon a Star," sued over Peter's song in October 2007. A federal judge ruled in March 2009 that the parody was allowed.
 3|22|L|Behind the scenes|From Quahog to Phineas and Ferb|Director Dan Povenmire later co-created the Disney cartoon "Phineas and Ferb."
 3|22|L|Behind the scenes|The composer was sued too|The song publisher's lawsuit named Walter Murphy, the show's composer, along with Seth MacFarlane, Fox, and Cartoon Network.
@@ -15680,8 +15211,6 @@ const NOTES_RAW = String.raw`
 4|5|L|Behind the scenes|New actors for an old witch show|Mariam Flynn plays Samantha and Jane Carr plays Endora in the "Bewitched" scene. Fred Tatasciore is wrestler Randy Savage.
 4|5|R|Sports|Annika Sorenstam|Stewie has a rude question for the golf champion when they share a course.
 4|5|R|People|John Edward|The TV psychic's show gets a cutaway.
-4|5|L|Behind the scenes|Patrick Henry's only credit|Mike Henry's brother Patrick has not written another episode since this one.
-4|5|L|Behind the scenes|Purdum's first of the season|James Purdum went on to direct "Perfect Castaway" and "The Father, the Son, and the Holy Fonz" later in season 4.
 4|5|L|Callbacks across seasons|Mike Henry wrote both ends|Mike Henry wrote the end of Cleveland's marriage here. He also wrote "Love, Blactually," in which Cleveland finds new love and Loretta returns.
 4|5|L|Callbacks across seasons|The quartet gets more bookings|Peter's barbershop quartet sings again in "Sibling Rivalry" and "Road to the Multiverse."
 4|6|L|Behind the scenes|IGN's number one|In 2014, IGN put this first on its list of the show's 15 best episodes.
@@ -15696,7 +15225,6 @@ const NOTES_RAW = String.raw`
 4|9|R|Sports|Greg Louganis|The Olympic diver is the subject of a cutaway about Peter's athletic gifts.
 4|9|L|Behind the scenes|Kurt Dumas's first episode|This was the first Family Guy episode directed by Kurt Dumas. He did "The Courtship of Stewie's Father" and "Peterotica" later in the same season.
 4|9|L|Behind the scenes|High praise for a supermarket|Francis Rizzo III of DVD Talk called the grocery store scene one of the show's most memorable, a mix of everything it does well.
-4|9|L|Behind the scenes|A favorite at a student paper|John Nigro of The Pitt News named this one of the season's three best, next to "Petarded" and "Perfect Castaway."
 4|9|L|Behind the scenes|Devanney comes back|After this first script, Tom Devanney's next scripts were "Mother Tucker" and "Airport '07."
 4|10|L|Behind the scenes|Callaghan and Frost|Steve Callaghan wrote this one and Sarah Frost directed it. It was the last new episode of summer 2005, and the show returned that September.
 4|10|L|Behind the scenes|Frost and the makeovers|Sarah Frost also directed "Don't Make Me Over," in which Meg is the one who gets a new look.
@@ -15710,7 +15238,6 @@ const NOTES_RAW = String.raw`
 4|14|L|Behind the scenes|BBC Three's favorite|For the show's 100th episode, the British channel BBC Three named this the best episode up to that point.
 4|15|L|Behind the scenes|A new name on the script|Matt Fleckenstein wrote this episode, his only one in the first six seasons. Greg Colton directed.
 4|18|L|Behind the scenes|The parents from "Happy Days" are here|Tom Bosley and Marion Ross play Howard and Marion Cunningham again. Sherman Hemsley guests as himself.
-4|18|L|Behind the scenes|Another worst of the week|The Parents Television Council gave this episode its "worst show of the week" label.
 4|19|L|Behind the scenes|The real pair from "American Movie"|Mark Borchardt and Mike Schank, from the documentary "American Movie," are guest voices.
 4|22|L|Behind the scenes|Cherry Chevapravatdumrong's first|This was the first aired episode written by Cherry Chevapravatdumrong. She wrote three more in season 5.
 4|27|L|Behind the scenes|John Viener's Annie nomination|His script was up for the 2006 Annie Award for writing in an animated TV production.
@@ -15721,9 +15248,6 @@ const NOTES_RAW = String.raw`
 4|27|L|Hidden details|The episode with two titles|The episode is known both as "The Griffin Family History" and as "Untitled Griffin Family History."
 4|27|L|Behind the scenes|Viener's second script|John Viener's first script, "Perfect Castaway," had aired the previous September.
 4|27|L|Behind the scenes|Moncrief goes solo|Zac Moncrief had shared the directing on "Peter's Got Woods" and "Brian Sings and Swings." This time the credit was his alone.
-4|27|L|Behind the scenes|IGN wanted fresher targets|Michael Drucker of IGN thought that the episode fell into the very clichés it was making fun of.
-4|27|L|Behind the scenes|A strong start, then a fade|Bob Sassone of TV Squad thought the episode opened well and lost steam as the ancestors piled up.
-4|27|L|Behind the scenes|Khary Payton lends a hand|Khary Payton is one of the supporting voices, as is Chris Sheridan, one of the show's writers.
 4|28|L|Behind the scenes|A rare movie from Fox|This was 20th Century Fox's first animated feature made just for video since "Bartok the Magnificent" in 1999.
 4|28|L|Behind the scenes|$41 million in two weeks|Fans spent more than $41 million on the movie in its first two weeks on sale, which made it one of 2005's top video premieres.
 4|29|L|Behind the scenes|Lion-O and Cheetara return|Larry Kenney and Lynne Lipton, from the original "ThunderCats," voice their characters again.
@@ -15736,25 +15260,19 @@ const NOTES_RAW = String.raw`
 4|30|L|Behind the scenes|Who plays Meg's future self|Writer John Viener is the voice of Ron, the name Meg goes by in Stu's time.
 4|30|L|Behind the scenes|Lois's voice plays her daughter-in-law|Alex Borstein voices both Lois and Vanessa, the wife whom Lois cannot stand.
 4|30|L|Behind the scenes|Britney Spears is a MacFarlane|Rachael MacFarlane, Seth's sister, is the voice of Britney Spears in the movie.
-4|30|L|Behind the scenes|Too long for some|Several critics, including those at Empire and DVD Talk, thought that the movie ran longer than its story could support.
-4|30|L|Behind the scenes|Callaghan's busy fourth season|Steve Callaghan also wrote "Blind Ambition" and "Model Misbehavior," and he shared the credit for "I Take Thee Quagmire."
-5|1|L|Behind the scenes|Mike Kim directs the opener|Mark Hentemann wrote this premiere and Mike Kim directed it. With about 9.93 million viewers, it was the most watched episode of season 5, though IGN scored it just 4.5 out of 10.
+5|1|L|Behind the scenes|Mike Kim directs the opener|Mark Hentemann wrote this premiere and Mike Kim directed it. With about 9.93 million viewers, it was the most watched episode of season 5.
 5|1|L|Behind the scenes|Season four's leftovers|The first five episodes of season 5 have codes that start with 4ACX. They were made as part of season 4's order.
 5|7|L|Behind the scenes|Olivia is a MacFarlane too|Rachael MacFarlane, Seth's sister, voices child star Olivia.
 5|12|L|Behind the scenes|Shown before its turn|This was made after "Bill & Peter's Bogus Journey," but Fox aired it a week earlier. Tom Devanney wrote the script.
-5|13|L|Behind the scenes|A complaint and a middling score|The Parents Television Council named this the worst show of the week in August 2007, five months after its first run. IGN gave the episode 7.1 out of 10.
-5|13|L|Behind the scenes|Callaghan and Polcino|Steve Callaghan wrote the script and Dominic Polcino directed it. About 8.05 million people saw the first broadcast.
+5|13|L|Behind the scenes|A complaint, five months late|The Parents Television Council named this the worst show of the week in August 2007, five months after its first run.
+5|13|L|Behind the scenes|Callaghan and Polcino|Steve Callaghan wrote the script and Dominic Polcino directed it.
 5|13|R|Movies|Bill & Ted's Bogus Journey|The title swaps Peter and Bill Clinton into the name of this 1991 comedy sequel.
 5|13|L|Callbacks across seasons|He used up both Bill & Ted titles|Steve Callaghan wrote this episode and "Stu and Stewie's Excellent Adventure." Between them, the two titles cover both of the original Bill & Ted movies.
 5|13|L|Callbacks across seasons|Conway Twitty's first visit|This is where the Conway Twitty interruptions begin. He came back in "Peter's Daughter," "The Juice Is Loose," and "It's a Trap!"
 5|13|L|Callbacks across seasons|Clinton had been a punch line since the pilot|A tipsy Bill Clinton appears in a cutaway in "Death Has a Shadow," eight years before he gets a whole story here.
 5|13|L|Callbacks across seasons|Barnaby and Phineas are back|The old-time strongmen, who first showed up in "He's Too Sexy for His Fat," return when Peter tries to get in shape. Wally Wingert voices Barnaby.
 5|13|L|Callbacks across seasons|This time it is the real Chuck E. Cheese's|Season 1 needed a made-up pizza place called Cheesie Charlie's for "Chitty Chitty Death Bang." Here the show uses the actual name.
-5|13|L|Behind the scenes|Seventh made, thirteenth shown|The production code is 5ACX07, so six episodes of that batch came before it on the production line. Twelve episodes of season 5 beat it to the air.
-5|13|L|Behind the scenes|Callaghan's second of the season|Steve Callaghan had already written "Whistle While Your Wife Works" earlier in season 5.
 5|13|L|Behind the scenes|Polcino's next stop was space|Dominic Polcino directed this in season 5 and then opened season 6 with "Blue Harvest," the show's first Star Wars hour.
-5|13|L|Behind the scenes|Just behind The Simpsons|Among adults under 50, the episode had a 2.8 rating. That put it slightly below The Simpsons that night.
-5|13|L|Behind the scenes|Too many cutaways for one critic|IGN's Ahsan Haque laughed at parts of the episode but thought that it leaned too heavily on random gags.
 5|13|L|Small facts|The student outlasts the teacher|The toilet training video is meant for Stewie. Brian is the one who ends up in diapers.
 5|14|L|Behind the scenes|Ben Stiller's secret part|Ben Stiller voices himself here, but the credits do not mention him.
 5|16|L|Behind the scenes|The storyboards also won an Emmy|Steve Fonti's boards for this episode earned a Primetime Emmy for individual achievement in animation as well as an Annie.
@@ -15769,8 +15287,6 @@ const NOTES_RAW = String.raw`
 6|7|L|Behind the scenes|Seven weeks until the next one|Fans waited from November 25, 2007, until January 13, 2008, for "McStroke."
 6|7|L|Callbacks across seasons|Twitty's second engagement|Conway Twitty had first interrupted the show in "Bill & Peter's Bogus Journey," just eight months earlier.
 6|8|L|Behind the scenes|Season six's biggest crowd|About 11.33 million viewers tuned in, even more than for "Blue Harvest."
-6|8|L|Behind the scenes|Critics split down the middle|IGN gave the episode 8.8 out of 10. The A.V. Club gave it a C-minus and called it disorganized.
-6|8|L|Behind the scenes|Eleventh best|Digital Spy later ranked this eleventh on its list of the show's best episodes.
 6|8|L|Behind the scenes|Connie and Gina's voices|Lisa Wilhoit plays Connie D'Amico, and Camille Guaty plays her friend Gina.
 6|9|L|Behind the scenes|Barry Manilow and James Woods|Both men voice themselves, and David Van Dam plays David Letterman. Tom Devanney wrote the episode.
 6|9|L|Behind the scenes|The smallest audience of season six|This got about 7.29 million viewers. One month earlier, "McStroke" had drawn over 11 million.
@@ -15781,15 +15297,11 @@ const NOTES_RAW = String.raw`
 6|9|L|Behind the scenes|A sequel by somebody else|Danny Smith wrote the first James Woods story, "Peter's Got Woods." Tom Devanney took over for the rematch.
 6|9|L|Callbacks across seasons|Woods is not finished|James Woods goes back in a box at the end, but he is out again in time to host the dinner party in "And Then There Were Fewer."
 6|10|L|Behind the scenes|First of a new batch|The code 6ACX01 makes this the first episode of the sixth production season. Fox showed "Back to the Woods," which was made second, two weeks before it.
-6|11|L|Behind the scenes|Critics could not agree|IGN gave this 8.3 out of 10, while The A.V. Club settled on a C+.
-6|11|L|Behind the scenes|Another worst of the week|The Parents Television Council, a frequent critic of the show, gave this episode its "worst" label.
 6|11|R|TV|The Jerry Springer Show|Stewie chants the host's first name, just as the audience does on this rowdy talk show.
 6|11|R|Brands & games|Count Chocula|Peter's "Count Crotchula" costume is a rude twist on this cereal vampire.
 6|11|L|Behind the scenes|Harvey Fierstein is Tracy|Gravel-voiced Broadway star Harvey Fierstein plays Tracy, Brian's old flame and Dylan's mother.
-6|11|L|Behind the scenes|Smaller parts in the family drama|Chace Crawford is Paul, Erinn Hayes is the mother Brian tries to impress, and Max Burkholder is a child at the magic show.
 6|11|L|Callbacks across seasons|Dylan stays away for years|Brian's son does not show up again until "Brian's a Bad Father," where he is a teenage TV star.
 6|12|L|Behind the scenes|A season cut short|Because of the 2007-2008 writers' strike, this finale closed season 6 after only 12 episodes.
-6|12|L|Behind the scenes|Second to the housewives|The finale came in second in its time slot, behind ABC's "Desperate Housewives."
 4|20|L|Behind the scenes|Everybody looked up "Shipoopi"|The Television Academy reports that the song's odd title was the most searched word online the day after this aired.
 4|1|L|Behind the scenes|An album arrived first|"Family Guy: Live in Vegas" went on sale on April 26, 2005, five days before this comeback. Walter Murphy and his orchestra played on it, and it was nominated for a Grammy for comedy.
 4|2|L|Behind the scenes|Hugh Laurie drops in again|Hugh Laurie is heard here as a TV presenter. He had already played a pub customer in "One If by Clam, Two If by Sea."
@@ -15798,10 +15310,8 @@ const NOTES_RAW = String.raw`
 4|28|L|Behind the scenes|"Office Space" star at the video store|Ron Livingston is the guest voice of the video store clerk.
 5|10|L|Behind the scenes|The drinking song was up for an Emmy|"My Drunken Irish Dad" was nominated in 2007 for the Emmy for original music and lyrics.
 5|10|L|Behind the scenes|High on MacFarlane's list|Seth MacFarlane has named this as one of his favorites, along with "PTV" and "Road to Rhode Island."
-5|15|L|Behind the scenes|A rough review|IGN's Ahsan Haque was let down by this one and gave it only 4 out of 10.
-6|3|L|Behind the scenes|IGN saw a return to form|IGN's Ahsan Haque gave this 9.3 out of 10 and said it reminded him of the show's early greatness.
 6|5|L|Behind the scenes|Side by side in the top ten|BBC Three once ranked its ten best Family Guy episodes. "Stewie Kills Lois" came eighth and this one ninth.
-2|13|L|Behind the scenes|A rare perfect score|IGN gave this episode 10 out of 10 and later put it first among Stewie and Brian's adventures.
+2|13|L|Behind the scenes|First among their adventures|IGN once put this at the top of its list of Stewie and Brian's adventures.
 25|0|R|People|Kieran Culkin|The "Succession" star guest-voices the Devil, who is worn out by his own job.
 25|0|R|Movies|Lady Mobster|An ad for this 1988 TV movie plays in Hell, where having to watch it counts as a punishment.
 25|0|R|People|Susan Lucci|The soap opera star is the lead of the old TV movie that Hell uses to torment its residents.
@@ -15828,7 +15338,6 @@ const NOTES_RAW = String.raw`
 25|0|L|Behind the scenes|The season starts on Hulu|Season 25 opened with this special on October 5, 2026, months ahead of the regular episodes planned for Fox in 2027.
 25|0|L|Small facts|Who was driving|The people who run over Stewie and Brian are socialites from reality television.
 25|0|L|Behind the scenes|Three Halloweens in a row|This is Hulu's third straight Halloween special from the show, after "Peter, Peter, Pumpkin Cheater" in 2024 and "A Little Fright Music" in 2025.
-25|0|L|Behind the scenes|Vaux and Bowe started this|Director Joe Vaux and writer Travis Bowe also made "Peter, Peter, Pumpkin Cheater," the first of the Hulu Halloween specials.
 25|0|L|Behind the scenes|An Oscar winner in Hell|Kieran Culkin had won an Academy Award for "A Real Pain" before he took on the Devil.
 25|0|L|Callbacks across seasons|Lois is on the charge sheet|Stewie's many attempts to kill Lois are among his sins, even though he gave up on that goal long ago.
 25|0b|R|Music|Jingle Bells|Chris likes to open his caroling set with the playground version of this song, the one about Batman.
@@ -15857,7 +15366,6 @@ const NOTES_RAW = String.raw`
 25|0b|L|Behind the scenes|Eight weeks after Hell|The special reached Hulu on November 30, 2026, exactly eight weeks after "Happy Hell-o-ween."
 25|0b|L|Behind the scenes|Both holidays, one announcement|The show revealed this special and the year's Halloween one together at San Diego Comic-Con.
 25|0b|L|Behind the scenes|Disney+ gets it abroad|Hulu is the special's home in the United States. Most other countries got it on Disney+.
-25|0b|L|Behind the scenes|Johann's first holiday special|Artie Johann had written many episodes, including the season 23 opener, "Fat Gun," but this was his first special made for Hulu.
 25|0b|L|Behind the scenes|Colton knows the North Pole|Director Greg Colton also made "Road to the North Pole," the Christmas episode that reviewers still bring up when a new one arrives.
 25|0b|L|Hidden details|A fight poster for Santas|The trailer sells the contest like a championship match, with a tagline that wishes the best Santa luck.
 23|0|R|People|Glen Powell|The actor is the guest voice of Patrick McCloskey, the man who keeps beating Joe in the giant pumpkin contest.
@@ -15865,8 +15373,6 @@ const NOTES_RAW = String.raw`
 23|0|L|Callbacks across seasons|Peter has been this Peter before|The title plays on the nursery rhyme about a pumpkin eater. The season 2 opener, "Peter, Peter, Caviar Eater," did the same thing.
 23|0|L|Behind the scenes|Who made the first Hulu special|Joe Vaux directed the special from Travis Bowe's script. The production code is NACX19.
 23|0|L|Behind the scenes|Hulu went first|The special came out four months before Fox got its season 23 opener, "Fat Gun," on February 16, 2025.
-23|0|L|Behind the scenes|Ted meets Chucky|Bubbleblabber gave the special 8 out of 10. The review compared living Rupert to a mix of those two movie toys.
-23|0|L|Behind the scenes|Six weeks to Christmas|The follow-up, "Gift of the White Guy," reached Hulu exactly six weeks later.
 23|0b|R|People|Debra Wilson|The "MADtv" veteran voices Preston's mother, Widow Lloyd, who ends up with Lois's Christmas tree brooch.
 23|0b|R|History & news|White elephant gift exchange|Peter's workplace holds one of these holiday gift swaps, and he forgets about it until it is almost his turn.
 23|0b|R|Books & stage|The Gift of the Magi|The title and the present that goes astray are a riff on this O. Henry Christmas story from 1905.
