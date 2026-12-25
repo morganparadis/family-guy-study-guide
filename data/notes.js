@@ -11890,6 +11890,7 @@ const NOTES_RAW = String.raw`
 15|9|L|Hidden details|The vanishing spaghetti|In the shot of the elf leaving the strip club, spaghetti on the ground disappears.
 15|9|L|Hidden details|The drummer's slippery arm|As the little drummer's single drum turns into a full kit, his right arm passes through the rope that held the old drum.
 15|9|L|Hidden details|Two belts for Santa|Santa uses his belt to strangle Peter, yet one close-up shows it still around his waist.
+15|9|L|Behind the scenes|McKinnon's third Quahog role|Kate McKinnon had two other parts the season before, Peter's sister in "Peter's Sister" and Philippa in "An App a Day."
 15|10|R|Sports|Stephen Curry|A San Francisco gag has Peter sitting on the basketball star's lap, spoofing Curry's interviews with his young daughter Riley.
 15|10|R|People|Henry Ford|The guys watch a film about the inventor that brings up the antisemitic articles published in his newspaper, The Dearborn Independent.
 15|10|R|TV|Game of Thrones|Peter asks a mother on the plane, who had told him to stop watching this series on his laptop, whether he is still the worst passenger.
@@ -11905,6 +11906,8 @@ const NOTES_RAW = String.raw`
 15|10|L|Small facts|Friendly fighter jets|With communications cut off, military jets assume the worst, and Peter's waving with a hijacker's gun helps get the airliner attacked.
 15|10|L|Small facts|Waking the sleeper|Peter wakes a passenger who has slept through the crisis, reasoning that nobody wants to die asleep, and sends him into a panic.
 15|10|L|Small facts|Chris checks the card|Chris looks up Peter's San Francisco credit card charges and hints that his father would prefer to keep some purchases private.
+15|10|L|Callbacks across seasons|Quagmire has reason to worry|Peter's friends doubt Quagmire's flying, but it was Peter who got Quagmire fired as a pilot, by stealing jet fuel in "Airport '07."
+15|10|L|Callbacks across seasons|Not their worst flight together|All four men make it home this time. The trip to Canada in "Bigfat" ended in a crash, and Peter was lost in the woods for months.
 16|17|R|Brands & games|Amazon Alexa|Brandee, the assistant that sends Brian into ruin with its spending advice, is the show's version of voice helpers like this one and Echo.
 16|17|R|Movies|Diner|The stunt Peter pulls with a box of popcorn on his lap comes from a well-known scene in this film.
 16|17|R|Movies|The Shining|Lois smashes through a hotel bathroom door in the style of Jack Nicholson's famous attack.
@@ -12108,6 +12111,10 @@ const NOTES_RAW = String.raw`
 15|11|L|Small facts|Tea leads to honey|Brian finds out about the beehives when Stewie makes him sit through a pretend tea party, and he suggests selling the honey at a farmers' market.
 15|11|L|Small facts|The hive goes over the fence|To be rid of the queen, Stewie hurls the whole hive into the next yard. It hits Gronk, who is scared off by a few bees.
 15|11|L|Small facts|Quagmire inspires the drone|Peter buys his drone after Quagmire brings up the flight training he had to do to fly one.
+15|11|L|Callbacks across seasons|Gronk is not the first Patriot in town|A decade before Gronkowski moved in, his teammate Tom Brady played himself in "Patriot Games," where Peter joined the team.
+15|11|L|Behind the scenes|One man, two Hulk jokes|Fred Tatasciore supplies Lou Ferrigno's voice. He had already played the Hulk himself in "Our Idiot Brian."
+15|11|L|Behind the scenes|Who buys the honey|Stewie's customers are Alexandra Breckenridge, Nicole Sullivan, and Mae Whitman. Breckenridge was Brian's married girlfriend, Tori, in "Brokeback Swanson."
+15|11|L|Callbacks across seasons|Peter's drones are trouble|Peter already had a drone in "Hot Shots," two months earlier, and he fitted it with knives and a gun to fight a bat.
 15|16|R|Movies|Food, Inc.|The documentary that turns Lois against junk food, Food Kills, is a parody of this film about the food industry.
 15|16|R|Movies|Winnie the Pooh and the Honey Tree|The gag comparing Peter to a wedged bear re-creates the scene in this Disney short where Pooh is stuck in Rabbit's doorway.
 15|16|R|Brands & games|Bing Maps|The guys pose for a passing street-mapping car from Bing. It returns just in time to photograph Peter dangling naked from a crane.
@@ -12281,6 +12288,11 @@ const NOTES_RAW = String.raw`
 15|6|L|Small facts|An X-ray high five|Dr. Hartman holds up the X-ray of Stewie's hand to show it is unhurt, and Peter gives the picture a high five.
 15|6|L|Small facts|A doubtful case of chicken pox|Peter argues that vaccines failed because Meg caught chicken pox anyway. She has to tell him that he is looking at acne.
 15|6|L|Small facts|The bat's musical return|Bat Damon comes back in "Wild Wild West," where the show's animals and people sing "Blue Shadows on the Trail" together.
+15|6|L|Callbacks across seasons|Brian has changed his mind about shots|Brian is the one insisting on vaccines. In "Fore, Father," he had fun convincing Stewie that they were part of Lois's plan to control his mind.
+15|6|L|Behind the scenes|A second Penn|Sean Penn's son, Hopper, is in the voice cast as well. News before the broadcast said that he would play a cult leader in a gag.
+15|6|L|Behind the scenes|This John Goodman is a fake|Fred Tatasciore does the voice of John Goodman here. A year earlier, in "Peternormal Activity," the actor was a credited guest star.
+15|6|R|Brands & games|National Geographic|The episode opens with a parody of the nature brand, renamed "Rational Geographic."
+15|6|L|Small facts|Nobody comes to the rally|Peter and Lois hold a rally against vaccines, and they are the only two people there.
 15|15|R|Movies|The Naked Gun|Peter accidentally sends Joe's wheelchair tumbling down the steps of a baseball stadium, a gag taken from this police spoof.
 15|15|R|TV|Supermarket Sweep|As his price for staying quiet, Peter gets one minute to raid Joe's house with a shopping cart, in the style of this game show.
 15|15|R|Brands & games|Monopoly|During his raid on Joe's house, Peter helps himself to the cannon piece from the family's copy of this board game.
@@ -12294,6 +12306,11 @@ const NOTES_RAW = String.raw`
 15|15|L|Small facts|Chris finds free babies|Chris walks out of the hospital nursery with an infant, believing that he has found a room where people are given away.
 15|15|L|Hidden details|Nibbles slips out of the shot|The gerbil on the captain's desk is missing when Joe comes in, visible soon after, and gone again in a view over Joe's shoulder.
 15|15|L|Hidden details|Brian's tag disappears|Brian's collar loses its tag at the grocery store, just after Stewie objects to being taken for a girl.
+15|15|R|People|David Lee Roth|When Peter is finished punching his Dave Matthews bag, he swaps it for one of the Van Halen singer.
+15|15|L|Behind the scenes|Two women for Arnold|In the housekeeper gag, Ana Ortiz voices a maid, and Heléne Yorke voices the date whom Schwarzenegger is after.
+15|15|L|Callbacks across seasons|Joe and Peter have fought over credit before|Peter grumbles about Joe's fame, but he once spiked Joe's drinks to help him win a decathlon, in "Ready, Willing, and Disabled."
+15|15|L|Callbacks across seasons|Three weeks of bad sports ideas|Stewie's football injury starts a run of sports stories. Meg is hurt playing roller derby in "Saturated Fat Guy," and Peter sulks through baseball camp in "Peter's Lost Youth."
+15|15|L|Deaths and returns|Among Adam West's last episodes|Mayor West praises Joe here in one of the last episodes shown while Adam West was alive. The actor died on June 9, 2017, less than three months later.
 16|4|R|Movies|All the President's Men|The title is a phrase that was popularized by this Watergate film, though here the money being followed is a single dollar.
 16|4|R|Movies|Twenty Bucks|This 1993 film also tracks one bill as it moves from owner to owner, much as Chris's dollar does in Quahog.
 16|4|R|Movies|Boogie Nights|The visit to Dr. Hartman's drug den, with its robbery gone wrong, is modeled on a tense scene in this film.
@@ -12482,6 +12499,7 @@ const NOTES_RAW = String.raw`
 15|5|L|Small facts|Fans reject the nice song|Taylor tries singing something kind about Chris at a concert, and the crowd boos her. They want her usual breakup material.
 15|5|L|Small facts|Chris is mean on purpose|Taylor offers to give up fame for Chris. He insults her so that she will go on being herself, and she understands why.
 15|5|L|Small facts|Taxi drivers get even|Angry cabbies attack Peter and set his car on fire. He later shows up to collect Brian, Stewie, and Chris in what is left of it.
+15|5|L|Behind the scenes|Taylor Swift is an impression|The singer did not record the part. Ursula Taherian supplies Taylor Swift's voice.
 15|14|R|TV|The Dating Game|The title comes from this classic television show, on which contestants picked a date from a panel of strangers they could not see.
 15|14|R|Movies|James Bond|The episode's supervillain blends two of this spy's enemies, wearing Emilio Largo's eye patch and keeping a cat like Blofeld's.
 15|14|R|Brands & games|Medieval Times|The abandoned castle that Peter and his friends try to buy at auction is modeled on this chain of knight-themed dinner shows.
@@ -12496,6 +12514,8 @@ const NOTES_RAW = String.raw`
 15|14|L|Small facts|Stewie wears the brace too long|Stewie keeps his brace on after he is cured because he enjoys the attention. His neck grows so weak that he needs a bigger one.
 15|14|L|Small facts|Polio outranks scoliosis|Stewie uses his diagnosis to push to the front of a line, until a man with polio stops him.
 15|14|L|Hidden details|The man who was never passed|The man with polio should have been visible as Stewie worked his way up the restaurant line, but Stewie never passes him.
+15|14|L|Behind the scenes|The Quagmire specialist|Writer Tom Devanney keeps getting this neighbor's biggest stories. "Quagmire's Dad," "Quagmire and Meg," and "Quagmire's Mom" are also his.
+15|14|L|Small facts|The date was a killer|To cure Quagmire, the guys hire a professional to pose as a Tinder match. The woman whom he actually brings home turns out to be a murderer.
 16|1|R|TV|Better Call Saul|The Griffins open the episode watching Vedder Call Saul, a mix of this legal drama and Pearl Jam singer Eddie Vedder.
 16|1|R|TV|Girls|Meg sits in a bathtub to imitate Lena Dunham's scenes in this HBO comedy as part of Peter's campaign for a comedy award.
 16|1|R|TV|Breaking Bad|This series supplies most of Peter's drama entry, with Lois fretting over bills as Skyler White and Cleveland dealing on a corner as Jesse.
@@ -13722,6 +13742,10 @@ const NOTES_RAW = String.raw`
 15|19|R|Places|Mexico|The Griffins cross into this country to return Isabella's twins, then lose both their car and their ride home.
 15|19|L|Small facts|Chris struggles with the twins|Chris promises to look after two babies and quickly finds that feeding them is beyond him, just as Lois feared.
 15|19|L|Small facts|A complaint turns into a crush|Isabella tracks Chris down to scold him over her stolen top. He is too smitten to mind.
+15|19|R|TV|Mind of Mencia|Comedian Carlos Mencia's sketch show gets a mention in the middle of the family's Mexican adventure.
+15|19|L|Callbacks across seasons|Peter was once the one being deported|Of all the Griffins, Peter should understand Isabella best. In "Padre de Familia," he found out that he was born in Mexico and had no papers.
+15|19|L|Callbacks across seasons|Consuela has looked after a Griffin|Stewie once ran away and moved in with Consuela, in "Stewie Goes for a Drive." She proved just as hard to get away from as she is to get rid of.
+15|19|L|Behind the scenes|The traffic office|Daniele Gaither voices the traffic violations officer in an episode with a gag about Chris taking the blame for Peter's tickets.
 16|18|L|Places and things|The internet has an address|The whole internet turns out to live inside a single building, and Peter is given a tour of it.
 16|18|L|Small facts|The first videos flop|Peter's campaign for the brewery takes several misfires before one of his videos catches on.
 16|18|L|Small facts|The guys become a video crew|Peter ropes his friends into helping him make the brewery's social media videos.
@@ -13822,6 +13846,9 @@ const NOTES_RAW = String.raw`
 15|1|L|Small facts|The same trick twice|Olivia tells Stewie to drop Brian. When they split, she uses the same line on Brian to get Stewie's spot.
 15|1|L|Places and things|Breakup at Bob's Funland|Stewie and Brian's musical partnership falls apart during a show at this amusement park, where Stewie attacks Brian.
 15|1|L|Small facts|A sad face in the crowd|Brian performs one of Stewie's songs with Olivia, sees Stewie crying in the audience, and ends the new act.
+15|1|L|Small facts|Red Shirt Blue Shirt|That is the name of Stewie and Brian's group. It is also a fair description of the two of them on stage.
+15|1|L|Behind the scenes|Charlie Bucket has a real kid's voice|Child actor Max Charles plays Charlie in the scene from the sinister version of "Willy Wonka."
+15|1|L|Callbacks across seasons|Olivia was the first partner|Before the marriage and the fire, Olivia and Stewie were a song and dance team in "From Method to Madness." She knows exactly how to break up an act.
 17|14|L|Small facts|Millions in water damage|The fire alarm that Peter pulls on the stairs floods the brewery and leaves a repair bill in the millions.
 17|14|L|Small facts|Found on a wine run|Brian works out who inspired Lois's story on a trip to buy wine, when the grocery store matches the setting in her pages.
 17|14|L|Small facts|A tough writing group|Donna and Bonnie are not won over by Lois's romance novel. The one reader it truly affects is Brian, who was not supposed to see it.
@@ -13927,6 +13954,9 @@ const NOTES_RAW = String.raw`
 14|3|L|Small facts|Too clever for a hose?|Stewie is still warning Brian about how smart the robots are when Brian simply turns on the garden hose.
 14|3|L|Small facts|Keeping the mattress nice|Lois wants the new mattress to stay fresh and turns Peter away. His frustration is what sends the guys looking for the old one.
 14|3|L|Small facts|A salesman of little use|The mattress store salesman gives such unreliable advice that Peter and Lois test the beds for themselves.
+14|3|L|Callbacks across seasons|Buffalo Bill helped create Chris|The show owes this movie villain a favor. Seth Green based Chris's voice on an impression of Buffalo Bill, a joke made plain in "Stew-Roids."
+14|3|L|Behind the scenes|Who plays the robots|Impressionist Josh Robert Thompson is credited as Stewie's robots, and Fred Tatasciore plays Buffalo Bill.
+14|3|L|Callbacks across seasons|Stewie's next homemade friend|Stewie tries again in "Bri, Robot," and this time he builds a robot version of Brian. Even the title is a second pun on "I, Robot."
 14|9|L|Small facts|Officially an accident|Joe tells Cleveland that the police consider the shooting an accident. That does not satisfy him, and he takes his case to television.
 14|9|L|Small facts|Orders from above|Joe does not want to arrest Peter at the fire. His superiors tell him to, hoping to calm the crowd.
 14|9|L|Small facts|The Griffins are shunned|After Cleveland's television appeal, the whole Griffin family becomes unwelcome around town.
@@ -13947,6 +13977,9 @@ const NOTES_RAW = String.raw`
 15|8|L|Deaths and returns|Angela's next appearance as a ghost|Brewery boss Angela is alive and answering to Carter here. By "No Giggity, No Doubt," two seasons later, she is among the glowing ghosts of Quahog.
 15|8|R|Movies|Indiana Jones|Peter is sent to assist a very old version of this film hero on one more adventure.
 15|8|R|Movies|Frankenstein|Peter decides that the mad scientist would be a better boss than Carter.
+15|8|L|Callbacks across seasons|The teacher has a record|Stewie is an odd choice for a driving coach. In "Stewie Goes for a Drive," he took Brian's car, hit a streetlight, and ran away from home.
+15|8|L|Hidden details|A cast of one|Stewie plays every person in the scary driving film that he makes for Brian.
+15|8|L|Deaths and returns|Shown weeks before Carrie Fisher died|Carrie Fisher's boss, Angela, was back on the air on December 4, 2016. The actress died that same month, on December 27.
 17|8|R|TV|How I Met Your Mother|The sitcom's whole title is hidden among the surnames in Pip's ridiculous full name.
 17|8|R|TV|Game of Thrones|Pip's string of surnames includes Lannister, the family of Cersei on this fantasy series.
 17|8|R|Movies|The Sound of Music|Von Trapp, the name of this musical's singing family, is one of Pip's many surnames.
@@ -14510,6 +14543,8 @@ const NOTES_RAW = String.raw`
 14|5|L|Small facts|How to dress for attention|One of Peter's lessons for Chris is to wear something loud and then insist that he does not want anybody to look.
 14|5|L|Small facts|Chris gets too classy|Brian's lessons work better than anyone expected. Chris becomes so refined that he turns down a chance to goof around with Peter.
 14|5|L|Small facts|Making up at the zoo|Chris finds Peter at the panda exhibit and tells him the thing Peter feared most: he wants to grow up to be just like his dad.
+14|5|L|Small facts|First, a word about Vodka Beer|The episode begins with a made-up commercial for a drink called Vodka Beer.
+14|5|L|Behind the scenes|The writer at the airport|Chris Sheridan, another of the show's writers, is the voice of a man in an airport.
 16|4|L|Small facts|Chris throws away a fortune|Chris is so insulted by a one-dollar birthday present that he tosses it on the floor. Stewie grabs it, and then Peter takes it from him.
 16|4|L|Small facts|Brian bets he can quit|The drug den visit starts with a bet. Stewie does not think that Brian can stop drinking, and then he catches him buying more at the Mini-Mart.
 16|4|L|Small facts|Cleveland Jr. is at the drug den|Stewie's friend makes a bad decision and tries to rob Dr. Hartman. Cleveland Jr. is the one who shoots him.
@@ -14668,6 +14703,8 @@ const NOTES_RAW = String.raw`
 13|11|L|Callbacks across seasons|Tricycle thieves never win|Taking Stewie's tricycle was already a mistake in "The Kiss Seen Around the World," where the thief got a brutal payback. Here, all it takes is a detective agency.
 14|8|L|Small facts|Joe calls their bluff|The guys invent a look-alike contest to keep Joe away from the bull run. Joe shows up ready to compete, so they have no choice but to bring him along.
 14|8|L|Small facts|Blame the advertisement|The disastrous bull run starts with an ad. Peter, Cleveland, and Quagmire see it and sign up, planning to leave Joe out.
+14|8|L|Behind the scenes|Biden is an impression|The real vice president does not appear. Josh Robert Thompson, who later played President Trump for "Trump Guy," does the voice.
+14|8|L|Behind the scenes|The angry husband|Ralph Garman, a regular voice around Quahog, plays Vic, the Navy SEAL who chains Brian up in the yard.
 14|18|L|Hidden details|Two cities, one newsman|The handsome reporter being groomed to replace Tom Tucker is named Dallas Portland, which is just two American cities stuck together.
 14|18|L|Small facts|A fan club for Dallas|The neighborhood wives gather to watch new reporter Dallas Portland on the news. That leaves Peter alone, so he takes his complaints to Jerome at the Clam.
 14|18|L|Small facts|It all began with underwear|Peter ruins Lois's underwear during one of his stunts. Her trip to replace it is the reason the family goes to the mall and leaves without him.
@@ -15086,6 +15123,8 @@ const NOTES_RAW = String.raw`
 14|4|R|Movies|The Blob|Peter mentions that he just saw this monster movie, then frightens himself with the thought of the Blob turning up.
 14|4|R|People|John Goodman|He is the star of "Cereal Killer," the horror movie that the guys make out of their night at the asylum.
 14|4|R|History & news|Ku Klux Klan|The caretaker whom the guys killed and buried turns out to have been a leader of this hate group.
+14|4|L|Hidden details|Captain Hook stayed on the cast list|The pirates were cut, but at least one published cast list still names Danny Smith as both Albert and Captain Hook.
+14|4|L|Behind the scenes|The writer plays a burglar|Chris Sheridan wrote the script and also has two small voice parts, a cat burglar and an agent.
 12|3|R|Brands & games|Apple Store|Quagmire takes his broken laptop here for repair, and that is where he meets Sonja.
 24|7|R|Movies|Scent of a Woman|The title comes from this 1992 drama, but here it points to Brian's knack for smelling illness on people.
 24|7|R|Sports|Toronto Raptors|Meg's birthday sleepover has this basketball team as its theme, which is an odd pick for a Rhode Island teen.
