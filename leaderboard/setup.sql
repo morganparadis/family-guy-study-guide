@@ -100,16 +100,19 @@ language sql stable security definer set search_path = '' as $$
   from r where r.n <= 20 or r.player = p_player order by r.n
 $$;
 
--- Who owns each character: the best score of all time on its board, and the faster one if two are tied.
+-- Who owns each character. Every Monday (UTC) they are up for grabs again: the best score of 7 or more this week wins, and the faster one if two are tied.
+-- Until somebody scores 7 this week, the winner of the last week that had one stays the owner. If nobody ever got 7, the best score so far owns it.
+-- "fresh" says whether the owner's score is from this week.
 -- "owner" is a small number that only tells two people with the same nickname apart. It is not the browser's id.
-create or replace function public.character_owners(p_player uuid default null)
-returns table (who text, name text, score int, secs numeric, mine bool, owner bigint)
+drop function if exists public.character_owners(uuid);
+create function public.character_owners(p_player uuid default null)
+returns table (who text, name text, score int, secs numeric, mine bool, owner bigint, fresh bool)
 language sql stable security definer set search_path = '' as $$
   with best as (
     select distinct on (s.board) s.* from private.scores s where s.board like 'who-%'
-    order by s.board, s.score desc, s.secs asc nulls last, s.at, s.id
+    order by s.board, s.score >= 7 desc, case when s.score >= 7 then s.week end desc nulls last, s.score desc, s.secs asc nulls last, s.at, s.id
   )
-  select substr(b.board, 5), b.name, b.score, b.secs, coalesce(b.player = p_player, false), dense_rank() over (order by b.player) from best b
+  select substr(b.board, 5), b.name, b.score, b.secs, coalesce(b.player = p_player, false), dense_rank() over (order by b.player), b.week = date_trunc('week', now() at time zone 'utc')::date from best b
 $$;
 
 create or replace function public.remove_my_scores(p_player uuid) returns int language plpgsql security definer set search_path = '' as $$

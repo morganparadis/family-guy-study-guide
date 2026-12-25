@@ -17,7 +17,7 @@ The URL and the publishable key are meant to be public. **Never put a secret key
 - The nickname somebody types, their score, the date, and a random id their browser made up. The id is never shown to anyone.
 - A scrambled form of the sender's internet address, only to limit spam. It is deleted when the next score arrives after a day has passed.
 
-Each player has one line per board per week, their best. Weeks start on Monday, UTC. "Remove my scores" on the leaderboard page deletes everything from that browser.
+Each player has one line per board per week, their best. Weeks start on Monday, UTC. "Remove my scores" on the leaderboard page deletes everything from that browser. Character owners hold their spot until somebody gets 7 or more right in a new week, so run `setup.sql` again after this rule changes.
 
 ## Online tables at the Clam
 
