@@ -20,10 +20,10 @@ const HOMES = /^(griffin|swanson|quagmire|brown|herbert)$/;
 const LOOK = {
   spooner: { trees: [[3, .82, [1, 1, 1]], [0, .84, [1.08, 1.02, .9]]], front: 'picket', often: .8 },
   downtown: { trees: [[1, .62, [1.12, 1.08, .95]]], front: '', often: 0, pave: 'brick' },
-  blossom: { trees: [[4, .92, [3.5, .95, 2.9]], [4, .84, [4, 1.75, 3.9]]], front: 'iron', often: .6 },
-  westside: { trees: [[0, .88, [1, .96, .85]], [3, .85, [2.6, .62, .75]]], front: 'stone', often: .75 },
+  blossom: { trees: [[4, .92, [19, 1.6, 27]], [4, .84, [22, 3, 38]]], front: 'iron', often: .6 },
+  westside: { trees: [[0, .88, [1, .96, .85]], [3, .85, [8.5, .22, 1.8]]], front: 'stone', often: .75 },
   lakeside: { trees: [[2, .85, [.85, 1, 1.1]], [4, .95, [1.25, 1.12, .8]]], front: 'rail', often: .7 },
-  southside: { trees: [[1, .8, [1.5, 1.12, .55]], [3, .8, [1.1, 1.05, .8]]], front: 'roses', often: .55 },
+  southside: { trees: [[1, .8, [4, 1.4, .6]], [3, .8, [1.1, 1.05, .8]]], front: 'roses', often: .55 },
   works: { trees: [[1, .68, [.95, .98, .9]]], front: 'pallets', often: .3 },
   harbor: { trees: [[2, .68, [.8, .95, 1.05]]], front: 'rope', often: .7, pave: 'cobble' },
   estate: { trees: [[1, .95, [.72, .88, .72]]], front: 'clipped', often: 1, pave: 'cream' },
@@ -93,8 +93,8 @@ export const buildScenery = ctx => {
       continue; }
     // the front corner away from the driveway: a short run along the sidewalk and a turn back along the side of the yard, so the front walk stays open
     if (D.front && roll < D.often) { const L = TYPES[D.front][0] * 2, v = Dp - .15, one = D.front === 'roses' || D.front === 'pallets';
-      for (let k = 0; k < (one ? 1 : 2); k++) { const u = side * (W - .35 - L * (k + .5)); if (D.front === 'clipped' || l.w / 2 - Math.abs(u) < l.w * .42) lp(D.front, u, v - (one ? .6 : 0), side > 0 ? Math.PI : 0); }
-      if (!one) for (let k = 0; k < 2; k++) lp(D.front, side * (W - .2), v - .25 - L * (k + .5), side * Math.PI / 2, { gap: 0 });
+      for (let k = 0; k < (one ? 1 : 2); k++) { const u = side * (W - .35 - L * (k + .5)); if (D.front === 'clipped' || l.w / 2 - Math.abs(u) < l.w * .42) lp(D.front, u, v - (one ? .6 : 0), side > 0 ? Math.PI : 0, { gap: k ? -.06 : .12 }); }
+      if (!one) for (let k = 0; k < 2; k++) lp(D.front, side * (W - .2), v - .25 - L * (k + .5), side * Math.PI / 2, { gap: -.06 });
       if (D.front === 'clipped') lp(any(['cone', 'spiral']), side * (W - .3), Dp + .4); }
     if (where === 'harbor' && rnd() < .6) lp(any(['buoys', 'traps', 'coil', 'barrels']), side * (W - 3.4), Dp - 1.5);
     if (where === 'southside' && rnd() < .3) lp('beds', side * (W - 2), Dp - 3.6); }
@@ -106,7 +106,7 @@ export const buildScenery = ctx => {
   const RUN = { spooner: 'picket', blossom: 'iron', westside: 'stone', lakeside: 'rail', southside: 'rail', works: '', harbor: 'rope', estate: 'clipped', downtown: '' };
   for (const r of net.roads) for (const side of [1, -1]) { let bus = 90 + rnd() * 200;
     for (let s = 6, k = 0; s < r.len - 6; k++) { const p = beside(r, s, side, WALK + 1.3), where = district(p.x, p.z), type = RUN[where], L = type ? TYPES[type][0] * 2 : 3, stretch = Math.sin(s * .021 + r.i * 2.4 + side) > (where === 'estate' ? -2 : .05);
-      if (type && stretch && r.w < 30 && outside(p.x, p.z) <= 0) { const open = put(type, p.x, p.z, p.rot, { lo: WALK + .15, hi: WALK + 4, open: true, gap: 0 });
+      if (type && stretch && r.w < 30 && outside(p.x, p.z) <= 0) { const open = put(type, p.x, p.z, p.rot, { lo: WALK + .15, hi: WALK + 4, open: true, gap: -.25 });
         if (open && where === 'estate' && k % 4 === 0) { const q = beside(r, s, side, WALK + 2.6); put(any(['cone', 'cone', 'spiral']), q.x, q.z, q.rot, { lo: WALK + .5, open: true }); } }
       if (r.w >= 18 && r.w < 30 && s > bus) { const q = beside(r, s, side, WALK + .95), l = net.lotsNear(q.x, q.z, 9); let front = false; for (const o of l) if (o.kind === 'shop' || o.slug) front = true;
         if (!front && put('shelter', q.x, q.z, q.rot, { lo: WALK - .4, hi: WALK + 2.4, open: true })) bus = s + 330 + rnd() * 160; }
@@ -119,7 +119,7 @@ export const buildScenery = ctx => {
     const m = beside(r, s, side, WALK + 16), crops = CROPS[district(m.x, m.z)]; if (!crops || outside(m.x, m.z) > 0 || fields.length > 46 || fields.some(f => Math.hypot(f.x - m.x, f.z - m.z) < 135)) continue;
     let ok = true; for (let u = -17; u <= 17 && ok; u += 8.5) for (let v = -11; v <= 11 && ok; v += 5.5) { const x = m.x + u * Math.cos(m.rot) + v * Math.sin(m.rot), z = m.z - u * Math.sin(m.rot) + v * Math.cos(m.rot); if (dist(x, z) < WALK + 2 || inLot(x, z, 2) || wet(x, z) > 0 || runway(x, z, 2)) ok = false; }
     if (!ok) continue; const type = crops[fields.length % crops.length], beds = type === 'beds', hay = type === 'hay', du = beds ? 4 : hay ? 9 : 2.8, dv = beds ? 3.2 : hay ? 8 : 2.8; fields.push({ x: m.x, z: m.z, type });
-    for (let u = -16.8; u <= 16.9; u += du) for (let v = -11.2; v <= 11.3; v += dv) { const j = hay ? rnd() * 4 : 0, x = m.x + (u + j) * Math.cos(m.rot) + v * Math.sin(m.rot), z = m.z - (u + j) * Math.sin(m.rot) + v * Math.cos(m.rot); put(type, x, z, m.rot + (hay ? rnd() * 3 : 0), { lo: WALK + 2, open: true, gap: .2 }); } }
+    for (let u = -16.8; u <= 16.9; u += du) for (let v = -11.2; v <= 11.3; v += dv) { const j = hay ? rnd() * 4 : 0, x = m.x + (u + j) * Math.cos(m.rot) + v * Math.sin(m.rot), z = m.z - (u + j) * Math.sin(m.rot) + v * Math.cos(m.rot); put(type, x, z, m.rot + (hay ? rnd() * 3 : 0), { lo: WALK + 2, open: true, gap: 0 }); } }
 
   // ---- 4. street names on the corners of the bigger crossings: one mesh for the whole town. The names are the ones the stop signs carry. ----
   let blades = null; { const roads = dbg.roads || [], names = [...new Set(roads.map(r => r.name))].slice(0, 64), cv = document.createElement('canvas'); cv.width = 1024; cv.height = 2048; const g = cv.getContext('2d');
