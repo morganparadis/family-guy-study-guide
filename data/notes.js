@@ -8925,7 +8925,7 @@ const NOTES_RAW = String.raw`
 21|14|L|Small facts|Gray mitts mean fresh pizza|Meg has learned to read the lunch lady's signals: when the gray oven mitts go on, more French bread pizza is coming.
 21|14|L|Small facts|Meg's pepperoni strategy|Meg races to be first in the lunch line because one slice of the French bread pizza has two pepperonis on it.
 21|14|L|Quahog history|Why Shepherd coaches girls' basketball|Principal Shepherd takes over as head coach of the girls' basketball team because he wants to look good at his divorce hearings.
-21|14|L|Quahog history|Shepherd is on his second divorce|Meg points out that Principal Shepherd is already divorced. He explains that this is another one, and concedes his first wife was right about how he treats women.
+21|14|L|Quahog history|Shepherd is on another divorce|Meg points out that Principal Shepherd is already divorced. He explains that this is another one, and concedes his first wife was right about how he treats women.
 21|14|L|Hidden details|Brian's generation matches Seth MacFarlane's|Brian calls himself Gen X, which covers births from 1965 to 1980. That makes no sense for a dog his age but does fit his voice actor Seth MacFarlane, born in 1973.
 21|14|L|Small facts|The video that hooks Stewie|Of all his YouTube suggestions, Stewie clicks the one promising the truth about naps, because he already hates taking them.
 21|14|L|Small facts|What Lois does during nap time|Stewie learns that his naps are when Lois drinks wine with her phone in hand, admiring old pictures of herself, sharing sponsored posts, and skipping past fundraisers.
@@ -11226,7 +11226,7 @@ const NOTES_RAW = String.raw`
 21|19|R|Brands & games|Tommy Hilfiger|The Russians who get hold of Brian's credit card details go on a spree buying T-shirts from this clothing label.
 21|19|R|History & news|Russian invasion of Ukraine|Brian reveals that he had heard nothing about the war until his trip in this episode.
 21|19|R|Places|Fire Island|Stewie mentions holding a business meeting there about selling swimsuits to large men.
-21|19|L|Behind the scenes|No cutaways at all|This episode contains no cutaway gags, a departure from one of the show's signature habits.
+21|19|L|Behind the scenes|Hardly any cutaways|The story leaves out most of the usual cutaway gags. An animal charity ad with the wrong song is a rare exception.
 21|19|L|Behind the scenes|Mila Kunis speaks Russian|Meg turns out to be fluent in Russian, and her voice actress, Mila Kunis, is a native speaker of the language.
 21|19|L|Contradictions and retcons|High school or middle school|The advance description called Stephanie a high school bully of Lois, but the episode itself places the trouble in junior high.
 21|19|L|Callbacks across seasons|Stewie drops an odd pronunciation|Stewie says "whip-smart" in the ordinary way, abandoning the breathy "hw" sound he usually insists on.

@@ -753,7 +753,7 @@ const GAGS_RAW = String.raw`
 12x21|Stewie remembers the challenge of riding a bike in The Muppet Movie
 17x16|A song once performed by Kermit's nephew Robin gets used
 20x11|The word "Kermit" is enough to get Peter on a bicycle
-21x14|Kermit is one of Peter's new personalities
+21x14|Kermit is one of Stewie's new personalities
 21x16|Peter names his rescued parrot Gonzo
 # The Flintstones|spoof|Bedrock's first family drops by with marriage trouble, legal trouble, and vitamins.
 2x11|New York turns into Bedrock around Peter and Meg
