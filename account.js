@@ -2,7 +2,7 @@
 // Nothing here runs, and no button shows, until one of the two is switched on in Supabase (see leaderboard/README.md).
 // The database keeps one saved game per person, which only that person can open. Names on leaderboards are still the nickname they type.
 const makeAccount = ({ db, box, temp, net, crypt, now = () => Date.now(), wait = setTimeout, lock = (n, f) => f() }) => {
-  const GAME = 'fg-study-v1', FAKE = 'fg-real-or-fake', EGGS = 'fg-secrets', PLAYER = 'fg-player', SESSION = 'fg-session', SYNC = 'fg-sync', PKCE = 'fg-pkce';
+  const GAME = 'fg-study-v1', FAKE = 'fg-real-or-fake', EGGS = 'fg-secrets', PLAYER = 'fg-player', SESSION = 'fg-session', SYNC = 'fg-sync', PKCE = 'fg-pkce', POINTS = 'fg-points';
   const PARTS = ['box', 'best', 'seen', 'caught', 'asked', 'askedN', 'board', 'nick', 'play'];      // the rest of the store is settings for this device
   const read = (k, s = box) => { try { return JSON.parse(s.getItem(k)); } catch { return null; } }, write = (k, v, s = box) => { try { s.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
   const flat = v => v && typeof v === 'object' ? Array.isArray(v) ? '[' + v.map(flat).join() + ']' : '{' + Object.keys(v).filter(k => v[k] !== undefined).sort().map(k => JSON.stringify(k) + ':' + flat(v[k])).join() + '}' : JSON.stringify(v) ?? 'null', eq = (a, b) => flat(a) === flat(b);
@@ -55,7 +55,7 @@ const makeAccount = ({ db, box, temp, net, crypt, now = () => Date.now(), wait =
   };
   const sync = () => { clearTimeout(timer); timer = 0; if (busy) { again = true; return busy; } if (!read(SESSION)) return Promise.resolve(false); api.state = 'saving'; api.changed?.(); return busy = run().then(ok => { api.state = ok ? 'saved' : 'late'; return ok; }, () => { api.state = 'late'; return false; }).then(ok => { busy = null; api.changed?.(); if (again) { again = false; touch(); } return ok; }); };
   const touch = () => { if (!timer && read(SESSION)) timer = wait(() => { timer = 0; sync(); }, 5000); };
-  const wipe = () => { for (const k of [GAME, FAKE, EGGS, PLAYER, SESSION, SYNC, 'fg-name']) box.removeItem(k); };
+  const wipe = () => { for (const k of [GAME, FAKE, EGGS, PLAYER, SESSION, SYNC, POINTS, 'fg-name']) box.removeItem(k); };
 
   const b64 = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   const api = {
@@ -71,7 +71,7 @@ const makeAccount = ({ db, box, temp, net, crypt, now = () => Date.now(), wait =
     async finish(code) { const p = read(PKCE, temp); temp.removeItem(PKCE); if (!p) return false; try { const r = await ask('/auth/v1/token?grant_type=pkce', { auth_code: code, code_verifier: p.v }); if (!r.ok || !r.j?.access_token) return false; if (!keep(r.j)) return false; opened = false; await sync(); return true; } catch { return false; } },
     pending: () => read(PKCE, temp)?.hash,
     async signOut(force) { if (busy) await busy; if (!force && !await sync()) return false; const s = read(SESSION); if (s) try { await ask('/auth/v1/logout?scope=local', {}, s.a); } catch { /* signed out here either way */ } wipe(); return true; },
-    async erase() { try { const { j } = await rpc('erase_account', {}); if (j !== true) return false; } catch { return false; } wipe(); return true; }
+    async erase() { try { const id = box.getItem(PLAYER), left = id && box.getItem(POINTS) ? await ask('/rest/v1/rpc/leave_points', { p_player: id }) : { ok: true }; if (!left.ok && left.status !== 404) return false; const { j } = await rpc('erase_account', {}); if (j !== true) return false; } catch { return false; } wipe(); return true; }
   };
   return api;
 };

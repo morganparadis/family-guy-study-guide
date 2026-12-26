@@ -19,6 +19,15 @@ The URL and the publishable key are meant to be public. **Never put a secret key
 
 Each player has one line per board per week, their best. Weeks start on Monday, UTC. "Remove my scores" on the leaderboard page deletes everything from that browser. Character owners hold their spot until somebody gets 7 or more right in a new week, so run `setup.sql` again after this rule changes.
 
+## The points board
+
+Run all of [points.sql](points.sql) in the **SQL Editor** once, after `setup.sql`. Until then the front page shows the trivia scores and there is no Points tab. It adds one private table and three functions, and changes nothing about scores or accounts.
+
+- Only people who press "Join" are on it. It holds their nickname, points earned this week and in all, and the random id their scores use.
+- Points are counted in the visitor's browser, so somebody could fake them. A total can climb by 40 a minute, with up to 2,000 saved up, and somebody new starts with at most 100,000 in all and 3,000 for the week.
+- **Take somebody off:** `delete from private.points where name = 'The name';` They can join again, so block the name too if you need to.
+- **Remove the board:** `drop function public.save_points, public.top_points, public.leave_points; drop table private.points;`
+
 ## Online tables at the Clam
 
 Run all of [clam.sql](clam.sql) in the **SQL Editor** once, after `setup.sql`. Until then the "Online tables" button stays hidden. It adds three private tables and five functions, and changes nothing about scores or accounts. The code is `clam.js`.
