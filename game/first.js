@@ -7,6 +7,8 @@ const STEP_PAY = 10, END_PAY = 100;
 const CSS = `
 .first-card{pointer-events:none;width:min(100%,30rem);background:#fff;color:#111;border:calc(var(--u)*.3) solid #111;border-radius:calc(var(--u)*.9);box-shadow:0 calc(var(--u)*.3) 0 #111;padding:calc(var(--u)*.6) calc(var(--u)*.9) calc(var(--u)*.7);display:grid;gap:calc(var(--u)*.45);text-align:left;font:600 max(14px,calc(var(--u)*1.15))/1.35 "Libre Franklin",system-ui,sans-serif}
 .first-card[hidden]{display:none}
+.hud .prac{position:absolute;left:max(env(safe-area-inset-left),calc(var(--u)*.8));bottom:max(env(safe-area-inset-bottom),calc(var(--u)*1.2));background:#ffd60a;color:#111;border:2.5px solid #111;border-radius:99px;padding:.25em .8em;font:400 max(15px,calc(var(--u)*1.3))/1.1 "Lilita One","Arial Black",sans-serif;letter-spacing:.04em;text-transform:uppercase;pointer-events:none}.hud .prac[hidden]{display:none}
+.hud.touch .prac{bottom:calc(max(env(safe-area-inset-bottom),12px) + 96px)}
 .first-card .fr{display:flex;align-items:center;gap:.6em}.first-card .fr>:first-child{flex:1;min-width:0}
 .first-card h3{margin:0;font:400 max(17px,calc(var(--u)*1.65))/1.1 "Lilita One","Arial Black",sans-serif}
 .first-card small{display:block;font-size:max(var(--min,13px),calc(var(--u)*.9));color:#55504a}
@@ -15,10 +17,10 @@ const CSS = `
 .first-card .bar{height:max(9px,calc(var(--u)*.7));flex:1;border:2px solid #111;border-radius:99px;background:#e6e6e6;overflow:hidden}.first-card .bar i{display:block;height:100%;background:#58c93f;transform-origin:0 50%;transform:scaleX(0)}
 .hud .first-card button{pointer-events:auto;flex:none;min-height:36px;padding:0 .9em;background:#fff;font:700 max(var(--min,13px),calc(var(--u)*1))/1 "Libre Franklin",system-ui,sans-serif;border-width:2px;box-shadow:none}
 .hud .first-card button:hover{background:#ffd60a}.hud.touch .first-card button{min-height:44px}.hud.touch .first-card .fr[hidden]{display:none}
-/* phones: the title, the way there, and Skip share one row, and the words step aside once the car is rolling */
-@media (orientation:portrait) and (max-width:700px),(orientation:landscape) and (max-height:520px){.hud.touch .first-card{grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:0 8px;padding:2px 6px 5px 9px;border-width:2.5px;line-height:1.25;flex:none}.hud.touch .slot-question:has(.first-card:not([hidden])){max-height:none}
-.hud.touch .first-card .fr:not([hidden]){display:contents}.hud.touch .first-card .fr>div,.hud.touch .first-card .far{grid-row:1}.hud.touch .first-card button{grid-area:1/3;margin-block:2px}.hud.touch .first-card button span{display:none}
-.hud.touch .first-card p{grid-area:2/1/auto/-1}.hud.touch .first-card .bar{grid-area:3/1/auto/-1;height:7px;border-width:1.5px;margin-top:4px}.hud.touch .first-card.rolling p{display:none}}
+/* phones: one thin strip. What to do, how far, and Skip. The tag above the steering pad says which lesson it is. */
+@media (orientation:portrait) and (max-width:700px),(orientation:landscape) and (max-height:520px){.hud.touch .first-card{grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:0 6px;width:auto;padding:0 0 0 9px;border-width:2.5px;box-shadow:0 2px 0 #111;line-height:1.15;font-size:15px;flex:none}.hud.touch .slot-question:has(.first-card:not([hidden])){max-height:none}
+.hud.touch .first-card .fr:not([hidden]){display:contents}.hud.touch .first-card :is(.fr>div,.bar){display:none}.hud.touch .first-card p{grid-area:1/1;padding:4px 0}.hud.touch .first-card .far{grid-area:1/2;font-size:15px}.hud.touch .first-card button{grid-area:1/3;min-height:44px;padding:0 10px;border:0;background:none;text-decoration:underline;color:#111}.hud.touch .first-card button span{display:none}
+.hud.touch .prac{font-size:15px}}
 `;
 const ARROWS = ['\u2191', '\u2197', '\u2192', '\u2198', '\u2193', '\u2199', '\u2190', '\u2196'];
 
@@ -37,6 +39,7 @@ export const buildFirst = ctx => {
   const card = doc.createElement('div'); card.className = 'first-card'; card.hidden = true;
   card.innerHTML = '<div class="fr"><div><small></small><h3></h3></div><span class="far" aria-hidden="true"></span></div><p role="status"></p><div class="fr"><span class="bar" aria-hidden="true"><i></i></span><button type="button" aria-label="Skip the lessons">Skip<span> the lessons</span></button></div>';
   hud.slot('question').prepend(card);
+  const prac = doc.createElement('div'); prac.className = 'prac'; prac.textContent = 'Practice'; prac.hidden = true; hud.el.append(prac); // up for the whole of the lessons, their questions, and the practice lap
   const $ = q => card.querySelector(q), kick = $('small'), head = $('h3'), far = $('.far'), text = $('p'), bar = $('.bar i');
   card.querySelector('button').addEventListener('click', e => { e.currentTarget.blur(); quit(); });
   const touch = () => hud.el.classList.contains('touch'), pad = () => { try { return [...(navigator.getGamepads?.() || [])].some(p => p?.connected); } catch { return false; } };
@@ -54,19 +57,19 @@ export const buildFirst = ctx => {
   const coinNear = () => { let best = null, low = 1e9; const s = Math.sin(car.heading), c = Math.cos(car.heading); for (const q of ctx.collect.coins) { if (!q.on) continue; const dx = q.x - car.x, dz = q.z - car.z, d = Math.hypot(dx, dz), cost = d + (dx * s + dz * c < 0 ? 45 : 0) + (q.line.n < 5 ? 30 : 0); if (cost < low) { low = cost; best = q; } } return best; };
   const tapeNear = () => { let best = null, low = 1e9; for (const t of ctx.collect.tapes) if (!t.found) { const d = dist(t); if (d < low) { low = d; best = t; } } return best; }; // also where the map leads during the boost and the drift, so there is always somewhere to go
   const STEPS = [
-    { title: 'Take the wheel', text: () => `Hold ${keys('W', 'RT', 'GAS')} to go and ${touch() ? 'slide the ' + k('steering pad') : pad() ? 'use the ' + k('left stick') : k('A') + ' ' + k('D')} to steer. Turn right out of the driveway and drive to the green ring.`,
+    { title: 'Take the wheel', short: 'Hold <b>GAS</b> and steer to the green ring.', text: () => `Hold ${keys('W', 'RT', 'GAS')} to go and ${touch() ? 'slide the ' + k('steering pad') : pad() ? 'use the ' + k('left stick') : k('A') + ' ' + k('D')} to steer. Turn right out of the driveway and drive to the green ring.`,
       enter: r => { r.to = firstStop(); }, tick: r => { r.part = 1 - Math.min(1, dist(r.to) / 62); return dist(r.to) < 6.5; } },
-    { title: 'Grab some coins', text: () => 'Coins buy cars, paint, and horns. Follow the arrow and pick up five. A whole line pays double.',
+    { title: 'Grab some coins', short: 'Pick up five coins.', text: () => 'Coins buy cars, paint, and horns. Follow the arrow and pick up five. A whole line pays double.',
       enter: r => { r.n = 0; r.scan = 0; }, tick: (r, dt) => { if ((r.scan -= dt) <= 0) { r.scan = .4; r.to = coinNear(); r.bare = true; } r.part = r.n / 5; return r.n >= 5; } },
-    { title: 'Answer with the car', text: () => 'The question is at the top of the screen. Read it, pick a lane, and drive through the arch with your answer.',
+    { title: 'Answer with the car', short: 'Drive through the arch with the right answer.', text: () => 'The question is at the top of the screen. Read it, pick a lane, and drive through the arch with your answer.',
       enter: r => { r.asked = false; r.t = 0; }, tick: r => { if (!r.asked && !T().busy) { r.asked = true; const q = T().question({ level: 2, short: true }); if (!q) return true; T().gates({ question: q, title: 'Your first question' }).then(a => { if (a?.canceled) r.over = true; else { r.over = true; r.right = !!a?.right; } }).catch(() => { r.over = true; }); } return !!r.over && !T().busy; }, praise: r => r.right ? 'Right answers pay the most!' : 'Wrong answers cost nothing here' },
-    { title: 'Hit the boost', text: () => `Right answers fill the yellow ring around your speed. Yours is full, so hold ${keys('E', 'X', 'BOOST')} on a straight road.`,
+    { title: 'Hit the boost', short: 'Hold <b>BOOST</b> on a straight road.', text: () => `Right answers fill the yellow ring around your speed. Yours is full, so hold ${keys('E', 'X', 'BOOST')} on a straight road.`,
       enter: r => { r.n = 0; r.way = tapeNear(); ctx.feel?.addBoost(1); }, tick: (r, dt) => { if (!ctx.feel) return true; if (ctx.feel.boosting) r.n += dt; else if (ctx.feel.boost < .15) ctx.feel.addBoost(.5); r.part = r.n / 1.2; return r.n >= 1.2; } },
-    { title: 'Swing around a corner', text: () => touch() ? `Get some speed, then hold ${k('DRIFT')} while you turn. Try it at the next corner.` : `Get some speed, then hold ${keys('Shift', 'B', 'DRIFT')} while you turn to drift, or ${keys('Space', 'A', 'DRIFT')} to turn tighter. Try it at the next corner.`,
+    { title: 'Swing around a corner', short: 'Get some speed, then hold <b>DRIFT</b> in a corner.', text: () => touch() ? `Get some speed, then hold ${k('DRIFT')} while you turn. Try it at the next corner.` : `Get some speed, then hold ${keys('Shift', 'B', 'DRIFT')} while you turn to drift, or ${keys('Space', 'A', 'DRIFT')} to turn tighter. Try it at the next corner.`,
       enter: r => { r.n = 0; r.way = tapeNear(); }, tick: (r, dt) => { if (car.drifting && car.speed > 5 && Math.abs(car.steer) > .1) r.n += dt; r.part = r.n / .9; return r.n >= .9; } },
-    { title: 'Find a hidden tape', text: () => '30 tapes are hidden off the streets. Drive to the one in the green light, then answer its question to unlock a real clip.',
+    { title: 'Find a hidden tape', short: 'Drive to the tape in the green light.', text: () => '30 tapes are hidden off the streets. Drive to the one in the green light, then answer its question to unlock a real clip.',
       enter: r => { r.to = r.tape = tapeNear(); r.tall = true; }, tick: r => !r.tape || (r.tape.found && !T().busy && (r.wait = (r.wait || 0) + 1) > 30) },
-    { title: 'Once around the block', text: () => 'Last one: a race. Drive to the green ring to line up. Go through every gate, and take the right arch for a boost.',
+    { title: 'Once around the block', short: 'Drive to the green ring for a practice lap.', text: () => 'Last one: a race. Drive to the green ring to line up. Go through every gate, and take the right arch for a boost.',
       enter: r => { r.spot = ctx.races?.spots?.find(s => s.id === 'spooner'); r.to = r.spot; }, tick: r => { if (!r.spot) return true; if (dist(r.spot) < 9) race(); return false; } },
   ];
   const PRAISE = ['Nice driving!', 'Ka-ching!', '', 'That is fast!', 'Smooth!', 'One tape down!', ''];
@@ -77,22 +80,23 @@ export const buildFirst = ctx => {
     signs = []; signT = 0; pins = [...play.pins].filter(([id]) => id.startsWith('mission:')); for (const [id] of pins) play.pins.delete(id); };
   const give = () => { if (play.busy === 'first') play.busy = null; if (copsWere != null && ctx.cops) ctx.cops.enabled = copsWere; copsWere = null; traffic.setDensity?.(dens); for (const o of signs) o.visible = true; signs = []; for (const [id, p] of pins) if (!play.pins.has(id)) play.pins.set(id, p); pins = [];
     if (play.route === line) play.route = null; line = null; play.pins.delete('first'); unmark(); card.hidden = true; };
-  const enter = n => { i = n; rec.step = n; play.keep(); const s = STEPS[n]; r = { t: 0, part: 0 }; s.enter(r); routeT = 0; idle = 0; shownFar = ''; shownPart = -1; far.textContent = ''; bar.style.transform = 'scaleX(0)'; kick.textContent = `First drive, ${n + 1} of ${STEPS.length}`; head.textContent = s.title; text.innerHTML = s.text(); };
+  const enter = n => { i = n; rec.step = n; play.keep(); const s = STEPS[n]; r = { t: 0, part: 0 }; s.enter(r); routeT = 0; idle = 0; shownFar = ''; shownPart = -1; far.textContent = ''; bar.style.transform = 'scaleX(0)'; kick.textContent = `Practice, ${n + 1} of ${STEPS.length}`; head.textContent = s.title; text.innerHTML = touch() ? s.short : s.text(); prac.textContent = `Practice ${n + 1} of ${STEPS.length}`; };
   const race = () => { racing = true; give(); if (!ctx.races.start('spooner', false, true)) { racing = false; end(1); } };
   const next = () => { const s = STEPS[i], word = s.praise?.(r) || PRAISE[i]; const paid = rec.done !== 1; if (paid) play.earn(STEP_PAY, 'first'); say(paid ? `${word ? word + ' ' : ''}+${STEP_PAY} coins` : word || 'Done!', 2200); // a second time around is only for practice
     tone(660); tone(880, .1); i + 1 < STEPS.length ? enter(i + 1) : end(1); };
-  const end = how => { const again = rec.done === 1; on = racing = false; give(); r = null; rec.done = how; rec.step = 0; save.options.turnTip = save.options.coinTip = true; play.keep(); if (how === 1) { if (!again) play.earn(END_PAY, 'first'); say(again ? 'First drive done!' : `First drive done! +${END_PAY} coins`, 3600); for (const [f, a] of [[523, 0], [659, .12], [784, .24], [1046, .36]]) tone(f, a, .5); } play.emit('first', { done: how }); };
+  const end = how => { const again = rec.done === 1; on = racing = false; give(); r = null; rec.done = how; rec.step = 0; save.options.turnTip = save.options.coinTip = true; play.keep(); if (how === 1) { if (!again) play.earn(END_PAY, 'first'); say(again ? 'Practice is over!' : `Practice is over! +${END_PAY} coins`, 3600); for (const [f, a] of [[523, 0], [659, .12], [784, .24], [1046, .36]]) tone(f, a, .5); } play.emit('first', { done: how }); };
   const start = () => { if (on || play.busy) { say('Finish what you are doing first'); return false; } try { T()?.cancel?.(); } catch { /* nothing up */ } if (rec.done) rec.step = 0; on = true; take(); if (rec.step === 0) ctx.car.reset?.(true), ctx.car.placeAt(ctx.world.start.x, ctx.world.start.z, ctx.world.start.heading); enter(Math.min(rec.step, STEPS.length - 1)); return true; };
-  const quit = () => { if (!on) return false; if (racing) { racing = false; ctx.races.quit(); end(1); return true; } const asking = r?.asked && !r.over, was = rec.done; end(2); rec.done = was || 2; if (asking) try { T().cancel(); } catch { /* nothing up */ } say('Lessons skipped. Have a drive around', 2600); return true; };
+  const quit = () => { if (!on) return false; if (racing) { racing = false; ctx.races.quit(); end(1); return true; } const asking = r?.asked && !r.over, was = rec.done; end(2); rec.done = was || 2; if (asking) try { T().cancel(); } catch { /* nothing up */ } say('Practice skipped. The town is yours', 2600); return true; };
   // said no before starting: show the keys once instead
-  let keysT = 0; const skip = () => { rec.done = 2; play.keep(); keysT = 14; kick.textContent = 'How to drive'; head.textContent = 'Have a look around'; far.textContent = ''; text.innerHTML = touch() ? 'Gas, brake, and steering are on the screen. Stopped? The brake turns into <b>REVERSE</b>. Hold <b>DRIFT</b> in tight corners and <b>BOOST</b> on straight roads.' : pad() ? '<b>RT</b> gas, <b>LT</b> brake, <b>left stick</b> steer, <b>B</b> drift, <b>X</b> boost, <b>Select</b> back on the road.' : '<b>W A S D</b> or arrows drive, <b>Shift</b> drift, <b>Space</b> tight turn, <b>E</b> boost, <b>R</b> back on the road, <b>M</b> map, <b>P</b> menu.'; card.querySelector('.fr:last-child').hidden = true; play.emit('first', { done: 2 }); };
+  let keysT = 0; const skip = () => { rec.done = 2; play.keep(); keysT = 14; kick.textContent = 'How to drive'; head.textContent = 'Have a look around'; far.textContent = ''; text.innerHTML = touch() ? 'Stopped? The brake turns into <b>REVERSE</b>.' : pad() ? '<b>RT</b> gas, <b>LT</b> brake, <b>left stick</b> steer, <b>B</b> drift, <b>X</b> boost, <b>Select</b> back on the road.' : '<b>W A S D</b> or arrows drive, <b>Shift</b> drift, <b>Space</b> tight turn, <b>E</b> boost, <b>R</b> back on the road, <b>M</b> map, <b>P</b> menu.'; card.querySelector('.fr:last-child').hidden = true; play.emit('first', { done: 2 }); };
 
   play.on('coins', d => { if (on && r && i === 1 && d?.why === 'coin') r.n++; });
   const show = v => { if (card.hidden === v) card.hidden = !v; };
   const update = dt => {
+    if (prac.hidden === on) prac.hidden = !on;
     if (keysT > 0) { const busy = !!(T()?.busy || play.busy || ctx.menu?.screen); show(!busy); if ((!busy && (keysT -= dt) <= 0) || play.busy) { keysT = 0; show(false); card.querySelector('.fr:last-child').hidden = false; } }
     if (!on) return;
-    if (racing) { if (!ctx.races.active && !fx.hud.open) end(1); return; }
+    if (racing) { if (prac.textContent !== 'Practice lap') prac.textContent = 'Practice lap'; if (!ctx.races.active && !fx.hud.open) end(1); return; }
     if (play.busy !== 'first') { quit(); return; }                                                                       // something else took the wheel
     if ((signT -= dt) <= 0) { signT = .3; for (const o of ctx.missions?.spots || []) if (o.beacon?.obj.visible) { o.beacon.obj.visible = false; signs.push(o.beacon.obj); } } // more of them are lit while the car moves
     const s = STEPS[i]; r.t += dt; if (s.tick(r, dt)) { next(); return; } if (!on || racing) return;

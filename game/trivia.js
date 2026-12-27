@@ -20,7 +20,7 @@ import { makeUi, readTime } from './trivia-card.js';
 import { makeGates } from './trivia-gates.js';
 
 const EVERY = { often: 20, normal: 45, rare: 90, off: 0 };
-const YES = ['Right!', 'Nailed it!', 'Correct!', 'Yes!', 'You know your stuff!'], NO = ['Not quite.', 'So close.', 'Good guess.', 'Not this time.'];
+const YES = ['Right!', 'Nailed it!', 'Correct!', 'Yes!', 'You know your stuff!'], NO = ['Not quite.', 'So close.', 'Nope.', 'Not this time.'];
 const one = a => a[Math.floor(Math.random() * a.length)];
 
 export const buildTrivia = ctx => {
@@ -92,8 +92,12 @@ export const buildTrivia = ctx => {
   const done = (j, result) => { if (job === j) job = null; play.pins.delete('gates'); play.gateRoute = null; j.resolve(result); if (queued && !job) { const n = queued; queued = null; n(); } };
   const startRead = (j, result, why) => { // the answer and the reason stay up until read; no timer runs meanwhile
     j.phase = 'read'; j.result = result; j.readAll = j.read = readTime(j.shown || j.q, j.shownPick ?? result.picked) * (result.skipped ? .75 : 1); result.note = j.o.note ? j.o.note(result) : noteOf(result);
+    if (ui.banner.phone) j.readAll = j.read = result.right ? 1.8 : 3; // on a phone the road matters more: one short line, and a tap for the reason
     ui.banner.result(j.shown || j.q, { right: result.right, picked: j.shownPick ?? result.picked, note: result.note }, headOf(result, why)); if (!result.skipped) chime(result.right);
   };
+  // phones: the whole question while there is something to read, then only the answers. A tap brings the question back for a while
+  const shrink = (j, dt, m) => { if (!ui.banner.phone) return ui.banner.small(false); j.look = (j.look ?? Math.max(4, Math.min(9, 2 + (j.q.q + ' ' + j.q.options.join(' ')).split(/\s+/).length / 4))) - dt; ui.banner.small(j.look <= 0 || (m < 32 && !j.again)); };
+  ui.banner.onTap = () => { const j = job; if (!j) return; if (j.phase === 'read') { if (j.opened) return endRead(j); j.opened = true; j.readAll = j.read = readTime(j.shown || j.q, j.shownPick ?? j.result.picked); ui.banner.open(); } else { j.look = 5; j.again = true; ui.banner.small(false); } };
   const endRead = j => { ui.banner.hide(); arches.lower(); done(j, j.result); };
   const finish = (j, picked, why) => { const r = settle(j.q, picked, j.t, j.o); arches.mark(j.q.answer, picked); play.pins.delete('gates'); play.gateRoute = null; startRead(j, r, why); };
   const dist = at => { const s = car()?.state; return s && at ? Math.hypot(at.x - s.x, at.z - s.z) : 0; };
@@ -144,7 +148,7 @@ export const buildTrivia = ctx => {
     const hit = arches.update(dt, s), j = job;
     if (j && j.phase === 'read') { if (j.mode !== 'card') { j.read -= dt; ui.banner.time(j.read / j.readAll); if (j.read <= 0) endRead(j); } }
     else if (j && j.mode === 'gates') {
-      j.t += dt; const info = arches.info; ui.banner.far(info.dist, info.bearing);
+      j.t += dt; const info = arches.info; ui.banner.far(info.dist, info.bearing); shrink(j, dt, info.dist);
       if (j.left) { j.left -= dt; ui.banner.time(j.left / j.total); }
       if ((j.wayT -= dt) <= 0) wayTo(j, arches.spot);
       if (info.dist > j.last + .005 && info.dist > 50) j.away += dt; else j.away = Math.max(0, j.away - dt * 2); j.last = info.dist;

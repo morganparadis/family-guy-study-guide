@@ -46,6 +46,15 @@ const CSS = `
 .hud.touch .tq-opts li{border-width:2px;border-radius:7px;padding:0 4px 0 1px;gap:4px;font-size:14px;line-height:1;letter-spacing:-.02em}.hud.touch .tq-opts b{width:18px;height:18px;border-width:1.5px;font-size:14px}
 .hud.touch .tq-bar{height:4px;margin-top:4px}
 .hud.touch .tq-banner.done :is(.tq-top,.tq-q,.tq-opts){display:none}.hud.touch .tq-banner.done .tq-bar{margin-top:0}.hud.touch .tq-banner .tq-res{margin-top:4px;font-size:14px;line-height:1.15}.hud.touch .tq-banner .tq-res strong{font-size:15px;border-width:1.5px}.hud.touch .tq-banner .tq-res small{margin-top:0}}
+/* phones: once there was time to read it, only the answers stay up, as thin tags with no box behind them. The result is one short line. A tap brings the rest back. */
+.tq-tap{display:none}
+@media (orientation:portrait) and (max-width:700px),(orientation:landscape) and (max-height:520px){
+.hud.touch .tq-banner.small{background:none;border-color:transparent;box-shadow:none;padding:0;overflow:visible}.hud.touch .tq-banner.small :is(.tq-top,.tq-q,.tq-bar){display:none}
+.hud.touch .tq-banner.small .tq-opts{margin:0}.hud.touch .tq-banner.small .tq-opts li{min-height:22px;box-shadow:0 1px 0 #111}
+.hud.touch .tq-banner.done:not(.open){width:max-content;max-width:100%;padding:3px 9px 4px 5px;overflow:visible}.hud.touch .tq-banner.done:not(.open) :is(.tq-bar,.tq-lead,.tq-more,.tq-why){display:none}
+.hud.touch .tq-banner.done:not(.open) .tq-res{margin:0}.hud.touch .tq-banner.done:not(.open) .tq-res small{display:inline;font-size:14px}
+.hud .tq-banner:is(.small,.done) .tq-tap{display:block;position:absolute;inset:-7px 0;width:100%;min-height:44px;margin:0;padding:0;border:0;background:none!important;box-shadow:none;pointer-events:auto}}
+@media (orientation:landscape) and (max-height:520px) and (min-width:761px){.hud.touch .tq-banner.small .tq-opts:not(:has(.mid,.wide)){grid-template-columns:repeat(var(--n,4),minmax(0,1fr))}}
 @keyframes tq-in{from{transform:translateY(-30%) scale(.9);opacity:0}}
 @keyframes tq-pop{0%{transform:scale(.6)}60%{transform:scale(1.12)}}
 @keyframes tq-nudge{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
@@ -136,18 +145,17 @@ export const makeUi = (ctx, { calm = () => false } = {}) => {
   let slot = null; try { slot = hud?.slot?.('question') || null; } catch (e) { slot = null; }
   if (!slot) { slot = doc.createElement('div'); slot.style.cssText = 'position:absolute;top:calc(var(--u,12px)*5);left:50%;transform:translateX(-50%);width:min(92%,46rem);pointer-events:none;z-index:4'; (hud?.el || host).append(slot); }
   const ban = doc.createElement('div'); ban.className = 'tq-banner'; ban.hidden = true;
-  ban.innerHTML = `<div class="tq-top" aria-hidden="true"><span class="tq-title"></span><span class="tq-streak" hidden></span><span class="tq-far" hidden><i></i><span></span></span></div><p class="tq-q" aria-hidden="true"></p><ol class="tq-opts" aria-hidden="true"></ol><div class="tq-bar" hidden aria-hidden="true"><i></i></div><p class="tq-res" hidden aria-hidden="true"></p>`;
+  ban.innerHTML = `<div class="tq-top" aria-hidden="true"><span class="tq-title"></span><span class="tq-streak" hidden></span><span class="tq-far" hidden><i></i><span></span></span></div><p class="tq-q" aria-hidden="true"></p><ol class="tq-opts" aria-hidden="true"></ol><div class="tq-bar" hidden aria-hidden="true"><i></i></div><p class="tq-res" hidden aria-hidden="true"></p><button type="button" class="tq-tap" tabindex="-1" aria-hidden="true"></button>`;
   const say = doc.createElement('div'); say.className = 'tq-sr'; say.setAttribute('role', 'status'); say.setAttribute('aria-live', 'polite');
   slot.append(ban); (hud?.el || host).append(say);
   const $ = (el, q) => el.querySelector(q), bTitle = $(ban, '.tq-title'), bStreak = $(ban, '.tq-streak'), bFar = $(ban, '.tq-far'), bArrow = $(bFar, 'i'), bDist = $(bFar, 'span'), bQ = $(ban, '.tq-q'), bOpts = $(ban, '.tq-opts'), bBar = $(ban, '.tq-bar'), bFill = $(bBar, 'i'), bRes = $(ban, '.tq-res');
   const speak = t => { say.textContent = ''; setTimeout(() => { say.textContent = t; }, 60); };
   const optHtml = q => q.options.map((o, i) => `<li${/\S{12,}/.test(o) && q.options.length > 2 ? ' class="wide"' : /\S{7,}|.{12,}/.test(o) ? ' class="mid"' : ''} style="--c:${COLORS[i][1]};--t:${COLORS[i][2]}"><b>${COLORS[i][0]}</b><span>${esc(o)}</span></li>`).join('');
-  const resHtml = (q, r, head) => `<strong>${esc(head)}</strong>${r.right ? '' : `The answer is <b>${COLORS[q.answer][0]}: ${esc(q.options[q.answer])}</b>${/[.?!]$/.test(q.options[q.answer]) ? '' : '.'} `}${esc(reasonOf(q, r))}${(n => n ? `<span class="tq-why"><b>${esc(n.head)}</b> ${esc(n.text)}</span>` : '')(r.right ? null : pickNote(q, r.picked))}${r.note ? `<small>${esc(r.note)}</small>` : ''}`;
+  const resHtml = (q, r, head) => `<strong>${esc(head)}</strong>${r.right ? '' : `<span class="tq-lead">The answer is </span><b>${COLORS[q.answer][0]}: ${esc(q.options[q.answer])}</b>${/[.?!]$/.test(q.options[q.answer]) ? '' : '.'} `}<span class="tq-more">${esc(reasonOf(q, r))}</span>${(n => n ? `<span class="tq-why"><b>${esc(n.head)}</b> ${esc(n.text)}</span>` : '')(r.right ? null : pickNote(q, r.picked))}${r.note ? `<small>${esc(r.note)}</small>` : ''}`;
   const resText = (q, r, head) => `${head} The answer is ${COLORS[q.answer][0]}, ${q.options[q.answer]}${/[.?!]$/.test(q.options[q.answer]) ? '' : '.'} ${reasonOf(q, r)} ${(n => n ? n.head + ' ' + n.text : '')(r.right ? null : pickNote(q, r.picked))}`;
   let shownDist = -1, shownArrow = -1, shownBar = -1;
   const banner = {
     el: ban,
-    get open() { return !ban.hidden; },
     // show a question. `how` tells a screen reader user what to do.
     show(q, { title = 'Pop quiz', streak = '', how = 'Drive through the arch with the right letter.', timed = false, far = true } = {}) {
       ban.className = 'tq-banner' + (calm() ? '' : ' in'); ban.hidden = false; slot.classList.toggle('tq-calm', calm());
@@ -167,8 +175,14 @@ export const makeUi = (ctx, { calm = () => false } = {}) => {
       bRes.hidden = false; bRes.innerHTML = resHtml(q, r, head); bBar.hidden = false; bBar.classList.remove('low'); shownBar = -1; bFill.style.transform = '';
       speak(resText(q, r, head));
     },
+    // a phone held either way: small() leaves only the answers up while driving
+    get phone() { const t = innerHeight > innerWidth; return !!hud?.el?.classList.contains('touch') && (t ? innerWidth <= 700 : innerHeight <= 520); },
+    small(on) { if (ban.classList.contains('small') !== on) { ban.classList.remove('in'); ban.classList.toggle('small', on); } },
+    open() { ban.classList.add('open'); }, onTap: null,
     hide() { ban.hidden = true; bOpts.innerHTML = ''; bRes.innerHTML = ''; },
   };
+
+  $(ban, '.tq-tap').addEventListener('click', e => { e.currentTarget.blur(); banner.onTap?.(); });
 
   // ---- the card: a dialog over the game, for a stopped car ----
   const root = doc.createElement('div'); root.className = 'hud tq-root'; root.hidden = true;  // "hud" so taps on its buttons are let through like the HUD's own

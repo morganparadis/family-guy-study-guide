@@ -98,7 +98,7 @@ export const buildMenu = ctx => {
       + (ctx.boats ? big('open', 'Boats', ctx.boats.line(), '', 'boats') : '')
       + (ctx.extras ? big('go', 'Odd jobs', save.extras?.shift?.jobs ? `Best shift: ${save.extras.shift.jobs} jobs` : 'Riders, crates, and a clock', '', 'shift') + big('go', 'Poultry feud', save.extras?.feud?.won ? `Won ${save.extras.feud.won}, lost ${save.extras.feud.lost}` : 'A truck holds a grudge', '', 'feud') : '')
       + (ctx.friends?.enabled ? big('open', 'Drive with friends', ctx.friends.sub(), '', 'friends') : '')
-      + (ctx.first ? big('go', 'First drive', 'The lessons, from the driveway', '', 'first') : '');
+      + (ctx.first ? big('go', 'Practice', 'The first drive again, from the driveway', '', 'first') : '');
   const places = (first, lead, extra = '') => { // one big button, a grid of six equal ones, then a smaller last row
     const main = extra + big('go', 'Daily run', ctx.collect?.daily ? 'Running now. Choose to stop it' : dailyLine(), '', ctx.collect?.daily ? 'quit-daily' : 'daily')
       + big('open', 'Missions', missions().length ? `${medals()} of ${missions().length} with a medal` : 'Not ready yet', '', 'missions')

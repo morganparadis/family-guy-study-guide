@@ -26,6 +26,7 @@ const CSS = `
 .drive.touch .slide{right:calc(var(--r) + 74px);bottom:calc(var(--b) + var(--u)*10.6 + 60px);width:62px;height:62px;background:#fff}
 .drive.touch .boost{right:calc(var(--r) + 4px);bottom:calc(var(--b) + var(--u)*10.6 + 98px);width:64px;height:64px;font-size:14px!important;letter-spacing:0!important;background:linear-gradient(#ffd60a,#ffd60a) bottom/100% calc(var(--fill,0)*100%) no-repeat #fff}
 .drive.touch .boost.low{color:#777}
+.drive.touch .pedals button:not(.on),.drive.touch .pad{opacity:.84}
 .drive.touch .pedals button.on{transform:translateY(3px);box-shadow:0 0 0 #111;filter:brightness(.86)}
 @media (orientation:portrait) and (max-width:700px){ /* upright, the pedals sit lower, over a smaller speed dial, so they cover less of the road */
   .drive.touch .gas{bottom:calc(var(--b) + var(--u)*8)}.drive.touch .brake{bottom:calc(var(--b) + var(--u)*8 - 22px)}.drive.touch .slide{bottom:calc(var(--b) + var(--u)*8 + 60px)}.drive.touch .boost{bottom:calc(var(--b) + var(--u)*8 + 98px)}
