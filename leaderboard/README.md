@@ -23,7 +23,7 @@ Each player has one line per board per week, their best. Weeks start on Monday, 
 
 Run all of [points.sql](points.sql) in the **SQL Editor** once, after `setup.sql`. Until then the front page shows the trivia scores and there is no Points tab. It adds one private table and three functions, and changes nothing about scores or accounts.
 
-- Only people who press "Join" are on it. It holds their nickname, points earned this week and in all, and the random id their scores use.
+- Everyone who earns points is on it, as "Student" and a number until they type a nickname, unless they press "Remove my scores." It holds that name, points earned this week and in all, and the random id their scores use.
 - Points are counted in the visitor's browser, so somebody could fake them. A total can climb by 40 a minute, with up to 2,000 saved up, and somebody new starts with at most 100,000 in all and 3,000 for the week.
 - **Take somebody off:** `delete from private.points where name = 'The name';` They can join again, so block the name too if you need to.
 - **Remove the board:** `drop function public.save_points, public.top_points, public.leave_points; drop table private.points;`

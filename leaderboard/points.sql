@@ -1,7 +1,7 @@
 -- The points leaderboard for familyguystudyguide.com: who earned the most points this week, and of all time.
 -- Run setup.sql first. Then paste all of this into Supabase's SQL Editor and press Run. It is safe to run again.
 -- It adds one private table and three functions. It changes nothing about scores, accounts, or online tables.
--- Only people who press "Join" are here. Visitors never touch the table: they can only call the three functions below.
+-- Everyone who earns points is here unless they take themselves off. Visitors never touch the table: they can only call the three functions below.
 
 create table if not exists private.points (
   player uuid primary key,       -- the same random id their scores use. Never shown to anyone.
