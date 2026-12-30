@@ -297,21 +297,7 @@ const startPlay = h => {
     }; intro();
   };
   const faced = people.filter(p => faceOf(p.slug));
-  let zoomRun = 0; // the streak lasts through a visit to somebody's page, but not through walking away from a face
-  const zoom = () => {
-    let run = zoomRun; const known = shuffle(faced.slice(0, 24)).slice(0, 6), deck = [...known, ...shuffle(faced.filter(p => !known.includes(p)))]; let i = 0; // the first six are people most fans know
-    const next = () => {
-      zoomRun = 0; const p = deck[i++ % deck.length], opts = shuffle([p, ...shuffle((i <= known.length ? faced.slice(0, 40) : faced).filter(x => x !== p)).slice(0, 3)]); let worth = 5, done = false; const face = faceOf(p.slug), z = +(face.match(/--z:([\d.]+)/) || [0, 1])[1];
-      el().innerHTML = `<div class="row spread"><b>Zoomed In</b><b>${run ? `${run} in a row` : 'Who is this?'}</b></div><div class="lens">${face}</div><p data-worth role="status">Worth ${worth} points. Zooming out costs one.</p><div class="ans">${opts.map((o, k) => `<button data-pick="${k}">${esc(o.name)}</button>`).join('')}</div><div class="row" data-foot><button class="btn" data-out>Zoom out</button><a class="lk" href="#play">Leave the game</a></div>`;
-      const f = el().querySelector('.lens .face'), set = () => f.style.setProperty('--z', (z * (1 + (worth - 1) * .75)).toFixed(2)); set();
-      el().onclick = e => {
-        if (e.target.closest('[data-out]') && !done && worth > 1) { worth--; set(); el().querySelector('[data-worth]').textContent = `Worth ${plural(worth, 'point')}.${worth > 1 ? '' : ' That is as far as it goes.'}`; e.target.disabled = worth < 2; if (worth < 2) el().querySelector('[data-pick]').focus({ preventScroll: true }); return; }
-        const b = e.target.closest('[data-pick]'); if (e.target.closest('[data-more]')) { next(); el().querySelector('[data-pick]').focus({ preventScroll: true }); return; } if (!b || done) return; done = true; const ok = opts[+b.dataset.pick] === p, was = run; f.style.setProperty('--z', z);
-        el().querySelectorAll('.ans button').forEach((x, k) => { x.disabled = true; x.className = opts[k] === p ? 'yes' : x === b ? 'no' : ''; }); run = zoomRun = ok ? run + 1 : 0; F.best.zoom = Math.max(F.best.zoom || 0, run); save(); if (ok) win(worth);
-        el().querySelector('[data-worth]').innerHTML = `<b>${ok ? 'Right.' : 'Nope.'}</b> <a href="#who/${p.slug}">${esc(p.name)}</a>. ${esc(p.role)}.${!ok && was > 1 ? ` That ends your run at ${was}.` : ''}`; el().querySelector('[data-foot]').innerHTML = `<button class="btn go" data-more>Next face</button>${back}`; el().querySelector('[data-more]').focus({ preventScroll: true });
-      };
-    }; next();
-  };
+  let closer = null; const zoom = () => (closer ||= startZoom({ el, esc, plural, shuffle, faceOf, people, F, save, win, back })).zoom();
   const match = () => {
     const cards = shuffle(shuffle(faced).slice(0, 8).flatMap(p => [p, p])); let open = [], turns = 0, left = 8, wait = false;
     el().innerHTML = `<div class="row spread"><b>Memory Match</b><b data-n>0 turns</b></div><p>Turn over two cards at a time and find the eight pairs. The fewer turns you take, the more points you win.</p><p class="sr" role="status" data-say></p><div class="mem">${cards.map((p, i) => `<button data-c="${i}" aria-label="Card ${i + 1}, face down"><span class="flap"></span></button>`).join('')}</div><div class="row" data-foot><a class="lk" href="#play">Leave the game</a></div>`;
