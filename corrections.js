@@ -1,7 +1,6 @@
 // "Submit a correction" form. Any element with data-correct opens it.
-// Paste the Worker address between the quotes to send notes in the background (see worker/README.md).
-// While it is empty, the form opens a filled-in GitHub issue instead.
-const CORRECTIONS_URL = '';
+// Notes go to a private table that only the site's owner can read (leaderboard/reports.sql), so nobody needs an account.
+// If that table is not there, or the note does not get through, the form offers a filled-in GitHub issue instead.
 
 {
   const ISSUES = 'https://github.com/morganparadis/family-guy-study-guide/issues/new';
@@ -14,9 +13,7 @@ const CORRECTIONS_URL = '';
       <div class="fix-top"><h2 id="fix-title" tabindex="-1">Submit a correction</h2><button type="button" class="btn" data-close>Close</button></div>
       <div class="fix-fields">
         <p class="fix-about">About: <b></b></p>
-        <p>${CORRECTIONS_URL
-          ? 'Your note will be posted publicly on GitHub, so leave out anything private. You do not need an account.'
-          : 'You need a GitHub account for this. The button opens GitHub in a new tab with your note filled in, and it becomes public when you submit it there.'}</p>
+        <p>You do not need an account. Only the person who runs this site can read your note, and it does not say who sent it, so leave out anything private.</p>
         <div><label for="fix-wrong">What is wrong?</label>
           <textarea id="fix-wrong" name="wrong" rows="4" required aria-describedby="fix-wrong-error"></textarea>
           <p class="fix-error" id="fix-wrong-error"></p></div>
@@ -28,7 +25,7 @@ const CORRECTIONS_URL = '';
           <p class="fix-hint" id="fix-source-hint">An episode, a time in it, or a link</p>
           <p class="fix-error" id="fix-source-error"></p></div>
         <div class="fix-trap" aria-hidden="true"><label>Leave this blank<input name="leave_blank" type="text" tabindex="-1" autocomplete="off"></label></div>
-        <button class="btn go">${CORRECTIONS_URL ? 'Send correction' : 'Continue on GitHub'}</button>
+        <button class="btn go">Send correction</button>
       </div>
       <p class="fix-status" role="status"></p>
     </form>`;
@@ -97,28 +94,19 @@ const CORRECTIONS_URL = '';
     for (const name in LIMITS) note[name] = form.elements[name].value.trim();
     const issue = issueLink(note), cutNote = issue.short ? ' Your note is too long to carry over whole, so copy the rest from here.' : '';
 
-    if (!CORRECTIONS_URL) {
-      window.open(issue.url, '_blank', 'noopener');
-      say('Finish by submitting the issue on GitHub.' + cutNote, issue.url, 'Open it again');
-      return;
-    }
     sending = true; send.setAttribute('aria-disabled', 'true'); send.textContent = 'Sending...'; say('Sending your note.');
-    const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 25000);
-    let code = 0;
+    let why = '';
     try {
-      const reply = await fetch(CORRECTIONS_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(note), signal: stop.signal });
-      code = reply.status;
-      const { ok, url } = await reply.json();
-      if (!reply.ok || !ok) throw new Error('not sent');
+      const r = note.leave_blank ? { ok: true } : await fgScores.rpc('send_report', { p_page: note.page, p_title: note.title, p_wrong: note.wrong, p_right: note.right, p_source: note.source }); // only a robot fills in the hidden box
+      why = r?.why || ''; if (!r?.ok) throw new Error('not sent');
       fields.hidden = true;
-      if (/^https:\/\/github\.com\//.test(url)) say('Thanks! Your correction was sent.', url, 'See it on GitHub');
-      else say('Thanks! Your correction was sent.');
+      say('Thanks! Your correction was sent.');
       if (box.open) box.querySelector('h2').focus();
     } catch {
-      say((code === 429 ? 'Too many notes were sent just now. Wait a minute and try again, or use a GitHub account.'
+      say((why === 'busy' ? 'That is a lot of notes at once. Try again in an hour, or use a GitHub account.'
         : 'We could not confirm that your note was sent. It is still here, so you can try again or use a GitHub account.') + cutNote, issue.url, 'Open it on GitHub');
     } finally {
-      clearTimeout(timer); sending = false; send.removeAttribute('aria-disabled'); send.textContent = label;
+      sending = false; send.removeAttribute('aria-disabled'); send.textContent = label;
     }
   });
 }

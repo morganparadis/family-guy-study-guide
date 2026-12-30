@@ -32,6 +32,10 @@ Run all of [points.sql](points.sql) in the **SQL Editor** once, after `setup.sql
 
 Run all of [clam.sql](clam.sql) in the **SQL Editor** once, after `setup.sql`. Until then the "Online tables" button stays hidden. It adds three private tables and five functions, and changes nothing about scores or accounts. The code is `clam.js`.
 
+## Corrections
+
+Run all of [reports.sql](reports.sql) once, after `setup.sql`. Notes from the "Submit a correction" form then go to `private.reports`, which visitors cannot read. Until then the form offers a GitHub issue instead. To read them: `select * from private.reports order by at desc;`
+
 ## Before a big day
 
 Run all of [launch.sql](launch.sql) once, after the three files above. It raises the hourly limit on new players from 1,000 to 20,000 and keeps the boards fast when they fill up. It deletes nothing. If you ever run one of the other files again, run this one after it.
