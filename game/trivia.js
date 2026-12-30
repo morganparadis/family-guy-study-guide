@@ -91,7 +91,7 @@ export const buildTrivia = ctx => {
   const lost = t => ({ right: false, picked: -1, time: t || 0, coins: 0, streak, canceled: true });
   const done = (j, result) => { if (job === j) job = null; play.pins.delete('gates'); play.gateRoute = null; j.resolve(result); if (queued && !job) { const n = queued; queued = null; n(); } };
   const startRead = (j, result, why) => { // the answer and the reason stay up until read; no timer runs meanwhile
-    j.phase = 'read'; j.result = result; j.readAll = j.read = readTime(j.shown || j.q, j.shownPick ?? result.picked) * (result.skipped ? .75 : 1); result.note = j.o.note ? j.o.note(result) : noteOf(result);
+    j.phase = 'read'; j.result = result; j.readAll = j.read = readTime(j.shown || j.q, j.shownPick ?? result.picked) * (result.skipped ? .75 : 1); if (car()?.state && !car().state.frozen) j.readAll = j.read = Math.min(j.read, result.right ? 4.5 : 7); /* on the road, it gets out of the way */ result.note = j.o.note ? j.o.note(result) : noteOf(result);
     if (ui.banner.phone) j.readAll = j.read = result.right ? 1.8 : 3; // on a phone the road matters more: one short line, and a tap for the reason
     ui.banner.result(j.shown || j.q, { right: result.right, picked: j.shownPick ?? result.picked, note: result.note }, headOf(result, why)); if (!result.skipped) chime(result.right);
   };
@@ -107,7 +107,7 @@ export const buildTrivia = ctx => {
     const t0 = performance.now(); let result = null;
     if (!parent) { session?.shown(q.id); play.emit('question', { id: q.id, level: q.level }); }
     ui.card.show(q, { title: o.title || 'Pop quiz', tag: streakText(), seconds: o.seconds > 0 && !parent ? o.seconds : 0, next: o.next,
-      onPick: i => { result = settle(q, i, j.t + (performance.now() - t0) / 1000, o); chime(result.right); j.phase = 'read'; return { right: result.right, picked: i, note: o.note ? o.note(result) : noteOf(result), head: headOf(result, 'time') }; },
+      onPick: i => { result = settle(q, i, j.t + (performance.now() - t0) / 1000, o); chime(result.right); j.phase = 'read'; return { right: result.right, picked: i, note: o.note ? o.note(result) : noteOf(result), head: headOf(result, 'time'), next: result.right ? o.won : '' }; },
       onClose: () => { if (hold) c.freeze(false); done(j, result || lost(j.t)); } });
   };
   // the way to the arches, for the map; returns how many meters it is by road

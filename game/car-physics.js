@@ -227,7 +227,7 @@ export const makePhysics = ({ heightAt, surfaceAt, solids, spawn, spec, lane }) 
     const rate = (Math.abs(want) > Math.abs(s.steer) || want * s.steer < 0) ? 7.5 : 10;
     s.steer += clamp(want - s.steer, -rate * dt, rate * dt);
     const av = Math.abs(vf);
-    let lock = Math.min(P.steerMax, Math.atan(P.wheelbase * P.grip * 0.96 * Math.sqrt(sfGrip) / Math.max(1, av * av)));
+    let lock = Math.min(P.steerMax, Math.atan(P.wheelbase * P.grip * (bo ? 1.12 : 1) * 0.96 * Math.sqrt(sfGrip) / Math.max(1, av * av)));
     lock = Math.min(P.steerMax, lock * (1 + 1.6 * (1 - gripF)) + 0.05 * (1 - gripF));   // a sliding car turns in harder
     s.lock = lock;
     let yawT = -vf * Math.tan(s.steer * lock) / P.wheelbase * (dr ? 1.25 : 1);
@@ -257,7 +257,7 @@ export const makePhysics = ({ heightAt, surfaceAt, solids, spawn, spec, lane }) 
     // --- grip ---
     const gripGoal = hb ? P.slideGrip : dr && (Math.abs(want) > 0.15 || s.drifting) ? Math.min(0.62, P.slideGrip * 1.2) : (s.drifting && thr > 0.3 && Math.abs(want) > 0.3 ? P.powerGrip : 1);
     gripF += clamp(gripGoal - gripF, -9 * dt, 3.2 * dt);
-    let grip = P.grip * sfGrip * gripF * trac * (s.weather || 1); // rain and snow: sky.js
+    let grip = P.grip * (bo ? 1.2 : 1) * sfGrip * gripF * trac * (s.weather || 1); // rain and snow: sky.js
     if (Math.abs(slip) > 0.9) grip *= 1 + 3 * (Math.abs(slip) - 0.9);
     s.gripNow = sfGrip * gripF;
 
@@ -275,7 +275,7 @@ export const makePhysics = ({ heightAt, surfaceAt, solids, spawn, spec, lane }) 
       else {
         const top = P.topSpeed * (s.worn || 1), r = clamp(vf / top, 0, 1);                 // worn: a badly beat-up car (damage.js)
         aL += P.accel * thr * sfPower * (1 - r * r) * (hb ? 0.5 : 1);
-        if (bo) { const q = clamp(vf / (top * 1.2), 0, 1); aL += (6 + P.accel * 0.6) * (0.6 + 0.4 * sfPower) * (1 - q * q * q); }
+        if (bo) { const q = clamp(vf / (top * 1.02), 0, 1); aL += (3.5 + P.accel * 0.4) * (0.6 + 0.4 * sfPower) * (1 - q * q * q); }
       }
     }
     if (hb) s.braking = true;

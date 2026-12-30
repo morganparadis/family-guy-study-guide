@@ -7,7 +7,7 @@
 import { makeFlames, makeStreaks, makeSwell } from './feel-parts.js';
 
 const BURN = 3.4;                                                         // seconds of boost in a full meter
-const FILL = { answer: .5, drift: .08, near: .12, jump: .14, smash: .035, crash: .03, row: .1 };
+const FILL = { answer: 1, drift: .025, near: .04, jump: .05, smash: .01, crash: .005, row: .04 }; // a right answer fills it; everything else is a sip
 const CSS = `
 .hud .speed .bm{transition:opacity .2s}.hud .speed.full .bm-on{animation:bm-full .7s ease-in-out infinite alternate}
 .hud .speed.got .bm-on{stroke:#fff}
@@ -45,7 +45,7 @@ export const buildFeel = ctx => {
   const thumb = car.input.el.querySelector('.boost');
 
   // ---- the meter ----
-  let m = .3, on = false, spent = false, push = 0, shown = -1, gotT = 0, stopAt = 0, lastStop = 0;
+  let m = .15, on = false, spent = false, push = 0, shown = -1, gotT = 0, stopAt = 0, lastStop = 0;
   const addBoost = n => { if (!(n > 0)) return; m = Math.min(1, m + n); if (n >= .1) { gotT = .25; dial.classList.add('got'); } };
   const drawMeter = () => { const n = Math.round(m * 100); if (n === shown) return; const full = n >= 99, ready = n > 5; shown = n; bar.setAttribute('stroke-dasharray', n + ' 300'); bar.style.display = n ? '' : 'none'; dial.classList.toggle('full', full); tag.classList.toggle('on', ready); tag.classList.toggle('full', full); thumb.style.setProperty('--fill', m.toFixed(2)); thumb.classList.toggle('low', !ready); };
   // inp is null while the car takes no orders (a menu, a question card, a frozen car)
@@ -64,7 +64,7 @@ export const buildFeel = ctx => {
   // ---- what fills it ----
   let budget = .2, lastRow = 0;
   play.on('answer', a => { if (!a?.right) return; addBoost(FILL.answer); });
-  play.on('jump', j => addBoost(FILL.jump + Math.min(.2, (j?.far || 0) * .004)));
+  play.on('jump', j => addBoost(FILL.jump + Math.min(.06, (j?.far || 0) * .001)));
   play.on('smash', e => { if (state.speed < 4) return; if (e?.x === e?.x && e?.x !== undefined && !calm()) fx.pop(e.x, state.y + .9, e.z); const n = Math.min(budget, FILL.smash); budget -= n; addBoost(n);
     const row = ctx.extras?.row || 0; if (row !== lastRow && (row === 5 || row === 10 || (row > 10 && row % 10 === 0))) { addBoost(FILL.row); const n = ctx.damage?.bonus() || 0; say((row > mine.row && mine.row >= 5 ? `${row} smashes, your best` : `${row} smashes`) + (n ? `, +${n} coins` : '')); } lastRow = row; if (row > mine.row) { mine.row = row; play.keep(); } });
 
@@ -118,7 +118,7 @@ export const buildFeel = ctx => {
     if (hurt.length) shaken(dt); if (honkT > -9) { const was = honkT; honkT -= dt; if (was > 0 && honkT <= 0 && honker?.on) { traffic.honk?.(honker); honker = null; } }
     if (sayT > 0) { sayT -= dt; if (sayT <= 0 || asking()) { sayT = 0; words.classList.remove('on'); } }
     if ((padT -= dt) <= 0) { padT = 2; if (car.input.el.classList.contains('touch')) hud.el.classList.add('touch'); let pad = false; try { for (const p of navigator.getGamepads?.() || []) if (p?.connected) pad = true; } catch { /* no gamepads here */ } const n = pad ? 'X' : 'E'; if (n !== keyName) { keyName = n; tag.firstChild.textContent = n; } }
-    if (!mine.told) { if (state.speed > 5) driven += dt; if (driven > 24 && m >= .25 && !asking() && !play.busy && !ctx.menu?.screen) { mine.told = true; play.keep(); hud.message(`Hold ${hud.el.classList.contains('touch') ? 'BOOST' : keyName} to boost. Right answers fill it fastest`, 5200); } }
+    if (!mine.told) { if (state.speed > 5) driven += dt; if (driven > 24 && m >= .25 && !asking() && !play.busy && !ctx.menu?.screen) { mine.told = true; play.keep(); hud.message(`Hold ${hud.el.classList.contains('touch') ? 'BOOST' : keyName} to boost. A right answer fills it all the way`, 5200); } }
   };
   drawMeter();
   return { update, drive, hit, say, addBoost, pace: now => now < stopAt ? .04 : 1, get push() { return push; }, get boost() { return m; }, get boosting() { return on; }, get hurt() { return hurt.length; } };

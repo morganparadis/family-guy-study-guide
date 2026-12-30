@@ -12,7 +12,7 @@ const TAU = Math.PI * 2, clamp = (v, a, b) => v < a ? a : v > b ? b : v, wrap = 
 // name, what it does in a few words, and how long it stays on your car (0 = over at once)
 export const ITEMS = {
   spill: { name: 'Chowder spill', tip: 'Drops behind you', last: 0 },
-  coffee: { name: 'Hot coffee', tip: 'Fills your boost', last: 0 },
+  coffee: { name: 'Hot coffee', tip: 'Half a tank of boost', last: 0 },
   ring: { name: 'Life ring', tip: 'Stops one hit', last: 12 },
   horn: { name: 'Foghorn', tip: 'Clears the road', last: 0 },
   barrel: { name: 'Runaway barrel', tip: 'Rolls ahead', last: 0 },
@@ -102,7 +102,7 @@ export const buildItems = ctx => {
     barrel: () => { const at = spot(3.8); roll(at[0], at[1], car.heading, true); return at; },
     horn: () => { const s = Math.sin(car.heading), c = Math.cos(car.heading); sweep(car.x, car.z, HORN_R); for (let i = 0; i < nearN; i++) { const o = nearO[i], w = across(car.x, car.z, car.heading, o.x, o.z); if (w) knock(nearK[i], o, c * w * 9 + s * 3, -s * w * 9 + c * 3, nearK[i] === 'foe' ? 0 : w * .5); } lay(waves, car.x, car.z, 0, .55, true); },
     suds: () => { sweep(car.x, car.z, SUDS_R); for (let i = 0; i < nearN; i++) { const o = nearO[i], v = o.speed || 0; if (nearK[i] === 'foe') ctx.foes.soap(o); else if (nearK[i] !== 'car') daze(o, SLICK, side(), 'slide'); else if (v > 2 && o.mode !== traffic.modes.FREE) traffic.shove(o, Math.sin(o.heading) * v, Math.cos(o.heading) * v, side() * 1.1); } puffs(car.x, car.y, car.z, 26, 2.4, 'smoke'); },
-    coffee: () => { ctx.feel?.addBoost(1); const v = ctx.feel ? 4 : 10; body.vx += Math.sin(body.heading) * v; body.vz += Math.cos(body.heading) * v; }, // a kick at once, and a full meter to burn
+    coffee: () => { ctx.feel?.addBoost(.5); const v = ctx.feel ? 4 : 10; body.vx += Math.sin(body.heading) * v; body.vz += Math.cos(body.heading) * v; }, // a kick at once, and half a meter to burn
     ring: () => {}, magnet: () => { magT = 0; },
   };
   const send = (n, at) => { const F = ctx.friends; if (!F?.active || !SHARED.has(n)) return; try { F.send('item', { item: WIRE.indexOf(n), x: +(at?.[0] ?? car.x).toFixed(2), z: +(at?.[1] ?? car.z).toFixed(2), heading: +car.heading.toFixed(3), target: '' }); } catch (e) { console.warn('item was not sent', e); } };

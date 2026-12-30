@@ -90,6 +90,8 @@ export const buildMenu = ctx => {
   // ---- screens: each returns { title, html, back, bind, leave } ----
   const big = (act, label, sub, cls = '', more = '') => `<li><button class="btn ${cls}" data-act="${act}" data-k="${act}${more ? ':' + more : ''}"${more ? ` data-v="${esc(more)}"` : ''}>${label}${sub ? `<small>${esc(sub)}</small>` : ''}</button></li>`;
   const go = (label, act, v, sub = '') => `<button class="btn go dx-drive" data-act="${act}" data-v="${v}" data-k="${act}:${v}" data-first>${label}${sub ? `<small>${esc(sub)}</small>` : ''}</button>`;
+  // driving alone and driving with friends, side by side: nobody should have to look for the second one
+  const pair = first => ctx.friends?.enabled ? `<div class="dx-pair">${first}<button class="btn sun dx-drive" data-act="open" data-v="friends" data-k="open:friends">Drive with friends<small>${esc(ctx.friends.sub())}</small></button></div>` : first;
   // the other things to do, on their own screen so the first one stays calm
   const modes = () => (ctx.hotseat ? big('go', 'The hot seat', ctx.hotseat.line(), '', 'hotseat') : '')
       + (ctx.races ? big('open', 'Races and stunts', ctx.races.line(), '', 'races') : '')
@@ -97,7 +99,6 @@ export const buildMenu = ctx => {
       + (ctx.chases ? big('open', 'Big chases', `${ctx.chases.list.filter(c => c.medal).length} of ${ctx.chases.list.length} finished`, '', 'chases') : '')
       + (ctx.boats ? big('open', 'Boats', ctx.boats.line(), '', 'boats') : '')
       + (ctx.extras ? big('go', 'Odd jobs', save.extras?.shift?.jobs ? `Best shift: ${save.extras.shift.jobs} jobs` : 'Riders, crates, and a clock', '', 'shift') + big('go', 'Poultry feud', save.extras?.feud?.won ? `Won ${save.extras.feud.won}, lost ${save.extras.feud.lost}` : 'A truck holds a grudge', '', 'feud') : '')
-      + (ctx.friends?.enabled ? big('open', 'Drive with friends', ctx.friends.sub(), '', 'friends') : '')
       + (ctx.first ? big('go', 'Practice', 'The first drive again, from the driveway', '', 'first') : '');
   const places = (first, lead, extra = '') => { // one big button, a grid of six equal ones, then a smaller last row
     const main = extra + big('go', 'Daily run', ctx.collect?.daily ? 'Running now. Choose to stop it' : dailyLine(), '', ctx.collect?.daily ? 'quit-daily' : 'daily')
@@ -107,7 +108,7 @@ export const buildMenu = ctx => {
       + big('open', 'Garage', `${save.cars.length} of ${ctx.car?.cars?.length || 1} cars, plus paint and horns`, '', 'garage')
       + big('open', 'Map of Quahog', 'Every place, and directions to it', '', 'map');
     const next = !play.busy && ctx.next?.now;
-    return `${go(lead, 'go', 'drive', next ? 'Next: ' + next.title : '')}<ul class="dx-list${extra ? ' seven' : ''}">${main}</ul>
+    return `${pair(go(lead, 'go', 'drive', next ? 'Next: ' + next.title : ''))}<ul class="dx-list${extra ? ' seven' : ''}">${main}</ul>
 <div class="row dx-last"><button class="btn" data-act="open" data-v="record" data-k="open:record">Study record</button><button class="btn" data-act="open" data-v="options" data-k="open:options">Options</button>${first ? '' : '<button class="btn" data-act="go" data-v="title" data-k="go:title">Title screen</button>'}${!first && ctx.music ? `<button class="btn" data-act="music" data-k="music" aria-pressed="${musicOn()}">Music: ${musicOn() ? 'on' : 'off'}</button>` : ''}<a class="btn" data-k="site" href="../">Back to the Study Guide</a></div>`;
   };
   const map = makeMap(ctx, esc);
@@ -121,8 +122,8 @@ export const buildMenu = ctx => {
     finds: () => ({ title: 'Tapes and sights', html: `<ul class="dx-list two">${big('open', 'Tape shelf', `${ctx.collect?.total?.() ?? 0} of ${tapes().length || 30} clips unlocked. Find a tape, answer its question, and watch the clip`, '', 'shelf')}${ctx.life?.sights?.list ? big('open', 'Sights', `${ctx.life.sights.line()}. Small jokes by the places of Quahog`, '', 'sights') : ''}</ul>` }),
     // somebody new gets two choices; everything else is a pause away
     title: () => ctx.first?.fresh ? ({ back: false, head: BRAND, html: `${NAME}
-${go(ctx.first.begun ? 'Finish your first drive' : 'Start your first drive', 'go', 'first', 'Learn to drive, answer your first question, and win some coins')}
-<ul class="dx-list two">${big('go', 'Skip the lessons', 'Have a look around on your own', '', 'skip-first')}${ctx.friends?.enabled ? big('open', 'Drive with friends', ctx.friends.sub(), '', 'friends') : big('open', 'Map of Quahog', 'Every place, and directions to it', '', 'map')}</ul>
+${pair(go(ctx.first.begun ? 'Finish your first drive' : 'Start your first drive', 'go', 'first', 'Learn to drive and win some coins'))}
+<ul class="dx-list two">${big('go', 'Skip the lessons', 'Have a look around on your own', '', 'skip-first')}${big('open', 'Map of Quahog', 'Every place, and directions to it', '', 'map')}</ul>
 <div class="row dx-last"><button class="btn" data-act="open" data-v="options" data-k="open:options">Options</button><a class="btn" data-k="site" href="../">Back to the Study Guide</a></div>
 ${SMALL}` }) : ({ back: false, head: BRAND, html: `${NAME}
 <ul class="dx-facts"><li><b>${num(save.coins)}</b> coins</li><li><b>${num(rightAt(1))}</b> right answers</li><li><b>${ctx.collect?.total?.() ?? 0}</b> of ${tapes().length || 30} tapes</li></ul>
@@ -342,6 +343,7 @@ ${done ? `<p class="note" role="status"><b>${d.picked === q.answer ? 'Right!' : 
   const goal = doc.createElement('button'); goal.type = 'button'; goal.className = 'goal';
   const quest = doc.createElement('button'); quest.type = 'button'; quest.className = 'goal quest'; // what to do next (next.js): what it is, how far, and how many goals are done. A click brings another one
   const goals = doc.createElement('div'); goals.className = 'goals'; goals.hidden = true; goals.append(goal, quest); hud.el.append(goals);
+  const crew = doc.createElement('button'); crew.type = 'button'; crew.className = 'goal crew'; crew.innerHTML = '<b>Drive with friends</b><span class="gl"><span>Up to 6 people online</span><span class="gk">O</span></span>'; crew.hidden = !ctx.friends?.enabled; goals.append(crew); crew.addEventListener('click', () => { crew.blur(); ctx.friends.show(); }); // phones have it in the pause menu instead, to keep the road clear
   let goalKey = '', readyFor = null, goalT = 0;
   const drawGoal = () => {
     const x = nextCar(); goal.classList.toggle('done', !x);
@@ -369,7 +371,7 @@ ${done ? `<p class="note" role="status"><b>${d.picked === q.answer ? 'Right!' : 
   const toMap = () => { if (stack.length || hud.paused || ctx.trivia?.asking || ctx.trivia?.cardOpen) return; open('map'); };
   hud.onMap = toMap; addEventListener('keydown', e => { if ((e.code !== 'KeyM' && e.code !== 'KeyT') || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return; toMap(); });
   play.on('coins', d => { if (d?.n > 0 && !save.options.coinTip && !play.busy && !stack.length) { save.options.coinTip = true; play.keep(); hud.message('Coins buy new cars!', 3200); } });
-  const tickGoal = () => { const hide = !!(play.busy || stack.length || ctx.trivia?.busy); if (goals.hidden !== hide) goals.hidden = hide; if (!hide && --goalT <= 0) { goalT = 15; drawGoal(); drawQuest(); } };
+  const tickGoal = () => { const hide = !!(play.busy || stack.length || ctx.trivia?.busy); if (goals.hidden !== hide) goals.hidden = hide; if (!hide && --goalT <= 0) { goalT = 15; crew.hidden = !ctx.friends?.enabled || ctx.friends.active; drawGoal(); drawQuest(); } };
   // while driving: pressing the left stick opens the pause menu
   // early in the first drive, once: how to get round a corner
   let drove = 0, wasAt = 0;

@@ -1,5 +1,5 @@
 // The other players' cars: the game's own models with their paint, baked down so each one is a single mesh. All the wheels together are one more,
-// and each name is one sprite. They are only pictures: nothing here is solid, so nobody can push anybody.
+// and each name is one sprite. They are only pictures; friends.js works out who hit whom.
 import { buildCarModel } from './car-model.js';
 import { SPEC } from './car-physics.js';
 import { carById } from './car-fleet.js';

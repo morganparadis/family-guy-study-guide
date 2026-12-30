@@ -49,9 +49,11 @@ export const buildCourse = (net, c) => {
   // how far along the course (x, z) is, looked for between `from` and `to`
   const fit = { s: 0, side: 0, d: 0 };
   const locate = (x, z, from, to, near) => { let best = 1e9; const i0 = Math.floor((from + lead) / step), i1 = Math.ceil((to + lead) / step); for (let i = i0; i < i1; i++) { const a = at(i), b = at(i + 1), ux = X[b] - X[a], uz = Z[b] - Z[a], l2 = ux * ux + uz * uz; if (l2 < .01) continue; const t = clamp(((x - X[a]) * ux + (z - Z[a]) * uz) / l2, 0, 1), dx = x - X[a] - ux * t, dz = z - Z[a] - uz * t, d = Math.hypot(dx, dz), s = (i + t) * step - lead, cost = d + Math.abs(s - near) * .06; if (cost < best) { best = cost; fit.s = s; fit.d = d; fit.side = (-dx * uz + dz * ux) / Math.sqrt(l2); } } return fit; };
+  // back on the road somewhere past the next gate? How far along that is, or 0. The road must run the way it is looked for: the nearest stretch counts
+  const ahead = (x, z, from, back = 0) => { const q = locate(x, z, Math.max(from - back, -lead), Math.min(goal + 20, from + (c.closed ? lap * .8 : goal)), from); return q.d < point(q.s).w && q.s > from ? q.s : 0; };
   // checkpoints: about every 170 m, never in the middle of a corner; the last one of each lap is the line itself
   const count = Math.max(3, Math.round(lap / 170)), gates = []; for (let k = 1; k <= count; k++) { let s = lap * k / count; if (k < count) for (const off of [0, 12, -12, 24, -24, 36, -36, 48]) if (Math.abs(bend(at(Math.round((s + off + lead) / step)))) < .008) { s += off; break; } gates.push(s); }
   // an honest lap by a tidy driver, for the time trial medals
   const par = (corner, top, acc) => { const v0 = V.slice(); speeds(corner, top); let t = 0, v = 0; for (let s = 0; s < goal; s += step) { const lim = V[at(Math.round((s + lead) / step))]; v = Math.min(lim, Math.sqrt(v * v + 2 * acc * Math.max(.12, 1 - v / 38) * step)); t += step / Math.max(v, 3); } V.set(v0); return t; };
-  return { def: c, X, Z, H, W, V, n: m, step, lead, lap, laps: c.closed ? c.laps : 1, goal, gates, corners, point, locate, bend: i => bend(at(i)), index: s => at(Math.round((s + lead) / step)), par: par(11, 33, 9), closed: !!c.closed, pier };
+  return { def: c, X, Z, H, W, V, n: m, step, lead, lap, laps: c.closed ? c.laps : 1, goal, gates, corners, point, locate, ahead, bend: i => bend(at(i)), index: s => at(Math.round((s + lead) / step)), par: par(11, 33, 9), closed: !!c.closed, pier };
 };

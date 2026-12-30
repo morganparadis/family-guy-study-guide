@@ -199,7 +199,7 @@ export const makeUi = (ctx, { calm = () => false } = {}) => {
     cardEl.classList.add('done', r.right ? 'right' : i < 0 ? 'miss' : 'wrong'); cBar.hidden = true;
     buttons().forEach((b, k) => { b.setAttribute('aria-disabled', 'true'); b.tabIndex = -1; if (k === q.answer) { b.classList.add('yes'); b.querySelector('span').insertAdjacentHTML('beforeend', '<em>Right answer</em>'); } else if (k === i) { b.classList.add('no'); b.querySelector('span').insertAdjacentHTML('beforeend', '<em>Your answer</em>'); } else b.parentElement.classList.add('tq-rest'); });
     cRes.hidden = false; cRes.innerHTML = resHtml(q, r, r.head || (r.right ? 'Right!' : i < 0 ? 'Time is up.' : 'Not quite.'));
-    cRow.hidden = false; cLink.hidden = !q.link; if (q.link) cLink.href = q.link; cGo.textContent = cur.next || 'Keep driving';
+    cRow.hidden = false; cLink.hidden = !q.link; if (q.link) cLink.href = q.link; cGo.textContent = r.next || cur.next || 'Keep driving';
     if (q.clip) { cClip.hidden = false; cClip.innerHTML = clipHtml(q.clip, calm()); const img = $(cClip, 'img'); img.onerror = () => { img.onerror = null; if (q.clip.still) img.src = q.clip.still; }; }
     cGo.focus({ preventScroll: true }); cardEl.scrollTop = q.clip ? 0 : cardEl.scrollHeight; // with a clip the button stays in view, so reading starts at the top
   };

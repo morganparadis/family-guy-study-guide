@@ -5,7 +5,7 @@ export const FAR = 8000;                                      // meters from the
 const KINDLY = 'BCDFGHJKLMNPQRSTVWXZ';                        // no vowels, so a made-up code spells nothing
 export const CODE = 8;                                        // letters in a code: 25 billion codes, far too many to guess one that is in use
 export const REACTIONS = ['Nice one', 'Follow me', 'Wait for me', 'So close', 'Ouch', 'Good game'];
-export const FLAG = { brake: 1, reverse: 2, air: 4, drift: 8, away: 16 };
+export const FLAG = { brake: 1, reverse: 2, air: 4, drift: 8, away: 16, ghost: 32 }; // ghost: nothing can bump this car just now
 const TAU = Math.PI * 2, clamp = (v, a, b) => v < a ? a : v > b ? b : v, whole = (v, a, b) => Number.isInteger(v) && v >= a && v <= b, real = (v, a, b) => typeof v === 'number' && v >= a && v <= b;
 export const wrap = a => { a %= TAU; return a > Math.PI ? a - TAU : a < -Math.PI ? a + TAU : a; };
 
@@ -42,10 +42,24 @@ export const unpack = (buf, out = {}) => {
   if (!(buf instanceof ArrayBuffer) || buf.byteLength !== POS_BYTES) return null; const v = new DataView(buf); if (v.getUint8(0) !== 1) return null;
   const x = v.getFloat32(8), z = v.getFloat32(12), vx = v.getInt16(18) / 100, vz = v.getInt16(20) / 100;
   if (!(Math.abs(x) <= FAR && Math.abs(z) <= FAR && vx * vx + vz * vz <= 14400)) return null;                 // also catches NaN
-  out.flags = v.getUint8(1) & 31; out.seq = v.getUint16(2); out.t = v.getUint32(4) / 1000; out.x = x; out.z = z; out.y = v.getInt16(16) / 100; out.vx = vx; out.vz = vz;
+  out.flags = v.getUint8(1) & 63; out.seq = v.getUint16(2); out.t = v.getUint32(4) / 1000; out.x = x; out.z = z; out.y = v.getInt16(16) / 100; out.vx = vx; out.vz = vz;
   out.heading = wrap(v.getUint16(22) / 65536 * TAU); out.steer = v.getInt8(24) / 127; out.turn = v.getInt8(25) / 20;
   return out;
 };
+
+// ---- two cars touching: three circles along each one ----
+export const HARDEST = 14, TOUCH = 4.4; const ALONG = [1.2, 0, -1.2], REACH = 1.86;
+// where a overlaps b: how deep, and which way out for a. null when they are clear of each other
+export const contact = (a, b, out = {}) => {
+  const dx = a.x - b.x, dz = a.z - b.z; if (dx * dx + dz * dz > TOUCH * TOUCH || Math.abs(a.y - b.y) > 1.5) return null;
+  const as = Math.sin(a.heading), ac = Math.cos(a.heading), bs = Math.sin(b.heading), bc = Math.cos(b.heading); out.pen = 0;
+  for (const i of ALONG) for (const j of ALONG) { const ex = dx + as * i - bs * j, ez = dz + ac * i - bc * j, d = Math.hypot(ex, ez); if (REACH - d > out.pen) { out.pen = REACH - d; out.nx = d > .01 ? ex / d : ac; out.nz = d > .01 ? ez / d : -as; } }
+  return out.pen > 0 ? out : null;
+};
+// how hard a is pushed along the way out; b gets the same push the other way. 0 when they are already parting
+export const shove = (a, b, c) => clamp(((b.vx - a.vx) * c.nx + (b.vz - a.vz) * c.nz) * .62, 0, HARDEST);
+// what a push does to the way a car points: hit near one end, it turns
+export const twist = (a, towardX, towardZ, vx, vz) => { const s = Math.sin(a.heading), c = Math.cos(a.heading); return clamp(-clamp(towardX * s + towardZ * c, -1.2, 1.2) * (vz * s - vx * c) * .2, -2, 2); };
 
 // ---- things that happen: short JSON on the reliable channel ----
 export const COURSES_MOST = 32, ASKS_MOST = 4;                 // the races in races-data.js, and questions in one of them
@@ -67,10 +81,11 @@ const SHAPES = { // each returns a fresh object holding only what it checked, or
   at: d => num32(d.n) && whole(d.s, -60, 20000) && whole(d.r, 0, ASKS_MOST) ? { n: d.n, s: d.s, r: d.r } : null,
   fin: d => num32(d.n) && whole(d.ms, 3000, 900000) && whole(d.r, 0, ASKS_MOST) ? { n: d.n, ms: d.ms, r: d.r } : null,
   out: d => num32(d.n) ? { n: d.n } : null,
+  hit: d => real(d.vx, -HARDEST, HARDEST) && real(d.vz, -HARDEST, HARDEST) ? { vx: d.vx, vz: d.vz } : null, // I ran into you, and this is the push it gave you
   come: () => ({}),                                            // come over to where I am: friends-race.js
   bye: () => ({}),
 };
-const RATE = { me: [4, .5], honk: [3, 1], say: [3, .7], door: [3, .3], race: [2, .1], home: [2, .2], quit: [3, .3], ask: [2, .1], ans: [3, .3], item: [6, 2], grid: [2, .1], seat: [4, .3], line: [2, .1], at: [6, 3], fin: [3, .2], out: [4, .3], come: [2, .06], bye: [1, .1] };
+const RATE = { hit: [5, 3], me: [4, .5], honk: [3, 1], say: [3, .7], door: [3, .3], race: [2, .1], home: [2, .2], quit: [3, .3], ask: [2, .1], ans: [3, .3], item: [6, 2], grid: [2, .1], seat: [4, .3], line: [2, .1], at: [6, 3], fin: [3, .2], out: [4, .3], come: [2, .06], bye: [1, .1] };
 export const checkEvent = (data, known) => { if (!data || typeof data !== 'object' || Array.isArray(data) || !Object.hasOwn(SHAPES, data.e)) return null; const got = SHAPES[data.e](data, known); return got && { e: data.e, ...got }; };
 export const readEvent = (text, known) => { if (typeof text !== 'string' || text.length > EVENT_CHARS) return null; let d; try { d = JSON.parse(text); } catch { return null; } return checkEvent(d, known); };
 // one per player: true while they keep to a sensible pace. `bad` counts what was thrown away, and too much of it ends the connection.
@@ -91,8 +106,8 @@ export const makeTrack = () => {
       off = off === null ? o : Math.min(o, off + Math.min(.004, (o - off) * .02)); seq = p.seq; heard = now;               // the quickest trip is the truest clock
       const s = S[head]; for (const k in s) s[k] = p[k]; head = (head + 1) % N; n = Math.min(N, n + 1); return true;
     },
-    sample(now, out) {
-      if (!n) return false; const T = now - off - DELAY, last = at(n - 1); let a = at(0), b = null;
+    sample(now, out, delay = DELAY) {
+      if (!n) return false; const T = now - off - delay, last = at(n - 1); let a = at(0), b = null;
       if (T >= last.t) { // past the newest: carry on for a moment, then stop there
         const k = Math.min(T - last.t, AHEAD); out.x = last.x + last.vx * k; out.z = last.z + last.vz * k; out.y = last.y; out.vx = last.vx; out.vz = last.vz; out.heading = wrap(last.heading + last.turn * k); out.steer = last.steer; out.flags = last.flags; out.speed = T - last.t > AHEAD ? 0 : Math.hypot(last.vx, last.vz); return true; }
       for (let i = n - 1; i > 0; i--) if (at(i - 1).t <= T) { a = at(i - 1); b = at(i); break; }

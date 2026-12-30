@@ -26,6 +26,14 @@ for (let i = 0; i < 200; i++) ok('codes', N.isCode(N.newCode()) && N.isId(N.newI
   for (let go = true; go && turns < 40;) { go = false; for (const m of six) { const o = six.filter(x => x !== m); if (N.givesWay(m, o)) { m.car = N.freeCar(loan.filter(c => c !== m.car), new Set(o.map(x => x.car + '|' + x.paint))); go = true; turns++; } } }
   ok(`six cars for six people, after ${turns} swaps`, new Set(six.map(m => m.car)).size === 6); ok('whoever started keeps their car', six[0].car === 'wagon'); ok('a different paint is different enough', !N.givesWay({ id: 'b', car: 'van', paint: 'clam' }, [{ id: 'a', car: 'van', paint: 'stock', host: true }])); }
 
+// crashes
+{ const car = (x, z, vx, vz, heading = 0) => ({ x, y: 0, z, vx, vz, heading }), hit = (a, b) => { const c = N.contact(a, b); return c && { c, j: N.shove(a, b, c) }; };
+  const r = hit(car(0, 0, 0, 20), car(0, 4, 0, 0)); ok('running into a parked car', r && r.c.nz < -.99 && near(r.j, 12.4, .01)); const s = hit(car(0, 4, 0, 0), car(0, 0, 0, 20)); ok('and the parked one works out the same push', s && s.c.nz > .99 && near(s.j, r.j, .001));
+  ok('clear of each other', !hit(car(0, 0, 0, 20), car(0, 4.4, 0, 0)) && !hit(car(0, 0, 0, 0), car(2, 0, 0, 0))); ok('side by side they touch', hit(car(0, 0, 5, 0), car(1.7, 0, 0, 0))?.j > 3); ok('already parting', hit(car(0, 0, 0, -5), car(0, 4, 0, 0)).j === 0); ok('one in the air over the other', !hit(car(0, 0, 0, 20), { ...car(0, 3, 0, 0), y: 3 }));
+  ok('in the very same spot', Number.isFinite(hit(car(5, 5, 0, 1), car(5, 5, 0, 0)).c.nx)); ok('never harder than the limit', hit(car(0, 0, 0, 60), car(0, 4, 0, -60)).j === N.HARDEST);
+  ok('a knock on the nose turns it that way', N.twist(car(0, 0, 0, 0), 0, 3, 5, 0) > 0 && N.twist(car(0, 0, 0, 0), 0, -3, 5, 0) < 0 && Math.abs(N.twist(car(0, 0, 0, 0), 0, 3, 14, 14)) <= 2);
+  ok('hit', read({ e: 'hit', vx: -3.5, vz: 12, more: 1 })?.vz === 12); for (const o of [{ vx: 15, vz: 0 }, { vx: 1 }, { vx: '1', vz: 0 }, { vx: null, vz: 0 }]) ok('drops a hit: ' + JSON.stringify(o), !read({ e: 'hit', ...o })); const g = N.makeGuard(); let k = 0; for (let i = 0; i < 100; i++) if (g.event('hit', 50)) k++; ok('a flood of hits is cut', k === 5); const u = N.unpack(N.pack({ ...p, flags: N.FLAG.ghost }, 1, 1)); ok('the ghost mark gets through', u.flags === N.FLAG.ghost); }
+
 // pace
 { const g = N.makeGuard(); let got = 0; for (let i = 0; i < 1000; i++) if (g.pos(100 + i * .001)) got++; ok('a flood of positions is cut to ' + got, got <= 52); ok('and counted', g.bad > 900); const h = N.makeGuard(); let all = true; for (let i = 0; i < 1200; i++) all &&= h.pos(100 + i / 12); ok('a normal pace is never cut', all); let says = 0; for (let i = 0; i < 50; i++) if (h.event('say', 300)) says++; ok('a flood of words is cut', says === 3); }
 
