@@ -44,7 +44,7 @@ export const SIGHTS = [
   ['calendar', 'fire', 'A calendar the size of a door', 'Joe borrowed his calendar idea from the firehouse (21x5). Every month is still hydrant.'],
   ['rocker', 'retire', 'A chair that rocks by itself', 'Peter\'s mother, Thelma, moved to a retirement home (10x9). She is saving her seat.'],
 ];
-// What the banner plane and the blimp read, by place (the names come from buildings-names.js).
-export const BANNERS = ['bowling', 'harbor', 'zoo', 'golf', 'coffee', 'minimart', 'records', 'funland'];
+// A plane crosses the sky now and then, always with a personal message. The first is from the show: Neil's banner for Meg in 4x8, which runs out of room, so a second plane follows with the last word. The rest are ours.
+export const PERSONAL = ['MEG, I AM YOUR DESTINY. LOVE, NEIL. ALSO, HAVE\nYOU SEEN MY GOOD PEN? I FEEL LIKE I LOANED IT\nTO YOU IN PHYSICS, BUT I HAVEN\'T SEEN IT IN A', 'LOIS, I AM SORRY ABOUT THE CAR.\nALSO, ABOUT THE OTHER CAR. LOVE, PETER', 'THIS BANNER COST THE CITY $40,000.\nYOU ARE WELCOME. MAYOR WEST', 'WHOEVER BORROWED MY LADDER:\nI AM STILL ON THE ROOF', 'THE PILOT IS NEW.\nPLEASE WAVE IF THIS IS QUAHOG'];
 // The ice cream truck's tune, written for this game: [semitones from middle C, beats]. null is a rest.
 export const TUNE = [[4, 1], [11, 1], [9, .5], [7, .5], [2, 1], [5, 1], [12, 1], [10, .5], [9, .5], [5, 1], [7, .5], [9, .5], [14, 1], [11, 1], [6, 1], [7, 1.5], [null, .5], [16, .5], [14, .5], [9, 1], [11, .5], [7, .5], [2, 1], [5, 1], [4, 1], [11, 1], [12, 2]];

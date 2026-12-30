@@ -240,6 +240,7 @@
 4|8|R|TV|The Simpsons|The DVD commentary says this was Family Guy's first reference to the rival cartoon.
 4|8|R|Books & stage|Wolverine|Neil Goldman dresses up as this comic book hero.
 4|8|L|Contradictions and retcons|Carter goes gray first|In a framed picture on the wall, Carter Pewterschmidt already has gray hair and a gray mustache, while Barbara's hair is still black.
+4|8|L|Small facts|Neil runs out of banner|Neil hires a plane to tell Meg he is her destiny, then uses the rest of the banner to ask about a good pen he thinks he lent her in physics. The message is so long that a second plane has to follow with its last word.
 4|8|L|Small facts|Neil's clumsy escape|Neil tries to push himself away from Lois and accidentally grabs her chest.
 4|8|L|Time travel and other universes|The ipecac scene, in reverse|Brian and Stewie see the vomiting scene again in "Yug Ylimaf," this time running backward.
 4|8|L|Contradictions and retcons|The bunker gag changes history|Stewie's joke has Hitler and Eva Braun both die by taking drugs. In fact, Hitler also shot himself, while Braun only took poison.

@@ -24,6 +24,8 @@ const CSS = `
 .hud .goals.slim .gl,.hud .goals.slim .gb{display:none}.hud.touch .goals.slim .goal{pointer-events:none}
 @keyframes bm-full{to{stroke:#fff3a0}}
 @keyframes feel-in{from{transform:translateX(-50%) scale(.5)}}
+.hud .feel-say{left:auto;right:max(env(safe-area-inset-right),calc(var(--u)*.8));bottom:calc(max(env(safe-area-inset-bottom),var(--u)*.8) + var(--u)*10.8);transform:none;text-align:right;font-size:max(15px,calc(var(--u)*1.5))}.hud .feel-say.bounce{animation:none}
+@media (orientation:portrait) and (max-width:700px),(orientation:landscape) and (max-height:520px){.hud.touch .feel-say{bottom:auto;top:calc(max(env(safe-area-inset-top),var(--u)*.8) + var(--u)*11.5 + 40px);font-size:14px;max-width:60%}}
 @media (prefers-reduced-motion:reduce){.hud .speed.full .bm-on,.hud .feel-say.bounce{animation:none}}
 .hud.calm .speed.full .bm-on,.hud.calm .feel-say.bounce{animation:none}
 `;

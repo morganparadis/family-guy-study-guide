@@ -3,6 +3,7 @@
 //   hit(e)            the car ran into something: car.js reports it through feel.js
 //   bonus()           coins for a smashing streak, paid here, and how many (feel.js says it)
 //   price(id), step(id), fix(id)   one car's repair, for the garage
+//   at                the garage's spot on the street, which map.js shows too
 //   dress(id, group)  puts the same damage on the garage's own copy of a car
 // Damage is kept for each car in the saved game. It only counts while just driving around in a car of one's own:
 // races, missions, chases, the cup, the lessons, the daily run, boats, and borrowed cars cost nothing and slow nobody down.
@@ -22,7 +23,7 @@ const CSS = `
 @media (orientation:landscape){.hud.touch .fixer{top:max(env(safe-area-inset-top),calc(var(--u)*.8));width:42%}}
 @media (orientation:portrait) and (max-width:700px){.hud.touch:has(.fixer:not([hidden])) .goals{visibility:hidden}}
 `;
-const SHOP = { slug: 'quagmire', name: 'Quagmire\'s garage', r: 2.4 };                       // a real garage from the show, next door to where every drive starts
+const SHOP = { slug: 'quagmire', name: 'Quagmire\'s garage', r: 2.4 }, GREEN = '#35c46a';                       // a real garage from the show, next door to where every drive starts
 const round = v => Math.round(v * 100) / 100;
 
 export const buildDamage = ctx => {
@@ -67,18 +68,18 @@ export const buildDamage = ctx => {
   const pips = [...sign.querySelectorAll('i')]; sign.addEventListener('click', () => { sign.blur(); ctx.menu?.garage?.(car.id); });
   let signKey = ''; const drawSign = () => { const n = free() && !asking() && !ctx.menu?.screen ? step(car.id) : 0, key = n ? n + '|' + price(car.id) : ''; if (key === signKey) return; signKey = key; sign.hidden = !n; if (!n) return; pips.forEach((p, i) => p.classList.toggle('on', i < n)); sign.title = `${NAMES[n]}: fix it for ${price(car.id)} coins (garage)`; sign.setAttribute('aria-label', `${NAMES[n]}, damage ${n} of 4. Open the garage to fix it for ${price(car.id)} coins`); };
 
-  // ---- the repair spot: the driveway by Quagmire's garage. The price is up before the car gets there ----
+  // ---- the garage on the map: the driveway by Quagmire's garage. Stop in the ring and the garage opens: cars, paint, horns, and repairs ----
   const lot = ctx.world.net?.named?.[SHOP.slug], at = lot?.drive ? { x: lot.drive.x, z: lot.drive.z } : null, card = doc.createElement('div'); card.className = 'fixer'; card.hidden = true; card.setAttribute('role', 'status'); hud.el.append(card);
-  let ring = null, cardKey = '', cardT = 0, doneT = 0;
-  const drawCard = (key, text) => { if (key === cardKey) return; cardKey = key; card.hidden = !key; cardT = 0; if (key) { card.innerHTML = '<b></b><span></span>'; card.firstChild.textContent = SHOP.name; card.lastChild.textContent = text; } };
-  const dropRing = () => { if (ring) { ctx.missions?.fx?.remove(ring); ring = null; } play.pins.delete('repair'); };
-  const spot = dt => { if (!at) return; const n = free() ? price(car.id) : 0, d = Math.hypot(state.x - at.x, state.z - at.z), fx = ctx.missions?.fx;
-    if (n && !play.pins.has('repair')) play.pins.set('repair', { x: at.x, z: at.z, color: '#9fd4f5', shape: 'ring' });
-    if (!n) { if (ring || play.pins.has('repair')) dropRing(); } else if (!ring && d < 120 && fx?.beacon) ring = fx.add(fx.beacon(at.x, at.z, SHOP.r, '#9fd4f5', 'Repairs')); else if (ring && d > 150) { fx.remove(ring); ring = null; }
-    if (doneT > 0) { if ((doneT -= dt) <= 0 || asking() || play.busy) { doneT = 0; drawCard('', ''); } return; }
-    if (!n || d > 24 || asking() || ctx.menu?.screen) return drawCard('', '');
-    const can = save.coins >= n; drawCard(n + '|' + can, can ? `Fix everything for ${n} coins. Roll into the blue ring to pay.` : `A repair costs ${n} coins and you have ${save.coins}. Every right answer fixes some for free.`); cardT += dt;
-    if (can && cardT > 1.2 && d < SHOP.r + .5 && state.speed < 8 && fix(car.id)) { car.fx.twinkle(state.x, state.y, state.z); drawCard('done', `Good as new for ${n} coins. Drive safe, or do not.`); doneT = 3; } };
+  let ring = null, cardKey = '', still = 0, armed = false;
+  const drawCard = (key, text) => { if (key === cardKey) return; cardKey = key; card.hidden = !key; if (key) { card.innerHTML = '<b></b><span></span>'; card.firstChild.textContent = SHOP.name; card.lastChild.textContent = text; } };
+  const dropRing = () => { if (ring) { ctx.missions?.fx?.remove(ring); ring = null; } play.pins.delete('garage'); };
+  const spot = dt => { if (!at) return; if (play.busy) { if (ring || play.pins.has('garage')) dropRing(); return drawCard('', ''); }
+    const n = free() ? price(car.id) : 0, d = Math.hypot(state.x - at.x, state.z - at.z), fx = ctx.missions?.fx;
+    if (!play.pins.has('garage')) play.pins.set('garage', { x: at.x, z: at.z, color: GREEN, shape: 'shop' });
+    if (ring?.gone) ring = null; if (!ring && d < 120 && fx?.beacon) ring = fx.add(fx.beacon(at.x, at.z, SHOP.r, GREEN, 'Garage')); else if (ring && d > 150) { fx.remove(ring); ring = null; }
+    if (d > 7) armed = true; if (d > 11 || !armed || asking() || ctx.menu?.screen) { still = 0; return drawCard('', ''); }
+    drawCard('g' + n, n ? `Stop in the green ring to spend your coins. Repairs cost ${n}.` : 'Stop in the green ring to spend your coins.');
+    still = d < SHOP.r + 1 && state.speed < 3 ? still + dt : 0; if (still > .35) { still = 0; armed = false; drawCard('', ''); ctx.menu?.garage?.(n ? car.id : undefined); } };
 
   // ---- every frame ----
   const warmed = wear.warm(); warmed.position.set(state.x, state.y - 2, state.z); scene.add(warmed); let warmN = 4, time = 0, smokeT = 0, slowT = 0;
@@ -88,7 +89,7 @@ export const buildDamage = ctx => {
     if (shownStep === 4 && (smokeT -= dt) <= 0) { smokeT = ctx.look.reducedMotion ? .7 : .24; const s = Math.sin(state.heading), k = Math.cos(state.heading), z = (model.length || 4.4) * .34; car.fx.steam(state.x + s * z, state.y + 1, state.z + k * z, body.vx, body.vz, .45); }
     if ((slowT -= dt) > 0) return; const gone = .1 - slowT; slowT = .1; body.worn = paceOf(level(car.id), save.coins, now); drawSign(); spot(gone); // ten times a second is plenty for the rest
     if (words && (wordsT -= gone) > 0) { if (!asking() && !ctx.menu?.screen) { ctx.feel?.say(words, 1800); words = ''; } } else words = '';
-    if (!kept.told && shownStep && now && !asking() && !ctx.menu?.screen && !hud.paused) { kept.told = true; play.keep(); hud.hint(`Dented! Right answers fix the car for free, or pay in the garage${hud.el.classList.contains('touch') ? '' : ' (G)'}.`, 8000); }
+    if (!kept.told && shownStep && now && !asking() && !ctx.menu?.screen && !hud.paused) { kept.told = true; play.keep(); hud.hint(`Dented! Right answers fix the car for free, or pay at the garage, the green $ on your map.`, 8000); }
   };
   return { hit, bonus, price, step, fix, dress, update, name: id => NAMES[step(id)], shop: SHOP.name, at, FREE, get on() { return on(); }, get level() { return level(car.id); } };
 };

@@ -1,5 +1,5 @@
 // The soundtrack: original tunes played live by a synthesized band (music-synth.js) from note data (music-songs.js).
-// Free roam rotates three songs. A mission plays the same song faster with more players. Police stars bring the chase tune, one layer per star.
+// Free roam rotates three songs. A mission plays the same song faster with more players. A race has its own tune from the countdown on, and its last lap adds players. Police stars bring the chase tune, one layer per star.
 // A question card gets a quiet vamp, the title screen has its own theme, and answers, missions, tapes, and new cars get short stings.
 // Songs change on a beat with a cross-fade. Notes are scheduled a third of a second ahead by a timer, so a slow frame never makes the band stumble.
 // Options: ctx.play.save.options.music (on unless false) and .musicVolume (0 to 1, default MUSIC_VOLUME). The sound switch (V) silences it too. N turns the music on and off, Shift+N skips to the next song.
@@ -8,8 +8,8 @@ import { inTurn, inTurnNow } from './car-audio.js';
 import { song, sting, ROAM, IDS, STING_IDS } from './music-songs.js';
 
 export const MUSIC_VOLUME = .25;
-const AHEAD = .32, EVERY = 45;
-const LEVEL = { title: 1, think: .6, chase: 1, roam: .9, mission: 1 };
+const RACES = new Set(['race', 'cup', 'friends-race']), AHEAD = .32, EVERY = 45;
+const LEVEL = { title: 1, think: .6, chase: 1, roam: .9, mission: 1, race: 1 };
 
 // one song playing into one deck. t0 is when its current bar starts.
 const makePlayer = (s, deck, t0, bar = 0, level = 1, mul = 1) => ({ s, deck, t0, bar, i: 0, level, mul, wantLevel: level, wantMul: mul, beat: 60 / (s.bpm * mul), stop: Infinity, onBar: null });
@@ -42,6 +42,7 @@ export const buildMusic = ctx => {
     if (scr === 'title') { want.id = mode = 'title'; return; }
     if (tr?.cardOpen || scr === 'question') { want.id = mode = 'think'; return; }
     if (stars > 0) { want.id = mode = 'chase'; want.level = stars; want.mul = 1 + .02 * (stars - 1); return; }
+    if (RACES.has(play.busy)) { want.id = mode = 'race'; const r = play.busy === 'race' ? ctx.races?.run : null; if (r && r.prog > r.c.goal - Math.max(r.c.laps > 1 ? r.c.lap : 0, r.c.goal * .25)) { want.level = 2; want.mul = 1.05; } return; }
     const busy = !!(play.busy || ctx.missions?.active);
     want.id = ROAM[roam]; mode = busy ? 'mission' : 'roam'; if (busy) { want.level = 2; want.mul = 1.1; }
   };
@@ -78,7 +79,7 @@ export const buildMusic = ctx => {
   const ready = (sr, then) => {
     if (stock?.sr !== sr) stock = makeStock(sr); const k = stock, had = new Set(), line = then ? inTurnNow : inTurn;
     const parts = id => song(id).bars.flatMap(b => b.events).filter(e => !k.has(e.i, e.n) && !had.has(e.i + e.n) && had.add(e.i + e.n)).map(e => () => k.make(e.i, e.n));
-    const first = ['title', ROAM[roam]], rest = ['think', 'chase', ...ROAM.filter(id => id !== ROAM[roam])];
+    const first = ['title', ROAM[roam]], rest = ['think', 'chase', 'race', ...ROAM.filter(id => id !== ROAM[roam])];
     line(() => k.room(), () => k.hiss(), ...first.map(id => () => song(id)), () => { line(...first.flatMap(parts), ...(then ? [then] : [])); inTurn(...rest.map(id => () => song(id)), () => inTurn(...rest.flatMap(parts), ...STING_IDS.flatMap(id => sting(id).events).filter(e => !k.has(e.i, e.n)).map(e => () => k.make(e.i, e.n)))); });
   };
   if (on && opts.sound !== false) ready(48000); // nearly every sound device runs at this rate, and start() checks

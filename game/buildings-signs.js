@@ -82,7 +82,7 @@ export const makeFigures = k => {
   return (i, x, y, z, s = 1, turn = .5) => at(x, y, z, 0, () => { box(M, -.5, 0, -.4, .5, .3, .4, '#3a3a3e', NY); at(0, .3, 0, turn, F[figureOf(i)], false, s); });
 };
 
-// Floating name tags for named places: a white box with a thick black edge and the HUD's lettering. They face the camera and fade away up close.
+// Floating name tags, for whatever still asks for one (named places do not: the map has their names): a white box with a thick black edge and the HUD's lettering. They face the camera and fade away up close.
 export const makeTags = (ctx, group) => {
   const { THREE } = ctx, tags = [];
   const draw = (cv, text) => { const g = cv.getContext('2d'), W = cv.width, H = cv.height, r = 34, bw = W - 16, bh = H - 62; g.clearRect(0, 0, W, H); g.lineJoin = 'round';
@@ -93,7 +93,7 @@ export const makeTags = (ctx, group) => {
   // a long name goes on two lines, broken at the space nearest its middle, so it can be read from the road
   const split = text => { if (text.length < 17) return [text]; let at = -1; for (let i = 0; i < text.length; i++) if (text[i] === ' ' && Math.abs(i - text.length / 2) < Math.abs(at - text.length / 2)) at = i; return at < 0 ? [text] : [text.slice(0, at), text.slice(at + 1)]; };
   const add = (slug, text, x, y, z) => { const cv = document.createElement('canvas'); cv.width = 64 * Math.max(6, Math.min(12, Math.ceil(split(text).length > 1 ? Math.max(...split(text).map(t => t.length)) * .62 + 2 : text.length * .9 + 2))); cv.height = 224; draw(cv, text);
-    const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4; const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, fog: false }), sp = new THREE.Sprite(mat), h = 3.3;
+    const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4; const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, fog: false }), sp = new THREE.Sprite(mat), h = 2.2;
     sp.scale.set(h * cv.width / cv.height, h, 1); sp.center.set(.5, 0); sp.position.set(x, y, z); sp.renderOrder = 5; sp.name = 'tag-' + slug; sp.visible = false; group.add(sp); tags.push({ slug, text, x, z, sp, cv, tex, h, w: h * cv.width / cv.height });
     document.fonts?.load(`40px ${FONT}`).then(() => { draw(cv, text); tex.needsUpdate = true; }).catch(() => {}); };
   // far away the tag grows a little so it stays readable; inside 34 m it fades, inside 16 m it is gone
@@ -102,8 +102,8 @@ export const makeTags = (ctx, group) => {
   let V = null; const claim = (pos, y, w, h, cam) => { V ||= new THREE.Vector3(); V.copy(pos); V.y += y; V.applyMatrix4(cam.matrixWorldInverse); const z = -V.z; if (z < 1) return true; const x = V.x / z, b = V.y / z, hw = w / 2 / z, hh = h / z;
     for (const r of taken) if (Math.abs(x - r[0]) < (hw + r[2]) * .94 && b < r[1] + r[3] && r[1] < b + hh) return false; taken.push([x, b, hw, hh]); return true; };
   const update = s => { const cam = ctx.car?.camera; order.length = taken.length = 0;
-    for (const t of tags) { t.d = Math.hypot(t.x - s.x, t.z - s.z); const a = Math.max(0, Math.min(1, (t.d - 16) / 18)), k = 1 + Math.max(0, Math.min(1.5, (t.d - 40) / 40));
-      if (a <= .02 || t.d > 190) { t.sp.visible = false; t.on = 0; continue; } t.a = a; t.sp.scale.set(t.w * k, t.h * k, 1); order.push(t); }
+    for (const t of tags) { t.d = Math.hypot(t.x - s.x, t.z - s.z); const a = Math.max(0, Math.min(1, (t.d - 16) / 18)), k = 1 + Math.max(0, Math.min(1, (t.d - 40) / 60));
+      if (a <= .02 || t.d > 140) { t.sp.visible = false; t.on = 0; continue; } t.a = a; t.sp.scale.set(t.w * k, t.h * k, 1); order.push(t); }
     boards.length = 0; if (cam) for (const b of ctx.missions?.fx?.kept || []) if (b.board?.visible && b.obj.visible) { b.d = Math.hypot(b.x - s.x, b.z - s.z); boards.push(b); }
     boards.sort(byD); for (const b of boards) b.board.material.opacity = claim(b.obj.position, b.board.position.y - b.board.scale.y / 2, b.board.scale.x, b.board.scale.y, cam) ? 1 : 0;
     order.sort(byD); for (const t of order) { const free = !cam || claim(t.sp.position, 0, t.sp.scale.x, t.sp.scale.y, cam); t.on = Math.max(0, Math.min(1, (t.on ?? 0) + (free ? .08 : -.12))); t.sp.visible = t.on > .02; t.sp.material.opacity = t.a * t.on; } };

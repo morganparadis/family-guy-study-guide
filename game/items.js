@@ -1,4 +1,4 @@
-// Street items: one thing at a time to use on the road, won with right answers.
+// Street items: things to use on the road, won with right answers. You hold one, and a tackle box can give you a spare for after it.
 //   Getting one  - a right answer at an arch gives one about half the time (never two misses in a row), and yellow tackle boxes on some streets ask one quick question.
 //   Using one    - F, the right stick pressed in, or the picture on the screen.
 //   Alone        - items act on traffic, patrol cars, the poultry truck, things in the street, and coins.
@@ -27,6 +27,7 @@ const CSS = `
 .drive .item.on{display:grid}.drive.off .item{display:none}
 .drive .item svg{width:calc(var(--u)*4.6);height:calc(var(--u)*4.6);min-width:44px;min-height:44px;display:block;margin:auto}
 .drive .item kbd{position:absolute;right:-6px;top:-8px;background:#ffd60a;border:3px solid #111;border-radius:8px;padding:2px 7px;font:inherit}
+.drive .item em{position:absolute;left:-6px;top:-8px;background:#111;color:#fff;border-radius:8px;padding:3px 7px;font:inherit}.drive .item em[hidden]{display:none}
 .drive .item i{display:none;width:100%;height:8px;border:2px solid #111;border-radius:99px;background:#fff;overflow:hidden}.drive .item i s{display:block;height:100%;background:#d2161e;transform-origin:0 50%}
 .drive .item.going{background:#fff3b8}.drive .item.going i{display:block}.drive .item.going kbd{display:none}
 .drive .item.pop{animation:item-pop .35s cubic-bezier(.2,1.6,.4,1)}@keyframes item-pop{from{transform:scale(.4)}}
@@ -53,20 +54,20 @@ export const buildItems = ctx => {
 
   // ---- the button: a picture, its name, and a bar while the item is working ----
   if (!document.getElementById('items-css')) { const s = document.createElement('style'); s.id = 'items-css'; s.textContent = CSS; document.head.append(s); }
-  const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'item'; btn.innerHTML = '<span class="pic"></span><span class="nm"></span><kbd>F</kbd><i aria-hidden="true"><s></s></i>'; ctx.car.input.el.append(btn);
-  const pic = btn.querySelector('.pic'), nm = btn.querySelector('.nm'), bar = btn.querySelector('s'); let shown = '', barAt = -1;
-  const showSlot = pop => { const id = held || (going.t > 0 ? going.id : ''), key = id + (held ? '!' : ''); if (key === shown) return; shown = key; btn.classList.toggle('on', !!id); btn.classList.toggle('going', !!id && !held); if (!id) return;
-    pic.innerHTML = ICONS[id]; nm.textContent = ITEMS[id].name; btn.setAttribute('aria-label', held ? `Use the item: ${ITEMS[id].name}. ${ITEMS[id].tip}` : `${ITEMS[id].name} is working`); btn.classList.remove('pop'); if (pop && !calm()) { void btn.offsetWidth; btn.classList.add('pop'); } };
+  const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'item'; btn.innerHTML = '<span class="pic"></span><span class="nm"></span><kbd>F</kbd><em hidden>+1</em><i aria-hidden="true"><s></s></i>'; ctx.car.input.el.append(btn);
+  const pic = btn.querySelector('.pic'), nm = btn.querySelector('.nm'), bar = btn.querySelector('s'), more = btn.querySelector('em'); let shown = '', barAt = -1;
+  const showSlot = pop => { const id = held || (going.t > 0 ? going.id : ''), key = id + (held ? '!' : '') + spare; if (key === shown) return; shown = key; btn.classList.toggle('on', !!id); btn.classList.toggle('going', !!id && !held); if (!id) return;
+    pic.innerHTML = ICONS[id]; nm.textContent = ITEMS[id].name; more.hidden = !spare; btn.setAttribute('aria-label', held ? `Use the item: ${ITEMS[id].name}. ${ITEMS[id].tip}${spare ? '. Next: ' + ITEMS[spare].name : ''}` : `${ITEMS[id].name} is working`); btn.classList.remove('pop'); if (pop && !calm()) { void btn.offsetWidth; btn.classList.add('pop'); } };
 
   // ---- what you hold ----
-  let on = save.options.items !== false, held = '', bag = [], dry = 0, told = 0, tellT = 0, time = 0, asking = false, padWas = true, nagT = 0;
+  let on = save.options.items !== false, held = '', spare = '', bag = [], dry = 0, told = 0, tellT = 0, time = 0, asking = false, padWas = true, nagT = 0;
   const going = { id: '', t: 0, of: 1 };                                                       // the item working on your own car
   const blocked = () => !!(hud.paused || T()?.cardOpen || car.frozen || ctx.menu?.screen);
   const draw = () => { // every item comes round before any repeats; in a chase, coins can wait
     if (!bag.length) { bag = [...IDS]; for (let i = bag.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)), t = bag[i]; bag[i] = bag[j]; bag[j] = t; } }
     const k = ctx.cops?.stars > 0 ? bag.findIndex(i => i !== 'magnet') : 0; return bag.splice(Math.max(0, k), 1)[0]; };
-  const give = (id, later = .01) => { if (!on || held) return false; id ||= draw(); if (!ITEMS[id]) return false; held = id; padWas = true; tellT = later; SOUND.get(); showSlot(true); play.emit('item-got', { id }); return true; };
-  const tell = () => { if (!held) return; const i = ITEMS[held]; say(told++ < 4 ? `${i.name}! ${ctx.car.input.el.classList.contains('touch') ? 'Tap it to use it' : 'Press F to use it'}` : i.name, 2200); };
+  const give = (id, later = .01, extra = false) => { if (!on || held && (!extra || spare)) return false; id ||= draw(); if (!ITEMS[id]) return false; if (held) { spare = id; SOUND.get(); showSlot(true); say(`Spare item: ${ITEMS[id].name}`, 1800); play.emit('item-got', { id }); return true; } held = id; padWas = true; tellT = later; SOUND.get(); showSlot(true); play.emit('item-got', { id }); return true; };
+  const tell = () => { if (!held) return; const i = ITEMS[held]; if (told++ < 2) say(`${i.name}: ${ctx.car.input.el.classList.contains('touch') ? 'tap it to use it' : 'press F to use it'}`, 2200); /* its picture says the rest */ };
   play.on('answer', e => { if (!on || held || asking || play.busy === 'daily' || !e?.right || !T()?.arches?.active) return; if (Math.random() < .5 || ++dry > 1) { dry = 0; give('', 1); } });
 
   // ---- who is around: fills a list that is used again and again ----
@@ -107,7 +108,7 @@ export const buildItems = ctx => {
   };
   const send = (n, at) => { const F = ctx.friends; if (!F?.active || !SHARED.has(n)) return; try { F.send('item', { item: WIRE.indexOf(n), x: +(at?.[0] ?? car.x).toFixed(2), z: +(at?.[1] ?? car.z).toFixed(2), heading: +car.heading.toFixed(3), target: '' }); } catch (e) { console.warn('item was not sent', e); } };
   const use = () => { if (!on || !held || blocked()) return false; if (play.busy === 'daily') { say('No items in the daily run'); return false; }
-    const id = held, i = ITEMS[id]; held = ''; tellT = 0; if (i.last) stop(); const at = act[id](); if (i.last) { going.id = id; going.t = going.of = i.last; barAt = -1; } SOUND[id](); send(id, at); showSlot(); play.emit('item-used', { id }); return true; };
+    const id = held, i = ITEMS[id]; held = spare; spare = ''; tellT = 0; if (i.last) stop(); const at = act[id](); if (i.last) { going.id = id; going.t = going.of = i.last; barAt = -1; } SOUND[id](); send(id, at); showSlot(); play.emit('item-used', { id }); return true; };
 
   // ---- getting hit ----
   let hitT = 0, hitOf = 1, safeT = 0, slickT = 0, spin = 1, slickP = null, grip0 = 0, yaw0 = 0;
@@ -145,12 +146,12 @@ export const buildItems = ctx => {
     return out; })();
   const close = []; let lookT = 0;
   const openBox = async b => { const t = T(); if (!t?.card || !t.question) return; const q = t.question({ short: true }); if (!q) return; asking = true; b.back = time + 60; const v = clamp(car.forward || 0, 0, 24);
-    try { const r = await t.card({ question: q, title: 'Tackle box' }); if (r?.right) give('', .3); else if (!r?.canceled) say('It stays shut this time', 1600); } catch (e) { console.warn('tackle box question failed', e); }
+    try { const r = await t.card({ question: q, title: 'Tackle box' }); if (r?.right) give('', .3, true); else if (!r?.canceled) say('It stays shut this time', 1600); } catch (e) { console.warn('tackle box question failed', e); }
     asking = false; safeT = Math.max(safeT, 1.5); if (!car.frozen) { body.vx = Math.sin(body.heading) * v * .85; body.vz = Math.cos(body.heading) * v * .85; } }; // roll on at about the speed you came in with
   const findBoxes = () => { close.length = 0; for (const b of boxes) { const d2 = (b.x - car.x) ** 2 + (b.z - car.z) ** 2; if (b.back && time > b.back && d2 > 3600) b.back = 0; const show = !b.back && !play.busy && d2 < 32400 && close.length < ROOM.boxes;
     if (show) { close.push(b); if (!play.pins.has(b.id)) play.pins.set(b.id, b.pin); } else if (play.pins.has(b.id)) play.pins.delete(b.id); } };
   const nag = t => { if (nagT < 0) { nagT = 5; say(t, 1600); } };
-  const touchBox = () => { for (const b of close) { if (b.back || (b.x - car.x) ** 2 + (b.z - car.z) ** 2 > 6.8 || Math.abs(b.y - car.y) > 3) continue; if (held) nag('Use your item first'); else if (ctx.cops?.stars > 0) nag('Lose the patrol cars first'); else if (!play.busy && !asking && !T()?.busy) openBox(b); } };
+  const touchBox = () => { for (const b of close) { if (b.back || (b.x - car.x) ** 2 + (b.z - car.z) ** 2 > 6.8 || Math.abs(b.y - car.y) > 3) continue; if (spare) nag('You are holding two items. Use one first'); else if (ctx.cops?.stars > 0) nag('Lose the patrol cars first'); else if (!play.busy && !asking && !T()?.busy) openBox(b); } };
 
   // ---- drawing ----
   const set = (mesh, n, x, y, z, rx, ry, s = 1) => { O.position.set(x, y, z); O.rotation.set(rx, ry, 0); O.scale.setScalar(s); O.updateMatrix(); mesh.setMatrixAt(n, O.matrix); };
@@ -190,7 +191,7 @@ export const buildItems = ctx => {
     if (slickT > 0) { slickT -= dt; const P = ctx.car.physics.spec; if (P !== slickP) { unslick(); slickP = P; grip0 = P.grip; yaw0 = P.yawResp; P.grip *= .55; P.yawResp *= .3; } if (ok && !calm()) body.yawRate += Math.sin(time * 4.2) * 2 * dt * Math.min(1, Math.abs(car.speed) / 12); if (slickT <= 0) unslick(); }
     if (safeT > 0) safeT -= dt; };
 
-  const clear = () => { stop(); held = ''; hitT = slickT = safeT = tellT = 0; turned(0); unslick(); for (const l of [spills, crates, barrels, waves, dizzy]) for (const o of l) o.t = 0; for (const b of boxes) play.pins.delete(b.id); close.length = 0; live = 0; for (const k in M) count(M[k], 0); showSlot(); };
+  const clear = () => { stop(); held = spare = ''; hitT = slickT = safeT = tellT = 0; turned(0); unslick(); for (const l of [spills, crates, barrels, waves, dizzy]) for (const o of l) o.t = 0; for (const b of boxes) play.pins.delete(b.id); close.length = 0; live = 0; for (const k in M) count(M[k], 0); showSlot(); };
 
   // ---- every frame ----
   let warm = 2; // the first two frames, still behind the loading screen, draw one of everything far below the town, so nothing has to be prepared mid-drive

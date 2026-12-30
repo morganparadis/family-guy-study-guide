@@ -45,7 +45,8 @@ export const buildTrivia = ctx => {
   let theme = null; // holiday-event.js sets this: now and then it gives { only: a set of question ids, title } for a question with no subject or level of its own, asked while just driving around
   const question = (o = {}) => { open(); if (!bank.size) return null;
     const t = !o.about && !o.kind && o.level === undefined && play.busy == null && theme?.(), q = t && session.next({ level, avoid: o.avoid, only: t.only, short: !!(o.short || o.fit === 'gate') }); if (q) { q.holiday = t.title; return q; }
-    return session.next({ level: o.level ?? level, about: o.about, kind: o.kind, avoid: o.avoid, stay: o.stay, short: !!(o.short || o.fit === 'gate') }); };
+    let lv = o.level ?? level; if (lv === 2 && !o.about && !o.kind && (o.short || o.fit === 'gate') && Math.random() < .65) lv = 3; // few of the easiest questions fit on the arches, so most come from the next level up, or two friends keep getting the same ones
+    return session.next({ level: lv, about: o.about, kind: o.kind, avoid: o.avoid, stay: o.stay, short: !!(o.short || o.fit === 'gate') }); };
 
   // ---- the study record ----
   const missed = [], stats = { get right() { return rec.right; }, get wrong() { return rec.wrong; }, get best() { return rec.best; }, topics: rec.topics };
@@ -91,13 +92,15 @@ export const buildTrivia = ctx => {
   const lost = t => ({ right: false, picked: -1, time: t || 0, coins: 0, streak, canceled: true });
   const done = (j, result) => { if (job === j) job = null; play.pins.delete('gates'); play.gateRoute = null; j.resolve(result); if (queued && !job) { const n = queued; queued = null; n(); } };
   const startRead = (j, result, why) => { // the answer and the reason stay up until read; no timer runs meanwhile
-    j.phase = 'read'; j.result = result; j.readAll = j.read = readTime(j.shown || j.q, j.shownPick ?? result.picked) * (result.skipped ? .75 : 1); if (car()?.state && !car().state.frozen) j.readAll = j.read = Math.min(j.read, result.right ? 4.5 : 7); /* on the road, it gets out of the way */ result.note = j.o.note ? j.o.note(result) : noteOf(result);
-    if (ui.banner.phone) j.readAll = j.read = result.right ? 1.8 : 3; // on a phone the road matters more: one short line, and a tap for the reason
+    j.phase = 'read'; j.result = result; j.readAll = j.read = readTime(j.shown || j.q, j.shownPick ?? result.picked) * (result.skipped ? .75 : 1); if (car()?.state && !car().state.frozen) j.readAll = j.read = Math.min(j.read, result.right ? 2.5 : 9); /* on the road: long enough to read, and X or the corner button closes it sooner */ result.note = j.o.note ? j.o.note(result) : noteOf(result);
+    if (ui.banner.phone) j.readAll = j.read = result.right ? 1.8 : 6; // on a phone the road matters more: one short line, a tap for the reason, and a button that closes it
     ui.banner.result(j.shown || j.q, { right: result.right, picked: j.shownPick ?? result.picked, note: result.note }, headOf(result, why)); if (!result.skipped) chime(result.right);
   };
   // phones: the whole question while there is something to read, then only the answers. A tap brings the question back for a while
   const shrink = (j, dt, m) => { if (!ui.banner.phone) return ui.banner.small(false); j.look = (j.look ?? Math.max(4, Math.min(9, 2 + (j.q.q + ' ' + j.q.options.join(' ')).split(/\s+/).length / 4))) - dt; ui.banner.small(j.look <= 0 || (m < 32 && !j.again)); };
   ui.banner.onTap = () => { const j = job; if (!j) return; if (j.phase === 'read') { if (j.opened) return endRead(j); j.opened = true; j.readAll = j.read = readTime(j.shown || j.q, j.shownPick ?? j.result.picked); ui.banner.open(); } else { j.look = 5; j.again = true; ui.banner.small(false); } };
+  const shut = () => { if (job?.phase !== 'read' || ui.card.open) return false; endRead(job); return true; };
+  ui.banner.onClose = shut; addEventListener('keydown', e => { if (e.code === 'KeyX' && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName) && !hud?.paused && shut()) e.preventDefault(); });
   const endRead = j => { ui.banner.hide(); arches.lower(); done(j, j.result); };
   const finish = (j, picked, why) => { const r = settle(j.q, picked, j.t, j.o); arches.mark(j.q.answer, picked); play.pins.delete('gates'); play.gateRoute = null; startRead(j, r, why); };
   const dist = at => { const s = car()?.state; return s && at ? Math.hypot(at.x - s.x, at.z - s.z) : 0; };

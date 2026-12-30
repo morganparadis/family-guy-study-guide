@@ -236,6 +236,22 @@ const SONGS = {
     },
     form: ['intro', { s: 'A', dbl: 'gtr', dblOct: -12 }, { s: 'A2', dbl: 'gtr', dblOct: -12 }, 'B', { s: 'A2', dbl: 'gtr', dblOct: -12 }], loop: 1 },
 
+  // The race: fast, straight eighths in E minor. Twangy guitar up front, organ in the middle, a low-string break. The last lap adds claps and horn punches.
+  race: { name: 'Checkered Past', bpm: 178, swing: .5, key: 4, mission: true, feel: { bass: 'surf', drums: 'surf', comp: 'mute', organ: 'pad' }, lead: 'gtr',
+    sections: {
+      intro: { chords: 'Em | Em | C | B7', lead: 'e3 e3 g3 e3 a3 e3 g3 b3 | e3 e3 g3 e3 bb3 a3 g3 d3 | c3 c3 e3 c3 g3 e3 g3 c4 | b2 b2 d#3 f#3 a3 f#3 b3:2!', brass: '-:8 | -:6 e5. g5. | -:8 | -:4 b4. d#5. f#5:2!' },
+      A: { chords: 'Em | Em | G | D | Em | C | Am | B7',
+        lead: 'e5:2 e5. g5 - e5 b5:2 | a5 g5 e5:2 - d5 e5:2 | g5:2 g5. b5 - g5 d6:2 | a5:2 f#5 d5 a4:2 d5 f#5 | e5:2 e5. g5 - e5 b5:2 | c6:2 b5 g5 e5:2 g5 c6 | a5 c6 e6:2 c6 a5 e5:2 | f#5:2 a5 b5 d#6:2! b5. -',
+        brass: '-:8 | -:6 b4. e5. | -:8 | -:6 a4. d5. | -:8 | -:6 g4. c5. | -:8 | -:5 f#5. a5. b5!' },
+      B: { chords: 'C | D | Em | Em | Am | C | D | B7', by: 'organ', feel: { comp: 'strum', organ: 'none' },
+        lead: 'g5:3 e5:3 c5:2 | a5:3 f#5:3 d5:2 | b5:4 a5:2 g5:2 | e5:6 -:2 | c6:3 a5:3 e5:2 | g5:3 c6:3 e6:2 | d6:3 a5:3 f#5:2 | b5:4 d#6:2 f#6. -',
+        brass: '-:8 | -:5 d5. f#5. - | -:8 | -:4 e5. - g5. b5. | -:8 | -:5 e5. g5. - | -:8 | b4. - d#5. - f#5. - a5:2!' },
+      low: { chords: 'Em | Em | G | G | C | C | B7 | B7', feel: { comp: 'none', organ: 'skank' },
+        lead: 'e3 e3 g3 e3 a3 g3 e3 d3 | e3:2 b3 a3 g3 e3 d3 b2 | g2 g3 b3 g3 d4 b3 g3 d3 | g3:2 d4 b3 a3 g3 d3 b2 | c3 e3 g3 c4 e4 c4 g3 e3 | c3:2 g3 a3 c4:2 g3 e3 | b2 d#3 f#3 b3 a3 f#3 d#3 f#3 | b3 c#4 d#4 f#4 b4:2! -:2',
+        brass: '-:8 | -:6 e5. b5. | -:8 | -:6 d5. g5. | -:8 | -:6 e5. g5. | -:8 | -:4 f#5. - b5:2!' },
+    },
+    form: ['intro', 'A', { s: 'A', dbl: 'vibes' }, 'B', 'A', 'low', { s: 'B', lead: 'whistle' }, { s: 'A', dbl: 'organ' }], loop: 1 },
+
   // Under a question card: a soft, slow vamp in F that leaves room to think.
   think: { name: 'Mull It Over', bpm: 92, swing: .5, key: 5, feel: { bass: 'bossa', drums: 'bossa', comp: 'none', organ: 'pad' }, lead: 'vibes',
     sections: {

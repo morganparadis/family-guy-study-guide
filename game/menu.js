@@ -29,6 +29,8 @@ const CONTROLS = [
   ['Back on the road', 'R', 'Select', 'Reset button'],
   ['All sound', 'V', 'Start', 'Sound button'],
   ['Map of the town', 'M', 'In the pause menu', 'Tap the round map'],
+  ['Zoom the round map', '+ and \u2212, or the mouse wheel over it', '', 'Tap it for the full map, which zooms'],
+  ['Close the answer', 'X', '', 'Tap the \u00d7'],
   ['Garage (spend coins)', 'G', 'In the pause menu', 'Tap the next car, under the coins'],
   ['Suggest something else to do', 'J', '', 'Tap the "Next" card'],
   ['Music', 'N', 'In the options', 'In the options and on the pause screen'],
@@ -351,9 +353,9 @@ ${done ? `<p class="note" role="status"><b>${d.picked === q.answer ? 'Right!' : 
     const paid = Math.min(x.rule.price, save.coins), can = x.ready && paid >= x.rule.price, key = [x.c.id, x.need.name, x.need.have, paid].join(); if (key === goalKey) return; goalKey = key;
     const row = (label, have, of) => `<span class="gl"><span>${label}</span><span>${num(have)} / ${num(of)}</span></span><i class="gb${have >= of ? ' full' : ''}"><i style="width:${Math.round(have / of * 100)}%"></i></i>`;
     goal.classList.toggle('can', can);
-    goal.innerHTML = `<b>${can ? 'You can buy' : 'Next car'}: ${esc(x.c.name)}</b>${can ? `<span class="gl"><span>Costs ${num(x.rule.price)} coins</span><span class="gk">G</span></span>` : row('Coins', paid, x.rule.price) + row(x.need.name, x.need.have, x.need.of)}`;
+    goal.innerHTML = `<b>${can ? 'You can buy' : 'Next car'}: ${esc(x.c.name)}</b>${can ? `<span class="gl"><span>Garage: ${num(x.rule.price)} coins</span><span class="gk">G</span></span>` : row('Coins', paid, x.rule.price) + row(x.need.name, x.need.have, x.need.of) + '<span class="gl ga"><span>Garage</span><span class="gk">G</span></span>'}`;
     goal.setAttribute('aria-label', can ? `You can buy the ${x.c.name} for ${x.rule.price} coins. Open the garage` : `Next car: ${x.c.name}. ${paid} of ${x.rule.price} coins. ${x.need.name}: ${x.need.have} of ${x.need.of}. Open the garage`);
-    if (can && readyFor !== x.c.id) { readyFor = x.c.id; if (!stack.length && !play.busy) setTimeout(() => { if (!stack.length && !play.busy && !ctx.trivia?.busy) hud.message(`You can buy the ${x.c.name}!`, 3200); }, 1600); }
+    if (can && readyFor !== x.c.id) { readyFor = x.c.id; if (!stack.length && !play.busy) setTimeout(() => { if (!stack.length && !play.busy && !ctx.trivia?.busy) hud.message(`You can buy the ${x.c.name} at the garage`, 3200); }, 1600); }
   };
   const toGarage = id => { if (stack.length || play.busy || ctx.trivia?.asking || ctx.trivia?.busy) return; const x = nextCar(); hud.setPaused(true); if (!stack.length) open('pause'); open('garage', { id: typeof id === 'string' ? id : ctx.damage?.price(save.car) ? save.car : x?.c.id }); };
   goal.addEventListener('click', toGarage);
@@ -370,7 +372,7 @@ ${done ? `<p class="note" role="status"><b>${d.picked === q.answer ? 'Right!' : 
   // the map: M (or T, its old key), or a tap on the round one. It also opens in the middle of a mission, but not over a question.
   const toMap = () => { if (stack.length || hud.paused || ctx.trivia?.asking || ctx.trivia?.cardOpen) return; open('map'); };
   hud.onMap = toMap; addEventListener('keydown', e => { if ((e.code !== 'KeyM' && e.code !== 'KeyT') || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return; toMap(); });
-  play.on('coins', d => { if (d?.n > 0 && !save.options.coinTip && !play.busy && !stack.length) { save.options.coinTip = true; play.keep(); hud.message('Coins buy new cars!', 3200); } });
+  play.on('coins', d => { if (d?.n > 0 && !save.options.coinTip && !play.busy && !stack.length) { save.options.coinTip = true; play.keep(); hud.message(`Spend coins at the garage, the green $ on your map${hud.el.classList.contains('touch') ? '' : ', or press G'}`, 5200); } });
   const tickGoal = () => { const hide = !!(play.busy || stack.length || ctx.trivia?.busy); if (goals.hidden !== hide) goals.hidden = hide; if (!hide && --goalT <= 0) { goalT = 15; crew.hidden = !ctx.friends?.enabled || ctx.friends.active; drawGoal(); drawQuest(); } };
   // while driving: pressing the left stick opens the pause menu
   // early in the first drive, once: how to get round a corner

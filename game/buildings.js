@@ -178,13 +178,13 @@ export const buildTown = ctx => {
     do { if (!cur) { let low = MUST + 6; for (const b of blocks.values()) { const d = away(b, x, z); if (d < low && b.lots.length && !b.lv[1].done) { low = d; cur = b; curFull = 1; } } } if (cur) step(); else more = false; } while (more && performance.now() - t < 6);
     if (more) setTimeout(piece, 16); else ok(); }; piece(); });
 
-  // ---- named places: a floating name tag, a dot on the map, and a 'place' event the first time the car comes near on each visit ----
+  // ---- named places: a dot on the map (the name is there, and on the building's own sign), and a 'place' event the first time the car comes near on each visit ----
   const spots = typeof SPOTS === 'object' && SPOTS ? SPOTS : {}, tags = makeTags(ctx, group), near = new Map(), pins = ctx.play?.pins;
   const tagY = l => { const y = heightAt(l.x, l.z); return Math.max(y + 7, Math.min(y + 17, (l.top ?? y + 9) + .7)); };
   lift = l => tags.lift(l.slug, tagY(l));
   const title = t => t.charAt(0).toUpperCase() + t.slice(1);
   lots.forEach(l => { if (!l.slug || near.has(l.slug)) return; const name = NAMES[l.slug] || l.label || spots[l.slug]?.[2] || title(l.slug), c = Math.cos(l.rot || 0), s = Math.sin(l.rot || 0), v = l.d / 2 - 2.5, x = l.x + s * v, z = l.z + c * v;
-    tags.add(l.slug, name, x, tagY(l), z); near.set(l.slug, { slug: l.slug, name, x, z, inside: false });
+    near.set(l.slug, { slug: l.slug, name, x, z, inside: false });
     if (pins && !pins.has('place:' + l.slug)) pins.set('place:' + l.slug, { x: l.x, z: l.z, color: '#fffdf2', shape: 'dot', place: l.slug, label: name }); });
   const busy = () => { const t = ctx.trivia; return !!(t && (t.cardOpen || t.open || t.asking)); };
   let from = null; // where the car waits at the start: no names on the screen until it has driven off

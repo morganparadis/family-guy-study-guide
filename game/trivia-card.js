@@ -118,6 +118,9 @@ const CSS = `
 @media (max-width:520px){.tq-card.clip.done .tq-row{margin:0 -12px -12px;padding:8px 12px 12px;flex-wrap:nowrap}.tq-card.clip.done .tq-row a{font-size:15px;line-height:1.2;padding:6px 0}.tq-card.clip.done .tq-go{flex:none}.tq-card.clip.done ol button{min-height:46px;padding:3px 8px 3px 6px}}
 @media (max-height:480px){.tq-card.clip.done .tq-row{margin:0 -12px -10px;padding:6px 12px 8px}}
 @media (min-width:640px){.tq-clip:not([hidden]){display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}.tq-clip .tq-pic{border-bottom:0;border-right:4px solid #111}}
+.tq-x{display:none;position:absolute;right:6px;top:6px;z-index:4;min-width:26px;height:26px;padding:0 6px;border:2px solid #111;border-radius:7px;box-shadow:none;background:#fff;color:#111;font:400 16px/1 "Lilita One","Arial Black",sans-serif;cursor:pointer;pointer-events:auto}.tq-x::after{content:'';position:absolute;inset:-9px}.tq-banner.done{overflow:visible}.tq-banner.done .tq-x{display:block}.hud:not(.touch) .tq-banner.done:is(.open,:not(.open)){padding-right:68px}.hud.touch .tq-banner.done:is(.open,:not(.open)){padding-right:40px;min-height:38px;display:flex;align-items:center}.hud.touch .tq-banner.done.open{display:block}.hud.touch .tq-x kbd{display:none}.tq-x kbd{font:inherit;margin-left:5px;padding:0 4px;background:#ffd60a;border-radius:4px}
+.tq-short{display:none}.tq-banner.done:not(.open){width:max-content;max-width:min(100%,calc(var(--u)*34));padding:calc(var(--u)*.35) calc(var(--u)*.7) calc(var(--u)*.45)}.tq-banner.done:not(.open) :is(.tq-top,.tq-q,.tq-opts,.tq-lead,.tq-more,.tq-why){display:none}.tq-banner.done:not(.open) .tq-res{margin:0;font-size:max(14px,calc(var(--u)*1.1))}.tq-banner.done:not(.open) .tq-res strong{font-size:1.1em}.tq-banner.done:not(.open) .tq-res small{display:inline;margin:0 0 0 .3em}.tq-banner.done:not(.open) .tq-bar{height:4px;margin-top:4px}
+.hud:not(.touch) .tq-banner.done .tq-short{display:inline}
 @media (prefers-reduced-motion:reduce){.tq-banner.in,.tq-card.in,.tq-banner .tq-res strong,.tq-card .tq-res strong{animation:none!important}}
 .tq-why{display:block;margin-top:calc(var(--u)*.35);padding:calc(var(--u)*.35) calc(var(--u)*.55);background:#fff3c4;color:#111;border:2px solid #111}
 .tq-calm .tq-banner.in,.tq-calm .tq-banner .tq-res strong,.tq-calm.tq-root .tq-card.in,.tq-calm.tq-root .tq-res strong{animation:none!important}
@@ -133,6 +136,7 @@ export const pickNote = (q, picked) => {
 const reasonOf = (q, r) => { if (r.right) return q.why || ''; const own = q.reason ?? q.why ?? ''; if (own || typeof whatIs !== 'function') return own; const is = whatIs(q.options[q.answer], q.options[q.answer]); return is && is[0].toUpperCase() + is.slice(1); };
 // a question may carry its clip: q.clip = { src: the moving picture, still, alt, caption, from: the episode, credit: its page }. It is shown only with the answer.
 const clipHtml = (c, still) => `<span class="tq-pic"${c.still ? ` style="background-image:url('${esc(c.still)}')"` : ''}><img src="${esc(still && c.still || c.src)}" alt="${esc(c.alt)}"></span><figcaption>${c.from ? `<b>${esc(c.from)}</b>` : ''}${esc(c.caption)}<small>Clip: ${c.credit ? `<a href="${esc(c.credit)}" target="_blank" rel="noopener">GIPHY<span class="tq-sr"> (opens in a new tab)</span></a>` : 'GIPHY'}</small></figcaption>`;
+const first = s => { const m = /^.{24,}?[.?!](?=\s|$)/.exec(s); return m ? m[0] : s; }; // the first full sentence
 export const readTime = (q, picked = -1) => Math.max(4.5, Math.min(20, 2.5 + (String(q.why || '') + ' ' + q.options[q.answer] + ' ' + Object.values(pickNote(q, picked) || {}).join(' ')).split(/\s+/).length / 3)); // seconds to read the answer and the reason
 
 export const makeUi = (ctx, { calm = () => false } = {}) => {
@@ -145,13 +149,13 @@ export const makeUi = (ctx, { calm = () => false } = {}) => {
   let slot = null; try { slot = hud?.slot?.('question') || null; } catch (e) { slot = null; }
   if (!slot) { slot = doc.createElement('div'); slot.style.cssText = 'position:absolute;top:calc(var(--u,12px)*5);left:50%;transform:translateX(-50%);width:min(92%,46rem);pointer-events:none;z-index:4'; (hud?.el || host).append(slot); }
   const ban = doc.createElement('div'); ban.className = 'tq-banner'; ban.hidden = true;
-  ban.innerHTML = `<div class="tq-top" aria-hidden="true"><span class="tq-title"></span><span class="tq-streak" hidden></span><span class="tq-far" hidden><i></i><span></span></span></div><p class="tq-q" aria-hidden="true"></p><ol class="tq-opts" aria-hidden="true"></ol><div class="tq-bar" hidden aria-hidden="true"><i></i></div><p class="tq-res" hidden aria-hidden="true"></p><button type="button" class="tq-tap" tabindex="-1" aria-hidden="true"></button>`;
+  ban.innerHTML = `<div class="tq-top" aria-hidden="true"><span class="tq-title"></span><span class="tq-streak" hidden></span><span class="tq-far" hidden><i></i><span></span></span></div><p class="tq-q" aria-hidden="true"></p><ol class="tq-opts" aria-hidden="true"></ol><div class="tq-bar" hidden aria-hidden="true"><i></i></div><p class="tq-res" hidden aria-hidden="true"></p><button type="button" class="tq-tap" tabindex="-1" aria-hidden="true"></button><button type="button" class="tq-x" tabindex="-1" aria-label="Close the answer">\u00d7<kbd>X</kbd></button>`;
   const say = doc.createElement('div'); say.className = 'tq-sr'; say.setAttribute('role', 'status'); say.setAttribute('aria-live', 'polite');
   slot.append(ban); (hud?.el || host).append(say);
   const $ = (el, q) => el.querySelector(q), bTitle = $(ban, '.tq-title'), bStreak = $(ban, '.tq-streak'), bFar = $(ban, '.tq-far'), bArrow = $(bFar, 'i'), bDist = $(bFar, 'span'), bQ = $(ban, '.tq-q'), bOpts = $(ban, '.tq-opts'), bBar = $(ban, '.tq-bar'), bFill = $(bBar, 'i'), bRes = $(ban, '.tq-res');
   const speak = t => { say.textContent = ''; setTimeout(() => { say.textContent = t; }, 60); };
   const optHtml = q => q.options.map((o, i) => `<li${/\S{12,}/.test(o) && q.options.length > 2 ? ' class="wide"' : /\S{7,}|.{12,}/.test(o) ? ' class="mid"' : ''} style="--c:${COLORS[i][1]};--t:${COLORS[i][2]}"><b>${COLORS[i][0]}</b><span>${esc(o)}</span></li>`).join('');
-  const resHtml = (q, r, head) => `<strong>${esc(head)}</strong>${r.right ? '' : `<span class="tq-lead">The answer is </span><b>${COLORS[q.answer][0]}: ${esc(q.options[q.answer])}</b>${/[.?!]$/.test(q.options[q.answer]) ? '' : '.'} `}<span class="tq-more">${esc(reasonOf(q, r))}</span>${(n => n ? `<span class="tq-why"><b>${esc(n.head)}</b> ${esc(n.text)}</span>` : '')(r.right ? null : pickNote(q, r.picked))}${r.note ? `<small>${esc(r.note)}</small>` : ''}`;
+  const resHtml = (q, r, head) => `<strong>${esc(head)}</strong>${r.right ? '' : `<span class="tq-lead">The answer is </span><b>${COLORS[q.answer][0]}: ${esc(q.options[q.answer])}</b>${/[.?!]$/.test(q.options[q.answer]) ? '' : '.'} `}<span class="tq-short">${r.right ? `<b>${esc(q.options[q.answer])}</b>${/[.?!]$/.test(q.options[q.answer]) ? '' : '.'} ` : ''}${esc(first(q.reason || ''))}</span><span class="tq-more">${esc(reasonOf(q, r))}</span>${(n => n ? `<span class="tq-why"><b>${esc(n.head)}</b> ${esc(n.text)}</span>` : '')(r.right ? null : pickNote(q, r.picked))}${r.note ? `<small>${esc(r.note)}</small>` : ''}`;
   const resText = (q, r, head) => `${head} The answer is ${COLORS[q.answer][0]}, ${q.options[q.answer]}${/[.?!]$/.test(q.options[q.answer]) ? '' : '.'} ${reasonOf(q, r)} ${(n => n ? n.head + ' ' + n.text : '')(r.right ? null : pickNote(q, r.picked))}`;
   let shownDist = -1, shownArrow = -1, shownBar = -1;
   const banner = {
@@ -178,10 +182,11 @@ export const makeUi = (ctx, { calm = () => false } = {}) => {
     // a phone held either way: small() leaves only the answers up while driving
     get phone() { const t = innerHeight > innerWidth; return !!hud?.el?.classList.contains('touch') && (t ? innerWidth <= 700 : innerHeight <= 520); },
     small(on) { if (ban.classList.contains('small') !== on) { ban.classList.remove('in'); ban.classList.toggle('small', on); } },
-    open() { ban.classList.add('open'); }, onTap: null,
+    open() { ban.classList.add('open'); }, onTap: null, onClose: null,
     hide() { ban.hidden = true; bOpts.innerHTML = ''; bRes.innerHTML = ''; },
   };
 
+  $(ban, '.tq-x').addEventListener('click', e => { e.stopPropagation(); e.currentTarget.blur(); banner.onClose?.(); });
   $(ban, '.tq-tap').addEventListener('click', e => { e.currentTarget.blur(); banner.onTap?.(); });
 
   // ---- the card: a dialog over the game, for a stopped car ----

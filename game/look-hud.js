@@ -16,6 +16,8 @@ const CSS = `
 .hud .pause i{display:block;width:38%;height:42%;border:solid #111;border-width:0 calc(var(--u)*.45)}
 .hud .map{position:absolute;right:max(env(safe-area-inset-right),calc(var(--u)*.8));top:max(env(safe-area-inset-top),calc(var(--u)*.8));width:calc(var(--u)*9.4);height:calc(var(--u)*9.4);border-radius:50%;border:calc(var(--u)*.36) solid #111;box-shadow:0 0 0 calc(var(--u)*.3) #ffd60a,0 0 0 calc(var(--u)*.56) #111,0 calc(var(--u)*.7) 0 calc(var(--u)*.3) rgba(17,17,17,.35);background:#8fd05e;overflow:hidden}
 .hud .map canvas{width:100%;height:100%;display:block}
+.hud .pause{position:relative}.hud .key{font:400 max(11px,calc(var(--u)*1.05))/1 "Lilita One","Arial Black",sans-serif;padding:.2em .4em;border:2px solid #111;border-radius:.4em;background:#fff;color:#111;-webkit-text-stroke:0;text-shadow:none}.hud .pause .key{position:absolute;left:50%;bottom:-.75em;transform:translateX(-50%)}.hud.touch .key{display:none}
+.hud .mz{position:absolute;right:calc(max(env(safe-area-inset-right),var(--u)*.8) + var(--u)*9.4 + 14px);top:calc(max(env(safe-area-inset-top),var(--u)*.8) + 4px);display:grid;gap:6px}.hud .mz button{width:32px;height:32px;padding:0;display:grid;place-items:center;font-size:20px;line-height:1;background:#fff;border-width:3px;border-radius:9px;pointer-events:auto}.hud .mz button:disabled{opacity:.45}.hud.touch .mz{display:none}@media (max-width:1100px){.hud .mz{display:none}}
 .hud .map{padding:0}.hud .map .ink{position:absolute;left:0;right:0;bottom:3%;text-align:center;font-size:calc(var(--u)*1.35);line-height:1;color:#fff}
 .hud .speed{position:absolute;right:max(env(safe-area-inset-right),calc(var(--u)*.8));bottom:max(env(safe-area-inset-bottom),calc(var(--u)*.8));width:calc(var(--u)*10);height:calc(var(--u)*10)}
 .hud .speed svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 calc(var(--u)*.3) 0 rgba(17,17,17,.4))}
@@ -69,6 +71,12 @@ const CSS = `
 .hud.touch:has(.msg.on) .goals:not(.slim),.hud.touch:is(:has(.slot-question>:not([hidden])),:has(.hint:not(.off))) .wear{visibility:hidden}}
 body:has(.drive.touch:not(.off)) .hud:has(.goals:not([hidden]):not(.slim)):not(:has(.tq-banner:not([hidden]))){z-index:7}
 .hud.touch:has(.rc-count:not([hidden])) .hint{visibility:hidden}
+/* small notes stay at the side, so the middle of the picture is road */
+.hud .msg:not(.loud){left:max(env(safe-area-inset-left),calc(var(--u)*.8));top:auto!important;bottom:calc(max(env(safe-area-inset-bottom),var(--u)*.8) + var(--u)*9.6);transform:none;width:max-content;max-width:calc(var(--u)*21);text-align:left;padding:.4em .7em;background:#fff;border:calc(var(--u)*.22) solid #111;border-radius:.6em;box-shadow:0 calc(var(--u)*.22) 0 #111;font-size:max(14px,calc(var(--u)*1.3));line-height:1.2;color:#111;-webkit-text-stroke:0;text-shadow:none;z-index:3}
+.hud .msg.on.bounce:not(.loud){animation:none}.hud .msg.loud{font-size:max(20px,calc(var(--u)*2.2))}
+.hud.touch .msg:not(.loud){left:50%;transform:translateX(-50%);bottom:auto;top:calc(max(env(safe-area-inset-top),var(--u)*.8) + var(--u)*11.5 + 8px)!important;text-align:center;font-size:14px!important;padding:3px 9px;border-width:2px;max-width:min(84%,20rem)!important}
+.hud.touch:has(.slot-question>:not([hidden]),.first-card:not([hidden]),.fixer:not([hidden]),.sight.on,.hint:not(.off)) .msg:not(.loud){top:36%!important}
+@media (orientation:landscape) and (max-height:520px){.hud.touch .msg:not(.loud){top:max(env(safe-area-inset-top),calc(var(--u)*.8))!important;max-width:calc(100% - 380px)!important}}
 @media (prefers-reduced-motion:reduce){.hud .msg,.hud .hint{transition:none}.hud .coins.pop .coin,.hud .msg.on.bounce{animation:none}}
 `;
 
@@ -81,8 +89,8 @@ export const makeHud = (ctx, { reduced }) => {
   const el = doc.createElement('div'); el.className = 'hud';
   const ticks = Array.from({ length: 13 }, (_, i) => { const a = (-210 + i * 20) * Math.PI / 180, big = i % 2 === 0, r0 = big ? 33 : 36, x = Math.cos(a), y = Math.sin(a); return `<line x1="${(x * r0).toFixed(1)}" y1="${(y * r0).toFixed(1)}" x2="${(x * 41).toFixed(1)}" y2="${(y * 41).toFixed(1)}" stroke="${i > 9 ? '#ffd60a' : '#fff'}" stroke-width="${big ? 3.4 : 2}" stroke-linecap="round"/>`; }).join('');
   el.innerHTML = `<div class="lines" aria-hidden="true"></div>
-<div class="tl"><div class="coins" role="status" aria-label="Coins"><span class="coin" aria-hidden="true">$</span><span class="ink n">0</span></div><button class="pause" type="button" aria-label="Pause" title="Pause (P)"><i></i></button></div>
-<button class="map" type="button" aria-label="Open the map of the town" title="Map (M)"><canvas aria-hidden="true"></canvas><span class="ink" aria-hidden="true">Map</span></button>
+<div class="tl"><div class="coins" role="status" aria-label="Coins"><span class="coin" aria-hidden="true">$</span><span class="ink n">0</span></div><button class="pause" type="button" aria-label="Pause" title="Pause and menu (Esc or P)"><i></i><kbd class="key" aria-hidden="true">Esc</kbd></button></div>
+<button class="map" type="button" aria-label="Open the map of the town" title="Map (M)"><canvas aria-hidden="true"></canvas><span class="ink" aria-hidden="true">Map <kbd class="key">M</kbd></span></button><div class="mz"><button type="button" aria-label="Zoom the round map in" title="Zoom in (+)">+</button><button type="button" aria-label="Zoom the round map out" title="Zoom out (-)">\u2212</button></div>
 <div class="speed" aria-hidden="true"><svg viewBox="-52 -52 104 104"><circle r="48" fill="#111"/><circle r="44" fill="#d2161e"/><circle r="44" fill="none" stroke="#a80f16" stroke-width="7" stroke-dasharray="46 400" transform="rotate(52)"/>
 <path d="M-38.1 22A44 44 0 0 0 38.1 22L30 40H-30Z" fill="#111"/>${ticks}
 <g class="needle"><path d="M-3.2 0L0 -37L3.2 0Z" fill="#ffd60a" stroke="#111" stroke-width="2.4" stroke-linejoin="round"/></g><circle r="6.5" fill="#111"/><circle r="2.6" fill="#ffd60a"/>
@@ -100,7 +108,7 @@ export const makeHud = (ctx, { reduced }) => {
     el, onPause: null,
     get paused() { return paused; },
     coins(n) { n = Math.max(0, Math.round(+n || 0)); if (n === coinCount) return; const up = n > coinCount; coinCount = n; nEl.textContent = n.toLocaleString('en-US'); coinsEl.setAttribute('aria-label', n + ' coins'); if (up && !reduced()) { coinsEl.classList.remove('pop'); void coinsEl.offsetWidth; coinsEl.classList.add('pop'); } },
-    message(text, ms = 2400) { clearTimeout(msgTimer); if (!text) { msgEl.classList.remove('on'); return; } msgEl.textContent = text; msgEl.classList.remove('on', 'bounce'); void msgEl.offsetWidth; msgEl.classList.add('on'); if (!reduced()) msgEl.classList.add('bounce'); msgTimer = setTimeout(() => msgEl.classList.remove('on'), ms); },
+    message(text, ms = 2400, loud = false) { clearTimeout(msgTimer); msgEl.classList.toggle('loud', loud); /* loud: only for "turn around" */ if (!text) { msgEl.classList.remove('on'); return; } msgEl.textContent = text; msgEl.classList.remove('on', 'bounce'); void msgEl.offsetWidth; msgEl.classList.add('on'); if (!reduced()) msgEl.classList.add('bounce'); msgTimer = setTimeout(() => msgEl.classList.remove('on'), ms); },
     hint(html, ms = 9000) { clearTimeout(hintTimer); hintEl.innerHTML = html || ''; hintEl.classList.toggle('off', !html); if (html && ms) hintTimer = setTimeout(() => hintEl.classList.add('off'), ms); },
     setPaused(on, quiet) { on = !!on; if (on === paused) return; paused = on; el.classList.toggle('paused', on); $('.pause').setAttribute('aria-label', on ? 'Resume' : 'Pause'); if (on) $('.resume').focus({ preventScroll: true }); else $('.resume').blur();
       if (!quiet) { try { hud.onPause?.(on); } catch (e) { console.warn('pause callback failed', e); } host.dispatchEvent(new CustomEvent('game-pause', { detail: { paused: on } })); } },
@@ -116,7 +124,7 @@ export const makeHud = (ctx, { reduced }) => {
   hud.hint(touch ? 'Steer and drive with the on-screen controls. Hold DRIFT for tight turns. Collect coins to buy new cars!' : '<b>W A S D</b> or <b>arrow keys</b> to drive &nbsp; hold <b>Space</b> for tight turns &nbsp; hold <b>Shift</b> to drift &nbsp; hold <b>E</b> to boost &nbsp; <b>C</b> camera &nbsp; <b>R</b> reset &nbsp; <b>M</b> map &nbsp; <b>P</b> pause &nbsp; <b>G</b> garage', 10000);
 
   // ---- minimap: the streets round the car are drawn onto a square of map, a round window follows the car, and the square is redrawn when the car nears its edge ----
-  const SCALE = .62, HALF = 320, roads = ctx.city?.roads || [], A = ctx.AREA || { x0: 0, z0: 0, x1: 1, z1: 1 }, O = ctx.ORIGIN || { x: 0, z: 0 }, MW = ctx.city?.W, MH = ctx.city?.H;
+  const SCALE = .62, HALF = 420, roads = ctx.city?.roads || [], A = ctx.AREA || { x0: 0, z0: 0, x1: 1, z1: 1 }, O = ctx.ORIGIN || { x: 0, z: 0 }, MW = ctx.city?.W, MH = ctx.city?.H;
   const boxes = roads.map(road => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const q of road.n || []) { if (q.x < x0) x0 = q.x; if (q.x > x1) x1 = q.x; if (q.y < y0) y0 = q.y; if (q.y > y1) y1 = q.y; } return [x0 - road.w, y0 - road.w, x1 + road.w, y1 + road.w]; });
   const order = roads.map((_, i) => i).sort((a, b) => roads[a].w - roads[b].w);
   let base = null, k = 1, bx = 1e9, bz = 1e9; // the square's middle, in map units
@@ -134,6 +142,12 @@ export const makeHud = (ctx, { reduced }) => {
   };
   let mapSize = 0, mapT = 0; const mg = mapCv.getContext('2d'), pv = { sx: 0, sz: 0, cos: 1, sin: 0, sc: 1, size: 1 };
   // One pin. Inside the window it is a dot, star, or ring; an 'edge' pin outside is held at the rim as an arrow pointing the way.
+  // how much street the round map shows, in meters from side to side. The widest must stay inside HALF, or its edge would show
+  const SPANS = [140, 210, 300, 420], spanAt = () => { const n = ctx.play?.save?.options?.mapZoom; return Number.isInteger(n) && n >= 0 && n < SPANS.length ? n : 2; };
+  const zoomBtns = [...el.querySelectorAll('.mz button')], zoomMap = d => { const was = spanAt(), n = Math.max(0, Math.min(SPANS.length - 1, was + d)); if (n !== was && ctx.play) { ctx.play.save.options.mapZoom = n; ctx.play.keep(); } showZoom(); }, showZoom = () => { const n = spanAt(); zoomBtns[0].disabled = n === 0; zoomBtns[1].disabled = n === SPANS.length - 1; };
+  zoomBtns.forEach((b, i) => b.addEventListener('click', () => { b.blur(); zoomMap(i ? 1 : -1); })); setTimeout(showZoom, 0);
+  $('.map').addEventListener('wheel', e => { e.preventDefault(); if (Math.abs(e.deltaY) > 1 && performance.now() - wheelAt > 160) { wheelAt = performance.now(); zoomMap(e.deltaY > 0 ? 1 : -1); } }, { passive: false }); let wheelAt = 0;
+  addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || paused || ctx.menu?.screen || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName)) return; const d = e.code === 'Equal' || e.code === 'NumpadAdd' ? -1 : e.code === 'Minus' || e.code === 'NumpadSubtract' ? 1 : 0; if (d) { e.preventDefault(); zoomMap(d); } });
   const drawPin = p => {
     if (!p || !isFinite(p.x) || !isFinite(p.z)) return;
     const dx = (p.x - pv.sx) * pv.sc, dz = (p.z - pv.sz) * pv.sc, size = pv.size, r = size * .058, rim = size / 2 - r * 1.7, col = p.color || '#ffd60a';
@@ -151,13 +165,14 @@ export const makeHud = (ctx, { reduced }) => {
     mg.beginPath();
     if (p.shape === 'star') { for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * .62 : r * 1.45; i ? mg.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q) : mg.moveTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } mg.closePath(); mg.stroke(); mg.fill(); }
     else if (p.shape === 'ring') { mg.arc(x, y, r * 1.15, 0, 6.2832); mg.lineWidth = size * .062; mg.stroke(); mg.strokeStyle = col; mg.lineWidth = size * .03; mg.stroke(); }
+    else if (p.shape === 'shop') { mg.arc(x, y, r * 1.35, 0, 6.2832); mg.stroke(); mg.fill(); mg.fillStyle = '#111'; mg.font = `${r * 2.1}px "Lilita One","Arial Black",sans-serif`; mg.textAlign = 'center'; mg.textBaseline = 'middle'; mg.fillText('$', x, y + r * .08); }
     else { mg.arc(x, y, r, 0, 6.2832); mg.stroke(); mg.fill(); }
   };
   const drawMap = s => {
     const size = Math.round(mapCv.clientWidth * Math.min(2, devicePixelRatio || 1)); if (!size) return;
     if (size !== mapSize) { mapSize = mapCv.width = mapCv.height = size; }
     const mx = (s.x || 0) + O.x, mz = (s.z || 0) + O.z; if (!base || Math.abs(mx - bx) > HALF / 2 || Math.abs(mz - bz) > HALF / 2 || base.width !== Math.ceil(HALF * 2 * SCALE * Math.min(2, devicePixelRatio || 1))) drawBase(mx, mz);
-    const c = size / 2, zoom = size / (210 * k), h = s.heading || 0, up = !reduced(); // about 105 m to the rim
+    const c = size / 2, zoom = size / (SPANS[spanAt()] * k), h = s.heading || 0, up = !reduced(); // 150 m to the rim, unless the player zooms
     mg.setTransform(1, 0, 0, 1, 0, 0); mg.fillStyle = '#8fd05e'; mg.fillRect(0, 0, size, size);
     mg.translate(c, c); if (up) mg.rotate(h - Math.PI); mg.scale(zoom, zoom); mg.translate(-(mx - bx + HALF) * k, -(mz - bz + HALF) * k); mg.drawImage(base, 0, 0);
     // the route (yellow with a black edge), then the pins, then the car on top

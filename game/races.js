@@ -28,15 +28,15 @@ const CSS = `
 .rc-count.go{color:#58c93f}.rc-count[hidden],.rc-rush[hidden],.rc-pop[hidden]{display:none}
 .rc-count:not(.calm){animation:rc-in .3s ease-out}@keyframes rc-in{from{transform:translate(-50%,-50%) scale(1.7)}}
 .rc-rush{position:absolute;inset:0;pointer-events:none;background:repeating-conic-gradient(from 0deg at 50% 46%,rgba(255,255,255,.5) 0 .7deg,transparent .7deg 7deg,rgba(255,214,10,.45) 7deg 7.6deg,transparent 7.6deg 13deg);-webkit-mask-image:radial-gradient(ellipse at 50% 46%,transparent 42%,#000 85%);mask-image:radial-gradient(ellipse at 50% 46%,transparent 42%,#000 85%)}
-.rc-pop{position:absolute;left:50%;bottom:33%;transform:translateX(-50%);text-align:center;color:#fff;white-space:nowrap;font-size:calc(var(--u)*1.7);line-height:1.15;pointer-events:none}
-.rc-pop b{display:block;font-weight:400;font-size:calc(var(--u)*3);color:#ffd60a}.rc-pop.bad b{color:#ff8a7a}
+.rc-pop{position:absolute;right:max(env(safe-area-inset-right),calc(var(--u)*.8));bottom:calc(max(env(safe-area-inset-bottom),var(--u)*.8) + var(--u)*13);text-align:right;color:#fff;white-space:nowrap;font-size:max(14px,calc(var(--u)*1.3));line-height:1.15;pointer-events:none}
+.rc-pop b{display:block;font-weight:400;font-size:max(18px,calc(var(--u)*2.1));color:#ffd60a}@media (orientation:portrait) and (max-width:700px),(orientation:landscape) and (max-height:520px){.hud.touch .rc-pop{bottom:auto;top:calc(max(env(safe-area-inset-top),var(--u)*.8) + var(--u)*11.5 + 62px)}}.rc-pop.bad b{color:#ff8a7a}
 .mis-brief .rc-trial{background:#fff}
 @media (prefers-reduced-motion:reduce){.rc-count{animation:none}}`;
 
 export const buildRaces = ctx => {
   const { THREE, scene, play } = ctx, net = ctx.world.net, car = ctx.car.state, body = ctx.car.physics.s, traffic = ctx.traffic, fx = ctx.missions?.fx, H = fx?.hud, hud = ctx.look.hud, T = () => ctx.trivia; if (!H || !traffic) throw new Error('needs the streets and the missions');
   const save = play.save.races && typeof play.save.races === 'object' ? play.save.races : (play.save.races = {}); save.best ||= {}; save.stunts ||= {}; save.ghosts ||= {};
-  const heightAt = (x, z) => ctx.world.heightAt(x, z) || 0, calm = () => !!ctx.look.reducedMotion, say = (t, ms = 1800) => hud.message(t, ms), mineOf = id => save.best[id] ||= { medal: 0, place: 0, time: 0, trial: 0, trialMedal: 0, runs: 0 };
+  const heightAt = (x, z) => ctx.world.heightAt(x, z) || 0, calm = () => !!ctx.look.reducedMotion, say = (t, ms = 1800, loud) => hud.message(t, ms, loud), mineOf = id => save.best[id] ||= { medal: 0, place: 0, time: 0, trial: 0, trialMedal: 0, runs: 0 };
   const doc = document, css = doc.createElement('style'); css.textContent = CSS; doc.head.append(css);
   const add = (cls, tag = 'div') => { const e = doc.createElement(tag); e.className = cls; e.hidden = true; hud.el.append(e); return e; };
   const count = add('rc-count'), rush = add('rc-rush'), pop = add('rc-pop ink'); count.setAttribute('role', 'status'); pop.setAttribute('role', 'status'); hud.el.prepend(rush);
@@ -131,7 +131,7 @@ export const buildRaces = ctx => {
     if (live && r.gate < total() && r.prog >= lim) { r.gate++; if (r.gate < total()) { showGates(); tone(660, 990, .09, 0, 'triangle', .06); if (c.laps > 1 && r.gate % c.gates.length === 0) shout(r.gate / c.gates.length === c.laps - 1 ? 'Last lap' : `Lap ${r.gate / c.gates.length + 1}`, r.trial ? clockOf(r.time) : '', false, 1.5); } }
     if (r.group) { if (live) { r.group.move(r.prog, r.right); r.place = r.group.place() || r.place; } }
     else if (!r.trial) { rivals.update(dt, r, true, onBump, onDone); let ahead = 0, tail = false; for (const o of rivals.list) { if (!o.on) continue; if (o.done || o.s > r.prog) ahead++; const d = o.s - r.prog; if (d > 3.5 && d < 17 && Math.abs(o.side - r.side) < 1.7 && !o.done) tail = true; } if (live) r.place = ahead + 1; r.draft = clamp(r.draft + (tail && car.speed > 9 ? dt : -dt * 2), 0, 2.5); }
-    const p = c.point(r.prog), facing = Math.cos(car.heading - p.h); if (live && facing < -.35 && car.speed > 4) { if ((r.wrongT += dt) > 1.1) { r.wrongT = -2.5; say('Wrong way. Turn around', 1800); } } else r.wrongT = Math.min(0, r.wrongT + dt);
+    const p = c.point(r.prog), facing = Math.cos(car.heading - p.h); if (live && facing < -.35 && car.speed > 4) { if ((r.wrongT += dt) > 1.1) { r.wrongT = -2.5; say('Wrong way. Turn around', 1800, true); } } else r.wrongT = Math.min(0, r.wrongT + dt);
     // the push from a right answer, and the smaller one from tucking in behind a rival
     const onRoad = !car.airborne && live, s = Math.sin(car.heading), cs = Math.cos(car.heading); if (r.boost > 0) { r.boost -= dt; if (onRoad && body.speed < 40 && body.forward > 0) { const k = 7 * Math.min(1, r.boost) * dt; body.vx += s * k; body.vz += cs * k; } H.meter('Boost', r.boost / BOOST, '#58c93f'); if (r.boost <= 0) H.meter(null); }
     else if (r.draft > .35) { if (onRoad && body.speed < 37) { const k = 3 * dt; body.vx += s * k; body.vz += cs * k; } H.meter('Slipstream', r.draft / 2.5, '#8fe3ff'); r.wake = true; } else if (r.wake) { r.wake = false; H.meter(null); }
