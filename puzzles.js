@@ -8,7 +8,12 @@ const startPuzzles = h => {
 
   // ---- sort it out ----
   const dayNo = () => { const n = new Date(); return Math.max(0, Math.round((new Date(n.getFullYear(), n.getMonth(), n.getDate()) - FIRST) / 864e5)); };
-  const todays = () => dayNo() % all.length, open = () => all.map((_, i) => i).filter(i => i < dayNo() && i !== todays());
+  // The puzzles about titles and kinds of episodes are spread out, one after every four others. The first 21 days came out in file order, and puzzles past number 126 follow in file order.
+  const TITLED = [22, 23, 24, 51, 52, 54, 55, 56, 59, 68, 69, 70, 71, 72, 87, 88, 116, 117, 122].map(x => x - 1), queue = all.map((_, i) => i).slice(21, 126).filter(i => !TITLED.includes(i));
+  const byDay = [...all.keys()].slice(0, 21).concat(queue.flatMap((x, i) => i % 4 === 3 && TITLED[(i - 3) / 4] != null ? [x, TITLED[(i - 3) / 4]] : [x]), [...all.keys()].slice(126)), no = n => byDay.indexOf(n) + 1; // no: the number people see
+  const todays = () => byDay[dayNo() % all.length], open = () => byDay.slice(0, dayNo()).filter(i => i !== todays());
+  // Colors go from the easiest group to the hardest. A group is harder when its cards look like they belong elsewhere, when other cards look like they belong in it, or when a word is missing.
+  const tone = n => { const hard = all[n].map((p, g) => (p.cards[0].full ? 3 : 0) + all[n].flatMap(q => q.cards).reduce((s, c) => { const to = [...c.also, ...(c.trap >= 0 ? [c.trap] : [])]; return s + (c.g === g ? to.length * 2 : to.includes(g) ? 1 : 0); }, 0)), l = [0, 1, 2, 3].sort((a, b) => hard[a] - hard[b] || a - b); return hard.map((_, g) => l.indexOf(g)); };
   const byName = new Map(people.flatMap(p => [[p.full, p.slug], [p.name, p.slug]]).concat([['Quagmire', 'quagmire']])), starts = n => { const l = people.filter(p => p.name.startsWith(n + ' ')); return l.length === 1 ? l[0].slug : ''; };
   const mug = c => c.pic === '-' || c.full ? '' : faceOf(c.pic || byName.get(c.name) || starts(c.name));
   // a long word gets one place where it may break, so its letters can stay big on a small card
@@ -23,26 +28,27 @@ const startPuzzles = h => {
   let facts = null; const proof = c => puzzleProof(facts ||= puzzleFacts({ characters: CHARACTERS_RAW, spots: SPOTS_RAW, gags: GAGS_RAW, cutaways: CUTAWAYS_RAW, notes: NOTES_RAW, lore: LORE_RAW, episodes: EPISODES, summaries: SUMMARIES_RAW, references: REFERENCES_RAW, guides: GUIDES_RAW, canon: CANON_RAW }), c);
   const sort = sub => {
     if (sub === 'more') { archive(); return; }
-    const today = sub == null || sub === '' || +sub - 1 === todays(), n = today ? todays() : +sub - 1;
+    const today = sub == null || sub === '' || byDay[+sub - 1] === todays(), n = today ? todays() : byDay[+sub - 1];
     if (!today && !open().includes(n)) { location.hash = 'play/sort/more'; return; }
     const z = today ? (F.sortNow?.day === day() && F.sortNow.n === n ? F.sortNow : F.sortNow = { day: day(), n, tries: [], won: false }) : F.sort[n] ||= { n, tries: [], won: false };
     board(z, today);
   };
   const board = (z, today) => {
-    const cards = cardsOf(z.n), order = cards.map((_, i) => i).sort((a, b) => hash(z.n + 'card' + a) - hash(z.n + 'card' + b)); let picked = [];
+    const cards = cardsOf(z.n), tones = tone(z.n), order = cards.map((_, i) => i).sort((a, b) => hash(z.n + 'card' + a) - hash(z.n + 'card' + b)); let picked = [], shown = [];
     const solved = () => z.tries.filter(t => right(z.n, t)).map(t => cards[t[0]].g), at = s => el().querySelector(s), say = t => { at('[data-say]').textContent = t; };
-    const row = g => `<li class="g${g}"><strong>${esc(all[z.n][g].label)}</strong><span>${all[z.n][g].cards.map(c => esc(c.name)).join(', ')}</span></li>`;
+    const pop = t => { const p = at('[data-pop]'); p.textContent = t; p.classList.remove('on'); void p.offsetWidth; p.classList.add('on'); }; // the line under the cards says the same thing to screen readers
+    const row = g => `<li class="g${tones[g]}"><strong>${esc(all[z.n][g].label)}</strong><span>${all[z.n][g].cards.map(c => esc(c.name)).join(', ')}</span></li>`;
     const paint = () => {
-      const got = solved(), left = TRIES - misses(z);
+      const got = [...solved(), ...shown], left = TRIES - misses(z);
       at('[data-got]').innerHTML = got.map(row).join(''); at('[data-got]').hidden = !got.length;
       at('[data-cards]').innerHTML = order.filter(i => !got.includes(cards[i].g)).map(i => { const c = cards[i]; return `<button data-card="${i}" aria-pressed="${picked.includes(i)}" style="--n:${widest(c.name)}">${mug(c)}<span>${esc(soft(c.name)).replace('___', '<u aria-label="blank">&nbsp;&nbsp;&nbsp;&nbsp;</u>')}</span></button>`; }).join('');
       at('[data-left]').innerHTML = `Mistakes left: <b>${left}</b> <span aria-hidden="true">${'<i></i>'.repeat(left)}</span>`; buttons();
     };
-    const buttons = () => { at('[data-check]').setAttribute('aria-disabled', picked.length !== 4); at('[data-clear]').setAttribute('aria-disabled', !picked.length); };
+    const buttons = () => { if (!at('[data-check]')) return; at('[data-check]').setAttribute('aria-disabled', picked.length !== 4); at('[data-clear]').setAttribute('aria-disabled', !picked.length); };
     if (isDone(z)) { over(z, today); return; }
-    el().innerHTML = `<h2>${today ? 'Sort it out' : `Sort it out, puzzle ${z.n + 1}`}</h2><p>Find four groups of four. Some cards look like they fit in two places, but there is only one way to sort them all.${today ? ' It pays 20 points, minus 3 for each mistake, plus 1 for each day in a row, up to 10.' : z.paid ? ' You already took your shot at the points here, so this one is just for fun.' : ' It pays 8 points, minus 1 for each mistake.'}</p>
-    <ul class="so-got" data-got hidden></ul><div class="so-cards" data-cards role="group" aria-label="Cards"></div><p class="so-say" data-say role="status"></p><p class="so-left" data-left></p>
-    <div class="row so-do"><button class="btn go" data-check>Check these four</button><button class="btn" data-mix>Shuffle</button><button class="btn" data-clear>Clear</button></div><div class="row"><a class="lk" href="#play/sort/more">Older puzzles</a><a class="lk" href="#play">Leave the game</a></div>`; paint();
+    el().innerHTML = `<h2>${today ? 'Sort it out' : `Sort it out, puzzle ${no(z.n)}`}</h2><p>Find four groups of four. Some cards look like they fit in two places, but there is only one way to sort them all. Yellow is the easiest group, then green, blue, and purple.${today ? ' It pays 20 points, minus 3 for each mistake, plus 1 for each day in a row, up to 10.' : z.paid ? ' You already took your shot at the points here, so this one is just for fun.' : ' It pays 8 points, minus 1 for each mistake.'}</p>
+    <ul class="so-got" data-got hidden></ul><div class="so-table"><div class="so-cards" data-cards role="group" aria-label="Cards"></div><p class="so-pop" data-pop aria-hidden="true"></p></div><p class="so-say" data-say role="status"></p><p class="so-left" data-left></p>
+    <div class="row so-do"><button class="btn go" data-check>Submit</button><button class="btn" data-mix>Shuffle</button><button class="btn" data-clear>Deselect all</button></div><div class="row"><a class="lk" href="#play/sort/more">Older puzzles</a><a class="lk" href="#play">Leave the game</a></div>`; paint();
     el().onclick = e => {
       const b = e.target.closest('[data-card]');
       if (b) {
@@ -52,40 +58,64 @@ const startPuzzles = h => {
       if (e.target.closest('[data-mix]')) { order.splice(0, order.length, ...shuffle([...order])); paint(); at('[data-mix]').focus({ preventScroll: true }); return; }
       if (e.target.closest('[data-clear]')) { picked = []; el().querySelectorAll('[data-card]').forEach(x => x.setAttribute('aria-pressed', false)); say(''); buttons(); return; }
       if (!e.target.closest('[data-check]')) return; if (picked.length !== 4) { say('Pick four cards first.'); return; }
-      const t = [...picked].sort((a, b) => a - b); if (z.tries.some(x => x.join() === t.join())) { say('You tried those four already.'); return; }
+      const t = [...picked].sort((a, b) => a - b); if (z.tries.some(x => x.join() === t.join())) { say('Already guessed. Try a different four.'); pop('Already guessed'); return; }
       const now = today ? F.sortNow : F.sort[z.n]; // a sync may have put another copy in place of this one
       if (now !== z) { if (now?.n === z.n && now.day === z.day && isDone(now)) { over(now, today, true); return; } if (!today) F.sort[z.n] = z; else if ((now?.day || '') <= z.day) F.sortNow = z; }
       z.tries.push(t); const hit = right(z.n, t), most = Math.max(...[0, 1, 2, 3].map(g => t.filter(i => cards[i].g === g).length));
       if (hit) picked = []; z.won = solved().length === 4; save();
-      if (isDone(z)) { finish(z, today); return; }
-      paint(); say(hit ? `Yes: ${all[z.n][cards[t[0]].g].label}.` : `${most === 3 ? 'So close. One card is wrong.' : 'Not a group.'} ${plural(TRIES - misses(z), 'mistake')} left.`);
+      const near = !hit && most === 3 ? 'One away...' : '';
+      if (isDone(z)) { ending(near); return; }
+      if (!hit) pop(near || 'Not a group');
+      paint(); say(hit ? `Yes: ${all[z.n][cards[t[0]].g].label}.` : `${near ? 'One away. Three of those go together.' : 'Not a group.'} ${plural(TRIES - misses(z), 'mistake')} left.`);
       if (hit) at('[data-card]').focus({ preventScroll: true }); else if (!h.calm.matches) { const c = at('[data-cards]'); c.classList.remove('no'); void c.offsetWidth; c.classList.add('no'); }
+    };
+    // the last guess: say how close it was, turn over the groups that are left one at a time, then go to the result
+    const ending = near => {
+      const go = finish(z, today), here = at('[data-cards]'), slow = h.calm.matches ? .6 : 1; let gone = false;
+      const leave = () => { if (gone || !here.isConnected) return; gone = true; go(); };
+      picked = []; const rest = [0, 1, 2, 3].filter(g => !solved().includes(g)).sort((a, b) => tones[a] - tones[b]);
+      paint(); el().querySelectorAll('[data-card]').forEach(x => { x.disabled = true; });
+      at('.so-do').innerHTML = '<button class="btn go" data-skip>See my result</button>'; at('[data-skip]').focus({ preventScroll: true }); el().onclick = e => { if (e.target.closest('[data-skip]')) leave(); };
+      const end = z.won ? misses(z) ? 'Solved!' : 'Perfect!' : near || 'Out of guesses'; pop(end); say(z.won ? end : `${near ? 'One away. Three of those go together. ' : ''}That was your last guess. Here are the groups you missed.`);
+      rest.forEach((g, i) => setTimeout(() => { if (gone || !here.isConnected) return; shown.push(g); paint(); el().querySelectorAll('[data-card]').forEach(x => { x.disabled = true; }); }, (1800 + i * 1100) * slow));
+      setTimeout(leave, rest.length ? 1800 + rest.length * 1100 + 2200 : 2000);
     };
   };
   const finish = (z, today) => {
-    const found = z.tries.filter(t => right(z.n, t)).length, m = misses(z), before = F.sort[z.n]?.paid;
+    if (z.tries.length && right(z.n, z.tries[0]) && tone(z.n)[cardsOf(z.n)[z.tries[0][0]].g] === 3) F.purple = 1; const found = z.tries.filter(t => right(z.n, t)).length, m = misses(z), before = F.sort[z.n]?.paid;
     if (today) { const y = new Date(z.day + 'T12:00'); y.setDate(y.getDate() - 1); if ((F.sortLast || '') < z.day) { F.sortStreak = F.sortLast === day(y) ? (F.sortStreak || 0) + 1 : 1; F.sortLast = z.day; } F.best.sortStreak = Math.max(F.best.sortStreak || 0, F.sortStreak); F.sort[z.n] = { n: z.n, tries: z.tries, won: z.won, ...(F.sort[z.n]?.did ? { did: 1 } : {}) }; }
     const kept = F.sort[z.n]; if (z.won && !before) F.sorted = (F.sorted || 0) + 1; if (z.won || before) kept.paid = 1; if (z.won) kept.did = 1; save();
-    const n = today ? z.won ? 20 - m * 3 + Math.min(10, F.sortStreak) : found * 2 : before ? 0 : z.won ? 8 - m : found; win(n); if (z.won) party(); over(z, today, true, n);
+    const n = today ? z.won ? 20 - m * 3 + Math.min(10, F.sortStreak) : found * 2 : before ? 0 : z.won ? 8 - m : found; win(n); if (z.won) party(); return () => over(z, today, true, n);
   };
   const over = (z, today, fresh, paid = null) => {
-    const m = misses(z), cards = cardsOf(z.n), grid = z.tries.map(t => t.map(i => squares[cards[i].g]).join('')).join('\n');
-    const text = `Family Guy Sort it out, puzzle ${z.n + 1}: ${z.won ? m ? `solved with ${plural(m, 'mistake')}` : 'solved with no mistakes' : 'not this time'}${today && F.sortStreak > 1 ? `, ${F.sortStreak} days in a row` : ''}\n${grid}\n`;
-    el().innerHTML = `${endBox({ head: z.won ? m ? 'Sorted!' : 'Sorted, with no mistakes!' : 'Not this time', pay: paid, stamp: z.won ? m ? 'Solved!' : 'Perfect!' : '', say: `${z.won ? m ? `You solved it with ${plural(m, 'mistake')}. ` : '' : `You found ${z.tries.length - m} of the 4 groups. `}${today ? `${F.sortStreak > 1 ? `That is ${F.sortStreak} days in a row. ` : ''}A new one comes at midnight.` : `This was puzzle ${z.n + 1}.`}`,
-      row: `${today ? '<a class="btn go" href="#play/sort/more">Play an older puzzle</a>' : '<button class="btn go" data-over>Play it again</button>'}<button class="btn" data-copy>Copy my result</button>${today ? '' : '<a class="lk" href="#play/sort/more">Older puzzles</a>'}<a class="lk" href="#play">More games</a>` })}<p role="status" data-said></p>${today ? '<p>Everybody gets the same puzzle today. This is how your guesses went:</p>' : ''}
+    const m = misses(z), cards = cardsOf(z.n), tones = tone(z.n), grid = z.tries.map(t => t.map(i => squares[tones[cards[i].g]]).join('')).join('\n');
+    const text = `Family Guy Sort it out, puzzle ${no(z.n)}: ${z.won ? m ? `solved with ${plural(m, 'mistake')}` : 'solved with no mistakes' : 'not this time'}${today && F.sortStreak > 1 ? `, ${F.sortStreak} days in a row` : ''}\n${grid}\n`;
+    el().innerHTML = `${endBox({ head: z.won ? m ? 'Sorted!' : 'Sorted, with no mistakes!' : 'Not this time', pay: paid, stamp: z.won ? m ? 'Solved!' : 'Perfect!' : '', say: `${z.won ? m ? `You solved it with ${plural(m, 'mistake')}. ` : '' : `You found ${z.tries.length - m} of the 4 groups. `}${today ? `${F.sortStreak > 1 ? `That is ${F.sortStreak} days in a row. ` : ''}A new one comes at midnight.` : `This was puzzle ${no(z.n)}.`}`,
+      row: `${today ? '<a class="btn go" href="#play/sort/more">Play an older puzzle</a>' : '<button class="btn go" data-over>Play it again</button>'}<button class="btn" data-copy>Copy my result</button>${today ? '' : '<a class="lk" href="#play/sort/more">Older puzzles</a>'}<a class="lk" href="#play">More games</a>` })}<p role="status" data-said></p>${stats()}${today ? '<p>Everybody gets the same puzzle today. This is how your guesses went:</p>' : ''}
     <div class="so-grid" role="img" aria-label="${plural(z.tries.length, 'guess').replace(/guesss$/, 'guesses')}, ${plural(m, 'mistake')}">${grid.split('\n').map(l => `<div>${l}</div>`).join('')}</div>
-    <h3 class="so-why">Why they go together</h3>${all[z.n].map((g, i) => `<section class="so-group g${i}"><h4>${esc(g.label)}</h4><ul>${g.cards.map(c => { const f = proof(c), ep = f?.ep && byCode(f.ep); return `<li>${mug(c)}<div><b>${esc(c.full || c.name)}</b> ${f ? esc((c.is.test(f.name) ? '' : f.name + ': ') + f.text) : ''}${ep ? ` <a href="${epHref(ep)}">${esc(ep.title)}</a>` : ''}</div></li>`; }).join('')}</ul></section>`).join('')}`;
-    if (fresh) el().querySelector('h2').focus({ preventScroll: true }); if (fresh) el().scrollIntoView({ block: 'start' });
+    <h3 class="so-why">Why they go together</h3>${all[z.n].map((g, i) => [g, i]).sort((a, b) => tones[a[1]] - tones[b[1]]).map(([g, i]) => `<section class="so-group g${tones[i]}"><h4>${esc(g.label)}</h4><ul>${g.cards.map(c => { const f = proof(c), ep = f?.ep && byCode(f.ep); return `<li>${mug(c)}<div><b>${esc(c.full || c.name)}</b> ${f ? esc((c.is.test(f.name) ? '' : f.name + ': ') + f.text) : ''}${ep ? ` <a href="${epHref(ep)}">${esc(ep.title)}</a>` : ''}</div></li>`; }).join('')}</ul></section>`).join('')}`;
+    tick(); if (fresh) el().querySelector('h2').focus({ preventScroll: true }); if (fresh) el().scrollIntoView({ block: 'start' });
     el().onclick = e => {
       const said = el().querySelector('[data-said]');
-      if (e.target.closest('[data-copy]')) navigator.clipboard.writeText(text + 'https://familyguystudyguide.com/#play/sort').then(() => { said.textContent = 'Copied. Paste it anywhere.'; }, () => { said.textContent = text; });
+      if (e.target.closest('[data-fresh]')) { if (location.hash === '#play/sort') sort(); else location.hash = 'play/sort'; }
+      else if (e.target.closest('[data-copy]')) navigator.clipboard.writeText(text + 'https://familyguystudyguide.com/#play/sort').then(() => { said.textContent = 'Copied. Paste it anywhere.'; }, () => { said.textContent = text; });
       else if (e.target.closest('[data-over]')) { const { paid, did } = F.sort[z.n] || {}; F.sort[z.n] = { n: z.n, tries: [], won: false, ...(did || z.won ? { did: 1 } : {}), ...(paid || z.tries.length ? { paid: 1 } : {}) }; save(); board(F.sort[z.n], false); }
     };
+  };
+  // how you have done so far, and how long until the next one
+  const stats = () => {
+    const l = Object.values(F.sort).filter(z => z && (isDone({ ...z, tries: z.tries || [] }) || z.did)), won = l.filter(z => z.won || z.did).length, live = F.sortLast === day() || F.sortLast === day(new Date(Date.now() - 864e5)) ? F.sortStreak || 0 : 0;
+    return `<dl class="so-stats">${[[l.length, 'Played'], [`${l.length ? Math.round(won / l.length * 100) : 0}%`, 'Solved'], [live, 'Days in a row'], [F.best.sortStreak || 0, 'Best run']].map(([a, b]) => `<div><dt>${b}</dt><dd>${a}</dd></div>`).join('')}</dl><p class="so-next">Next daily puzzle in <b data-next></b></p>`;
+  };
+  const tick = () => {
+    const b = el().querySelector('[data-next]'), n = new Date(), s = Math.ceil((new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1) - n) / 1000), was = day(); if (!b) return;
+    const show = left => { b.textContent = [left / 3600, left / 60 % 60, left % 60].map(x => String(Math.floor(x)).padStart(2, '0')).join(':'); }; show(s);
+    const t = setInterval(() => { if (!b.isConnected) { clearInterval(t); return; } if (day() !== was) { clearInterval(t); b.parentElement.innerHTML = '<button class="btn go" data-fresh>Play the new puzzle</button>'; return; } const d = new Date(); show(Math.ceil((new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1) - d) / 1000)); }, 1000);
   };
   const archive = () => {
     const l = open().reverse(), did = n => F.sort[n]?.won || F.sort[n]?.did; el().onclick = null;
     el().innerHTML = `<h2>Older puzzles</h2><p>Every puzzle lands here the day after it comes out. Each one pays 8 points the first time, minus 1 for each mistake. <b>${l.filter(did).length} of ${l.length} solved.</b></p><div class="row"><a class="btn go" href="#play/sort">Today's puzzle</a>${back}</div>
-    <ul class="so-old">${l.map(n => { const z = F.sort[n], s = did(n) ? 'Solved' : !z || !z.tries.length ? z?.paid ? 'Play again' : 'Not played' : z.won ? 'Solved' : isDone(z) ? 'Missed' : 'Started'; return `<li class="${s === 'Solved' ? 'done' : ''}"><a href="#play/sort/${n + 1}"><b>Puzzle ${n + 1}</b><span>${s}</span></a></li>`; }).join('')}</ul>`;
+    <ul class="so-old">${l.map(n => { const z = F.sort[n], s = did(n) ? 'Solved' : !z || !z.tries.length ? z?.paid ? 'Play again' : 'Not played' : z.won ? 'Solved' : isDone(z) ? 'Missed' : 'Started'; return `<li class="${s === 'Solved' ? 'done' : ''}"><a href="#play/sort/${no(n)}"><b>Puzzle ${no(n)}</b><span>${s}</span></a></li>`; }).join('')}</ul>`;
   };
 
   // ---- what came first? ----
