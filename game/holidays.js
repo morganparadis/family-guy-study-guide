@@ -13,7 +13,7 @@ export const EVENTS = [
     lights: ['#ff6a00', '#8a2be2', '#ff6a00', '#3ddc3d'], yard: 'pumpkins', field: 'pumpkin', gift: { kind: 'paint', id: 'pumpkin', name: 'Pumpkin Orange', color: '#f2600c', trim: '#23170f' } },
   { id: 'thanksgiving', title: 'Thanksgiving', from: { nth: 4, day: 4, month: 11, add: -3 }, to: { nth: 4, day: 4, month: 11, add: 2 }, when: 'in the week of Thanksgiving', note: 'Happy Thanksgiving!', ask: { words: 'thanksgiving|turkey|pilgrim', eps: ['10x6', '13x5'] },
     lights: ['#ffb040', '#ff7a1a', '#ffd890'], yard: 'harvest', field: 'pumpkin', gift: { kind: 'plate', id: 'gobble', name: 'GOBBLE', text: 'GOBBLE' } },
-  { id: 'christmas', title: 'Christmas', from: '12/1', to: '12/31', when: 'in December', note: 'Merry Christmas!', ask: { words: 'christmas|santa claus|\\bxmas', eps: [] },
+  { id: 'christmas', title: 'Christmas', from: '12/1', to: '12/26', when: 'from December 1 to 26', note: 'Merry Christmas!', ask: { words: 'christmas|santa claus|\\bxmas', eps: [] },
     yard: 'tree', gift: { kind: 'plate', id: 'jingle', name: 'JINGLE', text: 'JINGLE' } },
   { id: 'newyear', title: 'New Year', from: '12/31', to: '1/2', when: 'from December 31 to January 2', note: 'Happy New Year!', ask: { words: "new year's|y2k|time machine|time travel", eps: ['2x3', '10x5'] },
     lights: ['#ffd060', '#fff4dc', '#9cc8ff'], yard: 'balloons', evening: true, fireworks: ['#ffb01a', '#ff2f86', '#2f8dff', '#35e06a'], gift: { kind: 'paint', id: 'midnight', name: 'Midnight Countdown', color: '#1c1f63', trim: '#d8b24a' } },
@@ -40,7 +40,7 @@ export const readDay = (search, now) => { const q = new URLSearchParams(search),
 
 export const today = readDay(typeof location !== 'undefined' && /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? location.search : '', new Date()); // a made-up day is for testing only, so prizes cannot be won early
 export const event = eventOn(today.y, today.m, today.d);   // the holiday that is on, or null
-export const december = today.m === 12, winter = december || today.m < 3;
+export const december = today.m === 12 && today.d <= 26, snowy = today.m === 12 || today.m === 1, winter = snowy || today.m === 2; // the wreaths and lights come down after Christmas, and the snow stays
 
 // does one of our questions (an entry of trivia-bank.js) fit a holiday?
 export const fits = (it, ask) => { const text = it.q + ' ' + it.a + ' ' + it.extra; ask.re ||= new RegExp(ask.words, 'i'); ask.no ||= ask.not ? new RegExp(ask.not, 'i') : { test: () => false };

@@ -25,7 +25,7 @@ export const buildHotseat = ctx => {
   const free = () => !run && !loading && !play.busy && !ctx.menu?.screen && !ctx.first?.fresh && !T()?.busy && !car.frozen && !(ctx.cops?.stars > 0);
   const hide = () => { if (left > 0) { left = 0; sign.hidden = true; } };
   const show = (head, words, go) => { left = SHOWN; drove = 0; wait = AGAIN; sign.innerHTML = `<b></b><span></span>`; sign.firstChild.textContent = head; sign.lastChild.textContent = `${words} ${hud.el.classList.contains('touch') ? 'Honk or tap' : 'Honk (H)'} to ${go}.`; sign.hidden = false; };
-  const offer = () => show(mine.got ? 'The hot seat wants a rematch' : 'Take the hot seat?', doubled() ? 'First one today pays double.' : mine.best ? `Your best is rung ${mine.best} of ${TOP}.` : 'Every right answer raises the pot.', 'start');
+  const offer = () => show('Take the hot seat?', doubled() ? 'First one today pays double.' : mine.best ? `Your best is rung ${mine.best} of ${TOP}.` : 'Every right answer raises the pot.', 'start');
   const start = () => { if (run || loading) return false; if (play.busy) { say('Finish what you are doing first'); return false; } if (ctx.cops?.stars > 0) { say('Lose the patrol cars first'); return false; }
     const at = {}; if (!T()?.gates || !ctx.traffic.graph.near(car.x, car.z, at) || at.d > 60) { say('Get back to a street first'); return false; }
     hide(); drove = 0; wait = AGAIN; loading = true;

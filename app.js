@@ -195,7 +195,7 @@ const drawBoard = mark => {
 };
 const SITE = 'https://familyguystudyguide.com/';
 const brag = z => `I got ${z.right} out of ${z.qs.length} on ${LEVELS[z.key.split('/')[0]]} level Family Guy trivia. Beat that.`;
-const shareRow = (z, text = brag(z), url = SITE + '#trivia', head = 'Share your score') => { const t = encodeURIComponent(text), u = encodeURIComponent(url); return `<div class="share"><h3>${head}</h3><div class="row">${navigator.share ? '<button class="btn go" id="share">Share</button>' : ''}<button class="btn" id="copy">Copy</button><a class="btn" target="_blank" rel="noopener" href="https://x.com/intent/post?text=${t}&url=${u}">X</a><a class="btn" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${u}">Facebook</a><a class="btn" target="_blank" rel="noopener" href="https://www.reddit.com/submit?title=${t}&url=${u}">Reddit</a></div><p id="shared" role="status"></p></div>`; };
+const shareRow = (z, text = brag(z), url = SITE + '#trivia', head = 'Share your score') => { const t = encodeURIComponent(text), u = encodeURIComponent(url); return `<div class="share"><h3>${head}</h3><div class="row">${navigator.share ? '<button class="btn go" id="share">Share</button>' : ''}<button class="btn" id="copy">Copy</button><a class="btn" target="_blank" rel="noopener" href="https://x.com/intent/post?text=${t}&url=${u}">X</a><a class="btn" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${u}">Facebook</a><a class="btn" target="_blank" rel="noopener" href="https://www.reddit.com/submit?title=${t}&url=${u}">Reddit</a><button class="btn" data-share="this" data-url="${esc(url)}" data-text="${esc(text)}" data-head="${esc(text)}">Instagram</button></div><p id="shared" role="status"></p></div>`; };
 const setKey = (len = store.len) => [store.level, len, store.range, ...(store.answers === 'type' && store.level !== '5' ? ['type'] : []), ...(store.only ? ['left'] : [])].join('/');
 // A quiz with fewer questions than asked for is scored, and kept, by the number it really has.
 let allDone = false; // nothing is left to ask at these settings
@@ -501,15 +501,25 @@ $('q').placeholder = niche[4].say;
 $('quick').innerHTML = niche.slice(0, 4).map(x => `<a href="${cutHref(x.cut)}">${esc(x.say)}</a>`).join('');
 
 // ---- the living room TV ----
-let turn = 0, channels = [];
+// Everything there is a clip or a video of. Known moments, scenes with sound, and the other clips take turns, and nothing comes back until all of it has been on.
+let turn = 0, channels = [], idle = 0;
+const lineUp = () => {
+  const l = shuffle(CLIPS), known = l.filter(c => c[4] && about(c)), piles = [[...known.filter(c => about(c).cut), ...known.filter(c => !about(c).cut)], shuffle(VIDEOS.filter(v => v[2] && byCode(v[2]))).map(film => ({ film })), l.filter(c => !known.includes(c) && (c[3] ? byCode(c[3]) : person.has(c[0])))], out = [];
+  for (let i = 0; piles.some(p => p.length > i); i++) for (const p of piles) if (p[i]) out.push(p[i]); return out.reverse();
+};
 const tune = () => {
-  if (!channels.length) { const l = shuffle(CLIPS.filter(c => c[4] && about(c))); channels = [...l.filter(c => !about(c).cut), ...l.filter(c => about(c).cut)]; } // cutaways play first
-  const c = channels.pop(), x = about(c);
+  clearTimeout(idle); if (!channels.length) channels = lineUp();
+  const c = channels.pop(), busyTv = () => { const r = $('screen').getBoundingClientRect(); return !r.height || $('screen').parentElement.matches(':hover,:focus-within') || r.bottom < 0 || r.top > innerHeight; };
+  if (c.film) { // a scene with sound waits for a press, and gives way to the next thing when nobody wants it
+    const v = c.film, ep = byCode(v[2]); $('screen').innerHTML = tube(v); $('tvsay').innerHTML = `<h2>${esc(v[1])}</h2><p>Press play to watch this one with sound.</p><p class="meta">From <a href="${epHref(ep)}">${code(ep)}: ${esc(ep.title)}</a></p>`;
+    const wait = () => { idle = setTimeout(() => { if ($('screen').querySelector('iframe')) return; if (busyTv() || calm.matches || document.hidden) wait(); else tune(); }, 9000); }; wait(); return;
+  }
+  const ep = c[3] && byCode(c[3]), who = person.get(c[0]), x = (c[4] && about(c)) || { title: who?.name || ep.title, href: who ? '#who/' + who.slug : epHref(ep), text: c[2] + '.', ep };
   $('screen').innerHTML = reel(c);
-  $('tvsay').innerHTML = `<h2><a href="${x.href}">${esc(x.title)}</a></h2><p>${esc(x.text)}</p><p class="meta">${x.ref ? `Spoofs ${esc(x.ref)}${/[?!.]$/.test(x.ref) ? '' : '.'} ` : ''}From <a href="${epHref(x.ep)}">${code(x.ep)}: ${esc(x.ep.title)}</a></p>`;
+  $('tvsay').innerHTML = `<h2><a href="${x.href}">${esc(x.title)}</a></h2><p>${esc(x.text)}</p>${x.ep ? `<p class="meta">${x.ref ? `Spoofs ${esc(x.ref)}${/[?!.]$/.test(x.ref) ? '' : '.'} ` : ''}From <a href="${epHref(x.ep)}">${code(x.ep)}: ${esc(x.ep.title)}</a></p>` : ''}`;
   // each clip plays for about 12 seconds, then the next one comes on, unless someone is reading or using the TV
   const box = $('screen').firstElementChild, v = box.querySelector('video'); let played = 0; v.loop = false;
-  v.onended = () => { const r = $('screen').getBoundingClientRect(), busy = $('screen').parentElement.matches(':hover,:focus-within') || r.bottom < 0 || r.top > innerHeight; played += v.duration || 3; if (played > 12 && !busy && !calm.matches) tune(); else v.play().catch(() => {}); };
+  v.onended = () => { const busy = busyTv(); played += v.duration || 3; if (played > 12 && !busy && !calm.matches) tune(); else v.play().catch(() => {}); };
   run(box);
 };
 $('channel').addEventListener('click', () => { $('channel').style.transform = `rotate(${turn += 45}deg)`; tune(); });

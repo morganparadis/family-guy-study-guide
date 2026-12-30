@@ -15,7 +15,7 @@ export const startRun = (ctx, mine, double, over) => {
   const onward = () => { const list = (ctx.extras?.stops || []).filter(p => gap(p) > 500 && gap(p) < 1700).map(p => ({ p, turn: 1 - ((p.x - car.x) * Math.sin(car.heading) + (p.z - car.z) * Math.cos(car.heading)) / gap(p) + Math.random() * .3 })).sort((a, b) => a.turn - b.turn); return list[0]?.p || null; };
   try { T.cancel(); } catch { /* nothing up */ }
   play.busy = 'hotseat'; const cops = ctx.cops?.enabled ?? null; ctx.cops?.clear?.(); if (ctx.cops) ctx.cops.enabled = false;
-  let phase = 'wait', t = .8, k = 0, q = null, how = '', ended = false, lost = 0, again = 0, card = false, rematch = mine.got && T.bank.byId.has(mine.got) ? mine.got : '', routeT = 0, line = null; const had = mine.best;
+  let phase = 'wait', t = .8, k = 0, q = null, how = '', ended = false, lost = 0, again = 0, card = false, rematch = '' /* no second go at the question that just got you: it comes back another day, like any other miss */, routeT = 0, line = null; const had = mine.best;
 
   // ---- the panel: the ten rungs, the pot, and the way out ----
   const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'hs-take'; btn.hidden = true; btn.addEventListener('click', () => { btn.blur(); take(); });
@@ -43,7 +43,7 @@ export const startRun = (ctx, mine, double, over) => {
 
   // ---- the end ----
   const finish = why => { if (ended) return false; ended = true; off(); const paid = climb.pot * times, answer = why === 'take' && phase === 'ask' && !how && q ? q.options[q.answer] : '', record = climb.rung > had; why = climb.out ? 'wrong' : climb.rung >= TOP ? 'top' : why;
-    play.earn(paid, 'hotseat'); mine.runs++; mine.won += paid; if (paid) mine.day = play.day(); if (why === 'wrong') mine.got = q.id; if (why === 'top') { mine.tops++; const own = modsOf(play.save).own; if (!own.includes('plate:hotseat')) own.push('plate:hotseat'); }
+    play.earn(paid, 'hotseat'); mine.runs++; mine.won += paid; if (paid) mine.day = play.day(); mine.got = ''; if (why === 'top') { mine.tops++; const own = modsOf(play.save).own; if (!own.includes('plate:hotseat')) own.push('plate:hotseat'); }
     try { T.cancel(); } catch { /* nothing up */ } btn.remove(); H.hide(); if (play.route === line) play.route = null; if (play.busy === 'hotseat') play.busy = null; if (cops != null && ctx.cops) ctx.cops.enabled = cops; play.keep();
     if (asked) ctx.menu?.map?.go?.(asked.slug); const best = record && climb.rung > 1 ? ` Rung ${climb.rung} is your best yet.` : '';
     const sum = paid.toLocaleString('en-US'); if (why === 'top') ctx.music?.sting?.('won');
