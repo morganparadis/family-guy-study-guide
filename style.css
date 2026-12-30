@@ -20,7 +20,7 @@ input[type=search],input[type=text],select{width:100%;min-height:50px;padding:0 
 .hero>.bg{position:absolute;inset:0}.bg svg{width:100%;height:100%}
 .ask{position:relative;background:#fff;border:4px solid var(--k);border-radius:34px;padding:clamp(22px,2.6vw,34px);display:grid;gap:16px;margin-bottom:110px}
 .ask:after{content:"";position:absolute;left:64px;top:100%;width:58px;height:62px;background:var(--k);clip-path:polygon(0 0,100% 0,6% 100%)}.ask:before{content:"";position:absolute;z-index:1;left:69px;top:calc(100% - 1px);width:45px;height:49px;background:#fff;clip-path:polygon(0 0,100% 0,6% 100%)}
-.ask form{display:grid;gap:6px}.ask label{font-weight:600}.field{display:flex}.field input{flex:1;border-right:0}
+.ask form{display:grid;gap:6px}.ask label{font-weight:600}.field{display:flex}.field input{flex:1;border-right:0}@supports selector(:has(a)){.field:has(input:focus-visible){outline:3px solid var(--k);outline-offset:0}.field input:focus-visible{outline:0;background:#fff8d1}}
 .quick{display:flex;flex-wrap:wrap;gap:4px 18px}.lk,.quick a{background:none;border:0;padding:0;text-align:left;text-decoration:underline;text-underline-offset:3px;color:var(--deep);font-weight:600;min-height:32px}
 .tv{position:relative;z-index:0;margin:52px 0 30px}
 .set{background:#8c4a26;border:4px solid var(--k);border-radius:16px;padding:clamp(10px,1.4vw,16px);display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:14px}

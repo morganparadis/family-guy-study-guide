@@ -102,7 +102,7 @@ const startTables = h => {
       else if (d.pour) { const n = +d.pour, l = pool.filter(x => n > 1 ? x.level > 3 : x.level < 4), fresh = l.filter(x => !used.has(x)), x = (fresh.length ? fresh : l)[Math.floor(Math.random() * (fresh.length || l.length))]; used.add(x); el().querySelectorAll('[data-pour]').forEach(y => { y.disabled = true; }); act('pour', n, { p_q: numOf(x) }); }
       else if (d.pick) { const x = byNum.get(String(s.q)), n = +d.pick; used.add(x); picked = { k: key(), n }; act('answer', n, { p_ok: deal(x)[n] === x.a }); paint(); }
     };
-    let asking = false; const poll = setInterval(async () => { if (!seated.is(me)) { leave(); return; } if (asking) return; asking = true; await call('clam_look', {}); asking = false; }, 1600), tick = setInterval(time, 250);
+    let asking = false, beat = 0; const poll = setInterval(async () => { if (!seated.is(me)) { leave(); return; } if (asking || ++beat % (document.hidden ? 5 : ['lobby', 'done'].includes(s.phase) ? 2 : 1)) return; asking = true; await call('clam_look', {}); asking = false; }, 2000), tick = setInterval(time, 250);
     el().innerHTML = ''; take(first);
   };
   // back to the same table after a reload

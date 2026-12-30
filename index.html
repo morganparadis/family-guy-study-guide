@@ -20,7 +20,7 @@
 <link rel="icon" href="favicon-192.png?v=7e857ce50f" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=09bb73f740">
 <meta name="theme-color" content="#d2161e">
-<link rel="stylesheet" href="style.css?v=144cb92aa7">
+<link rel="stylesheet" href="style.css?v=dc11542985">
 <link rel="stylesheet" href="home.css?v=4b57731e64">
 <link rel="late" data-late="story ep" href="story.css?v=5e2d5fdd09">
 <link rel="late" data-late="map" href="people-map.css?v=9f5283122a">
@@ -164,7 +164,7 @@ To add a feature, put its scripts and data here (what a file needs goes above it
 A stylesheet for one page works the same way: rel="late" data-late="story" in the head, where it keeps its place in the order.
 app.js opens a page only when its files are here (see route), so a page's script can use its files as if they had always been there.
 But code that runs on other pages must not touch them: name that page here too, or check with fgLate.has('story') first.
-Everything here is also fetched ahead of time once the front page is quiet, so opening a page does not wait for the network. -->
+The code here, but not the big data files, is also fetched ahead of time once somebody starts using the front page. Most visits never need the data, and the host has a monthly limit. -->
 <script type="text/plain" data-late="quiz quiz-0" src="data/pieces/quiz-0.js?v=ad2ec9df02"></script>
 <script type="text/plain" data-late="quiz quiz-1" src="data/pieces/quiz-1.js?v=b30d1e83ff"></script>
 <script type="text/plain" data-late="quiz quiz-2" src="data/pieces/quiz-2.js?v=ce405bfde9"></script>
@@ -221,7 +221,7 @@ Everything here is also fetched ahead of time once the front page is quiet, so o
 <script type="text/plain" data-late="fake" src="fake.js?v=cfc8cb0fa8"></script>
 <script type="text/plain" data-late="catalog" src="data/refkinds.js?v=aab5bae374"></script>
 <script type="text/plain" data-late="catalog" src="catalog.js?v=75f25f0319"></script>
-<script type="text/plain" data-late="play/clam" src="clam.js?v=2c6cb7effb"></script>
+<script type="text/plain" data-late="play/clam" src="clam.js?v=479c5a2249"></script>
 <script type="text/plain" data-late="search play/sort" src="data/guides.js?v=722431f397"></script>
 <script type="text/plain" data-late="ep guests search play/casting play/tunes" src="data/guests.js?v=78ce6cc72f"></script>
 <script type="text/plain" data-late="ep guests search play/casting play/tunes" src="guests.js?v=ef7422907b"></script>
@@ -259,7 +259,7 @@ fgLate = (() => {
   load.has = page => tags(page).every(t => t.here);
   // these two only fetch: nothing is run until app.js asks for the page
   load.fetch = page => { for (const t of tags(page)) document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: t.rel === 'late' ? 'style' : 'script', href: t.src || t.href })); };
-  load.ahead = async () => { for (const t of document.querySelectorAll('[data-late]:not([data-late^="notes-"])')) if (!t.got) try { await (await fetch(t.src || t.href, { priority: 'low' })).blob(); } catch { return; } }; // one at a time, into the browser's cache
+  load.ahead = async () => { for (const t of document.querySelectorAll('[data-late]')) if (!t.got && !/\/data\//.test(t.src || t.href)) try { await (await fetch(t.src || t.href, { priority: 'low' })).blob(); } catch { return; } }; // one at a time, into the browser's cache
   // the question files in a new order on every visit, and for a page that starts on a piece, that piece
   load.deal = [...document.querySelectorAll('[data-late^="quiz quiz-"]')].map(t => [Math.random(), t.dataset.late.split(' ')[1]]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
   load.start = page => { const s = page.match(/^ep\/(\d+)x/); load.fetch(s ? 'notes-' + s[1] : page); if (/^trivia\/./.test(page)) load.fetch('dare-where'); };
@@ -299,11 +299,11 @@ addEventListener('hashchange', () => {
 <script defer src="canon.js?v=47762f1e36"></script>
 <script defer src="pics.js?v=f679ec2672"></script>
 <script defer src="eggs.js?v=e846e6b616"></script>
-<script defer src="scores.js?v=b26a7e0243"></script>
+<script defer src="scores.js?v=df93b6912a"></script>
 <script defer src="account.js?v=9b8546d7c6"></script>
 <script defer src="trophies.js?v=0f528ce8ec"></script>
 <script defer src="playground.js?v=8d3df96e19"></script>
-<script defer src="app.js?v=4578f2d02d"></script>
+<script defer src="app.js?v=929eb925cb"></script>
 <script defer src="corrections.js?v=59ebacc097"></script>
 <script defer src="share.js?v=87f8ac846c"></script><script defer src="analytics.js?v=b9f14199ef"></script>
 </body>

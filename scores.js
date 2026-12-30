@@ -14,9 +14,12 @@ const fgScores = (() => {
       const r = await fetch(`${SCORE_DB.url}/rest/v1/rpc/${fn}`, { method: 'POST', signal: stop.signal, body: JSON.stringify(args),
         headers: { 'Content-Type': 'application/json', apikey: SCORE_DB.key, ...(SCORE_DB.key.startsWith('eyJ') ? { Authorization: 'Bearer ' + SCORE_DB.key } : {}) } });
       if (!r.ok) throw new Error('scores ' + r.status); return await r.json();
-    } finally { clearTimeout(t); }
+    } finally { clearTimeout(t); if (/^(post|save|leave|remove)_/.test(fn)) stale(); }
   };
   // a list that fails gets one more quiet try, unless the first one already took long
+  // the busy lists are kept for a minute or two, so clicking around the site does not ask the database again each time. A score of your own clears them
+  const KEEP = 'fg-lists', lists = () => { try { return JSON.parse(sessionStorage.getItem(KEEP)) || {}; } catch { return {}; } }, stale = () => { try { sessionStorage.removeItem(KEEP); } catch { /* nothing kept */ } };
+  const recent = async (secs, get, fn, args) => { const k = fn + JSON.stringify(args), was = lists()[k], age = was && Date.now() - was.at; if (was && age >= 0 && age < secs * 1000) return was.l; const l = await get(fn, args); if (Array.isArray(l)) try { sessionStorage.setItem(KEEP, JSON.stringify({ ...lists(), [k]: { at: Date.now(), l } })); } catch { /* no room to keep it */ } return l; };
   const look = async (fn, args) => { const t = Date.now(); try { return await call(fn, args); } catch (e) { if (Date.now() - t > 5000) throw e; await new Promise(r => setTimeout(r, 1200)); return call(fn, args); } };
   // ---- the points board (leaderboard/points.sql). Until that file has been run, "on" turns false and the site shows the trivia boards instead. ----
   // Everyone with points is on it, under a made-up student name until they pick one, unless they took themselves off.
@@ -25,7 +28,7 @@ const fgScores = (() => {
   const alias = id => 'Student ' + [...id.replace(/-/g, '').slice(0, 5)].map(c => '2689'[parseInt(c, 16) % 4]).join('');
   const MARK = 'fg-points', points = {
     on: null, mine: null, timer: 0, last: 0,
-    async top(week) { try { const l = await call('top_points', { p_week: week, p_player: read(ID) || null }); points.on = true; return l; } catch (e) { if (e.message === 'scores 404') points.on = false; throw e; } },
+    async top(week) { try { const l = await recent(60, call, 'top_points', { p_week: week, p_player: read(ID) || null }); points.on = true; return l; } catch (e) { if (e.message === 'scores 404') points.on = false; throw e; } },
     // brings the board up to date, a few seconds after the points were won and at most twice a minute
     touch(ms = 4000) { if (!on || !points.mine?.joined || points.timer || (/^(localhost|127\.|\[::1)/.test(globalThis.location?.hostname) && !globalThis.fgTest)) return; /* a test copy never writes to the real board */ points.timer = setTimeout(() => { points.timer = 0; if (points.mine.joined) points.save().catch(() => {}); }, Math.max(ms, points.last + 30000 - Date.now())); },
     named: () => clean(read(NAME) || points.mine?.nick?.() || ''), get name() { return points.named() || alias(player()); },
@@ -83,7 +86,7 @@ const fgScores = (() => {
   let at = 'points', week = true, more = false, asked = false;
   const top = (board, wk) => call('top_scores', { p_board: board, p_week: wk, p_player: read(ID) || null });
   // who owns each character: [{ who, name, score, secs, mine }]. Until setup.sql has been run again this fails, and the site keeps to scores on this device.
-  const owners = async () => { const l = await look('character_owners', { p_player: read(ID) || null }); more = Array.isArray(l); return l; };
+  const owners = async () => { const l = await recent(120, look, 'character_owners', { p_player: read(ID) || null }); more = Array.isArray(l); return l; };
   const page = el => {
     if (!more && !asked) { asked = true; owners().then(() => { if (el.offsetParent) page(el); }, () => { asked = false; }); }
     const tab = (k, v, on, t) => `<button data-${k}="${v}" aria-pressed="${on}">${t}</button>`;
