@@ -1,4 +1,6 @@
-// Storylines that run through the whole show, in our own words. Every beat comes from this site's own data files.
+// Storylines and themes that run through the whole show, in our own words. A storyline is a plot that moves: what happens in one episode
+// changes the next one. A theme (theme: true) is a pattern that keeps coming back, and its episodes could be watched in any order.
+// Every beat comes from this site's own data files.
 // ep: episode code. kind: start, turn, payoff, callback, or end. pic: a GIPHY id from clips.js that really shows that moment.
 // threads: other storylines this one runs into, and why. scripts/check-arcs.mjs checks all of it.
 const ARCS = [
@@ -65,7 +67,7 @@ const ARCS = [
       { ep: '19x10', kind: 'payoff', name: 'Peter the nurse', say: 'He finds Ernie dying and saves him, since life is dull without a nemesis.' },
       { ep: '23x5', kind: 'end', name: 'Meg finishes it', say: 'Meg dates Ernie\'s son, is told to pick a side, and does what Peter could not in 20 years.' }
     ] },
-  { id: 'meg', name: 'Everybody versus Meg',
+  { id: 'meg', theme: true, name: 'Everybody versus Meg',
     hook: 'She is the family\'s lightning rod, and every few seasons the lightning gets a turn.',
     who: ['meg', 'peter', 'lois', 'karen-griffin', 'brian'],
     threads: [{ id: 'school', why: 'Home is only half the problem' }, { id: 'chicken', why: 'She ends her father\'s oldest feud' }, { id: 'bruce', why: 'The best man to treat her well was not into women' }, { id: 'springfield', why: 'They traded her to another cartoon' }],
@@ -218,7 +220,7 @@ const ARCS = [
       { ep: '7x1', kind: 'end', name: 'She says no this time', say: 'Brian lures her back with a lie, and she turns Quagmire down because she still loves Cleveland.' },
       { ep: '12x18', kind: 'callback', name: 'The prank call', say: 'Peter calls Cleveland in her voice and claims that she only died for tax reasons.' }
     ] },
-  { id: 'joe-legs', name: 'Joe gets his legs back, briefly',
+  { id: 'joe-legs', theme: true, name: 'Joe gets his legs back, briefly',
     hook: 'He has walked again more times than anybody can explain, and it never helps.',
     who: ['joe', 'bonnie', 'kevin-swanson', 'hartman', 'peter'],
     threads: [{ id: 'swansons', why: 'The marriage takes the damage' }, { id: 'star-wars', why: 'Even his future body is a joke' }, { id: 'fathers', why: 'Peter once sat in for him with a bad dad' }],
@@ -257,7 +259,7 @@ const ARCS = [
       { ep: '21x3', kind: 'turn', name: 'Thanks, Lois', say: 'Joe\'s marriage heats up after one accident involving Lois and a door.' },
       { ep: '23x14', kind: 'payoff', name: 'Bonnie and Lois', say: 'Lois decides to please herself, starts dating Bonnie, and leaves two husbands on one couch.' }
     ] },
-  { id: 'peter-jobs', name: 'Peter gets another job',
+  { id: 'peter-jobs', theme: true, name: 'Peter gets another job',
     hook: 'He is not qualified, he loves it, and it is on fire by the last act.',
     who: ['peter', 'angela', 'opie', 'lois', 'mort'],
     threads: [{ id: 'carter', why: 'He once took the whole company' }, { id: 'newsroom', why: 'He has read the news twice' }, { id: 'clam', why: 'He quits working to go drinking' }, { id: 'fathers', why: 'He is laid off like his dad was' }, { id: 'woods', why: 'He dropped a client for him' }],
@@ -283,7 +285,7 @@ const ARCS = [
       { ep: '22x14', kind: 'callback', name: 'A part in a movie', say: 'He is hired to teach Brad Pitt how to be large and takes the role from him.' },
       { ep: '23x3', kind: 'callback', name: 'Supreme Court justice', say: 'He swaps lives with Brett Kavanaugh and saves gay marriage by mistake.' }
     ] },
-  { id: 'carter', name: 'Peter versus Carter',
+  { id: 'carter', theme: true, name: 'Peter versus Carter',
     hook: 'A billionaire offered him a million dollars to go away, and they are both still thinking about it.',
     who: ['carter', 'peter', 'lois', 'barbara', 'chris'],
     threads: [{ id: 'marriage', why: 'He tried to buy off the groom' }, { id: 'lois-past', why: 'He hid a brother from her' }, { id: 'fathers', why: 'Peter collects difficult dads' }, { id: 'novel', why: 'He paid two million copies to win an argument' }],
@@ -307,7 +309,7 @@ const ARCS = [
       { ep: '20x7', kind: 'callback', name: 'Peterschmidt Manor', say: 'The Griffins move in, and Peter turns the mansion into a hotel.' },
       { ep: '21x15', kind: 'payoff', name: 'Carter, good father', say: 'He adopts an orphan for the publicity and loves her, which makes Lois furious.' }
     ] },
-  { id: 'lois-past', name: 'Lois has a past',
+  { id: 'lois-past', theme: true, name: 'Lois has a past',
     hook: 'The piano teacher has a prison record, a boxing record, and a waitress she never mentions.',
     who: ['lois', 'joyce-kinney', 'patrick-pewterschmidt', 'jerome', 'connie-damico'],
     threads: [{ id: 'newsroom', why: 'Joyce puts it on the air' }, { id: 'carter', why: 'He hid her brother' }, { id: 'swansons', why: 'Joe has arrested her' }, { id: 'marriage', why: 'The honeymoon had a body count' }, { id: 'school', why: 'She got Connie expelled' }],
@@ -386,7 +388,7 @@ const ARCS = [
       { ep: '20x19', kind: 'callback', name: 'The dude ranch', say: 'He toughens up the guys by dressing as a bear.' },
       { ep: '21x12', kind: 'payoff', name: 'Old West', say: 'Peter tries to reunite Wild West with the outlaw father who left him.', pic: 'jskCxDqrfbUtJaiWZ4' }
     ] },
-  { id: 'interruptions', name: 'We interrupt this program',
+  { id: 'interruptions', theme: true, name: 'We interrupt this program',
     hook: 'When a scene has nowhere to go, somebody comes through the wall.',
     who: ['conway-twitty', 'kool-aid-man', 'vern-and-johnny', 'cleveland', 'peter'],
     threads: [{ id: 'cleveland', why: 'His house is a running gag' }, { id: 'censors', why: 'The show heckles itself' }, { id: 'springfield', why: 'Homer steals one' }, { id: 'heaven', why: 'God asks them to stop' }],
@@ -410,7 +412,7 @@ const ARCS = [
       { ep: '18x19', kind: 'callback', name: 'Naming the bird', say: 'Adam and Eve name the animals and get to the obvious one.' },
       { ep: '22x9', kind: 'callback', name: 'Road Couch', say: 'The kick is still going, and now it has furniture.' }
     ] },
-  { id: 'star-wars', name: 'The Star Wars habit',
+  { id: 'star-wars', theme: true, name: 'The Star Wars habit',
     hook: 'They borrowed a few jokes, then three entire movies.',
     who: ['chris', 'peter', 'stewie', 'herbert', 'giant-chicken'],
     threads: [{ id: 'chicken', why: 'Ernie is the bounty hunter' }, { id: 'herbert', why: 'He gets to be the wise one' }, { id: 'monkey', why: 'Even he got cast' }, { id: 'interruptions', why: 'Conway takes the helmet' }, { id: 'censors', why: 'The biggest favor the show ever asked' }],
@@ -428,7 +430,7 @@ const ARCS = [
       { ep: '19x8', kind: 'callback', name: 'Brian never saw them', say: 'The dog admits it, and he has played Chewbacca.' },
       { ep: '22x12', kind: 'callback', name: 'Bond gets a lightsaber', say: 'Secret agent Peter borrows a weapon from the other franchise.' }
     ] },
-  { id: 'herbert', name: 'Herbert and the paperboy',
+  { id: 'herbert', theme: true, name: 'Herbert and the paperboy',
     hook: 'Everybody on Spooner Street should be worried, and only Stewie says so.',
     who: ['herbert', 'chris', 'stewie', 'james-woods'],
     threads: [{ id: 'star-wars', why: 'He plays Obi-Wan' }, { id: 'woods', why: 'He was a suspect at the mansion' }, { id: 'monkey', why: 'Chris had the wrong monster' }, { id: 'school', why: 'He is an unlikely dating coach' }],
@@ -471,7 +473,7 @@ const ARCS = [
       { ep: '18x20', kind: 'turn', name: 'Shepherd on the couch', say: 'He is fired over the loudspeaker and moves in with the student he insulted.', pic: 'YOvHmUX74zwySM4GSh' },
       { ep: '23x2', kind: 'callback', name: 'Connie is back', say: 'She is on the class trip, so the expulsion did not stick.' }
     ] },
-  { id: 'death', name: 'Death makes house calls',
+  { id: 'death', theme: true, name: 'Death makes house calls',
     hook: 'He works hard, lives with his mother, and knows the Griffins\' address.',
     who: ['death', 'peter', 'quagmire', 'cleveland', 'horace'],
     threads: [{ id: 'heaven', why: 'Same business, different office' }, { id: 'what-ifs', why: 'He is the one who sent Peter to 1984' }, { id: 'quagmire-family', why: 'He took Joan by accident' }, { id: 'chicken', why: 'Ernie keeps him busy' }, { id: 'cleveland', why: 'He delivers network news' }, { id: 'clam', why: 'He came for Horace' }],
@@ -489,7 +491,7 @@ const ARCS = [
       { ep: '18x13', kind: 'callback', name: 'Peter, eventually', say: 'An elderly Peter requests a slow "Surfin\' Bird" for the end.', pic: 'l2v7V3RN7wTsqQRrbx' },
       { ep: '18x17', kind: 'callback', name: 'The cruise ship', say: 'Peter\'s coma has a boat full of everybody the show ever killed.', pic: 'W2KjpA9Oa9wRcd093v' }
     ] },
-  { id: 'heaven', name: 'Jesus and God live around here',
+  { id: 'heaven', theme: true, name: 'Jesus and God live around here',
     hook: 'One works in a record store, the other cannot hold a lighter.',
     who: ['god', 'jesus', 'peter', 'brian', 'francis'],
     threads: [{ id: 'death', why: 'They share clients' }, { id: 'fathers', why: 'Francis had opinions' }, { id: 'interruptions', why: 'God takes Conway\'s calls' }, { id: 'time-machine', why: 'Brian deletes a religion' }, { id: 'clam', why: 'Lightning took out the bar' }],
@@ -536,7 +538,7 @@ const ARCS = [
       { ep: '17x11', kind: 'callback', name: 'Tom has a twin', say: 'He once made up a brother, and then there he is.' },
       { ep: '18x14', kind: 'callback', name: 'Tom Tucker Sr.', say: 'His father has not been on the air since 1964, and you can tell.' }
     ] },
-  { id: 'tiny-enemies', name: 'Stewie\'s tiny enemies',
+  { id: 'tiny-enemies', theme: true, name: 'Stewie\'s tiny enemies',
     hook: 'He wants the world, but first he has to beat the kid at the next sandbox.',
     who: ['bertram', 'stewie', 'penelope', 'doug', 'susie-swanson'],
     threads: [{ id: 'time-machine', why: 'Bertram goes after an ancestor' }, { id: 'lois-war', why: 'Penelope has already done hers' }, { id: 'swansons', why: 'Susie hits hard' }, { id: 'brian-dies', why: 'Olivia hires the spare dog' }, { id: 'rupert', why: 'He officiated the wedding' }],
@@ -574,7 +576,7 @@ const ARCS = [
       { ep: '16x4', kind: 'callback', name: 'Order for Brian', say: 'She is a barista now.' },
       { ep: '21x4', kind: 'end', name: 'Still following', say: 'Years later, she is still in his Instagram feed.' }
     ] },
-  { id: 'censors', name: 'The show versus the censors',
+  { id: 'censors', theme: true, name: 'The show versus the censors',
     hook: 'They were told not to, so they wrote a song about it.',
     who: ['peter', 'lois', 'stewie', 'brian', 'god'],
     threads: [{ id: 'interruptions', why: 'They like stopping their own show' }, { id: 'springfield', why: 'The other cartoon on the network' }, { id: 'peter-jobs', why: 'He ran his own channel' }, { id: 'star-wars', why: 'Lucasfilm said no once' }],
@@ -593,7 +595,7 @@ const ARCS = [
       { ep: '20x14', kind: 'callback', name: 'Everybody else\'s hits', say: 'They borrow a streaming login and do three HBO shows.', pic: 'x3MIQJTJgoSkvZEJVp' },
       { ep: '23x10', kind: 'callback', name: 'Hulu has other shows', say: 'Peter just found out, so they do three of those as well.' }
     ] },
-  { id: 'what-ifs', name: 'Quahogs that never happened',
+  { id: 'what-ifs', theme: true, name: 'Quahogs that never happened',
     hook: 'Miss one movie or lose one song, and the whole street has the wrong chin.',
     who: ['peter', 'brian', 'stewie', 'quagmire', 'lois'],
     threads: [{ id: 'time-machine', why: 'The usual cause' }, { id: 'road-trips', why: 'The multiverse counts as a trip' }, { id: 'death', why: 'He handed out the first one' }, { id: 'brian-dies', why: 'One world gave it away' }, { id: 'fathers', why: 'Peter has several histories too' }],
@@ -613,7 +615,7 @@ const ARCS = [
       { ep: '22x15', kind: 'turn', name: 'No religion at all', say: 'First the medicine gets better, and then God needs work.' },
       { ep: '24x6', kind: 'callback', name: 'The Oregon Trail', say: 'The ancestors go the wrong way and run through a lot of Megs.' }
     ] },
-  { id: 'road-trips', name: 'Brian and Stewie hit the road',
+  { id: 'road-trips', theme: true, name: 'Brian and Stewie hit the road',
     hook: 'A dog and a baby leave home, sing one number, and come back closer than they planned.',
     who: ['brian', 'stewie', 'rupert', 'mort'],
     threads: [{ id: 'time-machine', why: 'Sometimes the road is 1939' }, { id: 'what-ifs', why: 'One of them was sideways' }, { id: 'brian-dies', why: 'This is why it hurts' }, { id: 'rupert', why: 'One trip was all for him' }],
@@ -632,7 +634,7 @@ const ARCS = [
       { ep: '23x11', kind: 'callback', name: 'China', say: 'Rupert has in-laws, and Stewie wants their blessing.' },
       { ep: '24x7', kind: 'callback', name: 'Florida, with Meg', say: 'Brian smells trouble and takes Meg on a last dream meal that nobody needed.' }
     ] },
-  { id: 'rupert', name: 'Rupert, a love story',
+  { id: 'rupert', theme: true, name: 'Rupert, a love story',
     hook: 'He has never said a word, and he has been through three deaths and an engagement.',
     who: ['rupert', 'stewie', 'brian', 'chris', 'lois'],
     threads: [{ id: 'road-trips', why: 'Stewie crosses the country for him' }, { id: 'lois-war', why: 'He got Mom a second chance' }, { id: 'tiny-enemies', why: 'He ran the wedding' }, { id: 'brian-dies', why: 'New Brian touched the bear' }],
@@ -652,7 +654,7 @@ const ARCS = [
       { ep: '23x15', kind: 'callback', name: 'The unicorn', say: 'Stewie adds a third party and gets jealous first.' },
       { ep: '24x13', kind: 'payoff', name: 'Engaged', say: 'Stewie announces the wedding, mostly so that Brian will be upset.' }
     ] },
-  { id: 'clam', name: 'The Drunken Clam, rebuilt again',
+  { id: 'clam', theme: true, name: 'The Drunken Clam, rebuilt again',
     hook: 'It has burned down twice and gone British once, and that is still their booth.',
     who: ['horace', 'jerome', 'peter', 'joe', 'quagmire'],
     threads: [{ id: 'heaven', why: 'God did the second fire' }, { id: 'death', why: 'He came by for Horace' }, { id: 'cleveland', why: 'His stool was barely cold' }, { id: 'loretta', why: 'She worked the case' }, { id: 'west', why: 'He raised the drinking age' }, { id: 'peter-jobs', why: 'He would rather be here' }],
@@ -688,7 +690,7 @@ const ARCS = [
       { ep: '22x1', kind: 'payoff', name: 'Baby Liza', say: 'Meg carries a baby for him and Jeffrey and has trouble handing her over.' },
       { ep: '23x13', kind: 'callback', name: 'Vacation friends', say: 'He and Jeffrey take Stewie along with somebody named Dennis.' }
     ] },
-  { id: 'marriage', name: 'How Peter kept Lois',
+  { id: 'marriage', theme: true, name: 'How Peter kept Lois',
     hook: 'A towel boy married an heiress, and the story changes every time they tell it.',
     who: ['peter', 'lois', 'brian', 'quagmire', 'carter'],
     threads: [{ id: 'carter', why: 'He bid against the groom' }, { id: 'lois-past', why: 'She had other offers' }, { id: 'brian-dies', why: 'The dog loves her too' }, { id: 'what-ifs', why: 'One date made all the difference' }, { id: 'death', why: 'He showed them the old days' }],
@@ -711,7 +713,7 @@ const ARCS = [
       { ep: '21x13', kind: 'callback', name: 'A brave widower', say: 'She has a broken foot, and he tells people that she died.', pic: 'YzGuEA3PtmXYIvbX0P' },
       { ep: '23x4', kind: 'payoff', name: 'She jokes, he defends', say: 'Her act is all about him, and when the crowd turns, he takes the stage.' }
     ] },
-  { id: 'springfield', name: 'Family Guy versus the other cartoons',
+  { id: 'springfield', theme: true, name: 'Family Guy versus the other cartoons',
     hook: 'They borrowed from The Simpsons, met The Simpsons, and hit The Simpsons.',
     who: ['peter', 'cleveland', 'james-woods', 'stewie', 'meg'],
     threads: [{ id: 'chicken', why: 'Peter brings the same moves' }, { id: 'cleveland', why: 'One rival was a friend' }, { id: 'woods', why: 'He sits next to himself' }, { id: 'censors', why: 'Everybody shares a network' }, { id: 'interruptions', why: 'Homer takes a catchphrase' }],
@@ -732,7 +734,7 @@ const ARCS = [
       { ep: '20x13', kind: 'payoff', name: 'He finally does it', say: 'This time Peter backs through the hedge and comes out as Homer.', pic: 'YCYGAUOTRpcIisqdKJ' },
       { ep: '21x15', kind: 'callback', name: 'Three dads, one counter', say: 'Peter, Homer, and Bob meet over burgers.', pic: 'iXuwAr2dD40j6II7A0' }
     ] },
-  { id: 'mort', name: 'Mort Goldman has a scheme',
+  { id: 'mort', theme: true, name: 'Mort Goldman has a scheme',
     hook: 'Quahog\'s pharmacist always has a terrible idea going, and the FBI has noticed.',
     who: ['mort', 'muriel-goldman', 'neil-goldman', 'peter', 'quagmire'],
     threads: [{ id: 'newsroom', why: 'An anchorwoman made him a widower' }, { id: 'school', why: 'His son has loved Meg for years' }, { id: 'time-machine', why: 'He once took it for a restroom' }, { id: 'hartman', why: 'The town\'s other medical risk' }],
@@ -766,7 +768,7 @@ const ARCS = [
       { ep: '23x2', kind: 'callback', name: 'The one who got away', say: 'On a class trip to Washington, Lois helps him find an old love, and he wears shorts.' },
       { ep: '23x5', kind: 'end', name: 'America\'s favorite', say: 'He begs to be sent home from a dating show, but the viewers will not let him go.' }
     ] },
-  { id: 'hartman', name: 'Dr. Hartman, still licensed',
+  { id: 'hartman', theme: true, name: 'Dr. Hartman, still licensed',
     hook: 'One man does every job at the hospital, and he does them all like this.',
     who: ['hartman', 'peter', 'joe', 'meg', 'lois', 'stewie'],
     threads: [{ id: 'chicken', why: 'The giant bird came out of his lab' }, { id: 'joe-legs', why: 'He finds the legs and loses the phone' }, { id: 'bruce', why: 'He brought a cannon to Meg\'s surrogacy' }, { id: 'shepherd', why: 'He wins the librarian' }],
@@ -786,7 +788,7 @@ const ARCS = [
       { ep: '22x1', kind: 'callback', name: 'A takeout delivery', say: 'The hospital is out of gloves, so he catches Bruce\'s baby in a Panda Express bag.' },
       { ep: '24x7', kind: 'end', name: 'Call me The Hammer', say: 'He wants a cool nickname, and Meg is the only one who goes along with it.' }
     ] },
-  { id: 'in-laws', name: 'Carter and Babs, for richer',
+  { id: 'in-laws', theme: true, name: 'Carter and Babs, for richer',
     hook: 'They have affairs, divorces, and a very long dinner table, and they always end up back at it.',
     who: ['carter', 'barbara', 'lois', 'peter', 'patrick-pewterschmidt', 'tricia-takanawa'],
     threads: [{ id: 'carter', why: 'Peter is usually in the middle of it' }, { id: 'lois-past', why: 'She grew up in that house' }, { id: 'marriage', why: 'The other couple nobody bet on' }, { id: 'newsroom', why: 'He falls for a reporter' }],
@@ -822,7 +824,7 @@ const ARCS = [
       { ep: '22x7', kind: 'callback', name: 'Friendship therapy', say: 'A professional tells them to split up, and they are terrible at it.' },
       { ep: '24x13', kind: 'end', name: 'Not the best man', say: 'Stewie plans a wedding with Rupert mostly to see Brian get upset about it.' }
     ] },
-  { id: 'chris-love', name: 'Chris and the girls who got away',
+  { id: 'chris-love', theme: true, name: 'Chris and the girls who got away',
     hook: 'Nobody believes he can get a girlfriend, and he has already been married twice.',
     who: ['chris', 'peter', 'lana-lockhart', 'jerome', 'consuela'],
     threads: [{ id: 'herbert', why: 'The one admirer who never moves on' }, { id: 'school', why: 'Connie dated him as a project' }, { id: 'lois-past', why: 'One girlfriend looked just like her' }, { id: 'fathers', why: 'Peter\'s dating advice comes from somewhere' }],
@@ -841,7 +843,7 @@ const ARCS = [
       { ep: '19x5', kind: 'turn', name: 'Wife number two', say: 'He finds love in Italy while Peter plays gangster at home, and it ends with a car bomb.', pic: 'c1wMCIjJVXcfrGUqEA' },
       { ep: '20x18', kind: 'end', name: 'She is real, and Canadian', say: 'Peter drives over the border to prove him wrong and learns to trust his son.' }
     ] },
-  { id: 'brian-jobs', name: 'Brian gets a real job',
+  { id: 'brian-jobs', theme: true, name: 'Brian gets a real job',
     hook: 'He says he is a writer, so somebody has to explain the cab, the harness, and the hotline.',
     who: ['brian', 'stewie', 'joe', 'carter', 'lou-spinazola'],
     threads: [{ id: 'novel', why: 'The career all of this is supposed to pay for' }, { id: 'stewie-brian', why: 'His most frequent business partner' }, { id: 'quagmire-brian', why: 'One sale cost him his teeth' }, { id: 'peter-jobs', why: 'He does not last long anywhere either' }],
@@ -860,7 +862,7 @@ const ARCS = [
       { ep: '23x7', kind: 'callback', name: 'Fake chiropractor', say: 'He and Stewie have no training at all, and somehow Chris is the competition.' },
       { ep: '24x15', kind: 'end', name: 'Not actually a teacher', say: 'He lectures on three great moments in history because a judge is making him.' }
     ] },
-  { id: 'lois-jobs', name: 'Lois goes to work',
+  { id: 'lois-jobs', theme: true, name: 'Lois goes to work',
     hook: 'Every few years she wants more than laundry, and every job turns on her.',
     who: ['lois', 'peter', 'stewie', 'gretchen-mercer'],
     threads: [{ id: 'lois-past', why: 'She had a wild resume before this one' }, { id: 'peter-jobs', why: 'He usually shows up and ruins hers' }, { id: 'marriage', why: 'Her best customer was her husband' }, { id: 'newsroom', why: 'She did some reporting of her own' }],
@@ -879,7 +881,7 @@ const ARCS = [
       { ep: '23x4', kind: 'turn', name: 'Stand-up comic', say: 'Her act is all about Peter, and then he ruins it by behaving.' },
       { ep: '24x8', kind: 'end', name: 'Back at the theater', say: 'To rescue the Quahog Playhouse, she puts on three plays in a single night.' }
     ] },
-  { id: 'peter-body', name: 'What happened to Peter\'s body',
+  { id: 'peter-body', theme: true, name: 'What happened to Peter\'s body',
     hook: 'He has lost his bones, his fingers, and his hearing, and he has gained a brother.',
     who: ['peter', 'lois', 'hartman', 'chip-griffin', 'stella'],
     threads: [{ id: 'hartman', why: 'The man who is supposed to fix all this' }, { id: 'death', why: 'They keep nearly doing business' }, { id: 'marriage', why: 'She took all of it in sickness and in health' }, { id: 'peter-jobs', why: 'Some of it was done for money' }],
@@ -899,7 +901,7 @@ const ARCS = [
       { ep: '21x8', kind: 'callback', name: 'The human kite', say: 'Weight-loss surgery leaves him with plenty of spare skin, so Chris waits for a windy day.', pic: 'szGgaszyqg9j4a8cNJ' },
       { ep: '24x12', kind: 'end', name: 'There was a toy in there', say: 'A colonoscopy finds a rare action figure, and his friends want a cut.' }
     ] },
-  { id: 'guys-trips', name: 'The guys should have stayed home',
+  { id: 'guys-trips', theme: true, name: 'The guys should have stayed home',
     hook: 'Four friends leave the bar together, and it never goes the way they planned.',
     who: ['peter', 'joe', 'quagmire', 'cleveland', 'wild-west'],
     threads: [{ id: 'clam', why: 'The barstools they should not have left' }, { id: 'cleveland', why: 'He sometimes joins them halfway' }, { id: 'joe-legs', why: 'He gets there on wheels, or floating' }, { id: 'quagmire-family', why: 'One trip was for his old flame' }],
@@ -918,7 +920,7 @@ const ARCS = [
       { ep: '21x10', kind: 'callback', name: 'Scooters to the sea', say: 'A joyride down the coast ends in the water, with a cowboy mayor pulling them out.', pic: 'GlzMk92SsiBvX91gSV' },
       { ep: '24x3', kind: 'end', name: 'An island of men', say: 'They think Peter wished up a paradise, until Lois tells them it is Fire Island.' }
     ] },
-  { id: 'stewie-star', name: 'Stewie, star of stage and screen',
+  { id: 'stewie-star', theme: true, name: 'Stewie, star of stage and screen',
     hook: 'He has been a singer, a pageant queen, and Juliet, and the fame never lasts.',
     who: ['stewie', 'brian', 'olivia-fuller', 'lois', 'peter'],
     threads: [{ id: 'stewie-brian', why: 'Every act needs a second banana' }, { id: 'tiny-enemies', why: 'Olivia shared the billing and the blame' }, { id: 'road-trips', why: 'The two of them sing in the car as well' }, { id: 'newsroom', why: 'Other people in Quahog have made fools of themselves on TV' }],
@@ -934,7 +936,7 @@ const ARCS = [
       { ep: '20x20', kind: 'payoff', name: 'Juliet', say: 'He directs the school play from a proper chair, then has to step in as the leading lady.', pic: 'PtxKUCskWsPFVmeJv3' },
       { ep: '24x10', kind: 'end', name: 'Improv out West', say: 'His frontier comedy duo with Brian bombs, but the dynamite goes over well.' }
     ] },
-  { id: 'meg-love', name: 'Meg\'s terrible luck with love',
+  { id: 'meg-love', theme: true, name: 'Meg\'s terrible luck with love',
     hook: 'She has been engaged, married, and used for her football knowledge, and prom was worse.',
     who: ['meg', 'neil-goldman', 'brian', 'joe', 'quagmire', 'bruce', 'peter'],
     threads: [{ id: 'meg', why: 'Romance is only one of the ways her family lets her down' }, { id: 'chris-love', why: 'Her brother does better, and he finds that strange too' }, { id: 'bruce', why: 'Her best wedding was really his' }, { id: 'chicken', why: 'She dated into the wrong feud' }],
@@ -955,7 +957,7 @@ const ARCS = [
       { ep: '23x5', kind: 'callback', name: 'That is not a suit', say: 'Her date in the chicken costume is a real chicken, and his father has punched hers for years.' },
       { ep: '24x4', kind: 'end', name: 'Engaged to Tom Brady', say: 'He only wants her football notes, so her revenge is getting him to propose.' }
     ] },
-  { id: 'brian-love', name: 'Brian\'s doomed romances',
+  { id: 'brian-love', theme: true, name: 'Brian\'s doomed romances',
     hook: 'He falls fast, proposes early, and starts looking for the door by dessert.',
     who: ['brian', 'seabreeze', 'brooke-roberts', 'carolyn', 'rita', 'ellie', 'jess-schlotz', 'ida-davis', 'stewie'],
     threads: [{ id: 'jillian', why: 'She is the one he measures the others against' }, { id: 'quagmire-brian', why: 'Dating his parent did not help' }, { id: 'swansons', why: 'He kissed Bonnie, and she walked out on Joe' }, { id: 'road-trips', why: 'A voice on the phone sent them to India' }],
@@ -980,7 +982,7 @@ const ARCS = [
       { ep: '22x15', kind: 'turn', name: 'He cancels religion', say: 'His girlfriend is too devout, so he takes a trip to the past and gets Jesus into stand-up.' },
       { ep: '24x9', kind: 'end', name: 'Carmen', say: 'A fainting spell gives him a Cuban accent just in time to impress her.' }
     ] },
-  { id: 'brian-causes', name: 'Brian takes a stand',
+  { id: 'brian-causes', theme: true, name: 'Brian takes a stand',
     hook: 'He always has a petition, and it nearly always ends with a mob.',
     who: ['brian', 'mayor-west', 'jasper', 'stewie', 'lois', 'quagmire', 'pawtucket-pat'],
     threads: [{ id: 'novel', why: 'One cause got the book published, and another made it a hit' }, { id: 'quagmire-brian', why: 'Quagmire will run for office just to oppose him' }, { id: 'west', why: 'He took the mayor hostage, then named a school for him' }, { id: 'heaven', why: 'He does not believe in the neighbors' }],
@@ -999,7 +1001,7 @@ const ARCS = [
       { ep: '23x16', kind: 'callback', name: 'The boat', say: 'He wins one on a game show and uses it to take women to clinics, and then the taxes come due.' },
       { ep: '23x17', kind: 'end', name: 'The wrong fans', say: 'He objects to Lois rewriting children\'s books and wakes up as a right-wing hero.' }
     ] },
-  { id: 'best-friend', name: 'Peter\'s new best friend',
+  { id: 'best-friend', theme: true, name: 'Peter\'s new best friend',
     hook: 'Every so often he meets somebody famous, dangerous, or both, and forgets the guys at the Clam.',
     who: ['peter', 'big-fat-paulie', 'james-woods', 'mahmoud', 'stryker-foxx', 'brick-baker', 'joe', 'quagmire'],
     threads: [{ id: 'woods', why: 'The clingiest one came back for revenge' }, { id: 'guys-trips', why: 'The old friends are not much safer' }, { id: 'clam', why: 'This is where new friends get their tryout' }],
@@ -1039,7 +1041,7 @@ const ARCS = [
       { ep: '21x18', kind: 'callback', name: 'Night watchman', say: 'They leave him alone with the beer after hours, and he and the guys drink the place dry.' },
       { ep: '22x2', kind: 'end', name: 'Closed for remodeling', say: 'He is laid off while they fix it up, so he goes and ruins the grocery store for Lois.', pic: 'WTtKYlbNju9bYYyVl5' }
     ] },
-  { id: 'religions', name: 'Peter shops for a religion',
+  { id: 'religions', theme: true, name: 'Peter shops for a religion',
     hook: 'He was raised by the strictest man in Rhode Island, so naturally he once worshipped the Fonz.',
     who: ['peter', 'francis', 'jesus', 'god', 'max-weinstein', 'mahmoud'],
     threads: [{ id: 'heaven', why: 'He eventually meets the management' }, { id: 'fathers', why: 'Francis is the reason that he keeps looking' }, { id: 'death', why: 'A coma gets him a private meeting' }],
@@ -1057,7 +1059,7 @@ const ARCS = [
       { ep: '16x20', kind: 'payoff', name: 'One long elevator ride', say: 'A coma puts him face to face with God, and he brings a list of questions.', pic: '3bbahDp0DNKb7Fehoo' },
       { ep: '20x11', kind: 'end', name: 'He joins the choir', say: 'An injury gives him a high voice, and Jesus is his coach.' }
     ] },
-  { id: 'lois-snaps', name: 'Lois finally snaps',
+  { id: 'lois-snaps', theme: true, name: 'Lois finally snaps',
     hook: 'She holds the family together until the day she does not, and then everybody should run.',
     who: ['lois', 'peter', 'joe', 'connie-damico', 'meg', 'brian'],
     threads: [{ id: 'lois-past', why: 'She was like this before she had children' }, { id: 'in-laws', why: 'She learned it at a very long dinner table' }, { id: 'lois-jobs', why: 'A normal job never quite does it for her' }],
@@ -1075,7 +1077,7 @@ const ARCS = [
       { ep: '21x17', kind: 'callback', name: 'One missing shampoo bottle', say: 'A bad review as a renter is not something she can let go.' },
       { ep: '24x2', kind: 'end', name: 'The latte robbery', say: 'She and Meg rob a coffee shop for its ingredients and get closer while on the run.' }
     ] },
-  { id: 'windfalls', name: 'The Griffins get rich for a week',
+  { id: 'windfalls', theme: true, name: 'The Griffins get rich for a week',
     hook: 'The money always arrives before the plan does.',
     who: ['peter', 'lois', 'carter', 'chris', 'meg', 'jerome'],
     threads: [{ id: 'carter', why: 'The only man on the show who stays rich' }, { id: 'in-laws', why: 'Lois grew up with it' }, { id: 'peter-jobs', why: 'This is why he always needs another one' }],
@@ -1092,7 +1094,7 @@ const ARCS = [
       { ep: '23x16', kind: 'callback', name: 'A fortune on his face', say: 'Somebody famous paints on Peter, and the bids for him reach three million dollars.' },
       { ep: '24x12', kind: 'end', name: 'The toy inside him', say: 'A doctor finds a rare G.I. Joe in Peter, and his friends all want a share.' }
     ] },
-  { id: 'guys-business', name: 'The guys go into business',
+  { id: 'guys-business', theme: true, name: 'The guys go into business',
     hook: 'Four friends, no experience, and a sign out front by lunchtime.',
     who: ['peter', 'joe', 'quagmire', 'cleveland', 'jerome'],
     threads: [{ id: 'clam', why: 'Every one of these ideas starts in the booth' }, { id: 'peter-jobs', why: 'He is no better at being the boss' }, { id: 'guys-trips', why: 'The other thing they should not do together' }],
@@ -1110,7 +1112,7 @@ const ARCS = [
       { ep: '22x8', kind: 'payoff', name: 'A talk show for men', say: 'Success goes straight to their heads, as usual.' },
       { ep: '23x17', kind: 'end', name: 'They quit drinking', say: 'Without beer, they find out that they have nothing else to talk about.' }
     ] },
-  { id: 'house', name: 'What happened to 31 Spooner Street',
+  { id: 'house', theme: true, name: 'What happened to 31 Spooner Street',
     hook: 'It has been a country, a haunted house, and a pile of ash, and they are still paying for it.',
     who: ['peter', 'lois', 'stewie', 'james-woods', 'carter'],
     threads: [{ id: 'carter', why: 'The mansion is always Plan B' }, { id: 'woods', why: 'He once lived there with their name' }, { id: 'windfalls', why: 'The first fortune almost cost them the place' }],
@@ -1129,7 +1131,7 @@ const ARCS = [
       { ep: '21x6', kind: 'callback', name: 'Locked in the basement', say: 'A hologram of Peter decides that the house needs only one of him.' },
       { ep: '22x3', kind: 'end', name: 'The reverse mortgage', say: 'A famous mustache talks Peter into risking the whole place.' }
     ] },
-  { id: 'politics', name: 'A Griffin runs for something',
+  { id: 'politics', theme: true, name: 'A Griffin runs for something',
     hook: 'They have held more offices than anybody should give them, and none of them for long.',
     who: ['peter', 'lois', 'brian', 'stewie', 'mayor-west', 'wild-west', 'elle-hitler'],
     threads: [{ id: 'west', why: 'The job they all want is usually his' }, { id: 'brian-causes', why: 'He mostly runs on being right' }, { id: 'quagmire-brian', why: 'One of them runs only to stop the other' }],
@@ -1148,7 +1150,7 @@ const ARCS = [
       { ep: '23x3', kind: 'turn', name: 'Justice Peter', say: 'He trades places with a Supreme Court judge and saves a marriage law by accident.' },
       { ep: '23x17', kind: 'end', name: 'Brian\'s strange new fans', say: 'He objects to rewritten children\'s books and is cheered by exactly the wrong crowd.' }
     ] },
-  { id: 'too-many-stewies', name: 'Too many Stewies',
+  { id: 'too-many-stewies', theme: true, name: 'Too many Stewies',
     hook: 'One was already hard on the furniture.',
     who: ['stewie', 'brian', 'evil-stewie', 'boston-stewie', 'bertram'],
     threads: [{ id: 'tiny-enemies', why: 'Some of them want him gone' }, { id: 'time-machine', why: 'Most of them come out of his own lab' }, { id: 'what-ifs', why: 'The old versions are the saddest' }],
@@ -1166,7 +1168,7 @@ const ARCS = [
       { ep: '21x14', kind: 'turn', name: 'The crowd inside', say: 'One shocking discovery about his parents splits him into several people.' },
       { ep: '22x6', kind: 'end', name: 'The Boston one', say: 'Same head, worse mouth, and nobody to take him home.', pic: 'S6yPRRHR8OPRITvR3H' }
     ] },
-  { id: 'stewie-weds', name: 'Stewie says "I do"',
+  { id: 'stewie-weds', theme: true, name: 'Stewie says "I do"',
     hook: 'He has had a playhouse wedding, a mail-order wedding, and a wedding to a bear.',
     who: ['stewie', 'brian', 'janet-daycare', 'olivia-fuller', 'penelope', 'ladawn-babysitter', 'julie-jolly-farm', 'rupert'],
     threads: [{ id: 'rupert', why: 'The one who was there all along' }, { id: 'stewie-star', why: 'He keeps falling for his costars' }, { id: 'lois-war', why: 'Penelope did what he never could' }],
@@ -1182,7 +1184,7 @@ const ARCS = [
       { ep: '23x15', kind: 'turn', name: 'A unicorn joins them', say: 'He adds somebody new to life with Rupert and is sorry right away.' },
       { ep: '24x13', kind: 'end', name: 'Rupert, at the altar', say: 'It is mostly a plan to upset Brian, who is not the best man.' }
     ] },
-  { id: 'meg-fame', name: 'Meg\'s five minutes of fame',
+  { id: 'meg-fame', theme: true, name: 'Meg\'s five minutes of fame',
     hook: 'She keeps getting noticed for exactly the wrong thing.',
     who: ['meg', 'peter', 'lois', 'neil-goldman', 'tom-tucker'],
     threads: [{ id: 'meg', why: 'Then everybody goes back to normal' }, { id: 'meg-love', why: 'The crowd does not help with dating' }, { id: 'newsroom', why: 'The news was her first big break' }],
@@ -1199,7 +1201,7 @@ const ARCS = [
       { ep: '23x15', kind: 'payoff', name: 'Mission to Mars', say: 'Leaving the planet finally gets her mother\'s attention.' },
       { ep: '24x4', kind: 'end', name: 'Tom Brady\'s secret weapon', say: 'She writes his best lines, and he forgets to mention it is only business.' }
     ] },
-  { id: 'chris-talent', name: 'Chris is secretly good at something',
+  { id: 'chris-talent', theme: true, name: 'Chris is secretly good at something',
     hook: 'Every few years he turns out to be brilliant, and the family finds a way to spoil it.',
     who: ['chris', 'peter', 'lois', 'carter', 'brian', 'stewie'],
     threads: [{ id: 'peter-jobs', why: 'He is better at Peter\'s job than Peter is' }, { id: 'chris-love', why: 'He is usually too distracted to notice' }, { id: 'stewie-star', why: 'The other Griffin with a gift' }],
@@ -1214,7 +1216,7 @@ const ARCS = [
       { ep: '23x11', kind: 'callback', name: 'He does well in prison', say: 'Stewie and Brian turn him in to save themselves, and he makes the best of it.' },
       { ep: '23x12', kind: 'end', name: 'Very fast, never running', say: 'He is a wonder at speed walking, and he takes over his mother\'s group.' }
     ] },
-  { id: 'peter-chris', name: 'Peter and Chris, father and son',
+  { id: 'peter-chris', theme: true, name: 'Peter and Chris, father and son',
     hook: 'They are the two most alike people in the house, and that is the trouble.',
     who: ['peter', 'chris', 'lois', 'quagmire', 'brian'],
     threads: [{ id: 'chris-talent', why: 'The gifts Peter cannot leave alone' }, { id: 'fathers', why: 'Peter had no good example to follow' }, { id: 'meg', why: 'Things are much worse for his sister' }],
@@ -1231,7 +1233,7 @@ const ARCS = [
       { ep: '21x9', kind: 'turn', name: 'Too close', say: 'Lois orders them to bond, and they team up against her.' },
       { ep: '23x1', kind: 'end', name: 'Maverick and son', say: 'In Peter\'s flying movie, Chris plays the young pilot he has to win back.' }
     ] },
-  { id: 'peter-meg', name: 'Peter is almost a good father to Meg',
+  { id: 'peter-meg', theme: true, name: 'Peter is almost a good father to Meg',
     hook: 'It happens about once every other season, and he denies it afterward.',
     who: ['peter', 'meg', 'karen-griffin', 'ruth-cochamer', 'courtney', 'quagmire', 'giant-chicken'],
     threads: [{ id: 'meg', why: 'The other ninety percent of the time' }, { id: 'fathers', why: 'He learned it at home' }, { id: 'chicken', why: 'The one feud that he put before her' }],
@@ -1247,7 +1249,7 @@ const ARCS = [
       { ep: '23x5', kind: 'turn', name: 'She dates the enemy', say: 'Of all the boys in New England, she brings home a chicken.' },
       { ep: '23x7', kind: 'end', name: 'She coaches him', say: 'He has to throw one good pitch, and she is the one who pushes him to do it.' }
     ] },
-  { id: 'pets', name: 'Pets that did not work out',
+  { id: 'pets', theme: true, name: 'Pets that did not work out',
     hook: 'The Griffins should stop bringing animals home.',
     who: ['peter', 'brian', 'stewie', 'gonzo-parrot', 'new-brian', 'billy-finn', 'sheldon-turtle', 'vinny', 'pouncy'],
     threads: [{ id: 'brian-dies', why: 'One pet was hired to replace him' }, { id: 'rupert', why: 'New Brian went after the wrong bear' }, { id: 'quagmire-brian', why: 'Quagmire always preferred cats' }],
@@ -1264,7 +1266,7 @@ const ARCS = [
       { ep: '21x16', kind: 'callback', name: 'A bird with a past', say: 'Peter adopts an old macaw for the time off and learns who had him before.' },
       { ep: '24x12', kind: 'end', name: 'The shelter kitten', say: 'Brian thinks that he has killed it, so he and Stewie go looking for one that matches.' }
     ] },
-  { id: 'brian-sober', name: 'Brian tries to quit',
+  { id: 'brian-sober', theme: true, name: 'Brian tries to quit',
     hook: 'He is one meeting away from a better life, and the bar is closer.',
     who: ['brian', 'stewie', 'peter', 'lois', 'pearl-burton'],
     threads: [{ id: 'brian-causes', why: 'He is always more sure of himself after a few' }, { id: 'stewie-brian', why: 'The baby is usually the one who drives home' }, { id: 'brian-jobs', why: 'It never helps at work' }],
@@ -1280,7 +1282,7 @@ const ARCS = [
       { ep: '20x10', kind: 'payoff', name: 'One night in a cell', say: 'He drives into the town nativity scene and lets everybody else lose Christmas over it.' },
       { ep: '23x13', kind: 'end', name: 'Manager of the hotel', say: 'He is doing well in paradise until the first drink.' }
     ] },
-  { id: 'story-nights', name: 'The Griffins tell you a story',
+  { id: 'story-nights', theme: true, name: 'The Griffins tell you a story',
     hook: 'Take a classic, recast it with the neighbors, and stop when somebody gets hurt.',
     who: ['peter', 'stewie', 'brian', 'lois', 'mac-bookpro'],
     threads: [{ id: 'star-wars', why: 'The biggest stories they ever borrowed' }, { id: 'interruptions', why: 'Half of these begin with a power problem or a boring evening' }, { id: 'what-ifs', why: 'Some of the tales are just Quahog with the furniture moved' }],
@@ -1306,7 +1308,7 @@ const ARCS = [
       { ep: '24x10', kind: 'turn', name: 'The Old West', say: 'Peter hunts stolen money and falls for the schoolteacher who stole it.' },
       { ep: '24x15', kind: 'end', name: 'Brian teaches history', say: 'Three lessons, three wars or so, and it turns out to be community service.' }
     ] },
-  { id: 'christmas', name: 'Christmas never goes to plan',
+  { id: 'christmas', theme: true, name: 'Christmas never goes to plan',
     hook: 'Every year Lois wants one perfect day, and every year somebody has to be stopped.',
     who: ['lois', 'peter', 'stewie', 'brian', 'jesus', 'wild-west'],
     threads: [{ id: 'lois-snaps', why: 'The tree has seen things' }, { id: 'road-trips', why: 'One trip went all the way to the North Pole' }, { id: 'brian-dies', why: 'The best present he ever got was himself' }, { id: 'halloween', why: 'The other holiday that this family should not have' }],
@@ -1325,7 +1327,7 @@ const ARCS = [
       { ep: '24x0b', kind: 'payoff', name: 'A cozy movie of their own', say: 'Big-city Lois, small-town Peter, one secret recipe, and no happy ending.' },
       { ep: '25x0b', kind: 'end', name: 'Two Santas, one chimney', say: 'Peter cannot beat Cleveland for the job, so he gets them both stuck.' }
     ] },
-  { id: 'halloween', name: 'Halloween on Spooner Street',
+  { id: 'halloween', theme: true, name: 'Halloween on Spooner Street',
     hook: 'It starts with candy, and it ends with somebody apologizing.',
     who: ['stewie', 'brian', 'peter', 'joe', 'meg', 'chris'],
     threads: [{ id: 'christmas', why: 'The next holiday for them to ruin' }, { id: 'rupert', why: 'One year the bear came to life and had opinions' }, { id: 'death', why: 'He is the only one who comes as himself' }],
@@ -1338,7 +1340,7 @@ const ARCS = [
       { ep: '24x0', kind: 'turn', name: 'In search of a hit song', say: 'Stewie likes everything about songwriting except the songs, and masked killers visit Peter and Chris.' },
       { ep: '25x0', kind: 'end', name: 'Straight to Hell', say: 'An SUV sends Stewie and Brian down early, and they complain until the Devil quits.' }
     ] },
-  { id: 'new-peters', name: 'A whole new Peter',
+  { id: 'new-peters', theme: true, name: 'A whole new Peter',
     hook: 'He changes completely every few months, and the old one is always missed by dinner.',
     who: ['peter', 'lois', 'brian', 'quagmire', 'joe', 'ida-davis'],
     threads: [{ id: 'peter-jobs', why: 'A new job usually needs a new Peter' }, { id: 'peter-body', why: 'Sometimes the outside changes first' }, { id: 'marriage', why: 'Lois married one man and has met about a dozen' }],
@@ -1358,7 +1360,7 @@ const ARCS = [
       { ep: '22x14', kind: 'turn', name: 'Movie star Peter', say: 'He is hired to teach Brad Pitt how to be large, and he gets the part.' },
       { ep: '23x3', kind: 'end', name: 'Justice Peter', say: 'He trades places with a Supreme Court judge and does some good by accident.' }
     ] },
-  { id: 'spark', name: 'Peter and Lois keep it interesting',
+  { id: 'spark', theme: true, name: 'Peter and Lois keep it interesting',
     hook: 'Twenty years in, they will try anything once, and most of it once is plenty.',
     who: ['peter', 'lois', 'quagmire', 'alana-fitzgerald'],
     threads: [{ id: 'marriage', why: 'How they got here in the first place' }, { id: 'new-peters', why: 'Sometimes the something new is Peter' }, { id: 'vacations', why: 'It never helps to leave town' }],
@@ -1376,7 +1378,7 @@ const ARCS = [
       { ep: '24x11', kind: 'turn', name: 'A match', say: 'Peter joins a dating app to prove a point and finds his wife there.' },
       { ep: '24x13', kind: 'end', name: 'Posted by accident', say: 'A private video goes public, and the world is very supportive.' }
     ] },
-  { id: 'stewie-loose', name: 'Stewie leaves home',
+  { id: 'stewie-loose', theme: true, name: 'Stewie leaves home',
     hook: 'He is one year old, he has a bag packed, and nobody has noticed yet.',
     who: ['stewie', 'brian', 'lois', 'meg', 'consuela', 'quagmire'],
     threads: [{ id: 'road-trips', why: 'What happens when Brian catches up' }, { id: 'lois-war', why: 'He says that he is leaving because of her' }, { id: 'preschool', why: 'The other place that he keeps quitting' }],
@@ -1391,7 +1393,7 @@ const ARCS = [
       { ep: '21x7', kind: 'payoff', name: 'Paris, by suitcase', say: 'He hides in Quagmire\'s luggage, and they have a lovely time until he disappears.' },
       { ep: '24x1', kind: 'end', name: 'A stay with the Swansons', say: 'Some gummies that were not candy send him next door for a while.' }
     ] },
-  { id: 'preschool', name: 'Stewie versus preschool',
+  { id: 'preschool', theme: true, name: 'Stewie versus preschool',
     hook: 'He can split an atom, but he still has to share the blocks.',
     who: ['stewie', 'miss-tammy', 'doug', 'miss-emily', 'cecil-pritchfield', 'janet-daycare'],
     threads: [{ id: 'tiny-enemies', why: 'Most of them are in his class' }, { id: 'stewie-loose', why: 'He has dropped out more than once' }, { id: 'politics', why: 'Snack captain is an elected office' }],
@@ -1407,7 +1409,7 @@ const ARCS = [
       { ep: '20x8', kind: 'turn', name: 'Hard time', say: 'One day of detention, and he comes home a changed convict.' },
       { ep: '21x10', kind: 'end', name: 'Snack captain', say: 'He runs against Doug, and it gets dirty for a job with crackers.' }
     ] },
-  { id: 'gadgets', name: 'Stewie\'s other inventions',
+  { id: 'gadgets', theme: true, name: 'Stewie\'s other inventions',
     hook: 'The time machine gets the attention, but the rest of the shelf is just as dangerous.',
     who: ['stewie', 'brian', 'chris', 'lyle-robot', 'robot-brian', 'evil-stewie'],
     threads: [{ id: 'time-machine', why: 'The famous one' }, { id: 'too-many-stewies', why: 'One of these machines makes more of him' }, { id: 'rupert', why: 'The bear helps, according to Stewie' }],
@@ -1427,7 +1429,7 @@ const ARCS = [
       { ep: '19x13', kind: 'turn', name: 'The Peter robot', say: 'He drew it, dropped it, and forgot it, but the future did not.' },
       { ep: '23x0b', kind: 'end', name: 'Meg, deleted', say: 'He zaps his sister out of existence by accident, right before Christmas.' }
     ] },
-  { id: 'hobbies', name: 'Brian and Stewie try something new',
+  { id: 'hobbies', theme: true, name: 'Brian and Stewie try something new',
     hook: 'A baby and a dog walk into a business, and it closes by the end of the week.',
     who: ['brian', 'stewie', 'olivia-fuller'],
     threads: [{ id: 'stewie-brian', why: 'Why they keep doing this together' }, { id: 'brian-jobs', why: 'He needs the work' }, { id: 'petty', why: 'How most of these partnerships end' }],
@@ -1444,7 +1446,7 @@ const ARCS = [
       { ep: '24x0', kind: 'turn', name: 'Songwriters', say: 'Stewie wants the lifestyle, and Brian would like a song.' },
       { ep: '24x11', kind: 'end', name: 'Being tall', say: 'Boots, then stilts, then two models who will not be calling back.' }
     ] },
-  { id: 'petty', name: 'Brian and Stewie get even',
+  { id: 'petty', theme: true, name: 'Brian and Stewie get even',
     hook: 'Best friends keep no score, and these two have a chart.',
     who: ['brian', 'stewie', 'chris', 'rupert'],
     threads: [{ id: 'stewie-brian', why: 'They do make up, usually' }, { id: 'hobbies', why: 'What they were doing before the fight' }, { id: 'novel', why: 'His easiest target' }],
@@ -1459,7 +1461,7 @@ const ARCS = [
       { ep: '23x9', kind: 'payoff', name: 'The leash', say: 'Stewie is on it, Brian is holding it, and years of grudges are too.' },
       { ep: '24x13', kind: 'end', name: 'Not the best man', say: 'Stewie plans to marry his bear, and upsetting Brian is the whole point.' }
     ] },
-  { id: 'disasters', name: 'The end of Quahog, again',
+  { id: 'disasters', theme: true, name: 'The end of Quahog, again',
     hook: 'The town is destroyed about once a year, and it always reopens for the next episode.',
     who: ['peter', 'brian', 'stewie', 'joe', 'quagmire', 'lois'],
     threads: [{ id: 'house', why: 'It is rarely left standing' }, { id: 'what-ifs', why: 'Sometimes the disaster was never real' }, { id: 'brewery', why: 'One of these was caused by a beer balloon' }],
@@ -1475,7 +1477,7 @@ const ARCS = [
       { ep: '17x9', kind: 'turn', name: 'Helium', say: 'Peter pops a parade balloon out of spite, and Quahog breathes it in.' },
       { ep: '18x1', kind: 'end', name: 'The ship goes over', say: 'A wave flips the soft rock cruise, and the show gives up before they are rescued.' }
     ] },
-  { id: 'bodies', name: 'Whose body is that?',
+  { id: 'bodies', theme: true, name: 'Whose body is that?',
     hook: 'For a small town, there is a lot of explaining to do.',
     who: ['joe', 'peter', 'lois', 'brian', 'stewie', 'georgie-pizza-man', 'patrick-pewterschmidt'],
     threads: [{ id: 'death', why: 'He hears about it first' }, { id: 'woods', why: 'One dinner party started it all' }, { id: 'nobody-thanks-joe', why: 'The man who has to fill out the forms' }],
@@ -1490,7 +1492,7 @@ const ARCS = [
       { ep: '20x12', kind: 'turn', name: 'The pizza man', say: 'He dies in the Griffins\' bathroom, and somebody has to finish his route.' },
       { ep: '23x13', kind: 'end', name: 'A casket from Bermuda', say: 'Everybody is on vacation, and one of them is going home in a box.' }
     ] },
-  { id: 'nobody-thanks-joe', name: 'Nobody thanks Joe',
+  { id: 'nobody-thanks-joe', theme: true, name: 'Nobody thanks Joe',
     hook: 'He protects and serves, and his friends borrow his cable.',
     who: ['joe', 'peter', 'quagmire', 'bonnie', 'bobby-briggs'],
     threads: [{ id: 'joe-legs', why: 'What happens each time he stands up' }, { id: 'guys-business', why: 'They would never get a permit without him' }, { id: 'neighbors', why: 'He lives next door to the crime' }],
@@ -1506,7 +1508,7 @@ const ARCS = [
       { ep: '23x2', kind: 'turn', name: 'Not laughing', say: 'He has never found Peter funny, and Peter nearly dies trying to change that.' },
       { ep: '24x14', kind: 'end', name: 'Joey Goodtimes', say: 'Everybody loves the sleepwalking version until they miss the real one.' }
     ] },
-  { id: 'vacations', name: 'The Griffins should stay home',
+  { id: 'vacations', theme: true, name: 'The Griffins should stay home',
     hook: 'They pack, they leave, and another place takes them off its list.',
     who: ['peter', 'lois', 'meg', 'chris', 'stewie', 'brian', 'quagmire'],
     threads: [{ id: 'road-trips', why: 'Brian and Stewie travel better without the others' }, { id: 'disasters', why: 'Quahog is not safe either' }, { id: 'spark', why: 'Two of them keep trying to go alone' }],
@@ -1526,7 +1528,7 @@ const ARCS = [
       { ep: '22x10', kind: 'turn', name: 'Preston\'s cabin', say: 'They win a stay, invite everybody, and return it in pieces.' },
       { ep: '23x13', kind: 'end', name: 'Bermuda', say: 'It is a lovely resort, apart from the casket.' }
     ] },
-  { id: 'neighbors', name: 'There goes the neighborhood',
+  { id: 'neighbors', theme: true, name: 'There goes the neighborhood',
     hook: 'Spooner Street has nice houses, short fences, and no peace at all.',
     who: ['peter', 'joe', 'quagmire', 'cleveland', 'jerome', 'brick-baker'],
     threads: [{ id: 'swansons', why: 'The house next door' }, { id: 'clam', why: 'Where they all go to calm down' }, { id: 'nobody-thanks-joe', why: 'Living beside a policeman has not helped' }],
@@ -1544,7 +1546,7 @@ const ARCS = [
       { ep: '21x3', kind: 'turn', name: 'Joe sees too much', say: 'One wrong door, and then a view of Lois\'s window, does wonders for his marriage.' },
       { ep: '24x1', kind: 'end', name: 'Stewie next door', say: 'He is sent to the Swansons, who are out of diapers.' }
     ] },
-  { id: 'sick', name: 'Somebody call Dr. Hartman',
+  { id: 'sick', theme: true, name: 'Somebody call Dr. Hartman',
     hook: 'The Griffins get sick in ways that would confuse a real doctor, and theirs is not one to judge.',
     who: ['hartman', 'peter', 'brian', 'stewie', 'lois', 'meg', 'scotty-jennings'],
     threads: [{ id: 'hartman', why: 'He is the reason to stay well' }, { id: 'peter-body', why: 'Most of these happen to him' }, { id: 'heaven', why: 'Peter has been there and back' }],
@@ -1563,7 +1565,7 @@ const ARCS = [
       { ep: '20x6', kind: 'callback', name: 'A fatal case of cooties', say: 'Stewie says his goodbyes over something that a child made up.' },
       { ep: '24x7', kind: 'end', name: 'Brian smells trouble', say: 'He takes Meg on a last trip that, happily, she does not need.' }
     ] },
-  { id: 'quagmire-love', name: 'Quagmire almost settles down',
+  { id: 'quagmire-love', theme: true, name: 'Quagmire almost settles down',
     hook: 'Every few years he meets the right one, and every time he regrets it by morning.',
     who: ['quagmire', 'joan-quagmire', 'charmese', 'sonja', 'elle-hitler', 'ida-davis'],
     threads: [{ id: 'quagmire-family', why: 'The people who made him like this' }, { id: 'quagmire-brian', why: 'The dog keeps getting involved' }, { id: 'marriage', why: 'He has watched one up close for years' }],
@@ -1580,7 +1582,7 @@ const ARCS = [
       { ep: '21x11', kind: 'callback', name: 'The castaway', say: 'In the movie version of his life, he gets home too late.' },
       { ep: '23x9', kind: 'end', name: 'A secret girlfriend', say: 'It is Elle Hitler, and he is not the great lover that he told everybody he was.' }
     ] },
-  { id: 'peter-brian', name: 'Peter and his dog',
+  { id: 'peter-brian', theme: true, name: 'Peter and his dog',
     hook: 'They are best friends, drinking partners, and, on paper, a man and his pet.',
     who: ['peter', 'brian', 'lois', 'new-brian'],
     threads: [{ id: 'best-friend', why: 'The others who tried for the job' }, { id: 'brian-dies', why: 'Peter has lost him more than once' }, { id: 'stewie-brian', why: 'Brian\'s other best friend is shorter' }],
@@ -1600,7 +1602,7 @@ const ARCS = [
       { ep: '17x9', kind: 'turn', name: 'The face of the beer', say: 'Peter gets the ad, Brian gets the fame, and a balloon pays for it.' },
       { ep: '22x14', kind: 'end', name: 'A cause together', say: 'They protest Brad Pitt in a fat suit, and Peter leaves with the part.' }
     ] },
-  { id: 'brian-moves-out', name: 'Brian packs his bags',
+  { id: 'brian-moves-out', theme: true, name: 'Brian packs his bags',
     hook: 'He has left the Griffins for Hollywood, for love, and for better company, and he always needs a ride home.',
     who: ['brian', 'stewie', 'peter', 'lois', 'jillian', 'jess-schlotz', 'hendersons'],
     threads: [{ id: 'brian-sober', why: 'His first stay away began with a suitcase at the airport' }, { id: 'peter-brian', why: 'Somebody has to come and get him' }, { id: 'quagmire-brian', why: 'One neighbor never minds when he goes' }, { id: 'brian-love', why: 'Two of the moves were for a woman' }],
@@ -1630,7 +1632,7 @@ const ARCS = [
       { ep: '22x8', kind: 'turn', name: 'No from Rhode Island', say: 'She cries into the batter, and the cookies are the best that anybody has ever tasted.' },
       { ep: '24x14', kind: 'end', name: 'The college fund', say: 'It is a used saxophone now, and Peter knows one song.' }
     ] },
-  { id: 'behind-bars', name: 'Griffins behind bars',
+  { id: 'behind-bars', theme: true, name: 'Griffins behind bars',
     hook: 'Most of the household should know the visiting hours by now.',
     who: ['peter', 'lois', 'meg', 'chris', 'joe', 'carter', 'connie-damico'],
     threads: [{ id: 'nobody-thanks-joe', why: 'He is usually the one who has to do it' }, { id: 'lois-past', why: 'She has the longest record in the house' }, { id: 'lois-snaps', why: 'It rarely ends with a warning' }, { id: 'clam', why: 'The bar burned down, and the guys got the blame' }],
@@ -1663,7 +1665,7 @@ const ARCS = [
       { ep: '20x18', kind: 'callback', name: 'One insult about his weight', say: 'Stewie gets on a treadmill and leaves through the wall.' },
       { ep: '21x10', kind: 'end', name: 'The race for snack captain', say: 'Stewie wins only because Doug is in a plane crash on election day.' }
     ] },
-  { id: 'quagmire-lois', name: 'Quagmire\'s crush on Lois',
+  { id: 'quagmire-lois', theme: true, name: 'Quagmire\'s crush on Lois',
     hook: 'Everybody on Spooner Street knows, including her husband.',
     who: ['quagmire', 'lois', 'peter', 'ida-davis', 'death'],
     threads: [{ id: 'marriage', why: 'What stands in his way' }, { id: 'quagmire-love', why: 'The women who were not Lois' }, { id: 'lois-past', why: 'He is not the only one who carried a torch' }],
@@ -1676,7 +1678,7 @@ const ARCS = [
       { ep: '20x12', kind: 'callback', name: 'A husband for the weekend', say: 'He plays the part perfectly, and Lois is a little hurt that he never makes a pass.' },
       { ep: '23x13', kind: 'end', name: 'It was the cheesecake', say: 'Peter goes looking for proof of an affair and finds out about a dessert.' }
     ] },
-  { id: 'meg-athlete', name: 'Meg is the athlete in the family',
+  { id: 'meg-athlete', theme: true, name: 'Meg is the athlete in the family',
     hook: 'She is strong, fast, and a very good shot, and it never makes her popular for long.',
     who: ['meg', 'peter', 'lois', 'chris', 'karen-griffin', 'principal-shepherd'],
     threads: [{ id: 'peter-meg', why: 'He is proud in his own way' }, { id: 'meg-fame', why: 'The applause is short' }, { id: 'new-peters', why: 'He has tried a lot of sports himself' }],
@@ -1701,7 +1703,7 @@ const ARCS = [
       { ep: '13x8', kind: 'callback', name: 'The expert', say: 'Brian loses his smarts, and Peter shows him how much fun he has been missing.' },
       { ep: '22x2', kind: 'end', name: 'The truth at the store', say: 'He is hired by mistake because of what they think he has, and he does the decent thing and quits.' }
     ] },
-  { id: 'quagmire-pilot', name: 'Quagmire\'s wings',
+  { id: 'quagmire-pilot', theme: true, name: 'Quagmire\'s wings',
     hook: 'He loves being a pilot, and nobody he knows should be allowed near a plane.',
     who: ['quagmire', 'peter', 'brian', 'lois', 'joe', 'cleveland', 'chris'],
     threads: [{ id: 'quagmire-brian', why: 'The dog took even this away for a while' }, { id: 'guys-trips', why: 'He gets them the cheap seats' }, { id: 'quagmire-love', why: 'He meets most of them on layovers' }],

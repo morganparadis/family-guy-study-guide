@@ -128,7 +128,7 @@ ${pair(go(ctx.first.begun ? 'Finish your first drive' : 'Start your first drive'
 <ul class="dx-list two">${big('go', 'Skip the lessons', 'Have a look around on your own', '', 'skip-first')}${big('open', 'Map of Quahog', 'Every place, and directions to it', '', 'map')}</ul>
 <div class="row dx-last"><button class="btn" data-act="open" data-v="options" data-k="open:options">Options</button><a class="btn" data-k="site" href="../">Back to the Study Guide</a></div>
 ${SMALL}` }) : ({ back: false, head: BRAND, html: `${NAME}
-<ul class="dx-facts"><li><b>${num(save.coins)}</b> coins</li><li><b>${num(rightAt(1))}</b> right answers</li><li><b>${ctx.collect?.total?.() ?? 0}</b> of ${tapes().length || 30} tapes</li></ul>
+<ul class="dx-facts"><li><b>${num(save.coins)}</b> coins</li>${ctx.points ? `<li><b>${num(ctx.points.now().points)}</b> leaderboard points this week</li>` : ''}<li><b>${num(rightAt(1))}</b> right answers</li><li><b>${ctx.collect?.total?.() ?? 0}</b> of ${tapes().length || 30} tapes</li></ul>
 ${places(true, 'Drive')}
 <p class="dx-turns">${matchMedia('(pointer: coarse)').matches ? 'Stuck? Stop, then hold <b>REVERSE</b>. Tight corner? Hold <b>DRIFT</b> while you turn.' : 'Tight corner? Hold <b>Space</b> to whip around it, or <b>Shift</b> to drift and keep your speed.'}</p>
 ${SMALL}` }),

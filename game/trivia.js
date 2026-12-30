@@ -18,6 +18,7 @@
 import { bankSteps, makeSession, dailySet, LEVELS } from './trivia-bank.js';
 import { makeUi, readTime } from './trivia-card.js';
 import { makeGates } from './trivia-gates.js';
+import { makePoints } from './points.js';
 
 const EVERY = { often: 20, normal: 45, rare: 90, off: 0 };
 const YES = ['Right!', 'Nailed it!', 'Correct!', 'Yes!', 'You know your stuff!'], NO = ['Not quite.', 'So close.', 'Nope.', 'Not this time.'];
@@ -27,6 +28,7 @@ export const buildTrivia = ctx => {
   const play = ctx.play, save = play.save, hud = ctx.look?.hud, car = () => ctx.car;
   save.options ||= {}; save.stats ||= {};
   const rec = save.stats.trivia ||= {}; rec.level ||= 2; rec.right ||= 0; rec.wrong ||= 0; rec.best ||= 0; rec.topics ||= {}; rec.missed ||= {};
+  const points = ctx.points = makePoints(ctx); // right answers also pay on the site's leaderboard
   const media = matchMedia('(prefers-reduced-motion: reduce)');
   const calm = () => save.options.calm === true || save.options.calm === 'on' || (save.options.calm !== false && save.options.calm !== 'off' && media.matches);
   const ui = makeUi(ctx, { calm }), arches = makeGates(ctx, { calm });
@@ -57,7 +59,7 @@ export const buildTrivia = ctx => {
   const safely = (what, fn) => { try { return fn(); } catch (e) { console.warn('trivia: ' + what + ' failed', e); } };
   // one answer: the streak, the record, the level, the coins, and the event. picked -1 on an optional question is a pass, not a miss.
   const settle = (q, picked, time, o = {}) => {
-    const right = o.right ?? picked === q.answer, skipped = !right && picked < 0 && !!o.optional; let coins = 0;
+    const right = o.right ?? picked === q.answer, skipped = !right && picked < 0 && !!o.optional; let coins = 0, pts = 0;
     if (!skipped) {
       if (right && q.id && seasonGot && !save.right?.[hash(q.q)]) for (const n of bank?.byId.get(q.id)?.seasons || []) seasonGot[n] = (seasonGot[n] || 0) + 1;
       if (right && q.id) (save.right ||= {})[hash(q.q)] = 1; // the site adds these to its count of questions gotten right
@@ -70,16 +72,17 @@ export const buildTrivia = ctx => {
         missed.push({ question: q, picked }); if (missed.length > 60) missed.shift(); }
       rec.level = level;
       if (right && o.coins !== false && o.coins !== 0) { coins = Math.round((o.coins > 0 ? o.coins : 6 + 4 * (q.level || 1)) * multiplierOf(streak)); safely('paying coins', () => play.earn(coins, 'trivia')); }
+      if (right) pts = safely('paying points', () => points.right()) || 0;
       safely('saving', () => play.keep());
     }
     play.emit('answer', { id: q.id, right, level: q.level || level, streak, time, picked, skipped });
-    return { right, picked, time, coins, streak, skipped, question: q };
+    return { right, picked, time, coins, points: pts, streak, skipped, question: q };
   };
   // How many different questions about a season have been gotten right, ever. Counted once from the saved record, then kept up by settle().
   let seasonGot = null;
   const seasonRight = n => { if (!bank) return 0; if (!seasonGot) { seasonGot = {}; const got = save.right || {}; for (const it of bank.items) if (it.seasons.length && got[hash(it.q)]) for (const s of it.seasons) seasonGot[s] = (seasonGot[s] || 0) + 1; } return seasonGot[n] || 0; };
   const streakText = () => streak >= 2 ? `${streak} in a row${multiplierOf(streak) > 1 ? ' \u00d7' + multiplierOf(streak) : ''}` : '';
-  const noteOf = r => r.skipped ? 'No answer this time. It does not count against you.' : r.right ? `${r.coins ? '+' + r.coins + ' coins. ' : ''}${r.streak > 1 ? r.streak + ' in a row' + (multiplierOf(r.streak) > 1 ? ', coins \u00d7' + multiplierOf(r.streak) : '') + '.' : ''}` : '';
+  const noteOf = r => r.skipped ? 'No answer this time. It does not count against you.' : r.right ? `${[r.points && `+${r.points} points`, r.coins && `+${r.coins} coins`].filter(Boolean).join(', ')}${r.points || r.coins ? '. ' : ''}${r.streak > 1 ? r.streak + ' in a row' + (multiplierOf(r.streak) > 1 ? ', coins \u00d7' + multiplierOf(r.streak) : '') + '.' : ''}` : '';
   const headOf = (r, why) => r.right ? one(YES) : r.picked < 0 ? (why === 'time' ? 'Out of time.' : why === 'left' ? 'You drove off.' : 'Missed the arches.') : one(NO);
 
   // a short chime, only when the player has turned the car's sound on

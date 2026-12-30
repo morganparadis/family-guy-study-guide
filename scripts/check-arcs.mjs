@@ -12,6 +12,7 @@ const ids = new Set(), used = new Set(); let beats = 0, pics = 0;
 for (const a of ARCS) { if (ids.has(a.id)) fail('repeated id', a.id); ids.add(a.id); }
 for (const a of ARCS) {
   if (!/^[a-z0-9-]+$/.test(a.id) || !a.name || !a.hook) fail('id, name, or hook', a.id);
+  if ('theme' in a && a.theme !== true) fail('theme is true or left out', a.id);
   if (!a.who.length) fail('nobody in it', a.id);
   if (new Set(a.who).size !== a.who.length) fail('character twice', a.id);
   for (const s of a.who) if (!slugs.has(s)) fail('unknown character', a.id, s);
@@ -30,5 +31,5 @@ for (const a of ARCS) {
     if (b.pic) { pics++; if (!clips.has(b.pic)) fail('unknown clip', a.id, b.ep, b.pic); else if (clips.get(b.pic) !== b.ep) fail('clip is from', clips.get(b.pic) || 'no known episode', 'not', b.ep, a.id, b.pic); }
   }
 }
-console.log(`${ARCS.length} storylines, ${beats} beats in ${used.size} episodes, ${pics} with their own clip, ${bad} failures`);
+console.log(`${ARCS.filter(a => !a.theme).length} storylines, ${ARCS.filter(a => a.theme).length} themes, ${beats} beats in ${used.size} episodes, ${pics} with their own clip, ${bad} failures`);
 process.exit(bad ? 1 : 0);

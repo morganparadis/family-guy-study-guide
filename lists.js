@@ -26,7 +26,7 @@ const drawLists = (id, h) => {
     const also = one.also.map(({ kind, id }) => {
       if (kind === 'list') return ['#lists/' + id, all.find(l => l.id === id)?.title];
       if (kind === 'gag') { const g = h.gags.find(g => slug(g.name) === id); return ['#gags/' + g?.i, g && g.name + ', a running gag']; }
-      if (kind === 'arc') return ['#story/' + id, (n => n && n + ', the storyline')(h.arcs.find(a => a.id === id)?.name)];
+      if (kind === 'arc') return ['#story/' + id, (n => n && n + ', the ' + (h.arcs.find(a => a.id === id).theme ? 'theme' : 'storyline'))(h.arcs.find(a => a.id === id)?.name)];
       return kind === 'canon' ? ['#canon/' + id, LISTS_CANON[id]] : ['#' + id, 'Every song'];
     }).filter(a => a[1]);
     el.innerHTML = `<div class="top"><span class="code">The Lists</span><h1>${esc(one.title)}</h1><p>${esc(one.intro)}</p><p class="tl-note">${one.rows.length} so far, from ${listSpan(one)}. ${LISTS_NOTE}</p></div>

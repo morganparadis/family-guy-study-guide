@@ -22,7 +22,8 @@ const STORY = (() => {
     return spot;
   })();
   const hue = a => YARN[lane()[ARCS.indexOf(a)] * 5 % YARN.length];
-  return { KIND, at, byId, get lane() { return lane(); }, hue };
+  const plots = ARCS.filter(a => !a.theme), themes = ARCS.filter(a => a.theme), word = a => a.theme ? 'theme' : 'storyline';
+  return { KIND, at, byId, plots, themes, word, get lane() { return lane(); }, hue };
 })();
 
 const arcsFor = code => (STORY.at.get(code) || []).map(({ arc, i }) => ({ arc, i, prev: arc.beats[i - 1] || null, next: arc.beats[i + 1] || null }));
@@ -47,13 +48,14 @@ const drawStory = (() => {
   let stop = () => {};
 
   const overview = (root, h) => {
-    const { esc } = h, kit = storyKit(h), { at, lane, hue } = STORY, NS = 24;
-    root.innerHTML = `<div class="st-wall st-head"><div><h1>Storylines</h1><p>${ARCS.length} stories that run through the show. Each string is one story, and each knot is an episode where something happens in it. Pull one to follow it.</p></div>
-      <label>Pull a string<select class="st-pick"><option value="">Pick a storyline</option>${[...ARCS].sort((a, b) => a.name.replace(/^The /, '').localeCompare(b.name.replace(/^The /, ''))).map(a => `<option value="${a.id}">${esc(a.name)}</option>`).join('')}</select></label></div>
+    const { esc } = h, kit = storyKit(h), { at, lane, hue, plots, themes } = STORY, NS = 24, abc = l => [...l].sort((a, b) => a.name.replace(/^The /, '').localeCompare(b.name.replace(/^The /, ''))).map(a => `<option value="${a.id}">${esc(a.name)}</option>`).join('');
+    const wall = (l, head, about) => `<div class="st-wall st-gallery"><h2>${head}</h2><p>${about}</p><ul>${l.map(a => `<li style="--c:${hue(a)}"><a href="${kit.href(a)}"><span class="st-frame">${kit.shot(a, storyCover(a))}</span><b>${esc(a.name)}</b><span>${esc(a.hook)}</span></a></li>`).join('')}</ul></div>`;
+    root.innerHTML = `<div class="st-wall st-head"><div><h1>Storylines and themes</h1><p>A <b>storyline</b> is a plot that moves: what happens in one episode changes the next. There are ${plots.length}. A <b>theme</b> is a pattern that keeps coming back, like Meg's luck with love. There are ${themes.length}. Each string below is one of them, and each knot is an episode.</p></div>
+      <label>Pull a string<select class="st-pick"><option value="">Pick a storyline or theme</option><optgroup label="Storylines">${abc(plots)}</optgroup><optgroup label="Themes">${abc(themes)}</optgroup></select></label></div>
       <div class="st-loom"><div class="st-beam" aria-hidden="true"></div><div class="st-weave" tabindex="0" role="group" aria-label="The whole show, woven" aria-describedby="st-how"></div><div class="st-beam low" aria-hidden="true"></div><div class="st-card" hidden></div></div>
       <p class="st-how" id="st-how"><span class="st-mouse">Point at a knot to see the moment. Click a string to follow it.</span><span class="st-touch">Tap any knot to see the moment.</span><span class="st-keys"> With a keyboard, left and right move along a string, up and down change strings, and Enter opens the links.</span></p>
       <p class="st-live" aria-live="polite"></p>
-      <div class="st-wall st-gallery"><h2>Every string, framed</h2><ul>${ARCS.map(a => `<li style="--c:${hue(a)}"><a href="${kit.href(a)}"><span class="st-frame">${kit.shot(a, storyCover(a))}</span><b>${esc(a.name)}</b><span>${esc(a.hook)}</span></a></li>`).join('')}</ul></div>`;
+      ${wall(plots, 'Storylines', 'Follow these in order. Each one goes somewhere.')}${wall(themes, 'Themes', 'These keep happening. Start anywhere.')}`;
     const $ = q => root.querySelector(q), weave = $('.st-weave'), card = $('.st-card'), loom = $('.st-loom');
     $('.st-pick').addEventListener('change', e => { if (e.target.value) location.hash = 'story/' + e.target.value; });
     const count = new Map(), order = new Map(); EPISODES.forEach(e => count.set(e[0], (count.get(e[0]) || 0) + 1));
@@ -146,18 +148,18 @@ const drawStory = (() => {
   };
 
   const page = (root, h, a) => {
-    const { esc } = h, kit = storyKit(h), { KIND, at, byId, hue } = STORY, i = ARCS.indexOf(a), N = ARCS.length, prev = ARCS[(i + N - 1) % N], next = ARCS[(i + 1) % N];
+    const { esc } = h, kit = storyKit(h), { KIND, at, byId, hue, plots, themes, word } = STORY, kin = a.theme ? themes : plots, i = kin.indexOf(a), N = kin.length, prev = kin[(i + N - 1) % N], next = kin[(i + 1) % N];
     const first = h.byCode(a.beats[0].ep), last = h.byCode(a.beats.at(-1).ep);
     const framed = (x, text, over = '') => `<a href="${kit.href(x)}" style="--c:${hue(x)}"><span class="st-frame">${kit.shot(x, storyCover(x))}</span><span class="st-txt">${over}<b>${esc(x.name)}</b>${text ? `<span>${esc(text)}</span>` : ''}</span></a>`;
     root.style.setProperty('--c', hue(a));
-    root.innerHTML = `<div class="st-wall st-hero"><div class="st-title"><a class="st-back" href="#story">All storylines</a><h1>${esc(a.name)}</h1><p>${esc(a.hook)}</p><p class="st-span">${a.beats.length} episodes, season ${first.s}${last.s === first.s ? '' : ` to season ${last.s}`}</p></div>
+    root.innerHTML = `<div class="st-wall st-hero"><div class="st-title"><a class="st-back" href="#story">All storylines and themes</a><span class="st-kind">${a.theme ? 'Theme' : 'Storyline'}</span><h1>${esc(a.name)}</h1><p>${esc(a.hook)}</p><p class="st-span">${a.beats.length} episodes, season ${first.s}${last.s === first.s ? '' : ` to season ${last.s}`}</p></div>
       <ul class="st-who">${a.who.map(s => `<li><a href="#who/${s}">${kit.face(s)}<b>${esc(h.person.get(s).name)}</b></a></li>`).join('')}</ul></div>
       <div class="st-floor"><div class="st-path"><svg aria-hidden="true"><path class="st-edge"/><path class="st-slack"/><path class="st-yarn"/></svg><ol>${a.beats.map((b, j) => {
         const c = kit.clip(b), also = at.get(b.ep).filter(x => x.arc !== a);
-        return `<li><div class="st-shot">${c ? h.play(c) : kit.shot(a, b)}<span class="st-mark is-${b.kind}">${KIND[b.kind]}</span></div><div class="st-txt"><h2>${esc(b.name)}</h2><p>${esc(b.say)}</p><a class="st-ep" href="${h.epHref(h.byCode(b.ep))}">${esc(kit.label(b))}</a>${also.length ? `<ul class="st-also" aria-label="Storylines tied in here">${also.map(x => `<li style="--c:${hue(x.arc)}"><a href="${kit.href(x.arc)}">${esc(x.arc.name)}</a></li>`).join('')}</ul>` : ''}</div></li>`; }).join('')}</ol></div></div>
+        return `<li><div class="st-shot">${c ? h.play(c) : kit.shot(a, b)}<span class="st-mark is-${b.kind}">${KIND[b.kind]}</span></div><div class="st-txt"><h2>${esc(b.name)}</h2><p>${esc(b.say)}</p><a class="st-ep" href="${h.epHref(h.byCode(b.ep))}">${esc(kit.label(b))}</a>${also.length ? `<ul class="st-also" aria-label="Storylines and themes tied in here">${also.map(x => `<li style="--c:${hue(x.arc)}"><a href="${kit.href(x.arc)}">${esc(x.arc.name)}</a></li>`).join('')}</ul>` : ''}</div></li>`; }).join('')}</ol></div></div>
       <div class="st-wall st-cross"><h2>Crosses paths with</h2><ul>${a.threads.map(t => `<li>${framed(byId.get(t.id), t.why)}</li>`).join('')}</ul></div>
       <div class="st-places">${h.placeChips(a.beats.map(b => b.ep))}</div>
-      <nav class="st-turn" aria-label="More storylines">${framed(prev, '', '<small>Previous storyline</small>')}${framed(next, '', '<small>Next storyline</small>')}</nav>`;
+      <nav class="st-turn" aria-label="More ${word(a)}s">${framed(prev, '', `<small>Previous ${word(a)}</small>`)}${framed(next, '', `<small>Next ${word(a)}</small>`)}</nav>`;
 
     // A board-game trail: along the row, down, and back the other way, with the yarn running through every picture.
     const box = root.querySelector('.st-path'), list = box.querySelector('ol'), items = [...list.children], svg = box.querySelector('svg'), yarn = svg.querySelector('.st-yarn');
@@ -192,6 +194,6 @@ const drawStory = (() => {
 const threadStrip = (code, h) => {
   const l = arcsFor(code); if (!l.length) return ''; const kit = storyKit(h), { esc } = h;
   const side = (x, b, word) => b ? `<a class="th-side ${word === 'Before' ? 'was' : 'then'}" href="${h.epHref(h.byCode(b.ep))}"><span class="th-pic">${kit.shot(x.arc, b, '200_s.gif')}</span><span><small>${word}</small><b>${esc(b.name)}</b><i>${esc(kit.label(b))}</i></span></a>` : '';
-  return `<section class="threads" aria-label="Storylines in this episode"><h2>${l.length === 1 ? 'Part of a longer story' : `Ties ${l.length} storylines together`}</h2><ul>${l.map(x => { const b = x.arc.beats[x.i];
-    return `<li style="--c:${STORY.hue(x.arc)}" class="${x.prev ? '' : 'first '}${x.next ? '' : 'last'}">${side(x, x.prev, 'Before')}<a class="th-now" href="${kit.href(x.arc)}"><b>${esc(x.arc.name)}</b><span>${esc(b.say)}</span></a>${side(x, x.next, 'After')}</li>`; }).join('')}</ul></section>`;
+  return `<section class="threads" aria-label="Storylines and themes in this episode"><h2>${(n => l.length === 1 ? (n ? 'Part of a longer story' : 'Part of a running theme') : [n && `${n} storyline${n > 1 ? 's' : ''}`, l.length - n && `${l.length - n} theme${l.length - n > 1 ? 's' : ''}`].filter(Boolean).join(' and ') + ' run through this one')(l.filter(x => !x.arc.theme).length)}</h2><ul>${l.map(x => { const b = x.arc.beats[x.i];
+    return `<li style="--c:${STORY.hue(x.arc)}" class="${x.prev ? '' : 'first '}${x.next ? '' : 'last'}">${side(x, x.prev, 'Before')}<a class="th-now" href="${kit.href(x.arc)}"><small class="st-kind">${x.arc.theme ? 'Theme' : 'Storyline'}</small><b>${esc(x.arc.name)}</b><span>${esc(b.say)}</span></a>${side(x, x.next, 'After')}</li>`; }).join('')}</ul></section>`;
 };
