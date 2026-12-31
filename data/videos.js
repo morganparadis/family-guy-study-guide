@@ -48,6 +48,7 @@ const VIDEOS = [
   ['x7sqj7Hlf0I', 'The Syrup of Ipecac Contest', '4x8', 'Eight cases of ipecac;Chris wins, technically'],
   ['HhZn4x_HNuw', 'Peter\'s ipecac drinking challenge', '4x8', 'Vomiting'],
   ['L4ppmF9iG-0', 'Lois Gets Caught Shoplifting', '4x9', 'Shoplifting;A little shoplifting'],
+  ['ZjVWXs7C_QQ', 'Cleveland Discovers His Wife Is Cheating', '4x5'],
   ['VDFt1zixaCw', 'Father and son bonding', '4x16'],
   ['1v8OqI-qO-U', 'Peter Starts a Club for Fat People', '4x17'],
   ['QSajma3hlvg', 'Stewie Wants His Money, Brian', '4x20', 'Where is my money?;Where\'s my money?'],

@@ -4,7 +4,7 @@
 const makePics = ({ clips, videos = [], frames = {}, stills, refPics, people, FACE, PIC }) => {
   const bySlug = new Map(), byEp = new Map(), push = (m, k, v) => m.has(k) ? m.get(k).push(v) : m.set(k, [v]);
   for (const c of clips) { push(bySlug, c[0], c); if (c[3]) push(byEp, c[3], c); }
-  const tv = (id, kind) => kind === 'yt' ? `https://i.ytimg.com/vi/${id}.jpg` : `https://static.tvmaze.com/uploads/images/${kind}/${Math.floor(id / 2500)}/${id}.jpg`;
+  const tv = (id, kind) => kind === 'tn' ? `https://media.tenor.com/${id.replace('/', 'AAAAD/')}.png` : kind === 'yt' ? `https://i.ytimg.com/vi/${id}.jpg` : `https://static.tvmaze.com/uploads/images/${kind}/${Math.floor(id / 2500)}/${id}.jpg`;
   const ofClip = (c, tag = '', exact = false) => ({ src: `https://media.giphy.com/media/${c[1]}/480w_s.jpg`, alt: c[2], tag, clip: c, exact });
   const key = e => e.key || e.s + 'x' + e.n;
   const scene = (e, size = 'medium_landscape') => { const id = e && stills[key(e)]; return id ? { src: tv(id, size), alt: `Scene from ${e.title}`, tag: 'From this episode' } : null; };
@@ -77,10 +77,22 @@ const makePics = ({ clips, videos = [], frames = {}, stills, refPics, people, FA
   // the person in this very episode, then the usual portrait of a smaller character, then the best other scene of this episode, and only then the person somewhere else
   const seen = (s, e, seed, used) => { if (!s) return null; const here = e && (bySlug.get(s) || []).some(c => c[3] === e.s + 'x' + e.e && !used?.has(c[1])); if (here && !used) return who(s, seed, e, used); if (here) { const p = fresh(e, used, seed, s); if (p) return p; } if (!SHORT[s] && !used?.has('face ' + s)) { used?.add('face ' + s); return who(s); } return e ? used ? fresh(e, used, seed, s) || who(s, seed, null, used) : scene(e) || who(s, seed) : who(s, seed, null, used); };
   const someone = (e, title, text, by, used) => seen(whoIn(title, e) || whoIn(text, e) || (by || []).map(n => names.get(n)).find(s => s && (PIC[s] || FACE[s])), e, title + ' ' + text, used);
+  // a character's own page: a photo of the thing named, then only pictures of that character, then the portrait of somebody else the line names. No picture beats an unrelated one
+  const about = (p, f, used) => {
+    const r = once(refIn(f.text), used); if (r) return r;
+    for (const e of f.eps) { const c = (byEp.get(e.s + 'x' + e.e) || []).find(c => c[0] === p.slug && !c[4] && !used.has(c[1])); if (c) { used.add(c[1]); return ofClip(c, 'From this episode'); } }
+    const own = (bySlug.get(p.slug) || []).filter(c => !c[4] && !used.has(c[1])); if (own.length) { const c = own[hash(f.text) % own.length]; used.add(c[1]); return ofClip(c, label.get(p.slug)); }
+    for (const s of [p.slug, ...cast(f.text.replaceAll(p.name, '').replace(/(James Woods|Adam West) (Regional |High)/g, ''), f.eps[0])]) if (!used.has('face ' + s) && !(bySlug.get(s) || []).some(c => used.has(c[1]))) { const q = who(s); if (q) { used.add('face ' + s); return q; } }
+    return null;
+  };
+  // the videos about somebody: the name is in the title, or it is one of these
+  const ALSO = { loretta: ['ZjVWXs7C_QQ'] }, watch = slug => videos.filter(v => ALSO[slug]?.includes(v[0]) || whoIn(v[1]) === slug);
+  // for somebody nobody has a picture of yet
+  const plate = p => ({ plate: `<span class="plate"><b aria-hidden="true">${p.name.replace(/^(The|Dr\.|Mr\.|Mrs\.|Miss|Aunt|Rabbi|Prince|Lady|King|Mother) /, '').split(/[ -]/).filter(w => /^[A-ZÀ-Ý]/.test(w)).slice(0, 2).map(w => w[0]).join('')}</b><i>No picture yet</i></span>` });
   const any = f => (...a) => f(...a) || who(['peter', 'lois', 'stewie', 'brian', 'chris', 'meg'][hash(JSON.stringify(a.map(x => x?.title || x?.name || (typeof x === 'string' ? x : '')))) % 6], 'x');
   return {
     gag: any((name, note, e, used) => exact(e, name) || seen(whoIn(name, e) || whoIn(note, e), e, name + ' ' + note, used) || moment(e, used, name + ' ' + note)),
-    any: (seed = '') => any(() => null)(seed), clip: ofClip, scene, moment, beats, cast, ref, who, whoIn, exact,
+    any: (seed = '') => any(() => null)(seed), clip: ofClip, about, watch, plate, scene, moment, beats, cast, ref, who, whoIn, exact,
     cut: any((c, used) => exact(c.ep, c.title) || once(ref(c.ref), used) || someone(c.ep, c.title, c.text, c.by, used) || moment(c.ep, used, c.title + ' ' + c.text)),
     refer: any((e, target, text, used) => exact(e, target) || once(ref(target), used) || someone(e, '', text, [], used) || moment(e, used, text)),
     lore: any((x, used) => x.eps.map(e => exact(e, x.title)).find(Boolean) || once(refIn(x.title), used) || someone(x.eps[0], x.title, '', [], used) || once(refIn(x.text), used) || someone(x.eps[0], '', x.text, [], used) || x.eps.map(e => moment(e, used, x.title + ' ' + x.text)).find(Boolean) || who('peter', x.title)),

@@ -20,8 +20,8 @@
 <link rel="icon" href="favicon-192.png?v=7e857ce50f" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=09bb73f740">
 <meta name="theme-color" content="#d2161e">
-<link rel="stylesheet" href="style.css?v=dc11542985">
-<link rel="stylesheet" href="home.css?v=4b57731e64">
+<link rel="stylesheet" href="style.css?v=297094b6e7">
+<link rel="stylesheet" href="home.css?v=5d8429f943">
 <link rel="late" data-late="story ep" href="story.css?v=5e2d5fdd09">
 <link rel="late" data-late="map" href="people-map.css?v=9f5283122a">
 <link rel="late" data-late="town ep who story gags catalog" href="town-map.css?v=3468b867fa">
@@ -45,7 +45,7 @@
 <header>
   <a class="brand" href="#explore" aria-label="Family Guy Study Guide, home"><img class="logo" src="header-logo.webp?v=154700613b" srcset="header-logo-small.webp 640w, header-logo.webp 1100w" sizes="(max-width:760px) min(320px,78vw), 340px" width="1100" height="270" alt="" fetchpriority="high"></a>
   <nav aria-label="Main">
-    <a class="drive" href="game/">Drive</a><a class="purse-tab" href="#play" title="Play and win points"><b data-tix>0</b> <span>points</span></a><a href="#explore">Search</a><div class="menu"><button aria-expanded="false" aria-controls="m-browse">Browse</button><div id="m-browse" class="wide" hidden><div class="mg"><b>Watch</b><a href="#cutaways">Cutaways</a><a href="#episodes">Episodes</a><a href="videos/">Videos</a><a href="watch/">What to watch</a></div><div class="mg"><b>Jokes</b><a href="gags/">Running gags</a><a href="#songs">Songs</a><a href="#ontv">On TV in Quahog</a><a href="#catalog">Every reference</a><a href="#refs">References by episode</a></div><div class="mg"><b>Who and where</b><a href="#characters">Characters</a><a href="#guests">Guest stars</a><a href="places/">Places</a></div><div class="mg"><b>Know it all</b><a href="#story">Storylines and themes</a><a href="#lists">The Lists</a><a href="#lore">Lore</a><a href="#canon">Canon</a></div></div></div><div class="menu"><button aria-expanded="false" aria-controls="m-maps">Maps</button><div id="m-maps" hidden><a href="#town">Town map</a><a href="#map">Character map</a><a href="#gags">Gag map</a></div></div><div class="menu"><button aria-expanded="false" aria-controls="m-play">Play</button><div id="m-play" hidden><a href="#play">All the games</a><a href="#play/daily">Daily Quiz</a><a href="#play/sort">Daily puzzle: Sort it out</a><a href="#week">This week</a><a href="#trivia">Trivia</a><a href="#fake">Real or Fake Cutaway</a><a href="#play/owners">Own a character</a><a href="game/">Driving game</a><a href="game/?friends">Drive with friends</a><a href="#play/order">What came first?</a><a href="#play/clam">Last Call at the Clam</a><a href="#play/clam/friends">Clam with friends</a><a href="#play/course">Study the whole show</a><a href="#cards">Flashcards</a><a href="#scores">Leaderboard</a><a href="#play/honors">Honor roll</a><a href="#play/trophies">Trophies</a></div></div>
+    <a class="drive" href="game/">Drive</a><a class="purse-tab" href="#play" title="Play and win points"><b data-tix>0</b> <span>points</span></a><a href="#explore">Search</a><div class="menu"><button aria-expanded="false" aria-controls="m-browse">Browse</button><div id="m-browse" class="wide" hidden><div class="mg"><b>Watch</b><a href="#cutaways">Cutaways</a><a href="#episodes">Episodes</a><a href="videos/">Videos</a><a href="watch/">What to watch</a></div><div class="mg"><b>Jokes</b><a href="gags/">Running gags</a><a href="#songs">Songs</a><a href="#ontv">On TV in Quahog</a><a href="#catalog">Every reference</a><a href="#refs">References by episode</a></div><div class="mg"><b>Who and where</b><a href="#characters">Characters</a><a href="#guests">Guest stars</a><a href="places/">Places</a></div><div class="mg"><b>Know it all</b><a href="#story">Storylines and themes</a><a href="#lists">The Lists</a><a href="#lore">Lore</a><a href="#canon">Canon</a></div></div></div><div class="menu"><button aria-expanded="false" aria-controls="m-maps">Maps</button><div id="m-maps" hidden><a href="#town">Town map</a><a href="#map">Character map</a><a href="#gags">Gag map</a></div></div><div class="menu"><button aria-expanded="false" aria-controls="m-play">Play</button><div id="m-play" class="wide" hidden><div class="mg"><b>Today</b><a href="#play/daily">Daily Quiz</a><a href="#play/sort">Sort it out</a><a href="#week">This week</a><a href="#play">All the games</a></div><div class="mg"><b>Trivia</b><a href="#trivia">Trivia</a><a href="#fake">Real or Fake Cutaway</a><a href="#play/order">What came first?</a><a href="#play/course">Study the whole show</a><a href="#cards">Flashcards</a></div><div class="mg"><b>Quahog</b><a href="game/">Driving game</a><a href="game/?friends">Drive with friends</a><a href="#play/clam">Last Call at the Clam</a><a href="#play/clam/friends">Clam with friends</a></div><div class="mg"><b>Scores</b><a href="#scores">Leaderboard</a><a href="#play/owners">Own a character</a><a href="#play/honors">Honor roll</a><a href="#play/trophies">Trophies</a></div></div></div>
   </nav>
   <a class="login" data-account-link data-out="Sign in" data-in="Account" href="#play/account">Sign in</a>
 </header>
@@ -55,8 +55,8 @@
     <script>if (/^#./.test(location.hash) && !/^#explore/.test(location.hash)) { document.getElementById('v-explore').hidden = true; document.getElementById('wait').hidden = false; }</script>
     <p class="sr" role="heading" aria-level="1">Family Guy Study Guide</p>
     <!-- the pieces scripts fill in hold their places here, so nothing jumps -->
-    <div id="ranks"><div class="rk"><div class="rk-say"><h2>Think you know Family Guy?</h2><p class="rk-what">A fan-made study guide. Find that cutaway you half remember, then prove you know the rest.</p><p>Every quiz and game here pays points. The most points this week goes right here.</p><div class="row"><a class="btn go" href="#trivia">Take the quiz</a><button class="btn" data-look>Find a cutaway</button><a class="btn" href="#play/owners">Own a character</a></div></div>
-      <div class="rk-list"><h3>Most points, this week</h3><ol><li class="open"><b>1</b><span>Nobody yet</span><em>Yours?</em></li><li class="open"><b>2</b><span>Open</span><em></em></li><li class="open"><b>3</b><span>Open</span><em></em></li></ol><p><a href="#scores">All leaderboards</a> <a href="#play/honors">Honor roll</a> <a data-account-link href="#play/account">Save my progress</a></p></div></div></div>
+    <div id="ranks"><div class="rk"><div class="rk-say"><h2>Think you know Family Guy?</h2><p class="rk-what">A fan-made study guide. Find that cutaway you half remember, then prove you know the rest.</p><p>Every quiz and game here pays points. Whoever has the most points goes right here.</p><div class="row"><a class="btn go" href="#trivia">Take the quiz</a><a class="btn" href="#play/owners">Own a character</a></div></div>
+      <div class="rk-list"><h3>Most points, all time</h3><ol><li class="open"><b>1</b><span>Nobody yet</span><em>Yours?</em></li><li class="open"><b>2</b><span>Open</span><em></em></li><li class="open"><b>3</b><span>Open</span><em></em></li></ol><p><a href="#scores">All leaderboards</a> <a href="#play/honors">Honor roll</a> <a data-account-link href="#play/account">Save my progress</a></p></div></div></div>
     <div class="room"><div class="shell">
       <div class="floor"></div>
       <div class="up"><svg class="stairs" viewBox="-24 0 984 768" width="984" height="768" aria-hidden="true"><g stroke="#111" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M0 768V736H40V704H80V672H120V640H160V608H200V576H240V544H280V512H320V480H360V448H400V416H440V384H480V352H520V320H560V288H600V256H640V224H680V192H720V160H760V128H800V96H840V64H880V32H920V0H960V768z" fill="#b08850"/><path d="M90 742V718L220 614V742zM250 742V590L380 486V742zM410 742V462L540 358V742zM570 742V334L700 230V742zM730 742V206L860 102V742zM890 742V78L1020 -26V742z" fill="#8dbcbb" stroke-width="3"/><path d="M-5 736h45M35 704h45M75 672h45M115 640h45M155 608h45M195 576h45M235 544h45M275 512h45M315 480h45M355 448h45M395 416h45M435 384h45M475 352h45M515 320h45M555 288h45M595 256h45M635 224h45M675 192h45M715 160h45M755 128h45M795 96h45M835 64h45M875 32h45M915 0h45" stroke-width="15"/><path d="M-5 736h45M35 704h45M75 672h45M115 640h45M155 608h45M195 576h45M235 544h45M275 512h45M315 480h45M355 448h45M395 416h45M435 384h45M475 352h45M515 320h45M555 288h45M595 256h45M635 224h45M675 192h45M715 160h45M755 128h45M795 96h45M835 64h45M875 32h45M915 0h45" stroke="#b08850" stroke-width="7"/><path d="M10 732v-84M30 732v-100M50 700v-84M70 700v-100M90 668v-84M110 668v-100M130 636v-84M150 636v-100M170 604v-84M190 604v-100M210 572v-84M230 572v-100M250 540v-84M270 540v-100M290 508v-84M310 508v-100M330 476v-84M350 476v-100M370 444v-84M390 444v-100M410 412v-84M430 412v-100M450 380v-84M470 380v-100M490 348v-84M510 348v-100M530 316v-84M550 316v-100M570 284v-84M590 284v-100M610 252v-84M630 252v-100M650 220v-84M670 220v-100M690 188v-84M710 188v-100M730 156v-84M750 156v-100M770 124v-84M790 124v-100M810 92v-84M830 92v-100M850 60v-84M870 60v-100M890 28v-84M910 28v-100M930 -4v-84M950 -4v-100" stroke-width="12" stroke-linecap="butt"/><path d="M10 732v-84M30 732v-100M50 700v-84M70 700v-100M90 668v-84M110 668v-100M130 636v-84M150 636v-100M170 604v-84M190 604v-100M210 572v-84M230 572v-100M250 540v-84M270 540v-100M290 508v-84M310 508v-100M330 476v-84M350 476v-100M370 444v-84M390 444v-100M410 412v-84M430 412v-100M450 380v-84M470 380v-100M490 348v-84M510 348v-100M530 316v-84M550 316v-100M570 284v-84M590 284v-100M610 252v-84M630 252v-100M650 220v-84M670 220v-100M690 188v-84M710 188v-100M730 156v-84M750 156v-100M770 124v-84M790 124v-100M810 92v-84M830 92v-100M850 60v-84M870 60v-100M890 28v-84M910 28v-100M930 -4v-84M950 -4v-100" stroke="#b08850" stroke-width="5" stroke-linecap="butt"/><path d="M-8 656L960 -105" stroke-width="20"/><path d="M-8 656L960 -105" stroke="#b08850" stroke-width="12"/><path d="M-20 768V646h28V768z" fill="#b08850"/><path d="M-24 646h36v-10h-36z" fill="#80613a"/><circle cx="-6" cy="622" r="14" fill="#b08850"/></g></svg></div>
@@ -64,10 +64,10 @@
       <div class="wall-row" id="wall"><a><span class="face"></span><span>&nbsp;</span></a><a><span class="face"></span><span>&nbsp;</span></a><a><span class="face"></span><span>&nbsp;</span></a><a><span class="face"></span><span>&nbsp;</span></a><a><span class="face"></span><span>&nbsp;</span></a><a><span class="face"></span><span>&nbsp;</span></a><a><span class="face"></span><span>&nbsp;</span></a><a><span class="face"></span><span>&nbsp;</span></a><a><span class="face"></span><span>&nbsp;</span></a></div>
       <a class="door" href="game/">
         <b>Drive around Quahog</b>
-        <span class="way"><img src="game/preview.webp?v=3901f81ff8" loading="lazy" fetchpriority="low" width="1000" height="524" alt="A red station wagon out on the lawn, seen through the open front door"><span class="btn go">Play the game</span></span>
+        <span class="way"><img src="game/from-door.webp?v=aedd04cbaf" loading="lazy" fetchpriority="low" width="420" height="840" alt="The view from the Griffins' front door in the game: the lawn, the red station wagon, and the houses across Spooner Street"><span class="btn go">Play the game</span></span>
         <svg class="leaf" viewBox="0 0 74 440" preserveAspectRatio="none" aria-hidden="true"><g stroke="#111" stroke-width="4" stroke-linejoin="round"><path d="M72 22v384L4 436V4z" fill="#a98a5c"/><path d="M60 54v130l-44 4V44zM60 214v160l-44 18V214z" fill="#8a6d44" stroke-width="3"/><circle cx="17" cy="202" r="7" fill="#ffd60a" stroke-width="3"/></g></svg>
       </a>
-      <a class="btn crew" href="game/?friends">Drive with friends</a>
+      <a class="crew" href="game/?friends">Drive with friends</a>
       <div class="ask">
         <h1 role="heading" aria-level="2">What was that one cutaway?</h1>
         <form id="find" role="search" onsubmit="return false">
@@ -149,7 +149,7 @@
   <p class="wrong">See something wrong? <button type="button" class="lk" data-correct>Submit a correction</button></p>
   <p class="wrong"><button type="button" class="lk" id="eggs">Secrets found</button></p>
   <p>An unofficial fan project, not affiliated with Fox, Disney, or the show's creators. Family Guy and its characters belong to their owners. Real people appear here only as the show jokes about them, so none of it is fact about them.</p>
-  <p>Pictures and clips load from the show's <a href="https://giphy.com/family-guy">verified GIPHY account</a> and Fox's, longer scenes play from official YouTube channels (the show's own, TBS, and Hulu), and episode stills load from <a href="https://www.tvmaze.com/shows/84/family-guy">TVmaze</a>, and photos of what the show references load from <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>, so those sites can see that you visited. Google Analytics counts visits here, with no ads, and skips anyone whose browser asks not to be tracked. Leaderboard nicknames and scores are kept with <a href="https://supabase.com/">Supabase</a>, and only if you add yours. <a href="privacy/">Privacy: what is kept, and how to delete it</a>. The rooms and streets are original drawings. Cast photos are credited on the <a href="#cast">voice cast page</a>.</p>
+  <p>Pictures and clips load from the show's <a href="https://giphy.com/family-guy">verified GIPHY account</a> and Fox's, longer scenes play from official YouTube channels (the show's own, TBS, and Hulu), and episode stills load from <a href="https://www.tvmaze.com/shows/84/family-guy">TVmaze</a>, a few character pictures load from <a href="https://tenor.com/">Tenor</a>, and photos of what the show references load from <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>, so those sites can see that you visited. Google Analytics counts visits here, with no ads, and skips anyone whose browser asks not to be tracked. Leaderboard nicknames and scores are kept with <a href="https://supabase.com/">Supabase</a>, and only if you add yours. <a href="privacy/">Privacy: what is kept, and how to delete it</a>. The rooms and streets are original drawings. Cast photos are credited on the <a href="#cast">voice cast page</a>.</p>
   <p>Cutaways, lore, and character notes are adapted and reworded from the fan-written <a href="https://familyguy.fandom.com/wiki/Cutaway_gags">Family Guy Wiki</a>, and episode data and notes from Wikipedia and <a href="https://en.wikiquote.org/wiki/Family_Guy">Wikiquote</a>, as of December 2026. All are shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA</a>, and so is that text here. Some details come from episode reviews and recaps. The entries have not been checked against the episodes themselves.</p>
 </footer>
 <!-- ---- Files a page loads only when somebody opens it ----
@@ -240,7 +240,7 @@ The code here, but not the big data files, is also fetched ahead of time once so
 <script type="text/plain" data-late="play/course" src="course.js?v=06c6883557"></script>
 <script type="text/plain" data-late="play/clues play/lie" src="data/clues.js?v=f9fe705d2c"></script>
 <script type="text/plain" data-late="play/clues play/lie" src="spotit.js?v=905300b443"></script>
-<script type="text/plain" data-late="play" src="zoomin.js?v=dccad2a865"></script>
+<script type="text/plain" data-late="play" src="zoomin.js?v=21e75cd8e4"></script>
 <script type="text/plain" data-late="play search" src="whogame.js?v=2b1d3ada3a"></script>
 <script type="text/plain" data-late="lists search" src="data/lists.js?v=e80e256cbf"></script>
 <script type="text/plain" data-late="lists search" src="lists.js?v=80c0911614"></script>
@@ -270,7 +270,7 @@ if (document.getElementById('v-explore').hidden) fgLate.start(location.hash.slic
 document.addEventListener('click', e => {
   if (fgLate.live) return; const b = e.target.closest('.menu > button');
   if (b || !e.target.closest('.menu')) for (const o of document.querySelectorAll('.menu > button')) { const on = o === b && o.nextElementSibling.hidden; o.nextElementSibling.hidden = !on; o.setAttribute('aria-expanded', on); }
-  if (e.target.closest('[data-look]')) document.getElementById('q').focus();
+
 });
 document.getElementById('q').addEventListener('focus', () => fgLate.fetch('find'), { once: true });
 document.getElementById('find').addEventListener('submit', () => { const r = document.getElementById('results'); if (fgLate.live || !document.getElementById('q').value.trim()) return; r.innerHTML = '<h2 role="status">Looking...</h2>'; r.scrollIntoView(); }); // app.js runs the search when it gets here
@@ -287,8 +287,8 @@ addEventListener('hashchange', () => {
 <script defer src="data/cast.js?v=1a51d46dc7"></script>
 <script defer src="data/gags.js?v=36b0789825"></script>
 <script defer src="data/stills.js?v=9f60c15a40"></script>
-<script defer src="data/videos.js?v=43ed569b0d"></script>
-<script defer src="data/frames.js?v=0d0f06de98"></script>
+<script defer src="data/videos.js?v=614e67c8db"></script>
+<script defer src="data/frames.js?v=7483a06424"></script>
 <script defer src="data/clips.js?v=9b84c1fbf9"></script>
 <script defer src="data/summaries.js?v=c1f34317e0"></script>
 <script defer src="data/characters.js?v=c48a0500f1"></script>
@@ -297,13 +297,13 @@ addEventListener('hashchange', () => {
 <script defer src="art.js?v=7c12cb714d"></script>
 <script defer src="data/refpics.js?v=9c3f75cc67"></script>
 <script defer src="canon.js?v=47762f1e36"></script>
-<script defer src="pics.js?v=f679ec2672"></script>
+<script defer src="pics.js?v=a3bb0f4401"></script>
 <script defer src="eggs.js?v=e846e6b616"></script>
 <script defer src="scores.js?v=df93b6912a"></script>
 <script defer src="account.js?v=9b8546d7c6"></script>
 <script defer src="trophies.js?v=0f528ce8ec"></script>
-<script defer src="playground.js?v=8d3df96e19"></script>
-<script defer src="app.js?v=929eb925cb"></script>
+<script defer src="playground.js?v=7cb7ec5021"></script>
+<script defer src="app.js?v=a0b2258ce0"></script>
 <script defer src="corrections.js?v=7cea4de5b3"></script>
 <script defer src="share.js?v=87f8ac846c"></script><script defer src="analytics.js?v=b9f14199ef"></script>
 </body>

@@ -2,6 +2,7 @@
 // itself, not an end card. They load from YouTube. Do not copy the image files into this repo.
 // video id: which frames (1 to 3), with "n" after a frame from the old, narrow seasons, which is zoomed to hide the side bars
 const FRAMES = {
+  'ZjVWXs7C_QQ': '1n2n',
   'xrSih-Jo8AE': '23',
   'qg54tcgvRb8': '1n2n',
   'LTE_2Cmx79A': '1n',
