@@ -2,9 +2,12 @@
 // drawCanon(id, h) fills #v-canon. canonBits.clash is also used by the home page, search, and episode pages.
 const canonBits = h => {
   const { esc, code, epHref, card, showPic, pics } = h, ep = e => `<a href="${epHref(e)}">${code(e)}, ${esc(e.title)}</a>`;
-  const side = (label, s, used) => `<div class="said"><div class="shot">${showPic(pics.moment(s.ep, used, s.text) || pics.who(pics.whoIn(s.text, s.ep), s.text, s.ep, used))}<span class="tag">${label}</span></div><p>${esc(s.text)}</p><p class="meta">${ep(s.ep)}</p></div>`;
+  // a line that names nobody ("He turns up alive") shows the person the conflict is about. When both sides would get the same picture, it runs once, across the top
+  const pic = (s, used, c) => { const about = pics.whoIn(s.text, s.ep) || pics.whoIn(c.title) || c.who.find(w => pics.who(w)); return showPic(pics.moment(s.ep, used, s.text) || pics.who(about, s.text, s.ep, used) || pics.who(about)); };
+  const side = (label, s, p) => `<div class="said"><div class="shot">${p}<span class="tag">${label}</span></div><p>${esc(s.text)}</p><p class="meta">${ep(s.ep)}</p></div>`;
+  const sides = (c, used) => { const a = pic(c.first, used, c), b = pic(c.later, used, c), one = !a || !b || a === b; return `${one && (a || b) ? `<div class="shot wide">${a || b}</div>` : ''}<div class="sides${one ? ' bare' : ''}">${side('First', c.first, one ? '' : a)}${side('Later', c.later, one ? '' : b)}</div>`; };
   return {
-    clash: (c, used = new Set(), H = 'h3') => `<article class="clash" id="clash-${c.slug}"><${H}>${esc(c.title)} <span class="ck">${CANON_KIND[c.kind]}</span></${H}><div class="sides">${side('First', c.first, used)}${side('Later', c.later, used)}</div>${c.more.length ? `<ul class="also">${c.more.map(m => `<li>${esc(m.text)} <span class="meta">${ep(m.ep)}</span></li>`).join('')}</ul>` : ''}<p class="now"><b>Where it stands</b> ${esc(c.now)}</p></article>`,
+    clash: (c, used = new Set(), H = 'h3') => `<article class="clash" id="clash-${c.slug}"><${H}>${esc(c.title)} <span class="ck">${CANON_KIND[c.kind]}</span></${H}>${sides(c, used)}${c.more.length ? `<ul class="also">${c.more.map(m => `<li>${esc(m.text)} <span class="meta">${ep(m.ep)}</span></li>`).join('')}</ul>` : ''}<p class="now"><b>Where it stands</b> ${esc(c.now)}</p></article>`,
     fact: (x, used) => card(pics.lore({ ...x, text: '' }, used), esc(x.title), esc(x.text), `<p class="meta">${x.eps.map(ep).join('; ')}</p>`)
   };
 };
