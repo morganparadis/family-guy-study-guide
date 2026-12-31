@@ -8,10 +8,12 @@ const startPuzzles = h => {
 
   // ---- sort it out ----
   const dayNo = () => { const n = new Date(); return Math.max(0, Math.round((new Date(n.getFullYear(), n.getMonth(), n.getDate()) - FIRST) / 864e5)); };
-  // The first 204 puzzles are retired: too many were four lists of names nobody knows. They stay in the file, since saved games go by a puzzle's place in it.
+  // The first 304 puzzles are retired: 204 were mostly lists of names nobody knows, and the next 100 were too often about cereal and sitcoms instead of the show. They stay in the file, since saved games go by a puzzle's place in it.
   // From Monday, January 4, 2027 (day 25), each week gets harder toward Sunday. Add new puzzles at the end, seven at a time.
-  const RETIRED = 204, heat = n => all[n].reduce((s, p) => s + (p.cards[0].full ? 3 : 0) + p.cards.reduce((t, c) => t + c.also.length * 2 + (c.trap >= 0 ? 1 : 0), 0), 0);
+  const RETIRED = 304, heat = n => all[n].reduce((s, p) => s + (p.cards[0].full ? 3 : 0) + p.cards.reduce((t, c) => t + c.also.length * 2 + (c.trap >= 0 ? 1 : 0), 0), 0);
   const live = [...all.keys()].slice(RETIRED), byDay = live.splice(0, 25); while (live.length) byDay.push(...live.splice(0, 7).sort((a, b) => heat(a) - heat(b)));
+  // Everyone gets the same board, and no row starts out with three cards of one group: a layout that has one is dealt again.
+  const dealt = (n, cards) => { for (let k = 0; ; k++) { const o = cards.map((_, i) => [hash(`${i} ${k} ${n} `.repeat(3)), i]).sort((a, b) => a[0] - b[0]).map(x => x[1]), rows = [0, 4, 8, 12].map(r => o.slice(r, r + 4).map(i => cards[i].g)); if (k > 99 || rows.every(r => r.every(g => r.filter(x => x === g).length < 3))) return o; } };
   const no = n => byDay.indexOf(n) + 1; // no: the number people see
   const todays = () => byDay[dayNo() % byDay.length], open = () => byDay.slice(0, dayNo()).filter(i => i !== todays());
   // Every group has two hints, easiest group first: what the four have in common, then two of its cards. Each costs 3 points, never a mistake.
@@ -40,7 +42,7 @@ const startPuzzles = h => {
     board(z, today);
   };
   const board = (z, today) => {
-    const cards = cardsOf(z.n), tones = tone(z.n), order = cards.map((_, i) => i).sort((a, b) => hash(z.n + 'card' + a) - hash(z.n + 'card' + b)); let picked = [], shown = [];
+    const cards = cardsOf(z.n), tones = tone(z.n), order = dealt(z.n, cards); let picked = [], shown = [];
     const solved = () => z.tries.filter(t => right(z.n, t)).map(t => cards[t[0]].g), at = s => el().querySelector(s), say = t => { at('[data-say]').textContent = t; };
     const pop = t => { const p = at('[data-pop]'); p.textContent = t; p.classList.remove('on'); void p.offsetWidth; p.classList.add('on'); }; // the line under the cards says the same thing to screen readers
     const row = g => `<li class="g${tones[g]}"><strong>${esc(all[z.n][g].label)}</strong><span>${all[z.n][g].cards.map(c => esc(c.name)).join(', ')}</span></li>`;

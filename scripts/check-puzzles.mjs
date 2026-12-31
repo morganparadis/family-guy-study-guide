@@ -23,7 +23,7 @@ const puzzles = readPuzzles(), sets = new Map(), STRICT = /Voiced by|title plays
 // every way to put 16 cards in 4 groups of 4, counting only groups a card truly fits
 const solutions = cards => { const room = [4, 4, 4, 4], order = [...cards].sort((a, b) => a.also.length - b.also.length); let n = 0; const go = i => { if (n > 1) return; if (i === order.length) { n++; return; } for (const g of new Set([order[i].g, ...order[i].also])) if (room[g]) { room[g]--; go(i + 1); room[g]++; } }; go(0); return n; };
 // ---- the rules for a fair puzzle, for every one after the 204 retired ones ----
-const RETIRED = draft ? 0 : 204, MOST_PEOPLE = 2;
+const RETIRED = draft ? 0 : 304, MOST_PEOPLE = 2;
 // the characters a regular viewer knows by name. Nobody else may be on a card
 const KNOWN = new Set('peter lois chris meg stewie brian quagmire cleveland joe bonnie mort carter barbara herbert tom-tucker diane-simmons joyce-kinney tricia-takanawa ollie-williams hartman seamus bruce loretta jerome francis thelma neil-goldman muriel-goldman connie-damico kevin-swanson susie-swanson jillian rupert principal-shepherd angela opie horace jake-tucker jasper bertram vinny buzz-killington mayor-west wild-west evil-monkey consuela death giant-chicken james-woods jesus god greased-up-deaf-guy ida-davis cleveland-jr kool-aid-man conway-twitty jonathan-weed donna-tubbs-brown rallo-tubbs al-harrington olivia-fuller pawtucket-pat patrick-pewterschmidt carol-west santa-claus frank-sinatra-jr the-devil barbershop-quartet'.split(' '));
 const people = []; for (const l of load('characters', 'CHARACTERS_RAW').split(/\r?\n/)) if (l.startsWith('# ')) { const [slug, name, full] = l.slice(2).split('|'); people.push({ slug, name, full, facts: [] }); } else if (l.startsWith('- ')) people.at(-1).facts.push({ text: '', eps: [] });
@@ -33,14 +33,17 @@ const pics = vm.runInNewContext(fs.readFileSync(new URL('../pics.js', import.met
 const byName = new Map(people.flatMap(p => [[p.full, p.slug], [p.name, p.slug]]).concat([['Quagmire', 'quagmire'], ['Cleveland', 'cleveland'], ['Jake', 'jake-tucker'], ['Adam West', 'mayor-west']])), who = n => { const l = people.filter(p => p.name.startsWith(n + ' ')); return byName.get(n) || (l.length === 1 ? l[0].slug : ''); };
 const spots = new Map(load('spots', 'SPOTS_RAW').trim().split(/\r?\n(?=# )/).map(b => [b.slice(2).split('|')[0], { name: b.split('|')[1], pic: (b.match(/^! (.*?)\r?$/m) || [])[1] }])), codes = new Map(load('episodes', 'EPISODES').map(e => [e[0] + 'x' + e[1], { s: e[0], e: e[1], n: String(e[1]), title: e[2] }]));
 const fair = (p, id) => {
-  const seen = new Map(), isWho = c => /^(photo|place|ep|clip|yt):/.test(c.pic || '') ? '' : c.pic || who(c.name);
+  const real = new Map(), seen = new Map(), isWho = c => /^(photo|place|ep|clip|yt):/.test(c.pic || '') ? '' : c.pic || who(c.name);
   for (const c of p.flatMap(g => g.cards)) {
     const got = puzzlePic(c, { pics, byCode: k => codes.get(k), who, spot: s => spots.get(s) }), s = isWho(c), src = got?.src + (got?.x ?? '');
     if (process.argv.includes('--pictures')) console.log(['picture', c.name, got?.src, got?.fit ? 'fit' : '', got?.x ?? '', got?.y ?? '', got?.z ?? '', id].join(' | '));
+    if (got?.credit) real.set(c.g, (real.get(c.g) || 0) + 1);
     if (!got?.src) fail(id, 'no picture for', c.name); else if (seen.has(src)) fail(id, 'the same picture on', c.name, 'and', seen.get(src)); else seen.set(src, c.name);
     if (c.pic?.startsWith('clip:') && !clipIds.has(c.pic.slice(5))) fail(id, 'not one of our clips', c.name); if (c.pic?.startsWith('yt:') && !VIDEOS.some(v => v[0] === c.pic.slice(3).split('/')[0])) fail(id, 'not one of our videos', c.name);
     if (s && !KNOWN.has(s)) fail(id, 'hardly anybody knows', c.name);
   }
+  // a group of real things and people belongs in any trivia game. One in a puzzle is plenty, and its label has to say what it has to do with the show
+  const off = [...real].filter(([, n]) => n > 2).map(([g]) => p[g].label); if (off.length > 1) fail(id, 'off topic, too many groups from outside the show:', off.join('; '));
   const cast = p.filter(g => g.cards.filter(isWho).length > 1); if (cast.length > MOST_PEOPLE) fail(id, 'too many groups of characters:', cast.map(g => g.label).join('; '));
 };
 if (!draft && puzzles.length < 60) fail('fewer than 60 puzzles', puzzles.length);
