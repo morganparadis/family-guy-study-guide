@@ -54,7 +54,7 @@ const makeGagMap = app => {
     $('gm-left').innerHTML = `<div class="gm-row gm-back"><a class="btn" href="#gags" data-clear>Back to the board</a></div>
       <article class="gm-big"><i class="gm-pin"></i>${shot(p, true)}<div><p class="gm-kind">${KIND[g.kind][1]}</p><h2 id="gm-name" tabindex="-1">${esc(g.name)}</h2><p>${esc(g.about)}</p>
       <dl><div class="gm-n"><dt>Episodes</dt><dd>${l.length}</dd></div><div><dt>First</dt><dd>${epLink(first)} <span>${code(first)}, ${day(first.date)}</span></dd></div>${last === first ? '' : `<div><dt>Latest</dt><dd>${epLink(last)} <span>${code(last)}, ${day(last.date)}</span></dd></div>`}</dl>
-      ${off ? `<p class="gm-note">${off === 1 ? 'One is a special, which has' : `${off} are specials, which have`} no square on the grid.</p>` : ''}${p.credit ? `<p class="gm-note"><a href="${p.credit}">Photo: Wikimedia Commons</a></p>` : ''}</div></article>`;
+      ${off ? `<p class="gm-note">${off === 1 ? 'One is a special, which has' : `${off} are specials, which have`} no square on the grid.</p>` : ''}${p?.credit ? `<p class="gm-note"><a href="${p.credit}">Photo: Wikimedia Commons</a></p>` : ''}</div></article>`;
     $('gm-more').innerHTML = `<h2>What happened each time</h2>${cardGrid(l.map(x => card(pics.gag(g.name, x.note, x.ep, used), epLink(x.ep), esc(x.note) + '.', `<p class="meta">${code(x.ep)}</p>`)))}`
       + (kin.length ? `<h2 class="sec">Often in the same episodes</h2><ul class="gm-board gm-kin">${kin.map(([o, n]) => pinned(o, kinPics, `${n} episodes in common`)).join('')}</ul>` : '') + placeChips(l.map(x => key(x.ep)));
     $('gm-more').hidden = false;
