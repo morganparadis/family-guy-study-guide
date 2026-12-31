@@ -47,6 +47,7 @@
 13|1|L|Behind the scenes|The making of the crossover|The season 13 DVD set has a short film about how this episode came together, called "On the Road to Springfield."
 13|1|L|Callbacks across seasons|Cleveland flies solo|Cleveland's crash in the Air Force cutaway plays out like his bathtub falls. It is also a joke about his own show being canceled.
 13|1|L|Callbacks across seasons|Homer takes Peter's line|During their big fight, Peter shouts Homer's "Woo-hoo!" Homer answers with a kick and Peter's own "Road House."
+13|1|L|Behind the scenes|The writer tried to get out of it|Patrick Meighan was so afraid of letting fans down that he tried to dodge writing the crossover. Meighan later called it an item off his bucket list.
 13|2|R|People|Gene Shalit|The film critic turns up in a gag alongside an invented wife named JoAnne.
 13|2|R|Music|Runnin' Down a Dream|The Tom Petty and the Heartbreakers song kicks in when Brian feels his first runner's high.
 13|2|R|Music|Sirius|The Alan Parsons Project instrumental scores the laser-show introduction of the children's book The Hopeful Squirrel 2.

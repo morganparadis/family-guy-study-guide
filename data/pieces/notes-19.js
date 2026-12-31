@@ -535,6 +535,7 @@
 19|5|L|Small facts|Dressed for the job|Peter's idea of a crime boss includes a white suit, a cat, and Italian greetings for everybody he meets.
 19|5|L|Small facts|A rabbi steps in|There is no priest available for Susie's christening, so a rabbi performs it.
 19|5|L|Small facts|Peter's cat is allowed in church|Lois tells Peter that he cannot bring a cat to church. Peter says that he can, because it is "cat-olic."
+19|5|L|Behind the scenes|Mob movies as homework|Director John Holmquist prepared for this by watching all of the Godfather movies again, along with "Goodfellas" and some of "The Sopranos." Holmquist's favorite parts were Brian's many mob-style deaths.
 19|12|L|Small facts|Junk with a story|Peter and Chris stock their first memorabilia show with a pile of secondhand sports gear.
 19|12|L|Small facts|Chris thinks bigger|It is Chris who decides that fake sports souvenirs are not enough, which is how a phony pilot's cap gets onto their table.
 19|12|L|Small facts|Peter offers to run the errand|Desperate to keep the fake cap away from its supposed owner, Peter volunteers to get it signed himself. Quagmire insists on going.
@@ -557,6 +558,7 @@
 19|18|L|Behind the scenes|A rock singer in class|Patrick Stump, the lead singer of Fall Out Boy, voices a student.
 19|18|L|Small facts|Peter tries every kind of student|Living on campus, Peter works his way through one college stereotype after another, until Meg calls him a fraud.
 19|18|L|Behind the scenes|Two more names in the cast|Megan Hilty is credited as Grace, and Stephanie Beatriz is credited as Lola.
+19|18|L|Behind the scenes|Script notes from doctors|Seth MacFarlane pushed for the vaccine message that followed this episode. Richard Appel said it was the first time he and Alec Sulkin had taken notes from immunologists at Massachusetts General Hospital.
 19|2|L|Small facts|Chris is good to the bear|The camera inside Rupert first shows Stewie that the bear is getting along fine with Chris, which only makes him feel worse.
 19|2|L|Small facts|A good day starts it all|Stewie comes home from daycare in such high spirits that he decides to make Rupert a collage. That is how he learns about the bear's past.
 19|2|R|Books & stage|Becoming|Stewie tries to read this Michelle Obama memoir in bed, but he cannot stop thinking about Rupert and Chris.
@@ -605,6 +607,8 @@
 19|1|L|Small facts|Nobody begs Lois to stay|When Lois suggests going away to a resort, the family is quick to support her. They have realized that they will get the house to themselves.
 19|1|L|Small facts|Lois stands by her word|Lois's classmates at the resort are horrified by the curse she picks to center herself. Rather than choose another, she defends it and leaves.
 19|1|L|Small facts|Quagmire calls dibs on legs|The guys find a pair of working legs, and Quagmire claims them on the spot. Joe protests, then has to admit that Quagmire did say "dibs."
+19|1|L|Behind the scenes|Parents got even with Caillou|Showrunners Richard Appel and Alec Sulkin gave writer Patrick Meighan the credit for the Caillou jokes. They said you can always tell which writers have kids who make them sit through trying cartoons.
+19|1|L|Behind the scenes|Stewie's 1,345,693rd word|Richard Appel and Alec Sulkin explained that this is only the first word Lois and the others understand. By their joking count, Stewie had already said more than 1.3 million.
 19|20|R|Sports|1984 Olympics|Jerome says that he took home a track and field bronze from these games, but he owns only half of the medal.
 19|20|R|Sports|Crystal Light National Aerobics Championship|Joe does not believe his friends' tall tales, but he casually mentions competing in this event in 1988.
 19|20|R|Sports|Wimbledon|Quagmire's life story as a tennis prodigy includes winning this famous English tournament.
@@ -612,6 +616,7 @@
 19|20|R|Places|Barbados|Cleveland and several others slip away during a baseball game on this island, build a raft, and spend a week at sea before reaching Miami.
 19|20|L|Small facts|The half medal goes unexplained|Jerome is about to say why he has only half of his bronze medal. Peter is so eager to tell his boxing story that he cuts him off, and we never find out.
 19|20|L|Hidden details|Joe knows his Gilmore Girls|The onion-in-a-drink scene that Joe describes is a real one. Emily really does hand Lorelai that drink in an episode of the series with "Kropogs" in its title.
+19|20|L|Behind the scenes|The music never gets the joke|Composer Walter Murphy and Seth MacFarlane decided early that the score for these sports tales would take everything seriously, however silly the action became.
 19|11|L|Hidden details|What the artists got right|Joe's car has plenty of drawing errors, but the lever on the dash is accurate. Chrysler's PowerFlite automatic really was operated from there.
 19|11|L|Hidden details|Meg signs off for Disney|The German scene ends with Meg bidding the audience good night on behalf of the Disney Corporation.
 19|11|L|Small facts|Bullies break the ice|Kyle wants nothing to do with Brian, even with help on his derby car. That changes when Brian steps in against some bullies.
@@ -642,6 +647,7 @@
 19|15|L|Small facts|Suspicious roommates|Lois does not set out to take three hostages. She ties up the second and third only after they begin to suspect her.
 19|15|L|Hidden details|Giving Seth's voices a rest|Meg wonders whether the episode is resting Seth MacFarlane's voices. All of the characters he plays show up and nod at her.
 19|15|L|Callbacks across seasons|Stewie shoots down Lois's list|Lois lists reasons that she ought to do better, and Stewie answers each one with a reason not to. He did the same thing to Brian's run for mayor in "Adam West High."
+19|15|L|Behind the scenes|It began with a real coffee shop|Someone close to Richard Appel kept trying to be named customer of the week at a Peet's Coffee, with bigger tips and praise for a barista's art. Appel walked in and won it within a day.
 19|15|R|Brands & games|Amazon Alexa|Lois starts her day with news and celebrity birthdays from this voice assistant.
 19|8|R|People|Lou Diamond Phillips|The actor voices the Narragansett leader who points out that nobody asked his people about the statue.
 19|9|R|Music|The First Noel|The title respells this carol to say that Christmas has "No L." The missing L is Lois.

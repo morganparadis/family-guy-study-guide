@@ -502,6 +502,7 @@
 24|2|L|Small facts|Lois leaves a footprint|A footprint at the break-in is the clue that sinks Lois. Joe matches it to her with some expert help from Quagmire.
 24|2|L|Small facts|They forgot about peppermint mocha|Meg and Lois feel sorry for their crime spree once they remember that another seasonal drink, the peppermint mocha, comes next.
 24|2|L|Hidden details|Twelve years without pumpkin|Lois and Meg would have needed no pumpkins to copy the early recipe. Starbucks started selling its pumpkin spice latte in 2003 and did not put any real pumpkin in it until 2015.
+24|2|L|Behind the scenes|The joke she had not heard about|Alexandra Breckenridge did background voices in more than 60 episodes before Virgin River. She learned that the show had finally drawn her as herself when TVLine asked about it. A friend who produces the show had seen her weeks earlier and said nothing.
 24|9|L|Small facts|Love at a rally|Brian meets Carmen at a rally for migrants who were bused to Quahog. She is there selling food.
 24|9|L|Small facts|The neighbors know the signs|Peter does not work out what Crystal and Clay are by himself. Quagmire, Joe, and Cleveland have to warn him.
 24|12|L|Small facts|Cleveland looks it up|Peter has no idea what his old toy is worth. Cleveland does the research and comes up with $100,000.
@@ -593,6 +594,8 @@
 24|1|L|Behind the scenes|Borstein needed this one|Alex Borstein said that the episode felt like therapy, both for Lois and for herself as a mother. She hopes that it leads to more stories about Lois and Stewie.
 24|1|L|Behind the scenes|The 450th, or maybe the 447th|Fox promoted this as episode 450. Count the episodes in the order that they came out, with the Hulu specials included, and it is number 447. The same thing happened with "Get Stewie" and number 400.
 24|1|L|Hidden details|Lois is guarding the copycat|The cookies Stewie never gets were not the original. Oreo was launched in 1912 as an imitation of Hydrox, a sandwich cookie that came out four years earlier.
+24|1|L|Behind the scenes|Streaming keeps Lois in the dark|Alec Sulkin gave a practical reason why Lois will not go on understanding Stewie. Many fans stream the show out of order, and a few dozen episodes where the two can talk would make no sense mixed in with the rest.
+24|1|L|Behind the scenes|See you at episode 500|Peter was dropped from this story in favor of Lois, but Alec Sulkin joked that the version where Stewie gets high with Peter is being saved for episode 500.
 24|4|R|Sports|Super Bowl|Meg picks the biggest game of the year as the place to trick Tom Brady into proposing.
 24|5|R|People|Alfred Molina|He voices Dr. Snelling, the therapist who tells Peter to write to his dead father.
 24|6|R|People|Chris Diamantopoulos|The voice of Sauron in the fantasy segment is this actor, who has also been a voice of Mickey Mouse.
@@ -634,6 +637,7 @@
 24|0b|L|Small facts|The town mechanic also bakes|Peter fixes cars and owns Aunt Maude's Pies, so the man repairing Lois's car is also the man she came to rob.
 24|0b|L|Small facts|Lois gets the job and gives it up|Carter is fired, and Lois finally becomes the head of Big Pie. She misses Peter so much that she soon quits.
 24|0b|L|Behind the scenes|Who made the holiday movie spoof|Mark Hentemann wrote the special, and Steve Robertson directed it. The production code is PACX20.
+24|0b|L|Behind the scenes|Why Stewie gets to be the kid|Meg and Chris are mostly missing because there was not enough room for everyone. Alec Sulkin compared it to the Star Wars episodes, where Meg only played creatures with no lines.
 24|11|L|Small facts|A profile with no face|Peter wonders why nobody likes his dating profile. He did not put a picture of himself on it.
 24|11|L|Hidden details|Stewie's costume was once a villain|Woody was not always a friendly cowboy. In an early draft of "Toy Story," he was a mean ventriloquist's dummy who pushed the other toys around.
 24|11|L|Hidden details|Slender Man came from a contest|The figure Chris mistakes for Stewie has a known birthday. An internet user made him up in June 2009 for a Photoshop contest that asked for spooky fake photos.

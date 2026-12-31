@@ -404,6 +404,9 @@
 9|4|L|Behind the scenes|Patrick Stewart as Dick Pump|Patrick Stewart's part in this one is a character called Dick Pump. Nana Visitor plays Justin's mother.
 9|7|L|Behind the scenes|A Grammy nomination for Christmas|"Christmastime Is Killing Us" was nominated for a Grammy as the best song written for visual media. MacFarlane, Ron Jones, and Danny Smith shared the credit.
 9|7|L|Behind the scenes|Four award nominations in all|Three Emmy nominations and one Grammy nomination came out of this special. The sound mixing Emmy was the one it won.
+9|7|L|Behind the scenes|A choir of thirty|The big numbers here used a 30-piece choir, which the show almost never does. Sound mixer Jim Fitzpatrick called the job an extravaganza.
+9|7|L|Behind the scenes|How to sound like the northern lights|To make David Boreanaz's voice float in the sky, sound mixer Jim Fitzpatrick added a touch of echo and let it drift through the rear speakers. The effect was meant to be too faint to notice.
+9|7|L|Behind the scenes|The mixer watches it cold|Jim Fitzpatrick prefers not to see an episode before sitting down to mix its sound, because surprise leads to new ideas. He says two things always please awards voters: a big musical number and a chicken fight.
 9|8|L|Behind the scenes|The biggest audience of season 9|About 9.3 million people watched on January 9, 2011. That topped even the season's hour-long premiere.
 9|15|L|Behind the scenes|Another recast for Carol|Carol Kane first played Lois's sister Carol. Julie Hagerty took over the part with this episode.
 9|17|L|Behind the scenes|First script for a new team|Anthony Blasucci and Mike Desilets earned their first Family Guy writing credit here, with Pete Michels directing. They later wrote "Finders Keepers."

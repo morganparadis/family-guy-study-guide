@@ -1045,6 +1045,8 @@
 4|2|L|Behind the scenes|Ken Goin on his own|Ken Goin had shared credit with Dave Collard on "Emission Impossible" and "Screwed the Pooch." He is the only writer named on this one, and Pete Michels directed.
 4|3|L|Behind the scenes|A Golden Reel for the sound|The sound editors of this episode won a Golden Reel Award for television animation.
 4|3|L|Behind the scenes|Fourth made, third shown|The code 4ACX04 comes after the one for "Don't Make Me Over," but Fox aired this one first.
+4|3|L|Behind the scenes|The silence that was taken out|Zac Moncrief's rough version of the chicken fight went almost silent as Peter and Ernie fell toward the cruise ship, then roared back to full volume in the dining room. Moncrief said it got big laughs at a screening, but the final sound mix changed it.
+4|3|L|Behind the scenes|A first day at the chicken fight|Steve Fonti's very first storyboard job on the show was this fight. Fonti was hired as a freelancer to draw one rough pass, and it led to a full-time job.
 4|4|L|Behind the scenes|Music people as themselves|Record producer Jimmy Iovine and Gene Simmons of KISS both voice themselves. Simmons also plays a prisoner.
 4|4|L|Behind the scenes|Made third, shown fourth|The production codes put this one before "Blind Ambition," but Fox held it until June 5, 2005. Gene Laufenberg wrote it and Sarah Frost directed.
 4|4|L|Hidden details|There is no South Detroit|The guys sing about a boy from a place that does not exist. Steve Perry of Journey tried the other compass points, but "south Detroit" was the one that sounded right.
@@ -1081,6 +1083,7 @@
 4|13|L|Behind the scenes|Jay Mohr as Joe Pesci|Comedian Jay Mohr has a guest role as actor Joe Pesci.
 4|13|L|Behind the scenes|Nicole Sullivan as Sandy Duncan|Nicole Sullivan voices Sandy Duncan in the cutaway about the actress's eye.
 4|13|L|Hidden details|That trivia question once cost a man James Bond|Chris is quizzed about "Remington Steele," the show that kept its star from a bigger part for years. Pierce Brosnan was offered James Bond, but NBC revived the series, and Timothy Dalton got "The Living Daylights" instead.
+4|13|L|Behind the scenes|Angela was not written for Carrie Fisher|The writers made up Peter's boss with no actor in mind. Producer Steve Callaghan said that Seth MacFarlane suggested Carrie Fisher, and that some of the team doubted she would say yes.
 4|14|L|Behind the scenes|An Emmy nomination in 2006|The episode was up for the Emmy for best animated program under an hour, a year after "North by North Quahog" was nominated for the same prize.
 4|14|L|Behind the scenes|The FCC wrote a letter|Seth MacFarlane said the agency did send the show a letter of inquiry, but that people there found the episode funny.
 4|14|L|Behind the scenes|The song opened the Emmys|A rewritten version of the FCC song kicked off the 2007 Primetime Emmy Awards.
@@ -1125,7 +1128,9 @@
 4|20|R|People|Carol Channing|The Broadway star gets up after every punch until Mike Tyson is too tired to go on, and Brian loses his bet.
 4|20|R|People|Bob Costas|The sportscaster plays himself and interviews Peter and Tom Brady.
 4|1|L|Behind the scenes|An album arrived first|"Family Guy: Live in Vegas" went on sale on April 26, 2005, five days before this comeback. Walter Murphy and his orchestra played on it, and it was nominated for a Grammy for comedy.
+4|1|L|Behind the scenes|Back on the Fox stage|The orchestra gathered for the show's return on Monday, March 14, 2005, more than three years after its last session. Ron Jones was there the same day to record music for an American Dad! teaser made for movie theaters.
 4|2|L|Behind the scenes|Hugh Laurie drops in again|Hugh Laurie is heard here as a TV presenter. He had already played a pub customer in "One If by Clam, Two If by Sea."
+4|2|L|Behind the scenes|A computer stopped the orchestra|A faulty computer knocked out the recording system while the music for this episode was being taped. Steve Hallmark had it running again before long.
 4|23|L|Behind the scenes|Kermit has Fred's voice|Frank Welker plays the frog that Brian meets as his secret source. Welker is also the longtime voice of Fred on "Scooby-Doo."
 4|23|L|Hidden details|Peter's fry song began in Ukraine|"Ding! Fries Are Done" uses the tune of "Carol of the Bells." That melody comes from a Ukrainian New Year's song that has nothing to do with Christmas, bells, or fries.
 4|28|L|Behind the scenes|Elmer Fudd runs in the family|Noel Blanc plays Elmer Fudd here. His father, Mel Blanc, was the original voice of Bugs Bunny.

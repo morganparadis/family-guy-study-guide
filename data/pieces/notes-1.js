@@ -229,6 +229,9 @@
 1|1|L|Behind the scenes|Meg had another voice first|Seth MacFarlane's sister, Rachael, spoke for Meg in the short pilot film that sold the show. Lacey Chabert had the part by the time the series reached TV.
 1|1|L|Behind the scenes|Another actor tried out for Brian|William H. Macy was considered for the voice of Brian. Seth MacFarlane ended up keeping the job for himself.
 1|1|L|Behind the scenes|The biggest audience of all|About 22 million people in the United States saw the first broadcast. No other episode in the first six seasons came close.
+1|1|L|Behind the scenes|The theme had to learn to swing|Walter Murphy first set Seth MacFarlane's theme lyrics to a straight Broadway tune. MacFarlane liked it but asked for swing, so Murphy took it home and arranged it again.
+1|1|L|Behind the scenes|One trumpet player, many trumpets|Fox had no music budget yet when the theme was recorded. Walter Murphy said that one trumpet, one trombone, and one sax player did the brass and reeds, with the trumpeter recording several parts. Murphy played everything else.
+1|1|L|Behind the scenes|The orchestra never got its turn|Walter Murphy wanted to record the theme again for season 2, once the show had a full orchestra. Seth MacFarlane refused because he thought the cheap version was already perfect.
 1|2|L|Behind the scenes|Fox called this one the premiere|Fox's ads for April 1999 billed this as the official start of the series, even though "Death Has a Shadow" had already run after the Super Bowl.
 1|2|L|Behind the scenes|A top score from IGN|IGN's Ahsan Haque gave this episode a perfect 10 when he looked back at it in 2008. He also put the broccoli plot at the top of his list of Stewie's evil plans.
 1|2|L|Hidden details|Sinatra named Scooby-Doo|The cartoon dog in Peter's murder spoof was nearly called Too Much. A CBS executive changed the name on a red-eye flight, after hearing Frank Sinatra scat at the end of "Strangers in the Night."

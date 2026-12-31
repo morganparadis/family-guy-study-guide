@@ -751,6 +751,7 @@
 21|17|L|Small facts|Yogurt in the wedding dress|Lois confesses that she put on Dottie's wedding dress during the rental and ate yogurt in it.
 21|17|L|Small facts|James Taylor ignores Lois|Lois tries chatting with James Taylor on the ferry home, but he is not interested after the way she shouted at him.
 21|17|L|Behind the scenes|Written by Artie Johann|The script is by Artie Johann, with Mike Kim directing. It carries production code MACX14.
+21|17|L|Behind the scenes|The great shampoo heist|Alec Sulkin said the story came from someone close to Richard Appel who left an Airbnb with a tiny bottle of shampoo. The reaction was so big that you would think jewels were missing.
 21|18|R|Brands & games|Venmo|Preston makes everyone send James four dollars on Venmo to cover the snacks at the retirement party.
 21|18|R|Brands & games|AT&T|Stewie makes a bathroom pun on the phone company's name when Brian uses a pole, then saves it as a possible tweet.
 21|18|R|Sports|Oakland Athletics|Moses's portable TV always shows poorly attended Oakland A's games in the dead of night, which he says is true for every watchman.

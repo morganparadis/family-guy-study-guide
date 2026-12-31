@@ -576,6 +576,7 @@
 23|1|L|Small facts|Shot down and reconciled|Rooster is not really ready to be a pilot. He and Maverick settle their differences only after both of them lose their jets over enemy land.
 23|1|L|Small facts|Charlie has company|Charlie does not capture the pilots alone. Another woman who was dropped from the sequel helps her.
 23|1|L|Small facts|Escape in a stolen jet|Maverick and Rooster get away in a plane that is not theirs. Iceman, whom everyone took for dead, stops the women who are chasing them.
+23|1|L|Behind the scenes|Tom Cruise said no the first time|The producers once asked Tom Cruise to voice the tiny Tom Cruise, and he passed. Richard Appel said they did not bother asking again for the Top Gun spoof.
 23|13|L|Hidden details|The story rewinds a week|After the casket goes onto the plane, the episode jumps back seven days, and viewers spend the trip guessing who is inside.
 23|13|L|Small facts|One bite of guilt|Peter thinks he is about to expose an affair. What Lois and Quagmire are really hiding is that each had a single taste of his cheesecake and then got rid of it.
 23|13|L|Small facts|Stewie's new vacation friends|Stewie spends the trip with Bruce, Jeffrey, and Dennis. They like him so much that they bring him along on their volcano hike.

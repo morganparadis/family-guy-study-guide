@@ -708,6 +708,7 @@
 3|1|L|Behind the scenes|Almost a year between seasons|Season 2 ended on August 1, 2000. Fox had canceled the show and then changed its mind, so this premiere did not arrive until July 11, 2001.
 3|1|L|Hidden details|Peter's gum was cooked up in a kitchen|The gum Peter misses was created by Portland Mavericks pitching coach Rob Nelson and the baseball team's bat boy, Todd Field, who made the first batch in the Field family's kitchen. The bat boy grew up to be a film director.
 3|1|L|Hidden details|Jasper's song haunts its singer|The party hit that Brian's cousin performs was a lasting headache for the man who made it famous. David Johansen, who sang it as Buster Poindexter, called it the bane of his life.
+3|1|L|Behind the scenes|A gag to fill a picnic|The writers needed a funny game for a picnic scene. Mike Henry said that the Greased-up Deaf Guy came out of that small assignment.
 3|2|L|Behind the scenes|Ray Liotta is Zack|Ray Liotta is in the guest cast as Zack. Joan and Melissa Rivers are only imitated, by Louise DuArt and Olivia Hack.
 3|3|L|Behind the scenes|The real voice of a singing bill|Jack Sheldon sang "I'm Just a Bill" on "Schoolhouse Rock!," and the show hired him to play the Bill here.
 3|3|L|Behind the scenes|A long wait on the shelf|The code 2ACX11 comes right before the one for "Road to Rhode Island," which aired in May 2000. This episode was held until July 2001.

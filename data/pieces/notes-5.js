@@ -308,6 +308,7 @@
 5|8|L|Hidden details|Police Academy music and logo|Both the academy's emblem and the music that plays as Peter, Quagmire, and Cleveland arrive for training imitate the "Police Academy" films.
 5|8|L|Hidden details|One man invented Cool Whip and Pop Rocks|The dessert topping that Stewie cannot say was the work of food chemist William A. Mitchell. He is also the inventor behind Pop Rocks and Tang.
 5|8|L|Hidden details|Mayor West sent the police to the wrong country|Mayor West sends his officers to Cartagena, Colombia, to look for a character from "Romancing the Stone." The filmmakers were not there either. They shot the jungle adventure mostly in Mexico.
+5|8|L|Behind the scenes|Brian gets to be a dog|Zac Moncrief liked to sneak real dog behavior into Brian's scenes. The storyboards for this episode, drawn with pencil on paper, include a little wag of Brian's tail that Moncrief was proud of.
 5|8|R|People|Garrett Morris|He shouts Brian's breakup speech at Meg, just as he used to shout the news on Saturday Night Live.
 5|8|R|Places|Cartagena|Mayor West sends the police force to this Colombian city to look for a character from a movie.
 5|8|R|People|Isaac Newton|Peter calls Lois by the scientist's name when she fails to recognize that he is riding a giraffe.
@@ -718,6 +719,8 @@
 5|13|L|Hidden details|Conway Twitty got his name from a map|The singer who takes over this episode was born Harold Jenkins. One account says that he picked his stage name from two towns, Conway in Arkansas and Twitty in Texas.
 5|14|L|Behind the scenes|Ben Stiller's secret part|Ben Stiller voices himself here, but the credits do not mention him.
 5|16|L|Behind the scenes|The storyboards also won an Emmy|Steve Fonti's boards for this episode earned a Primetime Emmy for individual achievement in animation as well as an Annie.
+5|16|L|Behind the scenes|An Emmy winner drawn on sticky notes|Steve Fonti drew the award-winning chicken fight with black gel pens on yellow Post-it Notes. The fight was so long that speed and energy mattered more than neat drawings.
+5|16|L|Behind the scenes|Dinner was Alec Sulkin's idea|Producer David A. Goodman credited Alec Sulkin with sending Peter and the chicken out to dinner in the middle of their fight. In 2009, Goodman said the next fight would need an idea good enough to top that one.
 5|17|L|Behind the scenes|Lowest of the season|About 7.22 million people watched this Mother's Day broadcast, fewer than for any other season 5 episode.
 5|18|L|Behind the scenes|It started with Cleveland|The first idea was about newly single Cleveland and a jealous Peter.
 5|18|L|Hidden details|Earth Angel was a garage demo|The song playing at the dance as Peter kisses Lois was never properly finished. The Penguins cut it as a demo in a Los Angeles garage, and the rough version became the hit.

@@ -681,6 +681,9 @@
 8|1|L|Behind the scenes|An Emmy for the storyboards|Director Greg Colton won a 2010 Primetime Emmy for individual achievement in animation, for storyboarding this episode.
 8|1|L|Behind the scenes|The only audience above 10 million|About 10.1 million people watched the season 8 premiere, more than for The Simpsons that night. No later episode that season reached 10 million.
 8|1|L|Behind the scenes|Rated the best of them all|Tom Eames of Digital Spy put this first on a list of the best Family Guy episodes.
+8|1|L|Behind the scenes|Meg moves like Ursula|Peter's Disney design took cues from Maurice, Belle's father in "Beauty and the Beast." Meg's look and sweeping movements came from Ursula in "The Little Mermaid."
+8|1|L|Behind the scenes|TV and movie artists spoke different languages|Producer Shannon Smith said the Disney sequence hit trouble because film animators and TV animators do not mean the same thing by words like "timing." One stretch of music came up short on drawings, and the team had to scramble to add more.
+8|1|L|Behind the scenes|Looser drawings for the Disney world|The show's storyboards normally lock down every pose. For the Disney scenes, director Greg Colton used rougher boards like those for a feature film, so the animators could act.
 8|2|L|Behind the scenes|First in its batch|The production code, 7ACX01, marks this as the first episode of its production run, although "Road to the Multiverse" was shown a week earlier.
 8|3|L|Behind the scenes|Two old sitcom faces|Gary Cole plays Mike Brady and Henriette Mantel plays Alice, the parts they had in the 1990s Brady Bunch movies.
 8|3|L|Small facts|Putin's cutaway copies a masterpiece|The Russian cartoon behind Putin's cutaway is no obscure pick. When a Japanese festival asked 140 animation experts to name the best animated films ever made, Hedgehog in the Fog came in first.
@@ -697,6 +700,7 @@
 8|12|L|Behind the scenes|An Emmy nomination for Chris's song|Chris's musical number was up for the 2010 Emmy for original music and lyrics. It lost to a song from the detective series Monk.
 8|12|L|Behind the scenes|Shown on Valentine's Day|Chris's date story had a fitting air date, February 14, 2010.
 8|12|L|Behind the scenes|MacFarlane sang it live|Seth MacFarlane performed the episode's Emmy-nominated song for fans at San Diego Comic-Con in 2010.
+8|12|L|Behind the scenes|Faster and faster in one take|Chris's song for Ellen keeps speeding up as it goes. Composer Walter Murphy said that Seth MacFarlane sang it in a single take.
 8|13|L|Behind the scenes|Lockerbie families objected|Relatives of people who died in the 1988 bombing over Scotland criticized the Jolly Farm rhyme about it.
 8|15|L|Behind the scenes|A nomination for model work|Four artists were nominated at the Visual Effects Society Awards for the models in this episode's space battle.
 8|16|L|Behind the scenes|Francine Smith slips in|Wendy Schaal has an uncredited part as Francine from American Dad!, her regular role on that show.
@@ -704,11 +708,13 @@
 8|17|L|Behind the scenes|Two names on the complaint list|The Parents Television Council named the vault episode the worst show of its week and asked the FCC to look into it.
 8|17|L|Behind the scenes|Critics could not agree on the vault|Ken Tucker of Entertainment Weekly found the episode tedious. MTV's Adam Rosenberg and IGN's Ramsey Isler admired its serious side.
 8|17|L|Behind the scenes|Made after two later episodes|The production code, 7ACX20, comes after those of "Quagmire's Dad" and "The Splendid Source," although both were shown later.
+8|17|L|Behind the scenes|MacFarlane talked to himself for half an hour|Writer Jaydi Samuels remembered the first reading of this script as Seth MacFarlane having a conversation with himself for the entire half hour. It remained her favorite episode even after she wrote the 250th.
 8|18|L|Behind the scenes|GLAAD raised concerns|The LGBTQ media group GLAAD objected to parts of the episode, and Brent Hartinger of AfterElton called it insensitive.
 8|19|L|Behind the scenes|The story first ran in a magazine|Richard Matheson's tale about the hidden source of dirty jokes was published in Playboy in May 1956, more than 50 years before this version.
 8|20|L|Behind the scenes|A win for the sound editors|Bob Newlan and the sound team won a Golden Reel Award for this Star Wars parody, in the category for work released straight to video.
 8|20|L|Behind the scenes|A code from two seasons back|Its production codes, 6ACX21 and 6ACX22, belong to the run that supplied season 7. Fox did not show it until the end of season 8.
 8|20|L|Behind the scenes|6.3 million had waited|The parody had been on DVD for five months, yet about 6.3 million people tuned in when Fox showed it on May 23, 2010.
+8|20|L|Behind the scenes|Fox let the insult through|The opening mocks Fox for giving George Lucas the Star Wars merchandise money. Seth MacFarlane said the studio did not send a single note asking to change it.
 8|0|L|Behind the scenes|Kinder reviews than expected|The Associated Press reviewer laughed in spite of the subject, and a critic at Salon praised the show for taking it on.
 8|0|L|Places and things|Mr. Cow's name on the theater|The live reading of this script for Emmy voters was held at the Ricardo Montalban Theatre, named for the actor who had voiced Mr. Cow in "McStroke" the year before.
 8|14|R|Movies|Close Encounters of the Third Kind|When Richard Dreyfuss walks into the bathroom, Peter turns the title of the actor's alien film into a toilet joke.

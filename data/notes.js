@@ -2281,6 +2281,7 @@ const NOTES_RAW = String.raw`
 5|8|L|Hidden details|Police Academy music and logo|Both the academy's emblem and the music that plays as Peter, Quagmire, and Cleveland arrive for training imitate the "Police Academy" films.
 5|8|L|Hidden details|One man invented Cool Whip and Pop Rocks|The dessert topping that Stewie cannot say was the work of food chemist William A. Mitchell. He is also the inventor behind Pop Rocks and Tang.
 5|8|L|Hidden details|Mayor West sent the police to the wrong country|Mayor West sends his officers to Cartagena, Colombia, to look for a character from "Romancing the Stone." The filmmakers were not there either. They shot the jungle adventure mostly in Mexico.
+5|8|L|Behind the scenes|Brian gets to be a dog|Zac Moncrief liked to sneak real dog behavior into Brian's scenes. The storyboards for this episode, drawn with pencil on paper, include a little wag of Brian's tail that Moncrief was proud of.
 5|8|R|People|Garrett Morris|He shouts Brian's breakup speech at Meg, just as he used to shout the news on Saturday Night Live.
 5|8|R|Places|Cartagena|Mayor West sends the police force to this Colombian city to look for a character from a movie.
 5|8|R|People|Isaac Newton|Peter calls Lois by the scientist's name when she fails to recognize that he is riding a giraffe.
@@ -5433,6 +5434,9 @@ const NOTES_RAW = String.raw`
 8|1|L|Behind the scenes|An Emmy for the storyboards|Director Greg Colton won a 2010 Primetime Emmy for individual achievement in animation, for storyboarding this episode.
 8|1|L|Behind the scenes|The only audience above 10 million|About 10.1 million people watched the season 8 premiere, more than for The Simpsons that night. No later episode that season reached 10 million.
 8|1|L|Behind the scenes|Rated the best of them all|Tom Eames of Digital Spy put this first on a list of the best Family Guy episodes.
+8|1|L|Behind the scenes|Meg moves like Ursula|Peter's Disney design took cues from Maurice, Belle's father in "Beauty and the Beast." Meg's look and sweeping movements came from Ursula in "The Little Mermaid."
+8|1|L|Behind the scenes|TV and movie artists spoke different languages|Producer Shannon Smith said the Disney sequence hit trouble because film animators and TV animators do not mean the same thing by words like "timing." One stretch of music came up short on drawings, and the team had to scramble to add more.
+8|1|L|Behind the scenes|Looser drawings for the Disney world|The show's storyboards normally lock down every pose. For the Disney scenes, director Greg Colton used rougher boards like those for a feature film, so the animators could act.
 8|2|L|Behind the scenes|First in its batch|The production code, 7ACX01, marks this as the first episode of its production run, although "Road to the Multiverse" was shown a week earlier.
 8|3|L|Behind the scenes|Two old sitcom faces|Gary Cole plays Mike Brady and Henriette Mantel plays Alice, the parts they had in the 1990s Brady Bunch movies.
 8|3|L|Small facts|Putin's cutaway copies a masterpiece|The Russian cartoon behind Putin's cutaway is no obscure pick. When a Japanese festival asked 140 animation experts to name the best animated films ever made, Hedgehog in the Fog came in first.
@@ -5449,6 +5453,7 @@ const NOTES_RAW = String.raw`
 8|12|L|Behind the scenes|An Emmy nomination for Chris's song|Chris's musical number was up for the 2010 Emmy for original music and lyrics. It lost to a song from the detective series Monk.
 8|12|L|Behind the scenes|Shown on Valentine's Day|Chris's date story had a fitting air date, February 14, 2010.
 8|12|L|Behind the scenes|MacFarlane sang it live|Seth MacFarlane performed the episode's Emmy-nominated song for fans at San Diego Comic-Con in 2010.
+8|12|L|Behind the scenes|Faster and faster in one take|Chris's song for Ellen keeps speeding up as it goes. Composer Walter Murphy said that Seth MacFarlane sang it in a single take.
 8|13|L|Behind the scenes|Lockerbie families objected|Relatives of people who died in the 1988 bombing over Scotland criticized the Jolly Farm rhyme about it.
 8|15|L|Behind the scenes|A nomination for model work|Four artists were nominated at the Visual Effects Society Awards for the models in this episode's space battle.
 8|16|L|Behind the scenes|Francine Smith slips in|Wendy Schaal has an uncredited part as Francine from American Dad!, her regular role on that show.
@@ -5456,11 +5461,13 @@ const NOTES_RAW = String.raw`
 8|17|L|Behind the scenes|Two names on the complaint list|The Parents Television Council named the vault episode the worst show of its week and asked the FCC to look into it.
 8|17|L|Behind the scenes|Critics could not agree on the vault|Ken Tucker of Entertainment Weekly found the episode tedious. MTV's Adam Rosenberg and IGN's Ramsey Isler admired its serious side.
 8|17|L|Behind the scenes|Made after two later episodes|The production code, 7ACX20, comes after those of "Quagmire's Dad" and "The Splendid Source," although both were shown later.
+8|17|L|Behind the scenes|MacFarlane talked to himself for half an hour|Writer Jaydi Samuels remembered the first reading of this script as Seth MacFarlane having a conversation with himself for the entire half hour. It remained her favorite episode even after she wrote the 250th.
 8|18|L|Behind the scenes|GLAAD raised concerns|The LGBTQ media group GLAAD objected to parts of the episode, and Brent Hartinger of AfterElton called it insensitive.
 8|19|L|Behind the scenes|The story first ran in a magazine|Richard Matheson's tale about the hidden source of dirty jokes was published in Playboy in May 1956, more than 50 years before this version.
 8|20|L|Behind the scenes|A win for the sound editors|Bob Newlan and the sound team won a Golden Reel Award for this Star Wars parody, in the category for work released straight to video.
 8|20|L|Behind the scenes|A code from two seasons back|Its production codes, 6ACX21 and 6ACX22, belong to the run that supplied season 7. Fox did not show it until the end of season 8.
 8|20|L|Behind the scenes|6.3 million had waited|The parody had been on DVD for five months, yet about 6.3 million people tuned in when Fox showed it on May 23, 2010.
+8|20|L|Behind the scenes|Fox let the insult through|The opening mocks Fox for giving George Lucas the Star Wars merchandise money. Seth MacFarlane said the studio did not send a single note asking to change it.
 8|0|L|Behind the scenes|Kinder reviews than expected|The Associated Press reviewer laughed in spite of the subject, and a critic at Salon praised the show for taking it on.
 8|0|L|Places and things|Mr. Cow's name on the theater|The live reading of this script for Emmy voters was held at the Ricardo Montalban Theatre, named for the actor who had voiced Mr. Cow in "McStroke" the year before.
 9|1|L|Behind the scenes|An Emmy nomination for the score|Walter Murphy's music for the murder mystery was nominated for a 2011 Primetime Emmy for dramatic scoring.
@@ -5478,6 +5485,9 @@ const NOTES_RAW = String.raw`
 9|4|L|Behind the scenes|Patrick Stewart as Dick Pump|Patrick Stewart's part in this one is a character called Dick Pump. Nana Visitor plays Justin's mother.
 9|7|L|Behind the scenes|A Grammy nomination for Christmas|"Christmastime Is Killing Us" was nominated for a Grammy as the best song written for visual media. MacFarlane, Ron Jones, and Danny Smith shared the credit.
 9|7|L|Behind the scenes|Four award nominations in all|Three Emmy nominations and one Grammy nomination came out of this special. The sound mixing Emmy was the one it won.
+9|7|L|Behind the scenes|A choir of thirty|The big numbers here used a 30-piece choir, which the show almost never does. Sound mixer Jim Fitzpatrick called the job an extravaganza.
+9|7|L|Behind the scenes|How to sound like the northern lights|To make David Boreanaz's voice float in the sky, sound mixer Jim Fitzpatrick added a touch of echo and let it drift through the rear speakers. The effect was meant to be too faint to notice.
+9|7|L|Behind the scenes|The mixer watches it cold|Jim Fitzpatrick prefers not to see an episode before sitting down to mix its sound, because surprise leads to new ideas. He says two things always please awards voters: a big musical number and a chicken fight.
 9|8|L|Behind the scenes|The biggest audience of season 9|About 9.3 million people watched on January 9, 2011. That topped even the season's hour-long premiere.
 9|15|L|Behind the scenes|Another recast for Carol|Carol Kane first played Lois's sister Carol. Julie Hagerty took over the part with this episode.
 9|17|L|Behind the scenes|First script for a new team|Anthony Blasucci and Mike Desilets earned their first Family Guy writing credit here, with Pete Michels directing. They later wrote "Finders Keepers."
@@ -5619,6 +5629,7 @@ const NOTES_RAW = String.raw`
 13|1|L|Behind the scenes|The making of the crossover|The season 13 DVD set has a short film about how this episode came together, called "On the Road to Springfield."
 13|1|L|Callbacks across seasons|Cleveland flies solo|Cleveland's crash in the Air Force cutaway plays out like his bathtub falls. It is also a joke about his own show being canceled.
 13|1|L|Callbacks across seasons|Homer takes Peter's line|During their big fight, Peter shouts Homer's "Woo-hoo!" Homer answers with a kick and Peter's own "Road House."
+13|1|L|Behind the scenes|The writer tried to get out of it|Patrick Meighan was so afraid of letting fans down that he tried to dodge writing the crossover. Meighan later called it an item off his bucket list.
 13|2|R|People|Gene Shalit|The film critic turns up in a gag alongside an invented wife named JoAnne.
 13|2|R|Music|Runnin' Down a Dream|The Tom Petty and the Heartbreakers song kicks in when Brian feels his first runner's high.
 13|2|R|Music|Sirius|The Alan Parsons Project instrumental scores the laser-show introduction of the children's book The Hopeful Squirrel 2.
@@ -9117,6 +9128,7 @@ const NOTES_RAW = String.raw`
 21|17|L|Small facts|Yogurt in the wedding dress|Lois confesses that she put on Dottie's wedding dress during the rental and ate yogurt in it.
 21|17|L|Small facts|James Taylor ignores Lois|Lois tries chatting with James Taylor on the ferry home, but he is not interested after the way she shouted at him.
 21|17|L|Behind the scenes|Written by Artie Johann|The script is by Artie Johann, with Mike Kim directing. It carries production code MACX14.
+21|17|L|Behind the scenes|The great shampoo heist|Alec Sulkin said the story came from someone close to Richard Appel who left an Airbnb with a tiny bottle of shampoo. The reaction was so big that you would think jewels were missing.
 21|18|R|Brands & games|Venmo|Preston makes everyone send James four dollars on Venmo to cover the snacks at the retirement party.
 21|18|R|Brands & games|AT&T|Stewie makes a bathroom pun on the phone company's name when Brian uses a pole, then saves it as a possible tweet.
 21|18|R|Sports|Oakland Athletics|Moses's portable TV always shows poorly attended Oakland A's games in the dead of night, which he says is true for every watchman.
@@ -11617,6 +11629,10 @@ const NOTES_RAW = String.raw`
 7|11|L|Small facts|A terrible day with idols|Stewie beams the cast to his room to ask questions, spends the day taking them around town, and sends them home declaring the show ruined for him.
 7|11|L|Hidden details|Dorn's burger once had George Costanza|The burger that Michael Dorn cannot stop asking for came in a two-sided foam box to keep its hot and cool parts separate. Jason Alexander sang and danced for it in a 1985 ad, years before "Seinfeld."
 7|11|L|Hidden details|Calvin was never for sale|Stewie sends Meg's photo to a boy who never had an official T-shirt or doll. Creator Bill Watterson fought his own syndicate to keep Calvin and Hobbes off merchandise, and in 1991 he won legal control.
+7|11|L|Behind the scenes|The producer plays the superfan|David A. Goodman, an executive producer and former Star Trek writer, voices a fan at the convention. The artists drew the character to look like Goodman.
+7|11|L|Behind the scenes|The fan argument is a real one|Fans really do debate why Scotty expects Captain Kirk in the Next Generation episode "Relics" when a later movie shows him present at Kirk's apparent death. David A. Goodman had his cartoon self offer an answer.
+7|11|L|Behind the scenes|The Star Trek plot was a rescue for Stewie|The writers began with Meg finding religion and bothering Brian about it. David A. Goodman said that story left Stewie with little to do, so they gave him a transporter and a kidnapped TV cast.
+7|11|L|Behind the scenes|Wil Wheaton did not want to leave|Wil Wheaton came in to record and stayed for hours to talk with the show's artists, according to David A. Goodman. Patrick Stewart was an ocean away and recorded from London.
 10|3|R|Movies|As Good as It Gets|One of Jeff's angry lines about not being finished drawing someone is a nod to this film.
 10|3|R|Movies|Grave of the Fireflies|Dr. Hartman's remark about everyone being lucky to be alive on a lovely day references this 1988 animated war film.
 10|3|R|TV|Late Show with David Letterman|Jeff beats Brenda for switching the channel to this talk show, the moment that convinces Joe to join the murder plot.
@@ -13589,6 +13605,7 @@ const NOTES_RAW = String.raw`
 19|5|L|Small facts|Dressed for the job|Peter's idea of a crime boss includes a white suit, a cat, and Italian greetings for everybody he meets.
 19|5|L|Small facts|A rabbi steps in|There is no priest available for Susie's christening, so a rabbi performs it.
 19|5|L|Small facts|Peter's cat is allowed in church|Lois tells Peter that he cannot bring a cat to church. Peter says that he can, because it is "cat-olic."
+19|5|L|Behind the scenes|Mob movies as homework|Director John Holmquist prepared for this by watching all of the Godfather movies again, along with "Goodfellas" and some of "The Sopranos." Holmquist's favorite parts were Brian's many mob-style deaths.
 19|12|L|Small facts|Junk with a story|Peter and Chris stock their first memorabilia show with a pile of secondhand sports gear.
 19|12|L|Small facts|Chris thinks bigger|It is Chris who decides that fake sports souvenirs are not enough, which is how a phony pilot's cap gets onto their table.
 19|12|L|Small facts|Peter offers to run the errand|Desperate to keep the fake cap away from its supposed owner, Peter volunteers to get it signed himself. Quagmire insists on going.
@@ -13807,6 +13824,7 @@ const NOTES_RAW = String.raw`
 19|18|L|Behind the scenes|A rock singer in class|Patrick Stump, the lead singer of Fall Out Boy, voices a student.
 19|18|L|Small facts|Peter tries every kind of student|Living on campus, Peter works his way through one college stereotype after another, until Meg calls him a fraud.
 19|18|L|Behind the scenes|Two more names in the cast|Megan Hilty is credited as Grace, and Stephanie Beatriz is credited as Lola.
+19|18|L|Behind the scenes|Script notes from doctors|Seth MacFarlane pushed for the vaccine message that followed this episode. Richard Appel said it was the first time he and Alec Sulkin had taken notes from immunologists at Massachusetts General Hospital.
 16|20|L|Small facts|Peter gripes about the wait|Peter grumbles that the elevator is taking forever. That complaint is what gets God to admit where they are and what is being decided.
 16|20|L|Hidden details|A knowing word for Stewie|Peter's farewell to Stewie hints that he has noticed more about his son than he usually lets on.
 16|20|L|Small facts|God waits until everyone is home|On the night his extra day runs out, Peter first gets the family safely back to the house. Only then does God come to join him.
@@ -14405,6 +14423,7 @@ const NOTES_RAW = String.raw`
 23|1|L|Small facts|Shot down and reconciled|Rooster is not really ready to be a pilot. He and Maverick settle their differences only after both of them lose their jets over enemy land.
 23|1|L|Small facts|Charlie has company|Charlie does not capture the pilots alone. Another woman who was dropped from the sequel helps her.
 23|1|L|Small facts|Escape in a stolen jet|Maverick and Rooster get away in a plane that is not theirs. Iceman, whom everyone took for dead, stops the women who are chasing them.
+23|1|L|Behind the scenes|Tom Cruise said no the first time|The producers once asked Tom Cruise to voice the tiny Tom Cruise, and he passed. Richard Appel said they did not bother asking again for the Top Gun spoof.
 23|13|L|Hidden details|The story rewinds a week|After the casket goes onto the plane, the episode jumps back seven days, and viewers spend the trip guessing who is inside.
 23|13|L|Small facts|One bite of guilt|Peter thinks he is about to expose an affair. What Lois and Quagmire are really hiding is that each had a single taste of his cheesecake and then got rid of it.
 23|13|L|Small facts|Stewie's new vacation friends|Stewie spends the trip with Bruce, Jeffrey, and Dennis. They like him so much that they bring him along on their volcano hike.
@@ -14490,6 +14509,7 @@ const NOTES_RAW = String.raw`
 24|2|L|Small facts|Lois leaves a footprint|A footprint at the break-in is the clue that sinks Lois. Joe matches it to her with some expert help from Quagmire.
 24|2|L|Small facts|They forgot about peppermint mocha|Meg and Lois feel sorry for their crime spree once they remember that another seasonal drink, the peppermint mocha, comes next.
 24|2|L|Hidden details|Twelve years without pumpkin|Lois and Meg would have needed no pumpkins to copy the early recipe. Starbucks started selling its pumpkin spice latte in 2003 and did not put any real pumpkin in it until 2015.
+24|2|L|Behind the scenes|The joke she had not heard about|Alexandra Breckenridge did background voices in more than 60 episodes before Virgin River. She learned that the show had finally drawn her as herself when TVLine asked about it. A friend who produces the show had seen her weeks earlier and said nothing.
 1|7|L|Small facts|The prize was for an air conditioner|Peter wants the dog show's 500 dollars for one reason. Quahog is sweltering, and the Griffins have no way to cool the house.
 1|7|L|Small facts|One biscuit too many|Brian goes along with the dog show until Peter balances a bone-shaped treat on his nose. That is where his patience ends.
 1|7|L|Small facts|A ticket for having no leash|Brian walks off after the dog show and is cited under the leash law. Peter gets stuck with the fine, which makes the quarrel worse.
@@ -14790,6 +14810,8 @@ const NOTES_RAW = String.raw`
 20|1|L|Small facts|Rivals at school only|Stewie and Doug make a deal that their feud will stay out of their home lives.
 20|1|L|Hidden details|Hartman borrows Shaggy's voice|The Casey Kasem impression that Dr. Hartman does has a cartoon history of its own. Kasem was the first voice of Shaggy in Scooby-Doo, starting in 1969.
 20|1|L|Hidden details|No bananas in Bananarama|Peter's orangutan was never going to like that concert. Part of the group's name comes from "Pyjamarama," a Roxy Music song, and "Venus" was first a 1969 hit for the band Shocking Blue.
+20|1|L|Behind the scenes|A director spotted the new Cleveland|Family Guy director Greg Colton saw Arif Zahir's Cleveland impression on YouTube and told the producers about it.
+20|1|L|Behind the scenes|Zahir could not copy these|The producers tested Arif Zahir with scripts from episodes that had not aired. With no Mike Henry performance to imitate, Zahir had to act the part of Cleveland from scratch.
 2|7|L|Hidden details|What A.N.N.A. stands for|The teacher from the musical becomes a robot ninja from planet England. Her name is short for Automaton Nuclear Neo-Human Android.
 2|7|L|Hidden details|The grim future of 2015|Peter's show takes place in 2015, when the world has been ruined by nine nuclear wars.
 2|7|L|Small facts|Anna's penguin friend|One of Peter's first changes as producer is to give Anna a penguin who can talk as her best friend.
@@ -14874,6 +14896,8 @@ const NOTES_RAW = String.raw`
 19|1|L|Small facts|Nobody begs Lois to stay|When Lois suggests going away to a resort, the family is quick to support her. They have realized that they will get the house to themselves.
 19|1|L|Small facts|Lois stands by her word|Lois's classmates at the resort are horrified by the curse she picks to center herself. Rather than choose another, she defends it and leaves.
 19|1|L|Small facts|Quagmire calls dibs on legs|The guys find a pair of working legs, and Quagmire claims them on the spot. Joe protests, then has to admit that Quagmire did say "dibs."
+19|1|L|Behind the scenes|Parents got even with Caillou|Showrunners Richard Appel and Alec Sulkin gave writer Patrick Meighan the credit for the Caillou jokes. They said you can always tell which writers have kids who make them sit through trying cartoons.
+19|1|L|Behind the scenes|Stewie's 1,345,693rd word|Richard Appel and Alec Sulkin explained that this is only the first word Lois and the others understand. By their joking count, Stewie had already said more than 1.3 million.
 19|20|R|Sports|1984 Olympics|Jerome says that he took home a track and field bronze from these games, but he owns only half of the medal.
 19|20|R|Sports|Crystal Light National Aerobics Championship|Joe does not believe his friends' tall tales, but he casually mentions competing in this event in 1988.
 19|20|R|Sports|Wimbledon|Quagmire's life story as a tennis prodigy includes winning this famous English tournament.
@@ -14881,6 +14905,7 @@ const NOTES_RAW = String.raw`
 19|20|R|Places|Barbados|Cleveland and several others slip away during a baseball game on this island, build a raft, and spend a week at sea before reaching Miami.
 19|20|L|Small facts|The half medal goes unexplained|Jerome is about to say why he has only half of his bronze medal. Peter is so eager to tell his boxing story that he cuts him off, and we never find out.
 19|20|L|Hidden details|Joe knows his Gilmore Girls|The onion-in-a-drink scene that Joe describes is a real one. Emily really does hand Lorelai that drink in an episode of the series with "Kropogs" in its title.
+19|20|L|Behind the scenes|The music never gets the joke|Composer Walter Murphy and Seth MacFarlane decided early that the score for these sports tales would take everything seriously, however silly the action became.
 20|9|L|Small facts|The client becomes the bride|Heddy first comes to Mac as a mother hiring a detective to find her missing daughter. By the end of the case, the two are planning their wedding.
 20|9|L|Small facts|Running for the docks|Mac follows Heddy to the waterfront after the cardinal's murder. She tells him that she is running away because she is afraid for her life.
 20|9|L|Small facts|One very long grudge|The secretary's crimes are all part of a complicated plan to get even with every person who ever wronged him.
@@ -15119,6 +15144,7 @@ const NOTES_RAW = String.raw`
 15|4|L|Small facts|From luxury hotel to dingy digs|Out of work, Peter moves into a fancy hotel. When his new acting career goes nowhere, he is thrown out and ends up in a shabby apartment.
 15|4|L|Small facts|Spade's charm has a short shelf life|David Spade is a hit when he first joins the cast. The thrill is gone before the week is out.
 15|4|L|Banned, cut, and changed|Peter's lost stand-up set|A deleted scene shows Peter as a 1980s comic in front of a brick wall, amazed by elevators and Starbucks cups. The episode then questions whether he ever did stand-up at all.
+15|4|L|Behind the scenes|The boss picked her own episode|Asked for a favorite as the show neared 400 episodes, television executive Dana Walden chose this one. She admitted to being biased, since she is in it.
 19|3|R|Brands & games|Keebler|Peter takes a chainsaw to a tree because he wants to make an opening for the cookie brand's elves. A baby squirrel loses its home instead.
 19|3|R|Brands & games|Slender Man|Newly stretched Peter frightens children at the Quahog fair by claiming to be this tall, spooky internet legend.
 19|3|L|Small facts|Lois overdoes the insults|Lois's put-downs work too well. By the time she stops, Peter has gone from towering to just inches tall.
@@ -15225,6 +15251,7 @@ const NOTES_RAW = String.raw`
 19|15|L|Small facts|Suspicious roommates|Lois does not set out to take three hostages. She ties up the second and third only after they begin to suspect her.
 19|15|L|Hidden details|Giving Seth's voices a rest|Meg wonders whether the episode is resting Seth MacFarlane's voices. All of the characters he plays show up and nod at her.
 19|15|L|Callbacks across seasons|Stewie shoots down Lois's list|Lois lists reasons that she ought to do better, and Stewie answers each one with a reason not to. He did the same thing to Brian's run for mayor in "Adam West High."
+19|15|L|Behind the scenes|It began with a real coffee shop|Someone close to Richard Appel kept trying to be named customer of the week at a Peet's Coffee, with bigger tips and praise for a barista's art. Appel walked in and won it within a day.
 20|16|L|Small facts|Netflix sends Joe over|Joe drops in on Lois because his own Netflix account nudged him to see how she was doing.
 20|16|L|Small facts|It starts with half a pill|Lois's habit has a small beginning. She is bored, Brian has painkillers from his fall, and she takes only half of one.
 20|16|L|Small facts|No dealers at the high school|Lois goes to the high school hoping to buy pills and strikes out. Not one student there has anything to sell.
@@ -15510,6 +15537,9 @@ const NOTES_RAW = String.raw`
 1|1|L|Behind the scenes|Meg had another voice first|Seth MacFarlane's sister, Rachael, spoke for Meg in the short pilot film that sold the show. Lacey Chabert had the part by the time the series reached TV.
 1|1|L|Behind the scenes|Another actor tried out for Brian|William H. Macy was considered for the voice of Brian. Seth MacFarlane ended up keeping the job for himself.
 1|1|L|Behind the scenes|The biggest audience of all|About 22 million people in the United States saw the first broadcast. No other episode in the first six seasons came close.
+1|1|L|Behind the scenes|The theme had to learn to swing|Walter Murphy first set Seth MacFarlane's theme lyrics to a straight Broadway tune. MacFarlane liked it but asked for swing, so Murphy took it home and arranged it again.
+1|1|L|Behind the scenes|One trumpet player, many trumpets|Fox had no music budget yet when the theme was recorded. Walter Murphy said that one trumpet, one trombone, and one sax player did the brass and reeds, with the trumpeter recording several parts. Murphy played everything else.
+1|1|L|Behind the scenes|The orchestra never got its turn|Walter Murphy wanted to record the theme again for season 2, once the show had a full orchestra. Seth MacFarlane refused because he thought the cheap version was already perfect.
 1|2|L|Behind the scenes|Fox called this one the premiere|Fox's ads for April 1999 billed this as the official start of the series, even though "Death Has a Shadow" had already run after the Super Bowl.
 1|2|L|Behind the scenes|A top score from IGN|IGN's Ahsan Haque gave this episode a perfect 10 when he looked back at it in 2008. He also put the broccoli plot at the top of his list of Stewie's evil plans.
 1|2|L|Hidden details|Sinatra named Scooby-Doo|The cartoon dog in Peter's murder spoof was nearly called Too Much. A CBS executive changed the name on a red-eye flight, after hearing Frank Sinatra scat at the end of "Strangers in the Night."
@@ -15544,6 +15574,7 @@ const NOTES_RAW = String.raw`
 2|2|L|Behind the scenes|A columnist objects|Conservative columnist L. Brent Bozell III used a column in October 1999 to accuse this episode of being anti-Catholic.
 2|3|L|Behind the scenes|The one Sunday episode of season two|Fox had taken the show off Sundays, but this special went out on Sunday, December 26, 1999. It drew 9.37 million viewers, the most of the season.
 2|3|L|Behind the scenes|Three months of silence|"Holy Crap" had aired on September 30, 1999. The show then left the schedule until this episode at the end of December, and disappeared again until March.
+2|3|L|Behind the scenes|A brawl made to fill time|Seth MacFarlane said that Peter's fights with the giant chicken were first created as padding for episodes that came in too short.
 2|4|L|Behind the scenes|Brian's therapist is Sam Waterston|Sam Waterston, best known for "Law & Order," is the guest voice of Dr. Kaplan.
 2|4|L|Behind the scenes|First of the second batch|The code 2ACX01 makes this the first episode of the second production season. It was the eleventh to air. Gary Janetti wrote it and Jack Dyer directed.
 2|4|L|Hidden details|Dan Rather had a truly strange night|Peter offers Dan Rather as proof that odd people can do fine. The newsman's strangest story is real. In 1986 a stranger attacked him on a New York street while demanding, "Kenneth, what is the frequency?" The question later inspired an R.E.M. song.
@@ -15595,6 +15626,7 @@ const NOTES_RAW = String.raw`
 3|1|L|Behind the scenes|Almost a year between seasons|Season 2 ended on August 1, 2000. Fox had canceled the show and then changed its mind, so this premiere did not arrive until July 11, 2001.
 3|1|L|Hidden details|Peter's gum was cooked up in a kitchen|The gum Peter misses was created by Portland Mavericks pitching coach Rob Nelson and the baseball team's bat boy, Todd Field, who made the first batch in the Field family's kitchen. The bat boy grew up to be a film director.
 3|1|L|Hidden details|Jasper's song haunts its singer|The party hit that Brian's cousin performs was a lasting headache for the man who made it famous. David Johansen, who sang it as Buster Poindexter, called it the bane of his life.
+3|1|L|Behind the scenes|A gag to fill a picnic|The writers needed a funny game for a picnic scene. Mike Henry said that the Greased-up Deaf Guy came out of that small assignment.
 3|2|L|Behind the scenes|Ray Liotta is Zack|Ray Liotta is in the guest cast as Zack. Joan and Melissa Rivers are only imitated, by Louise DuArt and Olivia Hack.
 3|3|L|Behind the scenes|The real voice of a singing bill|Jack Sheldon sang "I'm Just a Bill" on "Schoolhouse Rock!," and the show hired him to play the Bill here.
 3|3|L|Behind the scenes|A long wait on the shelf|The code 2ACX11 comes right before the one for "Road to Rhode Island," which aired in May 2000. This episode was held until July 2001.
@@ -15647,6 +15679,8 @@ const NOTES_RAW = String.raw`
 4|2|L|Behind the scenes|Ken Goin on his own|Ken Goin had shared credit with Dave Collard on "Emission Impossible" and "Screwed the Pooch." He is the only writer named on this one, and Pete Michels directed.
 4|3|L|Behind the scenes|A Golden Reel for the sound|The sound editors of this episode won a Golden Reel Award for television animation.
 4|3|L|Behind the scenes|Fourth made, third shown|The code 4ACX04 comes after the one for "Don't Make Me Over," but Fox aired this one first.
+4|3|L|Behind the scenes|The silence that was taken out|Zac Moncrief's rough version of the chicken fight went almost silent as Peter and Ernie fell toward the cruise ship, then roared back to full volume in the dining room. Moncrief said it got big laughs at a screening, but the final sound mix changed it.
+4|3|L|Behind the scenes|A first day at the chicken fight|Steve Fonti's very first storyboard job on the show was this fight. Fonti was hired as a freelancer to draw one rough pass, and it led to a full-time job.
 4|4|L|Behind the scenes|Music people as themselves|Record producer Jimmy Iovine and Gene Simmons of KISS both voice themselves. Simmons also plays a prisoner.
 4|4|L|Behind the scenes|Made third, shown fourth|The production codes put this one before "Blind Ambition," but Fox held it until June 5, 2005. Gene Laufenberg wrote it and Sarah Frost directed.
 4|4|L|Hidden details|There is no South Detroit|The guys sing about a boy from a place that does not exist. Steve Perry of Journey tried the other compass points, but "south Detroit" was the one that sounded right.
@@ -15683,6 +15717,7 @@ const NOTES_RAW = String.raw`
 4|13|L|Behind the scenes|Jay Mohr as Joe Pesci|Comedian Jay Mohr has a guest role as actor Joe Pesci.
 4|13|L|Behind the scenes|Nicole Sullivan as Sandy Duncan|Nicole Sullivan voices Sandy Duncan in the cutaway about the actress's eye.
 4|13|L|Hidden details|That trivia question once cost a man James Bond|Chris is quizzed about "Remington Steele," the show that kept its star from a bigger part for years. Pierce Brosnan was offered James Bond, but NBC revived the series, and Timothy Dalton got "The Living Daylights" instead.
+4|13|L|Behind the scenes|Angela was not written for Carrie Fisher|The writers made up Peter's boss with no actor in mind. Producer Steve Callaghan said that Seth MacFarlane suggested Carrie Fisher, and that some of the team doubted she would say yes.
 4|14|L|Behind the scenes|An Emmy nomination in 2006|The episode was up for the Emmy for best animated program under an hour, a year after "North by North Quahog" was nominated for the same prize.
 4|14|L|Behind the scenes|The FCC wrote a letter|Seth MacFarlane said the agency did send the show a letter of inquiry, but that people there found the episode funny.
 4|14|L|Behind the scenes|The song opened the Emmys|A rewritten version of the FCC song kicked off the 2007 Primetime Emmy Awards.
@@ -15739,11 +15774,18 @@ const NOTES_RAW = String.raw`
 5|13|L|Hidden details|Conway Twitty got his name from a map|The singer who takes over this episode was born Harold Jenkins. One account says that he picked his stage name from two towns, Conway in Arkansas and Twitty in Texas.
 5|14|L|Behind the scenes|Ben Stiller's secret part|Ben Stiller voices himself here, but the credits do not mention him.
 5|16|L|Behind the scenes|The storyboards also won an Emmy|Steve Fonti's boards for this episode earned a Primetime Emmy for individual achievement in animation as well as an Annie.
+5|16|L|Behind the scenes|An Emmy winner drawn on sticky notes|Steve Fonti drew the award-winning chicken fight with black gel pens on yellow Post-it Notes. The fight was so long that speed and energy mattered more than neat drawings.
+5|16|L|Behind the scenes|Dinner was Alec Sulkin's idea|Producer David A. Goodman credited Alec Sulkin with sending Peter and the chicken out to dinner in the middle of their fight. In 2009, Goodman said the next fight would need an idea good enough to top that one.
 5|17|L|Behind the scenes|Lowest of the season|About 7.22 million people watched this Mother's Day broadcast, fewer than for any other season 5 episode.
 5|18|L|Behind the scenes|It started with Cleveland|The first idea was about newly single Cleveland and a jealous Peter.
 5|18|L|Hidden details|Earth Angel was a garage demo|The song playing at the dance as Peter kisses Lois was never properly finished. The Penguins cut it as a demo in a Los Angeles garage, and the rough version became the hit.
 6|1|L|Behind the scenes|George Lucas laughed|The makers screened this for George Lucas in person. Writer Alec Sulkin recalled that he laughed all the way through and called it a high point of his career.
 6|1|L|Behind the scenes|One of TV Guide's hundred|TV Guide put this at number 99 on its 2009 list of the 100 greatest TV episodes.
+6|1|L|Behind the scenes|The lawyers started it|Fox's legal department noticed how many Star Wars gags the show was making and warned that they had to be cleared with George Lucas. That conversation led to a full parody.
+6|1|L|Behind the scenes|Chewbacca was seven feet tall|Early drawings made Brian's Chewbacca as tall as the real one. Storyboard artist Steve Fonti said the team later went back to Brian's normal size.
+6|1|L|Behind the scenes|Old toys posed for the spaceships|Steve Fonti brought a collection of 1970s Kenner Star Wars toy ships to the office and used them as models while drawing. Fonti said the Millennium Falcon is harder to draw than it looks.
+6|1|L|Behind the scenes|Lucas brought his son|Seth MacFarlane half expected George Lucas to watch the finished parody and forbid Fox to air it. Lucas came to the screening with his son, and both enjoyed it.
+6|1|L|Behind the scenes|It was supposed to be half as long|Storyboard artist Steve Fonti said this began as an ordinary 22-minute episode. It was stretched to an hour after the crew realized during production that they had something special.
 6|4|L|Behind the scenes|Planned as a season finale|The two-part story was made to end season 5. It was moved into season 6 and aired in November 2007.
 6|4|L|Hidden details|An octopus fact inspired Ringo|Ringo Starr wrote "Octopus's Garden" after a boat trip in Sardinia in 1968. The captain told him that octopuses collect stones and shiny objects from the sea floor to make gardens.
 6|6|L|Behind the scenes|The comics in the cast|Gabriel Iglesias is one of the guest voices. Phyllis Diller is back as Thelma, and Carrie Fisher as Angela.
@@ -15782,7 +15824,9 @@ const NOTES_RAW = String.raw`
 4|20|R|People|Carol Channing|The Broadway star gets up after every punch until Mike Tyson is too tired to go on, and Brian loses his bet.
 4|20|R|People|Bob Costas|The sportscaster plays himself and interviews Peter and Tom Brady.
 4|1|L|Behind the scenes|An album arrived first|"Family Guy: Live in Vegas" went on sale on April 26, 2005, five days before this comeback. Walter Murphy and his orchestra played on it, and it was nominated for a Grammy for comedy.
+4|1|L|Behind the scenes|Back on the Fox stage|The orchestra gathered for the show's return on Monday, March 14, 2005, more than three years after its last session. Ron Jones was there the same day to record music for an American Dad! teaser made for movie theaters.
 4|2|L|Behind the scenes|Hugh Laurie drops in again|Hugh Laurie is heard here as a TV presenter. He had already played a pub customer in "One If by Clam, Two If by Sea."
+4|2|L|Behind the scenes|A computer stopped the orchestra|A faulty computer knocked out the recording system while the music for this episode was being taped. Steve Hallmark had it running again before long.
 4|23|L|Behind the scenes|Kermit has Fred's voice|Frank Welker plays the frog that Brian meets as his secret source. Welker is also the longtime voice of Fred on "Scooby-Doo."
 4|23|L|Hidden details|Peter's fry song began in Ukraine|"Ding! Fries Are Done" uses the tune of "Carol of the Bells." That melody comes from a Ukrainian New Year's song that has nothing to do with Christmas, bells, or fries.
 4|28|L|Behind the scenes|Elmer Fudd runs in the family|Noel Blanc plays Elmer Fudd here. His father, Mel Blanc, was the original voice of Bugs Bunny.
@@ -15793,6 +15837,7 @@ const NOTES_RAW = String.raw`
 5|10|L|Behind the scenes|The drinking song was up for an Emmy|"My Drunken Irish Dad" was nominated in 2007 for the Emmy for original music and lyrics.
 5|10|L|Behind the scenes|High on MacFarlane's list|Seth MacFarlane has named this as one of his favorites, along with "PTV" and "Road to Rhode Island."
 6|5|L|Behind the scenes|Side by side in the top ten|BBC Three once ranked its ten best Family Guy episodes. "Stewie Kills Lois" came eighth and this one ninth.
+6|5|L|Behind the scenes|From The Mikado to MGM|Seth MacFarlane bragged about how Ron Jones handled the Gilbert and Sullivan number in the story that marked the 100th episode. Jones took a song from an old comic opera and arranged it like a tune from an MGM movie musical.
 6|5|R|Books & stage|The Mikado|On the DVD, Stewie sings his own version of the "little list" song from this Gilbert and Sullivan operetta.
 6|5|R|People|Dennis Miller|Tom Tucker borrows this comedian's Weekend Update sign-off and scribbles on his papers as he does it.
 2|13|L|Behind the scenes|First among their adventures|IGN once put this at the top of its list of Stewie and Brian's adventures.
@@ -15933,6 +15978,8 @@ const NOTES_RAW = String.raw`
 24|1|L|Behind the scenes|Borstein needed this one|Alex Borstein said that the episode felt like therapy, both for Lois and for herself as a mother. She hopes that it leads to more stories about Lois and Stewie.
 24|1|L|Behind the scenes|The 450th, or maybe the 447th|Fox promoted this as episode 450. Count the episodes in the order that they came out, with the Hulu specials included, and it is number 447. The same thing happened with "Get Stewie" and number 400.
 24|1|L|Hidden details|Lois is guarding the copycat|The cookies Stewie never gets were not the original. Oreo was launched in 1912 as an imitation of Hydrox, a sandwich cookie that came out four years earlier.
+24|1|L|Behind the scenes|Streaming keeps Lois in the dark|Alec Sulkin gave a practical reason why Lois will not go on understanding Stewie. Many fans stream the show out of order, and a few dozen episodes where the two can talk would make no sense mixed in with the rest.
+24|1|L|Behind the scenes|See you at episode 500|Peter was dropped from this story in favor of Lois, but Alec Sulkin joked that the version where Stewie gets high with Peter is being saved for episode 500.
 24|4|R|Sports|Super Bowl|Meg picks the biggest game of the year as the place to trick Tom Brady into proposing.
 24|5|R|People|Alfred Molina|He voices Dr. Snelling, the therapist who tells Peter to write to his dead father.
 24|6|R|People|Chris Diamantopoulos|The voice of Sauron in the fantasy segment is this actor, who has also been a voice of Mickey Mouse.
@@ -16102,6 +16149,7 @@ const NOTES_RAW = String.raw`
 24|0b|L|Small facts|The town mechanic also bakes|Peter fixes cars and owns Aunt Maude's Pies, so the man repairing Lois's car is also the man she came to rob.
 24|0b|L|Small facts|Lois gets the job and gives it up|Carter is fired, and Lois finally becomes the head of Big Pie. She misses Peter so much that she soon quits.
 24|0b|L|Behind the scenes|Who made the holiday movie spoof|Mark Hentemann wrote the special, and Steve Robertson directed it. The production code is PACX20.
+24|0b|L|Behind the scenes|Why Stewie gets to be the kid|Meg and Chris are mostly missing because there was not enough room for everyone. Alec Sulkin compared it to the Star Wars episodes, where Meg only played creatures with no lines.
 9|8|L|Small facts|Peter's friends give bad medical advice|Joe and Quagmire are the ones who talk Peter into skipping a dialysis treatment. They promise that missing just one cannot hurt, and he ends up back in the hospital.
 9|8|L|Small facts|Lois volunteers first|Lois is ready to give Peter one of her kidneys, but she is not a match. She turns down Dr. Hartman's idea of using one of the kids instead.
 9|8|L|Small facts|A playground hideout|Stewie takes Brian to the local playground to keep him from the operation, and he plans for the two of them to stay there for good.

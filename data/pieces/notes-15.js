@@ -600,6 +600,7 @@
 15|4|L|Small facts|From luxury hotel to dingy digs|Out of work, Peter moves into a fancy hotel. When his new acting career goes nowhere, he is thrown out and ends up in a shabby apartment.
 15|4|L|Small facts|Spade's charm has a short shelf life|David Spade is a hit when he first joins the cast. The thrill is gone before the week is out.
 15|4|L|Banned, cut, and changed|Peter's lost stand-up set|A deleted scene shows Peter as a 1980s comic in front of a brick wall, amazed by elevators and Starbucks cups. The episode then questions whether he ever did stand-up at all.
+15|4|L|Behind the scenes|The boss picked her own episode|Asked for a favorite as the show neared 400 episodes, television executive Dana Walden chose this one. She admitted to being biased, since she is in it.
 15|3|L|Behind the scenes|The season's second-biggest crowd|About 3.68 million people watched on October 16, 2016. Only "Passenger Fatty-Seven" drew more in season 15.
 15|3|L|Behind the scenes|Two parts, no names|Kelen Coleman has two small parts here, and neither character has a name. One is listed only as "Woman #3."
 15|12|L|Behind the scenes|Another night against the Grammys|The season's smallest audience had a reason. The Grammy Awards were on that same night, just as they were for "Friends of Peter G."

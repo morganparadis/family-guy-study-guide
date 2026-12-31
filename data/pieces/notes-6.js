@@ -377,6 +377,11 @@
 6|10|L|Small facts|A truce between friends|Peter and Brian's fight over Lois ends with forgiveness. Brian vows that she will never again get in the way of their friendship.
 6|1|L|Behind the scenes|George Lucas laughed|The makers screened this for George Lucas in person. Writer Alec Sulkin recalled that he laughed all the way through and called it a high point of his career.
 6|1|L|Behind the scenes|One of TV Guide's hundred|TV Guide put this at number 99 on its 2009 list of the 100 greatest TV episodes.
+6|1|L|Behind the scenes|The lawyers started it|Fox's legal department noticed how many Star Wars gags the show was making and warned that they had to be cleared with George Lucas. That conversation led to a full parody.
+6|1|L|Behind the scenes|Chewbacca was seven feet tall|Early drawings made Brian's Chewbacca as tall as the real one. Storyboard artist Steve Fonti said the team later went back to Brian's normal size.
+6|1|L|Behind the scenes|Old toys posed for the spaceships|Steve Fonti brought a collection of 1970s Kenner Star Wars toy ships to the office and used them as models while drawing. Fonti said the Millennium Falcon is harder to draw than it looks.
+6|1|L|Behind the scenes|Lucas brought his son|Seth MacFarlane half expected George Lucas to watch the finished parody and forbid Fox to air it. Lucas came to the screening with his son, and both enjoyed it.
+6|1|L|Behind the scenes|It was supposed to be half as long|Storyboard artist Steve Fonti said this began as an ordinary 22-minute episode. It was stretched to an hour after the crew realized during production that they had something special.
 6|4|L|Behind the scenes|Planned as a season finale|The two-part story was made to end season 5. It was moved into season 6 and aired in November 2007.
 6|4|L|Hidden details|An octopus fact inspired Ringo|Ringo Starr wrote "Octopus's Garden" after a boat trip in Sardinia in 1968. The captain told him that octopuses collect stones and shiny objects from the sea floor to make gardens.
 6|6|L|Behind the scenes|The comics in the cast|Gabriel Iglesias is one of the guest voices. Phyllis Diller is back as Thelma, and Carrie Fisher as Angela.
@@ -411,6 +416,7 @@
 6|12|R|Brands & games|Snapple|Peter's parrot repeats what it heard in the car and asks for an empty bottle of this drink, for an unpleasant reason.
 6|12|R|Music|Down Under|Peter serenades Chris and his date with this Men at Work hit.
 6|5|L|Behind the scenes|Side by side in the top ten|BBC Three once ranked its ten best Family Guy episodes. "Stewie Kills Lois" came eighth and this one ninth.
+6|5|L|Behind the scenes|From The Mikado to MGM|Seth MacFarlane bragged about how Ron Jones handled the Gilbert and Sullivan number in the story that marked the 100th episode. Jones took a song from an old comic opera and arranged it like a tune from an MGM movie musical.
 6|5|R|Books & stage|The Mikado|On the DVD, Stewie sings his own version of the "little list" song from this Gilbert and Sullivan operetta.
 6|5|R|People|Dennis Miller|Tom Tucker borrows this comedian's Weekend Update sign-off and scribbles on his papers as he does it.
 `;

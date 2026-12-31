@@ -677,6 +677,8 @@
 20|1|L|Small facts|Rivals at school only|Stewie and Doug make a deal that their feud will stay out of their home lives.
 20|1|L|Hidden details|Hartman borrows Shaggy's voice|The Casey Kasem impression that Dr. Hartman does has a cartoon history of its own. Kasem was the first voice of Shaggy in Scooby-Doo, starting in 1969.
 20|1|L|Hidden details|No bananas in Bananarama|Peter's orangutan was never going to like that concert. Part of the group's name comes from "Pyjamarama," a Roxy Music song, and "Venus" was first a 1969 hit for the band Shocking Blue.
+20|1|L|Behind the scenes|A director spotted the new Cleveland|Family Guy director Greg Colton saw Arif Zahir's Cleveland impression on YouTube and told the producers about it.
+20|1|L|Behind the scenes|Zahir could not copy these|The producers tested Arif Zahir with scripts from episodes that had not aired. With no Mike Henry performance to imitate, Zahir had to act the part of Cleveland from scratch.
 20|9|L|Small facts|The client becomes the bride|Heddy first comes to Mac as a mother hiring a detective to find her missing daughter. By the end of the case, the two are planning their wedding.
 20|9|L|Small facts|Running for the docks|Mac follows Heddy to the waterfront after the cardinal's murder. She tells him that she is running away because she is afraid for her life.
 20|9|L|Small facts|One very long grudge|The secretary's crimes are all part of a complicated plan to get even with every person who ever wronged him.

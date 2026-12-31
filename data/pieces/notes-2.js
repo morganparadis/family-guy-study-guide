@@ -645,6 +645,7 @@
 2|2|L|Behind the scenes|A columnist objects|Conservative columnist L. Brent Bozell III used a column in October 1999 to accuse this episode of being anti-Catholic.
 2|3|L|Behind the scenes|The one Sunday episode of season two|Fox had taken the show off Sundays, but this special went out on Sunday, December 26, 1999. It drew 9.37 million viewers, the most of the season.
 2|3|L|Behind the scenes|Three months of silence|"Holy Crap" had aired on September 30, 1999. The show then left the schedule until this episode at the end of December, and disappeared again until March.
+2|3|L|Behind the scenes|A brawl made to fill time|Seth MacFarlane said that Peter's fights with the giant chicken were first created as padding for episodes that came in too short.
 2|4|L|Behind the scenes|Brian's therapist is Sam Waterston|Sam Waterston, best known for "Law & Order," is the guest voice of Dr. Kaplan.
 2|4|L|Behind the scenes|First of the second batch|The code 2ACX01 makes this the first episode of the second production season. It was the eleventh to air. Gary Janetti wrote it and Jack Dyer directed.
 2|4|L|Hidden details|Dan Rather had a truly strange night|Peter offers Dan Rather as proof that odd people can do fine. The newsman's strangest story is real. In 1986 a stranger attacked him on a New York street while demanding, "Kenneth, what is the frequency?" The question later inspired an R.E.M. song.
