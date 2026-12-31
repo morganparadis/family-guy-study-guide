@@ -700,7 +700,7 @@ const CLIPS = [
   ['chris', 'FRM78lMTMLz9NSES7v', 'The family at a fancy dinner cranking the night up a notch'],
   ['stewie', 's9dKhzelUrW8F1PkjL', 'Stewie alone in the living room'],
   ['stewie', 'XkoYOYmUHC1Dr4NFUW', 'Stewie with frizzy hair saying it is a little humid', '19x14'],
-  ['quagmire', 'F6JZI95iOg3XVGuhOE', 'Quagmire, Mort, and Muriel at a restaurant'],
+  ['quagmire', 'F6JZI95iOg3XVGuhOE', 'Quagmire meeting Mort and Rachel at the Clam'],
   ['stewie', 'aSqrH7LXCe3WgvrDoP', 'Stewie hating how cool Brian looks'],
   ['peter', 'cSrhid4EMVZxXSTOWy', 'Two huge men sitting in a small restaurant'],
   ['lois', 'DMLqcZmP2xvIYd8Wh7', 'Lois asking who is hungry as Stewie and Chris wait'],

@@ -2,8 +2,8 @@
 // Nobody has a profile until they make one. A closed profile is for friends only. There is no chat.
 // Pages: #play/profile (your own, drawn by playground.js), #play/profile/CODE, and #play/friends. The card on your own page makes, opens, closes, and deletes a profile.
 // The Friends menu in the header is drawn here too, with a count of what is waiting for an answer.
-// kit: { el, esc, num, plural, faceOf, has, rankOf, theirs(shelf), wins(nums), run(nums, game), mine(), back, scores }. mine() is { name, face, shown, shelf } as things stand now.
-const startProfiles = ({ el, esc, num, plural, faceOf, has, rankOf, theirs, wins, run, own, mine, scores, back }) => {
+// kit: { el, esc, num, plural, faceOf, has, rankOf, theirs(shelf), unlisted(name, shown), wins(nums), run(nums, game), mine(), back, scores }. mine() is { name, face, shown, shelf } as things stand now.
+const startProfiles = ({ el, esc, num, plural, faceOf, has, rankOf, theirs, unlisted, wins, run, own, mine, scores, back }) => {
   const MARK = 'fg-profile', read = () => { try { return JSON.parse(localStorage.getItem(MARK)); } catch { return null; } }, write = v => { try { v ? localStorage.setItem(MARK, JSON.stringify(v)) : localStorage.removeItem(MARK); } catch { /* private window: asked again next time */ } };
   const SITE = 'https://familyguystudyguide.com/', link = code => `${SITE}#play/profile/${code}`, isCode = c => /^[a-z0-9]{8}$/.test(c), signedIn = () => !!window.fgAccount?.signedIn;
   const local = /^(localhost|127\.|\[::1)/.test(location.hostname) && !window.fgTest; // a test copy never writes to the real database
@@ -87,9 +87,10 @@ const startProfiles = ({ el, esc, num, plural, faceOf, has, rankOf, theirs, wins
     if (!r) { el().innerHTML = `<h2>That profile did not load</h2><p>Check your connection and try again.</p><div class="row"><button type="button" class="btn go" data-again>Try again</button></div>`; el().onclick = e => { if (e.target.closest('[data-again]')) profile(code); }; return; }
     if (!r.ok) { r.why === 'busy' ? nobody('Slow down a little', 'You have looked at a lot of profiles. Try again in an hour.') : nobody('Nobody here', 'This profile does not exist, or it was taken down.'); return; }
     const w = r.who, s = w.shown, t = r.tie, up = s ? (s.points || 0) - (mine().shown.points || 0) : 0;
+    const lists = !s ? '' : w.shelf?.nums ? theirs(w.shelf) : await unlisted(w.name, s); if (!here()) return;
     const doing = t === 'me' ? '<a class="btn go" href="#play/profile">Back to your profile</a><a class="btn" href="#play/friends">Your friends</a>' : t === 'friends' ? play(code) : t === 'asked' ? btn('yes', code, 'Say yes to being friends', 'btn go') + btn('no', code, 'No, thanks') : t === 'sent' ? btn('drop', code, 'Take back your request') : t === 'blocked' ? btn('unblock', code, 'Unblock') : read() ? btn('ask', code, 'Add as a friend', 'btn go') : '<a class="btn go" href="#play/friends">Make a profile to add them</a>';
     el().innerHTML = `<div class="prize">${picture(w.face)}<div><h2>${esc(w.name)}</h2>${s ? `<p><b>${rankOf(s.points || 0)}</b>. ${plural(s.points || 0, 'point')} earned.</p>` : '<p>This profile is for friends only.</p>'}${t === 'sent' ? '<p>You asked to be friends. They have not answered yet.</p>' : t === 'friends' ? '<p>You are friends.</p>' : t === 'me' ? '<p>This is what other people see.</p>' : ''}<div class="row">${doing}</div><p data-say role="status" hidden></p></div></div>
-    ${s ? stats(s, w) : ''}${s && w.shelf?.nums ? theirs(w.shelf) : ''}${s && t !== 'me' ? `<h2 class="sec">${up > 0 ? `You are ${plural(up, 'point')} behind` : up < 0 ? `You are ${plural(-up, 'point')} ahead` : 'You are tied'}</h2><div class="row"><a class="btn go" href="#trivia">Take a quiz</a>${back}</div>` : ''}
+    ${s ? stats(s, w) : ''}${lists}${s && t !== 'me' ? `<h2 class="sec">${up > 0 ? `You are ${plural(up, 'point')} behind` : up < 0 ? `You are ${plural(-up, 'point')} ahead` : 'You are tied'}</h2><div class="row"><a class="btn go" href="#trivia">Take a quiz</a>${back}</div>` : ''}
     ${t === 'me' || t === 'blocked' || !read() ? '' : `<div class="row pf-quiet">${t === 'friends' ? btn('drop', code, 'Remove friend', 'lk', 'Really remove them?') : ''}${btn('block', code, 'Block', 'lk', 'Really block them?')}</div>`}`;
     el().onclick = press(() => profile(code));
   };
@@ -106,7 +107,7 @@ const startProfiles = ({ el, esc, num, plural, faceOf, has, rankOf, theirs, wins
   const share = code => {
     const z = mine(), s = z.shown, n = z.shelf.nums, pic = (z.face && faceOf(z.face) || '').match(/src="([^"]+)"/)?.[1] || '', sort = run(n, 'sort'), daily = run(n, 'daily'), name = z.name || list?.me?.name || 'A fan';
     const card = { name, code, rank: rankOf(s.points || 0), points: s.points || 0, cells: [[s.right, 'questions right'], [s.trophies, s.trophies === 1 ? 'trophy' : 'trophies'], [s.photos, s.photos === 1 ? 'yearbook photo' : 'yearbook photos'], [s.own, s.own === 1 ? 'character owned' : 'characters owned'], [sort, 'day Sort it out streak'], [daily, 'day Daily Quiz streak']] };
-    const text = `I am ${/^([AEIOU]|Honor)/.test(card.rank) ? 'an' : 'a'} ${card.rank} on the Family Guy Study Guide: ${plural(card.points, 'point')}, ${plural(s.right, 'question')} right, ${num(s.trophies)} ${s.trophies === 1 ? 'trophy' : 'trophies'}, ${plural(s.photos, 'yearbook photo')}${sort > 1 ? `, Sort it out streak: ${sort} days` : ''}${daily > 1 ? `, Daily Quiz streak: ${daily} days` : ''}. Add me with friend code ${code}:`;
+    const text = `I am ${/^([AEIOU]|Honor)/.test(card.rank) ? 'an' : 'a'} ${card.rank} on the Family Guy Study Guide: ${plural(card.points, 'point')}, ${plural(s.right, 'question')} right, ${num(s.trophies)} ${s.trophies === 1 ? 'trophy' : 'trophies'}, ${plural(s.photos, 'yearbook photo')}${sort > 1 ? `, Sort it out streak: ${sort} days` : ''}${daily > 1 ? `, Daily Quiz streak: ${daily} days` : ''}. Add me with friend code ${code}.`;
     return `<button type="button" class="btn go" data-share="this" data-url="${link(code)}" data-head="${esc(name)}" data-pic="${esc(pic)}" data-card="${esc(JSON.stringify(card))}" data-text="${esc(text)}">Share my profile</button>`;
   };
   // the card on your own profile page

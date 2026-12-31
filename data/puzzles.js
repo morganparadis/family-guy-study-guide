@@ -1636,20 +1636,20 @@ Stewie's inventions|.|Time machine@yt:wpJm4mlDr5g/2~^Time machine: Stewie builds
 The Swanson family|Swanson|Joe; Bonnie; Kevin@kevin-swanson; Susie@susie-swanson
 Lines the show made famous|.|Victory is mine!@clip:e66TEenrAnu51JqzMX~^Victory shall be mine; Shut up, Meg!@clip:JuxKkUPP5zDTg3PJMC~^"Shut up, Meg": Meg opens; Buttscratcher!?1@yt:Fbw5fpy-tPQ/2~^"Buttscratcher!": Peter sells; Road House!@yt:QoKwAa84SpY/2~^Road House: After
 
-Movie titles rewritten for the family dog|.|Life of Brian@ep:12x6; Saving Private Brian@ep:5x4; Our Idiot Brian@ep:13x8; Play It Again, Brian@ep:6x10
-Animals Peter has spent time with|.|Snow monkeys@clip:igUg57ElvDG0bWEzM5~^Jigokudani; Talking dolphin@yt:ORAymXqGREY/1~^Billy Finn: Dolphin; Racehorse@yt:uL37RDS2Qiw/1~^Horses: Peter's racehorse; Bullfrog@yt:x8SlgnIBNjU/2~^The dead frog
-Peter has gotten stuck there|.|A toilet@clip:xT0xeBz5EYvrNj6P8A~^High-powered toilet; The couch@yt:XT8iuDlv87w/2~^Stuck to the couch; A doorway@yt:PDhECPxeKpw~^Another couch in the doorway; A tunnel@clip:JRaXqoo2Yj0dqBzDwR~^A tunnel to the Drunken Clam
-Characters who show up again and again|.|Giant Chicken^2@giant-chicken; Conway Twitty; Evil Monkey; Death
+Peter has gotten stuck there|.|A toilet?2@clip:xT0xeBz5EYvrNj6P8A~^High-powered toilet; The couch@yt:XT8iuDlv87w/2~^Stuck to the couch; A doorway@yt:PDhECPxeKpw~^Another couch in the doorway; A tunnel@clip:JRaXqoo2Yj0dqBzDwR~^A tunnel to the Drunken Clam
+Peter's medical troubles|.|Stroke@peter~^McStroke: Peter; Arms torn off?3@clip:TATCP3a1diYKm1LPH1~^How Peter loses his arms; Kidney failure@ep:9x8~^New Kidney in Town: Peter; Coma@ep:18x17~^Coma Guy: .*coma
+New looks Peter has tried|.|Mustache@yt:OctRL5j5uSk~^Mustaches: Peter grows one; White hair?2@clip:3gS1Vor9pVRn5b7cZB~because of his white hair; Hipster clothes@clip:feg0zgyb4QiFAdvwbn~^HTTPete: To sell beer; Loose skin?2@yt:-A37PsUReN8~leaves Peter with so much loose skin
+Peter should not be holding this|.|Chainsaw@clip:eMRmnt6MIhfcJsMexH~as stubborn as his chainsaw; Magic wand@clip:g6FfuzgqpIqSQ6PXu7~^The magic wand wedding gift; Bazooka@clip:0tDgiPVG0UK1UNBgw5~^Peter hunts the gopher; Sledgehammer@clip:qD9ZiRYO3wy2yOIz3o~^Peter wants more doors
 
-Peter has turned into or played him|.|Fred Flintstone@clip:OFgIlzeatvJKqgfzkx~flickers into Homer; Homer Simpson?2@clip:YCYGAUOTRpcIisqdKJ~Peter comes through a hedge as Homer; Jim Morrison@clip:7ADWgYlD4XkkTBMCOm~^The Doors: Peter imagines; Noah@clip:kgCf3wLPIhGw2bfdjl~^Noah's Ark:
-Stars who played themselves on the show|.|Rob Gronkowski~^Rob Gronkowski: This; Glenn Close~^Glenn Close: Brian meets; Sean Penn~^Sean Penn is really; Stephen Curry~^Stephen Curry plays himself
-Rooms in the Griffin house|.|Living room@clip:lMcs0xFI3WczVses6I; Kitchen@clip:a4g52Rf0Tq3O5nEKCp~sunken kitchen; Basement@clip:qE5KYUTdWgkQa6OSWX~putting a bar in the basement; Bathroom@clip:2ZwylZb5m3lUD3Zz6D~^Toilet trouble: The most
-Part of life at the Pawtucket brewery|brewery/beer|Angela; Opie; Pawtucket Pat; Beer barrels@clip:XbVxCz2et4iVQSOc0y~^The brewery job began
+Jobs Peter has had|.|Firefighter@clip:l1J9FUbQcJvV9AuwU~^Up the pole: Peter's first days; Zookeeper@yt:9Ztr4OC5JRo/2~^Muscular zookeeper; Nurse?3@yt:3eeEyUv1EvI/2~volunteer nurse; Mall Santa@yt:VnBMw3Ys_F0/2~mall Santa can get away
+Jobs Brian has had|.|Police dog@yt:C6N0VY803AU~^The Thin White Line: Joe; Cab driver?1@brian~^Deep Throats: Brian; Hotline worker@clip:3osBLeRI8yWprnheVO~^Martha: Brian's co-worker; Resort manager?1@yt:Ui5cBfz4mNA/1~^The Bermuda resort: Brian
+Jobs Lois has had|.|Boxer@ep:9x5~stumbles into a boxing match; Fashion model@ep:4x10~becomes a fashion model; Teacher^2@clip:H6PshFEFI0l0CLuAAh~Lois.*(substitute teacher|teaching job); Stand-up comic@yt:2bbyjlmK1M4/2~hit stand-up comic
+Jobs Meg has had|.|Lifeguard@yt:_sfEeEuOjB4~Meg finds peace as a lifeguard; Getaway driver?2@yt:XMletdJHECA~driving his getaway car; Mayor's intern@meg~He hires Meg as an intern; Stadium vendor@yt:18JtCb9uI7c~^Meg's stadium job
 
-Written by Brian|.|A self-help book@ep:9x6~A quick self-help book; A stage play@ep:11x10~His play is a hit; A TV comedy@yt:VF-ANkCKYco/2~^Brian Griffin's House of Payne: Brian's; His own holy book@clip:Lp9lbVINXHy1yR24zd~He starts his own holy book
-Trips Peter has taken|.|Italy@yt:IdaOv5rF3Pk/1~Peter loves it so much; Mount Everest@yt:eBr733gywHk/2~pushed the Griffins into climbing; North Korea@yt:jQpmie71OHc/1~^North Korea: Peter ends up; Fire Island@yt:_avLMgS-cP8/1~A storm strands Peter
-The Swanson family|Swanson|Joe^4; Bonnie; Susie; Kevin@kevin-swanson
-Found at the Drunken Clam|.|Quagmire~^Quagmire tolerates Brian; Cleveland~^Don't Stop Believin': Peter; Jerome~^Jerome: .*Clam; Horace~^Horace:
+Things Stewie built|.|Robot Brian?2@clip:52EZdbdYh0PKdPIWzd~^Robot Brian: Stewie's mechanical; Time machine@yt:3YbRnZfGqiQ~^Time machine; Shrink ray@yt:ZZcqCC5w5vg/2~^A shrink ray born; Multiverse remote@yt:80iVkySt64M/1~^The multiverse remote is
+Who Stewie has dressed up as|Stewie|Sherlock Holmes@clip:35Uz4gDNJLgCAsjEfb~As Sherlock Holmes and; Hannibal Lecter@clip:2XqwXVYPoqZsNlemLa~Stewie as Hannibal Lecter; Darth Vader@ep:8x20~Stewie.s Darth Vader; Juliet?3@ep:20x20~ends up as Juliet
+What Stewie has turned into|Stewie|Muscleman@yt:qH7vDbTZ5gY/2~muscle-bound bully; Pregnant mom@yt:pX6Wxh2BNrc/2~make himself pregnant; Pikachu?2@clip:ftMHcA5tn3hD3e9eGB~looks like Pikachu; Rich old man?2@clip:JQudNcpwtvyBCyjdXD~a wealthy elderly Stewie
+Stewie's health scares|.|Cooties@yt:ox_cnPA5x3U/1~^Cootie & The Blowhard: Told; Scoliosis@yt:AUo28iWeJE8/1~When Stewie was diagnosed; Choking on a grape@yt:101B3HkAZLc/1~Meg saves Stewie from choking; Jellyfish sting@yt:UJinq_ZTEyw/2~^Stewie fakes a jellyfish
 
 They caught fire|.|Family cabin?2@yt:ivREWphuHK0/2~takes part of the cabin; Goldman's Pharmacy@yt:PwT4QI_AJAI/2~burn down Goldman; Peter's mustache@yt:XQVwMp2-Vp8/2~^The mustache dies; Quahog's library@clip:Y4NP8uqcngvdmEe2ta~Peter burns down the library
 Lois's rich family|Pewterschmidt|Carter; Barbara; Patrick@patrick-pewterschmidt; Carol
@@ -1671,20 +1671,20 @@ Peter somehow got this job|Peter|Club DJ@clip:l3q2M6TZXzuVfX7J6~into a club DJ; 
 Lines fans still quote|.|"Where's my money?"@yt:FIxhRbN4rLE/2~^The beating divided; "Grinds my gears"@yt:ZvLIov6RyJQ/3~grinds my gears; "Bird is the word"@yt:uSlB4eznXoA/2~^Surfin. Bird: ; "It insists upon itself"@yt:8g9RmEhKjUE/2
 Quahog wives|wife/marr|Lois; Bonnie; Donna; Muriel@muriel-goldman
 
-So very Brian|.|Writing a novel@clip:3o6Zt7Yq2gzB0detqw~^Brian the writer: Brian is always; Driving a Prius@yt:YK7UP8GVuMg~^Brian's Prius: The hybrid; Protesting@brian~^The Barista Cats: Quagmire; Ordering a martini@clip:l0HlFRdxWu5bZKKgE~^Brian's habits: Brian reaches
-Stewie is in charge|.|Horse ride empire?4@yt:uLtES69oo5g/1~^Stewie's horse ride empire; Snack captain race@clip:x8ZObwAkXIWe9yXVka~^The Candidate: Stewie; Trendy nightclub@yt:5SMFyVURrkI/2~let Stewie turn it into; School play@clip:PtxKUCskWsPFVmeJv3~^Shakespeare: Stewie directs
-Places in Quahog|.|The bank@place:quahog-bank; The post office@place:post-office~^The Quahog Post Office: Cleveland; Animal shelter@place:animal-shelter~^The animal shelter:; Coffee shop@place:sunny-side~^Sunny Side Cup:
-Animals that gave Peter trouble|.|Parrot@yt:ehC4qphk8sM~^Gonzo the Parrot: Peter wanted; Goats@yt:-NGxg9Fsu60/1~Peter tries to milk the male goats; Dolphin@yt:ORAymXqGREY/1~^Billy Finn: Dolphin; Racehorse@yt:uL37RDS2Qiw/1~Peter's racehorse needs
+Lois at her worst|.|Stole Christmas@clip:O14dmBSaTZukmbIaia~^Christmas: Lois quits; Ran a wood chipper@clip:Me20JATlMeIpjyqteH~^Winter woods; Shoplifted@yt:L4ppmF9iG-0/2~brief shoplifting career; Faked being blind?4@clip:sTvvMTtGjZzDNLfnAg~^LASIK Instinct: (?!On our list/The title)
+Bad things that have happened to Meg|.|Declared dead@clip:TKRBf5r1ezq18P29hQ~^Better Off Meg: (?!On our|The title); Kidnapped in Paris@yt:zPHlrnBdDnY~^Paris: Meg and Ruth; Sent to prison?1@yt:Qcenh4L4u_M/2~went to prison for hiding; Traded away@yt:cCtwIYjOETM/2~^Meg is traded
+What has happened to Brian|.|Shaved bald@yt:kZqYA0DZZho/1~^Shaving was Stewie; Bark collar?2@yt:GupZLdPz380/1~^An artist interrupted; New teeth@ep:13x4~^Brian the Closer: A fire; Hit by a car@ep:12x6~^Life of Brian: (?!On our list/The title)
+What Stewie has been through|.|Shrinking to a speck@yt:dMPjQTWV8ZI/2~^Big Trouble in Little Quahog: Mocked; Steroids@yt:qH7vDbTZ5gY/2~^Stew-Roids: After; Therapy?3@yt:IPBvDzLtSDw/2~^Send in Stewie, Please: ; Snack captain race@clip:x8ZObwAkXIWe9yXVka~^The Candidate: (?!On our list/The title)
 
 Villains in the Star Wars specials|.|Stewie~^Stewie plays Darth Vader; Carter~^Carter plays the Emperor; Giant Chicken@giant-chicken~plays Boba Fett; Joe~Joe's three Star Wars roles
 TV shows the Griffins made their own version of|.|Game of Thrones@clip:x3MIQJTJgoSkvZEJVp~^HBO-No: (?!On our|The title); Friends@clip:Q61SKyQU3b7wwnZnz2~entire episode spoofs the sitcom; Survivor?3@clip:3ohs7H97PS7hcOCw1i~opens with a recap by Jeff Probst; Shark Tank@yt:oe1YAXi2OcA/1~^Long-Hallway Shark Tank
 Games and sports played in Quahog|.|Basketball@clip:kmtChNTo4ILMBRqUtL~^White Meg Can't Jump: Meg becomes; Tennis@clip:l46C4xCduX4iqywMg~convinces Brian to play tennis; Ping-pong@yt:11cm7ob-cD0/2~spectators at a ping pong; Karate@clip:LSQtTtijT9DC5bS1U5~^Dirty karate fighter
 Peter should not be holding this|.|Chainsaw@clip:eMRmnt6MIhfcJsMexH~as stubborn as his chainsaw; Magic wand@clip:g6FfuzgqpIqSQ6PXu7~^The magic wand wedding gift; Bazooka@clip:0tDgiPVG0UK1UNBgw5~^Peter hunts the gopher; Sledgehammer@clip:qD9ZiRYO3wy2yOIz3o~^Peter wants more doors
 
-Joe's medical history|.|Leg transplant@yt:XK2KYkMrHfc~A leg transplant has Joe; Cat allergy@clip:eHjbgISSEAIVGbiPur~^Joe's cat allergy:; Glass eye@joe~He has a glass eye; Sleepwalking@yt:z1tlHxQB2SA/1~Joe's sleepwalking party side
-How Lois got in trouble with the law|.|Shoplifting@yt:L4ppmF9iG-0~shoplifting career ended; Latte robbery@yt:Mgp0jZafoc4~Lois and Meg rob the coffee shop; Taking hostages@ep:19x15~then kidnaps the witnesses; Murder suspect@clip:LnEh8hh0vnuhKysn1m~^Lois becomes a murder suspect
-Jobs Brian has had|.|Police dog?1@yt:C6N0VY803AU~drug-sniffing police dog; Cab driver@brian~Brian becomes a cab driver; Hotline worker@clip:3osBLvlJd7AzggTRWo~co-worker at the hotline; Resort manager@yt:Ui5cBfz4mNA~^The Bermuda resort: Brian
-Not exactly human, but Peter knows them|.|God; Jesus; Death; Santa Claus@santa-claus
+Movies the show remade with its own cast|.|The Godfather@clip:DvhTssazxErR8rOmu7~^La Famiglia Guy: .*[Gg]odfather; Forrest Gump@clip:PHQqR72SznyehZY0uw~^Forrest Gump: One of three; Fatal Attraction?2@clip:Q7cMpJMSydfB8hU5i5~^Fatal Attraction: One of the three; The Silence of the Lambs@clip:2XqwXVYPoqZsNlemLa~Stewie is Lecter
+TV shows the Griffins made their own version of|.|Game of Thrones@clip:x3MIQJTJgoSkvZEJVp~^HBO-No: (?!On our|The title); Friends@clip:Q61SKyQU3b7wwnZnz2~entire episode spoofs the sitcom; Survivor?1@clip:3ohs7H97PS7hcOCw1i~opens with a recap by Jeff Probst; Shark Tank@yt:oe1YAXi2OcA/1~^Long-Hallway Shark Tank
+Classics the show has retold|.|Romeo and Juliet@clip:d83QrX6sEqmQYgKNtQ~^Romeo and Juliet: One of the three; The Great Gatsby?1@yt:lgHRQQYsQUQ~^The Great Gatsby: The first; Hamlet@yt:75nEr-akZwA/2~^Hamlet: One of three; A Christmas Carol?4@clip:26xivbNl4oC2XAPPa~^A Christmas Carol: Peter loses
+Bible stories acted out by the show's cast|.|Noah's Ark@clip:kgCf3wLPIhGw2bfdjl~^Noah's Ark: One of three; Adam and Eve@clip:eJuJxdjAp5aoFm2Icr~^Adam and Eve: One of three; The Last Supper@clip:ekdFIoKKOahbxc6rj7~^The Last Supper: One of three; The first Christmas@yt:A1t9MubDR4M~^Jesus, Mary and Joseph!: (?!On our|The title)
 
 How Peter got off the ground|.|Wingsuit@clip:3ohhwDHYYQ5Q2xsmGc~He took Peter out to try flying; Human kite@clip:szGgaszyqg9j4a8cNJ~^Get Stewie: Stewie posts; Hot air balloon?3@clip:bSNAD93I1ih5cJ5LAL~a ride in a gassy hot air; Luck dragon@clip:9JkbfoedhTLpaaHkdw~Hammer has him ride Falkor
 What Chris has been|Chris|Star pitcher@clip:3oz8xJZBKvBRCLFvAA~gifted pitcher; Hot dog champion@yt:rWGfdldxt7g/2~wins a hot dog; Homecoming king@ep:14x19~^School dances: Chris is voted; Famous artist@ep:2x11~art star
@@ -1706,30 +1706,30 @@ Away from home with the Griffins|.|San Francisco@place:san-francisco~Stewie and 
 Episode titles that twist a movie title|.|Saving Private Brian?1@ep:5x4~^Saving Private Brian: The title; Peternormal Activity@ep:14x4~^Peternormal Activity: The title; Grumpy Old Man@ep:10x9~^Grumpy Old Man: The title; Hell Comes to Quahog@ep:5x3~^Hell Comes to Quahog: The title
 Stewie's health scares|.|Cooties@yt:ox_cnPA5x3U/1~^Cootie & The Blowhard: Told; Scoliosis@yt:AUo28iWeJE8/1~When Stewie was diagnosed; Choking on a grape@yt:101B3HkAZLc/1~Meg saves Stewie from choking; Jellyfish sting@yt:UJinq_ZTEyw/2~^Stewie fakes a jellyfish
 
-Things Meg is good at|.|Basketball@yt:D9cBWCIn1zo~plays basketball; Bowling@clip:jrhwfLE0j9bI675mmc~serious bowler; Roller derby@meg~^Meg takes up roller derby; Getaway driving@yt:XMletdJHECA/2~^Hard Boiled Meg: Meg
-What Quagmire has been|.|Airline pilot@clip:YoZrV6a8gJ996mJnk1~Airline pilot, neighbor; Cat cafe owner@clip:h1orkUrUMAcF5ApcKO~new cat cafe closes; Castaway?3@clip:u5l6B8mAvenbOEuSOt~^Cast Away: Quagmire; Mayoral candidate@quagmire~Quagmire runs out of spite
-Peter playing somebody famous|.|Noah@clip:kgCf3wLPIhGw2bfdjl~^Noah's Ark:; Jim Morrison@clip:7ADWgYlD4XkkTBMCOm~Peter imagines himself as Jim; The Godfather@clip:DvhTssazxErR8rOmu7~hears "the Godfather"; Adam@clip:eJuJxdjAp5aoFm2Icr~^Adam and Eve
-Characters who died on the show|.|Muriel Goldman@muriel-goldman~Muriel.* is killed; Francis Griffin@francis~Francis.*died|killed.*Francis; Angela~after Angela died; Diane Simmons~sending her over a cliff
+All about Joe|.|Wheelchair@clip:9JlKghQaknl6N4fHUP~^Joe Swanson: .*(wheelchair/paraly); New legs@yt:XK2KYkMrHfc~^Believe It or Not, Joe.*: (?!On our list/The title); Cat allergy?2@clip:eHjbgISSEAIVGbiPur~^Joe's cat allergy; Sleepwalking@joe~^Let the Goodtimes Walk: A
+All about Quagmire|.|Shark attack@yt:XpB4mhP-f6c~^A shark attack at sea; Coyote ambush@yt:yOrdRpbxhJI~Brian saves Quagmire by drawing the coyotes; Endless hiccups?1@yt:aTfSUpi1IE4~unstoppable hiccups; Lost catchphrase@yt:6dUFiSTKGTs~^Quagmire loses his catchphrase
+All about Cleveland|.|Breakdancing?1@clip:z4CAgfIILQ51ORrtup~^Apache: Cleve; Falling bathtub@clip:JPV0IpH8MX33ZtoadC~^Cleveland's bathtub: Some; Mail route@clip:jO1oHMtmybDKAeqrO6~steadier work delivering mail; TV judge@clip:XTI2qQaxm4sdwluSjm~^Lois ends up in Cleveland's court
+All about Mayor Wild West|.|Dude ranch@clip:NMwgwFHgtE1klI7cBy~He runs a dude ranch; Bear costume@wild-west~He also has a bear costume; Levitating@clip:Y4NP8uqcngvdmEe2ta~^West really can levitate; Kindness camp@clip:GlzMk92SsiBvX91gSV~six summers at a kindness camp
 
 Big musical numbers|.|The FCC song?2@yt:BsJwgwqF_YM/1; Shipoopi@ep:4x20; Gotta Give Up the Toad@yt:SQEhBai711o~^Grease: The anti-drug; This House Is Freakin' Sweet@yt:mtpCuJGFGgs~^Hawking keeps the beat
 Peter has fought them|.|Giant Chicken@giant-chicken~^Giant chicken fights:; Homer Simpson@clip:W2ROTka3VRXUv01iB3~Peter and Homer have a fight; Vladimir Putin@clip:3osBLfwEI4YWzzJaow~^Vladimir Putin: Peter's angry; Liam Neeson~^Liam Neeson: Peter brags
 Disasters that hit the family or friends|.|Flood@clip:vqUi1XLanCiyeb8R6P~^Floods: Meg is sent; Hurricane@clip:dzPJQk88M57DcTKhbK~^Hurricanes: The Griffins read; House fire@clip:M90fN81I1NyH6nwd8c~^Stewie burns the house down; Tunnel cave-in@clip:TH6OZA9BRgMo8f4XMY~^A tunnel to the Drunken Clam
 Cleveland's wives and kids|Cleveland|Donna; Loretta; Rallo; Cleveland Jr.
 
-Rooms in the Griffin house|.|Kitchen@clip:a4g52Rf0Tq3O5nEKCp~^New kitchen tiles; Basement@clip:9rwiBjGL8hl8eB67x2~putting a bar in the basement; Bathroom@clip:3o7aCYjUx4vvpBis2Q~died in the Griffins. bathroom; Nursery@clip:l0HlNcircjaT2VT2M~rug beside Stewie.s crib
-On the Quahog 5 news|anchor/reporter/weather|Tom Tucker; Tricia Takanawa; Ollie Williams; Joyce Kinney
-Jobs Peter has had|Peter|Firefighter@clip:l1J9FUbQcJvV9AuwU~^Up the pole; News anchor^2@clip:xT9IguV1GEtqJYBsLS~first hit as an anchor; Hospital nurse@yt:3eeEyUv1EvI/2~^Peter the volunteer nurse; Fisherman@ep:3x10~^Peter became a fisherman
-Things Stewie has built|Stewie|Time machine@yt:wpJm4mlDr5g/2~first time machine existed; Robot Brian@clip:52EZdbdYh0PKdPIWzd~^Robot Brian: Stewie.s; Shrink ray@yt:ZZcqCC5w5vg/2~builds a shrink ray; Weather machine@stewie~^What the weather machine
+"Road to" trips by Brian and Stewie|.|India@ep:14x20~^Road to India: (?!On our|The title); Germany?4@ep:7x3~^Road to Germany: (?!On our|The title); The North Pole@ep:9x7~^Road to the North Pole: (?!On our|The title); Las Vegas@ep:11x21~^Roads to Vegas: (?!On our|The title)
+Where the Griffins have traveled|.|Italy?3@yt:IdaOv5rF3Pk/2~Peter hated it until; Mount Everest@yt:eBr733gywHk/2~Griffins got to the top; Florida@clip:TArNJHf7c9AYxmCwVE~sends Peter and Lois here for a vacation; London@place:london~sent to the London Silly
+Meg leaves home for a while|.|Prison@yt:Qcenh4L4u_M/2~She went to prison for; Space program@yt:JXVpph8LUMw/1~^Martian Meg: Tired; Russia?1@yt:sjYe8XtnzyY/1~Meg is admired here; Amish country?2@yt:bp6sQgBnQvg/2~He met Meg when the Griffins
+Time machine stops for Stewie|.|The Titanic@ep:13x7~^Time machine: Brian and Stewie visit; The Super Bowl@yt:4c6btYNmVKE/2~get only as far as this game; The Big Bang@ep:9x16~^Stewie caused the Big Bang; Bible times@yt:HOF3S26b1K8/1~^Faith No More: Frustrated
 
 Episodes that are one long movie spoof|.|Blue Harvest@ep:6x1; It's a Trap!@ep:9x18; Fat Gun@ep:23x1; The Fatman Always Rings Twice@ep:20x9
 Everyday stops in Quahog|.|Goldman's Pharmacy@yt:PwT4QI_AJAI/1~^Mort Goldman:.*(pharmacy|pharmacist); The bank@place:quahog-bank; Animal shelter@place:animal-shelter~^The animal shelter:; Bowling alley?3@clip:YpYuedJn8AedIWmnoG~counter at the bowling alley
 Sports somebody in Quahog has tried|.|Baseball@clip:3oz8xJZBKvBRCLFvAA~gifted pitcher; Boxing@ep:9x5~stumbles into a boxing match; Golf@yt:5MXv46sKJLw/2~^Laundry and golf; Football@clip:YQBo9qKXmjH1VtQwVt~spot on the New England
 The usual booth at the Drunken Clam|Clam|Peter~^Peter's stand at the Clam; Quagmire; Cleveland; Joe
 
-Peter should not be holding this|.|Bazooka@clip:0tDgiPVG0UK1UNBgw5~with a bazooka; Chainsaw@clip:TpCql2eRfPwqes1rVG~^How the squirrel is orphaned; Magic wand@clip:g6FfuzgqpIqSQ6PXu7~^The magic wand wedding; Armed drone@yt:ROkg_4_UxrQ/2~^Peter arms a drone
-Lois at her worst|.|Stole Christmas@clip:O14dmBSaTZukmbIaia~^Christmas: Lois quits; Ran a wood chipper?1@clip:Me20JATlMeIpjyqteH~^Winter woods; Shoplifted@yt:L4ppmF9iG-0/2~brief shoplifting career; Faked being blind@clip:sTvvMTtGjZzDNLfnAg~^LASIK Instinct: (?!On our list/The title)
-Jobs Brian has had|.|Police dog@yt:C6N0VY803AU~^The Thin White Line: Joe; Cab driver@brian~^Deep Throats: Brian; Hotline worker@clip:3osBLeRI8yWprnheVO~^Martha: Brian's co-worker; Resort manager@yt:Ui5cBfz4mNA/1~^The Bermuda resort: Brian
-Stars who voice somebody in Quahog|Voiced by|Mila Kunis; Jennifer Tilly; Carrie Fisher; Sam Elliott
+Famous parts Peter has played|.|Noah?4@clip:kgCf3wLPIhGw2bfdjl~Peter fills his Noah story; Forrest Gump@clip:PHQqR72SznyehZY0uw~^Oscars Guy: Peter honors; Jim Morrison@clip:7ADWgYlD4XkkTBMCOm~^The Doors: Peter imagines; Rocky@peter~Peter casts himself as an Italian boxer
+Stewie dressed up as them|.|Sherlock Holmes@clip:35Uz4gDNJLgCAsjEfb~Stewie plays Sherlock Holmes; Elton John@clip:6vtXVKTV6bzHcUQnLj~Stewie as Elton John; Hannibal Lecter@clip:OMbbMViPO4PLCXSXf2~with Stewie as Hannibal; Cindy Lou Who?3@yt:PLwO4R9Ucvo/2~^Cindy Lou Stewie
+Brian in costume|.|Beer mascot?1@yt:shxq5fQTcvc~^Pawtucket Pete: After; Santa Claus@clip:H7ArEO5hvMvRRD3Emv~Brian goes as Santa; The Pink Panther@yt:_DZX64ZXNyo/2~A fellow animal asks; Snoopy@brian~^Two Snoopys
+Lois in costume|.|Marge Simpson@clip:NdYrsZ261wR2PCfgHB~Lois dresses as Marge; Princess Leia@lois~^Lois plays Princess Leia; FBI trainee@clip:e7cIHYp8lZdUY4JLLt~Lois is the FBI trainee and Stewie; Eve in the garden@clip:UUmVMLSdt2r69WZfh5~^Adam and Eve
 
 Peter got stuck in it|.|Couch@yt:XT8iuDlv87w/2~^Stuck to the couch; Tunnel@clip:JRaXqoo2Yj0dqBzDwR~^A tunnel to the Drunken Clam; Toilet@clip:xT0xeBz5EYvrNj6P8A~^High-powered toilet; Pumpkin@yt:ANwiypCCuJc/3~Peter hides inside a replacement
 They have died on the show|.|Angela~Peter's eulogy says she died; Mr. Weed@jonathan-weed~He choked to death; Francis@francis~unicycle, and he dies; Muriel@muriel-goldman~^Muriel Goldman was killed
@@ -1741,10 +1741,10 @@ Holidays with episodes of their own|.|Christmas@clip:OQXW8aNZfmhHVb3KJ2~^The Fir
 Animals that have moved in with the Griffins|.|Gray cat@clip:aZg6DWV1NCHDC41Pjz~^Pouncy: Meg's scheming cat; Baby squirrel@clip:KH8a5ZvncISVKcbq0B~Orphan raised by Chris and Stewie; Old parrot@yt:ehC4qphk8sM~^Gonzo the Parrot: Peter wanted; Evil Monkey?4~closet
 Gags fans never forget|.|Cool Whip@yt:nfVEvgWd4ek/2~^Cool Whip: Stewie leans; Buttscratcher!@yt:Fbw5fpy-tPQ~^"Buttscratcher!": Somewhere; Shut up, Meg!@clip:JuxKkUPP5zDTg3PJMC~^"Shut up, Meg": Meg opens; Peter's hurt knee@clip:3o6ZtpRoYe9wbyfcBi~^Peter hurts his knee: Someone
 
-Lois in costume|.|Marge Simpson@clip:NdYrsZ261wR2PCfgHB~Lois dresses as Marge; Santa suit?3@clip:OQXW8aNZfmhHVb3KJ2~sneaks home like the Grinch; FBI trainee@clip:e7cIHYp8lZdUY4JLLt~Lois is the FBI trainee and Stewie; Eve in the garden@clip:UUmVMLSdt2r69WZfh5~^Adam and Eve
-What Peter's body has been through|.|Stuck to the couch@yt:XT8iuDlv87w~^Stuck to the couch:; Arms torn off@clip:TATCP3a1diYKm1LPH1~^How Peter loses his arms; Burger stroke@peter~Thirty burgers in one sitting; White hair@clip:3gS1Vor9pVRn5b7cZB~because of his white hair
-Short-lived careers for Peter|.|Mall Santa@yt:VnBMw3Ys_F0~a mall Santa can get away; School principal?4@ep:15x18~Peter fills in as principal; Zookeeper@yt:9Ztr4OC5JRo~^Muscular zookeeper; Beer mascot@yt:2HPU1hZD8Wo~made Peter the company mascot
-Seen in the halls of Quahog's high school|.|Principal Shepherd; Connie D'Amico; Neil Goldman; Jake Tucker
+Businesses Peter has started|.|Mansion hotel?2@yt:v19o6ceQg68/2~^Peterschmidt Manor: Peter; Secret bar@yt:qUFfWXzZp20/2~^Peter's second secret bar; TV station@ep:4x14~^PTV: After; Family restaurant@ep:5x14~^Big Pete's House of Munch: Peter's
+Things Peter has bought|.|Racehorse@yt:uL37RDS2Qiw/1~racehorse; Jet ski?3@clip:DBxYzqqyYBxmN1aIof~^Lake Havasu; Tank?3@yt:F5SmUNYF-c8~comes home with a tank; Pet frog@yt:x8SlgnIBNjU/2~^The dead frog
+Peter has been up in the air on it|Peter|Hot-air balloon@clip:bSNAD93I1ih5cJ5LAL~^Pancake ER; Wingsuit@clip:3ohhwDHYYQ5Q2xsmGc~^Stryker Foxx: He took; Jet pack?2@yt:mbQhr4FC3Zw/2~^Jetpack Peter; Human kite@clip:szGgaszyqg9j4a8cNJ~loose skin
+Short-lived careers for Peter|.|Mall Santa@yt:VnBMw3Ys_F0~a mall Santa can get away; School principal@ep:15x18~Peter fills in as principal; Zookeeper@yt:9Ztr4OC5JRo~^Muscular zookeeper; Beer mascot?1@yt:2HPU1hZD8Wo~made Peter the company mascot
 
 Who Peter has dressed up as|Peter|Noah@clip:kgCf3wLPIhGw2bfdjl~^Noah.s Ark; Jim Morrison@clip:7ADWgYlD4XkkTBMCOm~imagines himself as Jim; The Terminator@yt:5ptR8hc5ZF4/2~look like the Terminator; The Godfather@clip:L7VC4c8iCfo2eLKecf~wrong kind of godfather|the wrong way
 Brian's romances|Brian|Jillian; Ida; Jess@clip:ZyvyAPmhfckShBU1iT~^Jess Schlotz: Brian; Ellie@clip:3o751ZuSk2zghvzN04~^Ellie: Show
@@ -1925,6 +1925,51 @@ Cleveland's family|.|Donna@donna-tubbs-brown~^Donna Tubbs-Brown:; Cleveland Jr.@
 Episode titles that hide Peter's name|.|Petergeist@ep:4x26; PeTerminator@ep:19x13; HTTPete@ep:16x18; Peternormal Activity@ep:14x4
 Ways Peter has gotten around|.|Hot air balloon?1@clip:bSNAD93I1ih5cJ5LAL~^Pancake ER; Jet ski@clip:DBxYzqqyYBxmN1aIof~^Jet skiing with Chris; Party bus@clip:2wWBF5MGbtgNcGYf4E~gets the guys hooked on party buses; Wingsuit@clip:3ohhwDHYYQ5Q2xsmGc~took Peter out to try flying
 They drop in for a joke again and again|.|Consuela; Kool-Aid Man; Greased-up Deaf Guy; Buzz Killington
+
+Movie titles rewritten for the family dog|.|Life of Brian@ep:12x6; Saving Private Brian@ep:5x4; Our Idiot Brian@ep:13x8; Play It Again, Brian@ep:6x10
+Animals Peter has spent time with|.|Snow monkeys@clip:igUg57ElvDG0bWEzM5~^Jigokudani; Talking dolphin@yt:ORAymXqGREY/1~^Billy Finn: Dolphin; Racehorse@yt:uL37RDS2Qiw/1~^Horses: Peter's racehorse; Bullfrog@yt:x8SlgnIBNjU/2~^The dead frog
+Peter has gotten stuck there|.|A toilet@clip:xT0xeBz5EYvrNj6P8A~^High-powered toilet; The couch@yt:XT8iuDlv87w/2~^Stuck to the couch; A doorway@yt:PDhECPxeKpw~^Another couch in the doorway; A tunnel@clip:JRaXqoo2Yj0dqBzDwR~^A tunnel to the Drunken Clam
+Characters who show up again and again|.|Giant Chicken^2@giant-chicken; Conway Twitty; Evil Monkey; Death
+
+Peter has turned into or played him|.|Fred Flintstone@clip:OFgIlzeatvJKqgfzkx~flickers into Homer; Homer Simpson?2@clip:YCYGAUOTRpcIisqdKJ~Peter comes through a hedge as Homer; Jim Morrison@clip:7ADWgYlD4XkkTBMCOm~^The Doors: Peter imagines; Noah@clip:kgCf3wLPIhGw2bfdjl~^Noah's Ark:
+Stars who played themselves on the show|.|Rob Gronkowski~^Rob Gronkowski: This; Glenn Close~^Glenn Close: Brian meets; Sean Penn~^Sean Penn is really; Stephen Curry~^Stephen Curry plays himself
+Rooms in the Griffin house|.|Living room@clip:lMcs0xFI3WczVses6I; Kitchen@clip:a4g52Rf0Tq3O5nEKCp~sunken kitchen; Basement@clip:qE5KYUTdWgkQa6OSWX~putting a bar in the basement; Bathroom@clip:2ZwylZb5m3lUD3Zz6D~^Toilet trouble: The most
+Part of life at the Pawtucket brewery|brewery/beer|Angela; Opie; Pawtucket Pat; Beer barrels@clip:XbVxCz2et4iVQSOc0y~^The brewery job began
+
+Written by Brian|.|A self-help book@ep:9x6~A quick self-help book; A stage play@ep:11x10~His play is a hit; A TV comedy@yt:VF-ANkCKYco/2~^Brian Griffin's House of Payne: Brian's; His own holy book@clip:Lp9lbVINXHy1yR24zd~He starts his own holy book
+Trips Peter has taken|.|Italy@yt:IdaOv5rF3Pk/1~Peter loves it so much; Mount Everest@yt:eBr733gywHk/2~pushed the Griffins into climbing; North Korea@yt:jQpmie71OHc/1~^North Korea: Peter ends up; Fire Island@yt:_avLMgS-cP8/1~A storm strands Peter
+The Swanson family|Swanson|Joe^4; Bonnie; Susie; Kevin@kevin-swanson
+Found at the Drunken Clam|.|Quagmire~^Quagmire tolerates Brian; Cleveland~^Don't Stop Believin': Peter; Jerome~^Jerome: .*Clam; Horace~^Horace:
+
+So very Brian|.|Writing a novel@clip:3o6Zt7Yq2gzB0detqw~^Brian the writer: Brian is always; Driving a Prius@yt:YK7UP8GVuMg~^Brian's Prius: The hybrid; Protesting@brian~^The Barista Cats: Quagmire; Ordering a martini@clip:l0HlFRdxWu5bZKKgE~^Brian's habits: Brian reaches
+Stewie is in charge|.|Horse ride empire?4@yt:uLtES69oo5g/1~^Stewie's horse ride empire; Snack captain race@clip:x8ZObwAkXIWe9yXVka~^The Candidate: Stewie; Trendy nightclub@yt:5SMFyVURrkI/2~let Stewie turn it into; School play@clip:PtxKUCskWsPFVmeJv3~^Shakespeare: Stewie directs
+Places in Quahog|.|The bank@place:quahog-bank; The post office@place:post-office~^The Quahog Post Office: Cleveland; Animal shelter@place:animal-shelter~^The animal shelter:; Coffee shop@place:sunny-side~^Sunny Side Cup:
+Animals that gave Peter trouble|.|Parrot@yt:ehC4qphk8sM~^Gonzo the Parrot: Peter wanted; Goats@yt:-NGxg9Fsu60/1~Peter tries to milk the male goats; Dolphin@yt:ORAymXqGREY/1~^Billy Finn: Dolphin; Racehorse@yt:uL37RDS2Qiw/1~Peter's racehorse needs
+
+Joe's medical history|.|Leg transplant@yt:XK2KYkMrHfc~A leg transplant has Joe; Cat allergy@clip:eHjbgISSEAIVGbiPur~^Joe's cat allergy:; Glass eye@joe~He has a glass eye; Sleepwalking@yt:z1tlHxQB2SA/1~Joe's sleepwalking party side
+How Lois got in trouble with the law|.|Shoplifting@yt:L4ppmF9iG-0~shoplifting career ended; Latte robbery@yt:Mgp0jZafoc4~Lois and Meg rob the coffee shop; Taking hostages@ep:19x15~then kidnaps the witnesses; Murder suspect@clip:LnEh8hh0vnuhKysn1m~^Lois becomes a murder suspect
+Jobs Brian has had|.|Police dog?1@yt:C6N0VY803AU~drug-sniffing police dog; Cab driver@brian~Brian becomes a cab driver; Hotline worker@clip:3osBLvlJd7AzggTRWo~co-worker at the hotline; Resort manager@yt:Ui5cBfz4mNA~^The Bermuda resort: Brian
+Not exactly human, but Peter knows them|.|God; Jesus; Death; Santa Claus@santa-claus
+
+Things Meg is good at|.|Basketball@yt:D9cBWCIn1zo~plays basketball; Bowling@clip:jrhwfLE0j9bI675mmc~serious bowler; Roller derby@meg~^Meg takes up roller derby; Getaway driving@yt:XMletdJHECA/2~^Hard Boiled Meg: Meg
+What Quagmire has been|.|Airline pilot@clip:YoZrV6a8gJ996mJnk1~Airline pilot, neighbor; Cat cafe owner@clip:h1orkUrUMAcF5ApcKO~new cat cafe closes; Castaway?3@clip:u5l6B8mAvenbOEuSOt~^Cast Away: Quagmire; Mayoral candidate@quagmire~Quagmire runs out of spite
+Peter playing somebody famous|.|Noah@clip:kgCf3wLPIhGw2bfdjl~^Noah's Ark:; Jim Morrison@clip:7ADWgYlD4XkkTBMCOm~Peter imagines himself as Jim; The Godfather@clip:DvhTssazxErR8rOmu7~hears "the Godfather"; Adam@clip:eJuJxdjAp5aoFm2Icr~^Adam and Eve
+Characters who died on the show|.|Muriel Goldman@muriel-goldman~Muriel.* is killed; Francis Griffin@francis~Francis.*died|killed.*Francis; Angela~after Angela died; Diane Simmons~sending her over a cliff
+
+Rooms in the Griffin house|.|Kitchen@clip:a4g52Rf0Tq3O5nEKCp~^New kitchen tiles; Basement@clip:9rwiBjGL8hl8eB67x2~putting a bar in the basement; Bathroom@clip:3o7aCYjUx4vvpBis2Q~died in the Griffins. bathroom; Nursery@clip:l0HlNcircjaT2VT2M~rug beside Stewie.s crib
+On the Quahog 5 news|anchor/reporter/weather|Tom Tucker; Tricia Takanawa; Ollie Williams; Joyce Kinney
+Jobs Peter has had|Peter|Firefighter@clip:l1J9FUbQcJvV9AuwU~^Up the pole; News anchor^2@clip:xT9IguV1GEtqJYBsLS~first hit as an anchor; Hospital nurse@yt:3eeEyUv1EvI/2~^Peter the volunteer nurse; Fisherman@ep:3x10~^Peter became a fisherman
+Things Stewie has built|Stewie|Time machine@yt:wpJm4mlDr5g/2~first time machine existed; Robot Brian@clip:52EZdbdYh0PKdPIWzd~^Robot Brian: Stewie.s; Shrink ray@yt:ZZcqCC5w5vg/2~builds a shrink ray; Weather machine@stewie~^What the weather machine
+
+Peter should not be holding this|.|Bazooka@clip:0tDgiPVG0UK1UNBgw5~with a bazooka; Chainsaw@clip:TpCql2eRfPwqes1rVG~^How the squirrel is orphaned; Magic wand@clip:g6FfuzgqpIqSQ6PXu7~^The magic wand wedding; Armed drone@yt:ROkg_4_UxrQ/2~^Peter arms a drone
+Lois at her worst|.|Stole Christmas@clip:O14dmBSaTZukmbIaia~^Christmas: Lois quits; Ran a wood chipper?1@clip:Me20JATlMeIpjyqteH~^Winter woods; Shoplifted@yt:L4ppmF9iG-0/2~brief shoplifting career; Faked being blind@clip:sTvvMTtGjZzDNLfnAg~^LASIK Instinct: (?!On our list/The title)
+Jobs Brian has had|.|Police dog@yt:C6N0VY803AU~^The Thin White Line: Joe; Cab driver@brian~^Deep Throats: Brian; Hotline worker@clip:3osBLeRI8yWprnheVO~^Martha: Brian's co-worker; Resort manager@yt:Ui5cBfz4mNA/1~^The Bermuda resort: Brian
+Stars who voice somebody in Quahog|Voiced by|Mila Kunis; Jennifer Tilly; Carrie Fisher; Sam Elliott
+
+Lois in costume|.|Marge Simpson@clip:NdYrsZ261wR2PCfgHB~Lois dresses as Marge; Santa suit?3@clip:OQXW8aNZfmhHVb3KJ2~sneaks home like the Grinch; FBI trainee@clip:e7cIHYp8lZdUY4JLLt~Lois is the FBI trainee and Stewie; Eve in the garden@clip:UUmVMLSdt2r69WZfh5~^Adam and Eve
+What Peter's body has been through|.|Stuck to the couch@yt:XT8iuDlv87w~^Stuck to the couch:; Arms torn off@clip:TATCP3a1diYKm1LPH1~^How Peter loses his arms; Burger stroke@peter~Thirty burgers in one sitting; White hair@clip:3gS1Vor9pVRn5b7cZB~because of his white hair
+Short-lived careers for Peter|.|Mall Santa@yt:VnBMw3Ys_F0~a mall Santa can get away; School principal?4@ep:15x18~Peter fills in as principal; Zookeeper@yt:9Ztr4OC5JRo~^Muscular zookeeper; Beer mascot@yt:2HPU1hZD8Wo~made Peter the company mascot
+Seen in the halls of Quahog's high school|.|Principal Shepherd; Connie D'Amico; Neil Goldman; Jake Tucker
 `;
 // Every fact in the data files as { name, text, ep }, so a card can show why it belongs. The site passes what it has already read; the check script reads the files.
 const puzzleFacts = ({ characters, spots, gags, cutaways, notes, lore, episodes, summaries, references, guides, canon }) => {
