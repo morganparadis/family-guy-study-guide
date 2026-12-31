@@ -74,6 +74,10 @@ const use = async (page, saved) => {
   for (const key of [' ', '1', '2', 'ArrowRight', 'ArrowDown', 'Enter', 'Escape']) { doing = 'pressing ' + key; tab.fire(tab.doc.activeElement || tab.doc.body, 'keydown', { key }); } await tab.settle(2500);
   // then plays on for a while, pressing whatever is there, so the end of a game is reached too
   if (/^(play\/|trivia|cards|fake)/.test(page)) for (let i = 0, r = 11; i < 100 && tab.hash === '#' + page; i++) { const l = tab.doc.querySelectorAll('main > section:not([hidden]) button').filter(e => !e.disabled && !e.closest('[hidden]')); if (!l.length) break; const el = l[(r = r * 16807 % 2147483647) % l.length]; doing = 'playing on, at ' + el.outerHTML.slice(0, 70).replace(/\s+/g, ' '); presses++; tab.fire(el, 'click'); await tab.settle(120); }
+  // a "Sort it out" board only ends after four wrong guesses or four right ones, so it is played to the end on purpose
+  const see = q => tab.doc.querySelectorAll('main > section:not([hidden]) ' + q).filter(e => !e.disabled);
+  for (let i = 0; i < 12 && see('[data-card]').length && see('[data-check]').length; i++) { doing = 'sorting cards'; tab.fire(see('[data-clear]')[0], 'click'); for (const n of [0, 1, 2 + (i >> 2), 7 + i % 4 - (i >> 2)]) { const c = see('[data-card]'); if (c.length) tab.fire(c[n % c.length], 'click'); } tab.fire(see('[data-check]')[0], 'click'); presses += 6; await tab.settle(200); if (see('[data-skip]').length) tab.fire(see('[data-skip]')[0], 'click'); await tab.settle(200); }
+  if (page.startsWith('play/sort') && see('[data-card]').length) say('The puzzle never ended', '#' + page);
   doing = ''; tab.close();
 };
 const LOOK = ['stewie time machine', 'the drunken clam', 'shipoopi', 'adam west', 'road to rhode island', 'giant chicken', 'five clues', 'james woods'];

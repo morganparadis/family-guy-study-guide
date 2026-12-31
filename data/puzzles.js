@@ -2,7 +2,7 @@
 // Each line is a group: what the four have in common | words that prove it in our own data files ("/" means "or") | card; card; card; card
 // After a card's name: ^2 it really fits group 2 as well, ?2 it only looks like it fits group 2, @slug whose picture to use (@- for none), ~words proof for just this card.
 // A card with ___ is an episode title with something missing, and the group's label starts with the missing part in quotation marks.
-// Add new puzzles at the end, so the daily order of the old ones stays put. Check them with: node scripts/check-puzzles.mjs
+// Puzzles 127 and on are the easy ones for Monday to Wednesday, so only easy ones go at the end (puzzles.js has the order of the days). Check them with: node scripts/check-puzzles.mjs
 const PUZZLES_RAW = String.raw`
 Killed by Stewie|Stewie.*kill/Stewie shot/fired first|Diane Simmons^2; Bertram; New Brian; Prince Faisal
 Quahog 5 News|anchor/reporter|Tom Tucker; Tricia Takanawa; Ollie Williams; Joyce Kinney
@@ -633,6 +633,396 @@ The chicken is back|Peter versus the chicken|Internal Affairs; Follow the Money;
 Peter loses his job|Peter gets fired|Trading Places; Three Directors; The Birthday Bootlegger; Peter Problems
 Fathers, sons, and hard feelings|Fathers and sons|Holy Crap; A House Full of Peters; Fat Gun; Papa Has a Rollin' Son
 Brian takes a stand|Brian has a cause|420; Cat Fight?1; Dog Gone; Row v. Wade
+
+Desserts|.|Pie; Cookies~^Cookies; Cake; Ice cream
+Breakfast foods|.|Pancakes?1~^Pancakes and waffles; Waffles; Eggs; Cereal
+Works, or worked, at the brewery|brewery|Peter?4; Opie; Angela; Fouad
+The rest of the Griffins|Griffin|Lois; Chris; Meg; Stewie
+
+Grandparents|father/mother/Lois/Peter|Francis; Thelma; Carter; Babs
+Peter's friends|friend/neighbor/the guys|Quagmire; Cleveland; Joe; Mort
+At the high school|school|Connie D'Amico; Neil Goldman?2; Principal Shepherd; Meg
+Stewie's things|Stewie|Rupert; Time machine; Ray gun~Stewie.s ray guns; Tricycle
+
+Video games|game/arcade|Pac-Man; Donkey Kong; Tetris~with a Tetris gag; Mario
+People from long ago|.|Abraham Lincoln; George Washington; Shakespeare; Leonardo da Vinci
+Works at Channel 5|anchor/reporter|Tom Tucker; Diane Simmons; Tricia Takanawa; Ollie Williams
+Has been in a fight with Peter|Peter|Ernie@giant-chicken~drop everything for a long; Homer Simpson~Peter and Homer have a fight; Jimmy Fallon; Donald Trump?2~during Peter's fight with Trump
+
+Lois has been one|Lois|Piano teacher?4; Boxer?2; Flight attendant; Mayor~Lois runs for mayor against Adam West
+Dogs|dog/golden retriever|Brian; New Brian; Vinny; Scooby-Doo
+Disney movies|.|Cinderella~from the 1950 film; The Lion King; The Little Mermaid; Aladdin
+Part of teen life|school|Cheerleaders~the other cheerleaders; Detention~serves detention with Bart; Principal Shepherd; School dance~at the school dance/at a school dance
+
+Voiced by Seth MacFarlane|Voiced by.*Seth MacFarlane|Peter; Stewie?3; Brian; Quagmire
+Somebody's wife|wife/marr/husband|Lois; Bonnie; Muriel; Donna
+Kids from other families|son/daughter/Cleveland/Joe/Mort|Rallo; Susie; Neil Goldman~Neil.s parents; Cleveland Jr.
+Where a "Road to" trip went|Road to|Germany; The North Pole; Las Vegas; India
+
+Songs from the show|sing/song/music|Surfin' Bird?2; Shipoopi; Can't Touch Me~music video that rewrites this MC Hammer; This House Is Freakin' Sweet~during .This House Is Freakin
+Animals|dog/chicken/monkey|Ernie the Giant Chicken; Evil Monkey; New Brian; Seabreeze
+Dads|father/dad/son/daughter|Peter; Joe; Cleveland; Carter
+Countries the Griffins have been to|Griffin/Peter/Lois/Chris/Brian/Stewie/family|Mexico; England~stay in London; Germany~by time machine; Italy
+
+Muppets|Muppet/Kermit/Sesame Street|Kermit; Miss Piggy; Big Bird; Cookie Monster?2
+Scary movie monsters and killers|killer/monster/slasher|Freddy Krueger; Jason Voorhees; Frankenstein; Chucky
+Lives at the Griffins' house|Griffin/Stewie|Stewie; Brian; Meg; Rupert
+Social media|app/site/tweet/post/username|Facebook; Instagram; TikTok; Twitter
+
+Famous songs on the show|song/sings/hit/favorite|Surfin' Bird; Don't Stop Believin'; Rock Lobster; Never Gonna Give You Up
+From Heaven, Hell, and beyond|.|Death; Jesus; God; The Devil
+Old sitcoms|sitcom|Cheers; Seinfeld; Happy Days; Full House
+Animals that talk|dog/Peter/Brian/Chris|Brian; Ernie@giant-chicken; Evil Monkey?2; Vinny
+
+Pops up out of nowhere for a laugh|.|Kool-Aid Man?3; Buzz Killington; Greased-up Deaf Guy; Ernie the Giant Chicken
+Lives in the Griffin house|Griffin|Peter; Lois; Chris; Brian
+Drinks|drink/.|Milk; Coffee; Beer~One beer and four straws; Wine
+Sports|play/team/game/fight/box|Baseball~minor-league baseball player; Hockey; Boxing~Lois wins her first fight; Football~leads a whole football stadium
+
+Movies they made fun of|.|Rocky~^Rocky:; Ghostbusters; Jurassic Park; Back to the Future
+Songs on the show|song/sing/cover/number/tune|"Surfin' Bird"; "Rock Lobster"?4; "Shipoopi"; "U Can't Touch This"~^U Can.t Touch This
+The Swanson family|Swanson/Joe|Joe; Bonnie; Kevin; Susie
+Lives in the water|.|Squid; Sharks; Dolphins; Turtles
+
+Reality and contest shows|show/contest/competition|Survivor; American Idol; America's Got Talent; Shark Tank?2
+Animals of the sea|.|Dolphin; Octopus; Lobster; Whale
+The Brown-Tubbs family|Cleveland|Cleveland Jr.; Donna; Rallo; Roberta
+Presidents|president|Bill Clinton; Donald Trump; Ronald Reagan; George Washington~on a level with George Washington
+
+Carter's family|Carter/Pewterschmidt/Griffin|Babs; Lois; Chris; Stewie
+Neighbors on Spooner Street|neighbor/Spooner|Joe; Quagmire; Cleveland; Herbert
+Sports|.|Football~leads a whole football stadium; Boxing~Lois wins her first fight; Bowling; Golf
+Hit movies the show jokes about|.|Rocky?3~Training montages; Titanic~that sunset scene; The Terminator; Ghostbusters
+
+Enemies of the Griffins|fight/kill/enemy/enemies/rival/identity thief/bully|James Woods; Bertram; Ernie the Giant Chicken; Connie D'Amico
+A Griffin has played it|Peter/Meg/Lois/Chris|Piano; Guitar~on an old one from their folk act; Trombone; Drums~She could play drums
+Star Wars characters|Star Wars|Darth Vader?1; Yoda; Princess Leia; Chewbacca
+Husbands|wife/marr/husband|Peter~She met Peter while he was working; Joe; Mort; Francis~She left Francis, took up
+
+Superheroes|hero/Superman/Batman|Batman; Superman; Spider-Man; Wonder Woman
+Kids at the high school|school|Connie D'Amico; Neil Goldman; Jake Tucker~got Chris in trouble at a school dance; Patty~Meg's redheaded friend
+Holidays|holiday/October/turkey/Day|Christmas; Halloween; Thanksgiving; Valentine's Day
+Important jobs around town|mayor/principal/physician/judge|Mayor West?1; Principal Shepherd; Dr. Hartman; The Judge
+
+Classic cartoon characters|cartoon/comic/Flintstone/Looney/gang|Popeye; Bugs Bunny; Scooby-Doo; Fred Flintstone
+Weapons Stewie has used|Stewie|Crossbow; Ray gun; Flamethrower; Grenades
+Things they always say|catchphrase/Meg/Swayze|Giggity; Victory is mine; Shut up, Meg@-; Road House?4
+Rooms at the Griffins' house|.|Attic~Peter claims the attic; Basement~falling down the basement stairs; Kitchen~in the yellow kitchen; Living room
+
+Disney cartoons|Disney|Aladdin; Bambi; Frozen; The Little Mermaid
+Odd fellows around Quahog|neighbor/fisherman/many jobs/legend|Herbert; Bruce?4; Seamus; Greased-up Deaf Guy
+Places in Quahog|.|The Drunken Clam; Goldman's Pharmacy; James Woods High@-; Pawtucket Brewery
+Action movie stars|actor/star/action|Liam Neeson; Bruce Willis; Chuck Norris; Sylvester Stallone
+
+Jobs Peter's friends have|Joe/Quagmire/Mort/Cleveland|Police officer; Airline pilot; Pharmacist; Mail carrier
+Jobs Brian has had|Brian|Writer~on the staff of The New Yorker; Teacher~Brian.s stint in the job; Drug-sniffing dog?1~police drug dog; Car salesman~dealership that hired Brian
+Women and girls of Quahog|She /her |Bonnie; Consuela; Tricia Takanawa; Connie D'Amico
+Carter's things|Carter|Mansion~move into Carter.s mansion; Yacht~Peter and Carter won him over; Greyhound; Steel company~owns a steel company
+
+Famous singers|sing/star/moves|Madonna; Cher; Elton John; Michael Jackson?3
+Has a mustache|.|Cleveland@cleveland~Cleveland gets excited about a mustache museum; Tom Tucker~birthmark under his mustache; Wild West~He has had his mustache; Tom Selleck~Tom Selleck's mustache is alive
+Monsters from the movies|monster/monkey/Godzilla/slasher|Jason Voorhees; Frankenstein; King Kong; Godzilla
+Apps on your phone|app/site/service/Uber|Netflix; YouTube; Tinder; Uber
+
+Quahog 5 News|anchor/report/news|Tom Tucker; Tricia Takanawa; Joyce Kinney; Diane Simmons
+Dogs|dog|Brian; Vinny; New Brian; Jasper
+Cartoon stars from other shows|.|Homer Simpson; Bugs Bunny; Fred Flintstone; SpongeBob
+At the high school|school|Connie D'Amico; Neil Goldman; Principal Shepherd?2; Chris
+
+Got into a fight with Peter|Peter|Giant Chicken; Homer Simpson~Peter and Homer have a fight; Donald Trump~Peter and Donald Trump fight; Liam Neeson
+Breakfast cereals|cereal/bowl/scoops/NASA|Trix; Cocoa Puffs; Raisin Bran; Count Chocula?4
+"Road to" trips for Brian and Stewie|Road to|Rhode Island; North Pole; Las Vegas; India
+Monsters|.|Frankenstein~monster takes a job approving; Zombies; Vampires; Mummy~mummy costume
+
+Comics from the newspaper|comic/Snoopy/Charlie Brown|Garfield; Popeye; The Family Circus; Peanuts?2
+Desserts|.|Cookies; Cake; Pie; Ice cream
+The guys at the Clam|Clam/guys|Peter~sing Journey at the Clam; Quagmire~Quagmire, and Joe sing this Journey; Joe~and Joe sing this Journey; Cleveland@cleveland~Peter, Cleveland, Quagmire, and Joe sing this
+Famous vacation spots|.|The Grand Canyon; Niagara Falls; Mount Rushmore; Disney World
+
+Instruments a Griffin has played|play|Piano; Drums?2; Saxophone; Violin~Peter plays the violin at an elegant
+Rock bands|band/rock/Journey|KISS; The Beatles; Aerosmith; Journey?4~sing Journey at the Clam
+The kids and the dog|Griffin|Stewie; Chris; Meg; Brian
+Science fiction hits|.|Star Trek; Star Wars; E.T.; Back to the Future
+
+Things the Griffin dad dreamed up|Peter|Petoria?2; Petercopter; Hindenpeter; Church of the Fonz~Fonz
+Real countries on the show|Griffin/Peter/Lois/Chris/Brian/Stewie/family|Mexico; Ireland~Irish village; Italy; South Korea
+Kids from other families|son/daughter/Cleveland/Joe/Mort|Susie; Kevin; Neil Goldman~Neil.s parents; Rallo
+Somebody's wife|wife/marr/husband|Lois; Bonnie; Loretta; Babs
+
+Brian's things|Brian|Martinis; Prius; Tennis balls; Novel~Brian the writer: Stewie grills him about the novel
+Quagmire's things|Quagmire|"Giggity"; Airplane?4~owns both a monoplane; Wig; Persian cat~His Persian has
+Stewie's things|Stewie|Teddy bear; Ray guns; Big Wheel; Time machine
+Peter's things|Peter|"Surfin' Bird" record; Hindenpeter; Bad knee~Peter trips on the way home; Fishing boat~Peter buys a boat and hunts
+
+Toys|.|Lego; Barbie; G.I. Joe; Mr. Potato Head
+At church|church|Priest; Bible; Communion wine?3; The Pope~even the Pope approved
+Drinks|.|Martini; Beer; Rum; Milk
+Bad guys|.|Darth Vader; Evil Stewie; The Joker; Diane Simmons
+
+Movies full of songs|.|Grease~"Summer Nights" from this musical; The Sound of Music; Mary Poppins; The Wizard of Oz
+Babies and little kids|baby/Stewie/five|Stewie; Susie; Rallo; Bertram
+Movie stars|star/actor|Tom Cruise; Tom Hanks; Will Smith; Kevin Bacon?4
+Things to drink|drink/soda/beer/Kool-Aid|Red Bull; Diet Coke; Kool-Aid@-; Beer
+
+Things Joe has|Joe|Wheelchair~along the bank in his wheelchair; Police car; Wheelchair ramp~ramp from Joe.s house; Police hat~borrows Joe.s hat
+Things Brian has|Brian|Martini; Prius?1; Dog collar~Brian without his collar; Unfinished novel~His long-suffering novel
+Neighbors on Spooner Street|neighbor/Spooner|Quagmire; Cleveland; Herbert; Bonnie
+Griffins|Griffin|Peter; Lois; Meg; Chris
+
+Robots|robot|Robot Brian; C-3PO; Terminator; Transformers
+Video games|game|Pac-Man; Donkey Kong; Angry Birds?3; Punch-Out!!~Punch-Out!!
+Birds|.|Parrot; Pigeon; Owl; Ostrich
+Jobs Peter has had|Peter|Paparazzo; School principal~Peter fills in as principal; Press secretary; Club DJ
+
+Cars|.|Prius; Hummer; DeLorean?4; Cadillac Escalade
+On the Enterprise|Star Trek|Captain Kirk; Spock; Picard; Worf
+Older folks|elderly/father/mother|Herbert; Carter; Babs@barbara; Thelma
+Movie heroes|movie/film/boxer/wizard|Indiana Jones; James Bond; Rocky; Harry Potter
+
+Pop stars|.|Britney Spears; Taylor Swift; Miley Cyrus; Justin Bieber
+Where a "Road to" trip went|Road to|Germany; The North Pole?3; India; Rhode Island
+Comes to the house in December|Christmas/Santa/elves|Santa Claus; Reindeer; Christmas tree~town.s giant Christmas tree; Presents
+Peter's friends|friend/neighbor/the guys|Quagmire; Cleveland; Joe; Seamus
+
+Movies the show has spoofed|movie/film/.|Star Wars; Jaws; Back to the Future; Raiders of the Lost Ark
+Things Stewie has built|Stewie|Time machine?1; Weather machine; Mind control device; Shrink ray~builds a shrink ray
+The Brown family|Cleveland|Loretta; Donna; Rallo; Cleveland Jr.
+Regulars at the Clam|Clam/bar|Peter~Peter gives up work to sit in the Clam; Quagmire~Quagmire shares a table at the Drunken Clam; Joe~Joe turns up at the Clam; Mort~Peter admits at the Clam that he paid Mort
+
+Cartoons|.|The Flintstones; The Jetsons; Scooby-Doo; Peanuts?3
+Sea creatures|.|Lobsters?3; Squid; Sharks; Dolphins
+Good for a quick dinner|.|Pizza; Tacos; Sandwiches; Hot dogs
+Covers the news in Quahog|anchor/reporter/weather|Tom Tucker; Tricia Takanawa; Ollie Williams; Joyce Kinney
+
+Cities somebody visited|.|London; Paris; New Orleans; New York City
+Famous American sights|.|Mount Rushmore; Grand Canyon; Niagara Falls?1; The White House
+Around Quahog|Quahog/Clam/brewery/Griffin|Drunken Clam; Spooner Street; James Woods High; Pawtucket Brewery
+Not from this world|.|Jesus; God; Death; The Devil
+
+Game shows|game show/contest/show|Jeopardy!; Wheel of Fortune; The Price Is Right; Family Feud?3
+Presidents|president|Bill Clinton; George W. Bush; Barack Obama; Abraham Lincoln
+The rich side of the family|Lois/Pewterschmidt|Lois; Carter Pewterschmidt; Babs@barbara; Patrick@patrick-pewterschmidt
+Sports|.|Football; Golf; Tennis; Bowling
+
+Songs they sing or play|song/hit/number|Shipoopi; Baby Got Back; Surfin' Bird; Sweet Caroline?3~singing along to this Neil Diamond
+Famous bad guys|villain/killer/Vader/Lecter/Krueger|Darth Vader; Hannibal Lecter; Freddy Krueger; Lex Luthor
+Teenagers|teen/school/son/daughter|Chris; Meg; Neil Goldman; Connie D'Amico
+Fast food places|chain/fast food/KFC|McDonald's; Subway; KFC; Taco Bell
+
+Goes with Stewie|Stewie|Rupert; Time machine?4; Ray gun; Tricycle
+Goes with Brian|Brian|Prius; Martini; Novel; Collar
+Game show hosts|host|Alex Trebek; Pat Sajak; Bob Barker; Regis Philbin
+Science fiction hits|.|Star Trek; The Matrix; Transformers; Back to the Future?1
+
+Body parts that caused trouble|.|Knee~Peter hurts his knee; Kidney; Teeth; Legs~Joe gets his legs back
+Fairy tales|.|Little Red Riding Hood; Cinderella; Jack and the Beanstalk; Three Little Pigs?3
+Farm animals|.|Cows; Goats; Horses; Ducks
+On the job around Quahog|doctor/Mini-Mart/pharmacist/owner|Mort Goldman; Carl; Dr. Hartman; Jerome
+
+Has it in for a Griffin|.|James Woods; Diane Simmons; Evil Monkey?2; Connie D'Amico
+Mascots from ads|mascot/cereal|Kool-Aid Man; Tony the Tiger; Toucan Sam; Count Chocula
+Other cartoon shows|cartoon/family/Hank|The Flintstones; The Jetsons; The Simpsons; South Park?4
+Cities the family has seen|.|New York City; San Francisco; Las Vegas; Paris
+
+Scary movies they spoofed|.|The Shining; Jaws; Poltergeist; The Silence of the Lambs
+What people in Quahog do for a living|pilot/police/pharmacist/maid|Pilot~Airline pilot; Police officer~Police officer and neighbor; Pharmacist; Maid~Maid and union leader
+Funny TV shows|sitcom/comedy/show|The Office?2; Scrubs; Saturday Night Live; How I Met Your Mother
+Famous toys|toy|G.I. Joe; LEGO; Slinky; Etch A Sketch
+
+Superheroes|.|Superman; Batman; Spider-Man; The Hulk
+TV comedies|.|Seinfeld; The Office; Cheers?3; Saved by the Bell
+Places in Quahog|Quahog/Clam/brewery/Mort/Cleveland|Drunken Clam; Goldman's Pharmacy; Pawtucket Brewery; Cleveland's Deli
+Strange ones who keep popping up|.|Kool-Aid Man?1; Evil Monkey; Greased-up Deaf Guy; Consuela
+
+Died and stayed dead|die/dead/kill/death/murder|Diane Simmons; Muriel; Francis; Loretta
+Cartoon stars from other shows|.|Homer Simpson?3; Bugs Bunny; Popeye; Scooby-Doo
+Regulars at the Clam|Clam/bar/drink|Peter~Peter gives up work to sit in the Clam; Quagmire~Quagmire shares a table at the Drunken Clam; Cleveland~Cleveland is jumpy at the Clam; Joe~Joe turns up at the Clam
+Places in Quahog|.|Hospital~hospital pranks; Church~organist at the local church; Police station; High school~name the high school after him
+
+Real stars who turn up in Quahog|actor/Quahog/homecoming/moving in|James Woods; Ryan Reynolds; Taylor Swift; Rob Gronkowski?2
+Sports|.|Football; Boxing; Hockey; Basketball
+Snacks|snack/cookies/chips|Twinkies; Oreo; Doritos; Pringles
+Married to one of the guys|wife/Lois|Lois; Bonnie; Donna; Loretta
+
+Presidents|president|Bill Clinton; Donald Trump; Ronald Reagan; George W. Bush
+Known for a job in town|mayor/doctor/principal/anchor|Mayor West?1; Dr. Hartman; Principal Shepherd; Tom Tucker
+Griffins|Griffin|Lois; Meg; Chris; Stewie
+Parts of the Griffin house|Griffin/Peter/Chris/Stewie/Brian|Kitchen~Peter turns the kitchen floor; Basement~bar in his basement; Attic~secret tea party in the attic; Closet~Former resident of Chris
+
+Things they always say|.|"Giggity"; "Road House"; "Shut up, Meg"; "Whaaa?"~"Whaaa\?"
+Space stories|.|Star Wars; Star Trek; E.T.; Lost in Space
+Musicals|musical/Broadway/number/fiddler|The Sound of Music; Hamilton; Fiddler on the Roof; Cats
+Stewie's gadgets|Stewie/teleporter|Time machine; Teleporter?2; Mind control device; Ray gun
+
+Shows for little kids|children/preschool/cartoon/puppet|Sesame Street; SpongeBob SquarePants; Caillou; Peppa Pig?2
+Farm animals|.|Cow; Horse; Goat; Pig
+Movie stars|actor/movie/comedian|Robin Williams; Patrick Swayze; Drew Barrymore~Voiced by Drew Barrymore; Tom Selleck
+Women of Quahog|.|Consuela; Tricia Takanawa; Bonnie; Angela
+
+The Swanson family|Joe/Bonnie/Swanson|Joe; Bonnie; Susie; Kevin
+Quahog 5 News|anchor/report/weather|Tom Tucker; Tricia Takanawa; Ollie Williams; Diane Simmons
+Animals|dog/chicken/monkey|Brian; Evil Monkey; Ernie the Giant Chicken; Vinny
+Places in Quahog|bar/pharmacist/store/brewery/high school|The Drunken Clam?3; Goldman's Pharmacy; Pawtucket Brewery; Adam West High~James Woods High became Adam West High
+
+Businesses Peter started|Peter/bar in/restaurant|Restaurant~pays for a restaurant; Food truck; Detective agency; Basement bar~runs a bar in his basement
+Big chain stores|.|IKEA; Blockbuster; Starbucks?1; Walmart
+Apps and streaming|.|Netflix; Hulu; Instagram; Twitter
+Neighborhood kids|son/daughter/baby/kid|Cleveland Jr.; Jake Tucker; Neil Goldman~School newspaper editor; Susie Swanson
+
+Weapons Stewie has had|Stewie|Crossbow; Rocket launcher; Time bomb; Ray gun
+Sports teams|.|Patriots; Red Sox; Mighty Ducks?3; Yankees~roots against the New York Yankees
+Birds|.|Chicken; Owl; Falcon; Pigeon
+From the Pawtucket Brewery|brewery|Opie; Angela; Fouad; Pawtucket Pat
+
+TV comedies|.|The Office?2; The Brady Bunch; Three's Company; The Golden Girls
+Buildings in town|.|Post office?1; Animal shelter; Bank~^The bank:; Bus station
+Odd ones who keep popping up|.|The Phony Guy; Buzz Killington; Evil Monkey; Greased-up Deaf Guy
+Instruments|.|Piano; Violin; Guitar; Drums
+
+Somebody dressed up as one|dress/suit/costume/goes as/goes out/disguise|Banana; Waffle?2~as a waffle; Horse?3~Peter goes as a horse; Santa Claus~Brian goes as Santa
+Breakfast foods|.|Pancakes~^Pancakes and waffles; Eggs; Cereal; Toast
+Zoo animals|.|Giraffes; Elephants; Bears; Penguins
+Lois's rich family|Pewterschmidt|Carter; Babs; Carol; Patrick
+
+The Griffin dad's rides|Peter|Petercopter; Hindenpeter; Fishing boat~Peter buys a boat and hunts; Pickup truck~Peter imagines his pickup
+Built by the baby in the family|Stewie|Time machine?1~Stewie builds the first one; Mind control device; Weather machine~Stewie builds a weather m; Robot Brian~Stewie's mechanical copy
+Neighbors of the Griffins|neighbor|Quagmire; Cleveland~calmest man on Spooner; Joe; Bonnie~Bonnie Swanson: Joe.s wife
+Fast food places|.|McDonald's; Arby's; Taco Bell; Pizza Hut
+
+Husbands|wife/marr/husband|Peter~She met Peter while he was working; Joe; Mort; Cleveland
+Enemies of the Griffins|fight/kill/enemy/enemies/rival/identity thief|Ernie the Giant Chicken; James Woods; Bertram; Diane Simmons~He shot Diane Simmons from a distance
+Star Wars characters|Star Wars|Darth Vader?2; Han Solo; Chewbacca; Luke Skywalker
+Holidays|Quahog/Griffin/episodes/Peter/Stewie|Christmas; Halloween; Thanksgiving~Quahog Thanksgiving Day Parade; Valentine's Day~Valentine.s Day in Quahog
+
+Other TV shows|.|The Simpsons; Cheers?2; Star Trek; Bob's Burgers?2
+Places to eat or drink|bar/food/restaurant/pancake/burger|The Drunken Clam; McDonald's; Burger King; Flappy Jack's
+Voiced by Seth MacFarlane|Voiced by.*Seth MacFarlane|Peter; Brian; Quagmire; Carter
+Moms|mother/mom/son/daughter|Loretta~Cleveland and Loretta.s son; Bonnie; Babs; Muriel~Neil.s parents
+
+Jobs Peter has had|Peter|Fisherman~commercial fishing boat; Towel boy; Toy factory worker~Peter lost his job at the toy factory; Mall Santa
+Jobs Peter's friends have|Joe/Quagmire/Mort/Cleveland|Police officer; Airline pilot; Pharmacist; Deli owner
+Jobs Lois has had|Lois|Piano teacher; Flight attendant?2; Boxer; Mayor~so Lois runs for mayor
+Songs from the show|sing/song/music|Shipoopi; Surfin' Bird; Rock Lobster~Peter sings .Rock Lobster; You've Got a Lot to See
+
+Singers|sing/song/music|Michael Jackson; Billy Joel; Kenny Loggins; Barry Manilow
+Has a mustache|mustache|Cleveland~Peter erases Cleveland; Tom Tucker; Tom Selleck~mustache is alive; Wild West
+Soda|.|RC Cola; Tab~Stewie sips a Tab; Crystal Pepsi; Dr Pepper?4
+Doctors, real or made up|.|Dr. Hartman; Dr. Seuss; Dr. Frankenstein; Doctor Who
+
+Teenagers|school/teen/son|Chris~Chris borrows the time machine to undo; Kevin; Cleveland Jr.; Connie D'Amico
+Not of this world|.|God; Jesus; Death; The Devil
+Stewie's things|Stewie|Rupert?4; Time machine; Ray gun~Stewie.s ray guns; Overalls
+Famous puppets|Muppet/Sesame/Kermit|Kermit; Miss Piggy; Big Bird; Cookie Monster
+
+The Brown family|Cleveland|Donna; Rallo; Cleveland Jr.; Roberta
+The Griffin kids and their pet|Griffin|Meg; Chris; Stewie; Brian
+Real famous people|.|James Woods; Bill Clinton; Conway Twitty; Ryan Reynolds
+Quagmire's things|Quagmire|Airplane~owns both a monoplane; Cat?2~Quagmire.s pampered Persian cat; Wig; Hawaiian shirt~Hawaiian shirts
+
+Wars|.|Civil War; World War II; Iraq War; Vietnam War
+Movies|.|Star Wars?1; Harry Potter; Indiana Jones; The Wizard of Oz
+The kids' grandparents|Griffin/Pewterschmidt|Carter; Babs; Thelma; Francis
+On the road|.|Taxi; School bus~as a school bus driver whom moms; Motorcycle; Ambulance
+
+Scares or bothers Stewie|Stewie|Santa Claus?2~Stewie is terrified of him; Tooth Fairy; Broccoli; Queen album?3~robot on a Queen album
+Part of Christmas|.|Presents~sells the television to pay for presents; Nativity scene; Reindeer; Christmas tree
+Bands|.|KISS; The Beatles; Aerosmith; The Rolling Stones
+Quahog wives|wife/marr|Lois; Bonnie; Donna; Muriel
+
+"Road to" trips|Road to|Rhode Island; North Pole; Las Vegas; Germany
+Sports|.|Football?3; Golf~^Golf:; Hockey; Bowling
+Teens at the high school|high school/James Woods High/Meg|Meg~principal, and Meg; Chris~trombone at Chris; Connie D'Amico~Head cheerleader and; Neil Goldman~School newspaper editor
+Ways to get around|.|Hot-air balloon; Bicycle; Helicopter; Taxi~^Taxis
+
+Real famous men on the show|.|James Woods; Adam West~mayor named Adam West; Liam Neeson; Conway Twitty?3
+Disasters that hit the town|Quahog/town/hurricane|Hurricane~sold the bar after a hurricane; Flood~after a flood struck; Fire~^Up in flames; Y2K
+Instruments|.|Tuba; Bagpipes; Accordion; Banjo
+Lives near the Griffins|neighbor|Quagmire; Cleveland~calmest man on Spooner; Joe; Herbert
+
+Movie stars|actor/star/movie|James Woods; Ryan Reynolds; Mel Gibson; Brad Pitt
+Where people in Quahog go|bar/pharmacist/store/brewery/high school|James Woods High?1; The Drunken Clam; Goldman's Pharmacy; Pawtucket Brewery
+The Swanson family|Joe/Bonnie/Swanson|Joe; Bonnie; Susie; Bud
+Things Brian has|Brian|Martini; Prius; Tennis ball; Dog collar~Brian without his collar
+
+The Griffins|Griffin|Peter; Lois; Meg; Chris
+Works at Channel 5|anchor/reporter|Tom Tucker; Tricia Takanawa; Ollie Williams; Joyce Kinney
+Movies they spoofed|.|Jaws; Titanic~Jack bobs in the icy water; Home Alone; Ghostbusters
+Board games|game|Monopoly; Operation; Trivial Pursuit; Twister?3
+
+Late-night hosts|talk show/host/comedian|Conan O'Brien; Jay Leno; Jimmy Fallon; David Letterman
+Places Brian and Stewie went together|Road to/Brian and Stewie/Stewie and Brian|Las Vegas; Germany; India; The North Pole?4
+Jobs Peter has had|Peter|Fisherman~becomes a fisherman; Uber driver~drives for Uber; Principal~Peter fills in as principal; Football player~spot on the New England Patriots
+Christmas characters|Christmas/Santa/holiday|Santa Claus; The Grinch; Frosty@-~Frosty the Snowman; Rudolph@-~Rudolph the Red-Nosed
+
+Fantasy stories|.|Harry Potter; The Lord of the Rings; Game of Thrones; The Chronicles of Narnia
+Goes with Quagmire|Quagmire|Giggity; Cats; Wig; Airplane?3
+Action movies|.|Top Gun; Die Hard; The Matrix; Raiders of the Lost Ark
+Foods|.|Pizza; Tacos; Pancakes; Hot dogs
+
+Movies the show has spoofed|.|Star Wars; The Wizard of Oz; Jaws; The Godfather?2
+Dads|father/dad/son/daughter|Peter; Francis; Cleveland~Cleveland and Loretta.s son; Joe~Joe and Bonnie.s son
+Pops up out of nowhere for a laugh|.|Greased-up Deaf Guy; Kool-Aid Man; Conway Twitty; Buzz Killington
+Things Stewie has built|Stewie|Time machine; Mind control device; Teleporter; Clones
+
+Superheroes|hero/super/.|Superman; Batman; Spider-Man; Wonder Woman
+Known for a job in town|mayor/doctor/maid/pharmac|Mayor West?1; Dr. Hartman; Consuela; Mort
+Ways people get around|drive/ride/car/rolls/Petercopter|Prius; Police car; Petercopter; Tricycle
+Dogs|dog/greyhound|Brian; Vinny; New Brian; Seabreeze
+
+Board games|.|Monopoly; Stratego; Sorry!~play Sorry!; Operation
+Game shows|.|Jeopardy!~Jeopardy!; Wheel of Fortune; Family Feud; The Price Is Right
+Candy|candy|Butterfingers; Reese's Pieces; Tootsie Roll; Blow Pop~Blow Pop
+Things they always say|.|"Giggity"; "Road House"; "Cool Whip"?3; "Shut up, Meg"
+
+Presidents|.|Abraham Lincoln?2; Bill Clinton; Ronald Reagan; George W. Bush
+Geniuses from history|.|Albert Einstein; Shakespeare~^Shakespeare; Mozart; Leonardo da Vinci
+Drinks|.|Martini; Beer; Milk; Soda
+Women of Quahog|.|Lois; Bonnie; Consuela; Tricia Takanawa
+
+The Simpsons|Simpson|Homer?3; Bart; Marge; Lisa
+Pop stars|singer/star|Britney Spears; Taylor Swift; Justin Bieber; Lady Gaga
+Peter's buddies|Peter/guys|Quagmire; Cleveland@cleveland; Joe; Mort
+Fast food places|chain/fast food/restaurant|McDonald's; Burger King; Taco Bell; Arby's
+
+Has had a fight with Peter|Peter|Ernie the Giant Chicken; Homer Simpson~Peter and Homer have a fight; Donald Trump~Peter and Donald Trump fight; Liam Neeson~Peter brags that he could beat up Liam
+Singers|sing/song/concert/pop|Barry Manilow; Conway Twitty; Frank Sinatra Jr.; Britney Spears
+Famous puppets|Muppet/Sesame/Kermit|Kermit; Big Bird?1; Oscar the Grouch; Cookie Monster
+Lois's parents and kids|Lois/Griffin/Pewterschmidt|Carter; Babs; Meg; Stewie
+
+Fairy tales and storybooks|fairy tale/fly/queen|Cinderella; Snow White; Three Little Pigs; Peter Pan?2
+The Griffins|Griffin|Lois; Chris; Stewie; Brian
+Big stores|store/retailer/Shop/chain|Walmart; IKEA; Costco; Home Depot
+Big TV dramas|drama/series/dragons|Breaking Bad; Game of Thrones; Law & Order; The Walking Dead
+
+Famous athletes|boxer/quarterback/football/golf/court|Tom Brady; Rob Gronkowski; Mike Tyson; O.J. Simpson
+The Brown-Tubbs family|Cleveland|Cleveland@cleveland; Donna; Rallo; Cleveland Jr.
+Peter took it for a ride|Peter|Petercopter; Hindenpeter; Popemobile; Pickup truck
+Famous toys|toy/dolls/puzzle/tricycle|Barbie; Rubik's Cube; Mr. Potato Head; Big Wheel?3
+
+The Griffin dad's rides|Peter|Hindenpeter; Petercopter; Fishing boat; Station wagon~Peter.s car is a station wagon
+Carter's things|Carter|Yacht?1~Peter and Carter won him over; Mansion~move into Carter.s mansion; Steel company~owns a steel company; CNN
+Teenagers|school/teen/son|Meg~queen bee of Meg.s high school; Kevin; Neil Goldman; Connie D'Amico
+Little kids|baby/kid/child/boy/girl|Stewie; Susie; Rallo; Olivia
+
+From heaven, hell, or the North Pole|.|God; Jesus; The Devil; Santa Claus
+A Griffin has played it|Peter/Meg/Lois/Chris|Piano?4; Violin; Drums~She could play drums; Saxophone
+Moms|mother/mom/son/daughter|Lois; Bonnie; Babs; Donna
+Found in a bar|bar/table/Clam/beer|Beer~One beer and four straws; Jukebox~on the jukebox at the Clam; Darts~Andy Capp at darts; Pool table
+
+From Star Wars|Star Wars|Darth Vader; Han Solo; Chewbacca; Yoda
+The Swansons|Swanson|Joe; Bonnie; Kevin; Susie
+Breakfast cereals|cereal|Trix; Lucky Charms; Cocoa Puffs; Count Chocula
+Stewie's inventions and weapons|Stewie|Time machine; Weather machine; Mind control device; Ray gun?1
+
+Jobs Peter has had|Peter|Fisherman; Mall Santa?4; Uber driver~Peter drives for Uber; Farmer~Peter buys a farm
+On the Quahog 5 news|anchor/reporter/weather|Tom Tucker; Tricia Takanawa; Ollie Williams; Diane Simmons
+Movies they made fun of|.|Star Wars; Jaws; E.T.; Titanic~^Titanic:
+Holidays|.|Halloween?3; Thanksgiving; Valentine's Day~they spent one Valentine; Christmas
+
+Rooms in the Griffin house|.|Attic~tea party in the attic; Basement~a bar in his basement; Kitchen~Peter turns the kitchen floor; Living room
+Movies|.|Jaws; Twister?3~this film was in production; Ghostbusters; Titanic~^Titanic:
+Bad weather|.|Tornado; Blizzard; Sandstorm; Hurricane
+The guys at the Drunken Clam|Clam|Peter~Peter responds to the news that the Drunken Clam; Quagmire~shares a table at the Drunken Clam; Cleveland~Cleveland is jumpy at the Clam; Joe~Joe turns up at the Clam
 `;
 // Every fact in the data files as { name, text, ep }, so a card can show why it belongs. The site passes what it has already read; the check script reads the files.
 const puzzleFacts = ({ characters, spots, gags, cutaways, notes, lore, episodes, summaries, references, guides, canon }) => {
