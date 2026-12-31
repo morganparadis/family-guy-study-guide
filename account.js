@@ -55,7 +55,7 @@ const makeAccount = ({ db, box, temp, net, crypt, now = () => Date.now(), wait =
   };
   const sync = () => { clearTimeout(timer); timer = 0; if (busy) { again = true; return busy; } if (!read(SESSION)) return Promise.resolve(false); api.state = 'saving'; api.changed?.(); return busy = run().then(ok => { api.state = ok ? 'saved' : 'late'; return ok; }, () => { api.state = 'late'; return false; }).then(ok => { busy = null; api.changed?.(); if (again) { again = false; touch(); } return ok; }); };
   const touch = () => { if (!timer && read(SESSION)) timer = wait(() => { timer = 0; sync(); }, 5000); };
-  const wipe = () => { for (const k of [GAME, FAKE, EGGS, PLAYER, SESSION, SYNC, POINTS, 'fg-name']) box.removeItem(k); };
+  const wipe = () => { for (const k of [GAME, FAKE, EGGS, PLAYER, SESSION, SYNC, POINTS, 'fg-name', 'fg-profile']) box.removeItem(k); };
 
   const b64 = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   const api = {

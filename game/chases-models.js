@@ -9,12 +9,13 @@ export const makeModels = THREE => {
     return { put, box, cyl, done }; };
   const INK = '#17171c', STEEL = '#c3cad1', GOLD = '#ffc91a', DEEP = '#d99300', RED = '#d2161e', CREAM = '#fff3d0';
   const make = {
-    // two ribbed half shells, radius about 1; the hinge is at -z
-    clam() { const k = kit(); for (const s of [1, -1]) { const g = new THREE.SphereGeometry(1, 44, 12, 0, PI * 2, 0, PI / 2), P = g.attributes.position;
+    // two ribbed half shells, radius about 1; the hinge is at -z. The band and the bead around the rim follow the same ribs, so nothing shows through between the shells
+    clam() { const k = kit(), rib = (x, z) => 1 + .07 * Math.cos(Math.atan2(x, z + 1.05) * 15) * Math.min(1, Math.hypot(x, z + 1)), rim = g => { const P = g.attributes.position; for (let i = 0; i < P.count; i++) { const x = P.getX(i), z = P.getZ(i), d = Math.hypot(x, z) || 1, r = rib(x / d, z / d); P.setXYZ(i, x * r, P.getY(i), z * r * (z < 0 ? .86 : 1.04)); } g.computeVertexNormals(); return g; };
+      for (const s of [1, -1]) { const g = new THREE.SphereGeometry(1, 44, 12, 0, PI * 2, 0, PI / 2), P = g.attributes.position;
         for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i), a = Math.atan2(x, z + 1.05), out = Math.min(1, Math.hypot(x, z + 1)), r = 1 + .07 * Math.cos(a * 15) * out; P.setXYZ(i, x * r, s * (y * .8 * r + .05), z * r * (z < 0 ? .86 : 1.04)); }
         if (s < 0) { const ix = g.index.array; for (let i = 0; i < ix.length; i += 3) { const t = ix[i]; ix[i] = ix[i + 1]; ix[i + 1] = t; } } g.computeVertexNormals();
         k.put(g, (x, y, z) => Math.cos(Math.atan2(x, z + 1.05) * 15) > -.35 ? (Math.abs(y) > .6 ? '#ffe37a' : GOLD) : DEEP); }
-      k.put(new THREE.TorusGeometry(1.0, .05, 6, 40).rotateX(PI / 2).scale(1.02, 1, .98), '#7a4a00');
+      k.put(rim(new THREE.CylinderGeometry(1, 1, .14, 44, 1, true)), '#7a4a00'); k.put(rim(new THREE.TorusGeometry(1, .085, 8, 88).rotateX(PI / 2)), '#7a4a00');
       k.box(.7, .34, .3, 0, 0, -.93, '#b87400'); k.cyl(.05, .09, .2, 0, .8, -.35, INK); k.box(.3, .02, .3, .3, .74, .35, RED); return k.done(); },
     // a flatbed with a striped skirt and bunting; the clam sits in the cradle
     float() { const k = kit(); for (let i = 0; i < 12; i++) for (const s of [-1, 1]) k.box(.72, 1.1, .1, s * 1.9, .75, -3.96 + i * .72, i % 2 ? RED : CREAM, g => g.rotateY(PI / 2)); for (let i = 0; i < 5; i++) for (const s of [-1, 1]) k.box(.76, 1.1, .1, -1.52 + i * .76, .75, s * 4.3, i % 2 ? RED : CREAM);
