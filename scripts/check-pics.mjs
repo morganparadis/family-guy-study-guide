@@ -20,8 +20,10 @@ for (const [text, want] of [['Scenes from The Prince of Tides', ''], ['Scenes fr
 is('a clip of the moment', pics.exact(ep, 'Boats')?.clip?.[1], 'P-HERE'); is('both names on a video', pics.exact(ep, 'One')?.film?.[0] + pics.exact(ep, 'Two')?.film?.[0], 'VIDEO000001VIDEO000001');
 is('part of a name is not a match', pics.exact(ep, 'Boat'), null); is('the right name in the wrong episode', pics.exact(far, 'Boats'), null);
 const cut = (title, used = new Set(), e = ep) => pics.cut({ ep: e, title, text: '', by: [], ref: '' }, used);
-is('Lois in this episode', cut('Lois plays').clip?.[1], 'L-HERE'); is('Peter in this episode', cut('Peter rows').clip?.[1], 'P-HERE');
+is('Lois in this episode', cut('Lois plays the piano').clip?.[1], 'L-HERE'); is('Peter in this episode', cut('Peter rows a rowboat').clip?.[1], 'P-HERE');
+is('no clip of the same person doing something else', cut('Lois plays golf').clip, undefined); is('nor of Peter', cut('Peter naps').clip, undefined);
+is('no borrowed joke from another episode', cut('Peter naps in a kayak').clip, undefined);
 is('no picture of somebody else first', cut('Mort sings a song').clip, undefined);
-const twice = new Set(); is('not the same clip twice', cut('Lois plays', twice).clip?.[1] === cut('Lois plays', twice).clip?.[1], false);
-{ const used = new Set(['https://static.tvmaze.com/uploads/images/medium_landscape/0/2.jpg', 'P-FAR']), got = Array.from({ length: 9 }, (_, i) => cut('Peter thinks ' + i, used, far).clip?.[1]); is('a clip of some other moment is not lent out', got.includes('P-FAR') || got.includes('P-HERE'), false); }
+const twice = new Set(); is('not the same clip twice', cut('Lois plays the piano', twice)?.clip?.[1] === cut('Lois plays the piano', twice)?.clip?.[1], false);
+{ const used = new Set(['https://static.tvmaze.com/uploads/images/medium_landscape/0/2.jpg', 'P-FAR']), got = Array.from({ length: 9 }, (_, i) => cut('Peter thinks ' + i, used, far)?.clip?.[1]); is('a clip of some other moment is not lent out', got.includes('P-FAR') || got.includes('P-HERE'), false); }
 console.log(n, 'picture tests,', bad, 'failures'); process.exitCode = bad ? 1 : 0;

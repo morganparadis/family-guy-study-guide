@@ -1,6 +1,8 @@
 // Chooses the picture for any entry: the clip of that exact moment, else a photo of the thing being joked about, else the
 // character it is about, else nothing: a picture that has nothing to do with the entry is worse than no picture. Used by app.js in the browser and by scripts/pages.mjs.
 // Every picture says what it shows: { src, alt, tag, credit, film, clip, x, y, z, exact }.
+// Clips that show a character and nothing else in particular. Only these may stand in where the entry has no picture of its own: a clip of some other joke beside it makes no sense.
+const PORTRAITS = new Set('fsyMR4HBUFk3lcQ2UE G9pyXyhF4DvcNmo5gk bde85oEbffF2pv6b6g 3o6ZtkAstZU7sTvXTa l0HlSH2gsSrxJySnS 3o6ZsW4XzMcebhkU2k l0HlL6eH6eEew5FpS lMcs0xFI3WczVses6I a4g52Rf0Tq3O5nEKCp 3o6ZsWCu4NcOvsKZFK gFQd7bUNkGeofst5AM I4qsVBZgPfhnzFrdu1 SSW9Zjm6PZNFCvSiWk l0Hlw6v6R9tPGSm5y Y1JUwqDqyyHY6pDjtE 9OwfgrZ4Bx1WSBTcVn AWTS6DVm0ZDQAiX5je 3o6fJ8OjWIY3V2Ot1u l0HlQT4h30nIPXSDu l0HlSFMhjVbgyA32U s9dKhzelUrW8F1PkjL kIEhyLQxaxlsrrY6tu 3o6Zt7Yq2gzB0detqw l0HlVkAozCkrWSP2E J5S3cgHv6Vgwi6Zpo3 l0HlHG22IVsIJ7ctO GMDARlwmCh1QP6kWwu IbnxoZlNVBnZp9Dkg7 N8KM3NnnUeTxit1ujX 3o7aCUko4B2b7qEGti l0HlybxFjFI1qpJkY 3o6ZsYuVInbzlsBLJC 3o6ZtpR8NgjdoNrQdi lJ648OQ9aJqE6wT8mL hrCRrmwwlf5XEJ6e9q DMLqcZmP2xvIYd8Wh7 3o6Zthlx9pWwOjCxbi 5jUExDpi6GuUwsQOD1 JLMW4MIBVrVbn1mrVE 3o752ijE1tjdqmFtwQ'.split(' '));
 const makePics = ({ clips, videos = [], frames = {}, stills, refPics, people, FACE, PIC }) => {
   const bySlug = new Map(), byEp = new Map(), push = (m, k, v) => m.has(k) ? m.get(k).push(v) : m.set(k, [v]);
   for (const c of clips) { push(bySlug, c[0], c); if (c[3]) push(byEp, c[3], c); }
@@ -27,9 +29,12 @@ const makePics = ({ clips, videos = [], frames = {}, stills, refPics, people, FA
   // a moment from the same episode that shows what the entry is about: its person, or at least two of its words. Anything less is left out
   // the one whose caption has the most in common with the entry comes first; one that shows somebody else comes last
   const SMALL = new Set('the and for with from that this his her him she has have was who its into about after before when while they them their peter\'s'.split(' ')), wordsOf = t => new Set(String(t || '').toLowerCase().replace(/['’]s\b/g, '').split(/[^a-z0-9à-ÿ]+/).filter(w => w.length > 2 && !SMALL.has(w)).map(w => w.replace(/(?:ing|ed|s)$/, '')));
+  // more than the person has to match: a plain portrait, or a word of the entry that is not somebody's name
+  let namesAre; const alike = (say, want) => { namesAre ||= wordsOf(people.map(p => p.name).join(' ') + ' ' + Object.values(SHORT).join(' ')); for (const w of wordsOf(say)) if (want.has(w) && !namesAre.has(w) && !COMMON.has(w)) return true; return false; };
+  const COMMON = new Set('say says tell talk look get got goe make take one two out over old new man guy back down off home house room family scene couch asking ask him all not just'.split(' '));
   const fresh = (e, used, text = '', slug = '') => {
     if (!e) return null; used ||= new Set(); const want = wordsOf(text); let best, top = -9;
-    const weigh = (id, say, make, who) => { if (used.has(id)) return; const cast = whoIn(say, e); let n = slug ? who === slug || cast === slug ? 2 : who || cast ? -1 : 0 : 0; for (const w of wordsOf(say)) if (want.has(w)) n++; if (n > top) { top = n; best = { id, make }; } };
+    const weigh = (id, say, make, who) => { if (used.has(id) || !PORTRAITS.has(id) && !alike(say, want)) return; const cast = whoIn(say, e); let n = slug ? who === slug || cast === slug ? 2 : who || cast ? -1 : 0 : 0; for (const w of wordsOf(say)) if (want.has(w)) n++; if (n > top) { top = n; best = { id, make }; } };
     for (const c of byEp.get(e.s + 'x' + e.e) || []) weigh(c[1], c[2], () => ofClip(c, 'From this episode'), c[0]);
     for (const f of shotsOf.get(key(e)) || []) weigh(f.src, f.alt.slice(22), () => f);
     if (!best || top < 2) return null; used.add(best.id); return best.make();
@@ -62,7 +67,7 @@ const makePics = ({ clips, videos = [], frames = {}, stills, refPics, people, FA
   const who = (slug, seed, e, used) => {
     const tag = label.get(slug) || '';
     // a clip that belongs to some other entry is never lent out as a plain picture of the person
-    if (seed) { const all = bySlug.get(slug) || [], plain = all.filter(c => !c[4]), mine = e ? all : plain.length > 2 ? plain : all, here = e ? mine.filter(c => c[3] === e.s + 'x' + e.e) : [], pool = here.length ? here : e && plain.length > 2 ? plain : mine; if (pool.length > 2 || here.length) { let i = hash(seed) % pool.length; for (let n = 0; used && used.has(pool[i][1]) && n < pool.length; n++) i = (i + 1) % pool.length; if (!used?.has(pool[i][1])) { used?.add(pool[i][1]); return ofClip(pool[i], tag); } if (pool !== mine || e) return who(slug, seed, null, used); return ofClip(pool[i], tag); } }
+    if (seed) { const all = bySlug.get(slug) || [], want = wordsOf(seed), mine = all.filter(c => PORTRAITS.has(c[1])), here = e ? all.filter(c => c[3] === e.s + 'x' + e.e && (PORTRAITS.has(c[1]) || alike(c[2], want))) : [], pool = here.length ? here : mine; if (pool.length) { let i = hash(seed) % pool.length; for (let n = 0; used && used.has(pool[i][1]) && n < pool.length; n++) i = (i + 1) % pool.length; if (!used?.has(pool[i][1])) { used?.add(pool[i][1]); return ofClip(pool[i], tag); } if (pool !== mine) return who(slug, seed, null, used); } }
     if (seed && used) { if (used.has('face ' + slug)) return null; used.add('face ' + slug); } // one portrait per list, then scenes
     const [id, kind = 'medium_portrait', x = 50, y = 12, z = 1] = PIC[slug] || []; if (id) return { src: tv(id, kind), alt: tag, tag, x, y, z };
     const f = FACE[slug], c = f && (typeof f[1] === 'string' ? [slug, f[1], tag] : (bySlug.get(slug) || [])[f[1]]); return c ? { ...ofClip(c, tag), x: f[2], y: f[3] ?? 30, z: f[4] } : null;
@@ -81,8 +86,8 @@ const makePics = ({ clips, videos = [], frames = {}, stills, refPics, people, FA
   // a character's own page: a photo of the thing named, then only pictures of that character, then the portrait of somebody else the line names. No picture beats an unrelated one
   const about = (p, f, used) => {
     const r = once(refIn(f.text), used); if (r) return r;
-    for (const e of f.eps) { const c = (byEp.get(e.s + 'x' + e.e) || []).find(c => c[0] === p.slug && !c[4] && !used.has(c[1])); if (c) { used.add(c[1]); return ofClip(c, 'From this episode'); } }
-    const own = (bySlug.get(p.slug) || []).filter(c => !c[4] && !used.has(c[1])); if (own.length) { const c = own[hash(f.text) % own.length]; used.add(c[1]); return ofClip(c, label.get(p.slug)); }
+    for (const e of f.eps) { const c = (byEp.get(e.s + 'x' + e.e) || []).find(c => c[0] === p.slug && !used.has(c[1]) && (PORTRAITS.has(c[1]) || alike(c[2], wordsOf(f.text)))); if (c) { used.add(c[1]); return ofClip(c, 'From this episode'); } }
+    const own = (bySlug.get(p.slug) || []).filter(c => PORTRAITS.has(c[1]) && !used.has(c[1])); if (own.length) { const c = own[hash(f.text) % own.length]; used.add(c[1]); return ofClip(c, label.get(p.slug)); }
     for (const s of [p.slug, ...cast(f.text.replaceAll(p.name, '').replace(/(James Woods|Adam West) (Regional |High)/g, ''), f.eps[0])]) if (!used.has('face ' + s) && !(bySlug.get(s) || []).some(c => used.has(c[1]))) { const q = who(s); if (q) { used.add('face ' + s); return q; } }
     return null;
   };

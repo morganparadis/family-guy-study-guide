@@ -2,8 +2,8 @@
 // drawCanon(id, h) fills #v-canon. canonBits.clash is also used by the home page, search, and episode pages.
 const canonBits = h => {
   const { esc, code, epHref, card, showPic, pics } = h, ep = e => `<a href="${epHref(e)}">${code(e)}, ${esc(e.title)}</a>`;
-  // a line that names nobody ("He turns up alive") shows the person the conflict is about. When both sides would get the same picture, it runs once, across the top
-  const pic = (s, used, c) => { const about = pics.whoIn(s.text, s.ep) || pics.whoIn(c.title) || c.who.find(w => pics.who(w)); return showPic(pics.moment(s.ep, used, s.text) || pics.who(about, s.text, s.ep, used) || pics.who(about)); };
+  // each line shows the person the conflict is about, not whoever else the line happens to name. When both sides would get the same picture, it runs once, across the top
+  const pic = (s, used, c) => { const about = pics.whoIn(c.title) || pics.whoIn(s.text, s.ep) || c.who.find(w => pics.who(w)); return showPic(pics.moment(s.ep, used, s.text) || pics.who(about, s.text, s.ep, used) || pics.who(about, s.text) || pics.who(about)); };
   const side = (label, s, p) => `<div class="said"><div class="shot">${p}<span class="tag">${label}</span></div><p>${esc(s.text)}</p><p class="meta">${ep(s.ep)}</p></div>`;
   const sides = (c, used) => { const a = pic(c.first, used, c), b = pic(c.later, used, c), one = !a || !b || a === b; return `${one && (a || b) ? `<div class="shot wide">${a || b}</div>` : ''}<div class="sides${one ? ' bare' : ''}">${side('First', c.first, one ? '' : a)}${side('Later', c.later, one ? '' : b)}</div>`; };
   return {
