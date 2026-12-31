@@ -1,8 +1,10 @@
 // The "Sort it out" puzzles, all written for this site. A blank line starts a new puzzle: four groups of four, and only one way to sort them.
 // Each line is a group: what the four have in common | words that prove it in our own data files ("/" means "or") | card; card; card; card
 // After a card's name: ^2 it really fits group 2 as well, ?2 it only looks like it fits group 2, @slug whose picture to use (@- for none), ~words proof for just this card.
+// A picture can also be @photo:a name in data/refpics.js, @place:a slug in data/spots.js, @ep:5x3 (a scene from that episode), @clip:a GIPHY id, or @yt:a video id/1 to 3 (a frame of it).
+// With no @, a card looks for a character by that name, then a photo of that thing.
 // A card with ___ is an episode title with something missing, and the group's label starts with the missing part in quotation marks.
-// Puzzles 127 and on are the easy ones for Monday to Wednesday, so only easy ones go at the end (puzzles.js has the order of the days). Check them with: node scripts/check-puzzles.mjs
+// The first 204 are retired (puzzles.js says why). From 205 on, every card needs a picture, every puzzle mixes kinds of things, and only names a regular viewer knows may be on a card. Check them with: node scripts/check-puzzles.mjs
 const PUZZLES_RAW = String.raw`
 Killed by Stewie|Stewie.*kill/Stewie shot/fired first|Diane Simmons^2; Bertram; New Brian; Prince Faisal
 Quahog 5 News|anchor/reporter|Tom Tucker; Tricia Takanawa; Ollie Williams; Joyce Kinney
@@ -1023,18 +1025,518 @@ Rooms in the Griffin house|.|Attic~tea party in the attic; Basement~a bar in his
 Movies|.|Jaws; Twister?3~this film was in production; Ghostbusters; Titanic~^Titanic:
 Bad weather|.|Tornado; Blizzard; Sandstorm; Hurricane
 The guys at the Drunken Clam|Clam|Peter~Peter responds to the news that the Drunken Clam; Quagmire~shares a table at the Drunken Clam; Cleveland~Cleveland is jumpy at the Clam; Joe~Joe turns up at the Clam
+
+Bands|band/concert/music/song|KISS; AC/DC~guitarist Angus; Aerosmith; Queen~killed this band
+US cities|.|Boston^1@photo:Boston~drunken night all over this city; New Orleans; San Francisco; Nashville
+Peter's friends|friend/neighbor/pharmac|Cleveland^2; Quagmire; Joe; Mort
+Sitcoms|sitcom/show/TV|Cheers; Full House; Seinfeld; Happy Days
+
+Star Wars movie actors|.|Carrie Fisher; Harrison Ford?3; Billy Dee Williams; Samuel L. Jackson^2
+Famous Jacksons|.|Michael Jackson; Reggie Jackson; Bo Jackson; Jesse Jackson
+Cars|.|DeLorean DMC-12; Ferrari~casino winnings; Toyota Prius; Audi
+Brian and Stewie took a "Road to" here|Road to|Germany@ep:7x3; India@ep:14x20; The North Pole@ep:9x7; Europe@ep:3x20
+
+Actors who have played Batman|.|George Clooney^3; Ben Affleck; Christian Bale; Robert Pattinson
+Famous Adams|.|Adam West^1~Batman is finally; Adam Sandler; Adam Levine; Adam Carolla
+Famous Georges|.|George Washington; George Harrison; George Foreman; George Takei
+Movies Family Guy has spoofed|.|Jaws; Star Wars; The Wizard of Oz; North by Northwest
+
+Fairy tales|.|Jack and the Beanstalk^2; Little Red Riding Hood^3; Cinderella; Rumpelstiltskin
+Jacks|.|Jack Nicholson; Jack Daniel's; Jack and Jill; Jack Be Nimble
+There's a color in the name|.|Betty White; Jack Black^2; Red Bull; Blue Man Group
+Famous dogs|.|Brian; Lassie; Scooby-Doo; Clifford the Big Red Dog^3
+
+Rappers|.|Eminem?2; Kanye West; Jay-Z; Ice-T?4
+Candy|.|M&M's; Baby Ruth?3; Snickers; Twizzlers
+Baseball stars|.|Babe Ruth?2; David Ortiz; Wade Boggs; Derek Jeter
+Soft drinks|.|Coca-Cola; Dr Pepper; 7 Up; Mountain Dew
+
+___ Jackson|.|Michael@photo:Michael Jackson~Michael Jackson; Samuel L.@photo:Samuel L. Jackson~Samuel L\. Jackson; Bo@photo:Bo Jackson~Bo Jackson; La Toya@photo:La Toya Jackson~La Toya Jackson
+___ Williams|.|Robin@photo:Robin Williams~Robin Williams; Ollie@ollie-williams~Ollie Williams; Ted@photo:Ted Williams~Ted Williams; Billy Dee@photo:Billy Dee Williams~Billy Dee Williams
+___ Griffin|.|Peter^1; Meg; Chris; Kathy@photo:Kathy Griffin~Kathy Griffin
+___ Smith|.|Will@photo:Will Smith~Will Smith; Maggie@photo:Maggie Smith~Maggie Smith; Kevin@photo:Kevin Smith~Kevin Smith; Kurtwood@photo:Kurtwood Smith~Kurtwood Smith
+
+___ White|.|Betty@photo:Betty White~Betty White; Barry@photo:Barry White~Barry White; Vanna@photo:Vanna White~Vanna White; Snow@photo:Snow White and the Seven Dwarfs~Snow White
+___ King|.|Stephen@photo:Stephen King~Stephen King; Don@photo:Don King~Don King; Burger@photo:Burger King~^Burger King: Peter wonders; Martin Luther@photo:Martin Luther King Jr.~keeps confusing him with other people called Martin
+___ Stewart|.|Jon@photo:Jon Stewart~Brian uses Stewart as the point; Martha@photo:Martha Stewart~Martha Stewart; Rod@photo:Rod Stewart~Rod Stewart; Patrick^4@photo:Patrick Stewart~Patrick Stewart
+___ Pewterschmidt|.|Carter; Barbara@barbara; Carol@carol-west; Lois
+
+Al ___|.|Pacino@photo:Al Pacino~Al Pacino; Gore@photo:Al Gore~Al Gore; Capone@photo:Al Capone~Al Capone; Harrington@al-harrington~Al Harrington
+Bill ___|.|Clinton^4@photo:Bill Clinton~Presidents: Bill Clinton parties; Gates@photo:Bill Gates~^Bill Gates: The Microsoft; Maher@photo:Bill Maher~Bill Maher; Belichick@photo:Bill Belichick~^Bill Belichick
+Joe ___|.|Biden@photo:Joe Biden~^Joe Biden: The vice; Pesci@photo:Joe Pesci~Joe Pesci; Rogan@photo:Joe Rogan~Joe Rogan; Swanson@joe~Joe Swanson
+George ___|.|Foreman@photo:George Foreman~George Foreman; Clooney@photo:George Clooney~George Clooney; Takei@photo:George Takei~George Takei; Washington@photo:George Washington~George Washington
+
+Famous pairs|.|Simon & Garfunkel; Sonny & Cher; Abbott and Costello; Starsky & Hutch
+Ice cream|.|Ben & Jerry's?1; Haagen-Dazs; Breyers; Baskin-Robbins?1
+Magic and mind-reading acts|.|Siegfried & Roy^1; Harry Houdini; David Blaine; The Amazing Kreskin
+Olympic athletes|.|Mark Spitz; Greg Louganis; Nancy Kerrigan; Tara Lipinski
+
+Chris ___|.|Farley@photo:Chris Farley~Chris Farley; Pratt@photo:Chris Pratt~Chris Pratt; Griffin@chris~Chris Griffin; Daughtry@photo:Chris Daughtry~^Chris Daughtry:
+Steve ___|.|Martin^1@photo:Steve Martin~Steve Martin; Harvey@photo:Steve Harvey~Steve Harvey; Buscemi@photo:Steve Buscemi~Steve Buscemi; Guttenberg@photo:Steve Guttenberg~Steve Guttenberg
+Adam ___|.|West@mayor-west~Full name: Adam West; Sandler@photo:Adam Sandler~Adam Sandler; Levine@photo:Adam Levine~Adam Levine; Carolla@photo:Adam Carolla~Adam Carolla
+Stores|.|Walmart; IKEA; Costco; Best Buy
+
+Painters|.|Pablo Picasso; Vincent van Gogh; Banksy; Jackson Pollock
+A US state is in the name|.|Georgia O'Keeffe^1; Virginia Woolf; Denzel Washington; Hannah Montana@ep:8x5
+Pop stars|.|Britney Spears; Katy Perry; Lady Gaga; Miley Cyrus?2
+Places in Quahog|.|The Drunken Clam@clip:3o6Zthlx9pWwOjCxbi; The brewery@clip:XbVxCz2et4iVQSOc0y; Goldman's Pharmacy@yt:PwT4QI_AJAI/1; Adam West High@yt:5RK8dxe6RYg/1
+
+Jobs Peter tried|Peter|Nurse@yt:3eeEyUv1EvI/2; Firefighter@clip:l1J9FUbQcJvV9AuwU; Baseball coach@yt:V5TBrEGNqzM/2~Peter, a coach for; Supreme Court justice@yt:WPDfTusJjVI/2~lands on the Supreme Court
+Jobs his friends and neighbors have|.|Airline pilot@quagmire~^Glenn Quagmire.*pilot; Police officer?1@joe~^Joe Swanson.*(police/cop); Mail carrier@cleveland~^Cleveland Brown.*mail; Pharmacist@mort~^Mort Goldman.*pharma
+Classic toys|.|Barbie; Slinky; Mr. Potato Head; Etch A Sketch
+More than human|.|God; Jesus; Death; The Devil
+
+Last names of famous Toms|Tom|Tucker@tom-tucker; Selleck@photo:Tom Selleck; Cruise?3@photo:Tom Cruise; Brady^2@photo:Tom Brady~Tom Brady: Peter's
+New England Patriots people|.|Rob Gronkowski; Julian Edelman; Bill Belichick; Robert Kraft
+Vacation spots|.|Las Vegas; Disneyland; Niagara Falls; Cabo San Lucas
+Snacks|.|Doritos; Cheetos; Oreo; Fritos
+
+Country singers|.|Dolly Parton; Garth Brooks; Shania Twain; Conway Twitty
+Share a word pilots say on the radio|.|Kenny Rogers^1; Fred Rogers; Will Rogers; Roger Moore
+Has had a fight with Peter|fight/brawl/fought/punch|Giant Chicken@giant-chicken; Homer Simpson@clip:W2ROTka3VRXUv01iB3~Heard in the fight with Homer/fight.*Homer Simpson/Homer Simpson.*fight; Donald Trump; Liam Neeson
+Sit-down restaurant chains|.|Olive Garden; Applebee's; Chili's; Denny's
+
+Famous conflicts, one of them in space|.|Star Wars; World War I; Vietnam War; American Civil War^2
+The USA is in the name|.|American Dad!; American Gothic; American Airlines; An American in Paris
+Christmas favorites|.|Santa Claus; A Christmas Carol; Jingle Bells; It's a Wonderful Life~annoyed to learn
+Episode titles that twist a movie title|.|Saving Private Brian?1@ep:5x4; Cool Hand Peter@ep:10x8; Passenger Fatty-Seven@ep:15x10; Grumpy Old Man@ep:10x9
+
+Real TV news anchors|.|Anderson Cooper~Anderson Cooper spin; Dan Rather; Katie Couric; Peter Jennings
+On the Quahog news|.|Tom Tucker?1; Tricia Takanawa; Ollie Williams?4; Diane Simmons
+TV channels|.|CNN; HBO~^HBO:; Nickelodeon; PBS
+Comedians|.|Robin Williams; Jerry Seinfeld; Chris Farley; Bob Hope
+
+Movie directors|.|Michael Bay^2; Quentin Tarantino; Wes Anderson; Alfred Hitchcock
+Famous Michaels|.|Michael Jackson; Michael Caine; Michael Bublé; Michael J. Fox^3
+Foxes|.|Megan Fox; Redd Foxx; Fox News; 20th Century Fox fanfare
+Movies Family Guy has spoofed|.|Rear Window; Jaws; Planet of the Apes; The Naked Gun
+
+Start with a word for a cat or dog|.|Pet Shop Boys; Pet Sematary; PetSmart; Pet Rock^2
+A word for a stone is in there|.|Kid Rock; Rock Band; Rocket Man; Rocky Balboa^3
+Boxers|.|Muhammad Ali; Mike Tyson; George Foreman; Oscar De La Hoya
+"Road to" trips by Brian and Stewie|Road to|Germany@ep:7x3~Road to Germany; India@ep:14x20~Road to India; The North Pole@ep:9x7~Road to the North Pole; The Multiverse@ep:8x1~Road to the Multiverse
+
+Share the color of snow|.|Barry White; Betty White; Vanna White; The White House
+Share the color of night|.|Jack Black; Back in Black; The Black Eyed Peas; Orange Is the New Black
+Fairy tale and storybook characters|.|Snow White^1@photo:Snow White and the Seven Dwarfs; Pinocchio; Cinderella; The Little Mermaid
+Found at the Pawtucket brewery|brewery/beer|Peter; Angela; Opie; Pawtucket Pat
+
+Could all be called Taylor|.|Taylor Swift; James Taylor^2; Elizabeth Taylor; Taylor Hanson
+Same first name|.|James Woods; James Franco; James Gandolfini; James Lipton
+Board games|.|Yahtzee; Stratego; Trivial Pursuit; Hungry Hungry Hippos
+Students at Adam West High|school|Chris; Meg; Neil Goldman; Connie D'Amico
+
+Members of the Beatles|.|John Lennon; Paul McCartney; George Harrison?3; Ringo Starr@photo:Ringo Starr~Ringo writing
+Cars|.|Volkswagen Beetle?1; Ferrari~^Ferrari:; Toyota Prius; DeLorean@photo:DeLorean DMC-12
+Stars of the "Star Wars" movies|.|Harrison Ford?2; Carrie Fisher; Liam Neeson; Natalie Portman
+US presidents|.|Abraham Lincoln?2; Richard Nixon; Barack Obama; John F. Kennedy
+
+Classic cartoons|.|The Flintstones; The Jetsons; Popeye?3; Looney Tunes
+Sitcoms|.|Cheers; Full House; Seinfeld; The Honeymooners
+Mascots that sell something|.|Kool-Aid Man; The Michelin Man; Pillsbury Doughboy; Colonel Sanders
+Lois and her side of the family|Lois|Lois; Carter; Barbara; Carol West
+
+Kevin ___|.|Bacon^2@photo:Kevin Bacon~Kevin Bacon; Costner@photo:Kevin Costner~Kevin Costner; Federline@photo:Kevin Federline~Kevin Federline; Swanson@kevin-swanson~Kevin Swanson
+Eaten for breakfast|.|Cheerios; Froot Loops; Lucky Charms; Eggo
+Played Batman|.|Adam West@mayor-west~Full name: Adam West; George Clooney; Val Kilmer~former Batman; Christian Bale
+Michael ___|.|Jackson@photo:Michael Jackson~Michael Jackson; Douglas@photo:Michael Douglas~Michael Douglas; Caine?3@photo:Michael Caine~Michael Caine; Bublé@photo:Michael Bublé~Michael Bublé
+
+Famous pairs of people|.|Sonny & Cher; Bonnie and Clyde?4; Abbott and Costello; Simon & Garfunkel
+Nursery rhymes|.|Humpty Dumpty; Little Boy Blue; Georgie Porgie; Jack and Jill^1
+Ice cream brands|.|Ben & Jerry's^1; Baskin-Robbins^1; Haagen-Dazs; Breyers
+The Swanson family|Swanson/Joe|Joe; Bonnie; Kevin@kevin-swanson; Susie
+
+Rappers|.|Ice-T?2; Snoop Dogg?4; Eminem?3; Jay-Z
+Things to drink|.|Twisted Tea; Dr Pepper; Gatorade; Ovaltine
+Candy|.|M&M's; Snickers; Toblerone; Twizzlers
+Famous dogs|.|Brian; Scooby-Doo; Lassie; Clifford@photo:Clifford the Big Red Dog
+
+British bands|.|Queen?2~^Queen:; The Rolling Stones; Led Zeppelin; Coldplay
+Real royals|.|Queen Elizabeth II; Princess Diana; Marie Antoinette; Louis XVI
+All share the same word of praise|.|The Great Gatsby; Great Expectations; Great Wall of China; Catherine the Great^2
+Jobs Lois has had|.|Mayor@ep:5x17~Lois.*(runs for|elected|becomes|wins).*mayor; Boxer@ep:9x5~stumbles into a boxing match; Teacher@clip:H6PshFEFI0l0CLuAAh~Lois.*(teach|substitute); Model@ep:4x10~becomes a fashion model
+
+Goes before "West"|West|Adam@mayor-west~Longtime mayor of Quahog; Wild@wild-west; Kanye@photo:Kanye West; Carol?2@carol-west
+Holidays|.|Halloween@ep:9x4; Thanksgiving@ep:10x6; Christmas@ep:12x8; Valentine's Day@ep:11x12
+Beings from beyond this world|.|Death; God; Jesus?2; The Devil
+Ways to get around|.|Uber; Amtrak; Segway; American Airlines
+
+Star Trek actors|.|William Shatner; Leonard Nimoy; Patrick Stewart^2; George Takei
+Famous Stewarts|.|Martha Stewart; Jon Stewart; Rod Stewart; French Stewart
+Names that begin with "Star"|.|Star Wars; Starbucks; Star Trek; Starsky & Hutch
+Things Stewie built|.|Time machine@yt:wpJm4mlDr5g/2~Stewie.*time machine; Shrink ray@yt:ZZcqCC5w5vg/2; Robot Brian@clip:52EZdbdYh0PKdPIWzd; Multiverse remote@yt:80iVkySt64M/1
+
+Part of the movie "Titanic"|.|Leonardo DiCaprio; Kate Winslet; Celine Dion^2; Billy Zane
+Famous Canadians|.|Justin Bieber; Shania Twain; Jim Carrey; Michael J. Fox
+Movie monsters|.|It~^It:; Frankenstein; King Kong?4; Jaws
+Video games|.|Donkey Kong?3; Tetris; Pong~^Pong:; Doom~^Doom:
+
+US cities|.|Cleveland^3; Cincinnati; Nashville~guys track the country star to Nashville; Las Vegas
+Famous explorers|.|Columbus^1@photo:Christopher Columbus~Christopher Columbus; Dora@photo:Dora the Explorer; Magellan@photo:Ferdinand Magellan; Ponce de León@photo:Juan Ponce de León
+Cartoon cast of "The Cleveland Show"|Cleveland|Donna; Rallo; Cleveland Jr.; Loretta
+Pizza|.|Domino's; Pizza Hut; Sbarro; DiGiorno
+
+Composers|.|Ludwig van Beethoven; George Frideric Handel; Joseph Haydn; John Williams^2
+Same last name|.|Robin Williams; Ted Williams; Roger Williams; Ollie Williams^3
+Quahog 5 News|anchor/reporter|Tom Tucker; Diane Simmons; Tricia Takanawa; Joyce Kinney
+Car makers|.|Ferrari; Audi; Kia; Fiat
+
+Dr. ___|.|Hartman@hartman~^Dr\. Hartman; Seuss@photo:Dr. Seuss~Dr\. Seuss; Pepper@photo:Dr Pepper~Dr\.? Pepper; Oz?4@photo:Mehmet Oz~Dr\. Oz
+Mr. ___|.|T@photo:Mr. T~Mr\. T\b; Rogers@photo:Fred Rogers~Mister Rogers|Mr\. Rogers; Potato Head@photo:Mr. Potato Head~Mr\. Potato Head; Weed@jonathan-weed~Mr\. Weed
+Billy ___|.|Joel@photo:Billy Joel~^Billy Joel:; Crystal@photo:Billy Crystal~Billy Crystal; Zane@photo:Billy Zane~Billy Zane; Ray Cyrus@photo:Billy Ray Cyrus~Billy Ray Cyrus
+Movie musicals|.|The Wizard of Oz?1; The Sound of Music; The Little Mermaid; Singin' in the Rain
+
+Movie directors|.|Alfred Hitchcock; Quentin Tarantino; Martin Scorsese; Spike Lee
+Martial arts movie stars|.|Chuck Norris; Jackie Chan; Steven Seagal; Jet Li
+Champion boxers|.|Mike Tyson; Muhammad Ali; George Foreman; Oscar De La Hoya
+Got into a fight with Peter|fight/fights/fought/brawl/punch/beats|Giant Chicken@giant-chicken; Liam Neeson?2; Homer Simpson@clip:W2ROTka3VRXUv01iB3~Homer have a fight; Vladimir Putin
+
+Has a color for a last name|.|Betty White; Jack Black; CeeLo Green; Cleveland Brown
+Plays by Shakespeare|.|Macbeth; Julius Caesar; Hamlet@yt:75nEr-akZwA/1; Much Ado@photo:Much Ado About Nothing
+Has a fruit in the name|.|Orange Julius?1; Applebee's; Fig Newtons; The Cranberries
+Voices of characters seen again and again|voice|Mila Kunis~Voiced by Mila Kunis; Jennifer Tilly; Carrie Fisher~Voiced by Carrie Fisher; James Woods
+
+TV game show hosts|.|Bob Barker; Alex Trebek; Pat Sajak; Richard Dawson
+Talk show hosts|.|Oprah Winfrey; Ellen DeGeneres^1; Kelly Ripa; Regis Philbin^1
+Goes after "Road to"|.|Germany@ep:7x3; The Multiverse@ep:8x1; The North Pole@ep:9x7~Road to the North Pole:; Europe@ep:3x20
+Games you play at a table|.|Trivial Pursuit; Stratego; Yahtzee; Hungry Hungry Hippos
+
+The Beatles|.|John Lennon^2; Paul McCartney; George Harrison; Ringo Starr
+Famous Johns|.|John Travolta; John Wayne; John Candy; John Goodman
+Kinds of car|.|Volkswagen Beetle?1; Ferrari; DeLorean DMC-12; AMC Pacer
+Episode titles that twist a movie title|.|Petergeist@ep:4x26~Poltergeist: Peter digs; North by North Quahog@ep:4x1~Beyond the title; Airport '07?3@ep:5x12~series of 1970s disaster; PeTerminator@ep:19x13~The Terminator: Peter arrives
+
+Famous Chrises|.|Chris Pratt; Chris Hemsworth; Chris Farley^3; Chris Martin
+They live in the Griffin house|.|Chris^1; Meg; Lois; Brian
+Funny people|.|Kathy Griffin?2; Robin Williams; Jerry Seinfeld; Steve Martin
+Lines you hear again and again|.|Giggity!@clip:Dz62ImmWRzAkw~^"Giggity"; Where's my money?@yt:QSajma3hlvg/2~over an unpaid bet; Freakin' sweet!@yt:mtpCuJGFGgs/2~freakin' sweet; Victory is mine!@clip:e66TEenrAnu51JqzMX~Victory shall be mine
+
+Fast food|.|McDonald's; Taco Bell; Wendy's; Burger King^2
+King is in the name|.|King Kong; King Midas; Stephen King; Don King
+Places in Quahog|.|The Drunken Clam@clip:3o6Zthlx9pWwOjCxbi; Adam West High@clip:c5R3WDmKFmNMxStxUa; Pawtucket Brewery@clip:kaZMvLtEXs9kzqZVIG; Animal shelter@place:animal-shelter
+Peter did this for a living|Peter|Fisherman@ep:4x12; Firefighter@clip:l1J9FUbQcJvV9AuwU; Food truck owner?1@yt:v71uyayrt1s/2~food truck; School principal@ep:15x18~fills in as principal
+
+Scary books and movies|.|Pet Sematary; Frankenstein; It~^It:; Jaws?2
+Animals the Griffins met|.|Talking dolphin@yt:ORAymXqGREY/2~Billy; The Evil Monkey@evil-monkey; Dead bullfrog@yt:x8SlgnIBNjU/2~^The dead frog; Baby squirrel@clip:KH8a5ZvncISVKcbq0B~squirrel
+Characters kids love|.|Mickey Mouse?2; Winnie the Pooh; Kermit the Frog?2; Dora the Explorer
+Snacks|.|Oreo; Doritos; Cheetos; Fritos
+
+Same last name|.|Mayor West; Wild West; Carol West?3; Kanye West^2
+Rappers|.|Eminem; Snoop Dogg; Nelly; Tupac Shakur
+Come around every December|.|Santa Claus; Jingle Bells; A Christmas Carol; It's a Wonderful Life
+Video games|.|Tetris; Pong; Donkey Kong; Grand Theft Auto
+
+Famous duos|.|Sonny & Cher; Simon & Garfunkel; Siegfried & Roy; Abbott and Costello
+Companies with "&" in the name|.|Ben & Jerry's?1; Johnson & Johnson; AT&T; H&R Block
+Nursery rhymes|.|Jack and Jill?1; Humpty Dumpty; Little Boy Blue; Georgie Porgie
+Voiced by Seth MacFarlane|Voiced by Seth MacFarlane|Peter; Stewie; Brian; Quagmire
+
+Singers with just one name|.|Cher; Madonna^2; Beyoncé; Adele
+From the Bible|.|God; Jesus; Moses@photo:Moses; The Devil
+Toys|.|Barbie?1~Malibu Barbie; Mr. Potato Head; Furby; Slinky
+Famous sights|.|Eiffel Tower; Great Wall of China; Colosseum; Niagara Falls
+
+US presidents|.|Carter^2; Abraham Lincoln; Richard Nixon; George Washington
+Pewterschmidts by birth or marriage|.|Lois; Barbara; Carol; Patrick Pewterschmidt
+Candy|.|Snickers; Twizzlers; Tootsie Roll; M&M's
+Shouted in a famous scene|.|Buttscratcher!@yt:Fbw5fpy-tPQ/2~sells them at the ballpark; No paper towels?!@yt:dWHuEGJMzOw/2~paper towels; Wacky tube man!@yt:NRIeesNf4sk/1~tube man; Giggity!@clip:Dz62ImmWRzAkw~^"Giggity"
+
+Doctors, or at least "Dr."|.|Dr. Hartman; Dr. Seuss; Dr. Demento; Dr Pepper^2
+Drinks|.|Coca-Cola; Mountain Dew; Red Bull; Gatorade
+TV shows for little kids|.|Sesame Street; Mister Rogers' Neighborhood; Captain Kangaroo; Dora the Explorer
+Hit TV dramas|.|ER?1~doctor on this hospital; Breaking Bad; Lost~island drama; 24
+
+Same first name|.|Justin Timberlake; Justin Long; Justin Bieber^2; Justin Trudeau^2
+From Canada|.|Celine Dion; Nickelback; Shania Twain; Jim Carrey
+A sly animal is in the name|.|Michael J. Fox^2; Megan Fox; Redd Foxx; Fox News
+Jobs Peter has had|job|Fisherman@ep:3x10; Farmer@ep:11x20~buys a farm; Principal@ep:15x18~fills in as principal; Mall Santa@ep:15x9
+
+Famous Toms|.|Tom Cruise; Tom Hanks; Tom Brady^3; Tom Selleck
+Quahog 5 newspeople|anchor/reporter/weather/news|Tom Tucker^1; Diane Simmons; Tricia Takanawa; Ollie Williams
+Football stars|.|Rob Gronkowski; Eli Manning; O.J. Simpson; Colin Kaepernick
+Famous Stewie bits|Stewie|Cool Whip; Where's my money?@yt:QSajma3hlvg/2~over an unpaid bet; Mom, Mum, Mommy@ep:5x1~Mum, Mummy; Victory is mine!@clip:e66TEenrAnu51JqzMX~Victory shall be mine
+
+Road to ___|.|Rhode Island^2@photo:Providence, Rhode Island~Road to Rhode Island; Europe^4@ep:3x20~Road to Europe; Rupert@ep:5x9~Road to Rupert; Germany@ep:7x3~Road to Germany
+US states|.|Florida; Hawaii; Vermont; North Dakota
+Crooners|.|Frank Sinatra~^Frank Sinatra: The singer; Dean Martin; Sammy Davis Jr.; Bing Crosby?1
+Rock bands|.|Queen~on a Queen album cover comes; Aerosmith; The Rolling Stones; Van Halen
+
+Episode titles that twist a movie title|plays on|Saving Private Brian@ep:5x4; Airport '07^2@ep:5x12~^Airport .07:; Ocean's Three and a Half^2@ep:7x7~^Ocean.s Three and a Half:; Passenger Fatty-Seven^2@ep:15x10
+There is a number in the name|.|60 Minutes; Blink-182; 7-Eleven; Maroon 5
+Boxers|.|Muhammad Ali; Mike Tyson; Oscar De La Hoya; Rocky Balboa?1
+Teenagers in Quahog|.|Meg; Chris; Connie D'Amico; Neil Goldman
+
+Voices of people in Quahog|.|Mila Kunis; Jennifer Tilly; Carrie Fisher^3; Patrick Stewart^2
+Stars of "Star Trek"|.|William Shatner; Leonard Nimoy; George Takei; Scott Bakula
+Stars of the "Star Wars" movies|.|Harrison Ford; Billy Dee Williams; Natalie Portman; Samuel L. Jackson
+Toys|.|Barbie~^Barbie:; Slinky; Furby; LEGO
+
+Hosts of "Tonight" or the "Late Show"|.|Jay Leno; David Letterman; Johnny Carson; Jimmy Fallon^2
+Famous for "Saturday Night Live"|.|Chris Farley; Dan Aykroyd; John Belushi; Eddie Murphy
+Game show hosts|.|Bob Barker; Alex Trebek; Pat Sajak; Drew Carey
+Old TV cartoons|.|The Flintstones; The Jetsons; Scooby-Doo; Looney Tunes
+
+Classic novels|.|Huckleberry Finn; Moby-Dick; Of Mice and Men; Jane Eyre
+Things called great|.|Great Wall of China; Catherine the Great; The Great Gatsby^1; Great Expectations^1
+Disney cartoon movies|.|The Little Mermaid; Beauty and the Beast; Pinocchio^1; Cinderella
+They pop up for the same old joke|.|Evil Monkey; Kool-Aid Man; Conway Twitty; Greased-up Deaf Guy
+
+They have powers nobody else has|.|God; Jesus; Death; Santa Claus?2
+Holiday episodes|.|Halloween on Spooner Street@ep:9x4; Valentine's Day in Quahog@ep:11x12; Turkey Guys@ep:13x5; Christmas Guy@ep:12x8
+Boxes of cereal|.|Cap'n Crunch; Cocoa Puffs; Rice Krispies~^Rice Krispies:; Frosted Flakes
+Stores|.|Walmart; Costco; IKEA; Home Depot
+
+Basketball stars|.|Larry Bird?2; Magic Johnson~hosts the training film; Stephen Curry; Shaquille O'Neal
+Birds|.|Giant Chicken?4@giant-chicken; Darkwing Duck; Studio Ostrich@clip:xT9IgJusUZKF6tQkx2~studio ostrich; Peter's Parrot@yt:fposjxSqjHc/2~parrot
+Rock bands|.|Eagles?2~top band; KISS; Van Halen; Led Zeppelin
+Fast food|.|Chick-fil-A?2; McDonald's; Wendy's; Taco Bell
+
+Movies the Griffins have acted out|.|The Godfather@clip:DvhTssazxErR8rOmu7; Forrest Gump@clip:PHQqR72SznyehZY0uw; Rocky@clip:ypLsHZDoixZE0XrFrO~Rocky: Training; Silence of the Lambs@clip:2XqwXVYPoqZsNlemLa
+Famous dogs|.|Brian; Vinny; Old Yeller; Lassie
+Candy|.|Baby Ruth?4; Snickers; M&M's; Toblerone
+Baseball stars|.|Babe Ruth; Derek Jeter; Barry Bonds; Pete Rose
+
+Movie monsters|.|King Kong^2; Frankenstein; Dracula; Jaws
+Kings|.|Stephen King; Don King; King Arthur; Burger King
+Queens|.|Queen; Queen Latifah; Queen Elizabeth II; The King of Queens^2
+HBO shows|.|Game of Thrones?2@clip:YCTzdwbt1FGePr4ufh; Succession; The Wire; Real Time with Bill Maher
+
+Famous Joes|.|Joe Biden; Joe Pesci; Joe Rogan; Joe Piscopo
+The Swanson family|.|Joe^1; Bonnie?3; Kevin; Susie
+Famous pairs|.|Bonnie and Clyde?2; Simon & Garfunkel; Sonny & Cher; Siegfried & Roy
+Running gags|.|Falling bathtub@clip:JPV0IpH8MX33ZtoadC~^Cleveland's bathtub; Tube man@yt:NRIeesNf4sk/1; Cool Whip; Surfin' Bird
+
+Has a planet in the name|.|Freddie Mercury; Thirty Seconds to Mars; Veronica Mars^2; Google Earth^3
+They solve crimes|.|Sherlock Holmes; Scooby-Doo; Kojak; Starsky & Hutch
+Found on the internet|.|Twitter; eBay; Etsy; Instagram
+Voiced by Seth MacFarlane|Voiced by Seth MacFarlane|Peter; Stewie; Brian; Tom Tucker
+
+Faces on US money|.|Lincoln@photo:Abraham Lincoln; Franklin@photo:Benjamin Franklin~Benjamin Franklin:; Washington@photo:George Washington~Honest like George Washington; Grant@photo:Ulysses S. Grant~Ulysses S. Grant:
+Broadway musicals|.|Hamilton^1; The Wiz; The Music Man; Les Misérables
+Toys|.|Lincoln Logs?1; Mr. Potato Head; Slinky; Barbie
+Things Stewie built|Stewie/built|Time machine@yt:wpJm4mlDr5g/2; Shrink ray@yt:ZZcqCC5w5vg/2; Robot Brian@yt:BP8xV5LzqCM/1; Multiverse remote@yt:80iVkySt64M/1
+
+Movie titles with a Family Guy twist|plays on|Peternormal Activity@ep:14x4; Brokeback Swanson?4@ep:14x8; Mister Act@ep:20x11; Twain's World@ep:23x18
+Video games|.|Tetris; Pong~early video game; Donkey Kong; Grand Theft Auto
+Sit-down restaurants|.|Olive Garden; IHOP; Denny's; The Cheesecake Factory
+Wives of Peter and his pals, past or present|wife|Lois~^Lois Griffin: .*housewife; Bonnie~Joe's wife; Loretta; Donna
+
+Tom ___|.|Tucker^4@tom-tucker~Tom Tucker; Cruise@photo:Tom Cruise~Tom Cruise; Hanks@photo:Tom Hanks~^Tom Hanks:; Brady^2@photo:Tom Brady~Patriots: Tom Brady sees
+New England Patriots|.|Rob Gronkowski; Bill Belichick; Julian Edelman; Mac Jones
+Classic sitcoms|.|Cheers; Happy Days; Full House; I Love Lucy
+On the Quahog news|.|Diane Simmons; Joyce Kinney; Tricia Takanawa; Ollie Williams
+
+Bands with a food in the name|.|Cake?3~^Cake: The group; Korn; The Cranberries; Sugar Ray?2~Sugar Ray
+Champion boxers|.|Mike Tyson; Muhammad Ali; George Foreman?4; Riddick Bowe
+Snacks|.|Oreo; Doritos; Cheetos; Fig Newtons
+Famous for their food|.|Gordon Ramsay; Paula Deen; Martha Stewart; Colonel Sanders
+
+Brian and Stewie took a "Road to" trip there|.|India^2@place:india~^Road to India:; Germany^2@ep:7x3~^Road to Germany:; The North Pole^3@place:north-pole~^Road to the North Pole:; Europe@ep:3x20~^Road to Europe:
+Countries|.|Mexico; North Korea@photo:North Korea; Russia@place:russia; Cuba
+Christmas things|.|Santa Claus; Jingle Bells; A Christmas Carol; It's a Wonderful Life
+An animal, or a stuffed one|.|Brian; Rupert; The Evil Monkey@evil-monkey; The Giant Chicken@giant-chicken
+
+Goes after "Dr."|Dr|Hartman@hartman; Seuss@photo:Dr. Seuss; Martens@photo:Dr. Martens~Doc Martens:; Pepper^3@photo:Dr Pepper
+Goes with "King"|King|Kong@photo:King Kong; Arthur@photo:King Arthur; Midas@photo:King Midas; Burger@photo:Burger King
+Soft drinks|.|Coca-Cola; Mountain Dew; 7 Up; Diet Coke
+Members of the Griffin family|Griffin|Peter; Lois; Meg; Stewie
+
+Famous Davids|.|David Letterman; David Spade; David Schwimmer; David Blaine
+Rock stars|.|David Bowie^1; Freddie Mercury; Elton John; Ozzy Osbourne
+Cartoons|.|The Jetsons; American Dad!; BoJack Horseman; Looney Tunes
+Places in Quahog|.|The Drunken Clam@clip:HyHyk6Ny0NNAAvJAgk; Pawtucket Brewery@clip:XbVxCz2et4iVQSOc0y~Pawtucket.*Brewery; Adam West High@yt:5RK8dxe6RYg/1; Goldman's Pharmacy@yt:PwT4QI_AJAI/2~insurance fire
+
+Songs the show has used|.|Surfin' Bird; Rocket Man; Billie Jean?2; Beat It
+Men named Billy|.|Billy Joel; Billy Crystal; Billy Ray Cyrus; Billy Zane
+Shows for little kids|.|Sesame Street; Mister Rogers@photo:Mister Rogers' Neighborhood; The Wiggles; Captain Kangaroo
+Wives in Quahog|wife/married|Lois; Bonnie; Donna; Muriel
+
+Pop stars|.|Taylor Swift; Justin Bieber; Katy Perry; Britney Spears
+James ___|.|Taylor?1@photo:James Taylor~James Taylor; Woods@james-woods~^James Woods:; Franco@photo:James Franco~James Franco; Gandolfini@photo:James Gandolfini~James Gandolfini
+Harry ___|.|Potter@photo:Harry Potter~Harry Potter; Styles^1@photo:Harry Styles~^Harry Styles: The store; Houdini@photo:Harry Houdini~Harry Houdini; Hamlin@photo:Harry Hamlin~Harry Hamlin
+Dogs|.|Brian; Vinny; Lassie; Scooby-Doo
+
+Stories for young readers|.|Harry Potter?2; Narnia; Winnie the Pooh; Pollyanna
+Famous for real-life magic acts|.|Siegfried & Roy; David Blaine; Harry Houdini; The Amazing Kreskin
+Sit-down restaurants|.|Applebee's; Denny's; Olive Garden; Chili's
+Teenagers in Quahog|teen/school/daughter/son|Meg~Oldest child; Chris~Middle child, artist; Neil Goldman; Connie D'Amico
+
+Singers who go by one name|.|Cher; Madonna; Adele; Beyoncé
+First ladies|.|Hillary Clinton; Michelle Obama; Laura Bush; Barbara Bush
+Country singers|.|Dolly Parton; Garth Brooks; Kenny Rogers; Shania Twain
+A royal title in the name|.|Queen Latifah?1; Princess Diana~landmine walk; King Kong; Burger King
+
+They got into a fight with Peter|.|The Giant Chicken@giant-chicken; Donald Trump~Peter and Trump.s fistfight; Vladimir Putin~brings this Russian president; Liam Neeson^3~He threatens Peter
+Cartoon shows|.|The Flintstones; The Jetsons; Futurama; American Dad!
+Action movie stars|.|Vin Diesel; Sylvester Stallone; Jean-Claude Van Damme; Arnold Schwarzenegger
+Toys and playthings|.|LEGO; Furby; Silly Putty; Lincoln Logs
+
+Broadway musicals|.|Hamilton^2; The Music Man; Hello, Dolly!; The Phantom of the Opera
+Faces on US money|.|George Washington; Abraham Lincoln; Benjamin Franklin; Ulysses S. Grant
+Candy|.|Baby Ruth; Tootsie Roll; Reese's Pieces; Snickers
+Jobs Peter has had|job|DJ@clip:l3q2M6TZXzuVfX7J6; News anchor@ep:17x10~gets Peter a news desk; Football player@ep:4x20~signs him to the Patriots/spot on the New England; Folk singer@ep:12x7~hit folk duo
+
+Goes before "Stewart"|Stewart|Martha@photo:Martha Stewart; Patrick@photo:Patrick Stewart; Rod@photo:Rod Stewart; Jon^2@photo:Jon Stewart~John Oliver: Brian is a fan
+Late-night TV hosts|.|Johnny Carson; Jay Leno; David Letterman; Jimmy Fallon
+Movie monsters|.|Dracula; Frankenstein; King Kong; Jaws
+Cars|.|Fiat; Ford Mustang~rents a mustang; Toyota Prius; Volkswagen Beetle
+
+Peter is a big fan|Peter|Surfin' Bird; Star Wars; KISS^3; Tom Brady~serious Tom Brady crush
+Board games|.|Yahtzee; Stratego; Trivial Pursuit; Hungry Hungry Hippos
+Rock bands|.|Queen~^We Will Rock You; Cake~1990s band; The Doors; Led Zeppelin
+American cities|.|Cleveland; Las Vegas; Boston@photo:Boston~Boston, Massachusetts; New Orleans
+
+Stewie built it|Stewie builds/built/Stewie's|Time machine@yt:wpJm4mlDr5g/2; Shrink ray@yt:ZZcqCC5w5vg/2; Robot Brian?2@clip:52EZdbdYh0PKdPIWzd; Multiverse remote@yt:80iVkySt64M/1~multiverse.*remote
+Famous dogs from books and screens|.|Lassie; Scooby-Doo; Old Yeller; Clifford@photo:Clifford the Big Red Dog
+Breakfast cereals|cereal/breakfast|Raisin Bran; Cheerios; Froot Loops; Lucky Charms
+On the Quahog news|anchor/reporter/weather/news|Tom Tucker; Tricia Takanawa; Ollie Williams; Joyce Kinney
+
+Starts with "Dr."|.|Dr. Hartman@hartman; Dr. Seuss; Dr. Martens~Doc Martens; Dr Pepper^2
+Soft drinks|.|Coca-Cola; 7 Up; Mountain Dew; Diet Coke
+Nursery rhymes|.|Humpty Dumpty?4; Jack and Jill?4; Little Boy Blue; Georgie Porgie
+Running jokes on the show|.|Evil Monkey; Consuela; Conway Twitty; The Giant Chicken@giant-chicken
+
+Boxers|.|Muhammad Ali; Mike Tyson; George Foreman; Rocky Balboa
+Action movie stars|.|Sylvester Stallone?1; Arnold Schwarzenegger; Chuck Norris; Jean-Claude Van Damme
+Cartoon dads|.|Peter Griffin; Homer Simpson@clip:W2ROTka3VRXUv01iB3; Fred Flintstone@clip:OFgIlzeatvJKqgfzkx; Bob Belcher@clip:iXuwAr2dD40j6II7A0
+Broadway musicals|.|Hamilton; Les Misérables; The Phantom of the Opera; The Wiz
+
+Hit shows that led to a spin-off|.|Cheers; Friends@clip:PkoZj3ejjrtR6Dudhx~this New York sitcom; All in the Family; Happy Days^2
+Spin-offs of hit shows|.|Frasier; Joey?3@photo:Joey~the "Friends" spinoff; The Jeffersons; Mork & Mindy
+Famous Joes|.|Joe Swanson; Joe Pesci; Joe Biden; Joe Rogan
+Brian and Stewie took a "Road to" here|Road to|The multiverse@ep:8x1; Las Vegas@ep:11x21~two sets of Brian; India@ep:14x20; Germany@ep:7x3
+
+Bands that sound like food|.|Korn; Cake~run of 1990s band names; The Cranberries^2; The Black Eyed Peas
+A fruit is in the name|.|Fiona Apple; Orange Julius; Applebee's; Orange Is the New Black
+Snacks from a bag or a box|.|Cheetos; Doritos; Oreo; Cheez-It
+Running gags|.|Evil Monkey; Consuela; Buzz Killington; Greased-up Deaf Guy
+
+There's a number in the name|.|7-Eleven; 60 Minutes; 8 Simple Rules; Blink-182
+Hit TV dramas|.|24^1; Breaking Bad; The Wire; Stranger Things~Halloween costume is Robin
+Sodas|.|7 Up^1; Coca-Cola; Dr Pepper; Mountain Dew
+Black-and-white movie classics|.|12 Angry Men^1; Citizen Kane; It's a Wonderful Life~black-and-white scene; King Kong
+
+Famous dogs|.|Brian; Scooby-Doo; Lassie; Old Yeller
+Music acts with an animal in the name|.|Eagles~Peter declares the Eagles; Counting Crows; Snoop Dogg?1; Hootie & the Blowfish
+Video games|.|Tetris; Doom~Doom: Stewie's tricycle; Donkey Kong; Grand Theft Auto
+Candy|.|Snickers; Twizzlers; Toblerone; Tootsie Roll
+
+US presidents|president|Carter~Jimmy Carter: This; Lincoln@photo:Abraham Lincoln; Nixon@photo:Richard Nixon; Grant@photo:Ulysses S. Grant~Ulysses S. Grant:
+Drinks with Peter at the Clam|Clam|Cleveland^1~Don't Stop Believin'; Quagmire; Joe; Jerome
+Breakfast cereals|.|Cheerios; Frosted Flakes; Froot Loops; Lucky Charms
+Goes after "Road to"|.|Europe@ep:3x20; Germany@ep:7x3; India@ep:14x20~Road to India:; Rupert@ep:5x9~Road to Rupert:
+
+Stars who play the piano|.|Elton John; Alicia Keys; Ray Charles; Billy Joel
+Movies|.|Jaws; Star Wars; The Wizard of Oz; Singin' in the Rain
+Sitcoms|.|Cheers; Seinfeld; Full House; Everybody Loves Raymond?1
+Keep turning up in cutaways and gags|.|Conway Twitty; Kool-Aid Man; Greased-up Deaf Guy; Barbershop Quartet?1@barbershop-quartet
+
+Rock bands|.|Queen?2~^Queen:; KISS; Aerosmith; Led Zeppelin
+Kings, but only in name|.|King Kong; Stephen King; Don King; Burger King^3
+Fast food chains|.|Wendy's; Chick-fil-A; Taco Bell; McDonald's
+Quahog 5 News|anchor/reporter/weather|Tom Tucker; Diane Simmons; Tricia Takanawa; Ollie Williams
+
+Stewie's inventions|Stewie|Time machine?2@yt:wpJm4mlDr5g/2; Multiverse remote@yt:80iVkySt64M/1~multiverse.*remote; Shrink ray@yt:ZZcqCC5w5vg/2; Robot best friend@yt:siygmQQegd0/2~robot to be a better best friend
+Cars|.|DeLorean?1@photo:DeLorean DMC-12; Mini~^Mini:; Toyota Prius; Volkswagen Beetle
+Famous Stewarts|.|Patrick Stewart; Martha Stewart^4; Rod Stewart; Jon Stewart^4~^John Oliver: Brian
+Talk show hosts|.|Oprah Winfrey; David Letterman; Jay Leno; Jimmy Fallon
+
+"Ford" is in the name|.|Harrison Ford; Ford Mustang~rents a mustang; Ford Model T~First Model T; Ford's Theatre?4
+Inventors|.|Henry Ford^1; Thomas Edison; Alexander Graham Bell; Johannes Gutenberg
+"Road to" trips|.|Las Vegas~^Roads to Vegas; The Multiverse@yt:sv9UZHKg9o0/2; Europe@ep:3x20~^Road to Europe:; Germany@ep:7x3~^Road to Germany:
+Broadway musicals|.|Hamilton; The Sound of Music; The Music Man; The Wiz
+
+Hit songs|.|Surfin' Bird; Baker Street?2; I Will Survive; Macarena
+Kids' shows|.|Sesame Street; Scooby-Doo?4; Dora the Explorer; Mister Rogers@photo:Mister Rogers' Neighborhood~Mister Rogers
+Basketball stars|.|Larry Bird?1; Magic Johnson; Shaquille O'Neal; Kobe Bryant
+Quahog animals that can talk|.|Brian; Giant Chicken@giant-chicken; Evil Monkey; Vinny
+
+Rock stars|.|Elvis Presley; Peter Frampton?3; John Lennon?2; Freddie Mercury
+US presidents|.|George Washington; Abraham Lincoln; John F. Kennedy; Barack Obama
+The Griffins|.|Peter; Lois; Chris; Meg
+Breakfast cereals|.|Cheerios; Froot Loops; Rice Krispies~^Rice Krispies:; Lucky Charms
+
+Salty snacks|.|Fritos; Cheetos; Cheez-It; Wheat Thins
+Real TV news anchors|.|Dan Rather; Tom Brokaw~Tom Brokaws; Katie Couric; Anderson Cooper
+"Brian" is missing|.|___ in Love@ep:2x4; ___ the Bachelor@ep:4x7; ___ Does Hollywood@ep:3x2; ___ Sings and Swings@ep:4x19
+Sweet stuff|.|Cool Whip; Jell-O; Toblerone; Chips Ahoy!?1
+
+Game show hosts|host/quiz/game show|Alex Trebek; Bob Barker; Richard Dawson; Drew Carey
+Late-night talk show hosts|.|Johnny Carson^1~Tonight Show Starring Johnny; David Letterman; Jay Leno^1; Jimmy Fallon^1
+Quahog 5 News|news/anchor/report/weather|Tom Tucker; Diane Simmons; Tricia Takanawa; Ollie Williams
+Cartoons|.|The Simpsons; The Flintstones; Scooby-Doo; Futurama
+
+Last names of famous Kevins|Kevin|Bacon^2@photo:Kevin Bacon; Costner@photo:Kevin Costner; Nealon@photo:Kevin Nealon; Swanson@kevin-swanson
+Breakfast foods|.|Eggo; Cap'n Crunch; Raisin Bran; Frosted Flakes
+Rock bands|.|KISS; Queen~Freddie Mercury: Quagmire; Blink-182; Led Zeppelin
+Places in Quahog|.|The Drunken Clam@clip:3o6Zthlx9pWwOjCxbi; Goldman's Pharmacy@yt:PwT4QI_AJAI/1; Adam West High@yt:5RK8dxe6RYg/1; Quahog Post Office@place:post-office
+
+Episodes that pun on a movie title|plays on|Saving Private Brian@ep:5x4; Dial Meg for Murder@ep:8x11; A Fistful of Meg@ep:12x4; Cool Hand Peter@ep:10x8
+Famous movies|.|Star Wars; Jaws; The Wizard of Oz; Planet of the Apes
+Stores|.|Walmart; Costco; Best Buy; Blockbuster?2
+Animals that talk on the show|dog/monkey|Brian; Vinny; Jasper; Evil Monkey
+
+Has a number in the name|.|60 Minutes?4; 12 Angry Men; 7 Up^2; Maroon 5^3
+Sodas|.|Coca-Cola; Mountain Dew; Dr Pepper; Diet Coke
+Music groups|.|Coldplay; Radiohead; Weezer; Aerosmith
+News people in Quahog|anchor/report|Tom Tucker; Joyce Kinney; Tricia Takanawa; Ollie Williams
+
+Peter fought them|.|Jimmy Fallon; Homer Simpson@ep:13x1~Peter and Homer.s enormous brawl; Donald Trump^2~Peter and Trump.s fistfight; The Giant Chicken@giant-chicken
+US presidents|.|Bill Clinton; Ronald Reagan; Barack Obama; George W. Bush
+Peter's drinking buddies|.|Quagmire; Joe; Jerome; Cleveland^2
+Hit sitcoms|.|Cheers?3; Full House; Seinfeld; Frasier
+
+There is a bird in the name|.|Rockin' Robin?3; Larry Bird^2; Eagles^3~top band; To Kill a Mockingbird
+Basketball stars|.|Magic Johnson; Shaquille O'Neal; Kobe Bryant; Stephen Curry
+Rock groups|.|The Beatles; The Rolling Stones; Radiohead; Van Halen~^Van Halen: The record
+The show keeps coming back to these|.|Chicken fight^1@yt:xrziHnudx3g/2; Hurt knee@yt:LTE_2Cmx79A/2~^Peter hurts his knee; Falling bathtub@clip:JPV0IpH8MX33ZtoadC~^Cleveland's bathtub; Tube man@yt:NRIeesNf4sk/1
+
+Music acts you could eat|.|Korn; Cake?3; The Cranberries; The Black Eyed Peas
+Fairy tales|.|Cinderella; Pinocchio; Jack and the Beanstalk?1; Little Red Riding Hood
+Fast-food chains|.|Burger King; Wendy's; Taco Bell; Arby's
+On the Quahog 5 News team|anchor/report|Tom Tucker; Tricia Takanawa; Ollie Williams; Diane Simmons
+
+They drop in when nobody expects them|.|Kool-Aid Man?2; Conway Twitty^3; Barbershop Quartet; Buzz Killington
+Things to drink|.|Dr Pepper; Coca-Cola; Gatorade; Mountain Dew
+Country music stars|.|Dolly Parton; Garth Brooks; Kenny Rogers; Carrie Underwood
+Dogs|dog|Brian; Vinny; Lassie; Jasper
+
+British singers|.|David Bowie?2; Harry Styles?2; Ozzy Osbourne; Ed Sheeran
+Known for magic|.|Harry Houdini; Harry Potter; Siegfried & Roy; David Blaine
+Talk show hosts|.|Jay Leno; David Letterman?2; Oprah Winfrey; Ellen DeGeneres
+"Road to" trips by Brian and Stewie|Road to|Las Vegas@ep:11x21~Roads to Vegas; Europe@ep:3x20~Road to Europe; Rhode Island@photo:Providence, Rhode Island~Road to Rhode Island; India@ep:14x20~Road to India
+
+Running jokes everybody quotes|.|Surfin' Bird^2@clip:ysnrvDaPIGXRK; Cool Whip@yt:nfVEvgWd4ek/2; Giggity@clip:Dz62ImmWRzAkw; Peter's hurt knee@clip:3o6ZtpRoYe9wbyfcBi~Peter hurts his knee
+Something with feathers is in the name|.|Larry Bird; Robin Williams; Rockin' Robin; To Kill a Mockingbird
+Places to stream shows|.|Peacock^2~breaking news.*Peacock/Peacock: Tom; Netflix; Hulu~Hulu: Peter thought; HBO~HBO: The opening
+Rock groups|.|Eagles^2~Peter declares the Eagles; KISS; Aerosmith; The Rolling Stones
+
+Fast food places|.|Wendy's; Arby's; Taco Bell; McDonald's
+TV news anchors|.|Tom Tucker^3; Peter Jennings; Dan Rather; Katie Couric~Today with Katie
+Famous Toms|.|Tom Hanks; Tom Cruise; Tom Brady; Tom Selleck
+Musicals|.|The Sound of Music; Singin' in the Rain; The Music Man; The Wiz
+
+Bands with a number in the name|.|Maroon 5; Blink-182; Sum 41; Twenty One Pilots
+TV shows|.|60 Minutes?1; 24?1; Seinfeld; Cheers
+Soft drinks|.|7 Up?1; Dr Pepper; Mountain Dew; Diet Coke
+Live on Spooner Street|neighbor/Spooner/next door/across the street|Quagmire; Cleveland; Joe; Bonnie
+
+Bands with food in the name|.|The Cranberries; Korn; The Black Eyed Peas~Black Eyed Peas; Bananarama
+Breakfast cereals|.|Cheerios?3; Froot Loops; Lucky Charms; Cap'n Crunch
+Sitcoms|sitcom/show/TV|Cheers; Frasier; The Honeymooners; Everybody Loves Raymond
+Peter has fought them|.|The Giant Chicken?1@giant-chicken; Homer Simpson@clip:W2ROTka3VRXUv01iB3~Homer.*fight/Homer.*brawl; Vladimir Putin~Putin.*box/box.*Putin; Liam Neeson
 `;
 // Every fact in the data files as { name, text, ep }, so a card can show why it belongs. The site passes what it has already read; the check script reads the files.
 const puzzleFacts = ({ characters, spots, gags, cutaways, notes, lore, episodes, summaries, references, guides, canon }) => {
   const out = [], add = (name, text, ep = '') => out.push({ name, text, ep: ep.split(',')[0], hay: name + ': ' + text }), lines = s => (s || '').trim().split('\n').filter(Boolean);
   const codes = []; for (const e of episodes) { const c = e[0] + 'x' + e[1]; codes.push(codes.includes(c) ? c + 'b' : c); } const title = new Map(episodes.map((e, i) => [codes[i], e[2]])); let at = '';
   for (const l of lines(characters)) { const x = l.slice(2).split('|'); if (l[0] === '#') { at = x[1]; add(at, x[3] + '.', x[5]); if (x[4]) add(at, `Voiced by ${x[4]}.`, x[5]); if (x[5]) add(at, `First seen in ${x[5]}.`, x[5]); if (x[2] !== at) add(at, `Full name: ${x[2]}.`, x[5]); } else if (l[0] === '-') add(at, x[0], x[1]); else add(at, l.slice(2)); }
-  for (const l of lines(spots)) { const x = l.slice(2).split('|'); if (l[0] === '#') { at = x[1]; add(at, `${x[2]}, ${x[3]}.`, x[4]); } else if (l[0] === '-') add(at, x[0], x[1]); else if (l[0] === '>') add(at, l.slice(2)); }
+  for (const l of lines(spots)) { const x = l.slice(2).split('|'); if (l[0] === '#') { at = x[1]; add(at, `${x[2]}, ${x[3]}.`.replace('..', '.'), x[4]); } else if (l[0] === '-') add(at, x[0], x[1]); else if (l[0] === '>') add(at, l.slice(2)); }
   for (const l of lines(gags)) { const x = l.replace(/^# /, '').split('|'); if (l[0] === '#') { at = x[0]; add(at, x[2]); } else add(at, x[1] + '.', x[0]); }
   for (const l of lines(references)) { const x = l.split('|'); if (x[3] === 'title') add(title.get(x[0] + 'x' + x[1]), `The title plays on "${x[4]}" (${x[2]}).`, x[0] + 'x' + x[1]); else add(x[4], x[5], x[0] + 'x' + x[1]); }
   for (const g of (guides || '').trim().split('\n# ')) { const [h, l] = g.split('\n'); if (l) for (const c of l.split(',')) add(title.get(c.trim()) || '', `On our list "${h.split('|')[1]}."`, c.trim()); }
   lines(summaries).forEach((l, i) => add(episodes[i][2], l.split('|')[0], codes[i]));
-  for (const l of lines(cutaways)) { const x = l.split('|'); add(x[2], `${x[4]} (A cutaway set up by ${x[3] || 'nobody'}.)`, x[0] + 'x' + x[1]); }
+  for (const l of lines(cutaways)) { const x = l.split('|'); add(x[2], `${x[4]} (A cutaway${x[3] ? ` set up by ${x[3]}` : ''}.)`, x[0] + 'x' + x[1]); }
   for (const l of lines(canon)) { const x = l.split('|'); if (x.length > 2 && l[0] !== '#') add(x[0], x[1], x[2]); }
   for (const l of lines(lore)) { const x = l.split('|'); add(x[1], x[2], x[3]); }
   for (const l of lines(notes)) { const x = l.split('|'); add(x[4], x[5], x[0] + 'x' + x[1]); }
@@ -1045,10 +1547,17 @@ const readPuzzles = () => {
   return PUZZLES_RAW.trim().split(/\r?\n\s*\r?\n/).map((p, n) => p.split(/\r?\n/).map((l, g) => {
     const [label, key, ...rest] = l.split('|'), gap = (label.match(/^"([^"]+)" is missing/) || [])[1];
     return { label, cards: rest.join('|').split(/; /).map(c => {
-      const [, name, also, trap, pic, why] = c.trim().match(/^(.*?)(\^\d+)?(\?\d+)?(@[\w-]*)?(~.*)?$/), full = gap && name.replace('___', gap), whole = `(^|[^\\p{L}\\p{N}])${safe(name)}(?![\\p{L}\\p{N}])`;
+      const [, name, also, trap, pic, why] = c.trim().match(/^(.*?)(\^\d+)?(\?\d+)?(@[^~]*)?(~.*)?$/), full = gap && name.replace('___', gap), whole = `(^|[^\\p{L}\\p{N}])${safe(name)}(?![\\p{L}\\p{N}])`;
       return { n, g, name, full, also: also ? [...also.slice(1)].map(x => x - 1) : [], trap: trap ? trap.slice(1) - 1 : -1, pic: pic ? pic.slice(1) : null, why: why && re(why.slice(1)), is: gap ? new RegExp(`^${safe(full)}:`) : new RegExp(whole, 'iu'), key: re(key) };
     }) };
   }));
+};
+// The picture on a card, or null. who(name) finds a character's slug, and spot(slug) finds a place.
+const puzzlePic = (c, { pics, byCode, who, spot }) => {
+  const [, kind, id] = (c.pic || '').match(/^(photo|place|ep|clip|yt):(.+)$/) || [];
+  if (kind === 'photo') return pics.ref(id); if (kind === 'place') return spot(id) && pics.place(spot(id)); if (kind === 'ep') return pics.scene(byCode(id));
+  if (kind === 'clip') return pics.clip(['', id, c.name]); if (kind === 'yt') { const [v, n] = id.split('/'); return { src: `https://i.ytimg.com/vi/${v}/hq${n || 'default'}.jpg`, alt: c.name, x: 50, y: 50, z: 1.12 }; }
+  if (c.pic === '-' || c.full) return null; const s = c.pic || who(c.name); return s && pics.who(s) || (c.pic ? null : pics.ref(c.name));
 };
 // the best line for a card: one filed under the card's own name first, then any that names it
 const puzzleProof = (facts, c, key = c.key) => {

@@ -8,20 +8,20 @@ const startPuzzles = h => {
 
   // ---- sort it out ----
   const dayNo = () => { const n = new Date(); return Math.max(0, Math.round((new Date(n.getFullYear(), n.getMonth(), n.getDate()) - FIRST) / 864e5)); };
-  // The puzzles about titles and kinds of episodes are spread out, one after every four others. The first 21 days came out in file order.
-  // The puzzles past number 126 are easy ones. From Monday, January 4, 2027 (day 25), they fill Monday to Wednesday, and the four after them get harder toward Sunday. When either kind runs out, the other fills in.
-  const TITLED = [22, 23, 24, 51, 52, 54, 55, 56, 59, 68, 69, 70, 71, 72, 87, 88, 116, 117, 122].map(x => x - 1), queue = all.map((_, i) => i).slice(21, 126).filter(i => !TITLED.includes(i));
-  const early = [...all.keys()].slice(0, 21).concat(queue.flatMap((x, i) => i % 4 === 3 && TITLED[(i - 3) / 4] != null ? [x, TITLED[(i - 3) / 4]] : [x])), byDay = early.slice(0, 25), hardOnes = early.slice(25), easyOnes = [...all.keys()].slice(126);
-  const heat = n => all[n].reduce((s, p) => s + (p.cards[0].full ? 3 : 0) + p.cards.reduce((t, c) => t + c.also.length * 2 + (c.trap >= 0 ? 1 : 0), 0), 0);
-  while (hardOnes.length || easyOnes.length) byDay.push(...easyOnes.splice(0, hardOnes.length ? 3 : 7), ...hardOnes.splice(0, easyOnes.length ? 4 : 7).sort((a, b) => heat(a) - heat(b)));
+  // The first 204 puzzles are retired: too many were four lists of names nobody knows. They stay in the file, since saved games go by a puzzle's place in it.
+  // From Monday, January 4, 2027 (day 25), each week gets harder toward Sunday. Add new puzzles at the end, seven at a time.
+  const RETIRED = 204, heat = n => all[n].reduce((s, p) => s + (p.cards[0].full ? 3 : 0) + p.cards.reduce((t, c) => t + c.also.length * 2 + (c.trap >= 0 ? 1 : 0), 0), 0);
+  const live = [...all.keys()].slice(RETIRED), byDay = live.splice(0, 25); while (live.length) byDay.push(...live.splice(0, 7).sort((a, b) => heat(a) - heat(b)));
   const no = n => byDay.indexOf(n) + 1; // no: the number people see
-  const todays = () => byDay[dayNo() % all.length], open = () => byDay.slice(0, dayNo()).filter(i => i !== todays());
+  const todays = () => byDay[dayNo() % byDay.length], open = () => byDay.slice(0, dayNo()).filter(i => i !== todays());
   // Every group has two hints, easiest group first: what the four have in common, then two of its cards. Each costs 3 points, never a mistake.
   const hinted = z => Object.values(z.hint || {}).reduce((s, n) => s + n, 0);
   // Colors go from the easiest group to the hardest. A group is harder when its cards look like they belong elsewhere, when other cards look like they belong in it, or when a word is missing.
   const tone = n => { const hard = all[n].map((p, g) => (p.cards[0].full ? 3 : 0) + all[n].flatMap(q => q.cards).reduce((s, c) => { const to = [...c.also, ...(c.trap >= 0 ? [c.trap] : [])]; return s + (c.g === g ? to.length * 2 : to.includes(g) ? 1 : 0); }, 0)), l = [0, 1, 2, 3].sort((a, b) => hard[a] - hard[b] || a - b); return hard.map((_, g) => l.indexOf(g)); };
-  const byName = new Map(people.flatMap(p => [[p.full, p.slug], [p.name, p.slug]]).concat([['Quagmire', 'quagmire']])), starts = n => { const l = people.filter(p => p.name.startsWith(n + ' ')); return l.length === 1 ? l[0].slug : ''; };
-  const mug = c => c.pic === '-' || c.full ? '' : faceOf(c.pic || byName.get(c.name) || starts(c.name));
+  const byName = new Map(people.flatMap(p => [[p.full, p.slug], [p.name, p.slug]]).concat([['Quagmire', 'quagmire'], ['Cleveland', 'cleveland'], ['Jake', 'jake-tucker'], ['Adam West', 'mayor-west']])), starts = n => { const l = people.filter(p => p.name.startsWith(n + ' ')); return l.length === 1 ? l[0].slug : ''; };
+  let spots; const spot = slug => (spots ||= new Map((typeof SPOTS_RAW !== 'undefined' ? SPOTS_RAW : '').trim().split(/\r?\n(?=# )/).map(b => [b.slice(2).split('|')[0], { name: b.split('|')[1], pic: (b.match(/^! (.*?)\r?$/m) || [])[1] }]))).get(slug);
+  const shot = c => puzzlePic(c, { pics: h.pics, byCode, spot, who: n => byName.get(n) || starts(n) }), mug = c => { const p = shot(c); return !p ? '' : p.x != null ? h.showPic(p) : `<span class="face so-pic">${h.showPic(p)}</span>`; };
+  const thanks = n => { const l = cardsOf(n).map(c => [c, shot(c)?.credit]).filter(x => x[1]); return l.length ? `<p class="meta">Photos from Wikimedia Commons: ${l.map(([c, u]) => `<a href="${u}">${esc(c.name)}</a>`).join(', ')}.</p>` : ''; };
   // a long word gets one place where it may break, so its letters can stay big on a small card
   const parts = w => {
     if (w.length < 10 || w.includes('_')) return [w]; let cut = 0; const far = n => Math.abs(n - w.length / 2);
@@ -103,7 +103,7 @@ const startPuzzles = h => {
     el().innerHTML = `${endBox({ head: z.won ? m ? 'Sorted!' : 'Sorted, with no mistakes!' : 'Not this time', pay: paid, stamp: z.won ? m ? 'Solved!' : 'Perfect!' : '', say: `${z.won ? m ? `You solved it with ${plural(m, 'mistake')}. ` : '' : `You found ${z.tries.length - m} of the 4 groups. `}${today ? `${F.sortStreak > 1 ? `That is ${F.sortStreak} days in a row. ` : ''}A new one comes at midnight.` : `This was puzzle ${no(z.n)}.`}`,
       row: `${today ? '<a class="btn go" href="#play/sort/more">Play an older puzzle</a>' : '<button class="btn go" data-over>Play it again</button>'}<button class="btn" data-copy>Copy my result</button>${today ? '' : '<a class="lk" href="#play/sort/more">Older puzzles</a>'}<a class="lk" href="#play">More games</a>` })}<p role="status" data-said></p>${stats()}${today ? '<p>Everybody gets the same puzzle today. This is how your guesses went:</p>' : ''}
     <div class="so-grid" role="img" aria-label="${plural(z.tries.length, 'guess').replace(/guesss$/, 'guesses')}, ${plural(m, 'mistake')}">${grid.split('\n').map(l => `<div>${l}</div>`).join('')}</div>
-    <h3 class="so-why">Why they go together</h3>${all[z.n].map((g, i) => [g, i]).sort((a, b) => tones[a[1]] - tones[b[1]]).map(([g, i]) => `<section class="so-group g${tones[i]}"><h4>${esc(g.label)}</h4><ul>${g.cards.map(c => { const f = proof(c), ep = f?.ep && byCode(f.ep); return `<li>${mug(c)}<div><b>${esc(c.full || c.name)}</b> ${f ? esc((c.is.test(f.name) ? '' : f.name + ': ') + f.text) : ''}${ep ? ` <a href="${epHref(ep)}">${esc(ep.title)}</a>` : ''}</div></li>`; }).join('')}</ul></section>`).join('')}`;
+    <h3 class="so-why">Why they go together</h3>${all[z.n].map((g, i) => [g, i]).sort((a, b) => tones[a[1]] - tones[b[1]]).map(([g, i]) => `<section class="so-group g${tones[i]}"><h4>${esc(g.label)}</h4><ul>${g.cards.map(c => { const f = proof(c), ep = f?.ep && byCode(f.ep); return `<li>${mug(c)}<div><b>${esc(c.full || c.name)}</b> ${f ? esc((c.is.test(f.name) ? '' : f.name + ': ') + f.text) : ''}${ep ? ` <a href="${epHref(ep)}">${esc(ep.title)}</a>` : ''}</div></li>`; }).join('')}</ul></section>`).join('')}${thanks(z.n)}`;
     tick(); if (fresh) el().querySelector('h2').focus({ preventScroll: true }); if (fresh) el().scrollIntoView({ block: 'start' });
     el().onclick = e => {
       const said = el().querySelector('[data-said]');
