@@ -1,6 +1,7 @@
 -- Profiles and friends for familyguystudyguide.com.
 -- Run setup.sql, points.sql, and accounts.sql first. Then paste all of this into Supabase's SQL Editor and press Run. It is safe to run again.
--- It adds five private tables, ten functions visitors can call, and one cleanup rule. It changes nothing that is already saved.
+-- It adds five private tables, eleven functions visitors can call, and one cleanup rule. It changes nothing that is already saved.
+-- Ran it before December 31, 2026? Run it once more: it adds the trophies, yearbook, characters, and daily streaks on a profile.
 -- Nobody has a profile until they make one, and a new one is closed: only friends can see it until its owner opens it.
 -- Visitors never touch the tables. They only see a nickname, a picture choice, stats, and an 8-letter code. Emails and private ids are never shown.
 
@@ -37,6 +38,7 @@ create table if not exists private.invites (
   primary key (a, b)
 );
 create index if not exists invites_b on private.invites (b);
+alter table private.people add column if not exists shelf jsonb not null default '{}';  -- which trophies, photos, and characters, and the daily streaks
 -- Only to slow down spam. Addresses are scrambled and kept for one hour.
 create table if not exists private.people_hits (who text not null, what text not null, at timestamptz not null default now());
 create index if not exists people_hits_at on private.people_hits (at);
@@ -63,9 +65,20 @@ create or replace function private.people_shown(p jsonb) returns jsonb language 
   where jsonb_typeof(p) = 'object' and jsonb_typeof(p->k) = 'number'
 $$;
 
+-- Keeps only what a shelf may hold: short lists of ids, and a few numbers. Ids that the site does not know are left out when it is drawn.
+create or replace function private.people_shelf(p jsonb) returns jsonb language sql immutable set search_path = '' as $$
+  select jsonb_build_object(
+    'cups', (select coalesce(jsonb_agg(v), '[]') from (select distinct v from jsonb_array_elements_text(case when jsonb_typeof(p->'cups') = 'array' then p->'cups' else '[]' end) v where v ~ '^[a-z0-9-]{1,60}$' limit 200) x),
+    'photos', (select coalesce(jsonb_agg(v), '[]') from (select distinct v from jsonb_array_elements_text(case when jsonb_typeof(p->'photos') = 'array' then p->'photos' else '[]' end) v where v ~ '^[a-z0-9-]{1,60}$' limit 800) x),
+    'owns', (select coalesce(jsonb_agg(v), '[]') from (select distinct v from jsonb_array_elements_text(case when jsonb_typeof(p->'owns') = 'array' then p->'owns' else '[]' end) v where v ~ '^[a-z0-9-]{1,60}$' limit 200) x),
+    'nums', (select coalesce(jsonb_object_agg(k, least(100000000, greatest(0, floor((p->'nums'->>k)::numeric)))::int), '{}')
+      from unnest(array['week', 'sprint', 'quiz', 'road', 'coins', 'tapes', 'cars', 'daily', 'dailytop', 'dailyday', 'sort', 'sorttop', 'sortday', 'sorted']) k
+      where jsonb_typeof(p->'nums') = 'object' and jsonb_typeof(p->'nums'->k) = 'number'))
+$$;
+
 -- One person as others may see them. The points board has the last word on points.
 create or replace function private.people_card(x private.people) returns jsonb language sql stable set search_path = '' as $$
-  select jsonb_build_object('code', x.code, 'name', x.name, 'face', x.face, 'since', x.made::date,
+  select jsonb_build_object('code', x.code, 'name', x.name, 'face', x.face, 'since', x.made::date, 'run', coalesce(x.shelf->'nums', '{}'),
     'shown', x.shown || coalesce((select jsonb_build_object('points', p.total) from private.points p where p.player = x.player), '{}'))
 $$;
 
@@ -90,6 +103,13 @@ begin
   return json_build_object('ok', true, 'code', c);
 end $$;
 
+-- What is on the caller's shelf: trophies, photos, characters, and streaks. Only somebody with a profile has one.
+create or replace function public.save_shelf(p_player uuid, p_shelf jsonb) returns bool language plpgsql security definer set search_path = '' as $$
+begin
+  if p_shelf is null or jsonb_typeof(p_shelf) <> 'object' or octet_length(p_shelf::text) > 40000 then return false; end if;
+  update private.people x set shelf = private.people_shelf(p_shelf) where x.player = p_player; return found;
+end $$;
+
 -- Somebody's profile by its code. A closed one gives only a nickname and picture, so that a friend can still ask.
 -- Somebody who blocked the caller looks the same as somebody who is not there.
 create or replace function public.see_profile(p_code text, p_player uuid default null) returns json language plpgsql security definer set search_path = '' as $$
@@ -105,7 +125,7 @@ begin
     if found then tie := case when f.yes then 'friends' when f.a = p_player then 'sent' else 'asked' end; end if;
   end if;
   if not x.open and tie not in ('me', 'friends') then return json_build_object('ok', true, 'tie', tie, 'closed', true, 'who', json_build_object('code', x.code, 'name', x.name, 'face', x.face)); end if;
-  return json_build_object('ok', true, 'tie', tie, 'closed', not x.open, 'who', private.people_card(x));
+  return json_build_object('ok', true, 'tie', tie, 'closed', not x.open, 'who', private.people_card(x) || jsonb_build_object('shelf', x.shelf));
 end $$;
 
 -- Asks somebody to be friends. If they already asked the caller, that settles it.
@@ -212,7 +232,7 @@ begin delete from private.people x where x.player = old.player; return old; end 
 drop trigger if exists people_gone on private.accounts;
 create trigger people_gone after delete on private.accounts for each row execute function private.people_gone();
 
-revoke all on function private.people_slow(text, int), private.people_shown(jsonb), private.people_card(private.people), private.people_gone() from public, anon, authenticated;
-revoke all on function public.save_profile(uuid, text, text, bool, jsonb), public.see_profile(text, uuid), public.ask_friend(uuid, text), public.answer_friend(uuid, text, bool), public.drop_friend(uuid, text), public.block_person(uuid, text, bool), public.my_friends(uuid), public.invite_friend(uuid, text, text, text), public.move_profile(uuid, uuid), public.leave_profile(uuid) from public;
-grant execute on function public.save_profile(uuid, text, text, bool, jsonb), public.see_profile(text, uuid), public.ask_friend(uuid, text), public.answer_friend(uuid, text, bool), public.drop_friend(uuid, text), public.block_person(uuid, text, bool), public.my_friends(uuid), public.invite_friend(uuid, text, text, text), public.move_profile(uuid, uuid), public.leave_profile(uuid) to anon, authenticated;
+revoke all on function private.people_slow(text, int), private.people_shown(jsonb), private.people_shelf(jsonb), private.people_card(private.people), private.people_gone() from public, anon, authenticated;
+revoke all on function public.save_profile(uuid, text, text, bool, jsonb), public.save_shelf(uuid, jsonb), public.see_profile(text, uuid), public.ask_friend(uuid, text), public.answer_friend(uuid, text, bool), public.drop_friend(uuid, text), public.block_person(uuid, text, bool), public.my_friends(uuid), public.invite_friend(uuid, text, text, text), public.move_profile(uuid, uuid), public.leave_profile(uuid) from public;
+grant execute on function public.save_profile(uuid, text, text, bool, jsonb), public.save_shelf(uuid, jsonb), public.see_profile(text, uuid), public.ask_friend(uuid, text), public.answer_friend(uuid, text, bool), public.drop_friend(uuid, text), public.block_person(uuid, text, bool), public.my_friends(uuid), public.invite_friend(uuid, text, text, text), public.move_profile(uuid, uuid), public.leave_profile(uuid) to anon, authenticated;
 notify pgrst, 'reload schema';

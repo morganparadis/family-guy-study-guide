@@ -17,6 +17,7 @@ const fgShare = (() => {
   const picIn = r => { const i = [...r.querySelectorAll('img, video')].find(x => x.offsetParent !== null && x.getBoundingClientRect().width > 90 && (x.poster || x.currentSrc || x.src) && !x.closest('.pop, header, footer')); return i ? i.poster || i.currentSrc || i.src : ''; };
   const what = async b => {
     const kind = b.dataset.share, home = kind === 'page' ? showing() : b.closest('.end, li, .card, section, .mis-end') || showing(), set = b.dataset;
+    if (set.card) return { head: set.head, text: set.text, url: set.url, pic: set.pic || '', card: JSON.parse(set.card) };
     if (set.text) return { head: set.head || set.text, say: set.say || '', text: set.text, url: set.url || SITE, pic: set.pic || (kind === 'this' ? picIn(home) : '') };
     if (kind === 'result') {
       const [v, g] = location.hash.slice(1).split('/'), h = tidy($('h2, h3', home)?.textContent, 90), mine = h.replace(/^You\b/, 'I').replace(/\byou\b/g, 'me').replace(/\byour\b/gi, 'my').replace(/^Nobody/, 'nobody'), game = v === 'play' ? GAMES[g] : v === 'fake' ? 'Real or Fake Cutaway' : '';
@@ -42,6 +43,19 @@ const fgShare = (() => {
     g.fillStyle = '#ffd60a'; g.font = `400 46px ${F}`; g.textAlign = 'center'; g.fillText('familyguystudyguide.com', W / 2, H - 88); return new Promise(ok => c.toBlob(ok, 'image/png'));
   };
 
+  // ---- a profile: a report card with the numbers and the friend code, 1080 by 1350 ----
+  const report = async s => {
+    const W = 1080, H = 1350, c = Object.assign(document.createElement('canvas'), { width: W, height: H }), g = c.getContext('2d'), F = '"Lilita One","Arial Black",sans-serif', T = '"Libre Franklin",Arial,sans-serif', z = s.card, [own, logo] = await Promise.all([load(s.pic), load(new URL('header-logo.webp', base).href), document.fonts?.load(`80px "Lilita One"`).catch(() => {}), document.fonts?.load(`600 40px "Libre Franklin"`).catch(() => {})]);
+    const rect = (x, y, w, h, fill, line = 8) => { g.fillStyle = fill; g.fillRect(x, y, w, h); g.lineWidth = line; g.strokeStyle = '#111'; g.strokeRect(x, y, w, h); }, fit = (t, w, size, face) => { do g.font = `${face === F ? 400 : 700} ${size}px ${face}`; while (g.measureText(t).width > w && (size -= 2) > 18); return size; }, put = (t, x, y, w, size, face, fill) => { size = fit(t, w, size, face); g.fillStyle = fill; g.fillText(t, x, y); return size; };
+    g.textBaseline = 'alphabetic'; g.fillStyle = '#d2161e'; g.fillRect(0, 0, W, H); if (logo) { const w = 640, h = w * logo.height / logo.width; g.drawImage(logo, (W - w) / 2, 36, w, h); }
+    g.fillStyle = '#111'; g.fillRect(62, 232, 980, 996); rect(50, 220, 980, 996, '#fff', 10);
+    rect(90, 260, 330, 330, '#ffd60a'); if (own) { const k = Math.max(330 / own.width, 330 / own.height), w = 330 / k, h = 330 / k; g.drawImage(own, (own.width - w) / 2, (own.height - h) * (own.height > own.width ? .12 : .5), w, h, 90, 260, 330, 330); g.strokeRect(90, 260, 330, 330); } else { g.textAlign = 'center'; put('?', 255, 510, 300, 240, F, '#111'); }
+    g.textAlign = 'left'; put(z.name, 460, 345, 535, 88, F, '#111'); put(z.rank, 460, 410, 535, 44, T, '#111'); put(`${z.points.toLocaleString('en-US')} points`, 460, 490, 535, 64, F, '#d2161e');
+    rect(460, 520, 530, 70, '#ffd60a', 6); g.textAlign = 'center'; put(`Friend code: ${z.code}`, 725, 568, 500, 38, T, '#111');
+    z.cells.forEach(([n, t], i) => { const x = 90 + i % 2 * 460, y = 630 + Math.floor(i / 2) * 190; rect(x, y, 440, 170, '#fff6cf', 6); put((n || 0).toLocaleString('en-US'), x + 220, y + 92, 400, 84, F, '#d2161e'); put(t, x + 220, y + 142, 400, 34, T, '#111'); });
+    put('familyguystudyguide.com', W / 2, H - 50, 900, 46, F, '#ffd60a'); return new Promise(ok => c.toBlob(ok, 'image/png'));
+  };
+
   // ---- the box ----
   let box, now, blob, link = '';
   const style = `.sh{border:4px solid #111;padding:0;width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:#fff;color:#111;font:16px/1.45 "Libre Franklin",system-ui,sans-serif}.sh::backdrop{background:rgba(0,0,0,.6)}.sh-in{display:grid;gap:12px;padding:18px}.sh h2{font:400 28px/1.1 "Lilita One","Arial Black",sans-serif;margin:0;padding-right:48px}.sh-pic{aspect-ratio:4/5;width:min(210px,50vw);margin:auto;border:4px solid #111;background:#eee}.sh-pic img{display:block;width:100%;height:100%}.sh-to{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sh-to>*{min-height:48px;display:grid;place-items:center;padding:6px 10px;border:3px solid #111;background:#fff;color:#111;font:800 16px/1.2 "Libre Franklin",system-ui,sans-serif;text-decoration:none;cursor:pointer;text-align:center}.sh-to>.go{grid-column:1/-1;background:#d2161e;color:#fff}.sh-to>*:hover{background:#ffd60a;color:#111}.sh-to>:focus-visible,.sh-x:focus-visible{outline:4px solid #2f7fc1;outline-offset:2px}.sh-x{position:absolute;right:10px;top:10px;width:44px;height:44px;border:3px solid #111;background:#ffd60a;color:#111;font:800 22px/1 sans-serif;cursor:pointer}.sh p{margin:0}.sh p:empty{display:none}`;
@@ -49,19 +63,20 @@ const fgShare = (() => {
   const open = async b => {
     if (!box) { document.head.append(Object.assign(document.createElement('style'), { textContent: style })); box = document.createElement('dialog'); box.className = 'sh'; box.setAttribute('aria-label', 'Share'); document.body.append(box); for (const t of ['keydown', 'keyup', 'wheel', 'touchstart', 'pointerdown']) box.addEventListener(t, e => e.stopPropagation(), { passive: true }); box.addEventListener('click', press); box.addEventListener('close', () => { if (link) URL.revokeObjectURL(link); link = ''; blob = null; }); }
     const mine = now = await what(b), t = encodeURIComponent(now.text), u = encodeURIComponent(now.url), a = (href, name) => `<a target="_blank" rel="noopener" href="${href}">${name}</a>`;
-    box.innerHTML = `<div class="sh-in"><h2>Share this</h2><button type="button" class="sh-x" data-to="shut" aria-label="Close">\u00d7</button><div class="sh-pic"></div><p>${esc(now.text)}</p><div class="sh-to"><button type="button" class="go" data-to="both">Share</button><button type="button" data-to="insta">Instagram</button>${a(`https://x.com/intent/post?text=${t}&url=${u}`, 'X')}${a(`https://www.facebook.com/sharer/sharer.php?u=${u}`, 'Facebook')}${a(`https://www.reddit.com/submit?title=${t}&url=${u}`, 'Reddit')}<button type="button" data-to="copy">Copy link</button><button type="button" data-to="save">Save picture</button></div><p role="status"></p></div>`;
-    if (!box.open) box.showModal(); const got = await draw(now).catch(() => null); if (now !== mine || !box.open) return; blob = got; if (!blob) { $('.sh-pic', box).remove(); return; } link = URL.createObjectURL(blob); $('.sh-pic', box).innerHTML = `<img src="${link}" alt="The picture that goes with it">`;
+    box.innerHTML = `<div class="sh-in"><h2>Share this</h2><button type="button" class="sh-x" data-to="shut" aria-label="Close">\u00d7</button><div class="sh-pic"></div><p>${esc(now.text)}</p><div class="sh-to"><button type="button" class="go" data-to="both">Share</button><button type="button" data-to="insta">Instagram</button>${a(`https://x.com/intent/post?text=${t}&url=${u}`, 'X')}${a(`https://www.facebook.com/sharer/sharer.php?u=${u}`, 'Facebook')}${a(`https://www.reddit.com/submit?title=${t}&url=${u}`, 'Reddit')}<button type="button" data-to="words">Copy text and link</button><button type="button" data-to="copy">Copy link</button><button type="button" data-to="save">Save picture</button></div><p role="status"></p></div>`;
+    if (!box.open) box.showModal(); const got = await (now.card ? report : draw)(now).catch(() => null); if (now !== mine || !box.open) return; blob = got; if (!blob) { $('.sh-pic', box).remove(); return; } link = URL.createObjectURL(blob); $('.sh-pic', box).innerHTML = `<img src="${link}" alt="The picture that goes with it">`;
   };
   // one tap copies the picture and the words together. What gets pasted is up to the app: some take both, a picture box takes the picture, and a plain text box takes the words
   const both = () => {
     const words = `${now.text} ${now.url}`, plain = () => navigator.clipboard.writeText(words).then(() => say('The words and link are copied. To add the picture, use Save picture.'), () => say(words)); if (!blob || !window.ClipboardItem || !navigator.clipboard?.write) return plain();
     const text = (type, t) => new Blob([t], { type }), rich = new Promise((ok, no) => { const f = new FileReader(); f.onload = () => ok(text('text/html', `<img src="${f.result}" width="360" alt=""><p>${esc(now.text)} <a href="${esc(now.url)}">${esc(now.url)}</a></p>`)); f.onerror = no; f.readAsDataURL(blob); });
-    return navigator.clipboard.write([new ClipboardItem({ 'image/png': blob, 'text/plain': text('text/plain', words), 'text/html': rich })]).then(() => say('Copied to clipboard.'), plain);
+    return navigator.clipboard.write([new ClipboardItem({ 'image/png': blob, 'text/plain': text('text/plain', words), 'text/html': rich })]).then(() => say('Copied to clipboard. If only the picture shows up when you paste, use Copy text and link.'), plain);
   };
   const press = async e => {
     if (e.target === box) return box.close(); const to = e.target.closest('[data-to]')?.dataset.to; if (!to) return; if (to === 'shut') return box.close();
     const file = blob && new File([blob], 'family-guy-study-guide.png', { type: 'image/png' }), can = file && navigator.canShare?.({ files: [file] });
     if (to === 'both') { const phone = navigator.share && matchMedia('(pointer:coarse)').matches; both(); if (phone) navigator.share(can ? { files: [file], text: `${now.text} ${now.url}` } : { title: now.head, text: now.text, url: now.url }).catch(() => {}); }
+    else if (to === 'words') navigator.clipboard.writeText(`${now.text} ${now.url}`).then(() => say('The text and link are copied.'), () => say(`${now.text} ${now.url}`));
     else if (to === 'copy') navigator.clipboard.writeText(now.url).then(() => say('The link is copied.'), () => say(now.url));
     else if (!blob) say('The picture is not ready yet. Try again in a moment.');
     else if (to === 'save') { save(); say('The picture is saved.'); }
@@ -72,7 +87,7 @@ const fgShare = (() => {
 
   // ---- a button near the top of every page ----
   const put = () => {
-    if (!$('#main')) return; const r = showing(); if (r.querySelector('[data-share="page"]') || /^#(play|trivia|fake|cards|scores)/.test(location.hash)) return;
+    if (!$('#main')) return; const r = showing(); if (r.id === 'v-explore' || r.querySelector('[data-share="page"]') || /^#(play|trivia|fake|cards|scores)/.test(location.hash)) return;
     const row = $('.top .row.do', r), h1 = $('h1:not(.sr)', r); if (!row && !h1) return; const b = Object.assign(document.createElement('button'), { type: 'button', className: 'btn', textContent: 'Share' }); b.dataset.share = 'page';
     if (row) row.append(b); else { const d = document.createElement('div'); d.className = 'row do'; d.append(b); (h1.closest('.st-title, .top > div, .top') || h1.parentElement).append(d); }
   };

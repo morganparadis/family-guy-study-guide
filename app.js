@@ -720,7 +720,7 @@ menus.forEach(b => {
   b.parentElement.addEventListener('keydown', e => {
     if (e.key === 'Escape' && !b.nextElementSibling.hidden) { shut(); b.focus(); }
     if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return; e.preventDefault(); if (b.nextElementSibling.hidden) b.onclick();
-    const all = [...b.nextElementSibling.querySelectorAll('a')], n = all.indexOf(document.activeElement); all[(n + (e.key === 'ArrowDown' ? 1 : n < 0 ? 0 : -1) + all.length) % all.length].focus();
+    const all = [...b.nextElementSibling.querySelectorAll('a,button')], n = all.indexOf(document.activeElement); all[(n + (e.key === 'ArrowDown' ? 1 : n < 0 ? 0 : -1) + all.length) % all.length].focus();
   });
 });
 document.addEventListener('pointerdown', e => { if (!e.target.closest('.menu')) shut(); });
@@ -763,7 +763,7 @@ const soon = f => window.requestIdleCallback ? requestIdleCallback(f) : setTimeo
 const route = () => {
   let rest, sub; [view, rest, sub] = location.hash.slice(1).split('/'); if (!Object.hasOwn(views, view)) view = 'explore'; const at = location.hash, page = rest ? view + '/' + rest + (sub === 'quiz' ? '/quiz' : '') : view, early = (page === 'trivia' && putAway(), !ready(page) && sketch(page)), open = view === 'explore' || early || ready(page);
   for (const v in views) $('v-' + v).hidden = v !== view;
-  document.querySelectorAll('nav a').forEach(a => { if (a.hash === '#' + (UNDER[view] || view) && location.hash !== '#play/account') { a.setAttribute('aria-current', 'page'); } else a.removeAttribute('aria-current'); });
+  document.querySelectorAll('nav a').forEach(a => { if (a.hash === '#' + (UNDER[view] || view) && !/^#play\/(account|profile|friends)/.test(location.hash)) { a.setAttribute('aria-current', 'page'); } else a.removeAttribute('aria-current'); });
   $('wait').hidden = open; if (!open && waiting !== at) { $('wait').innerHTML = 'One moment...'; setTimeout(() => { if (waiting === at && !$('wait').hidden) $('wait').innerHTML = 'Still loading. A slow connection can take a minute.'; }, 10000); }
   if (arrived) shut(); document.querySelectorAll('video').forEach(v => v.pause()); document.querySelectorAll('iframe').forEach(f => f.remove());
   if (!open) { for (const v in views) $('v-' + v).hidden = true; scrollTo(0, 0); if (waiting !== at) { waiting = at; const mine = () => waiting === at && location.hash === at; toOpen(page).then(() => { if (mine()) { waiting = ''; route(); } }, () => { if (mine()) { waiting = ''; $('wait').innerHTML = SORRY; } }); } return; }

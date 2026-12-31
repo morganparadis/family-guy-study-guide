@@ -32,6 +32,10 @@ Run all of [points.sql](points.sql) in the **SQL Editor** once, after `setup.sql
 
 Run all of [clam.sql](clam.sql) in the **SQL Editor** once, after `setup.sql`. Until then the "Online tables" button stays hidden. It adds three private tables and five functions, and changes nothing about scores or accounts. The code is `clam.js`.
 
+## Profiles and friends
+
+Run all of [people.sql](people.sql) in the **SQL Editor**, after `setup.sql`, `points.sql`, and `accounts.sql`. It is safe to run again, and it has to be run again after it changes. Without the newest version, profiles still work, but they show no trophies, yearbook, characters, or streaks. The code is `profiles.js`.
+
 ## Corrections
 
 Run all of [reports.sql](reports.sql) once, after `setup.sql`. Notes from the "Submit a correction" form then go to `private.reports`, which visitors cannot read. Until then the form offers a GitHub issue instead. To read them: `select * from private.reports order by at desc;`
