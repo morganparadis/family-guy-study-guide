@@ -23,7 +23,7 @@ const CSS = `
 @media (orientation:landscape){.hud.touch .fixer{top:max(env(safe-area-inset-top),calc(var(--u)*.8));width:42%}}
 @media (orientation:portrait) and (max-width:700px){.hud.touch:has(.fixer:not([hidden])) .goals{visibility:hidden}}
 `;
-const SHOP = { slug: 'quagmire', name: 'Quagmire\'s garage', r: 2.4 }, GREEN = '#35c46a';                       // a real garage from the show, next door to where every drive starts
+const SHOP = { name: 'The Garage', r: 2.4 }, GREEN = '#35c46a';                       // its building is picked in world-net.js
 const round = v => Math.round(v * 100) / 100;
 
 export const buildDamage = ctx => {
@@ -68,8 +68,8 @@ export const buildDamage = ctx => {
   const pips = [...sign.querySelectorAll('i')]; sign.addEventListener('click', () => { sign.blur(); ctx.menu?.garage?.(); });
   let signKey = ''; const drawSign = () => { const n = free() && !asking() && !ctx.menu?.screen ? step(car.id) : 0, key = n ? n + '|' + price(car.id) : ''; if (key === signKey) return; signKey = key; sign.hidden = !n; if (!n) return; pips.forEach((p, i) => p.classList.toggle('on', i < n)); sign.title = `${NAMES[n]}: fix it for ${price(car.id)} coins (garage)`; sign.setAttribute('aria-label', `${NAMES[n]}, damage ${n} of 4. Show the way to the garage, where it costs ${price(car.id)} coins`); };
 
-  // ---- the garage on the map: the driveway by Quagmire's garage. Stop in the ring and the garage opens: cars, paint, horns, and repairs ----
-  const lot = ctx.world.net?.named?.[SHOP.slug], at = lot?.drive ? { x: lot.drive.x, z: lot.drive.z } : null, card = doc.createElement('div'); card.className = 'fixer'; card.hidden = true; card.setAttribute('role', 'status'); hud.el.append(card);
+  // ---- the garage on the map: the driveway beside its own building. Stop in the ring and the garage opens: cars, paint, horns, and repairs ----
+  const lot = ctx.world.lots.find(l => l.garage), at = lot?.drive ? { x: lot.drive.x, z: lot.drive.z } : null, card = doc.createElement('div'); card.className = 'fixer'; card.hidden = true; card.setAttribute('role', 'status'); hud.el.append(card);
   let ring = null, cardKey = '', still = 0, armed = false;
   const drawCard = (key, text) => { if (key === cardKey) return; cardKey = key; card.hidden = !key; if (key) { card.innerHTML = '<b></b><span></span>'; card.firstChild.textContent = SHOP.name; card.lastChild.textContent = text; } };
   const dropRing = () => { if (ring) { ctx.missions?.fx?.remove(ring); ring = null; } play.pins.delete('garage'); };
@@ -77,8 +77,8 @@ export const buildDamage = ctx => {
     const n = free() ? price(car.id) : 0, d = Math.hypot(state.x - at.x, state.z - at.z), fx = ctx.missions?.fx;
     if (!play.pins.has('garage')) play.pins.set('garage', { x: at.x, z: at.z, color: GREEN, shape: 'shop' });
     if (ring?.gone) ring = null; if (!ring && d < 120 && fx?.beacon) ring = fx.add(fx.beacon(at.x, at.z, SHOP.r, GREEN, 'Garage')); else if (ring && d > 150) { fx.remove(ring); ring = null; }
-    if (d > 7) armed = true; if (d > 11 || !armed || asking() || ctx.menu?.screen) { still = 0; return drawCard('', ''); }
-    drawCard('g' + n, n ? `Stop in the green ring to spend your coins. Repairs cost ${n}.` : 'Stop in the green ring to spend your coins.');
+    if (d > 7) armed = true; if (d > 11 || !armed || T()?.cardOpen || ctx.menu?.screen) { still = 0; return drawCard('', ''); }
+    if (asking()) drawCard('', ''); else drawCard('g' + n, n ? `Stop in the green ring to spend your coins. Repairs cost ${n}.` : 'Stop in the green ring to spend your coins.');
     still = d < SHOP.r + 1 && state.speed < 3 ? still + dt : 0; if (still > .35) { still = 0; armed = false; drawCard('', ''); ctx.menu?.shop?.(n ? car.id : undefined); } };
 
   // ---- every frame ----

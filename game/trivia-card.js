@@ -119,6 +119,11 @@ const CSS = `
 @media (max-height:480px){.tq-card.clip.done .tq-row{margin:0 -12px -10px;padding:6px 12px 8px}}
 @media (min-width:640px){.tq-clip:not([hidden]){display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}.tq-clip .tq-pic{border-bottom:0;border-right:4px solid #111}}
 .tq-x{display:none;position:absolute;right:6px;top:6px;z-index:4;min-width:26px;height:26px;padding:0 6px;border:2px solid #111;border-radius:7px;box-shadow:none;background:#fff;color:#111;font:400 16px/1 "Lilita One","Arial Black",sans-serif;cursor:pointer;pointer-events:auto}.tq-x::after{content:'';position:absolute;inset:-9px}.tq-banner.done{overflow:visible}.tq-banner.done .tq-x{display:block}.hud:not(.touch) .tq-banner.done:is(.open,:not(.open)){padding-right:68px}.hud.touch .tq-banner.done:is(.open,:not(.open)){padding-right:40px;min-height:38px;display:flex;align-items:center}.hud.touch .tq-banner.done.open{display:block}.hud.touch .tq-x kbd{display:none}.tq-x kbd{font:inherit;margin-left:5px;padding:0 4px;background:#ffd60a;border-radius:4px}
+/* while a question is up the same button turns it down */
+.tq-banner:not(.done):not(.small) .tq-x{display:block}.tq-banner:not(.done) .tq-top{padding-right:88px}.tq-x i{font-style:normal;font-size:15px}.tq-banner.done .tq-x i{display:none}.tq-banner:not(.done) .tq-x>span{display:none}
+.hud.touch .tq-banner:not(.done) .tq-top{padding-right:52px;min-height:27px}.hud.touch .tq-banner:not(.done) .tq-x{top:4px;right:5px}
+.tq-row.ask{justify-content:flex-end}.tq-skip{min-height:44px;padding:6px 16px;font:700 16px/1 "Libre Franklin",system-ui,sans-serif;color:#111;background:#fff;border:3px solid #111;border-radius:0;box-shadow:0 3px 0 #111;cursor:pointer;touch-action:manipulation}.tq-skip:hover{background:#f3efe6}.tq-skip kbd{font:700 13px/1 system-ui,sans-serif;border:2px solid #111;border-bottom-width:4px;border-radius:5px;padding:3px 6px;margin-left:8px;background:#f3efe6}.tq-root.touch .tq-skip kbd{display:none}
+.tq-card.done .tq-row.ask{display:none}
 .tq-short{display:none}.tq-banner.done:not(.open){width:max-content;max-width:min(100%,calc(var(--u)*34));padding:calc(var(--u)*.35) calc(var(--u)*.7) calc(var(--u)*.45)}.tq-banner.done:not(.open) :is(.tq-top,.tq-q,.tq-opts,.tq-lead,.tq-more,.tq-why){display:none}.tq-banner.done:not(.open) .tq-res{margin:0;font-size:max(14px,calc(var(--u)*1.1))}.tq-banner.done:not(.open) .tq-res strong{font-size:1.1em}.tq-banner.done:not(.open) .tq-res small{display:inline;margin:0 0 0 .3em}.tq-banner.done:not(.open) .tq-bar{height:4px;margin-top:4px}
 .hud:not(.touch) .tq-banner.done .tq-short{display:inline}
 @media (prefers-reduced-motion:reduce){.tq-banner.in,.tq-card.in,.tq-banner .tq-res strong,.tq-card .tq-res strong{animation:none!important}}
@@ -149,10 +154,10 @@ export const makeUi = (ctx, { calm = () => false } = {}) => {
   let slot = null; try { slot = hud?.slot?.('question') || null; } catch (e) { slot = null; }
   if (!slot) { slot = doc.createElement('div'); slot.style.cssText = 'position:absolute;top:calc(var(--u,12px)*5);left:50%;transform:translateX(-50%);width:min(92%,46rem);pointer-events:none;z-index:4'; (hud?.el || host).append(slot); }
   const ban = doc.createElement('div'); ban.className = 'tq-banner'; ban.hidden = true;
-  ban.innerHTML = `<div class="tq-top" aria-hidden="true"><span class="tq-title"></span><span class="tq-streak" hidden></span><span class="tq-far" hidden><i></i><span></span></span></div><p class="tq-q" aria-hidden="true"></p><ol class="tq-opts" aria-hidden="true"></ol><div class="tq-bar" hidden aria-hidden="true"><i></i></div><p class="tq-res" hidden aria-hidden="true"></p><button type="button" class="tq-tap" tabindex="-1" aria-hidden="true"></button><button type="button" class="tq-x" tabindex="-1" aria-label="Close the answer">\u00d7<kbd>X</kbd></button>`;
+  ban.innerHTML = `<div class="tq-top" aria-hidden="true"><span class="tq-title"></span><span class="tq-streak" hidden></span><span class="tq-far" hidden><i></i><span></span></span></div><p class="tq-q" aria-hidden="true"></p><ol class="tq-opts" aria-hidden="true"></ol><div class="tq-bar" hidden aria-hidden="true"><i></i></div><p class="tq-res" hidden aria-hidden="true"></p><button type="button" class="tq-tap" tabindex="-1" aria-hidden="true"></button><button type="button" class="tq-x" tabindex="-1" aria-label="Skip this question"><i>Skip</i><span>\u00d7</span><kbd>X</kbd></button>`;
   const say = doc.createElement('div'); say.className = 'tq-sr'; say.setAttribute('role', 'status'); say.setAttribute('aria-live', 'polite');
   slot.append(ban); (hud?.el || host).append(say);
-  const $ = (el, q) => el.querySelector(q), bTitle = $(ban, '.tq-title'), bStreak = $(ban, '.tq-streak'), bFar = $(ban, '.tq-far'), bArrow = $(bFar, 'i'), bDist = $(bFar, 'span'), bQ = $(ban, '.tq-q'), bOpts = $(ban, '.tq-opts'), bBar = $(ban, '.tq-bar'), bFill = $(bBar, 'i'), bRes = $(ban, '.tq-res');
+  const $ = (el, q) => el.querySelector(q), bTitle = $(ban, '.tq-title'), bStreak = $(ban, '.tq-streak'), bFar = $(ban, '.tq-far'), bArrow = $(bFar, 'i'), bDist = $(bFar, 'span'), bQ = $(ban, '.tq-q'), bOpts = $(ban, '.tq-opts'), bBar = $(ban, '.tq-bar'), bFill = $(bBar, 'i'), bRes = $(ban, '.tq-res'), bX = $(ban, '.tq-x');
   const speak = t => { say.textContent = ''; setTimeout(() => { say.textContent = t; }, 60); };
   const optHtml = q => q.options.map((o, i) => `<li${/\S{12,}/.test(o) && q.options.length > 2 ? ' class="wide"' : /\S{7,}|.{12,}/.test(o) ? ' class="mid"' : ''} style="--c:${COLORS[i][1]};--t:${COLORS[i][2]}"><b>${COLORS[i][0]}</b><span>${esc(o)}</span></li>`).join('');
   const resHtml = (q, r, head) => `<strong>${esc(head)}</strong>${r.right ? '' : `<span class="tq-lead">The answer is </span><b>${COLORS[q.answer][0]}: ${esc(q.options[q.answer])}</b>${/[.?!]$/.test(q.options[q.answer]) ? '' : '.'} `}<span class="tq-short">${r.right ? `<b>${esc(q.options[q.answer])}</b>${/[.?!]$/.test(q.options[q.answer]) ? '' : '.'} ` : ''}${esc(first(q.reason || ''))}</span><span class="tq-more">${esc(reasonOf(q, r))}</span>${(n => n ? `<span class="tq-why"><b>${esc(n.head)}</b> ${esc(n.text)}</span>` : '')(r.right ? null : pickNote(q, r.picked))}${r.note ? `<small>${esc(r.note)}</small>` : ''}`;
@@ -162,7 +167,7 @@ export const makeUi = (ctx, { calm = () => false } = {}) => {
     el: ban,
     // show a question. `how` tells a screen reader user what to do.
     show(q, { title = 'Pop quiz', streak = '', how = 'Drive through the arch with the right letter.', timed = false, far = true } = {}) {
-      ban.className = 'tq-banner' + (calm() ? '' : ' in'); ban.hidden = false; slot.classList.toggle('tq-calm', calm());
+      ban.className = 'tq-banner' + (calm() ? '' : ' in'); ban.hidden = false; bX.setAttribute('aria-label', 'Skip this question'); slot.classList.toggle('tq-calm', calm());
       bTitle.textContent = title; bStreak.hidden = !streak; bStreak.textContent = streak; bFar.hidden = !far; shownDist = shownArrow = shownBar = -1;
       bQ.textContent = q.q; bQ.classList.toggle('long', q.q.length > 110); bOpts.style.setProperty('--n', q.options.length); bOpts.innerHTML = optHtml(q);
       bBar.hidden = !timed; bBar.classList.remove('low'); bFill.style.transform = ''; bRes.hidden = true; bRes.innerHTML = '';
@@ -173,7 +178,7 @@ export const makeUi = (ctx, { calm = () => false } = {}) => {
     time(frac) { const f = Math.max(0, Math.min(1, frac)), k = Math.round(f * 200); if (k === shownBar) return; shownBar = k; bFill.style.transform = `scaleX(${(k / 200).toFixed(3)})`; bBar.classList.toggle('low', f < .25); },
     // the answer and the reason. The bar now shows how long the banner stays up.
     result(q, r, head) {
-      ban.hidden = false; ban.className = 'tq-banner done ' + (r.right ? 'right' : r.picked < 0 ? 'miss' : 'wrong'); bFar.hidden = true;
+      ban.hidden = false; bX.setAttribute('aria-label', 'Close the answer'); ban.className = 'tq-banner done ' + (r.right ? 'right' : r.picked < 0 ? 'miss' : 'wrong'); bFar.hidden = true;
       if (!bOpts.children.length || bQ.textContent !== q.q) { bTitle.textContent ||= 'Answer'; bQ.textContent = q.q; bQ.classList.toggle('long', q.q.length > 110); bOpts.style.setProperty('--n', q.options.length); bOpts.innerHTML = optHtml(q); }
       [...bOpts.children].forEach((li, i) => { li.classList.toggle('yes', i === q.answer); li.classList.toggle('no', i === r.picked && i !== q.answer); if (i === q.answer) li.insertAdjacentHTML('beforeend', '<em aria-hidden="true">\u2713</em>'); else if (i === r.picked) li.insertAdjacentHTML('beforeend', '<em aria-hidden="true">\u2717</em>'); });
       bRes.hidden = false; bRes.innerHTML = resHtml(q, r, head); bBar.hidden = false; bBar.classList.remove('low'); shownBar = -1; bFill.style.transform = '';
@@ -191,12 +196,12 @@ export const makeUi = (ctx, { calm = () => false } = {}) => {
 
   // ---- the card: a dialog over the game, for a stopped car ----
   const root = doc.createElement('div'); root.className = 'hud tq-root'; root.hidden = true;  // "hud" so taps on its buttons are let through like the HUD's own
-  root.innerHTML = `<div class="tq-veil"></div><div class="tq-card" role="dialog" aria-modal="true" aria-labelledby="tq-h" aria-describedby="tq-cq"><h2><span id="tq-h"></span><span></span></h2><div class="tq-bar" hidden aria-hidden="true"><i></i></div><div class="tq-body"><p class="tq-q" id="tq-cq"></p><ol></ol><figure class="tq-clip" hidden></figure><p class="tq-res" role="status" hidden></p><div class="tq-row" hidden><button type="button" class="tq-go">Keep driving</button><a target="_blank" rel="noopener">Study this on the site<span class="tq-sr"> (opens in a new tab)</span></a></div></div></div>`;
+  root.innerHTML = `<div class="tq-veil"></div><div class="tq-card" role="dialog" aria-modal="true" aria-labelledby="tq-h" aria-describedby="tq-cq"><h2><span id="tq-h"></span><span></span></h2><div class="tq-bar" hidden aria-hidden="true"><i></i></div><div class="tq-body"><p class="tq-q" id="tq-cq"></p><ol></ol><figure class="tq-clip" hidden></figure><div class="tq-row ask"><button type="button" class="tq-skip"><span>Skip</span><kbd aria-hidden="true">X</kbd></button></div><p class="tq-res" role="status" hidden></p><div class="tq-row end" hidden><button type="button" class="tq-go">Keep driving</button><a target="_blank" rel="noopener">Study this on the site<span class="tq-sr"> (opens in a new tab)</span></a></div></div></div>`;
   host.append(root);
-  const cardEl = $(root, '.tq-card'), cH = $(root, '#tq-h'), cTag = cH.nextElementSibling, cBar = $(cardEl, '.tq-bar'), cFill = $(cBar, 'i'), cQ = $(root, '#tq-cq'), cList = $(cardEl, 'ol'), cRes = $(cardEl, '.tq-res'), cRow = $(cardEl, '.tq-row'), cGo = $(cardEl, '.tq-go'), cLink = $(cRow, 'a'), cClip = $(cardEl, '.tq-clip');
+  const cardEl = $(root, '.tq-card'), cH = $(root, '#tq-h'), cTag = cH.nextElementSibling, cBar = $(cardEl, '.tq-bar'), cFill = $(cBar, 'i'), cQ = $(root, '#tq-cq'), cList = $(cardEl, 'ol'), cRes = $(cardEl, '.tq-res'), cRow = $(cardEl, '.tq-row.end'), cSkip = $(cardEl, '.tq-skip'), cGo = $(cardEl, '.tq-go'), cLink = $(cRow, 'a'), cClip = $(cardEl, '.tq-clip');
   let cur = null; // the open card: { q, onPick, onClose, picked, t0, limit, left, pad }
   const buttons = () => [...cList.querySelectorAll('button')];
-  const focusables = () => cur && cur.picked != null ? [cGo, ...(cLink.hidden ? [] : [cLink]), ...cClip.querySelectorAll('a')] : buttons();
+  const focusables = () => cur && cur.picked != null ? [cGo, ...(cLink.hidden ? [] : [cLink]), ...cClip.querySelectorAll('a')] : [...buttons(), cSkip];
   const move = step => { const f = focusables(); if (!f.length) return; const i = f.indexOf(doc.activeElement); root.classList.add('keys'); f[((i < 0 ? (step > 0 ? -1 : 0) : i) + step + f.length) % f.length].focus({ preventScroll: true }); if (cClip.contains(doc.activeElement)) doc.activeElement.scrollIntoView({ block: 'nearest' }); };
   const pick = i => {
     if (!cur || cur.picked != null || performance.now() - cur.t0 < 350) return; // a key held from driving is not an answer
@@ -209,9 +214,10 @@ export const makeUi = (ctx, { calm = () => false } = {}) => {
     cGo.focus({ preventScroll: true }); cardEl.scrollTop = q.clip ? 0 : cardEl.scrollHeight; // with a clip the button stays in view, so reading starts at the top
   };
   const close = () => { if (!cur) return; const c = cur; cur = null; root.hidden = true; removeEventListener('keydown', onKey, true); cancelAnimationFrame(c.raf); try { if (c.back && doc.contains(c.back) && c.back !== doc.body) c.back.focus({ preventScroll: true }); else doc.activeElement?.blur?.(); } catch (e) { /* nothing to give focus back to */ } c.onClose(c.picked == null ? -1 : c.picked, c.picked == null); };
+  const skip = () => { if (!cur || cur.picked != null || performance.now() - cur.t0 < 350) return; cur.onSkip?.(); close(); };
   const onKey = e => {
     if (!cur) return;
-    if (e.code === 'Escape' || e.code === 'KeyP') { e.preventDefault(); e.stopImmediatePropagation(); return; } // a question cannot be paused away
+    if (e.code === 'Escape' || e.code === 'KeyP' || e.code === 'KeyX') { e.preventDefault(); e.stopImmediatePropagation(); if (e.code !== 'KeyP' && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) cur.picked != null ? close() : skip(); return; } // a question cannot be paused, only answered or skipped
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const n = /^(Digit|Numpad)([1-4])$/.exec(e.code);
     if (cur.picked == null && n && !e.repeat) { e.preventDefault(); if (+n[2] <= cur.q.options.length) { root.classList.add('keys'); pick(+n[2] - 1); } }
@@ -222,6 +228,7 @@ export const makeUi = (ctx, { calm = () => false } = {}) => {
     e.stopPropagation();
   };
   cList.addEventListener('click', e => { const b = e.target.closest('button'); if (b && cur && cur.picked == null) pick(+b.dataset.i); });
+  cSkip.addEventListener('click', skip);
   cGo.addEventListener('click', () => { if (cur && cur.picked != null) close(); });
   root.addEventListener('pointerdown', () => root.classList.remove('keys'));
   $(root, '.tq-veil').addEventListener('pointerdown', e => { e.preventDefault(); (focusables()[0] || cardEl).focus?.({ preventScroll: true }); }); // focus stays in the card
@@ -234,7 +241,7 @@ export const makeUi = (ctx, { calm = () => false } = {}) => {
     const b = i => !!(p.buttons[i] && (p.buttons[i].pressed || p.buttons[i].value > .5)), ax = p.axes[0] || 0, ay = p.axes[1] || 0;
     const now_ = { a: b(0), next: b(13) || b(15) || ay > .6 || ax > .6, prev: b(12) || b(14) || ay < -.6 || ax < -.6 }, was = cur.pad;
     if (was) { if (now_.next && !was.next) move(1); if (now_.prev && !was.prev) move(-1);
-      if (now_.a && !was.a) { if (cur.picked != null) return close(); const i = buttons().indexOf(doc.activeElement); if (i >= 0) pick(i); else move(1); } }
+      if (now_.a && !was.a) { if (cur.picked != null) return close(); if (doc.activeElement === cSkip) return skip(); const i = buttons().indexOf(doc.activeElement); if (i >= 0) pick(i); else move(1); } }
     cur.pad = now_;
   };
   const card = {
@@ -242,9 +249,9 @@ export const makeUi = (ctx, { calm = () => false } = {}) => {
     get open() { return !!cur; },
     // open a question. onPick(i) is called at the moment of the answer (i is -1 when time runs out) and may return { right, note, head }.
     // onClose(picked, unanswered) is called once the player has read the answer, or when the card is closed from outside.
-    show(q, { title = 'Pop quiz', tag = '', seconds = 0, next = 'Keep driving', onPick = () => null, onClose = () => {} } = {}) {
+    show(q, { title = 'Pop quiz', tag = '', seconds = 0, next = 'Keep driving', skip: skipText = 'Skip', onPick = () => null, onSkip = null, onClose = () => {} } = {}) {
       if (cur) close();
-      cur = { q, onPick, onClose, picked: null, t0: performance.now(), last: performance.now(), limit: seconds > 0 ? seconds : 0, left: seconds, pad: null, back: doc.activeElement, next, pausedAtOpen: !!hud?.paused };
+      cSkip.firstChild.textContent = skipText; cur = { q, onPick, onSkip, onClose, picked: null, t0: performance.now(), last: performance.now(), limit: seconds > 0 ? seconds : 0, left: seconds, pad: null, back: doc.activeElement, next, pausedAtOpen: !!hud?.paused };
       root.classList.toggle('touch', isTouch()); root.classList.toggle('tq-calm', calm()); root.classList.remove('keys');
       cardEl.className = 'tq-card' + (q.clip ? ' clip' : '') + (calm() ? '' : ' in'); cH.textContent = title; cTag.textContent = tag;
       cQ.textContent = q.q; cQ.classList.toggle('long', q.q.length > 120);

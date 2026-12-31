@@ -32,7 +32,7 @@ export const planTown = (lots, net) => {
     const best = (list, cost, plus) => { let low = 1e9, pick = list[0]; for (const o of list) { let v = r() * .5 + (plus ? plus(o) : 0); for (const [q, near] of by) v += cost(o, q) * near; if (v < low) { low = v; pick = o; } } return pick; };
     let k;
     if (l.flats) { const work = l.flats >= 5, sort = work ? 'work' : l.flats === 1 ? 'decker' : l.flats === 3 ? 'office' : 'flats';
-      if (work) { k = { sort, type: best(WORKS, (o, q) => q.type === o ? 9 : 0), size: r(), n: 1 }; k.name = k.type; }
+      if (work) { k = { sort, type: l.garage ? 'garage' : best(WORKS, (o, q) => q.type === o ? 9 : 0), size: r(), n: 1 }; k.name = k.type; }
       else { const F = sort === 'decker' ? [3] : sort === 'office' ? [3, 4, 5, 6] : l.flats === 2 ? [3, 4] : [4, 5, 6], tops = sort === 'decker' ? ['cornice', 'hip', 'gable'] : sort === 'office' ? ['flat', 'step', 'crown', 'pent'] : ['cornice', 'mansard', 'step', 'tank', 'crown'], wins = sort === 'decker' ? ['full', 'left', 'right', 'bays'] : sort === 'office' ? ['band', 'tall', 'grid'] : ['one', 'pair', 'bays', 'iron'];
         const all = []; for (const n of F) for (const top of tops) for (const w of wins) all.push([n, top, w]); const [n, top, w] = best(all, (o, q) => q.sort === sort ? (q.n === o[0] ? .8 : 0) + (q.top === o[1] ? 1.2 : 0) + (q.w === o[2] ? 1 : 0) + (q.n === o[0] && q.top === o[1] ? 6 : 0) : 0); k = { sort, n, top, w, name: sort + n + top + w }; }
       k.front = best(FRONTS.map((_, i) => i), (o, q) => q.front === o ? 4 : 0);

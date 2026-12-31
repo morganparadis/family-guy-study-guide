@@ -360,8 +360,8 @@ ${done ? `<p class="note" role="status"><b>${d.picked === q.answer ? 'Right!' : 
   const openGarage = id => { if (stack.length || play.busy || ctx.trivia?.asking || ctx.trivia?.busy) return; const x = nextCar(); hud.setPaused(true); if (!stack.length) open('pause'); open('garage', { id: typeof id === 'string' ? id : ctx.damage?.price(save.car) ? save.car : x?.c.id }); };
   // buying and repairs happen at the garage itself. G shows the way there, and G again calls it off
   let inShop = false; const canShop = () => inShop || !ctx.damage?.at, wayIn = '<button class="btn go" data-act="shop-way" data-k="shop-way">Show me the way to the Garage</button>';
-  const shop = id => { inShop = true; openGarage(id); if (!stack.length) inShop = false; };
-  const toGarage = () => { if (!ctx.damage?.at) return openGarage(); if (stack.length || play.busy || ctx.trivia?.asking || ctx.trivia?.busy) return; if (play.goal?.slug === 'garage') { map.stop(); hud.message('Directions off', 1600); } else map.go('garage'); };
+  const shop = id => { if (!ctx.trivia?.asking) ctx.trivia?.dismiss?.(); inShop = true; openGarage(id); if (!stack.length) inShop = false; };
+  const toGarage = () => { if (!ctx.damage?.at) return openGarage(); if (stack.length || play.busy || ctx.trivia?.asking) return; if (play.goal?.slug === 'garage') { map.stop(); hud.message('Directions off', 1600); } else map.go('garage'); };
   goal.addEventListener('click', () => { goal.blur(); toGarage(); });
   let questKey = '';
   const drawQuest = () => {

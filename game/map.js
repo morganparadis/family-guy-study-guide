@@ -9,7 +9,7 @@ export const makeMap = (ctx, esc) => {
   // a place's door is its driveway, so a route ends on the street and not in the lobby
   const places = ctx.world.lots.filter(l => l.slug).map(l => ({ slug: l.slug, name: HOUSE[l.slug] || NAMES[l.slug] || spots[l.slug]?.[2] || l.slug, say: site.get(l.slug)?.say || '', home: HOMES.has(l.slug), x: l.x + O.x, y: l.z + O.z, gx: l.drive?.x ?? l.x, gz: l.drive?.z ?? l.z }))
     .sort((a, b) => a.name.replace(/^The /, '').localeCompare(b.name.replace(/^The /, '')));
-  if (ctx.damage?.at) { const a = ctx.damage.at; places.unshift({ slug: 'garage', shop: true, name: 'The Garage', say: 'Spend your coins here: cars, paint, plates, horns, and repairs. It is the driveway by Quagmire\'s garage. Stop in the green ring to go in.', home: false, x: a.x + O.x, y: a.z + O.z, gx: a.x, gz: a.z }); }
+  if (ctx.damage?.at) { const a = ctx.damage.at; places.unshift({ slug: 'garage', shop: true, name: 'The Garage', say: 'Spend your coins here: cars, paint, plates, horns, and repairs. It is just around the corner from Spooner Street. Stop in the green ring beside it to go in.', home: false, x: a.x + O.x, y: a.z + O.z, gx: a.x, gz: a.z }); }
   const find = slug => places.find(p => p.slug === slug), me = () => ({ x: (ctx.car.state.x || 0) + O.x, y: (ctx.car.state.z || 0) + O.z });
   const away = p => { const m = me(), d = Math.hypot(p.x - m.x, p.y - m.y); return d < 160 ? Math.round(d * 3.281 / 50) * 50 + ' ft' : (d / 1609.3).toFixed(1) + ' mi'; };
   const routeTo = (x, z) => { const s = ctx.car.state; let r = null; try { r = ctx.traffic?.graph?.route(s.x, s.z, x, z, { heading: s.heading }); } catch { r = null; } return r && r.length > 1 ? r : [[s.x, s.z], [x, z]]; };

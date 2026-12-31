@@ -80,7 +80,7 @@ export const buildCops = ctx => {
     if (quiz) return; quiz = true; caught = 0; const had = Math.max(1, stars), trivia = ctx.trivia; let lost = 0, right = 0, asked = 0;
     for (const c of cars) c.speed = 0;
     try { if (trivia?.question && trivia?.card) for (let k = 0; k < Math.ceil(had / 2); k++) { // one question for every two stars
-      const q = trivia.question({ level: clamp(had, 1, 5) }); if (!q) break; const res = await Promise.race([trivia.card({ question: q, title: k ? 'Pop quiz: one more' : 'Pulled over! Pop quiz' }), new Promise(done => setTimeout(done, 120000, null))]); if (res == null) break; asked++;
+      const q = trivia.question({ level: clamp(had, 1, 5) }); if (!q) break; const res = await Promise.race([trivia.card({ question: q, title: k ? 'Pop quiz: one more' : 'Pulled over! Pop quiz', skip: 'Skip and pay the fine' }), new Promise(done => setTimeout(done, 120000, null))]); if (res == null) break; asked++;
       if (res?.right) right++; else lost += 15 + 5 * had; } } catch (e) { console.warn('pop quiz failed', e); }
     if (!asked && !(trivia?.question && trivia?.card)) lost = 15 + 5 * had; // no questions to ask: a plain fine
     lost = Math.min(lost, Math.ceil((play?.save?.coins ?? 0) / 4)); if (lost > 0) play?.earn?.(-lost, 'busted');

@@ -59,7 +59,7 @@ export const buildTrivia = ctx => {
   const safely = (what, fn) => { try { return fn(); } catch (e) { console.warn('trivia: ' + what + ' failed', e); } };
   // one answer: the streak, the record, the level, the coins, and the event. picked -1 on an optional question is a pass, not a miss.
   const settle = (q, picked, time, o = {}) => {
-    const right = o.right ?? picked === q.answer, skipped = !right && picked < 0 && !!o.optional; let coins = 0, pts = 0;
+    const right = o.right ?? picked === q.answer, skipped = !right && picked < 0 && !!(o.optional || o.pass); let coins = 0, pts = 0;
     if (!skipped) {
       if (right && q.id && seasonGot && !save.right?.[hash(q.q)]) for (const n of bank?.byId.get(q.id)?.seasons || []) seasonGot[n] = (seasonGot[n] || 0) + 1;
       if (right && q.id) (save.right ||= {})[hash(q.q)] = 1; // the site adds these to its count of questions gotten right
@@ -103,7 +103,10 @@ export const buildTrivia = ctx => {
   const shrink = (j, dt, m) => { if (!ui.banner.phone) return ui.banner.small(false); j.look = (j.look ?? Math.max(4, Math.min(9, 2 + (j.q.q + ' ' + j.q.options.join(' ')).split(/\s+/).length / 4))) - dt; ui.banner.small(j.look <= 0 || (m < 32 && !j.again)); };
   ui.banner.onTap = () => { const j = job; if (!j) return; if (j.phase === 'read') { if (j.opened) return endRead(j); j.opened = true; j.readAll = j.read = readTime(j.shown || j.q, j.shownPick ?? j.result.picked); ui.banner.open(); } else { j.look = 5; j.again = true; ui.banner.small(false); } };
   const shut = () => { if (job?.phase !== 'read' || ui.card.open) return false; endRead(job); return true; };
-  ui.banner.onClose = shut; addEventListener('keydown', e => { if (e.code === 'KeyX' && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName) && !hud?.paused && shut()) e.preventDefault(); });
+  // no thanks: the question goes away at once. Nothing is counted against the player, and the next one takes longer to come
+  const pass = () => { const j = job; if (!j || j.phase !== 'ask' || j.mode === 'card' || ui.card.open) return false; const r = settle(j.q, -1, j.t, { ...j.o, pass: true }); if (j.o.optional) nextOffer *= 2; ui.banner.hide(); arches.hideNow(); done(j, r); return true; };
+  const dismiss = () => shut() || pass();
+  ui.banner.onClose = dismiss; addEventListener('keydown', e => { if (e.code === 'KeyX' && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName) && !hud?.paused && (shut() || (performance.now() - (job?.born || 0) > 600 && pass()))) e.preventDefault(); });
   const endRead = j => { ui.banner.hide(); arches.lower(); done(j, j.result); };
   const finish = (j, picked, why) => { const r = settle(j.q, picked, j.t, j.o); arches.mark(j.q.answer, picked); play.pins.delete('gates'); play.gateRoute = null; startRead(j, r, why); };
   const dist = at => { const s = car()?.state; return s && at ? Math.hypot(at.x - s.x, at.z - s.z) : 0; };
@@ -112,7 +115,8 @@ export const buildTrivia = ctx => {
     const c = car(), hold = !!c?.freeze && !c.state?.frozen, j = parent || { q, o, resolve, t: 0 }; j.mode = 'card'; j.phase = 'ask'; job = j; if (hold) c.freeze(true);
     const t0 = performance.now(); let result = null;
     if (!parent) { session?.shown(q.id); play.emit('question', { id: q.id, level: q.level }); }
-    ui.card.show(q, { title: o.title || 'Pop quiz', tag: streakText(), seconds: o.seconds > 0 && !parent ? o.seconds : 0, next: o.next,
+    ui.card.show(q, { title: o.title || 'Pop quiz', tag: streakText(), seconds: o.seconds > 0 && !parent ? o.seconds : 0, next: o.next, skip: o.skip,
+      onSkip: () => { result = settle(q, -1, j.t + (performance.now() - t0) / 1000, { ...o, pass: true }); },
       onPick: i => { result = settle(q, i, j.t + (performance.now() - t0) / 1000, o); chime(result.right); j.phase = 'read'; return { right: result.right, picked: i, note: o.note ? o.note(result) : noteOf(result), head: headOf(result, 'time'), next: result.right ? o.won : '' }; },
       onClose: () => { if (hold) c.freeze(false); done(j, result || lost(j.t)); } });
   };
@@ -124,7 +128,7 @@ export const buildTrivia = ctx => {
     const tooLong = q.q.length > 140 || q.options.some(x => String(x).length > 40); // a long one is asked on a card instead
     const spot = !cards && !tooLong && s ? arches.find(s, { at: o.at || null, n: q.options.length, strict: !!o.strict }) : null;
     if (!spot && o.optional) { session?.asked.delete(bank?.byId.get(q.id)?.key); return resolve(lost(0)); } // an offer with nowhere to stand just waits for a better street
-    const j = job = { q, o, resolve, t: 0, left: o.seconds > 0 ? o.seconds : 0, phase: 'ask', mode: spot ? 'gates' : 'walk', pin: false, away: 0, last: 1e9, far0: 0 };
+    const j = job = { q, o, resolve, born: performance.now(), t: 0, left: o.seconds > 0 ? o.seconds : 0, phase: 'ask', mode: spot ? 'gates' : 'walk', pin: false, away: 0, last: 1e9, far0: 0 };
     { session?.shown(q.id); play.emit('question', { id: q.id, level: q.level }); }
     if (!spot) { // no room for arches (or the player asked for cards): drive to the spot, then answer on a card
       if (!o.at || dist(o.at) < 16) return askCard(q, o, resolve);
@@ -180,7 +184,7 @@ export const buildTrivia = ctx => {
     daily: (date = play.day(), n = 10) => dailySet(open(), date, n, true),
     get streak() { return streak; }, get multiplier() { return multiplierOf(streak); },
     get level() { return level; }, set level(v) { level = Math.max(2, Math.min(5, Math.round(+v || 2))); rec.level = level; ups = downs = 0; },
-    stats, missed, mostMissed: (n = 12) => Object.values(rec.missed).map(m => ({ question: m.q, count: m.n })).sort((a, b) => b.count - a.count).slice(0, n),
+    stats, missed, dismiss, mostMissed: (n = 12) => Object.values(rec.missed).map(m => ({ question: m.q, count: m.n })).sort((a, b) => b.count - a.count).slice(0, n),
     get busy() { return !!job || ui.card.open; }, get cardOpen() { return ui.card.open; }, get asking() { return ui.card.open; }, get reading() { return !!job && job.phase === 'read'; }, get active() { return job ? job.q : null; },
     set theme(fn) { theme = fn; }, get items() { return bank?.items || null; }, // items: null until the bank is ready, so asking never holds up a frame
     get zones() { return arches.zones; }, get bank() { return open(); }, levels: LEVELS, arches, ui,

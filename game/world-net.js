@@ -2,7 +2,7 @@
 // how high the ground is, where the water is, where the lots go, and where the car starts.
 // Everything here is plain math in world meters (x east, z south), so it also runs without three.js.
 import { landmarkSize, harborDecks } from './buildings-landmarks.js';
-import { ONE_OF_EACH } from './buildings-signs.js';
+import { ONE_OF_EACH, GARAGE } from './buildings-signs.js';
 
 export const CURB = .14;        // how far the sidewalk and lawns sit above the asphalt
 export const FACE = .1;         // width of the sloped curb face
@@ -219,6 +219,8 @@ export const makeNet = ctx => {
     choose(near, 10); choose(down, 12); choose(rest, ONE_OF_EACH.length - 22);
     got.forEach((l, i) => l.word = ONE_OF_EACH[i * 11 % ONE_OF_EACH.length]); // neighbors in the list are the same sort of shop, so step through it
     { const sea = got.reduce((a, b) => off(b, ['harbor']) < off(a, ['harbor']) ? b : a, got[0]), lob = got.find(l => l.word === 52); if (sea && lob) [sea.word, lob.word] = [lob.word, sea.word]; } // the lobster place goes nearest the water
+    // the garage: a building of its own on the shopping street nearest to where every drive starts
+    { const spare = near.filter(l => !l.shop), l = spare.reduce((a, b) => !a || off(b, ['griffin']) < off(a, ['griffin']) ? b : a, null); if (l) { l.shop = l.garage = true; l.flats = 5; l.word = GARAGE; } }
     for (const l of all) if (!l.shop) { if (city2(l) && l.fill) l.flats = 2 + (l.s * 7 | 0) % 3; else if ((l.s * 13 | 0) % 4 === 0) l.flats = 1 + (l.s * 7 | 0) % 2; else l.kind = 'house'; } }
   // each lot gets a driveway down one side and a level pad to build on
   lots.forEach((l, i) => {
