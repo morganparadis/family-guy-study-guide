@@ -447,6 +447,8 @@
 9|6|R|People|Renee Zellweger|Brian spots the actress at the front of a restaurant and berates Stewie for not getting them a table up there.
 9|6|L|Small facts|A very bad finish on air|Trying to win back Bill Maher's respect, Brian panics and wets himself, and Maher chases him off the set with a newspaper.
 9|6|L|Behind the scenes|A crowded Sunday|The episode went up against the American Music Awards and Sunday Night Football, and about 6.59 million people still watched it.
+9|6|L|Small facts|What Spuds was hiding|Brian wonders what became of Spuds MacKenzie, the beer ads' great ladies' man. The dog who played him was a female named Honey Tree Evil Eye, called Evie at home.
+9|6|L|Behind the scenes|The hurricane's understudy|When Fox pulled its three-show hurricane night after deadly tornadoes in 2011, it needed an old Family Guy to fill the gap. This was the episode it ran again.
 9|14|R|Music|Tea for Two|The episode title puns on this standard from the musical "No, No, Nanette," swapping in the surname of model Cheryl Tiegs.
 9|14|R|Brands & games|Street Fighter II|Peter's brawl with the dry cleaner is staged like a bout from Capcom's arcade fighter, set on E. Honda's bathhouse stage.
 9|14|R|Movies|The Shawshank Redemption|Peter delivers a farewell speech and hangs himself in a spoof of the death of Brooks, a character in this prison drama.
@@ -552,6 +554,10 @@
 9|9|L|Small facts|Movie day at church|Lois wins back the congregation by playing them the very film that they had judged her for.
 9|9|L|Callbacks across seasons|Where Bonnie's old job came out|Bonnie's past as a stripper, which makes her scolding of Lois so rich, is revealed in "Internal Affairs."
 9|9|L|Small facts|Stewie studies the film|Stewie notices that an actor in Lois's old movie has a football-shaped head, and he starts to wonder about his own family tree.
+9|9|L|Small facts|Grease was nearly a cartoon|Lois says Grease had a different ending once. It really did have a different beginning: the first producer to buy the film rights planned to make it as an animated movie, and ran out of time.
+9|9|L|Small facts|The guillotine lasted until 1977|Tom Tucker calls the guillotine unreliable, but France kept it in service far longer than most people think. It was last used there in September 1977.
+9|9|L|Small facts|Miss Piggy has a full name|Lois compares Joyce to Miss Piggy, who has more of a name than the show gives her. She is Miss Pigethia Lee, and "Piggy" is the short version.
+9|9|L|Small facts|The candy that turned down E.T.|Lois links her old film to buying a copy of E.T., a movie the makers of M&M's wanted nothing to do with. They feared the alien would scare children, so Reese's Pieces got the part.
 9|5|L|Small facts|Quagmire's birthday present|The tickets that first bring Lois and Peter to a boxing match are Quagmire's gift for Peter's birthday.
 9|5|L|Small facts|Lois tries to explain|At her surprise second bout, Lois tells her opponent that the whole thing is a mix-up. Then she loses her temper and wins quickly.
 9|5|L|Small facts|A broken nose ends the streak|Lois decides to stop boxing after her nose is broken, and that is when she tells Peter whose face she has been seeing.
@@ -580,6 +586,8 @@
 9|16|L|Time travel and other universes|A fifteen-minute head start|Stewie and Brian set the time machine for a quarter of an hour ahead of Bertram's arrival, so they get to Leonardo first.
 9|16|L|Small facts|Saved by an artist's palette|Bertram's first attack on Leonardo is a thrown knife. Stewie leaps into its path and stops it with a painter's palette.
 9|16|L|Small facts|Stewie's wake-up kiss|Dug up after centuries on ice, Stewie hints that only a kiss can wake him. Brian suggests that Meg could do it, and the act is over.
+9|16|L|Small facts|The man who named it did not believe it|The title comes from a phrase that astronomer Fred Hoyle used on BBC radio in 1949. He was describing a theory he disagreed with, and the name stuck to it anyway.
+9|16|L|Small facts|Peanut butter and a dancing banana|Stewie steals Brian's banana suit and a novelty song by the Buckwheat Boyz, a Miami bass group. The banana came later, in an animated online video that made the song famous.
 9|11|L|Small facts|Peter's hobby hunt flops|Lois and Peter want Chris to find a healthier pastime. Peter's own suggestions fail, and Chris finds the puppet shop by himself.
 9|11|L|Small facts|The wrong door|Chris learns the truth about Franz by accident. He is looking for the bathroom and walks into a room full of Nazi keepsakes.
 9|11|L|Small facts|The birthday test|Holding the gun and unsure whom to trust, Chris asks both men when he was born. Only Franz knows, so Chris shoots Peter.
@@ -610,6 +618,8 @@
 9|5|R|Music|Hanson|Cleveland is singing along with this group's "MMMBop" on his car radio when Peter's birthday card catches him.
 9|5|R|Music|Survivor|Peter gets so wrapped up in singing this band's "Eye of the Tiger" that Quagmire has to remind him his wife is boxing.
 9|5|L|Small facts|Five bad rounds first|Lois does not cruise past Deirdre Jackson. She takes a terrible beating in every round until the sixth, when she finally turns the fight around.
+9|5|L|Small facts|Cleveland's birthday song was once slower|The Hanson hit on Cleveland's endless birthday card was not always so bouncy. The brothers first put out a slower "MMMBop" on a record of their own in 1996, before producers sped it up.
+9|5|L|Small facts|Peter's boxing song was plan B|The song Peter sings during Lois's fight exists because Queen said no. Sylvester Stallone wanted "Another One Bites the Dust" for Rocky III and hired Survivor to write something new instead.
 9|15|R|People|Michael Gross and Meredith Baxter|The original Family Ties parents voice their old characters again for the show's made-up later episode.
 9|15|R|TV|TV Land Awards|The ninth edition of this ceremony went up against the episode at 9 p.m. Eastern, with a Family Ties reunion on its bill.
 9|15|R|TV|Augie Doggie|Carol's ex-husband Doggie Daddy is a cartoon dog from this segment, which aired inside The Quick Draw McGraw Show.

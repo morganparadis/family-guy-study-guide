@@ -87,7 +87,7 @@
 11|5|L|Hidden details|The continental breakup is real|A cutaway shows South America splitting away from Africa. The actual breakup of the ancient continent Gondwana took place roughly 130 to 110 million years ago.
 11|5|L|Contradictions and retcons|More than one road to Juárez|Joe says only one road leads into Ciudad Juárez. In reality, several border crossings link the city with El Paso.
 11|5|L|Contradictions and retcons|Dogs cannot retract their claws|Brian extends and retracts his claws in this episode, but a real dog's claws are fixed in place.
-11|6|R|Music|It's Only Make Believe|The Conway Twitty and Justin Bieber mash-up character sings this country crooner standard.
+11|6|R|Music|It's Only Make Believe|The Conway Twitty and Justin Bieber mash-up character sings this 1958 chart topper.
 11|6|R|People|Larry David|Stewie says that Sheldon the turtle looks like the Seinfeld co-creator with no clothes on once he is out of his shell.
 11|6|R|Brands & games|Alka-Seltzer|Sheldon the turtle replaces Meg's pills with tablets of this fizzy stomach remedy.
 11|6|L|Callbacks across seasons|Lois's second midlife crisis|Lois already went through a midlife crisis in "Go, Stewie, Go!" and has another one here.
@@ -340,6 +340,10 @@
 11|3|L|Small facts|Stewie steals the cure|Security throws Brian and Stewie out of Carter's company, and only on the way home does Stewie reveal that he took the cure with him.
 11|3|L|Small facts|Carter hangs up on Lois|Lois calls to ask about the broken promise. Carter admits that he lied and ends the call.
 11|3|L|Behind the scenes|Phil LaMarr tells the jokes|Phil LaMarr plays a stand-up comedian in this episode, and Mae Whitman has a small part as a girl.
+11|3|L|Small facts|Kleenex really did change its story|Stewie uses Kleenex as an example of companies hiding things, and it did have another life. It grew out of a World War I gas mask filter and was first sold for wiping off cold cream.
+11|3|L|Small facts|The dogs were never dogs|Brian and Carter talk over "Who Let the Dogs Out" without its best secret. Its writer, Anslem Douglas of Trinidad, says it is a feminist song about men who shout at women.
+11|3|L|Small facts|Einstein liked Beany and Cecil|Carter's fake coffee names come from a puppet show with a very smart fan. Albert Einstein is said to have been a regular viewer of its first version, Time for Beany.
+11|3|L|Small facts|Brewster has been broke many times|The contest Carter mentions is from a novel published in 1902. It became a Broadway play four years later and has been filmed more than ten times, so Brewster keeps losing that money.
 11|1|R|History & news|Smoking Toddler|A welcome sign at Nepal's airport claims the internet-famous smoking child as a local attraction, though the real child is from Indonesia.
 11|1|R|TV|Batman|Brian and Stewie's climb, interrupted by Sammy Davis Jr. at a window, copies the celebrity wall-climbing cameos of the 1960s series.
 11|1|R|People|Sammy Davis Jr.|The entertainer pops up to greet Brian and Stewie as they scale the mountain, like a guest star leaning out of a window.
@@ -359,6 +363,8 @@
 11|1|L|Small facts|Peter on a rope|Ross and Pam fall into a crevasse, and it is Peter who gets lowered down to bring them out.
 11|1|L|Small facts|An awkward meeting on the trail|After eating Ben, the Griffins pass Ross and Pam, who are climbing back up to look for him.
 11|1|L|Small facts|A donkey in sunglasses|One of the things the Griffins pick up in Nepal is a donkey that wears sunglasses.
+11|1|L|Small facts|Everest did not want his name on it|The mountain the Griffins climb was named for George Everest, a British surveyor who objected to the idea. It went ahead in 1865 over his protests.
+11|1|L|Small facts|Stewie's warm daydream is a due date|The song in Stewie's daydream asks about the 21st night of September. The singer said he just liked the sound of the date, but his wife said it was the day their son was due.
 11|8|R|TV|Two and a Half Men|The punch line of the wise men's scene imitates the style of joke associated with this sitcom.
 11|8|R|Movies|Jack and Jill|The movie playing in Bethlehem, "Ben Him & Ben Her," spoofs this comedy by combining it with a biblical epic.
 11|8|R|Movies|Ben-Hur|Half of the "Ben Him & Ben Her" spoof comes from this biblical epic, fittingly playing as a movie in ancient Bethlehem.
@@ -521,6 +527,11 @@
 11|11|L|Small facts|Charmese supplies the excuse|Quagmire does not think up the gay story by himself. Charmese asks whether that is his problem and says it would end the marriage.
 11|11|L|Small facts|Quagmire endures the date|The evening out that Peter demands as payment is pure misery for Quagmire.
 11|11|L|Callbacks across seasons|The Good Wife visits soon after|The title borrows from The Good Wife. Three episodes later, one of that show's stars, Christine Baranski, plays herself in "Call Girl."
+11|11|L|Small facts|The numbers in the party song are a time|The guys tear through Boston to "25 or 6 to 4," and its title is just a clock reading. The writer was up trying to finish a song at 25 or 26 minutes to four in the morning.
+11|11|L|Contradictions and retcons|Helen Keller ate somewhere else|Peter is thrilled to be in Helen Keller's Harvard dining hall. Women could not attend Harvard College in her day, and she earned her degree in 1904 at Radcliffe, its college for women.
+11|11|L|Small facts|Peter borrows a working Navy ship|The USS Constitution, which Peter takes for a spin, is more than a museum. The ship is still in commission, more than 200 years after launch, and the whole crew is on active duty.
+11|11|L|Small facts|Gopher went to Congress|Fred Grandy, one of Peter's Harvard names, had two careers. After playing Gopher on The Love Boat he served four terms in Congress, and he joked that one job had made the other possible.
+11|11|L|Small facts|Beowulf barely made it|Peter takes Beowulf for a Teen Wolf movie, and the poem nearly vanished before he could. Only one old copy survives, and it was damaged in a London fire in 1731.
 11|22|R|History & news|Moore, Oklahoma tornado|This real disaster struck on May 20, 2013, one day after the premiere, and made Stewie's weather viewing an awkward joke.
 11|22|R|People|Howie Mandel|The talent show judge can be heard only in the uncensored cut.
 11|22|L|Small facts|Peter gets Carter's spot|Carter tries so hard to charm the Barringtons that the club throws him out and hands his place to Peter.
@@ -574,6 +585,8 @@
 11|6|L|Small facts|The party was Brian's idea|Lois is dreading her birthday, and it is Brian who suggests a surprise party to cheer her up.
 11|6|L|Hidden details|Sheldon has a reason|The turtle is not cruel for nothing. He wants revenge because Stewie took him away from the pond where he lived.
 11|6|L|Behind the scenes|A familiar voice at the party|Sara Fletcher, who voiced Brian's girlfriend Kate in "The Blind Side," is back as one of Lois's new young friends.
+11|6|L|Small facts|The putty was serious first|Stewie's Serious Putty is closer to the truth than it sounds. Silly Putty came out of wartime research into artificial rubber, and the Apollo 8 crew used some to keep their tools from floating off.
+11|6|L|Small facts|Conway Bieber sings a first hit|The song used for the Conway Twitty and Justin Bieber mash-up was Twitty's first number one, in 1958. He was a rock and roll singer then, and it never made the country chart.
 11|7|L|Hidden details|Kent's early clue|Kent makes a point of chatting with Chris when he comes to pick up Meg, a hint about which Griffin he really likes.
 11|7|L|Small facts|Brian's cold comfort|Brian cheers Meg up by saying that sooner or later some guy is bound to make a mistake.
 11|7|L|Small facts|Stewie's itchy ending|Stewie falls asleep near Meg's drugged houseplant and wakes up worried that he has poison ivy.
@@ -588,6 +601,7 @@
 11|17|L|Small facts|Meg's goodbye cures Peter|Peter is walking back to the wild when Meg says farewell. The urge to tell her to shut up is so strong that he learns to talk again.
 11|17|L|Small facts|Mrs. Garrett takes the stage|Peter finally gets to a Canadian strip club and finds that one of the dancers is the woman who played Edna Garrett, the character his forest doll was based on.
 11|17|L|Callbacks across seasons|Canada twice in one season|Four episodes before the plane crash, Stewie and Brian became obsessed with Canadian singer Anne Murray in "Chris Cross."
+11|17|L|Hidden details|Hank's street has different neighbors|The opening puts the guys in the alley from King of the Hill, one man to each spot. Quagmire is Boomhauer, Peter is Hank, Joe is Bill, and Brian is Dale.
 11|20|L|Small facts|A robbery starts the move|The Griffins watch a news story about crime in Quahog and then come home to a burglary. Peter decides that country life is the answer.
 11|20|L|Hidden details|What was in the storm cellar|The family hides from a tornado and finds a meth lab under their new farm. The drug business was there before they were.
 11|20|L|Small facts|Lois agrees to just a little crime|Lois's first thought is to report the lab. She gives in because the farm is going broke, but only until they are making money.
@@ -640,6 +654,7 @@
 11|5|L|Small facts|The chief says no|Joe asks to be put on the Briggs case, and the police chief refuses. The road trip is Peter's idea.
 11|5|L|Small facts|The cat comes with instructions|Quagmire does not simply drop his cat off with Lois. He gives her a very precise set of rules for its care.
 11|5|L|Small facts|Brian falls for the cat test|Jealous of Quagmire's cat, Brian lets himself be used for an experiment by Chris, who wants to show that a falling cat lands feet first.
+11|5|L|Small facts|Joe's cheerful song has a dark subject|The bouncy Third Eye Blind hit that opens Joe's flashback is about crystal meth. That makes it a sly choice for a story that begins with Joe working undercover.
 11|22|L|Small facts|Carter begs to come back|Life without his country club reduces Carter to tears. Lois makes him apologize to Peter before she will help.
 11|22|L|Small facts|Brian has the winning idea|The plan to outclass the Barringtons grows out of Brian's advice. If Peter and Carter look bigger, they can be the ones looking down.
 11|22|L|Small facts|Carter's royal connections|To make Carter look important, Peter's side dresses up in fancy uniforms and poses as royalty with business to discuss. Mr. Barrington nearly falls for it.

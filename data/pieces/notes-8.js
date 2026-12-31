@@ -683,6 +683,10 @@
 8|1|L|Behind the scenes|Rated the best of them all|Tom Eames of Digital Spy put this first on a list of the best Family Guy episodes.
 8|2|L|Behind the scenes|First in its batch|The production code, 7ACX01, marks this as the first episode of its production run, although "Road to the Multiverse" was shown a week earlier.
 8|3|L|Behind the scenes|Two old sitcom faces|Gary Cole plays Mike Brady and Henriette Mantel plays Alice, the parts they had in the 1990s Brady Bunch movies.
+8|3|L|Small facts|Putin's cutaway copies a masterpiece|The Russian cartoon behind Putin's cutaway is no obscure pick. When a Japanese festival asked 140 animation experts to name the best animated films ever made, Hedgehog in the Fog came in first.
+8|3|L|Hidden details|The Mad spies hide a signature|The dueling spies who visit Stewie come from a comic strip with a code in it. The dots and dashes in its first panel are Morse code for "By Prohias," after the cartoonist, Antonio Prohias.
+8|3|L|Small facts|A cartoonist accused of spying|Two comedians who are secretly spies meet the Mad spies, whose creator had the reverse problem. Antonio Prohias left Cuba in 1960 and later said that Fidel Castro had accused him of being a spy.
+8|3|L|Small facts|Peter's bathroom anthem was a hand-me-down|Gloria Estefan helped write "Let's Get Loud," the song for Peter's bathroom triumph, and meant to sing it herself. She decided it was too much like her older songs and passed it to Jennifer Lopez.
 8|6|L|Behind the scenes|Marty McFly's bully has a part|Tom Wilson, who played Biff in Back to the Future, voices a character called First Step. Brittany Snow plays Candy, and Christine Lakin plays a receptionist.
 8|8|L|Behind the scenes|An award from animal lovers|The episode won a 2010 Genesis Award, which honors work that raises concern for animals. Its prize, for comedy, was named after Sid Caesar.
 8|8|L|Behind the scenes|PETA was not laughing|A staff member at PETA criticized the episode for showing so many cartoon dogs dying violently. It later won an award for its message about animals.
@@ -696,6 +700,7 @@
 8|13|L|Behind the scenes|Lockerbie families objected|Relatives of people who died in the 1988 bombing over Scotland criticized the Jolly Farm rhyme about it.
 8|15|L|Behind the scenes|A nomination for model work|Four artists were nominated at the Visual Effects Society Awards for the models in this episode's space battle.
 8|16|L|Behind the scenes|Francine Smith slips in|Wendy Schaal has an uncredited part as Francine from American Dad!, her regular role on that show.
+8|16|L|Small facts|Peter's favorite song was borrowed|"Surfin' Bird," which Peter cannot leave alone, is two older songs by the Rivingtons stuck together. The Trashmen had to hand over the writing credit when the first group threatened to sue.
 8|17|L|Behind the scenes|Two names on the complaint list|The Parents Television Council named the vault episode the worst show of its week and asked the FCC to look into it.
 8|17|L|Behind the scenes|Critics could not agree on the vault|Ken Tucker of Entertainment Weekly found the episode tedious. MTV's Adam Rosenberg and IGN's Ramsey Isler admired its serious side.
 8|17|L|Behind the scenes|Made after two later episodes|The production code, 7ACX20, comes after those of "Quagmire's Dad" and "The Splendid Source," although both were shown later.
@@ -705,6 +710,7 @@
 8|20|L|Behind the scenes|A code from two seasons back|Its production codes, 6ACX21 and 6ACX22, belong to the run that supplied season 7. Fox did not show it until the end of season 8.
 8|20|L|Behind the scenes|6.3 million had waited|The parody had been on DVD for five months, yet about 6.3 million people tuned in when Fox showed it on May 23, 2010.
 8|0|L|Behind the scenes|Kinder reviews than expected|The Associated Press reviewer laughed in spite of the subject, and a critic at Salon praised the show for taking it on.
+8|0|L|Places and things|Mr. Cow's name on the theater|The live reading of this script for Emmy voters was held at the Ricardo Montalban Theatre, named for the actor who had voiced Mr. Cow in "McStroke" the year before.
 8|14|R|Movies|Close Encounters of the Third Kind|When Richard Dreyfuss walks into the bathroom, Peter turns the title of the actor's alien film into a toilet joke.
 8|14|R|Movies|Dazed and Confused|A preschooler named Jared asks Stewie for Gummi Bears in an exchange modeled on a scene from this high school film.
 8|14|R|History & news|Tennessee Valley Authority|Rene Russo appears as a backwoods local who hears TMZ and thinks of the TVA, the Depression-era power project.
@@ -720,6 +726,9 @@
 8|14|L|Hidden details|Mort is still in there|Peter admits at the Clam that he paid Mort to take his place with Angela, then remembers Mort is still inside his clothes.
 8|14|L|Hidden details|The moving seats|At the preschool play the Griffins start out in the front, but by the time Peter films Stewie crying they are several rows back.
 8|14|L|Behind the scenes|Harassment in reverse|TV Squad's Jason Hughes found the Angela scenes uncomfortable, but credited the episode with showing that harassment can happen in either direction.
+8|14|L|Small facts|The white hat's owner was handcuffed to Oswald|The detective behind Peter's Guy in the White Hat was Jim Leavelle of the Dallas police, who was handcuffed to Lee Harvey Oswald when the shot was fired. The suit he had on that day is now in a museum.
+8|14|L|Small facts|The ad was about the can|The commercial that Peter copies in his tank top had its own punch line. Two boys seem to be staring at Cindy Crawford, but what amazes them is the new Pepsi can she is drinking from.
+8|14|L|Small facts|Knickerbocker was always a fake name|Peter's alias has a fitting past. Washington Irving invented a historian called Diedrich Knickerbocker in 1809 and told newspapers that the man had vanished from his hotel, all to sell a book.
 8|6|R|History & news|British news on a ham radio|Peter can only pick up British newsreaders reporting on places he doubts exist, full of invented tribes, sports teams, and units of time.
 8|6|R|People|Ronald Reagan|Peter believes his ham radio has reached the late president's spirit, and he excitedly phones Quagmire about it.
 8|6|R|People|Rich Little|The voice Peter takes for Reagan's ghost turns out to be this impressionist on a radio of his own.
@@ -794,16 +803,20 @@
 8|2|L|Small facts|A ghost changes Peter's mind|Peter is thrilled about the family's new religion until his dead father, Francis, pays him a visit and turns him against it.
 8|2|L|Small facts|Quagmire discovers the internet|Quagmire finds out that there is adult material online and stops leaving his house.
 8|2|L|Callbacks across seasons|Quagmire is tired of Conway Twitty|Quagmire takes a swipe at the show's Conway Twitty clips, then remembers that he is not the neighbor who is leaving for a spinoff.
+8|2|L|Small facts|Kathy Ireland started with socks|Peter falls for the model, but she had already moved on to business by then. A line of socks with her name on it sold 100 million pairs and led Kmart to give her a whole clothing line in 1993.
+8|2|L|Small facts|Parker Lewis was a Fox show too|The show Peter imitates in the Parker Lewis cutaway ran on Fox itself from 1990 to 1993. CBS had developed it and then turned it down.
 8|6|L|Small facts|Chris explains the static|Chris is the one who tells Peter that radio static can be a line to the dead, which sets up the Reagan mix-up.
 8|6|L|Small facts|An argument ends at a basket|Peter and Quagmire are still fighting over a refund for the radio when they notice that somebody has left a baby.
 8|6|L|Small facts|Anna Lee ruins the mood|The baby's crying keeps spoiling Quagmire's dates, and that is what pushes him to look into adoption.
 8|6|L|Small facts|Quagmire comes back for his daughter|Quagmire regrets the adoption and goes to see Anna Lee at her new home. She looks so content there that he leaves her where she is.
 8|6|L|Small facts|A clone made by a clone|Stewie does not feel like building Brian's double, so he leaves the work to Bitch-Stewie. The copy of a copy turns out even worse.
+8|6|L|Small facts|Shrunky Dunks began with Cub Scouts|Peter calls Shrunky Dunks a swindle, but the toy it spoofs had humble beginnings. Two Wisconsin homemakers invented Shrinky Dinks in 1973 as a project for their sons' Cub Scout pack.
 8|8|L|Places and things|An honor at the pizza parlor|Brian is thrilled that a group has noticed his novel. The meeting is at a pizza parlor.
 8|8|L|Small facts|Brian hides the evidence first|Brian's crusade for dogs begins badly. He tries to get rid of the body of the one he hit before guilt makes him confess.
 8|8|L|Small facts|A confession nobody wants|Brian expects outrage when he admits to killing a dog. The shrugs he gets are what turn him into an activist.
 8|8|L|Small facts|Stewie stages a death to be kind|Stewie does a rare sweet thing for Brian. He fakes the dog's death so that Brian can see how much the family would miss him.
 8|8|L|Banned, cut, and changed|Consuela takes the lamp|In a longer cut, Consuela keeps walking in on Peter in the bathroom. She asks whether a lamp is trash, and she takes it home even though he tells her that it works.
+8|8|L|Behind the scenes|A win over Monk|"Dog Gone" beat episodes of South Park and Monk for its Genesis Award in 2010. Monk got even that summer, when it took the songwriting Emmy that "Extra Large Medium" was up for.
 8|4|L|Small facts|Rita has to say it|The family keeps after Rita about her age during dinner. She breaks down and tells them that she is 50.
 8|4|L|Small facts|The errand Brian never should have run|Brian is supposed to be picking up medicine for Rita's broken hip when he cheats on her.
 8|4|L|Small facts|Too young for her|The Griffins spend the episode calling Rita too old. She leaves Brian because she thinks that he is too young.
@@ -821,6 +834,9 @@
 8|5|L|Small facts|The wrong guest at the barbecue|Chris takes the Evil Monkey to an event for fathers and sons, and Peter is jealous.
 8|5|L|Small facts|A lunch to make peace|Lois and the monkey team up to get Peter and Chris to a lunch together. Miley's rampage interrupts it.
 8|5|L|Small facts|Stewie the songwriter|Stewie performs a song of his own for Miley, and it plays over scenes of Chris and the monkey getting along.
+8|5|L|Small facts|Curious George escaped by bicycle|The monkey's essay about Curious George leaves out a great true story. The authors fled Paris in June 1940 on bicycles they had put together themselves, with the unpublished book in their bags.
+8|5|L|Hidden details|Where the robot got her name|The show's robot idol is modeled on a singer who was not born Miley. Her parents called her Destiny Hope, then nicknamed her "Smiley" because she was a cheerful baby, and that shrank to Miley.
+8|5|L|Small facts|Quincy Jones wrote Brian's rap|The theme that Brian sings when the guard wants a rap has a proper title, "The Streetbeater." Quincy Jones wrote it for Sanford and Son.
 8|18|R|People|Nancy Sinatra|She sings the boot-stomping hit that Quagmire plays as his father makes a grand entrance down the stairs.
 8|18|L|Small facts|Quagmire storms over|As soon as Ida names Brian as her new boyfriend, Quagmire races to the Griffins' house and gives the dog a terrible beating.
 8|9|R|People|Jim Parsons and Johnny Galecki|The two Big Bang Theory stars lend their real voices to cartoon versions of their own sitcom characters.
@@ -830,6 +846,7 @@
 8|9|L|Small facts|Carter works for Peter|Unable to win back his company, Carter takes a job there under his son-in-law. Peter treats it as payback for years of abuse.
 8|9|L|Small facts|A sequel for the ladies|Peter's Scream In a Box gets its own spin-off product, the Lady Scream In a Box.
 8|9|L|Small facts|Even House is stumped|Television's most brilliant doctor examines the comatose Carter and cannot wake him. Carter recovers later anyway.
+8|9|L|Small facts|The bedtime story was a Christmas gift|The thumb-cutting tale that Peter reads comes from a book by a psychiatrist. Heinrich Hoffmann could not find a good picture book for his three-year-old son's Christmas, so he wrote this one.
 8|18|R|Brands & games|Marriott|Ida stays at this hotel after a hard talk with Quagmire, and Brian happens to stop in for a drink.
 8|13|L|Small facts|Brian reads about the tryouts|Stewie only hears about the American "Jolly Farm" because Brian remembers seeing a story about it in the local paper.
 8|13|L|Small facts|Karina's life story is a lie|Stewie wins over the producers at his audition by telling them a personal story, and he makes up every bit of it.

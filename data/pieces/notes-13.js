@@ -89,7 +89,7 @@
 13|5|R|Movies|Evan Almighty|Peter brings up this comedy, the follow-up to Bruce Almighty.
 13|5|R|Music|The Stars and Stripes Forever|Peter plays the John Philip Sousa march on a tuba.
 13|5|R|Music|Meet Virginia|The Train song comes through on the radio in Brian's car.
-13|5|R|Music|Too-Ra-Loo-Ra-Loo-Ral (That's an Irish Lullaby)|Chris sings the old Irish favorite after having too much to drink.
+13|5|R|Music|Too-Ra-Loo-Ra-Loo-Ral (That's an Irish Lullaby)|Chris sings the old Irish-American favorite after having too much to drink.
 13|5|R|Places|Highland Park Market|Peter and Brian stop at this real Connecticut grocery store, which belongs to writer Tom Devanney's twin, Tim.
 13|5|L|Small facts|The first plural Guy title|This is the first of the many "Guy" titles to use the plural. It is also the second Thanksgiving story, following the one simply titled "Thanksgiving."
 13|5|L|Callbacks across seasons|Chris runs the house again|Chris steps in as head of the family for the second time, after doing the same in "Trading Places."
@@ -300,6 +300,9 @@
 13|13|L|Small facts|Quagmire gets Meg hired|Meg has Quagmire, the airline pilot next door, to thank for getting her the airport job.
 13|13|L|Callbacks across seasons|Meg's popularity never lasts|The airport is not the first place where Meg is suddenly admired. A makeover did the same for her in "Don't Make Me Over," and that ended badly, too.
 13|13|L|Small facts|Peter has only himself to blame|Peter is the one who tells Cleveland to open an office and charge people for his advice. Later he blames Cleveland for how it turns out.
+13|13|L|Small facts|Doc Martens was a real doctor|Peter's joke about a doctor who shares the boot's name has a true answer. Klaus Martens was a German army doctor who hurt his ankle skiing in 1945 and designed a softer boot for himself.
+13|13|L|Small facts|Meg sold too late|Meg's plan to pay for the prom with Beanie Babies was a good one about 15 years earlier. At the peak of the craze they made up a tenth of everything sold on eBay.
+13|13|L|Small facts|Stars complained about the bubbles|Pop-Up Video, the show imitated in the search for Cleveland, was not loved by everyone it covered. Billy Joel was among the artists who objected to how its bubbles treated them.
 13|14|R|History & news|YOLO|The title is a play on this slang acronym, short for the idea that you only live once, as Joe starts living recklessly.
 13|14|R|Music|Grandma Got Run Over by a Reindeer|This comic Christmas song by Elmo & Patsy plays at the funeral Peter imagines for himself.
 13|14|R|Brands & games|Jazzercise|Lois, wearing a pair of Peter's pants, credits this dance fitness program.
@@ -317,6 +320,12 @@
 13|14|L|Hidden details|The only hashtag title|No other episode of the series has a title that begins with a hashtag.
 13|14|L|Callbacks across seasons|The talk Brian had in the vault|Joe is hiding how unhappy he is behind all the fun. Brian made a similar confession to Stewie in "Brian & Stewie," in a much quieter scene.
 13|14|L|Behind the scenes|The lost boy's mother|Rachael MacFarlane, Seth's sister, is credited as the mother of a young boy in this episode.
+13|14|L|Small facts|The McRib filled a chicken shortage|The sandwich that wins over Peter's family owes its life to the McNugget. McNuggets sold so fast that there was not enough chicken for every restaurant, so the same chef came up with pork.
+13|14|L|Small facts|Humpty was never called an egg|Peter uses Humpty Dumpty to cheer Joe up, and the rhyme leaves out something odd. It never says he is an egg, probably because it began as a riddle and that was the answer.
+13|14|L|Small facts|The bicycle named after spare change|Peter's cutaway bike got its name from two old British coins. A big penny next to a tiny farthing looks like its wheels, and the nickname caught on only when the bikes were nearly gone.
+13|14|L|Small facts|Barbie's makers sued, then sang along|The song Peter uses to wipe everyone's memory got its band's record label sued by Mattel, which lost. Years later Mattel licensed it for the 2023 Barbie movie.
+13|14|L|Places and things|The aero car is Spanish and Canadian|The ride that Joe picks for his jump was designed by a Spanish engineer and opened in 1916. Both ends are in Canada, but each round trip crosses the US border four times.
+13|14|L|Small facts|Grandma was the anti-country song|The song at Peter's imagined funeral was a joke about sad country ballads. Its writer was tired of songs that killed the hero at the end, so he started with the death.
 13|15|R|Movies|Once Bitten|The episode shares its title with a Jim Carrey comedy.
 13|15|R|TV|Triumph the Insult Comic Dog|The obedience school drill sergeant mocks this canine puppet comedian and quotes his catchphrase about pooping on things.
 13|15|R|Movies|A Clockwork Orange|Brian is strapped into a chair and forced to watch a slideshow while Beethoven plays, a parody of the film's conditioning scene.
@@ -366,6 +375,9 @@
 13|3|L|Callbacks across seasons|Working together goes wrong again|Lois and Peter had already mixed work and marriage in "Whistle While Your Wife Works," when she took over his job at the brewery and he found it far too romantic.
 13|3|L|Small facts|How the shop closes|Lois does not sell the business or burn it down. She simply hands it back to the bank that lent them the money.
 13|3|L|Callbacks across seasons|The tricycle crash has a history|Stewie hurts another child on a Big Wheel here. In "The Kiss Seen Around the World," he was the victim, and he took cruel revenge on the kid who stole his tricycle.
+13|3|L|Hidden details|A Big Wheel in the Foreman house|Peter and Lois discuss George Foreman, and Stewie crashes a Big Wheel. The two have a link: Foreman named all five of his sons George, and the fourth goes by "Big Wheel."
+13|3|L|Small facts|The banker started in snack ads|Before he ran a bank in Quahog, Cookie Monster grew out of puppets that Jim Henson made for snack commercials. An early one called Arnold sold potato chips.
+13|3|L|Small facts|North Dakota really does need Peter|Peter's job selling North Dakota to tourists is not far-fetched. It is often ranked as the least visited of the 50 states.
 13|17|R|Movies|Clash of the Titans|Filling in for Neeson at jury duty, Peter says he once released the Kraken. Neeson had played Zeus in the 2010 version of this film.
 13|17|R|Brands & games|Mrs. Potato Head|Peter dresses as this toy in his first attempt to lure Liam Neeson off a closed movie set.
 13|17|R|People|Colin Farrell|Peter's costume does attract an Irish movie star, but it turns out to be this one and not Liam Neeson.
@@ -457,6 +469,10 @@
 13|18|L|Small facts|Last couple standing|Peter and Lois are the final pair led away by the fake rebels, and they declare their love on the way out.
 13|18|L|Small facts|Lois regrets the retreat|Seeing Peter paired with Kimi makes Lois so jealous that she admits to booking a bad trip and insists on going home.
 13|18|L|Callbacks across seasons|Peter is bad luck for planes|The rescue plane is not the first aircraft that Peter has brought down. He played with the door in midair in "Bigfat," and that flight crashed in Canada.
+13|18|L|Small facts|Bubble wrap was bad wallpaper|Stewie adores Michael Buble's packing material. The real thing was invented in 1957 as textured wallpaper, and it took years for someone to try it on a package.
+13|18|L|Small facts|Dyngus Day usually means water|Carter's holiday has a wetter side than he lets on. In Poland, Easter Monday is when boys drench girls with buckets of water, and the branches are the gentler half of the custom.
+13|18|L|Small facts|The swap song came from Jamaica|The tune under the couples' swap was a hit for Blondie, but it is older. John Holt wrote it for his Jamaican group, the Paragons, who recorded it in 1967.
+13|18|L|Small facts|Stewie's online school had a football stadium|Stewie is worried about his University of Phoenix law degree. At the time the school had its name on an NFL stadium in Arizona, after paying $154.5 million for 20 years.
 13|18|R|History & news|Dyngus Day|Carter wants the kids to honor this Easter Monday custom, which has them find a girl and tap her with a branch.
 13|5|L|Places and things|No turkey at the Mini-Mart|The Quahog Mini-Mart is Peter and Brian's second stop on Thanksgiving. It does not have any turkeys at all.
 13|5|L|Small facts|A 60-mile turkey hunt|Peter and Brian try every store within 60 miles before they find one last turkey for sale.
@@ -466,6 +482,8 @@
 13|5|L|Contradictions and retcons|The grim forecast misses|Peter says that he and Lois were divorced and Stewie was dead within four years. "Con Heiress" aired just over four years later, with Stewie alive and Lois still telling Peter to mow the lawn.
 13|5|L|Behind the scenes|An older secret on this commentary|The DVD commentary for this episode is where the writers explained that Lois's modeling agent in "Model Misbehavior" nearly had a different name.
 13|5|L|Behind the scenes|Kevin Swanson's other family|Joe's son Kevin is voiced by Scott Grimes, who is also Steve Smith on "American Dad!"
+13|5|L|Hidden details|Peter plays the disaster march|The Sousa march that Peter plays on the tuba used to mean trouble. Circus bands saved it as a secret signal that something had gone badly wrong and the crowd had to get out.
+13|5|L|Small facts|Chris's Irish song is American|The lullaby that a drunk Chris sings did not come from Ireland. An American songwriter wrote it in 1913 for a New York stage show.
 13|2|L|Small facts|A secret comes out at a pool party|Peter learns that Joe writes for children while the neighbors are at the Swansons' house for a swim.
 13|2|L|Small facts|Joe nearly quits writing for good|Peter comes to say sorry and catches Joe putting his writing supplies in the trash.
 13|2|L|Small facts|Joe gives Peter some credit|Joe forgives Peter in the end, saying that without him the book would never have been published at all.

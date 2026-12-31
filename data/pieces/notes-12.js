@@ -307,6 +307,7 @@
 12|1|L|Callbacks across seasons|Lorraine returns as old footage|Lorraine McFly is seen again in "#JOLO," but that time Lea Thompson's part comes from the film itself.
 12|1|L|Places and things|Dinner in powdered wigs|The servers at the Founding Father restaurant wear powdered wigs, and the illness it gives them is supposed to fit the period, too.
 12|1|L|Small facts|The last chest is a letdown|The final treasure chest has only an expired coupon for the Founding Father inside.
+12|1|L|Places and things|The game that lasted 33 innings|The ballpark where the treasure hunters brawl held the longest game in professional baseball. Pawtucket and Rochester played 32 innings there until after 4 a.m. in April 1981, then needed one more in June.
 12|14|R|Places|Vermont|Peter tells Chris that this state will let a father marry his son as long as both are men, so the two drive there for a wedding.
 12|14|L|Small facts|Peter's hidden twin|Peter secretly keeps a hairless twin brother shut away in the dark and pays him in eggshells and coffee grounds. The twin later breaks out with a gun.
 12|14|L|Small facts|Lessons for a billionaire|While Carter heals, Chris introduces him to ordinary teenage pleasures, including ordering pizza over the internet and playing in a garage band.
@@ -451,12 +452,16 @@
 12|5|L|Small facts|Fully Italian in a month|It takes the Griffins only about a month to settle completely into life in Italy.
 12|5|L|Small facts|Lois is the one who wants to leave|Lois planned the trip, but she is also the first to want it over. Peter has no job, and she fears that the family is slipping behind.
 12|5|L|Small facts|Brian makes Peter look|Peter spots Lois with the man on the scooter only because Brian scolds him and points him toward the hotel window.
+12|5|L|Small facts|Shut-up-a-You-Facebook is a real tune|The title of Peter's cutaway bends "Shaddap You Face," a 1980 novelty hit by Joe Dolce. It is still blamed in Britain for keeping Ultravox's "Vienna" out of the number one spot.
+12|5|L|Small facts|Dean Martin was born Dino|The crooner who coaches Peter on Italian charm is a fair expert. He was born Dino Crocetti to an Italian family in Ohio, and he boxed for money before a bandleader suggested the new name.
+12|5|L|Small facts|Chris's anthem was a goodbye to a boss|The song Chris takes for the national anthem was Dolly Parton's farewell to Porter Wagoner, whose show she was leaving. She recorded it nearly 20 years before The Bodyguard.
 12|16|L|Small facts|Cleveland sees the whip|Peter's tour of the neighborhood with Quagmire's whip includes a stop to see Cleveland.
 12|16|L|Small facts|Stewie's cover-up fails|Stewie wears a disguise to hide his cold sore at school, but his teacher takes it off him.
 12|16|L|Small facts|Life on the bar stools|Kicked out of their booth, the guys try sitting at the bar. It feels all wrong, and they confess to being cowards.
 12|16|L|Small facts|Lois sends Peter back|Peter would have let the booth go. Lois is the one who insists that he return and defend himself.
 12|16|L|Small facts|Quagmire joins late|Quagmire wants no part of the booth fight, and Peter and Joe go in without him. He changes his mind once they are facing the other men.
 12|16|L|Small facts|Brian swears off lying|Brian first denies giving Stewie the sore. After the revenge campaign, he says sorry and vows to be honest from then on.
+12|16|L|Small facts|Whip It was a pep talk|Peter cracks a bullwhip to Devo, but the band had other ideas. Singer Mark Mothersbaugh has said the words were meant as encouragement for President Jimmy Carter.
 12|6|L|Time travel and other universes|Guns at Jamestown|The opening chase is Stewie and Brian's own fault. They left firearms with the Native Americans at Jamestown, and the colonists were wiped out.
 12|6|L|Time travel and other universes|A borrowed way home|Bullets ruin Stewie's return pad, so he and Brian use the equipment of that timeline's own Stewie to repair history.
 12|6|L|Hidden details|The junkyard trip that dooms Brian|Stewie scraps his time machine for safety's sake. On that same errand, he and Brian pick up the street hockey net they are setting up when the car hits.
@@ -469,11 +474,13 @@
 12|13|L|Small facts|Brian is still not a believer|The guys come home from Heaven with quite a story, and Brian remains an atheist anyway.
 12|13|L|Small facts|Jesus borrows forty dollars|Jesus gets $40 from Carrie Underwood so that he can buy a Toby Keith hat.
 12|13|L|Places and things|Heaven looks like a vacation|When Death brings the guys to see God, Heaven turns out to look like a beach resort.
+12|13|L|Small facts|John Wayne was not the first choice|The episode invents a last movie for John Wayne. His real one, The Shootist, was offered to Charles Bronson, Gene Hackman, and Clint Eastwood, among others, before it came to him.
 12|17|L|Small facts|Peter was at the bar|Peter mixes up the children because he slipped away from the park to the Drunken Clam and had to race back when Lois phoned.
 12|17|L|Small facts|Stewie comes back with a stranger|Peter's cover story falls apart when a woman he does not know shows up at the house with the real Stewie.
 12|17|L|Small facts|The new Peter was Quagmire's idea|Peter's cultural awakening begins at the bar, where Quagmire tells him to go out and see more of the world.
 12|17|L|Small facts|Lois watches television in secret|With the refined Peter in charge at home, Lois has to sneak her shows. Brian is the one who catches her.
 12|17|L|Small facts|Tucson was the cure|Lois misses a husband who never made her feel stupid, so she sends Peter to Tucson on purpose to undo his education.
+12|17|L|Small facts|Everywhere was once Australia|The song under Peter's travel montage first listed towns in Australia, in 1959. American place names were swapped in later, long before Johnny Cash recorded it.
 12|15|L|Small facts|Fired for being ordinary|Mr. Stone drops Peter from the campaign when he realizes that his famous spokesman is not very special.
 12|15|L|Small facts|Peter gets the jitters|When Peter cannot get away for a cigarette, he turns twitchy and snaps at people.
 12|15|L|Small facts|Stewie forgives his kidnapper|Chris apologizes for locking Stewie in his backpack, and Stewie praises him for having the nerve to quit the race.
@@ -483,6 +490,9 @@
 12|18|L|Small facts|Jerome hears himself in Peter|At the motel, Peter scolds Chris with racist remarks. Jerome recognizes his own attitude in them and lets the couple date.
 12|18|L|Small facts|Stopped on the search|A police officer pulls Peter and Jerome over while they are out looking for their kids. Jerome is angry, because it happens to him constantly.
 12|18|L|Banned, cut, and changed|The missing chief justice|Narrator Tom Kane played a chief justice in a scene that was cut before the episode aired.
+12|18|L|Small facts|Nobody wrote down Patrick Henry's speech|Peter leans on Patrick Henry to inspire Chris, but his famous words may not be his. The speech was pieced together from memories and printed more than 40 years after he gave it.
+12|18|L|Small facts|Footloose had a real town|The movie behind Peter's angry dance was inspired by Elmore City, Oklahoma. Its dancing ban dated from the 1800s, and students there finally got a prom in 1980.
+12|18|L|Small facts|Radiohead liked prank calls too|Cleveland holds up the Jerky Boys as the standard for prank calls. Radiohead agreed: their first album, Pablo Honey, is named after one of the group's calls.
 12|8|L|Small facts|Stewie takes it out on the mall|Stewie does not handle the canceled Christmas carnival well. He goes on a rampage.
 12|8|L|Small facts|Vinny finds the culprit|Vinny is the one who learns who called off the carnival. It was Carter.
 12|8|L|Small facts|Stewie's wish for Santa|Stewie does not know what he wants for Christmas until the mall Santa asks. He wants Brian back, and Santa has his doubts.
@@ -536,6 +546,9 @@
 12|14|L|Callbacks across seasons|Two Vermont trips in one season|Peter drives Chris to Vermont for a wedding. Five episodes later, in "Meg Stinks!," he drives Meg there for a college interview.
 12|14|L|Behind the scenes|The most watched cartoon of the night|About 4.38 million people watched, which put this ahead of The Simpsons, Bob's Burgers, and American Dad! that evening.
 12|14|L|Small facts|Chris plans the details|On the drive to Vermont, Chris goes through everything that a proper wedding needs, from the gift registry to the dance at the reception.
+12|14|L|Small facts|Annie Hall began as a murder mystery|Peter's closing voice-over copies the end of Annie Hall, which started life as a very different film. The first version had a murder in it, and Woody Allen wanted to call it Anhedonia.
+12|14|L|Small facts|Meatballs had no star for two days|Peter shows Chris the movie that gave Bill Murray his first leading role. The director was not sure he had him until Murray turned up on the third day of filming.
+12|14|L|Small facts|A pillow inspired the fight song|The song in Peter's unspoken bond cutaway came from a therapy session. Writer Eddie Schwartz thought of the title after a class where people punched pillows.
 12|7|R|TV|The Muppet Show|In a cutaway, Kermit the Frog tells Miss Piggy that their little one, Kermie Jr., does not seem well.
 12|7|R|Brands & games|Pop-Tarts|Peter and Quagmire put their best harmonies into a song about spreading butter on this toaster pastry.
 12|7|R|Brands & games|Romano's Macaroni Grill|A joke about the singing duo brings up the person who sings "Happy Birthday" at this restaurant chain.
@@ -578,6 +591,9 @@
 12|9|L|Callbacks across seasons|Angela has replaced him before|Peter also lost this job in "Trading Places," when Angela liked Chris's work better.
 12|9|L|Callbacks across seasons|Lois goes back to work later|The supermarket is not her last job. In season 14, she delivers mail to pay for Stewie's school.
 12|9|L|Callbacks across seasons|The other forklift in Peter's life|In "A Fish Out of Water," Peter is so large that a forklift has to carry him. Here he finally gets to drive one.
+12|9|L|Small facts|The first Droopy had no name|The gloomy hound who tests Dr. Hartman's pills was a nameless dog in his first cartoon in 1943. Nobody on screen called him Droopy until his fifth.
+12|9|L|Small facts|Dr. Hartman's pill was meant for hearts|The pill that Dr. Hartman gives an unemployed Peter was tested first as a treatment for chest pain. It did little for the heart, but the volunteers reported an unexpected side effect.
+12|9|L|Small facts|Peter's insurance call has a long name|The COBRA that Peter phones about is short for the Consolidated Omnibus Budget Reconciliation Act of 1985. It did not become law until April 1986, so even its name is out of date.
 12|20|R|People|Seth MacFarlane|The guys tease Cleveland about the time this creator stopped voicing the talking bear on his spinoff.
 12|20|R|Movies|Ted|A joke about the bear from Cleveland's show notes that the same idea worked out fine as a movie.
 12|20|R|People|Dan Aykroyd|He is one of the past residents blamed for the awful state of Cleveland's old house.

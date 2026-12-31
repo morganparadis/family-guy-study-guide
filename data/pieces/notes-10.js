@@ -334,6 +334,7 @@
 10|23|L|Behind the scenes|Ernie the chicken was meant to die|Seth MacFarlane planned for this fight to kill Ernie the Giant Chicken. Peter Shin talked him out of it so the bird could be used in a planned Family Guy movie, according to commentary on "The Simpsons Guy."
 10|2|L|Behind the scenes|A leftover from the run before|Its code, 8ACX20, shows that it was made with season 9. "Screams of Silence" and "Amish Guy" came from the same earlier batch.
 10|4|L|Behind the scenes|How the news got out|Ryan Reynolds's guest role was announced to television critics at their summer press tour in 2011.
+10|4|L|Small facts|Stewie's airport song is hard to clap to|"Solsbury Hill," one of Stewie's picks for his airport rescue, has seven beats where most pop songs have four. Peter Gabriel wondered out loud how people would dance to it.
 10|5|L|Behind the scenes|The September 11 jokes drew notice|Writers at Time and Deadline questioned whether the show had gone too far with its altered version of the attacks.
 10|5|R|People|George W. Bush|Without the September 11 attacks to run on, he loses in 2004, goes home to Texas, and brings back the Confederacy.
 10|5|R|People|John Kerry|In the timeline that Brian changes, he beats George W. Bush and becomes president.
@@ -392,6 +393,8 @@
 10|19|L|Callbacks across seasons|Stewie and Dr. Seuss go way back|The awful reading in the cutaway is not Stewie's first bad time with this author. In "Love, Blactually," he found a very dark Horton book.
 10|19|L|Small facts|Brian's night with the student|Stewie meets Penelope at a low point in his friendship with Brian, who has just stayed out all night with a college student and left him feeling ignored.
 10|19|L|Small facts|Two countries dragged in|Stewie and Penelope do more than knock over landmarks. They also set off a nuclear war between India and Pakistan.
+10|19|L|Small facts|The tarantulas needed a female|The delivery man full of darts spoofs the opening of Raiders of the Lost Ark. In that scene the spiders on Alfred Molina, in his first film, sat still until the crew added a female.
+10|19|L|Hidden details|Dr. Seuss was hiding from a dean|The author at Stewie's horrible book reading began signing his work "Seuss" at college. He had been caught drinking and banned from the campus humor magazine, so he needed another name.
 10|23|R|Movies|Back to the Future Part III|Peter and Ernie's time-hopping brawl brings in a DeLorean hitched to a steam locomotive, straight from the third film of this series.
 10|23|R|Movies|Sherlock Holmes|Ernie's apparent death during the chicken fight is modeled on a scene from the 2009 film.
 10|23|R|People|Anna Kendrick|The actress guest voices Nora, Joe's attractive new partner whose kiss sets the plot in motion.
@@ -431,6 +434,8 @@
 10|18|L|Callbacks across seasons|The farm's child stars grow up|"Get Stewie" checks in on the former child stars of Jolly Farm, and they are not doing well.
 10|18|L|Callbacks across seasons|Peter's earlier puppet act|Saggy Naggy is not Peter's first puppet. He used one to fight for screen time when the family was on reality TV in "Fifteen Minutes of Shame."
 10|18|L|Small facts|Meg finds her talent in a pig|A pig dissection in class is where Meg shows how good she is at biology.
+10|18|L|Small facts|A Wright built the first Lincoln Logs|Stewie's Lee Logs copy a toy with a famous family behind it. John Lloyd Wright invented Lincoln Logs and got the idea from a Tokyo hotel designed by his father, Frank Lloyd Wright.
+10|18|L|Small facts|Peter's routine is in the Hall of Fame|"Who's on First?," the routine Peter tries with a puma, has its own place at the Baseball Hall of Fame. A gold record of it went on display in 1956, though nobody in it plays a single inning.
 10|16|R|Music|Sheer Heart Attack|The heart attack that kills the villain after Stewie shows him the Queen cover appears to nod to this Queen title.
 10|16|R|Music|Killer Queen|The Queen song that lends the episode its name plays as the credits roll.
 10|16|L|Small facts|Jason drops off his son|When Joe says a camper was murdered, everyone turns to Jason Voorhees, who explains that he is only there to sign up his boy, Justin.
@@ -501,6 +506,7 @@
 10|3|L|Hidden details|The wandering tooth gap|Quagmire loses a tooth fighting Jeff, and the gap keeps changing position for the rest of the episode.
 10|3|L|Hidden details|A splint appears|Brenda's hands look bare as she announces the engagement, but when she mentions the ring her finger is suddenly in a splint.
 10|3|L|Behind the scenes|A TV host's reaction|A. J. Hammer of "Showbiz Tonight" said he was shocked, and Wendy Walsh of "The Doctors" argued that real abusive relationships are far more complicated.
+10|3|L|Small facts|The lobster song that woke John Lennon|"Iraq Lobster" returns here, and the song behind it has a proud history. Hearing the B-52's sing "Rock Lobster" in 1980 helped persuade John Lennon to make records again after about five years away.
 10|17|R|TV|My Name Is Earl|Peter decides he thinks his name is Earl, which cues the theme song of this NBC sitcom.
 10|17|R|TV|Looney Tunes|Joe imagines he voiced a cartoon bird, and the cutaway shows a yellow canary delivering a flat version of Tweety's famous catchphrase.
 10|17|R|TV|Dragnet|Quagmire's story about a drowning in a bathtub while he and Joe smoked pot borrows the plot of a 1967 episode called "The Big High."
@@ -532,6 +538,7 @@
 10|15|L|Hidden details|Peter gets away with it, again|The Griffins end the episode by remarking that Peter has once more done something terrible without paying for it.
 10|15|L|Small facts|Quagmire the gardener|Between the pharmacy and the fire, we learn that Quagmire enjoys working in his garden.
 10|15|L|Small facts|Mort falls for a sale|Mort misunderstands a "get one free" offer in his own store, then gets excited once Peter explains it another way.
+10|15|L|Small facts|Carvel owes it all to a flat tire|The ice cream chain that Lois uses as a lie began with bad luck. Tom Carvel's ice cream truck had a flat in Hartsdale, New York, in 1934, and he sold his melting stock from where it stopped.
 10|20|R|Movies|Planes, Trains and Automobiles|Peter tries to bargain with the kidnappers using two dollars and a Casio watch, the same offer Del Griffith makes for a motel room in this comedy.
 10|20|R|Brands & games|Google Earth|Brian and Stewie search for Meg with this satellite map program and spot her on it beside the stranger who shared her ride.
 10|20|R|Places|Seine|The kidnappers carry Meg off on a yacht down this Paris river, and Brian and Stewie jump aboard from a bridge.
@@ -621,6 +628,7 @@
 10|1|L|Behind the scenes|The contest had a name|Fox gave its tie-in sweepstakes the title "Great News, We're Rich!"
 10|1|L|Behind the scenes|The dancer with the news|The dancer who stops the opening number to say that she is pregnant is voiced by Judy Greer.
 10|1|L|Small facts|A butler with vintage glue|One of the ways Chris spends the lottery money is on a butler, who brings him vintage glue to sniff.
+10|1|L|Small facts|The waiter's song once had words|The wordless tune that Peter's waiter sings was written with lyrics about a cowboy riding home. They were dropped, so Eduard Khil filled the space with cheerful nonsense.
 10|20|L|Small facts|Meg pays her own way|Peter and Lois agree to the Paris semester once Meg says that her savings will cover it.
 10|20|L|Small facts|A bus takes out the best lead|Brian and Stewie track down the man from the shared ride. He runs from them, straight into the path of a bus.
 10|20|L|Small facts|Stewie taped the phone call|Stewie has the kidnapper's chat with Peter on tape. Posing as salesmen, he and Brian use software to match the voice.
@@ -662,10 +670,14 @@
 10|2|L|Small facts|Stewie objects for a moment|While tearing into Peter, Meg says that his children are a disaster. Stewie offers a small protest at being included.
 10|2|L|Small facts|Peter picks the wrong ally|Peter takes a while to notice that Meg has insulted him. He then looks to Lois for support, and she lists her own complaints instead.
 10|2|L|Small facts|Peter is the one who cries|Meg is the usual family target, but this time it is Peter who runs from the room in tears, with Lois following him.
+10|2|L|Hidden details|Broccoli is fighting its own family|Chris says that broccoli and Brussels sprouts brawl like men in an Irish bar. They are close kin: farmers bred both of them, and cabbage too, from the same species of plant.
+10|2|L|Small facts|Mick Jagger was almost Fletch|The role that Peter acts out in charades was nearly somebody else's. The author of the Fletch novels turned down both Burt Reynolds and Mick Jagger before Chevy Chase was suggested.
 10|16|R|Movies|Friday the 13th|Jason Voorhees, the killer from this horror series, turns up at Chris's weight-loss camp as just another parent.
 10|16|L|Small facts|The scary album was for sale|Stewie comes across the terrifying Queen cover because Peter is digging through his record collection for things to sell.
 10|16|L|Small facts|Brian buys a weapon|Seeing how much the Queen album frightens Stewie, Brian buys it himself and leaves the cover all over the place for him to find.
 10|16|L|Small facts|Lois is sure about Patrick|On the phone, Lois swears that her brother is still locked up in a mental hospital. Then she finds him in her own house.
+10|16|L|Small facts|The robot had an earlier victim|The robot that terrifies Stewie first appeared on a science fiction magazine in 1953, holding one dead man. Queen's drummer owned a copy, and the artist repainted it with the band in the robot's grip.
+10|16|L|Small facts|The artist put off hearing Queen|Frank Kelly Freas painted the cover that haunts Stewie without listening to the band. He was afraid he would hate the music and lose his ideas, but he ended up liking it.
 10|13|R|People|Phylicia Rashad|She created the role of Clair Huxtable on The Cosby Show, but her former co-star Sanaa Lathan speaks for the character here.
 10|13|R|Books & stage|A Raisin in the Sun|Clair Huxtable's original actress and her voice in this episode, Phylicia Rashad and Sanaa Lathan, had both appeared in this drama.
 10|13|L|Deaths and returns|Fame saves James Woods|James Woods says that being a celebrity got him medical care good enough to undo his death. A young girl was sacrificed in the process.
@@ -681,6 +693,8 @@
 10|6|L|Small facts|The truth comes out over football|Joe catches his son in a lie after dinner, while he and Mayor West are choosing sides for a football game.
 10|23|R|Movies|Wilhelm scream|A cowboy who tumbles off a wagon during the chicken fight lets out this famous stock sound effect.
 10|23|L|Small facts|A birthday party falls apart|Bonnie and Joe's marriage troubles come out in front of everybody at their son Kevin's birthday party.
+10|23|L|Small facts|The writer of Africa had not been there|The Toto song at the strip club was written by a man who had never seen the place. David Paich built his picture of Africa from things he had read and watched.
+10|23|L|Small facts|How the scream got its name|The cowboy's Wilhelm scream is named after Private Wilhelm, who takes an arrow in the leg in a 1953 Western. Star Wars sound designer Ben Burtt named it and made it his calling card.
 10|17|R|Books & stage|John Milton|Quagmire is teaching Brian to shake with both paws when Brian tries to quote this poet and gets shut down.
 10|17|R|Movies|Reindeer Games|Joe and Quagmire argue about whether to watch this Ben Affleck heist thriller or a French drama.
 10|17|R|Movies|La Vie en Rose|This film about singer Edith Piaf is the other choice when Joe and Quagmire cannot agree on a movie.
