@@ -169,19 +169,20 @@ const drawStory = (() => {
       list.style.setProperty('--n', cols); box.classList.toggle('one', cols === 1);
       items.forEach((li, j) => { const r = Math.floor(j / cols), k = j % cols; li.style.gridRow = r + 1; li.style.gridColumn = (r % 2 ? cols - k : k + 1); });
       const o = box.getBoundingClientRect(), p = items.map(li => { const s = li.querySelector('.st-shot').getBoundingClientRect(), b = li.getBoundingClientRect(); return { x: s.left - o.left + s.width / 2, y: s.top - o.top + s.height / 2, l: s.left - o.left, r: s.right - o.left, t: s.top - o.top, end: b.bottom - o.top }; });
-      let d = `M${p[0].x} ${p[0].y}`; const f = n => n.toFixed(1);
-      if (cols === 1) d = `M14 ${p[0].t}` + p.slice(1).map((q, j) => `C${j % 2 ? 2 : 26} ${f(p[j].t + (q.t - p[j].t) / 3)} ${j % 2 ? 26 : 2} ${f(p[j].t + (q.t - p[j].t) * 2 / 3)} 14 ${f(q.t)}`).join('');
+      let d = `M${p[0].x} ${p[0].y}`; const f = n => n.toFixed(1), rows = [];
+      if (cols === 1) { d = `M14 ${p[0].t}`; p.slice(1).forEach((q, j) => { d += `C${j % 2 ? 2 : 26} ${f(p[j].t + (q.t - p[j].t) / 3)} ${j % 2 ? 26 : 2} ${f(p[j].t + (q.t - p[j].t) * 2 / 3)} 14 ${f(q.t)}`; rows.push([q.t, d]); }); }
       else p.slice(1).forEach((q, j) => { const a = p[j], row = Math.floor(j / cols), same = Math.floor((j + 1) / cols) === row, right = row % 2 === 0;
         if (same) { const x1 = right ? a.r : a.l, x2 = right ? q.l : q.r, m = (x1 + x2) / 2; d += `L${f(x1)} ${f(a.y)}C${f(m)} ${f(a.y + 34)} ${f(m)} ${f(q.y - 34)} ${f(x2)} ${f(q.y)}L${f(q.x)} ${f(q.y)}`; }
-        else { const e = right ? a.r : a.l, out = right ? Math.min(e + 44, o.width - 6) : Math.max(e - 44, 6); d += `L${f(e)} ${f(a.y)}C${f(out)} ${f(a.y)} ${f(out)} ${f(a.y + 30)} ${f(out)} ${f(a.y + 60)}L${f(out)} ${f(q.y - 60)}C${f(out)} ${f(q.y - 30)} ${f(out)} ${f(q.y)} ${f(e)} ${f(q.y)}L${f(q.x)} ${f(q.y)}`; } });
+        else { const e = right ? a.r : a.l, out = right ? Math.min(e + 44, o.width - 6) : Math.max(e - 44, 6); d += `L${f(e)} ${f(a.y)}C${f(out)} ${f(a.y)} ${f(out)} ${f(a.y + 30)} ${f(out)} ${f(a.y + 60)}L${f(out)} ${f(q.y - 60)}C${f(out)} ${f(q.y - 30)} ${f(out)} ${f(q.y)} ${f(e)} ${f(q.y)}L${f(q.x)} ${f(q.y)}`; rows.push([q.y, d]); } });
       svg.setAttribute('viewBox', `0 0 ${o.width} ${o.height}`); svg.querySelectorAll('path').forEach(x => x.setAttribute('d', d));
-      long = yarn.getTotalLength(); marks = [];
-      const S = 240; for (let k = 0; k <= S; k++) marks.push(yarn.getPointAtLength(long * k / S).y); pull();
+      long = yarn.getTotalLength(); marks = [[cols === 1 ? p[0].t : p[0].y, 0]];
+      for (const [y, part] of rows) { yarn.setAttribute('d', part); marks.push([y, yarn.getTotalLength()]); } yarn.setAttribute('d', d);
+      const [y1, l1] = marks.at(-1), [y0, l0] = marks.at(-2) || [y1 - (p[0].end - p[0].t), l1 - long]; if (long > l1) marks.push([y1 + (y1 - y0) * Math.min(1, (long - l1) / (l1 - l0)), long]); pull();
     };
-    // the yarn is pulled through as you scroll
+    // the yarn is pulled through as you scroll, at an even speed from the start of one row to the start of the next, so a stretch across a row fills little by little
     const pull = () => { due = 0; if (!long) return; if (h.calm.matches) { yarn.style.strokeDasharray = 'none'; return; }
-      const y = innerHeight * .8 - box.getBoundingClientRect().top; let k = marks.length - 1; while (k > 0 && marks[k] > y) k--;
-      yarn.style.strokeDasharray = `${long} ${long}`; yarn.style.strokeDashoffset = long * (1 - k / (marks.length - 1)); };
+      const y = innerHeight * .8 - box.getBoundingClientRect().top; let k = marks.length - 1; while (k > 0 && marks[k][0] > y) k--; const [ya, la] = marks[k], [yb, lb] = marks[k + 1] || [ya + 1, la], at = Math.max(0, la + (lb - la) * Math.min(1, (y - ya) / (yb - ya)));
+      yarn.style.strokeDasharray = `${long} ${long}`; yarn.style.strokeDashoffset = long - at; };
     const roll = () => { if (!due && !root.hidden) due = requestAnimationFrame(pull); };
     const ro = new ResizeObserver(lay); ro.observe(list); lay(); addEventListener('scroll', roll, { passive: true });
     stop = () => { ro.disconnect(); removeEventListener('scroll', roll); };
