@@ -15,7 +15,7 @@
 //   daily(date, n)            the same n questions for everybody on that date.
 //   streak, multiplier, level, stats, missed, mostMissed(), cardOpen, asking, reading, zones, bank.
 // Options (ctx.play.save.options): gates = 'often' | 'normal' | 'rare' | 'off' (arches offered in free roam), cards = true (always ask on cards).
-import { bankSteps, makeSession, dailySet, LEVELS } from './trivia-bank.js';
+import { seenKey, bankSteps, makeSession, dailySet, LEVELS } from './trivia-bank.js';
 import { makeUi, readTime } from './trivia-card.js';
 import { makeGates } from './trivia-gates.js';
 import { makePoints } from './points.js';
@@ -40,7 +40,7 @@ export const buildTrivia = ctx => {
     CAST: typeof CAST === 'undefined' ? [] : CAST, GAGS_RAW: typeof GAGS_RAW === 'undefined' ? '' : GAGS_RAW, SUMMARIES_RAW: typeof SUMMARIES_RAW === 'undefined' ? '' : SUMMARIES_RAW, CHARACTERS_RAW: typeof CHARACTERS_RAW === 'undefined' ? '' : CHARACTERS_RAW,
     NOTES_RAW: typeof NOTES_RAW === 'undefined' ? '' : NOTES_RAW, LORE_RAW: typeof LORE_RAW === 'undefined' ? '' : LORE_RAW, CUTAWAYS_RAW: typeof CUTAWAYS_RAW === 'undefined' ? '' : CUTAWAYS_RAW, PLACES: typeof PLACES === 'undefined' ? [] : PLACES });
   let steps = null; const work = ms => { steps ||= bankSteps(data()); for (const t = performance.now(); performance.now() - t < ms;) { const r = steps.next(); if (r.done) return r.value; } }; // the bank, once it is done
-  const open = (made = null) => { if (!bank) { bank = made || work(Infinity); session = makeSession(bank, Math.random, rec.seen ||= {}, () => safely('saving', () => play.keep()), Object.keys(rec.missed).filter(id => !(Date.now() - rec.missed[id].t < 72e6))); } return bank; }; // what has been seen is saved, so the whole set goes round before anything repeats
+  const open = (made = null) => { if (!bank) { bank = made || work(Infinity); rec.seen ||= {}; try { const asked = JSON.parse(localStorage.getItem('fg-study-v1'))?.asked || {}; for (const it of bank.items) if (!rec.seen[it.seen] && asked[seenKey('f:' + it.q)]) rec.seen[it.seen] = 1; } catch { /* nothing asked on the site yet */ } session = makeSession(bank, Math.random, rec.seen ||= {}, () => safely('saving', () => play.keep()), Object.keys(rec.missed).filter(id => !(Date.now() - rec.missed[id].t < 72e6))); } return bank; }; // what has been seen is saved, so the whole set goes round before anything repeats
   const quiet = () => { if (bank) return; try { const early = !!document.getElementById('load'), made = work(early ? 20 : 5); if (made) open(made); else setTimeout(quiet, early ? 0 : 30); } catch (e) { console.warn('trivia bank failed to build', e); } }; // a little at a time: most of it behind the loading screen, and any that is left between frames, so the car never stutters
   setTimeout(quiet, 0); // or all at once, at the first question
   let level = Math.max(2, Math.min(5, Math.round(rec.level))), streak = 0, ups = 0, downs = 0;

@@ -92,6 +92,7 @@ for (const l of load('spots.js', 'SPOTS_RAW').trim().split(/\r?\n/).filter(Boole
   if (l[0] === '#') { spotN++; if (p.length !== 5 || !KINDS.includes(p[2]) || !keys.has(p[4]) || spotSlugs.has(p[0])) fail('more places', l); spotSlugs.add(p[0]); }
   else if (l[0] === '-') { if (p.length !== 2 || (p[1] && !p[1].split(',').every(c => keys.has(c.trim())))) fail('more places', l); }
   else if (l[0] === '*') { if (!l.slice(2).split(' ').every(id => clipIds.has(id))) fail('more places clip', l); } else if (l[0] === '+') { if (p.length !== 3 || !/^[\w-]{11}$/.test(p[0]) || !keys.has(p[2])) fail('more places video', l); }
+  else if (l[0] === '!') { const [k, id = ''] = l.slice(2).split(' '); if (!({ still: () => stills[id], yt: () => /^[\w-]{11}\/[123]n?$/.test(id), gif: () => /^\w+$/.test(id), tenor: () => /^[\w-]{11}\/[\w-]+$/.test(id) })[k]?.()) fail('more places picture', l); }
   else if (l[0] === '=') { if (!entries.has(l.slice(2))) fail('more places entry', l); } else if (l[0] !== '>' || p.length !== 1) fail('more places', l); }
 console.log(spotN, 'more places');
 console.log(places.length, 'places,', places.flatMap(x => x.rooms.flatMap(m => words(m.clips))).length, 'clips on the map');

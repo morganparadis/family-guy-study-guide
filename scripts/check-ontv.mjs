@@ -25,7 +25,7 @@ for (const l of lines(ONTV_RAW)) {
 }
 // a picture without a label has to be the clip that belongs to the linked cutaway
 const all = bad ? [] : readOnTv(eps, k => at.get(k)); let exact = 0;
-for (const x of all) { const p = onTvShot(x, { exact: (e, t) => e === x.ep && t === x.cut?.title && { src: 'own', tag: '' }, moment: () => ({ src: 'other', tag: '', exact: true }), any: () => ({ src: 'face', tag: 'Peter' }) }, used); if (!p.tag) { exact++; if (!x.cut) fail('a picture with no label and no cutaway', x.name); } }
+for (const x of all) { const p = onTvShot(x, { exact: (e, t) => e === x.ep && t === x.cut?.title && { src: 'own', tag: '' }, moment: () => ({ src: 'other', tag: '', exact: true }), any: () => ({ src: 'face', tag: 'Peter' }) }, used); if (p && !p.tag) { exact++; if (!x.cut) fail('a picture with no label and no cutaway', x.name); } }
 for (let i = 1; i < all.length; i++) if (eps.indexOf(all[i].ep) < eps.indexOf(all[i - 1].ep)) fail('out of order', all[i].name);
 if (seen.size < 300) fail('only', seen.size, 'listings');
 // it has to be wired in everywhere

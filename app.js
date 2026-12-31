@@ -40,10 +40,9 @@ if (!Array.isArray(store.quiz?.qs) || !Array.isArray(store.quiz.miss)) store.qui
 let unsaved = 0; const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch { unsaved ||= setTimeout(() => PLAY.warn('This browser is not letting the site save. What you win now lasts only until you close this page.'), 3000); } window.fgAccount?.touch(); };
 
 // ---- flashcards: five boxes, missed cards go back to box 0 ----
-const deckOf = { all: () => [...cards.values()], refs: () => [...cards.values()].filter(c => c.id[0] === 'r'), facts: () => [...cards.values()].filter(c => c.id[0] === 'f'), cast: () => [...cards.values()].filter(c => c.id[0] === 'c') };
+const deckOf = { all: () => [...cards.values()], refs: () => [...cards.values()].filter(c => c.id[0] === 'r'), facts: () => [...cards.values()].filter(c => c.id[0] === 'f') };
 let cards; const makeCards = () => new Map([
-  ...refs.map(r => [r.id, { id: r.id, tag: `What is this a reference to? ${r.type}, ${r.ep.code}`, q: r.clue, a: r.target, extra: `From "${r.ep.title}."`, ep: r.ep }]),
-  ...cast.map(x => [x.id, { id: x.id, tag: 'Voice cast', img: x.img, alt: x.name, q: `Who does ${x.name} play on Family Guy?`, a: x.roles.join(', '), extra: x.note }]),
+  ...refs.filter(r => !says(r.clue, r.target)).map(r => [r.id, { id: r.id, tag: `What is this a reference to? ${r.type}, ${r.ep.code}`, q: r.clue, a: r.target, extra: `From "${r.ep.title}."`, ep: r.ep }]),
   ...facts.map(x => [x.id, { id: x.id, tag: 'Show fact', q: x.q, a: x.a, extra: x.extra }])
 ]);
 const inBox = c => store.box[c.id] ?? -1;
@@ -60,7 +59,7 @@ const drawCards = () => {
   cards ||= makeCards(); if (!cards.has(store.card)) nextCard();
   const c = cards.get(store.card), deck = deckOf[store.deck](), n = t => deck.filter(t).length;
   $('cards').innerHTML = `<h2>Flashcards</h2>
-  <div class="opts"><label>Deck<select id="deck"><option value="all">Everything</option><option value="refs">References</option><option value="facts">Show facts</option><option value="cast">Voice cast</option></select></label></div>
+  <div class="opts"><label>Deck<select id="deck"><option value="all">Everything</option><option value="refs">References</option><option value="facts">Show facts</option></select></label></div>
   <div class="card">${c.img ? `<img src="${c.img}" alt="${esc(c.alt)}">` : ''}<p class="meta">${esc(c.tag)}</p><p class="q" id="card-q">${esc(c.q)}</p>${flipped ? `<div data-told style="display:contents"><p class="a">${esc(c.a)}</p><p>${esc(c.extra)}</p></div>` : ''}</div>
   <div class="row">${flipped ? '<button class="btn" id="miss">Missed it</button><button class="btn go" id="got">Got it</button>' : '<button class="btn go" id="flip" aria-describedby="card-q">Show answer</button>'}</div>${flipped ? cardPic(c) : ''}
   <div class="levels"><div><b>${n(c => inBox(c) < 0)}</b>Not seen</div><div><b>${n(c => inBox(c) === 0)}</b>Missed</div><div><b>${n(c => inBox(c) > 0 && inBox(c) < 4)}</b>Learning</div><div><b>${n(c => inBox(c) === 4)}</b>Mastered</div></div>
@@ -93,9 +92,12 @@ const asks = {
   cut: c => ({ q: `Which episode has this cutaway? ${c.text}`, a: c.ep.title, extra: `${c.title}. ${c.ep.code}.` }),
   writer: ep => ({ q: `Who wrote "${ep.title}"?`, a: ep.writer, extra: `${ep.code}, first aired ${day(ep.date)}.` })
 };
-const castQ = x => { const others = shuffle(uniq(cast.filter(o => !o.roles.some(r => x.roles.includes(r))).map(o => o.roles[0]))).slice(0, 3); return { ...asks.cast(x), opts: shuffle([x.roles[0], ...others]) }; };
+
+// The wrong answers are the same kind of thing: a clue about "this novelist" gets four writers, or it is not asked.
+const KINDS = [/novelist|author|writer|poet|playwright/, /singer|rapper|musician|band|group/, /actor|actress|star|comedian|comic|host|director/, /president|politician|senator/, /player|athlete/, /song|ballad|hit/, /movie|film/, /show|series|sitcom|drama|cartoon/, /musical|play\b/, /book|novel\b|tale/, /commercial|\bad\b|brand|chain/, /painting|statue/, /event|war/];
+const kindIn = r => { const m = r.clue.match(/\bthis (?:[\w'".-]+ ){0,4}?(novelist|author|writer|poet|playwright|singer|rapper|musician|band|group|actor|actress|star|comedian|comic|host|director|president|politician|senator|player|athlete|song|ballad|hit|movie|film|show|series|sitcom|drama|cartoon|musical|play|book|novel|tale|commercial|ad|brand|chain|painting|statue|event|war)\b/i); return m ? KINDS.findIndex(k => k.test(m[1].toLowerCase())) : -1; };
 const makers = {
-  target: r => ({ ...asks.target(r), opts: shuffle([r.target, ...shuffle(uniq(refs.filter(o => o.type === r.type && !related(o.target, r.target)).map(o => o.target))).slice(0, 3)]) }),
+  target: r => ({ ...asks.target(r), opts: shuffle([r.target, ...shuffle(uniq(refs.filter(o => o.type === r.type && kindIn(o) === kindIn(r) && !related(o.target, r.target)).map(o => o.target))).slice(0, 3)]) }),
 };
 // ---- the two hardest levels ----
 const near = (list, ep) => [...shuffle(list.filter(t => t.s === ep.s)), ...shuffle(list.filter(t => t.s !== ep.s && Math.abs(t.s - ep.s) < 3)), ...shuffle(list)];
@@ -129,6 +131,8 @@ const matches = (q, text) => {
 };
 // a question that still makes sense with no choices showing, and whose answer is a name or a thing rather than a sentence
 const openEnded = x => !/of these|which excuse|the fake|did we (invent|make)|\.\.\.$/i.test(x.q) && [x.a, ...x.also].some(a => a.length < 27 && a.split(' ').length < 4 && !/^(he|she|they|it|to|by|not|so|being|because)\b/i.test(a)) && (x.also.length > 0 || !/ /.test(x.a) || /^(a|an|the|his|her|their|\d+) [^ ]+( [^ ]+)?$/i.test(x.a) || x.a.split(' ').every(w => /^[A-Z0-9$]/.test(w)));
+// Only a name or a number has one right wording. Anything else gets four choices, unless somebody asked to type every answer.
+const isName = a => /^[A-Z\d$][\w$.,'’&-]*( (of|the|and|&|[A-Z\d][\w.'’-]*))*$/.test(a) && (/ (?!of |the )[A-Z]/.test(a) || /\d/.test(a)) && !/^(A|An|His|Her|Their|In|On|At|To|By|With|From) /.test(a);
 const isRight = (q, pick) => q.typed ? pick.ok : q.opts[pick] === q.a;
 // notes too vague to point at one episode
 const VAGUE = /again|another|back once|once more|they perform|first appearance|first time|still at it|strikes|heard in|in the crowd|robot version|listed in|returns?\b/i;
@@ -136,7 +140,10 @@ const VAGUE = /again|another|back once|once more|they perform|first appearance|f
 store.asked ??= {}; store.answers ??= 'mix';
 if (!LEVELS[store.level]) store.level = '2'; if (store.boardLevel === '1') store.boardLevel = '2'; if (store.quiz?.key?.startsWith('1/')) store.quiz = null; // the Casual level is gone
 const keyOf = x => { const s = x.id || (x.g ? x.g.name + x.x.ep.code + x.x.note : x.ep ? x.ep.code + x.title : x.code || x.name || x.q); let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return (h >>> 0).toString(36); };
-const fresh = l => { const at = x => store.asked[keyOf(x)] || 0; return shuffle(l).sort((a, b) => at(a) - at(b)); };
+// The first level has only a few hundred questions of its own, so it shares the next level's: nobody should run out and see one twice.
+const asLevel = (x, lv) => x.level === lv || (lv === 2 && x.level === 3);
+// What nobody has asked you yet comes first, then what the driving game has asked you, then what you saw longest ago.
+const fresh = l => { const heard = PLAY.heard(), at = x => store.asked[keyOf(x)] || (x.wrong && heard(x) ? .5 : 0); return shuffle(l).sort((a, b) => at(a) - at(b)); };
 const keyed = m => x => { const q = m(x); return q && { ...q, k: keyOf(x) }; };
 const remember = qs => { let n = store.askedN || 0; for (const q of qs) if (q.k) store.asked[q.k] = ++n; store.askedN = n; return qs; };
 for (const set of [makers, hardMakers]) for (const k in set) set[k] = keyed(set[k]);
@@ -150,36 +157,26 @@ const allTyped = () => store.level === '5' || store.answers === 'type', pool = (
 const suited = () => { const lv = +store.level, [lo, hi] = RANGES[store.range], all = allTyped(), left = store.only === 'left'; return pool().filter(x => (!left || !PLAY.got(x)) && (!store.range || x.seasons.some(s => s >= lo && s <= hi)) && (left || lv === 5 || !all || openEnded(x))); }; // the questions that fit the settings
 const build = () => {
   const lv = +store.level, n = +store.len, [lo, hi] = RANGES[store.range], ok = s => s >= lo && s <= hi, all = allTyped(), tenth = Math.round(n / 10);
-  const open = q => typed(q, q.also), show = x => all || (store.answers === 'mix' && openEnded(x) && Math.random() < .75) ? { ...open({ ...x, k: keyOf(x) }), swap: !all } : factQ(x);
-  const left = store.only === 'left', mine = suited(), at = l => fresh(mine.filter(x => x.level === l && !WHICH_EP.test(x.q)));
-  const refQ = fresh(refs.filter(r => ok(r.s) && r.how !== 'title' && !related(r.target, r.ep.title))).map(makers.target);
+  const open = q => typed(q, q.also), show = x => all || (store.answers === 'mix' && openEnded(x) && isName(x.a)) ? { ...open({ ...x, k: keyOf(x) }), swap: !all } : factQ(x);
+  const left = store.only === 'left', mine = suited(), at = l => fresh(mine.filter(x => asLevel(x, l) && !WHICH_EP.test(x.q)));
   const used = new Set(), out = [], add = q => { if (out.length < n && !used.has(q.a) && !used.has(q.q) && (q.typed || q.opts.length === 4)) { used.add(q.a).add(q.q); out.push(q); } }, some = (list, k) => { const to = Math.min(n, out.length + k); for (const q of list) { if (out.length >= to) break; add(q); } };
   if (left) { some(fresh(mine.filter(x => x.level === lv)).map(x => lv === 5 || x.wrong.length !== 3 || (all && openEnded(x)) ? open({ ...x, k: keyOf(x) }) : all ? factQ(x) : show(x)), n); return out; } // only the ones still to get right, at this level
-  if (!store.range && lv < 4 && !all) some(fresh(cast.filter(x => x.name !== x.roles[0])).map(keyed(castQ)), tenth);
+
   if (lv > 2) { // the one in ten
-    const notes = fresh(gags.filter(g => g.at.length > 3).flatMap(g => g.at.filter(x => ok(x.ep.s) && x.note.length > 24 && !VAGUE.test(x.note) && !norm(x.note).includes(norm(x.ep.title))).map(x => ({ g, x }))));
-    const E = fresh(aired.filter(e => ok(e.s))), C = fresh(cuts.filter(c => ok(c.ep.s) && c.ref && c.text.length > 95 && !norm(c.text).includes(norm(c.ep.title)))), W = lv === 4 && !all ? E.filter(e => e.writer).slice(0, n).map(hardMakers.writer) : [];
+    const notes = fresh(gags.filter(g => g.at.length > 3).flatMap(g => g.at.filter(x => ok(x.ep.s) && x.note.length > 24 && !VAGUE.test(x.note) && !says(`${g.name} ${x.note}`, x.ep.title)).map(x => ({ g, x }))));
+    const E = fresh(aired.filter(e => ok(e.s))), C = fresh(cuts.filter(c => ok(c.ep.s) && c.ref && c.text.length > 95 && !says(c.text, c.ep.title))), W = lv === 4 && !all ? E.filter(e => e.writer).slice(0, n).map(hardMakers.writer) : [];
     some(shuffle([...notes.slice(0, n).map(hardMakers.gag), ...C.slice(0, n).map(hardMakers.cut), ...W].map(q => all ? open({ ...q, also: [] }) : q).concat(fresh(mine.filter(x => x.level === lv && WHICH_EP.test(x.q))).slice(0, n).map(x => all ? open({ ...x, k: keyOf(x) }) : factQ(x)))), tenth);
   }
-  some(refQ.slice(0, n * 3).map(q => all ? open({ ...q, also: [] }) : q), tenth * (lv < 4 ? 2 : 1));
-  if (!store.range) some(shuffle(PLAY.owed().filter(x => x.level === lv && (!all || openEnded(x)))).map(show), 2 * tenth); // a couple you missed before
   some(at(lv).slice(0, n * 3).map(show), n);
   for (const l of [lv + 1, lv - 1]) if (l > 2 && l < 6) some(at(l).filter(x => (l < 5 && (!all || lv === 5)) || openEnded(x)).slice(0, n * 3).map(show), n); // a narrow season range borrows from the next level
-  some(refQ.map(q => all ? open({ ...q, also: [] }) : q), n);
   return shuffle(out);
 };
 // What a quiz needs before it can start: enough questions that fit the settings and have not been asked yet. That is almost always one file of the 12.
 // When few are left, it goes on to the next files, and to all of them if it has to, so nothing is repeated early or left out.
-const plenty = () => { if (done.quiz) return true; const lv = +store.level, l = suited().filter(x => x.level === lv && (store.only === 'left' || !WHICH_EP.test(x.q)) && !store.asked[keyOf(x)]); return l.length >= store.len * 1.3 + 2; };
-// the files that hold a few questions somebody missed before, because those get a place in the quiz too
-const missedIn = async () => {
-  const redo = Object.keys(store.play.redo || {}); if (!redo.length || store.range || store.only) return []; await fgLate('quiz-where'); const where = typeof QUIZ_WHERE !== 'undefined' ? QUIZ_WHERE : '';
-  const at = new Map(), ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'; for (let i = 0; i < where.length; i += 3) at.set([...where.slice(i, i + 3)].reduce((n, c) => n * 64 + ABC.indexOf(c), 0), i / 3);
-  return uniq(shuffle(redo).map(q => at.get((+store.level - 2) * 65536 + (parseInt(keyOf({ id: 'f:' + q }), 36) & 65535))).filter(i => i !== undefined).slice(0, 2 * Math.round(store.len / 10)).map(i => 'quiz-' + i % fgLate.deal.length));
-};
+const plenty = () => { if (done.quiz) return true; const heard = PLAY.heard(), lv = +store.level, l = suited().filter(x => (store.only ? x.level === lv : asLevel(x, lv)) && !heard(x) && (store.only === 'left' || !WHICH_EP.test(x.q)) && !store.asked[keyOf(x)]); return l.length >= store.len * 1.3 + 2; };
 const getHand = async () => {
-  if (done.quiz) return; await fgLate('trivia'); let lost = null; const first = await missedIn().catch(() => []);
-  for (const f of uniq([...first, ...fgLate.deal])) { if (!first.includes(f) && plenty()) return; try { await fgLate(f); addHand(+f.slice(5)); } catch (e) { lost = e; } }
+  if (done.quiz) return; await fgLate('trivia'); let lost = null;
+  for (const f of fgLate.deal) { if (plenty()) return; try { await fgLate(f); addHand(+f.slice(5)); } catch (e) { lost = e; } }
   if (lost && !plenty()) throw lost; // one file that did not come is no trouble while the others have enough
 };
 const addHand = k => { if (!dealt[k]) { takeIn(k); PLAY.know(dealt[k]); } };
@@ -217,17 +214,16 @@ const start = () => { facing = null; const qs = remember(build()); allDone = !qs
 // a new question puts the keyboard and screen readers at its answers, and the end of a quiz puts them at the score
 const atQuestion = () => { const h = $('trivia').querySelector('h2'), to = $('next') || $('t-guess') || $('dare-end') || $('trivia').querySelector('.ans button') || h; if (to === h && h) h.tabIndex = -1; to?.focus({ preventScroll: true }); };
 // ---- a quiz on one episode, made from its cutaways and references ----
-const says = (text, name) => norm(name).split(/[^a-z0-9]+/).some(w => w.length > 2 && !['the', 'and', 'for', 'with', 'from'].includes(w) && norm(text).includes(w));
+const says = (text, name) => { const t = ' ' + norm(text).replace(/[^a-z0-9]+/g, ' '); return norm(name).replace(/['’]s\b/g, '').split(/[^a-z0-9]+/).some(w => w.length > 2 && !['the', 'and', 'for', 'with', 'from', 'who', 'you', 'that', 'his', 'her'].includes(w) && t.includes(' ' + (w.length > 4 ? w.replace(/s$/, '') : w))); };
 const epQuiz = ep => {
   const away = shuffle(cuts.filter(c => c.ep !== ep)), first = c => (c.ref || '').split(';')[0].trim(), one = c => c.ref && !says(c.title + ' ' + c.text, first(c)), mine = [...ep.cuts.flatMap(c => (c.ref || '').split(';')), ...ep.refs.map(r => r.target)].map(x => x.trim()).filter(Boolean);
   const pool = shuffle(uniq(cuts.filter(c => c.ref && !c.ref.includes(';')).map(c => c.ref))).filter(r => !/holocaust|auschwitz|hitler|9\/11|slavery/i.test(r) && !mine.some(m => related(r, m))), extra = c => `It is the cutaway "${c.title}."`, crew = ['Peter Griffin', 'Lois Griffin', 'Stewie Griffin', 'Brian Griffin', 'Chris Griffin', 'Meg Griffin', 'Glenn Quagmire', 'Joe Swanson'];
   const made = shuffle(ep.cuts).flatMap(c => {
     if (one(c)) return { q: `${c.text} What is this cutaway spoofing?`, a: first(c), opts: shuffle([first(c), ...pool.splice(0, 3)]), extra: extra(c) };
     if (c.by.length === 1 && crew.includes(c.by[0]) && !norm(c.text + c.title).includes(norm(c.by[0].split(' ')[0])) && !norm(c.text + c.title).includes(norm(c.by[0].split(' ')[1]))) return { q: `Who sets up this cutaway? ${c.text}`, a: c.by[0], opts: shuffle([c.by[0], ...shuffle(crew.filter(n => n !== c.by[0] && !c.text.includes(n.split(' ')[0]))).slice(0, 3)]), extra: extra(c) };
-    if (c.ref) return { q: `Which of these does "${ep.title}" poke fun at?`, a: first(c), opts: shuffle([first(c), ...pool.splice(0, 3)]), extra: c.text };
     const o = away.splice(0, 3); return { q: `Which of these is a cutaway in "${ep.title}"?`, a: c.text, opts: shuffle([c.text, ...o.map(x => x.text)]), extra: extra(c), which: 1 };
   });
-  const asked = shuffle(ep.refs.filter(r => !(r.more && says(r.clue, r.target)) && !ep.cuts.some(c => related(c.ref || '', r.target)))).map(r => makers.target(r));
+  const asked = shuffle(ep.refs.filter(r => !says(`${r.clue} ${ep.title}`, r.target) && !ep.cuts.some(c => related(c.ref || '', r.target)))).map(r => makers.target(r));
   return shuffle([...asked, ...made.filter(x => !x.which), ...made.filter(x => x.which)].filter((x, i, l) => new Set(x.opts).size === 4 && l.findIndex(y => y.a === x.a) === i).slice(0, 10));
 };
 const canQuiz = ep => ep.cuts.length + ep.refs.length > 4;
@@ -275,7 +271,7 @@ const drawSetup = () => {
   <label>Seasons<select id="t-range"><option value="">All seasons and show facts</option><option value="1-5">Seasons 1 to 5</option><option value="6-10">Seasons 6 to 10</option><option value="11-24">Season 11 and later</option></select></label>
   <label>Ask me<select id="t-only"><option value="">Any question</option><option value="left">Only ones I have not gotten right</option></select></label></div>
   <div class="row"><button class="btn go" id="start">Start quiz</button></div>
-  ${ABOUT[store.level] ? `<p>${ABOUT[store.level]}</p>` : ''}${store.level === '5' || store.answers === 'pick' ? '' : `<p>${store.answers === 'type' ? store.only === 'left' ? 'You type the answers, and small spelling mistakes are fine. A few with long answers still come with choices, so you can get every question right.' : 'No choices to lean on: you type every answer. Small spelling mistakes are fine.' : 'Some questions come with four choices, and some make you type the answer. Stuck on a typed one? Ask for the choices.'}</p>`}
+  ${ABOUT[store.level] ? `<p>${ABOUT[store.level]}</p>` : ''}${store.level === '5' || store.answers === 'pick' ? '' : `<p>${store.answers === 'type' ? store.only === 'left' ? 'You type the answers, and small spelling mistakes are fine. A few with long answers still come with choices, so you can get every question right.' : 'No choices to lean on: you type every answer, and each right one pays 2 points. Small spelling mistakes are fine.' : 'Some questions come with four choices, and some make you type the answer. A right answer pays 1 point, or 2 if you typed it. Stuck on a typed one? Ask for the choices.'}</p>`}
   <p>${best == null ? 'No score yet at these settings.' : `Your best at these settings: ${best} out of ${store.len}.`}</p>${tallyHere()}${drawBoard()}`;
   $('t-level').value = store.level; $('t-len').value = store.len; $('t-range').value = store.range; $('t-only').value = store.only || ''; if ($('t-ans')) $('t-ans').value = store.answers;
 };
@@ -296,12 +292,12 @@ const drawQuiz = () => {
   const q = z.qs[z.i], done = z.pick !== null;
   el.innerHTML = `<div class="row" style="justify-content:space-between"><b>${z.ep ? esc(byCode(z.ep).title) + ': question' : 'Question'} ${z.i + 1} of ${z.qs.length}</b><b>${z.right} right${z.dare ? `, ${+z.dare.right} to beat` : ''}</b></div><div class="bar"><i style="width:${(z.i + done) / z.qs.length * 100}%"></i></div>
   <div class="card">${q.img ? `<img src="${q.img}" alt="${esc(q.alt)}">` : ''}<p class="q" id="t-q">${esc(q.q)}</p>${q.typed ? (done ? `<p class="typed ${z.pick.ok ? 'yes' : 'no'}">${z.pick.text ? `You typed: ${esc(z.pick.text)}` : 'You skipped this one.'}</p>${z.pick.ok ? '' : `<p class="a">${esc(q.a)}</p>`}` : `<form id="type" class="type"><label for="t-guess">Your answer</label><input id="t-guess" type="text" aria-describedby="t-q" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="row"><button class="btn go">Check answer</button><button class="btn" type="button" id="skip">I don't know</button>${q.swap && q.wrong.length === 3 ? '<button class="btn" type="button" id="choices">Show me four choices</button>' : ''}</div></form>`) : `<div class="ans" role="group" aria-labelledby="t-q">${q.opts.map((o, i) => `<button data-i="${i}" ${done ? 'disabled' : ''} class="${done ? (o === q.a ? 'yes' : i === z.pick ? 'no' : '') : ''}">${esc(o)}${done && o === q.a ? ' (correct)' : done && i === z.pick ? ' (your answer)' : ''}</button>`).join('')}</div>`}${done ? `<div data-told><p><b>${isRight(q, z.pick) ? 'Right.' : 'Not quite.'}</b> ${!isRight(q, z.pick) || q.typed ? `The answer: ${esc(q.a.replace(/[.]$/, ''))}. ` : ''}${esc(q.extra || (is => is && is[0].toUpperCase() + is.slice(1))(whatIs(q.a, q.a)))}</p>${isRight(q, z.pick) ? '' : (n => n && `<p class="whynot">${n}</p>`)(pickNote(q, q.typed ? z.pick.text : q.opts[z.pick]))}</div>` : ''}</div>
-  <div class="row">${done ? `<button class="btn go" id="next">${z.i + 1 < z.qs.length ? 'Next question' : 'See results'}</button>${q.typed && !z.pick.ok && z.pick.text ? '<button class="btn" id="countit">Count it as right</button>' : ''}` : ''}<button class="lk" id="setup">Quit quiz</button></div>`;
+  <div class="row">${done ? `<button class="btn go" id="next">${z.i + 1 < z.qs.length ? 'Next question' : 'See results'}</button>${q.typed && !z.pick.ok && z.pick.text ? '<button class="btn" id="countit">I was close enough (no points)</button>' : ''}` : ''}<button class="lk" id="setup">Quit quiz</button></div>`;
 };
 const answer = i => { const z = store.quiz, q = z.qs[z.i]; if (z.pick !== null || !q.opts?.[i]) return; z.pick = i; clockIn(z, q.opts[i] === q.a); PLAY.mark(q.q, q.opts[i] === q.a); if (q.opts[i] === q.a) z.right++; else z.miss.push({ q: q.q, a: q.a }); save(); drawTrivia(); $('next').focus({ preventScroll: true }); };
-const guess = text => { const z = store.quiz, q = z.qs[z.i]; if (z.pick !== null) return; z.pick = { text, ok: matches(q, text) }; clockIn(z, z.pick.ok); PLAY.mark(q.q, z.pick.ok); if (z.pick.ok) z.right++; else z.miss.push({ q: q.q, a: q.a }); save(); drawTrivia(); $('next').focus({ preventScroll: true }); };
-const countIt = () => { const z = store.quiz; z.pick.ok = true; PLAY.mark(z.qs[z.i].q, true); z.right++; z.waved = (z.waved || 0) + 1; z.miss.pop(); save(); drawTrivia(); $('next').focus({ preventScroll: true }); };
-const advance = () => { const z = store.quiz; z.i++; z.pick = null; if (z.at) z.at = Date.now(); if (z.i >= z.qs.length) { z.over = Date.now(); const n = z.dare ? dares().pay(z) : z.right - (z.waved || 0); const good = z.dare ? dares().won(z) : paidFor(z) >= z.qs.length * .8; setTimeout(() => { PLAY.win(n, 'for that quiz'); if (good) PLAY.party(); }); } if (z.i >= z.qs.length && !z.ep && !z.dare) { const b = store.best[z.key]; z.record = b == null || z.right > b; z.beat = b != null && z.right > b; if (z.record) store.best[z.key] = z.right; const [level, , range, how] = z.key.split('/'); z.id = Date.now(); store.boardLevel = level; store.board.push({ id: z.id, name: store.nick || '', right: z.right, of: z.qs.length, level, range, how, day: new Date().toLocaleDateString('en-US') }); store.board = ['1', ...Object.keys(LEVELS)].flatMap(l => ranked(l)); } save(); drawTrivia(); $(phone() ? 'trivia' : 'v-trivia').scrollIntoView(); atQuestion(); };
+const guess = text => { const z = store.quiz, q = z.qs[z.i]; if (z.pick !== null) return; z.pick = { text, ok: matches(q, text) }; clockIn(z, z.pick.ok); PLAY.mark(q.q, z.pick.ok); if (z.pick.ok) { z.right++; z.wrote = (z.wrote || 0) + 1; } else z.miss.push({ q: q.q, a: q.a }); save(); drawTrivia(); $('next').focus({ preventScroll: true }); };
+const countIt = () => { const z = store.quiz; z.pick.ok = true; z.right++; z.waved = (z.waved || 0) + 1; z.miss.pop(); save(); drawTrivia(); $('next').focus({ preventScroll: true }); };
+const advance = () => { const z = store.quiz; z.i++; z.pick = null; if (z.at) z.at = Date.now(); if (z.i >= z.qs.length) { z.over = Date.now(); const n = z.dare ? dares().pay(z) : paidFor(z) + (z.wrote || 0); const good = z.dare ? dares().won(z) : paidFor(z) >= z.qs.length * .8; setTimeout(() => { PLAY.win(n, 'for that quiz'); if (good) PLAY.party(); }); } if (z.i >= z.qs.length && !z.ep && !z.dare) { const b = store.best[z.key]; const mine = paidFor(z); z.record = b == null || mine > b; z.beat = b != null && mine > b; if (z.record) store.best[z.key] = mine; const [level, , range, how] = z.key.split('/'); z.id = Date.now(); store.boardLevel = level; store.board.push({ id: z.id, name: store.nick || '', right: paidFor(z), of: z.qs.length, level, range, how, day: new Date().toLocaleDateString('en-US') }); store.board = ['1', ...Object.keys(LEVELS)].flatMap(l => ranked(l)); } save(); drawTrivia(); $(phone() ? 'trivia' : 'v-trivia').scrollIntoView(); atQuestion(); };
 $('trivia').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.span) { store.boardSpan = b.dataset.span; save(); drawTrivia(); document.querySelector(`[data-span="${b.dataset.span}"]`)?.focus({ preventScroll: true }); } else if (b.dataset.board) { store.boardLevel = b.dataset.board; save(); drawTrivia(); document.querySelector(`[data-board="${b.dataset.board}"]`)?.focus({ preventScroll: true }); } else if (b.id === 'share') navigator.share({ text: brag(store.quiz), url: SITE + '#trivia' }).catch(() => {}); else if (b.id === 'copy') navigator.clipboard.writeText(brag(store.quiz) + ' ' + SITE + '#trivia').then(() => { $('shared').textContent = 'Copied. Paste it anywhere.'; }, () => { $('shared').textContent = brag(store.quiz) + ' ' + SITE + '#trivia'; }); else if (/^dare\b/.test(b.id)) { if (b.type !== 'submit' || !b.form) dareFrom(b); } else if (b.id === 'ask-go') { const { go } = asking; asking = null; go(b); } else if (b.id === 'ask-back') { asking = null; drawTrivia(); atQuestion(); } else if (b.dataset.i) answer(+b.dataset.i); else if (b.dataset.go) { if (b.dataset.go === 'any') store.only = ''; else { store.level = b.dataset.go; store.range = b.dataset.in; } begin(); } else if (b.id === 'start') begin(); else if (b.id === 'next') advance(); else if (b.id === 'skip') guess(''); else if (b.id === 'choices') { const z = store.quiz, q = z.qs[z.i]; q.typed = false; q.opts = shuffle([q.a, ...q.wrong]); save(); drawTrivia(); document.querySelector('#trivia .ans button')?.focus({ preventScroll: true }); } else if (b.id === 'countit') countIt(); else if (b.id === 'setup') { store.quiz = null; save(); drawTrivia(); }
@@ -375,6 +371,10 @@ const play = c => `<div class="clip" data-clip="${c[1]}">${still(c)}<button aria
 // a short, silent clip that loops; the button pauses it
 const video = (id, alt) => `<video src="https://media.giphy.com/media/${id}/giphy.mp4" poster="https://media.giphy.com/media/${id}/480w_s.jpg" aria-label="${esc(alt)}" muted loop playsinline></video>`;
 const reel = c => `<div class="clip vid">${video(c[1], c[2])}<button aria-label="Play: ${esc(c[2])}"></button></div>`;
+// on a character's page a GIF simply runs while it is on screen; the button is only for people who asked their device for less motion
+const seeLoop = 'IntersectionObserver' in window && new IntersectionObserver(l => { for (const { target: v, isIntersecting: on } of l) on ? v.play().catch(() => {}) : v.pause(); }, { rootMargin: '80px' });
+const runLoops = box => { if (calm.matches || !seeLoop) return; box.querySelectorAll('.shot>img[src*="media.giphy.com/media/"]').forEach(i => { const d = document.createElement('div'); d.innerHTML = video(i.src.split('/media/')[1].split('/')[0], i.alt).replace('<video ', '<video role="img" preload="none" '); i.replaceWith(d.firstChild); }); box.querySelectorAll('.shot>video,[data-loop] video').forEach(v => { v.muted = true; seeLoop.observe(v); }); };
+const loop = c => calm.matches || !seeLoop ? play(c) : `<div class="clip vid" data-loop>${video(c[1], c[2]).replace('<video ', '<video role="img" preload="none" ')}</div>`;
 const run = (box, on = !calm.matches) => { const v = box?.querySelector('video'), b = box?.querySelector('button'); if (!v) return; const show = () => { box.classList.toggle('on', !v.paused); b?.setAttribute('aria-label', (v.paused ? 'Play: ' : 'Pause: ') + v.getAttribute('aria-label')); }; v.onplay = show; v.onpause = () => { if (!v.ended) show(); }; v.muted = true; if (on) v.play().catch(show); };
 document.addEventListener('click', e => {
   const b = e.target.closest('.clip button'); if (!b) return; const d = b.parentElement;
@@ -399,27 +399,28 @@ const about = c => {
 };
 const VIA = '<p class="via">Pictures from <a href="https://giphy.com/family-guy">Family Guy\'s verified GIPHY account</a></p>';
 
-// every entry gets a picture: its own clip, the thing it jokes about, the character it is about, or a scene (pics.js decides)
+// an entry gets its own clip, the thing it jokes about, or the character it is about, and otherwise no picture (pics.js decides)
 const pics = makePics({ clips: CLIPS, videos: VIDEOS, frames: FRAMES, stills: STILLS, refPics: REFPICS, people, FACE, PIC });
-const showPic = p => !p ? '' : p.plate ? p.plate : p.x != null ? `<span class="face" style="--x:${p.x}%;--y:${p.y}%;--z:${p.z || 1}"><img src="${p.src}" alt="${esc(p.alt)}" loading="lazy"></span>` : `<img src="${p.src}" alt="${esc(p.alt)}" loading="lazy"${p.fit ? ' class="fit"' : ''}>`;
+const showPic = p => !p || !(p.src || p.plate) ? '' : p.plate ? p.plate : p.x != null ? `<span class="face" style="--x:${p.x}%;--y:${p.y}%;--z:${p.z || 1}"><img src="${p.src}" alt="${esc(p.alt)}" loading="lazy"></span>` : `<img src="${p.src}" alt="${esc(p.alt)}" loading="lazy"${p.fit ? ' class="fit"' : ''}>`;
+const placePic = x => pics.place(x) || (id => id ? pics.clip(CLIPS.concat(PLACE_CLIPS).find(c => c[1] === id)) : x.videos ? { src: `https://i.ytimg.com/vi/${x.videos[0][0]}/hqdefault.jpg`, alt: x.videos[0][1] } : null)(x.rooms.flatMap(m => m.clips.split(' '))[0]);
 const credit = p => p?.credit ? ` <a class="credit" href="${p.credit}">Photo: Wikimedia Commons</a>` : '';
 const pictured = (label, href, p) => tile(label, href, null, showPic(p));
 // a card for the episode page: picture on top, a few words under it. Clips play in place.
-const card = (p, title, text, more = '') => `<li class="pcard">${p ? '<div class="shot">' : ''}${p?.film ? tube(p.film) : p?.clip && p.exact ? play(p.clip) : showPic(p)}${p?.tag && !p.exact ? `<span class="tag">${esc(p.tag)}</span>` : ''}${p ? '</div>' : ''}${title ? `<h3>${title}</h3>` : ''}<p>${text}</p>${more}${credit(p)}</li>`;
+const card = (p, title, text, more = '') => (p = p && (p.src || p.plate) ? p : null, `<li class="pcard">${p ? '<div class="shot">' : ''}${p?.film ? tube(p.film) : p?.clip && p.exact ? play(p.clip) : showPic(p)}${p?.tag && !p.exact ? `<span class="tag">${esc(p.tag)}</span>` : ''}${p ? '</div>' : ''}${title ? `<h3>${title}</h3>` : ''}<p>${text}</p>${more}${credit(p)}</li>`);
 const cardGrid = (l, first = 8) => `<ul class="cards">${l.slice(0, first).join('')}</ul>${l.length > first + 2 ? `<ul class="cards rest" hidden>${l.slice(first).join('')}</ul><button class="btn all" data-rest>Show all ${l.length}</button>` : l.length > first ? `<ul class="cards rest">${l.slice(first).join('')}</ul>` : ''}`;
 
 let CANON; const inCanon = ep => [CANON.clashes.filter(c => [c.first, c.later, ...c.more].some(s => s.ep === ep)), CANON.sections.flatMap(s => s.items).filter(x => x.eps[0] === ep)];
 // ---- one row for each kind of thing ----
 const arcPic = a => { const b = a.beats.find(b => b.pic); return b ? pics.clip(CLIPS.find(c => c[1] === b.pic)) : pics.who(a.who[0]) || pics.scene(byCode(a.beats[0].ep)); };
 const rows = {
-  spot: x => `<li>${tile('Place', '#town/' + x.slug, null, drawTown.art(x.slug) || (e => e ? scene(e) : '')((x.facts || []).flatMap(f => f.eps).map(byCode).find(e => e && scene(e))))}<div><h3><a href="#town/${x.slug}">${esc(x.name)}</a></h3><p>${esc(x.say)}</p><p class="meta">On the town map</p></div></li>`,
+  spot: x => `<li>${tile('Place', '#town/' + x.slug, null, drawTown.art(x.slug) || showPic(placePic(x)))}<div><h3><a href="#town/${x.slug}">${esc(x.name)}</a></h3><p>${esc(x.say)}</p><p class="meta">On the town map</p></div></li>`,
   arc: a => `<li>${pictured('Story', '#story/' + a.id, arcPic(a))}<div><h3><a href="#story/${a.id}">${esc(a.name)}</a></h3><p>${esc(a.hook)}</p><p class="meta">A ${a.theme ? 'theme' : 'storyline'} across ${plural(new Set(a.beats.map(b => b.ep)).size, 'episode')}</p></div></li>`,
   cut: (c, used) => { const p = pics.cut(c, used); return `<li>${pictured(code(c.ep), cutHref(c), p)}<div><h3><a href="${cutHref(c)}">${esc(c.title)}</a></h3><p>${esc(c.text)}</p>${c.ref || p?.credit ? `<p class="meta">${c.ref ? `Spoofs ${esc(c.ref)}` : ''}${credit(p)}</p>` : ''}</div></li>`; },
   ref: (r, used) => { const p = pics.refer(r.ep, r.target, r.clue, used); return `<li>${pictured(code(r.ep), epHref(r.ep), p)}<div><h3>${esc(r.target)}</h3><p>${esc(r.clue)}</p>${p?.credit ? `<p class="meta">${credit(p)}</p>` : ''}</div></li>`; },
   lore: (x, used) => { const p = pics.lore(x, used); return `<li>${pictured(x.eps[0] ? code(x.eps[0]) : 'Lore', x.eps[0] ? epHref(x.eps[0]) : '#lore', p)}<div><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p><p class="meta">${esc(x.cat)}${credit(p)}</p></div></li>`; },
-  canon: (x, used) => { const e = x.first ? x.first.ep : x.eps[0], to = x.first ? 'conflicts' : x.sec.id, p = x.first ? pics.moment(e, used) || pics.any(x.title) : pics.lore({ ...x, text: '' }, used); return `<li>${pictured(code(e), '#canon/' + to, p)}<div><h3><a href="#canon/${to}">${esc(x.title)}</a></h3><p>${esc(x.first ? `First: ${x.first.text} Later: ${x.later.text}` : x.text)}</p><p class="meta">${x.first ? 'Canon conflict' : 'Canon'}</p></div></li>`; },
-  gag: g => { const own = g.at.map(x => shotFor(x.ep, g.name)).find(Boolean), s = pics.whoIn(g.name) || pics.whoIn(g.about); return `<li>${pictured('Gag', '#gags/' + g.i, own ? pics.clip(own) : s ? pics.who(s, g.name) : pics.ref(g.name) || pics.scene(g.at[0].ep))}<div><h3><a href="#gags/${g.i}">${esc(g.name)}</a></h3><p>${esc(g.about)}</p><p class="meta">In ${plural(g.at.length, 'episode')}</p></div></li>`; },
-  who: p => `<li>${pictured('Who', '#who/' + p.slug, pics.who(p.slug) || [p.first, ...p.facts.flatMap(f => f.eps)].reduce((a, e) => a || (e && pics.scene(e)), null) || pics.any(p.name))}<div><h3><a href="#who/${p.slug}">${esc(p.name)}</a></h3><p>${esc(p.role)}</p></div></li>`,
+  canon: (x, used) => { const e = x.first ? x.first.ep : x.eps[0], to = x.first ? 'conflicts' : x.sec.id, p = x.first ? pics.moment(e, used, x.title + ' ' + x.first.text) || pics.who(pics.whoIn(x.title + ' ' + x.first.text)) : pics.lore({ ...x, text: '' }, used); return `<li>${pictured(code(e), '#canon/' + to, p)}<div><h3><a href="#canon/${to}">${esc(x.title)}</a></h3><p>${esc(x.first ? `First: ${x.first.text} Later: ${x.later.text}` : x.text)}</p><p class="meta">${x.first ? 'Canon conflict' : 'Canon'}</p></div></li>`; },
+  gag: g => { const own = g.at.map(x => shotFor(x.ep, g.name)).find(Boolean), s = pics.whoIn(g.name) || pics.whoIn(g.about); return `<li>${pictured('Gag', '#gags/' + g.i, own ? pics.clip(own) : s ? pics.who(s, g.name) : pics.ref(g.name))}<div><h3><a href="#gags/${g.i}">${esc(g.name)}</a></h3><p>${esc(g.about)}</p><p class="meta">In ${plural(g.at.length, 'episode')}</p></div></li>`; },
+  who: p => `<li>${pictured('Who', '#who/' + p.slug, pics.who(p.slug) || pics.plate(p))}<div><h3><a href="#who/${p.slug}">${esc(p.name)}</a></h3><p>${esc(p.role)}</p></div></li>`,
   ep: e => { const s = pics.whoIn(e.about); return `<li>${pictured(code(e), epHref(e), pics.scene(e) || (s && pics.who(s, e.title)) || pics.any(e.title))}<div><h3><a href="${epHref(e)}">${esc(e.title)}</a></h3><p>${esc(e.about)}</p></div></li>`; }
 };
 
@@ -436,7 +437,7 @@ const TABS = { '': 'Everything', cut: 'Cutaways', clip: 'Clips and videos', ref:
 let query = '', tab = '', shown = 25, finding = false;
 const pickSome = (a, n) => shuffle(a).slice(0, n);
 // each season's square shows a scene from it, and plays a clip (or flips through scenes) when pointed at
-const seasonCell = s => { const n = cuts.filter(c => c.ep.s === s).length, e = pickSome(eps.filter(e => e.s === s && scene(e)), 1)[0]; return n ? `<a href="#cutaways/${s}" data-s="${s}" aria-label="Season ${s}, ${n} cutaways">${e ? scene(e).replace(/alt="[^"]*"/, 'alt=""') : `<img src="${pics.any('season ' + s).src}" alt="" loading="lazy">`}<span><b>${s}</b>${n}</span></a>` : ''; };
+const seasonCell = s => { const n = cuts.filter(c => c.ep.s === s).length, e = pickSome(eps.filter(e => e.s === s && scene(e)), 1)[0]; return n ? `<a href="#cutaways/${s}" data-s="${s}" aria-label="Season ${s}, ${n} cutaways">${e ? scene(e).replace(/alt="[^"]*"/, 'alt=""') : ''}<span><b>${s}</b>${n}</span></a>` : ''; };
 let flips;
 const stopSeason = () => { clearInterval(flips); document.querySelectorAll('.seasons .on').forEach(a => { a.classList.remove('on'); a.querySelector('video')?.remove(); }); };
 const playSeason = a => {
@@ -601,7 +602,7 @@ $('eseen').addEventListener('change', () => { epShown = 40; drawEps(); });
 const FIRST = 8, longList = items => `<ul class="facts">${items.slice(0, FIRST).join('')}</ul>${items.length > FIRST + 2 ? `<ul class="facts rest" hidden>${items.slice(FIRST).join('')}</ul><button class="btn all" data-rest>Show all ${items.length}</button>` : items.length > FIRST ? `<ul class="facts rest">${items.slice(FIRST).join('')}</ul>` : ''}`;
 document.addEventListener('click', e => { const b = e.target.closest('[data-rest]'); if (!b) return; const u = b.previousElementSibling; u.hidden = false; b.remove(); const h = u.querySelector('h3 a, h2, h3, p'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } });
 // places on the town map, for the episode, character, and storyline pages
-const spotCards = l => `<ul class="tm-spots">${l.map(({ x, say, k }) => `<li><a href="#town/${x.slug}">${drawTown.art(x.slug) || (e => e ? scene(e) : '')([k, x.first, ...(x.facts || []).flatMap(f => f.eps)].map(c => c && byCode(c)).find(e => e && scene(e)))}${esc(x.name)}</a><p>${esc(say)}</p></li>`).join('')}</ul>`;
+const spotCards = l => `<ul class="tm-spots">${l.map(({ x, say }) => `<li><a href="#town/${x.slug}">${drawTown.art(x.slug) || showPic(placePic(x))}${esc(x.name)}</a><p>${esc(say)}</p></li>`).join('')}</ul>`;
 const placeChips = codes => { const n = new Map(); for (const k of new Set(codes)) for (const { x } of TOWN.inEp(k)) n.set(x, (n.get(x) || 0) + 1); const l = [...n].sort((a, b) => b[1] - a[1]).slice(0, 10); return l.length ? `<h3 class="toon sub">Places these episodes visit</h3><ul class="tm-chips">${l.map(([x, k]) => `<li><a href="#town/${x.slug}">${esc(x.name)}${k > 1 ? ` <span>${k}</span>` : ''}</a></li>`).join('')}</ul>` : ''; };
 let epParts; const SOON = { story: 'Getting the story...', notes: 'Getting the references and lore...' }, epHas = (k, ep) => k === 'notes' || k === 'quiz' ? !noteSeason('ep/' + epId(ep)) : ready('ep');
 // puts in the parts whose files have come. Somebody already reading further down stays where they are (most browsers see to that themselves).
@@ -657,10 +658,11 @@ const drawWho = slug => {
   const told = cuts.filter(c => c.by.includes(p.name)), cs = clipsOf(p);
   $('v-who').innerHTML = `<div class="top">${(f => f && `<span class="who-mug" aria-hidden="true">${f}</span>`)(faceOf(slug))}<span class="code">${esc(p.role)}</span><h1>${esc(p.name)}</h1><p>${esc(p.about)}</p></div>
   <div class="body">${PLAY.ownerBox(slug)}${PLAY.popQuiz('who', slug)}${(l => l.length ? `<h2>Watch ${esc(p.name)}</h2>${tubes(shuffle(l).slice(0, 6))}${TUBE_NOTE}` : '')(pics.watch(slug))}<div class="file"><div><h2${pics.watch(slug).length ? ' class="sec"' : ''}>The file on ${esc(p.name)}</h2>${(used => cardGrid(p.facts.map(f => card(pics.about(p, f, used), '', esc(f.text) + (f.eps.length ? ` <a href="${epHref(f.eps[0])}">${code(f.eps[0])}</a>` : ''))), 12))(new Set())}</div>
-  <div class="side">${cs.length ? cs.slice(0, pics.watch(slug).length ? 3 : 6).map(play).join('') : faceOf(slug) || `<div class="clip">${showPic(sceneFor(p))}</div>`}${cs.length ? VIA : ''}<dl>${p.full && p.full !== p.name ? `<dt>Full name</dt><dd>${esc(p.full)}</dd>` : ''}${p.voice ? `<dt>Voice</dt><dd>${esc(p.voice)}</dd>` : ''}${p.first ? `<dt>First episode</dt><dd><a href="${epHref(p.first)}">${esc(p.first.title)}</a></dd>` : ''}${told.length ? `<dt>Cutaways set up</dt><dd>${told.length} in the catalog</dd>` : ''}</dl></div></div>
+  <div class="side">${cs.length ? cs.slice(0, pics.watch(slug).length ? 3 : 6).map(loop).join('') : faceOf(slug) || `<div class="clip">${showPic(sceneFor(p))}</div>`}${cs.length ? VIA : ''}<dl>${p.full && p.full !== p.name ? `<dt>Full name</dt><dd>${esc(p.full)}</dd>` : ''}${p.voice ? `<dt>Voice</dt><dd>${esc(p.voice)}</dd>` : ''}${p.first ? `<dt>First episode</dt><dd><a href="${epHref(p.first)}">${esc(p.first.title)}</a></dd>` : ''}${told.length ? `<dt>Cutaways set up</dt><dd>${told.length} in the catalog</dd>` : ''}</dl></div></div>
   ${(l => l.length ? `<h2 class="sec">Around town with ${esc(p.name)}</h2>${spotCards(l)}` : '')(TOWN.where(p).slice(0, 8))}${[['Storylines', a => !a.theme], ['Themes', a => a.theme]].map(([head, fits]) => { const l = ARCS.filter(a => fits(a) && a.who.includes(slug)); return l.length ? `<h2 class="sec">${head} with ${esc(p.name)}</h2><ul class="tm-chips">${l.map(a => `<li><a href="#story/${a.id}">${esc(a.name)}</a></li>`).join('')}</ul>` : ''; }).join('')}
   ${(l => l.length ? `<h2 class="sec">Where the show changed its story on ${esc(p.name)}</h2><ul class="tm-chips">${l.map(c => `<li><a href="#canon/conflicts" data-clash="${c.slug}">${esc(c.title)}</a></li>`).join('')}</ul>` : '')(CANON.clashes.filter(c => c.who.includes(slug)))}
   ${told.length ? `<h2 class="sec">Some cutaways ${esc(p.name)} set up</h2><ul class="list">${(used => pickSome(told, 6).map(x => rows.cut(x, used)).join(''))(new Set())}</ul>` : ''}<div class="turn"><a href="#characters">All characters</a><a href="#map/${slug}">See who ${esc(p.name)} knows</a></div></div>`;
+  runLoops($('v-who'));
 };
 
 // ---- deep lore ----
@@ -705,7 +707,7 @@ const PLAY = startPlay({ scene, showPic, esc, plural, shuffle, faceOf, person, p
 document.addEventListener('click', e => { const b = e.target.closest('button[data-left]'); if (!b) return; const go = () => { Object.assign(store, { level: b.dataset.left, len: '10', range: '', only: 'left', quiz: null }); start(); if (location.hash === '#trivia') scrollTo(0, 0); else location.hash = 'trivia'; }; if (midway()) { askFirst(`${LEVELS[b.dataset.left]} trivia, only what is left`, go); toTrivia(); } else go(); });
 const addSongs = () => { SONGS = startSongs({ eps, epAt, clips: CLIPS, videos: VIDEOS, seasons, norm, catalog, esc, code, num, epHref, whoLink, pictured, tube, reel, run, scene, day, card, cardGrid, pics }); }; // once the late files are in
 const addOnTv = () => { ONTV = startOnTv({ eps, epAt, seasons, norm, esc, code, num, epHref, cutHref, whoLink, pictured, people, pics, plural }); };
-const views = { explore: drawResults, play: (at, sub) => PLAY.draw(at, sub), fake: () => drawFake({ ...kit, cuts, shuffle, cutHref, tube, videosIn, win: PLAY.win, party: PLAY.party }), story: id => drawStory(id, kit), cutaways: drawCuts, cut: drawCut, songs: s => SONGS.draw(s), song: (at, id) => SONGS.one(at, id), ontv: at => ONTV.draw(at), refs: drawRefs, catalog: slug => drawCatalog(slug, { CAT: CAT(), esc, num, plural, pics, showPic, epHref, cutHref, store, save, eps, play }), episodes: drawEps, ep: drawEp, characters: drawPeople, who: drawWho, guests: id => drawGuests(id, kit), lists: id => drawLists(id, { ...kit, gags, arcs: ARCS }), map: slug => drawPeopleMap(slug, { people, person, eps, byCode, epHref, code, esc, plural, faceOf, calm }), town: (slug, room) => drawTown(slug, room, { byCode, epHref, cutHref, code, esc, plural, still, reel, run, scene, longList, calm, people, faceOf, gagsIn }), lore: drawLore, canon: id => drawCanon(id, kit), gags: at => gagMap.draw(at), cast: drawCast, trivia: code => { putAway(); facing = code ? dares().open(code) : null; if (code || asking?.shown || !midway()) asking = null; if (asking) asking.shown = true; /* asked once: the next visit goes on with the old quiz */ drawTrivia(); }, cards: drawCards, week: id => drawWeek(id, { ...kit, cuts, lore, eps, facts, stills: STILLS, tube, reel, run, day, PLAY }), ...(fgScores.on ? { scores: () => fgScores.page($('scores')) } : {}) };
+const views = { explore: drawResults, play: (at, sub) => PLAY.draw(at, sub), fake: () => drawFake({ ...kit, cuts, shuffle, cutHref, tube, videosIn, win: PLAY.win, party: PLAY.party }), story: id => drawStory(id, kit), cutaways: drawCuts, cut: drawCut, songs: s => SONGS.draw(s), song: (at, id) => SONGS.one(at, id), ontv: at => ONTV.draw(at), refs: drawRefs, catalog: slug => drawCatalog(slug, { CAT: CAT(), esc, num, plural, pics, showPic, epHref, cutHref, store, save, eps, play }), episodes: drawEps, ep: drawEp, characters: drawPeople, who: drawWho, guests: id => drawGuests(id, kit), lists: id => drawLists(id, { ...kit, gags, arcs: ARCS }), map: slug => drawPeopleMap(slug, { people, person, eps, byCode, epHref, code, esc, plural, faceOf, calm }), town: (slug, room) => drawTown(slug, room, { byCode, epHref, cutHref, code, esc, plural, still, reel, run, scene, longList, calm, people, faceOf, gagsIn, placePic: x => showPic(placePic(x)) }), lore: drawLore, canon: id => drawCanon(id, kit), gags: at => gagMap.draw(at), cast: drawCast, trivia: code => { putAway(); facing = code ? dares().open(code) : null; if (code || asking?.shown || !midway()) asking = null; if (asking) asking.shown = true; /* asked once: the next visit goes on with the old quiz */ drawTrivia(); }, cards: drawCards, week: id => drawWeek(id, { ...kit, cuts, lore, eps, facts, stills: STILLS, tube, reel, run, day, PLAY }), ...(fgScores.on ? { scores: () => fgScores.page($('scores')) } : {}) };
 const UNDER = { cut: 'cutaways', song: 'songs', ep: 'episodes', who: 'characters', cast: 'characters' }; // which menu item each inner page lights up
 const NAMES = { story: 'Storylines and themes', cutaways: 'Cutaways', songs: 'Songs', ontv: 'On TV in Quahog', refs: 'References by episode', catalog: 'Every reference', episodes: 'Episodes', characters: 'Characters', guests: 'Guest stars', lists: 'The Lists', map: 'Character map', town: 'Map of Quahog', lore: 'Lore', canon: 'Canon', gags: 'Gag map', cast: 'Voice cast', play: 'Play', trivia: 'Trivia', fake: 'Real or Fake Cutaway', scores: 'Leaderboard', cards: 'Flashcards', week: 'This week' };
 if (!fgScores.on) document.querySelectorAll('[href="#scores"]').forEach(a => a.remove());

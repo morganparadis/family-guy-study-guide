@@ -1,7 +1,6 @@
 // Cuts the two biggest things in data/ into small files, so a slow phone waits only for the part it needs:
 //   data/pieces/notes-9.js     the episode notes of season 9, for an episode page
 //   data/pieces/quiz-0.js      one twelfth of all the trivia questions. They are dealt out like cards, so every file has its share of each level and season, and a quiz can start on any one of them
-//   data/pieces/quiz-where.js  which file each question went to, so one somebody missed before can be found
 //   data/pieces/dare-where.js  the same for the questions in a dare link, which are known by other signs (dare.js)
 // Nobody edits these: the words stay in data/notes.js, data/facts.js, data/hard.js, and data/quiz-*.js.
 // scripts/stamp.mjs runs this, so there is nothing extra to remember. By itself: node scripts/pieces.mjs   (add --check to only verify)
@@ -17,9 +16,6 @@ for (const [s, l] of seasons) put('notes-' + s, 'data/notes.js', `(window.NOTES_
 
 const all = [['facts', 'FACTS_RAW'], ['hard', 'HARD_RAW'], ['quiz-episodes', 'QUIZ_EPISODES_RAW'], ['quiz-cutaways', 'QUIZ_CUTAWAYS_RAW'], ['quiz-people', 'QUIZ_PEOPLE_RAW'], ['quiz-lore', 'QUIZ_LORE_RAW']].flatMap(x => raw(...x));
 for (let k = 0; k < FILES; k++) put('quiz-' + k, 'the question files in data/', `(window.QUIZ_IN ||= [])[${k}] = ${text(all.filter((_, i) => i % FILES === k))};`);
-// three signs for each question, in order: its level, and 16 bits made from its words (the same sum as keyOf in app.js)
-const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_', sum = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return h & 65535; };
-put('quiz-where', 'the question files in data/', `const QUIZ_WHERE = '${all.map(l => { const [q, , , level] = l.split('|'), n = (level - 2) * 65536 + sum('f:' + q); return ABC[n >> 12] + ABC[n >> 6 & 63] + ABC[n & 63]; }).join('')}';`);
 
 // three signs for each question, in order: the last three of the five that stand for it in a dare link, made by dare.js itself. Now and then two questions share them, and then both files are fetched
 const dareSign = vm.runInNewContext(flat(readFileSync(new URL('dare.js', root), 'utf8')) + '\n;dareSign', { TextEncoder });

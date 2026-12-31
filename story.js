@@ -32,7 +32,7 @@ const storyKit = h => {
   const { esc } = h, clip = b => b.pic && CLIPS.find(c => c[1] === b.pic);
   const face = (slug, name = h.person.get(slug)?.name || '') => h.faceOf(slug) || `<span class="st-ini" aria-hidden="true">${esc(name.replace(/^(The|Dr\.) /, '').split(/[\s-]+/).filter(w => w !== 'and').map(w => w[0]).slice(0, 2).join(''))}</span>`;
   const film = b => VIDEOS.find(v => v[2] === b.ep && v[3]?.split(';').includes(b.name)); // a video of that moment
-  const shot = (a, b, size) => !clip(b) && film(b) ? `<img src="https://i.ytimg.com/vi/${film(b)[0]}/hqdefault.jpg" alt="${esc(film(b)[1])}" loading="lazy">` : clip(b) ? h.still(clip(b), size) : h.scene(h.byCode(b.ep)) || h.faceOf(a.who.find(s => h.faceOf(s)));
+  const shot = (a, b, size) => !clip(b) && film(b) ? `<img src="https://i.ytimg.com/vi/${film(b)[0]}/hqdefault.jpg" alt="${esc(film(b)[1])}" loading="lazy">` : clip(b) ? h.still(clip(b), size) : h.showPic(h.pics.moment(h.byCode(b.ep), null, b.name + ' ' + b.say, h.pics.whoIn(b.say, h.byCode(b.ep)))) || (s => s ? h.showPic(h.pics.who(s, b.name)) : '')(h.pics.whoIn(b.say, h.byCode(b.ep))) || h.faceOf(a.who.find(s => h.faceOf(s)));
   return { clip, face, shot, href: a => '#story/' + a.id, label: b => { const e = h.byCode(b.ep); return `${h.code(e)}: ${e.title}`; } };
 };
 // one picture per storyline, and no two alike

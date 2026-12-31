@@ -22,12 +22,12 @@ for (const l of lines) {
   const i = l.indexOf(' | '), q = l.slice(0, i), tests = l.slice(i + 3).split(' / ').map(fits), t = performance.now(), hit = S.lookup(q), card = S.answer?.(q, hit); times.push(performance.now() - t); if (arg('slow') && times.at(-1) > 12) console.log('slow', q, times.at(-1).toFixed(1));
   if (all && !other && !l.includes(' | =') && !all.some(o => tests.some(f => f(o)))) { console.error('Nothing in the data fits this query\'s answer:', l); bad++; }
   const list = [...(card ? [{ card: 1, text: flat(S.answerCard ? S.answerCard(card) : card.text), eps: card.eps?.map(code) }] : []), ...hit], at = list.findIndex(o => tests.some(f => f(o))), g = groups[group] ||= { n: 0, one: 0, three: 0 };
-  for (const o of hit.slice(0, 5)) if (!/<img|<video|<svg/.test(S.rows[o.kind](o.x, new Set()))) { console.error('No picture:', q, '->', name(o)); bare++; }
-  if (card && S.answerCard && !/<img|<video/.test(S.answerCard(card))) { console.error('No picture on the answer:', q); bare++; }
+  for (const o of hit.slice(0, 5)) if (!/<img|<video|<svg/.test(S.rows[o.kind](o.x, new Set()))) { if (arg('bare')) console.log('No picture:', q, '->', name(o)); bare++; }
+  if (card && S.answerCard && !/<img|<video/.test(S.answerCard(card))) { if (arg('bare')) console.log('No picture on the answer:', q); bare++; }
   g.n++; if (at === 0) g.one++; if (at >= 0 && at < 3) g.three++;
   if ((arg('misses') && at !== 0) || at < 0 || at > 2) console.log(`${at < 0 ? 'none' : '#' + (at + 1)}  ${q}  ->  ${list.slice(0, 3).map(o => o.card ? 'ANSWER ' + o.text.slice(0, 70) : `${o.kind} ${name(o)}`).join('  |  ')}`);
 }
 const sum = k => Object.values(groups).reduce((a, g) => a + g[k], 0), pc = (a, b) => `${a}/${b} (${Math.round(a / b * 100)}%)`;
 for (const [k, g] of Object.entries(groups)) if (g.n) console.log(`${k}: first ${pc(g.one, g.n)}, top three ${pc(g.three, g.n)}`);
 times.sort((a, b) => a - b); const fails = sum('n') - sum('three'); console.log(`All ${sum('n')}: first ${pc(sum('one'), sum('n'))}, top three ${pc(sum('three'), sum('n'))}. Middle time ${times[times.length >> 1].toFixed(1)} ms, slowest ${times.at(-1).toFixed(1)} ms.`);
-if (!other && (bad || bare || fails > sum('n') * .05)) process.exit(1);
+if (!other && (bad || fails > sum('n') * .05)) process.exit(1);

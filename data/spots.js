@@ -2,6 +2,7 @@
 // # slug|name|kind|where|first episode, then > intro, then - fact|episodes, then = code|title of an entry about it, then * clip numbers from the show's GIPHY account, then + YouTube id|what it shows|episode (both only when they really show the place)
 const SPOTS_RAW = String.raw`
 # post-office|The Quahog Post Office|Work|Quahog|14x17
+! still 14x17
 > Cleveland carries the mail, Lois lasted one episode, and an old love letter turned out to be a time bomb.
 - Lois joins the staff to help pay for an exclusive preschool, after Cleveland tells her there is an opening.|14x17
 - Cleveland's training includes advice on peeking at other people's mail.|14x17
@@ -15,6 +16,7 @@ const SPOTS_RAW = String.raw`
 = 21x5|Where the calendar idea came from
 = 21x5|The union head seen twice
 # community-center|Quahog Community Center|Fun|Quahog|1x6
+! still 5x17
 > If there is a class, a debate, or a support group in town, somebody is setting out folding chairs here.
 - The leader of the Youth Scouts keeps his office in the building.|1x6
 - Gloria Ironbachs runs her sensitivity training for men here, with Peter as a reluctant student.|2x8
@@ -37,6 +39,7 @@ const SPOTS_RAW = String.raw`
 = 12x18|Fathers on the trail
 = 19x9|Lois watches from a motel
 # cianci|Buddy Cianci Junior High|School|Quahog|2x9
+! yt YpZWw4jY1G8/1n
 > Chris's first school, named in honor of a mayor with a criminal record.
 - The name comes from a real mayor of Providence who was convicted of crimes twice.|2x10
 - As head of the school board, Peter puts his own name on the building. The change does not survive his scandal.|2x10
@@ -106,6 +109,7 @@ const SPOTS_RAW = String.raw`
 = 7x11|A terrible day with idols
 = 13x13|Cleveland hides in his old deli
 # funeral-home|Quahog Funeral Home|Work|Quahog|11x19
+! still 11x19
 > Meg finds a job she is good at, and at least one client sits up.
 - Meg wanders into an embalming during Horace's service, stays calm, and is offered work on the spot.|11x19
 - Chris borrows a body for trips to the movies and a swim until it falls to pieces.|11x19
@@ -119,6 +123,7 @@ const SPOTS_RAW = String.raw`
 = 16x18|Just Jared
 = 17x1|Jess dies and sits back up
 # vet|Quahog Veterinary Clinic|Health|Quahog|12x6
+! yt tUfv1VXcBws/1
 > Brian has said his last words here, met a girlfriend here, and been told to drink less here.
 - After a car hits Brian, the family gathers at the clinic to tell him goodbye.|12x6
 - Brian's ride to the clinic is shared with an injured chicken who wants nothing to do with Peter.|12x6
@@ -151,6 +156,7 @@ const SPOTS_RAW = String.raw`
 = 13x3|It began as a card shop
 = 13x3|The voices around the bakery
 # founding-father|The Founding Father Restaurant|Food & drink|Quahog|12x1
+! still 12x1
 > One tall tale from a waiter here sent the whole town out with shovels.
 - The Griffins eat here to celebrate after a dentist finds the week-old shrimp behind Peter's awful breath.|12x1
 - A waiter jokes to Stewie that his place mat will lead to buried treasure, and Peter believes every word.|12x1
@@ -190,6 +196,7 @@ const SPOTS_RAW = String.raw`
 = 18x5|An emotional-support dog
 = 18x5|Joe's cat allergy
 # sunny-side|Sunny Side Cup|Food & drink|Quahog|22x13
+! yt WMBEugC3N_A/2
 > Three owners in one episode, and hardly any actual coffee.
 - The first owner gets canceled over a tweet, so the cafe passes to Brian and Stewie.|22x13
 - The new owners argue so long about what to call it that they forget to order coffee.|22x13
@@ -212,6 +219,7 @@ const SPOTS_RAW = String.raw`
 = 19x15|Three kidnappings
 = 19x15|Six months inside
 # chuckle-bucket|Chuckle Bucket Comedy Club|Fun|Quahog|2x8
+! still 14x3
 > Two Griffins have bombed here, and both walked away thinking they were stars.
 - Peter gets his tickets by turning down a free boat at a time-share pitch and choosing a mystery box instead.|2x8
 - Drunk and sulking about the boat, Peter heckles the comic and is dared to do better.|2x8
@@ -251,6 +259,7 @@ const SPOTS_RAW = String.raw`
 = 22x3|Bees cost Bruce the contest
 = 22x3|A cricket in the teapot
 # renaissance-faire|Ye Olde Renaissance Faire|Fun|Quahog|3x9
+! still 3x9
 > Out of work and out of ideas, Peter falls back on his oldest career goal: jousting.
 - At 18, Peter jumped off a roof here in the middle of an acid trip, and the Black Knight caught him.|3x9
 - That rescue left Peter dreaming of life as a jouster.|3x9
@@ -288,6 +297,7 @@ const SPOTS_RAW = String.raw`
 = 14x4|Something stirs at the asylum
 = 14x4|Peter's phone does the screaming
 # pewterschmidt-industries|Pewterschmidt Industries|Work|Quahog|8x9
+! still 8x9
 > Carter's empire is worth billions, which has never stopped him from letting Peter near it.
 - Peter runs the company while Carter is in a coma and launches products nobody asked for, such as a Jeremy Irons cereal.|8x9
 - Carter puts the company's value at six billion dollars.|10x9
@@ -313,6 +323,7 @@ const SPOTS_RAW = String.raw`
 = 15x3|Brian's tools save Brian
 = 15x3|Brian's hernia
 # medieval-castle|The Medieval Castle|Food & drink|Quahog|15x14
+! yt XsOU6-A6YrU/1
 > Black mold, a rat king, and a bidding war. Who could resist?
 - This closed theme restaurant is a fiberglass shell over an old muffler shop.|15x14
 - Al Harrington runs the auction and is honest about the mold and the rats.|15x14
@@ -326,6 +337,7 @@ const SPOTS_RAW = String.raw`
 = 15x14|The castle burns down
 = 15x14|White Castle
 # ye-old-pube|Ye Old Pube|Food & drink|Quahog|1x4
+! still 1x4
 > Under house arrest, Peter solved his biggest problem by putting a bar in the basement.
 - Peter is confined to the house for hitting a pregnant woman he took for a man at a soccer game.|1x4
 - The Pawtucket Patriot himself appears to Peter and suggests building a bar.|1x4
@@ -364,6 +376,7 @@ const SPOTS_RAW = String.raw`
 = 18x8|Peter's initiation
 = 18x8|Prison yearbook
 # cabana-club|Quahog Cabana Club|Fun|Quahog|4x19
+! still 4x19
 > Brian's stage of choice, for as long as anybody still wanted swing music.
 - Brian meets Frank Sinatra Jr. here and starts singing with him.|4x19
 - Stewie joins the act, and the three bill themselves as a new Rat Pack.|4x19
@@ -390,6 +403,7 @@ const SPOTS_RAW = String.raw`
 = 20x12|Lois's widowed classmates
 = 20x12|Lois recalls Peter at his worst
 # grey-sands|Grey Sands Hotel|Stay|Atlantic City, New Jersey|20x20
+! still 20x20
 > A work trip with the boss, three stowaway friends, and one missing executive.
 - Peter comes with his boss, Preston, to pitch the brewery's beer to distributors.|20x20
 - Peter sneaks Joe, Cleveland, and Quagmire along, and they have to duck whenever Preston is near.|20x20
@@ -403,6 +417,7 @@ const SPOTS_RAW = String.raw`
 = 20x20|Peter steals a taser
 = 20x20|Peter has seen Atlantic City
 # rupert-factory|New England Toy and Game Company|Out of town|New England|11x18
+! still 11x18
 > Rupert was made here, and he was very nearly unmade here.
 - The company calls back its teddy bears because the eyes can come off and choke a child.|11x18
 - Lois mails Rupert in without a word to Stewie, who gets a toy giraffe in exchange.|11x18
@@ -414,6 +429,7 @@ const SPOTS_RAW = String.raw`
 = 11x18|Total Recall
 = 11x18|Buy the toy or the animal gets it
 # rocky-point|Rocky Point Manor|Out of town|Rhode Island|9x1
+! still 9x1
 > James Woods invited half of Quahog to dinner, and several guests never made it to breakfast.
 - Every guest arrives thinking the party is in his or her own honor.|9x1
 - Woods says he has found religion and wants to make up for how he treated them all.|9x1
@@ -427,6 +443,7 @@ const SPOTS_RAW = String.raw`
 = 9x1|Diane's secret romance
 = 9x1|Le Rêve
 # bumblescum|Bumblescum|Out of town|Alabama|3x12
+! still 3x12
 > The witness protection program sent the Griffins somewhere no one would look, for good reason.
 - The FBI moves the family here after Chris sees a robbery and the thief vows to kill him.|3x12
 - Their new house has a raccoon in the television and Jeff Foxworthy in a closet.|3x12
@@ -449,6 +466,7 @@ const SPOTS_RAW = String.raw`
 - The head doctor names Peter as the cause of Brian's troubles, and Brian storms out in his defense.|3x1
 = 3x1|George Harrison's security guard
 # farmton|Farmton|Out of town|Rhode Island|11x20
+! still 11x20
 > The simple country life lasted until somebody checked the storm cellar.
 - Peter buys a farm here after burglars hit the house on Spooner Street.|11x20
 - Brian suspects that "moving to a farm" is a nice way of saying he is about to be put down.|11x20
@@ -462,6 +480,7 @@ const SPOTS_RAW = String.raw`
 = 11x20|An apology over a tornado
 = 11x20|The pigeon's song was too expensive
 # quagmires-cabin|Quagmire's Cabin|Out of town|Lake Quahog, Rhode Island|5x17
+! yt 8nheSKH1LAU/3
 > A quiet lakeside retreat where you should not sit on the couch.
 - Lois will not let the kids touch a thing until she has cleaned the whole place.|5x17
 - The couch is a trap that knocks out whoever sits down and undresses them.|5x17
@@ -502,6 +521,7 @@ const SPOTS_RAW = String.raw`
 = 16x11|What Stewie fears
 = 16x11|A new Rupert
 # brown-university|Brown University|Out of town|Providence, Rhode Island|2x19
+! still 19x18
 > Brian brags about it, Meg dreamed about it, and Peter moved into the dorm.
 - Meg learns on a visit that running a Luke Perry fan club is not enough to get her in.|2x19
 - Brian goes back for the degree he never finished, with Stewie along for the ride.|4x15
@@ -515,6 +535,7 @@ const SPOTS_RAW = String.raw`
 = 19x18|The last challenge
 = 19x18|Tough conversation
 # paddy-mcguires|Paddy McGuire's|Food & drink|Weekapaug, Rhode Island|18x3
+! still 18x3
 > The rough roadside bar where Babs Pewterschmidt feels most at home.
 - Babs goes back to her working-class roots here after Peter urges her to stop acting like a snob.|18x3
 - To win her back, Carter arrives dressed as an ordinary working man, and Peter gives the game away.|18x3
@@ -526,6 +547,7 @@ const SPOTS_RAW = String.raw`
 = 18x3|The bar falls like dominoes
 = 18x3|Scenery shifts at the bar
 # mcswiggan|McSwiggan Village|Out of town|Ireland|5x10
+! still 5x10
 > Peter's roots lead to a green hillside, a small pub, and the biggest drunk in town.
 - Peter and Brian travel here to find Mickey McFinnigan, the man Thelma had an affair with decades ago.|5x10
 - Mickey is the town drunk, which the locals treat as a position of honor.|5x10
@@ -537,6 +559,7 @@ const SPOTS_RAW = String.raw`
 = 5x10|County Cork
 = 5x10|The harp takes effort too
 # geronimos|Geronimo's Palace|Out of town|New York|1x6
+! still 1x6
 > A quick bathroom break cost the Griffins their car.
 - The family stops at this Native American casino on the way to the scouts' main office in Manhattan.|1x6
 - Lois is hooked on gambling almost at once and loses the car.|1x6
@@ -572,6 +595,7 @@ const SPOTS_RAW = String.raw`
 = 23x15|A fake trainer at QuESO
 = 23x15|Peter's cargo for Mars
 # prestons-cabin|Preston's Cabin|Out of town|Mooseattackee, Maine|22x10
+! still 22x10
 > Five nights, too many guests, and three towels.
 - Peter and Lois win a stay at the boss's cabin by cheating at the company egg toss with an egg that was already boiled.|22x10
 - Peter invites all their friends and their families, and Quagmire arrives with a packed schedule.|22x10
@@ -605,6 +629,7 @@ const SPOTS_RAW = String.raw`
 = 5x16|Healthy as a horse
 = 5x16|Butt-Scratchers
 # church-of-the-fonz|First United Church of the Fonz|Worship|Quahog|4x18
+! still 4x18
 > Peter looked into his heart for a faith and found a leather jacket.
 - Peter founds it after trying out several other religions and quitting each one.|4x18
 - Old "Happy Days" episodes serve as scripture, and much of the ceremony is borrowed from Catholicism.|4x18
@@ -760,6 +785,7 @@ const SPOTS_RAW = String.raw`
 = 21x15|A sneezing gorilla steals the scene
 = 21x15|The zookeeper who tries to help
 # cherrywood|Cherrywood Manor|Home|Newport, Rhode Island|2x1
+! still 2x1
 > Aunt Marguerite's mansion looked respectable until Peter found the old photographs.
 - Lois inherits it from Aunt Marguerite, who drops dead on the Griffins' doorstep.|2x1
 - The servants sing a big welcome and then start to walk out, so Peter rehires them.|2x1
@@ -810,6 +836,7 @@ const SPOTS_RAW = String.raw`
 = 22x13|Meg's odd pool testing
 = 22x13|Meg's lifeguard career ends
 # house-of-chung|The House of Chung|Food & drink|Quahog|6x9
+! still 6x9
 > The trail of a stolen credit card ends over Chinese food.
 - Peter's wallet disappears at a Barry Manilow concert, and somebody goes on a shopping spree with it.|6x9
 - Peter and Brian trace the charges to this Chinese restaurant.|6x9
@@ -925,6 +952,7 @@ const SPOTS_RAW = String.raw`
 = 18x17|Lois is holding the plug
 = 18x17|Another coma for Peter
 # havana-club|Quahog Havana Club|Fun|Quahog, address unknown|24x9
+! yt z5KjVlQVnTk/1
 > A live band, a lot of cigar smoke, and one dog who cannot dance.
 - Brian takes Carmen here on their first date.|24x9
 - The loud band and the smoke give Brian a migraine, and he ends up passed out on the floor.|24x9
@@ -951,6 +979,7 @@ const SPOTS_RAW = String.raw`
 - Stewie jumps into the restaurant's lobster tank and goes for a swim.|2x12
 = 2x12|A swim at the Lobster Shanty
 # tipsy-shrimp|The Tipsy Shrimp|Food & drink|Quahog, address unknown|23x4
+! yt 2bbyjlmK1M4/1
 > Where the women go when they have had enough of the Clam.
 - The women pass up the Drunken Clam and have their night out at this bar.|23x4
 - Peter keeps texting Lois because the house is out of mayonnaise.|23x4
@@ -962,6 +991,7 @@ const SPOTS_RAW = String.raw`
 - The trip leads to a mix-up over whose underwear is whose.|20x5
 = 20x5|A bar where you do laundry
 # food-truck|Peter's food truck|Food & drink|Wherever Peter parks it|15x16
+! yt v71uyayrt1s/2
 > He started selling sandwiches out of the window and stopped fitting through the door.
 - It starts when strangers follow the smell of Peter's cooking and pay $10 each for a sandwich made in his car.|15x16
 - The truck's novelty horns can play "La Cucaracha" and "Dixie."|15x16
@@ -983,10 +1013,12 @@ const SPOTS_RAW = String.raw`
 = 20x15|First of the VR signs
 = 20x15|The sign gives up
 # intimacy-warehouse|Crazy Uncle Abe's Intimacy Warehouse|Shop|Quahog, address unknown|23x14
+! yt xd4hsFzgCtc/2
 > A store for grown-ups, with a familiar face behind the counter.
 - Principal Shepherd has a second job at this adult store that he never mentions.|23x14
 = 23x14|Shepherd's secret second job
 # ikea|IKEA|Shop|Address unknown|24x4
+! yt S-YOHPOBJp8/1
 > Stewie came in for a bed and stayed for the whole house.
 - Stewie goes to the store because his bed is so old, and moves in because he cannot choose just one new one.|24x4
 - Brian agrees to live there once he sees the raised dog bowls.|24x4
@@ -1001,6 +1033,7 @@ const SPOTS_RAW = String.raw`
 - Peter and his friends spend an evening golfing here before the trouble over the lottery begins.|23x8
 = 23x8|A night at The Putthole
 # municipal-golf|Quahog's public golf courses|Fun|Quahog, address unknown|2x4
+! still 7x9
 > For everyone who is not on the list at Barrington.
 - Peter hears about the woman Brian loves and guesses that she will marry an idiot. The next scene shows Peter at the Municipal Golf Course, being one.|2x4
 - Chris works at the local golf course under Paddy Tanniger, the caddy manager.|2x21
@@ -1012,6 +1045,7 @@ const SPOTS_RAW = String.raw`
 = 7x9|Peter wears a wire on the golf course
 = 24x14|What happened to the pills
 # bingo-hall|The bingo hall|Fun|Quahog, address unknown|14x20
+! yt NsusQClwfgU/1
 > There can be only one Big Cheese.
 - Joe is a star here, and the players call him "The Big Cheese."|14x20
 - Joe asks Peter along because Bonnie is out of town. Peter hates it until he wins a game and the room claps.|14x20
@@ -1043,6 +1077,7 @@ const SPOTS_RAW = String.raw`
 - The sign outside is proud to say that the place no longer smells of urine.|2x2
 = 2x2|The banquet hall's sales pitch
 # airport-inn|Quahog Airport Inn|Stay|Near the airport, spot unknown|2x8
+! yt LEzWXuI-nEQ/2n
 > Come for the free boat. Leave with two tickets to a comedy club.
 - Peter comes here for a timeshare talk because he was promised a free boat.|2x8
 - He could have the boat, but he trades it for a mystery box. The box holds comedy club tickets.|2x8
@@ -1057,9 +1092,11 @@ const SPOTS_RAW = String.raw`
 = 19x16|Hairy Styles returns
 = 19x16|Peter's barber dies
 # record-goodwill|The Goodwill dumpster|Shop|Quahog, address unknown|19x1
+! yt BrvOFxNthms/1
 > One person's trash is the guys' evening out.
 - When the guys have nothing better to do, they dig through the dumpster at this thrift store.|19x1
 # quahog-bank|The bank|Work|Quahog, address unknown|1x5
+! still 1x5
 > Robbers, cookies, a locked vault, and a man named Justin.
 - Peter gets caught up in a robbery at the bank, and one of the robbers has a false arm.|1x5
 - Brian and Stewie are locked in the vault together. Brian keeps a bottle of whisky in his safe deposit box.|8x17
@@ -1076,6 +1113,7 @@ const SPOTS_RAW = String.raw`
 = 14x8|Romance at the car wash
 = 20x15|Where the car chases happened
 # animal-shelter|The animal shelter|Health|Quahog, address unknown|13x12
+! yt fncMM0LbUGY/1
 > Forty dogs, one bowl of water, and too many familiar faces.
 - Brian and Stewie decide that raising puppies is bad for both of them and drop the babies off here.|13x12
 - Jess tells Brian that he is getting a new hip, then leaves him at the pound to be put down.|17x2
@@ -1105,6 +1143,7 @@ const SPOTS_RAW = String.raw`
 = 23x18|The college's founding date is false
 = 23x18|Why Brian wants a muse
 # corridors-preschool|Corridors Preschool|School|Address unknown|14x17
+! yt rXWiMGLyIpI/1
 > Relativity in the morning, snack at ten.
 - Lois wants something better than day care for Stewie, and takes a job at the post office to pay for this school.|14x17
 - The children learn about pi and Einstein's theory of relativity.|14x17
@@ -1180,6 +1219,7 @@ const SPOTS_RAW = String.raw`
 = 13x4|The video lied
 = 13x4|Quagmire takes the teeth back
 # bed-and-breakfast|Brian and Stewie's bed and breakfast|Stay|Quahog, address unknown|15x18
+! yt Ld4Ax_lXeW0/1
 > The guests are lively, the marmalade is on its way, and so are the police.
 - Brian wants a quiet place to write, and Stewie points out that he is describing an inn.|15x18
 - Stewie wants the hot and cold marks rubbed off the faucets so that every guest starts the day confused.|15x18
@@ -1222,6 +1262,7 @@ const SPOTS_RAW = String.raw`
 - Asiantown has an Evil Monkey of its own.|4x9
 = 4x9|The Asiantown station logo was hidden
 # james-woods-forest|The James Woods woods|Fun|Near Quahog|4x17
+! still 4x17
 > A forest named after a man you do not want to meet in one.
 - Peter's group of large men hunts for Lois's brother Patrick in this forest, which is named James Woods.|4x17
 - The high school had the same name.|4x17,17x20
@@ -1255,6 +1296,7 @@ const SPOTS_RAW = String.raw`
 = 22x6|Boston Stewie's life story
 = 4x16|The Fenway Park that was never built
 # mikes-donuts|Mike's|Food & drink|Boston, Massachusetts|22x6
+! yt q8qtjpp8AMo/1
 > Two Stewies, one box of donuts.
 - Boston Stewie tells Stewie his life story over donuts here.|22x6
 - His mother left him, nobody adopted him, and he sleeps at the ballpark.|22x6
@@ -1269,6 +1311,7 @@ const SPOTS_RAW = String.raw`
 = 11x11|Helen Keller at Harvard
 = 22x6|Harvard alumni
 # marthas-vineyard|Martha's Vineyard|Out of town|Massachusetts|6x10
+! still 6x10
 > An award, a bottle of wine, and a fistfight.
 - Brian is invited to the island to collect a writing award, and he brings Peter and Lois to help their marriage.|6x10
 - Lois says that the hotel room makes her feel like a Kennedy.|6x10
@@ -1283,6 +1326,7 @@ const SPOTS_RAW = String.raw`
 = 21x7|A broken leg beats Bonnie
 = 21x7|Glassblowing for likes
 # highland-park-market|Highland Park Market|Shop|Connecticut|13x5
+! yt ZINJDJhYCiE/1
 > One turkey left, and it is a long way home.
 - Peter and Brian stop at this market on Thanksgiving while they look for a turkey.|13x5
 - The store is real. A twin brother of one of the show's writers owns it.|13x5
@@ -1322,6 +1366,7 @@ const SPOTS_RAW = String.raw`
 = 22x3|From jailbirds to extras
 = 22x3|Selleck's mustache is alive
 # fire-island|Fire Island|Out of town|New York|24x3
+! still 24x3
 > No nicknames, please. That is the only rule anyone cares about.
 - A storm strands Peter and the guys on an island with nobody but men on it. Peter thinks he wished it up.|24x3
 - They love it until they learn that they are expected to pay for the younger, better-looking men.|24x3
@@ -1332,6 +1377,7 @@ const SPOTS_RAW = String.raw`
 = 24x3|A drugged deer reaches the ferry
 = 24x3|Peter's $5,000 getaway
 # capitol|Congress and the Supreme Court|Out of town|Washington, D.C.|3x3
+! still 23x3
 > Every few years a Griffin comes to town and makes it worse.
 - A tobacco company sends Peter to Washington to fight an anti-smoking bill, and he turns on them.|3x3
 - Congress fines the company infinity billion dollars, then settles for a hundred million.|3x3
@@ -1352,6 +1398,7 @@ const SPOTS_RAW = String.raw`
 = 17x11|The helping hand makes it worse
 = 17x11|Two days a week
 # amish-country|The Amish inn|Stay|Amish country, Ohio|10x7
+! yt bp6sQgBnQvg/1
 > The car died, Meg fell in love, and Peter brought rock music.
 - The family car breaks down on the way home from an amusement park, so the Griffins take rooms at an inn.|10x7
 - Meg meets Eli here, and his father, Ezekiel, will not have it.|10x7
@@ -1399,6 +1446,7 @@ const SPOTS_RAW = String.raw`
 = 19x14|Why the buffet raids start
 = 15x18|Jazz pizza
 # florida-community|The Florida retirement community|Home|Florida|22x4
+! yt FS7vlk1Qs5Q/2
 > Sunshine, shuffling, and a chart with your organs on it.
 - Joe sends Peter and Lois here for a vacation. The seniors plan to take their organs.|22x4
 - The seniors call Lois "Red Dawn" and Peter "The Waddler" while they plot.|22x4
@@ -1474,17 +1522,20 @@ const SPOTS_RAW = String.raw`
 = 3x2|Just in time for the prize
 = 3x2|Why Stewie wants to be on television
 # san-francisco|San Francisco|Out of town|California|4x29
+! still 4x29
 > Stewie found his father on a cable car. It was Stewie.
 - Stewie and Brian drive across the country to find a man who has Stewie's face.|4x29
 - Stewie corners him on a cable car. He is Stewie himself, on a visit from 30 years in the future.|4x29
 - A flight to San Francisco with the guys on board is hijacked, and Quagmire is the pilot.|15x10
 = 4x29|The man on the cable car
 # aspen|Aspen|Out of town|Colorado|5x9
+! still 5x9
 > The skiing is lovely. The prize is a stuffed bear.
 - Brian sells Rupert at a yard sale by accident, and he and Stewie follow the buyer here by truck and helicopter.|5x9
 - Stewie loses a ski race for the bear, so he grabs him and runs.|5x9
 = 5x9|One dollar solves the case
 # last-blockbuster|The last Blockbuster|Shop|Oregon|21x2
+! still 21x2
 > Be kind, rewind, and bring $32,419.
 - Peter drives the family here to bring back a movie night like the ones he had with his father.|21x2
 - The late fee on his copy of "Ladyhawke" has reached $32,419.|21x2
@@ -1519,6 +1570,7 @@ const SPOTS_RAW = String.raw`
 = 20x19|Peter's ranch dressing question
 = 20x19|Cleveland forgets he has met a horse
 # london|London|Out of town|England|3x20
+! yt AGjMIUUaAM0/1
 > Silly Nannies, warm gin, and a very large bus.
 - Stewie runs away to join "Jolly Farm Revue" at the BBC, and Brian goes after him.|3x20
 - Peter is cut from the Patriots and sent to the London Silly Nannies, a hopeless team that would rather dance around a maypole.|4x20
@@ -1567,6 +1619,7 @@ const SPOTS_RAW = String.raw`
 = 7x3|Berlin is missing some landmarks
 = 7x3|A campaign button in 1939
 # italy|Italy|Out of town|Italy|12x5
+! still 12x5
 > Peter hated it until he saw the scooters.
 - Lois gets Peter on the plane by telling him that they are going to a water park.|12x5
 - Peter loves it so much that he burns the family's passports so that nobody can leave.|12x5
@@ -1578,6 +1631,7 @@ const SPOTS_RAW = String.raw`
 = 19x5|A car bomb in Italy
 = 9x16|Saved by an artist's palette
 # russia|Russia|Out of town|Russia|8x3
+! yt RHfiF6E-mHk/1
 > Cold, full of spies, and Meg is a great beauty here.
 - Stewie and Brian come with the spies Chevy Chase and Dan Aykroyd to chase Mayor West, who is a sleeper agent, and stop a missile.|8x3
 - Vladimir Putin introduces a cutaway in the Russian style, with a hedgehog.|8x3
@@ -1589,6 +1643,7 @@ const SPOTS_RAW = String.raw`
 = 21x20|Tundra or leaking reactor
 = 21x20|Ivan is undone by a phone
 # toy-co|The Toy Co. factory|Work|Beijing, China|23x11
+! yt r07xcWrVp3E/1
 > Rupert has a very big family.
 - Stewie finds a label on Rupert and comes here to meet the bear's parents.|23x11
 - The factory is making a whole line of Ruperts.|23x11
@@ -1607,6 +1662,7 @@ const SPOTS_RAW = String.raw`
 = 23x11|Chris is a natural as Richard Gere
 = 23x11|The great escape does not last
 # india|India|Out of town|India|14x20
+! yt gu6y_QSm4wo/2
 > Your call is important to Brian.
 - Brian falls in love with Padma, a voice on a tech support line, and comes here with Stewie to find her.|14x20
 - He learns that she is engaged at a party with her whole family.|14x20
@@ -1625,6 +1681,7 @@ const SPOTS_RAW = String.raw`
 = 14x10|Why Quagmire leaves Sujin
 = 14x10|Quagmire becomes a grandfather
 # north-korea|North Korea|Out of town|North Korea|17x7
+! yt jQpmie71OHc/2
 > Peter got off at the wrong stop.
 - Peter ends up here by accident during the Winter Olympics, where Meg is competing.|17x7
 - The same annoyed train conductor throws him off on the wrong side of the border twice.|17x7
@@ -1640,6 +1697,7 @@ const SPOTS_RAW = String.raw`
 = 14x12|Carter the village hero
 = 14x12|Peter's memoir brings rescue
 # lokas-village|Loka's village|Out of town|South America|4x13
+! still 4x13
 > Mind how you dance.
 - Chris joins the Peace Corps to get away from high school and comes here.|4x13
 - He gets the whole village dancing, which is how people get married here. His bride is Loka, the chief's daughter.|4x13
@@ -1663,6 +1721,7 @@ const SPOTS_RAW = String.raw`
 - A soldier says that democracy has just kicked in, and everything changes at once.|5x4
 = 5x4|Democracy kicks in
 # bahamas|The Bahamas couples retreat|Stay|The Bahamas|13x18
+! still 13x18
 > Lois called it a vacation. It was counseling.
 - Peter does not learn until he gets here that the trip is really marriage counseling.|13x18
 - Quagmire needs a partner to come along, so he brings Kimi, whom he met online.|13x18
@@ -1674,6 +1733,7 @@ const SPOTS_RAW = String.raw`
 = 13x18|Peter shoots down his rescue
 = 13x18|Last couple standing
 # bermuda|The Bermuda resort|Stay|Bermuda|23x13
+! yt Ui5cBfz4mNA/3
 > Somebody is going home in a casket. Two small ones, in fact.
 - Brian is the resort's manager here, newly sober and doing well.|23x13
 - Peter thinks that Lois and Quagmire are having an affair. They are only hiding that they each tasted his cheesecake and threw the rest away.|23x13
@@ -1710,6 +1770,7 @@ const SPOTS_RAW = String.raw`
 = 20x18|The girlfriend was real
 = 20x18|Canadian game show
 # everest|Mount Everest|Out of town|Nepal|11x1
+! yt eBr733gywHk/3
 > The Griffins got to the top. The Fishmans were already there.
 - Peter says that the family will climb Everest because he is tired of Ross Fishman's bragging, and Lois holds him to it.|11x1
 - They go hungry because Peter packed a mix tape when he should have packed trail mix.|11x1
@@ -1720,6 +1781,7 @@ const SPOTS_RAW = String.raw`
 = 11x1|A rescue with bad news
 = 11x1|Top of the world
 # north-pole|Santa's workshop|Work|The North Pole|9x7
+! yt _d9lk4TfSFI/2
 > It is not a jolly place this year.
 - Stewie comes here to get even with Santa, and Brian comes along.|9x7
 - Santa is sick and worn out by how much everybody wants for Christmas.|9x7
@@ -1767,6 +1829,7 @@ const SPOTS_RAW = String.raw`
 = 4x30|Brian in Heaven
 = 16x20|An elevator with God
 # hell|Hell|Out of town|Below|2x2
+! yt nwJseEChHdI/1
 > Hot, crowded, and very badly run once Stewie took over.
 - Stewie and Brian are run down on the way to a masquerade ball and wake up here.|25x0
 - They organize the dead into a union, and complain so much that the Devil quits and leaves them in charge.|25x0
@@ -1797,6 +1860,7 @@ const SPOTS_RAW = String.raw`
 = 1x1|Hitler works out
 = 19x4|Return to Das Gym
 # advanced-universe|The universe without Christianity|Out of town|Another universe|8x1
+! yt 80iVkySt64M/2n
 > Centuries ahead of us, and there is a pill for everything.
 - Brian and Stewie's first stop is a Quahog where Christianity never existed, and science is far ahead of ours.|8x1
 - Cars fly, and Quagmire is cured of AIDS with one pill.|8x1
@@ -1805,6 +1869,7 @@ const SPOTS_RAW = String.raw`
 = 8x1|A pill for everything
 = 8x1|Chapels without Christianity
 # dog-universe|The universe run by dogs|Out of town|Another universe|8x1
+! yt n-6klnxZ6Rc/3n
 > Here, the people have to go outside.
 - Dogs keep people as pets in this universe, and Brian is in no hurry to leave.|8x1
 - Lois is a cocker spaniel, Stewie is a poodle, Chris is a sheepdog, Meg is a bulldog, and Joe is a Doberman.|8x1
@@ -1813,12 +1878,14 @@ const SPOTS_RAW = String.raw`
 = 8x1|How human Brian was designed
 = 8x1|A dog-eat-dog world
 # disney-universe|The Disney universe|Out of town|Another universe|8x1
+! still 8x1
 > Everybody sings. Do not bring Mort.
 - Everyone here is drawn like an old Disney movie, and Mayor West is a talking mouse.|8x1
 - The singing stops when Mort walks in, because the cheerful neighbors attack him. Brian and Stewie leave.|8x1
 = 8x1|Mayor West as a mouse
 = 8x1|Mort's Disney welcome
 # multiverse-stops|The other universes|Out of town|All over the multiverse|8x1
+! yt sv9UZHKg9o0/3
 > A quick look out of the window, and on to the next one.
 - In one universe, everybody has two heads, one happy and one sad.|8x1
 - Another is stuck in an ice age, and another has nothing in it but fire hydrants.|8x1
@@ -1832,6 +1899,7 @@ const SPOTS_RAW = String.raw`
 = 8x1|What happens without Frank Sinatra
 = 8x1|The low-resolution universe
 # void|Outside space and time|Out of town|Nowhere, and before there was a when|9x16
+! yt xeRKvKNUj8Y/2
 > There is nothing here. Stewie fixed that.
 - A fight over the time machine strands Stewie and Brian in a blank nothing.|9x16
 - The return pad cannot get them home, because there is no place for it to start from.|9x16
@@ -1839,6 +1907,7 @@ const SPOTS_RAW = String.raw`
 = 9x16|Outside the space-time continuum
 = 9x16|Overloading the return pad
 # stus-future|Stu's future|Out of town|30 years from now|4x30
+! still 4x30
 > Stewie grew up. He was not impressed.
 - Stewie goes home with his adult self, Stu, a lonely 35-year-old who works in an electronics store.|4x30
 - Stewie costs Stu his job.|4x30
@@ -1867,6 +1936,7 @@ const SPOTS_RAW = String.raw`
 = 13x7|Chris is the one who runs off
 = 13x7|A lucky change to history
 # yacht-rock-cruise|The Yacht Rock Cruise|Fun|At sea|18x1
+! yt 4PhAeMUawwI/3
 > Smooth music, rough water.
 - Dr. Hartman tells Peter to listen to yacht rock for his stress, and all of the guys get hooked.|18x1
 - Kenny Loggins and Alan Parsons are on board.|18x1

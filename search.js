@@ -249,8 +249,8 @@ const makeSearch = (get, { norm, esc, day, extra = {} }) => {
     return null;
   };
   const card = (a, { showPic, play, pics, credit, epHref }) => {
-    const e = a.eps[0], shot = e && !a.who ? pics.scene(e) || pics.any(e.title) : (a.who && pics.who(a.who)) || (e && pics.scene(e)) || pics.any(a.label);
-    return `<section class="found" aria-label="Answer"><a class="found-pic" href="${a.href}" tabindex="-1" aria-hidden="true">${showPic(shot)}</a><div><p class="found-q">${esc(a.label)}</p>${a.title ? `<h3><a href="${a.href}">${esc(a.title)}</a></h3>` : ''}<p${a.title ? '' : ' class="found-a"'}>${esc(a.text)}</p>${a.more ? `<p>${esc(a.more)}</p>` : ''}<p class="meta">${e ? `<a href="${epHref(e)}">${esc(e.code)}, ${esc(e.title)}</a>` : `<a href="${a.href}">See more</a>`}${credit(shot)}</p></div></section>`;
+    const e = a.eps[0], shot = a.who ? pics.who(a.who) : e && pics.moment(e, null, `${a.title || ''} ${a.text} ${a.label}`);
+    return `<section class="found" aria-label="Answer">${showPic(shot) && `<a class="found-pic" href="${a.href}" tabindex="-1" aria-hidden="true">${showPic(shot)}</a>`}<div><p class="found-q">${esc(a.label)}</p>${a.title ? `<h3><a href="${a.href}">${esc(a.title)}</a></h3>` : ''}<p${a.title ? '' : ' class="found-a"'}>${esc(a.text)}</p>${a.more ? `<p>${esc(a.more)}</p>` : ''}<p class="meta">${e ? `<a href="${epHref(e)}">${esc(e.code)}, ${esc(e.title)}</a>` : `<a href="${a.href}">See more</a>`}${credit(shot)}</p></div></section>`;
   };
   const row = ({ pictured, showPic, pics, epHref, play, tube, songPic, songKinds, onTvPic, onTvKinds }) => {
     const li = (pic, href, title, text, meta) => `<li>${pic}<div><h3><a href="${href}">${esc(title)}</a></h3>${text ? `<p>${esc(text)}</p>` : ''}${meta ? `<p class="meta">${meta}</p>` : ''}</div></li>`;

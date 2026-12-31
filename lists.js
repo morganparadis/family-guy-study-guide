@@ -12,15 +12,15 @@ const readTopLists = byCode => {
 };
 const LISTS_NOTE = 'We only list what we can prove. Each row comes from an episode that shows it, and there may be more that we have not found.';
 const LISTS_CANON = { jobs: 'Jobs, by the canon', marriages: 'Marriages, divorces, and children', pewterschmidts: 'Lois and the Pewterschmidts', neighbors: 'Neighbors and friends', quahog: 'Quahog itself', 'deaths-stuck': 'Deaths that stuck', 'deaths-undone': 'Deaths that did not stick', 'time-travel': 'The rules of time travel', bodies: 'Bodies and birthdays' };
-// the picture is always from the row's own episode. When there is none, it is a portrait with the name on it
-const listPic = (r, pics, used) => { const s = pics.whoIn(r.name + ' ' + r.text, r.ep); return pics.moment(r.ep, used, r.name + ' ' + r.text, s) || pics.who(s || 'peter', r.name); };
-const listCover = (l, pics, used) => { const r = l.rows.find(r => pics.scene(r.ep) && !used.has(r.ep)) || l.rows[0], p = pics.scene(r.ep) || listPic(r, pics); used.add(r.ep); return p.alt.startsWith('Scene from') ? { ...p, tag: `From ${r.ep.title}` } : p; };
+// a moment of the row's own episode that shows it, or a portrait of whoever it names, or no picture
+const listPic = (r, pics, used) => { const s = pics.whoIn(r.name + ' ' + r.text, r.ep); return pics.moment(r.ep, used, r.name + ' ' + r.text, s) || (s ? pics.who(s, r.name) : null); };
+const listCover = (l, pics, used) => { for (const r of l.rows) { const p = listPic(r, pics, used); if (p) return p; } return null; };
 const listSpan = l => { const a = l.rows[0].ep.s, b = l.rows.at(-1).ep.s; return a === b ? `season ${a}` : `seasons ${a} to ${b}`; };
 const topLists = h => topLists.now ||= readTopLists(h.byCode);
 const drawLists = (id, h) => {
   const { esc, pics, showPic, epHref, code } = h, all = topLists(h), at = all.findIndex(l => l.id === id), one = all[at], el = document.getElementById('v-lists');
   if (id && !one) { location.replace('#lists'); return; }
-  const shot = p => `<span class="tl-pic">${showPic(p)}${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ''}</span>`;
+  const shot = p => !p ? '' : `<span class="tl-pic">${showPic(p)}${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ''}</span>`;
   if (one) {
     const slug = t => t.toLowerCase().replace(/['\u2019]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), used = new Set(), next = all[(at + 1) % all.length];
     const also = one.also.map(({ kind, id }) => {
@@ -30,7 +30,7 @@ const drawLists = (id, h) => {
       return kind === 'canon' ? ['#canon/' + id, LISTS_CANON[id]] : ['#' + id, 'Every song'];
     }).filter(a => a[1]);
     el.innerHTML = `<div class="top"><span class="code">The Lists</span><h1>${esc(one.title)}</h1><p>${esc(one.intro)}</p><p class="tl-note">${one.rows.length} so far, from ${listSpan(one)}. ${LISTS_NOTE}</p></div>
-    <div class="body"><h2 class="sr">The list</h2><ol class="tl-rows">${one.rows.map(r => `<li>${shot(listPic(r, pics, used))}<div><h3>${esc(r.name)}</h3><p>${esc(r.text)}</p><p class="meta"><a href="${epHref(r.ep)}">${code(r.ep)}, ${esc(r.ep.title)}</a></p></div></li>`).join('')}</ol>
+    <div class="body"><h2 class="sr">The list</h2><ol class="tl-rows">${one.rows.map(r => `<li>${shot(listPic(r, pics, used)) || '<span class="tl-pic none" hidden></span>'}<div><h3>${esc(r.name)}</h3><p>${esc(r.text)}</p><p class="meta"><a href="${epHref(r.ep)}">${code(r.ep)}, ${esc(r.ep.title)}</a></p></div></li>`).join('')}</ol>
     <h2 class="sec">Keep looking</h2><ul class="tl-also">${also.map(([to, name]) => `<li><a href="${to}">${esc(name)}</a></li>`).join('')}</ul>
     <div class="turn"><a href="#lists">All the lists</a><a href="#lists/${next.id}">Next: ${esc(next.title)}</a></div></div>`;
     return;

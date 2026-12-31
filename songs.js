@@ -30,15 +30,15 @@ const startSongs = ({ eps, epAt, clips, videos, seasons, norm, catalog, esc, cod
     find: (at, id) => epAt.get((at || '').replace('x', '|'))?.songs.find(x => x.id === id),
     one(at, id) {
       const x = this.find(at, id), el = document.getElementById('v-song'); if (!x) { location.replace('#songs'); return; }
-      const p = pic(x), ep = x.ep, i = songs.indexOf(x), prev = songs[i - 1], next = songs[i + 1], more = ep.songs.filter(q => q !== x), kin = songKin(x, songs), photo = p ? '' : scene(ep, 'original_untouched');
+      const p = pic(x), ep = x.ep, i = songs.indexOf(x), prev = songs[i - 1], next = songs[i + 1], more = ep.songs.filter(q => q !== x), kin = songKin(x, songs);
       el.innerHTML = `<div class="top pic cutaway"><div><span class="code">Song from ${code(ep)}</span><h1>${esc(x.title)}</h1><p>${esc(x.text)}</p>
   <dl><dt>Episode</dt><dd><a href="${epHref(ep)}">${esc(ep.title)}</a>, ${day(ep.date)}</dd><dt>Kind</dt><dd>${SONG_KINDS[x.kind]}</dd><dt>${x.kind === 'played' ? 'By' : 'Performed by'}</dt><dd>${whoLink(x.by)}</dd>${x.from ? `<dt>Based on</dt><dd>${esc(x.from)}</dd>` : ''}</dl></div>
-  ${p ? `<figure>${p.film ? tube(p.film) : reel(p.clip)}${p.film ? `<figcaption>${esc(p.film[1])}, from the show's official YouTube channel.</figcaption>` : ''}</figure>` : photo ? `<figure>${photo}<figcaption>There is no clip of this song here yet. This is another scene from the same episode.</figcaption></figure>` : ''}</div>
+  ${p ? `<figure>${p.film ? tube(p.film) : reel(p.clip)}${p.film ? `<figcaption>${esc(p.film[1])}, from the show's official YouTube channel.</figcaption>` : ''}</figure>` : ''}</div>
   <div class="body">${more.length ? `<h2>More songs from this episode</h2><ul class="list">${more.map(row).join('')}</ul>` : ''}${kin.length ? `<h2${more.length ? ' class="sec"' : ''}>Related songs in other episodes</h2><ul class="list">${kin.map(far).join('')}</ul>` : ''}
   <div class="turn">${prev ? `<a href="${href(prev)}">Previous: ${esc(prev.title)}</a>` : '<span></span>'}${next ? `<a href="${href(next)}">Next: ${esc(next.title)}</a>` : ''}</div><p class="after">Got a detail wrong? <button type="button" class="lk" data-correct>Submit a correction</button></p></div>`;
       run(el.querySelector('.vid'));
     },
     // the songs part of an episode page
-    inEp: (ep, used) => ep.songs.length ? `<h2>${ep.songs.length === 1 ? '1 song' : ep.songs.length + ' songs'}</h2>${cardGrid(ep.songs.map(x => card(pic(x) || pics.moment(ep, used, x.title + ' ' + x.text) || pics.any(x.title), `<a href="${href(x)}">${esc(x.title)}</a>`, esc(x.text), line(x))))}<p class="after"><a href="#songs">All the songs on the show</a></p>` : '',
+    inEp: (ep, used) => ep.songs.length ? `<h2>${ep.songs.length === 1 ? '1 song' : ep.songs.length + ' songs'}</h2>${cardGrid(ep.songs.map(x => card(pic(x) || pics.moment(ep, used, x.title + ' ' + x.text), `<a href="${href(x)}">${esc(x.title)}</a>`, esc(x.text), line(x))))}<p class="after"><a href="#songs">All the songs on the show</a></p>` : '',
   };
 };

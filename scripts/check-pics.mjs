@@ -13,7 +13,7 @@ for (const [text, want] of [['Peter buys a boat', 'peter'], ['Peter Pan flies by
   ['Adam West High opens'], ['Adam West opens a school', 'mayor-west'], ['Chris Rock tells a joke'], ['Smooth Peter'], ['Mr. and Mrs. Peter'], ['The story of "Long John Peter"'], ['Jimmy Carter waves'], ['Jasper dances', 'jasper']]) is('person in ' + text, pics.whoIn(text, ep), want);
 is('a guest is only looked for in his own episode', pics.whoIn('Jasper dances', far), undefined);
 // photos of real things
-const photoIn = title => { const p = pics.lore({ title, text: '', eps: [ep] }); return p.credit ? p.tag : ''; };
+const photoIn = title => { const p = pics.lore({ title, text: '', eps: [ep] }); return p?.credit ? p.tag : ''; };
 for (const [text, want] of [['Scenes from The Prince of Tides', ''], ['Scenes from The Prince', 'The Prince'], ['A sequel to Road to Rupert', ''], ['Almost a Road to episode', ''], ['It quotes "Smooth Criminal" twice', ''], ['The film "Joe\'s Revenge" returns', ''], ['He ruled as King Arthur Griffin', ''], ['He ruled as King Arthur.', 'King Arthur'], ['Return of Frank Sinatra Jr.', ''], ['The voice of Frank Sinatra', 'Frank Sinatra'],
   ['A role for Tom Hanks', 'Tom Hanks'], ["Then Tom Hanks's film", 'Tom Hanks'], ['Writers in Starbucks', 'Starbucks'], ['Return of the Kool-Aid Man', 'Kool-Aid'], ['On American Airlines Flight 11', 'American Airlines'], ["A trip with Star Trek's captain", 'Star Trek']]) is('photo for ' + text, photoIn(text), want);
 // clips and videos

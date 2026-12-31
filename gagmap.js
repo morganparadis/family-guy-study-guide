@@ -24,10 +24,9 @@ const makeGagMap = app => {
     const once = p => { if (!p || used.has(p.src)) return null; used.add(p.src); return p; };
     const slug = g.star || pics.whoIn(g.name), thing = once(pics.ref(id || g.name)); if (thing) return thing;
     const face = slug && once(g.kind === 'who' ? pics.who(slug) : pics.who(slug, g.name, null, used)); if (face) return face;
-    for (const x of g.at) { const p = once(pics.scene(x.ep)); if (p) return { ...p, tag: 'From ' + code(x.ep) }; }
     return pics.gag(g.name, g.at[0].note, g.at[0].ep);
   };
-  const shot = (p, live) => `<span class="shot">${live && p.film ? tube(p.film) : live && p.clip && p.exact ? play(p.clip) : showPic(p)}${p.tag && !p.exact ? `<span class="tag">${esc(p.tag)}</span>` : ''}</span>`;
+  const shot = (p, live) => !p || !(p.src || p.plate) ? '' : `<span class="shot">${live && p.film ? tube(p.film) : live && p.clip && p.exact ? play(p.clip) : showPic(p)}${p.tag && !p.exact ? `<span class="tag">${esc(p.tag)}</span>` : ''}</span>`;
   const pinned = (g, used, under, ep) => `<li><a class="gm-card" href="#gags/${g.i}" data-g="${g.i}"><i class="gm-pin"></i>${shot(picFor(g, used, ep))}<b>${esc(g.name)}</b><small>${under || plural(g.at.length, 'episode')}</small></a></li>`;
 
   // ---- the board ----

@@ -17,3 +17,4 @@
 .tl-also a{display:block;padding:9px 14px;background:var(--sun);border:3px solid var(--k);color:var(--k);font-weight:800;text-decoration:none}
 .tl-also a:hover,.tl-also a:focus-visible{background:#fff}
 @media(max-width:600px){.tl-rows>li{grid-template-columns:minmax(0,1fr)}.tl-rows .tl-pic{height:auto;min-height:0;aspect-ratio:16/9;border-right:0;border-bottom:4px solid var(--k)}}
+.tl-rows>li:has(>.tl-pic.none){grid-template-columns:minmax(0,1fr)}.tl-rows>li:has(>.tl-pic.none)>div{padding-left:78px}
