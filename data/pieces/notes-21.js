@@ -78,6 +78,8 @@
 21|2|L|Callbacks across seasons|The Hindenpeter|The list includes the Hindenpeter, the blimp Peter crashed in "The Cleveland-Loretta Quagmire." That accident is why Lois put him on pills.
 21|2|L|Banned, cut, and changed|A different song at Comic-Con|The drones' music was changed before broadcast. A Comic-Con preview of the season used "Jingle All the Way" in a country style.
 21|2|L|Behind the scenes|Written by Artie Johann|The script is by Artie Johann, with John Holmquist directing. It carries production code LACX19. The LACX prefix belongs to the production run that mostly aired in season 20.
+21|2|L|Hidden details|A trump card from Hell|The rules that Satan explains left a mark on every deck of cards. The joker was added in the 1850s for euchre, as its top trump card.
+21|2|L|Hidden details|Russell Crowe's souvenirs live in Bend|The real last Blockbuster has a display of movie items that belonged to Russell Crowe. John Oliver's show had given them to a store in Alaska, which passed them along when it closed.
 21|3|R|Brands & games|SkyMall|Carter chose a car for Peter and Lois from this in-flight catalog, which Quagmire calls a beginner's mistake.
 21|3|R|Music|Turning Japanese|Lois sings her own version of this song by The Vapors as she cleans dog mess from a pair of shoes.
 21|3|R|TV|Little House on the Prairie|Peter thinks he spots James Cromwell in this series, and the actor did appear in a two-part episode.
@@ -177,6 +179,7 @@
 21|5|L|Small facts|Cleveland's failed safety measure|Hoping to avoid a second bedroom injury, Cleveland tries a painful trick with a rubber band. It does not work.
 21|5|L|Hidden details|The union head seen twice|The postal union's "head" already appeared earlier in the episode, when Joe tried to convince Jerome that being disabled has an upside.
 21|5|L|Behind the scenes|Written by Matt McElaney and Matt Pabian|The script is by Matt McElaney and Matt Pabian, with Julius Wu directing. It carries production code MACX06.
+21|5|L|Hidden details|Les Dawson played badly on purpose|Meg's comedy hero had a second act at the piano. Les Dawson had worked as a pianist, and he got big laughs by carefully hitting all the wrong notes.
 21|6|R|People|Harley Quinn|Roberta comes to the Halloween carnival as this DC Comics villain, and Cleveland catches Peter staring.
 21|6|R|People|Pauly Shore|Preston's Halloween costume is this comedian, though all it amounts to is a brightly colored cap.
 21|6|R|Brands & games|UNTUCKit|The carnival's "House of Unskippable Podcast Ads" tortures the Griffins with a commercial for this shirt company.
@@ -242,6 +245,7 @@
 21|6|L|Small facts|Peter's modest promise|Peter pledges to be a better husband and father, aiming for half the quality of his hologram.
 21|6|L|Behind the scenes|Written by Evan Waite|Evan Waite wrote the script and Joseph Lee directed it. The production code is MACX03.
 21|6|L|Small facts|No car keys, no escape|Lois and the kids work out that the perfect new Peter is a fake and try to leave. They get nowhere, because he is the one with the car keys.
+21|6|L|Hidden details|Lois's soda had a secret ingredient|The 7 Up on Lois's old T-shirt used to be sold as a mood lifter. In the early 1930s its name was "7up Lithiated Lemon Soda," and it claimed to contain lithium citrate.
 21|7|R|Brands & games|Ben & Jerry's|Lois gets Peter to bid on a Vermont trip by dangling a visit to this ice cream maker.
 21|7|R|Brands & games|TED Talks|Brian says that he is preparing one of these lectures, but Stewie sees adult videos reflected in his eyes.
 21|7|R|Brands & games|Kibbles 'n Bits|Brian insists on first class to Paris, no male flight attendants, and this dog food with the kibbles taken out.
@@ -423,6 +427,7 @@
 21|10|L|Small facts|Stewie was half an accident|Stewie hears from a silhouette of Chris that only one parent was surprised by him. The figure is really Peter in disguise.
 21|10|L|Small facts|How Stewie's classmates came to be|Seven in ten of Stewie's classmates had unmarried parents, and the rest were accidents. One boy simply appeared, and he lives in the classroom and sleeps in his cubby.
 21|10|L|Behind the scenes|Written by Mark Hentemann|John Holmquist directed from a script by Mark Hentemann, under production code MACX08.
+21|10|L|Hidden details|Goldfish were a gift for a Pisces|The snack in Stewie's classroom started in Switzerland in 1958. A baker made the first fish-shaped crackers for his wife, whose star sign was Pisces.
 21|11|R|TV|Spectrum Originals|Joe reports that an internet search for this cable company's programming brand turned up nothing.
 21|11|R|Brands & games|Ambien|Peter was warned by a doctor against mixing this sleep medication with alcohol.
 21|11|R|People|Melanie Griffith|Peter can't remember for a moment whether his first love was this actress or Meg Ryan.
@@ -472,6 +477,7 @@
 21|11|L|Behind the scenes|Written by Patrick Meighan|The script is by Patrick Meighan, with Steve Robertson directing. It carries production code MACX02. It is number 2 in its production run but aired eleventh in the season.
 21|11|R|Movies|In the Cut|Peter follows Meg Ryan from one of her movies to the next. They finally say that they love each other in the middle of this dark 2003 thriller.
 21|11|L|Small facts|Two jaw operations in one love story|Joe's first dance partner, Dancy McGee, drops out because of jaw trouble. His new partner, Jennifer Schnozz, needs a jaw operation, too, before the two of them dance in the talent show.
+21|11|L|Hidden details|Swayze wrote it first|The song that Joe cannot explain was years older than "Dirty Dancing." Patrick Swayze helped write "She's Like the Wind" in 1984 and played his demo for the filmmakers during production.
 21|12|R|People|Al Pacino|News of a scavenger hunt brings out Peter's "inner" version of this actor, shown as movie clips playing inside his mouth.
 21|12|R|Movies|Nomadland|Principal Shepherd's pedal bus is filthy because he has been living in it, in the style of this film.
 21|12|R|Brands & games|Goodwill|Cleveland Jr. and Meg each got their very first bra from this thrift store.
@@ -579,6 +585,7 @@
 21|13|L|Small facts|Lois almost forgives Peter|Lois tells Peter that his apology comes close to covering all that he did, but doesn't quite get there.
 21|13|L|Behind the scenes|Written by Artie Johann|Jerry Langford directed from a script by Artie Johann, under production code MACX11.
 21|13|L|Behind the scenes|The first time under a million|About 0.94 million people watched the first broadcast. Every episode before it had drawn at least a million on its first night.
+21|13|L|Hidden details|Peter's favorite game was nearly Popeye|Donkey Kong began as a Popeye game. In that plan, the player would rescue Olive Oyl from Bluto, and nobody had heard of Mario or Pauline.
 21|14|R|Brands & games|Stouffer's|A student in the school scenes claims to belong to the Stouffer family, as in the frozen food label.
 21|14|R|Brands & games|YouTube|Stewie falls for YouTube completely and calls it the most glorious site ever made, which sets up his subplot.
 21|14|R|Brands & games|Costco|Stewie's proof that Brian is a boomer is that he hangs on to old issues of the Costco magazine.
@@ -624,6 +631,7 @@
 21|14|L|Small facts|Brian blames the missed naps|Brian thinks Stewie's collapse comes partly from going several days without a nap.
 21|14|L|Quahog history|Shepherd's pill problem|Principal Shepherd is shown to be dependent on Xanax while he coaches the team.
 21|14|L|Behind the scenes|Written by Emily Towers|The script is by Emily Towers, with Joe Vaux directing. It carries production code MACX09.
+21|14|L|Hidden details|From one bird to another|Gilbert Gottfried, honored in this episode, made a career of loud birds. He voiced Iago, the parrot in Disney's "Aladdin," and he was the Aflac duck until 2011.
 21|15|R|TV|American Dad!|The story begins with a cold open before the titles, the way later seasons of American Dad! do.
 21|15|R|History & news|Sinking of the Titanic|Strapped into his high chair, Stewie uses his Return Pad to take himself and Brian to the sinking Titanic instead of hearing Lois's dream.
 21|15|R|TV|Bob's Burgers|Peter slips away from breakfast to the Bob's Burgers restaurant, where he runs into Bob.
@@ -835,7 +843,7 @@
 21|19|R|Music|Sarah McLachlan|A flashback shows that young Lois calmed panic attacks by lying in the dark and trying to play this singer, but chose the wrong song.
 21|19|R|Brands & games|Tinder|Quagmire and Stephanie met through this dating app, which leads to the awkward double date with Peter and Lois.
 21|19|R|Brands & games|Trouble|Young Lois stuffed her bra with the dome-shaped dice popper from this board game.
-21|19|R|People|Lee Harvey Oswald|The Russian airport where the travelers land is named for him, a nod to the time he spent living in Russia.
+21|19|R|People|Lee Harvey Oswald|The Russian airport where the travelers land is named for him, a nod to the time he spent living in the Soviet Union.
 21|19|R|People|Steve Harvey|Brian's so-called brand on Instagram consists of posting jokes about this television host.
 21|19|R|Brands & games|Tommy Hilfiger|The Russians who get hold of Brian's credit card details go on a spree buying T-shirts from this clothing label.
 21|19|R|History & news|Russian invasion of Ukraine|Brian reveals that he had heard nothing about the war until his trip in this episode.
@@ -870,12 +878,15 @@
 21|3|L|Small facts|Joe puts a stop to it|Joe is the one who ends the window shows. He tells Lois that his friendship with Peter matters more.
 21|3|L|Small facts|Making up behind bars|Peter and Lois patch things up at the jail. Each admits that the mystery is gone and that they would still choose each other.
 21|3|L|Small facts|A carload of plush passengers|Rupert is not riding alone when Stewie crashes. Other stuffed animals are along for the drive.
+21|3|L|Hidden details|Ms. Pac-Man was a knockoff|The star of Lois's cutaway began life as "Crazy Otto," an unapproved add-on that an outside company built for the first Pac-Man machine. The game's American distributor liked it and bought it.
+21|3|L|Hidden details|Carter's catalog had seen better days|SkyMall, the in-flight catalog where Carter finds the anniversary car, had gone bankrupt in 2015, seven years before this episode aired. A new owner bought it in court.
 21|3|R|Brands & games|Range Rover|Carter means to give Peter and Lois a real one for their anniversary. He buys the child-size version by mistake, and Stewie takes up the fancy lifestyle that goes with it.
 21|20|L|Deaths and returns|Ivan is undone by a phone|Meg gets even with Ivan by posting complaints about Russia in his name. The darts that follow kill him.
 21|20|L|Small facts|Ivan wanted a green card|Meg hears Ivan bragging that their marriage was just his ticket into the United States.
 21|20|L|Small facts|Chris is missing from his yearbook|Chris searches the whole Adam West High yearbook without finding himself. He never joined anything, so nobody took his picture.
 21|20|L|Small facts|A scare leads to a proposal|Ivan decides to marry Meg after a short scare about her health convinces him that he cannot be without her.
 21|20|L|Callbacks across seasons|Meg was left in Russia|The story continues directly from the episode before it, which ended with Meg choosing to stay in Russia with Ivan.
+21|20|L|Hidden details|Shepherd's car is the last of its line|Principal Shepherd's beloved 1992 Cressida comes from the end of the road. Toyota soon replaced the model in North America with the Avalon.
 21|4|L|Small facts|The hypnotist looks like a fraud|Lois assumes that the hypnosis did nothing. It worked perfectly, but Peter had latched on to the wrong cue.
 21|4|L|Small facts|Nobody says a word|The drive back from the Pewterschmidts' is long and silent. Peter saves his reaction for home, where he is violently sick.
 21|4|L|Small facts|Stewie remodels|Stewie takes the first round of insults as a challenge. He overhauls the tree house and invites Brian and Chris back, only to overhear them again.
@@ -887,6 +898,9 @@
 21|1|R|People|Jodie Foster|When Lois's Clarice collects an Oscar, the joke blends the FBI trainee with the actress who played her.
 21|1|L|Small facts|Lecter gives up on hints|Stewie's Lecter gets so frustrated trying to guide Lois's Clarice that he simply tells her the killer's name.
 21|1|L|Hidden details|Brian is on the menu|Brian plays Frederick Chilton, who takes Clarice to meet Lecter. When Lecter calls her at the end, he has just seen Brian get off a plane and has dinner plans for him.
+21|1|L|Hidden details|Forrest Gump went to space|Peter's version of Forrest is tame beside the original. In the 1986 novel, Forrest joins NASA, crash-lands with an orangutan named Sue, and later becomes a professional wrestler called the Dunce.
+21|1|L|Hidden details|What the Oscar stands on|There is a film reel on the real Oscar, but it is under the knight's feet. Its five spokes stand for the Academy's first five branches: actors, writers, directors, producers, and technicians.
+21|1|L|Hidden details|People keep eating Good & Plenty|Peter's Forrest says that most people toss this candy, but somebody must like it. Good & Plenty dates from 1893 and is called the oldest candy brand in the country made without a break.
 21|15|R|History & news|Emmy Awards|Peter gets only black coffee and toast at Bob's restaurant, because he has none of these trophies to show.
 21|15|R|TV|House Hunters|A cutaway imagines an Australian edition of the real estate show.
 21|15|L|Small facts|Peter looks in from a giraffe|At the end, Peter turns up outside the Pewterschmidt mansion on a giraffe. He agrees that Carter's dinner table is too long.
@@ -900,16 +914,20 @@
 21|7|R|Places|Paris|Stewie hides in Quagmire's suitcase during a game of hide-and-seek and ends up in this city by accident.
 21|4|L|Behind the scenes|The hypnotist's voice|Comedian Naomi Ekperigin voices the therapist who helps Lois and her friends hypnotize Peter.
 21|4|L|Small facts|The trigger goes off upstairs|Peter is bringing a plate of food to Babs, who is ill in bed, when the music from "Extra" comes out of her television. That is why nobody wants to talk on the way home.
+21|4|L|Hidden details|Stewie's hotel is a copy of a castle|"Chateau Stewmont" copies a copy. The real Chateau Marmont in Hollywood was loosely modeled on the Chateau d'Amboise, a royal castle in France.
 21|7|L|Behind the scenes|Going once, going twice|Toks Olagundoye voices the auctioneer who sells Peter and Lois their trip to Vermont.
 21|7|L|Small facts|Lois leaves by air|Lois's fall from the cliff puts an end to the Vermont trip. She is flown out to the nearest hospital with a broken leg.
+21|7|L|Hidden details|Ice cream by mail|The Vermont ice cream that wins Peter over exists because bagel equipment cost too much. Ben and Jerry gave up on a bagel shop and took a correspondence course in ice cream from Penn State.
 21|8|R|People|Emmy Raver-Lampman|The "Umbrella Academy" star voices the pop singer whom Stewie adores until his post about her takes off.
 21|9|R|People|Nicole Sullivan|She voices Amber, the carnival worker Brian expects to date for only three days.
 21|9|R|People|Mark Davis|Peter will not forgive Lois until she gets the same bowl haircut as this football team owner.
 21|9|L|Small facts|Last place in Generation Gap|Peter and Chris finish at the bottom of the festival's parent and child quiz because they know so little about each other. That is why Lois makes them spend time together.
 21|9|L|Small facts|Peter goes after a whale|Near the end, Peter walks out on Lois to track down the killer whale that he says killed his father. Then it turns out that none of the story was real.
+21|9|L|Hidden details|The insult that named Grave Digger|The truck name that Brian gets wrong began as a comeback. Other drivers mocked Dennis Anderson for using salvaged parts, and he promised to dig them a grave with his old junk.
 21|12|R|People|Gerald McRaney|He voices Old West, the father Mayor Wild West has never forgiven for leaving.
 21|12|R|People|Tony Hale|The "Veep" star voices Allen, stepfather to Mayor Wild West.
 21|12|L|Small facts|Story time in the backyard|Old West camps out in the Griffins' yard. That is where he explains how he tried, and failed, to stop being an outlaw for his son's sake.
+21|12|L|Hidden details|Whiskey from a dry county|Wild West's wound cleaner comes from a place that frowns on drinking it. The Jack Daniel's distillery is in a dry Tennessee county, and it needs a special exception in state law to sell bottles there.
 21|13|R|Movies|Dumbo|Timothy, the mouse from this Disney classic, gets mixed up in Peter's dinner disaster. Jay Pharoah does the voice.
 21|16|R|People|Richard Kind|He voices Rabbi Goldstein, whom Peter visits for advice about his parrot.
 21|17|R|People|Casey Wilson|She voices Dottie, the rental owner who gives Lois a terrible review.
@@ -918,4 +936,8 @@
 21|18|L|Small facts|A lost dog named Rover|Stewie and Brian find a flyer that offers $1,000 for a missing dog. Rover looks a lot like Brian, so they decide to collect the money with a disguise.
 21|18|L|Small facts|Brian becomes an ad|Chase ties Brian to a drone and sends him out over the ocean to film a commercial. The drone goes out of control when Chris jumps on Chase.
 21|19|L|Small facts|One talk too many|Letting go of an old grudge puts Lois in the mood to work on her marriage, too. Peter will do anything to get out of that talk.
+21|19|L|Contradictions and retcons|Meg catches a disease that no longer exists|The cattle disease Meg picks up in Russia was declared wiped out worldwide in 2011. Rinderpest and smallpox are the only two diseases ever erased this way.
+21|19|L|Contradictions and retcons|Oswald's airport is in the wrong country|Lee Harvey Oswald did live in the Soviet Union, but mostly in Minsk, where he had a factory job. That city is in Belarus today, not Russia.
+21|19|L|Hidden details|Everybody yellow bell tonight|Wang Chung, whose hit plays twice in this episode, has a name that means "yellow bell" in Chinese. It is the first note in the classical Chinese scale.
+21|19|L|Hidden details|Ivan's hometown made the news in 2013|Chelyabinsk is the city where a meteor blew up overhead in February 2013. The blast damaged more than 7,000 buildings and hurt well over a thousand people, mostly with flying glass.
 `;

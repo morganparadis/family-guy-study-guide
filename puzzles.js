@@ -8,10 +8,16 @@ const startPuzzles = h => {
 
   // ---- sort it out ----
   const dayNo = () => { const n = new Date(); return Math.max(0, Math.round((new Date(n.getFullYear(), n.getMonth(), n.getDate()) - FIRST) / 864e5)); };
-  // The puzzles about titles and kinds of episodes are spread out, one after every four others. The first 21 days came out in file order, and puzzles past number 126 follow in file order.
+  // The puzzles about titles and kinds of episodes are spread out, one after every four others. The first 21 days came out in file order.
+  // The puzzles past number 126 are easy ones. From Monday, January 4, 2027 (day 25), they fill Monday to Wednesday, and the four after them get harder toward Sunday. When either kind runs out, the other fills in.
   const TITLED = [22, 23, 24, 51, 52, 54, 55, 56, 59, 68, 69, 70, 71, 72, 87, 88, 116, 117, 122].map(x => x - 1), queue = all.map((_, i) => i).slice(21, 126).filter(i => !TITLED.includes(i));
-  const byDay = [...all.keys()].slice(0, 21).concat(queue.flatMap((x, i) => i % 4 === 3 && TITLED[(i - 3) / 4] != null ? [x, TITLED[(i - 3) / 4]] : [x]), [...all.keys()].slice(126)), no = n => byDay.indexOf(n) + 1; // no: the number people see
+  const early = [...all.keys()].slice(0, 21).concat(queue.flatMap((x, i) => i % 4 === 3 && TITLED[(i - 3) / 4] != null ? [x, TITLED[(i - 3) / 4]] : [x])), byDay = early.slice(0, 25), hardOnes = early.slice(25), easyOnes = [...all.keys()].slice(126);
+  const heat = n => all[n].reduce((s, p) => s + (p.cards[0].full ? 3 : 0) + p.cards.reduce((t, c) => t + c.also.length * 2 + (c.trap >= 0 ? 1 : 0), 0), 0);
+  while (hardOnes.length || easyOnes.length) byDay.push(...easyOnes.splice(0, hardOnes.length ? 3 : 7), ...hardOnes.splice(0, easyOnes.length ? 4 : 7).sort((a, b) => heat(a) - heat(b)));
+  const no = n => byDay.indexOf(n) + 1; // no: the number people see
   const todays = () => byDay[dayNo() % all.length], open = () => byDay.slice(0, dayNo()).filter(i => i !== todays());
+  // Every group has two hints, easiest group first: what the four have in common, then two of its cards. Each costs 3 points, never a mistake.
+  const hinted = z => Object.values(z.hint || {}).reduce((s, n) => s + n, 0);
   // Colors go from the easiest group to the hardest. A group is harder when its cards look like they belong elsewhere, when other cards look like they belong in it, or when a word is missing.
   const tone = n => { const hard = all[n].map((p, g) => (p.cards[0].full ? 3 : 0) + all[n].flatMap(q => q.cards).reduce((s, c) => { const to = [...c.also, ...(c.trap >= 0 ? [c.trap] : [])]; return s + (c.g === g ? to.length * 2 : to.includes(g) ? 1 : 0); }, 0)), l = [0, 1, 2, 3].sort((a, b) => hard[a] - hard[b] || a - b); return hard.map((_, g) => l.indexOf(g)); };
   const byName = new Map(people.flatMap(p => [[p.full, p.slug], [p.name, p.slug]]).concat([['Quagmire', 'quagmire']])), starts = n => { const l = people.filter(p => p.name.startsWith(n + ' ')); return l.length === 1 ? l[0].slug : ''; };
@@ -42,19 +48,23 @@ const startPuzzles = h => {
       const got = [...solved(), ...shown], left = TRIES - misses(z);
       at('[data-got]').innerHTML = got.map(row).join(''); at('[data-got]').hidden = !got.length;
       at('[data-cards]').innerHTML = order.filter(i => !got.includes(cards[i].g)).map(i => { const c = cards[i]; return `<button data-card="${i}" aria-pressed="${picked.includes(i)}" style="--n:${widest(c.name)}">${mug(c)}<span>${esc(soft(c.name)).replace('___', '<u aria-label="blank">&nbsp;&nbsp;&nbsp;&nbsp;</u>')}</span></button>`; }).join('');
-      at('[data-left]').innerHTML = `Mistakes left: <b>${left}</b> <span aria-hidden="true">${'<i></i>'.repeat(left)}</span>`; buttons();
+      at('[data-left]').innerHTML = `Mistakes left: <b>${left}</b> <span aria-hidden="true">${'<i></i>'.repeat(left)}</span>`; clue(got); buttons();
     };
+    // the last hint stays up until its group is found
+    const easiest = got => [0, 1, 2, 3].filter(g => !got.includes(g)).sort((a, b) => tones[a] - tones[b])[0];
+    const clue = got => { const g = easiest(got), n = z.hint?.[g] || 0, p = at('[data-hint-on]'), two = order.filter(i => cards[i].g === g).slice(0, 2).map(i => cards[i].name).sort(); p.hidden = !n; p.innerHTML = n ? `Hint: four of these go under <b>${esc(all[z.n][g].label)}</b>${n > 1 ? `. Two of them are <b>${esc(two[0])}</b> and <b>${esc(two[1])}</b>` : ''}.` : ''; };
     const buttons = () => { if (!at('[data-check]')) return; at('[data-check]').setAttribute('aria-disabled', picked.length !== 4); at('[data-clear]').setAttribute('aria-disabled', !picked.length); };
     if (isDone(z)) { over(z, today); return; }
-    el().innerHTML = `<h2>${today ? 'Sort it out' : `Sort it out, puzzle ${no(z.n)}`}</h2><p>Find four groups of four. Some cards look like they fit in two places, but there is only one way to sort them all. Yellow is the easiest group, then green, blue, and purple.${today ? ' It pays 20 points, minus 3 for each mistake, plus 1 for each day in a row, up to 10.' : z.paid ? ' You already took your shot at the points here, so this one is just for fun.' : ' It pays 8 points, minus 1 for each mistake.'}</p>
-    <ul class="so-got" data-got hidden></ul><div class="so-table"><div class="so-cards" data-cards role="group" aria-label="Cards"></div><p class="so-pop" data-pop aria-hidden="true"></p></div><p class="so-say" data-say role="status"></p><p class="so-left" data-left></p>
-    <div class="row so-do"><button class="btn go" data-check>Submit</button><button class="btn" data-mix>Shuffle</button><button class="btn" data-clear>Deselect all</button></div><div class="row"><a class="lk" href="#play/sort/more">Older puzzles</a><a class="lk" href="#play">Leave the game</a></div>`; paint();
+    el().innerHTML = `<h2>${today ? 'Sort it out' : `Sort it out, puzzle ${no(z.n)}`}</h2><p>Find four groups of four. Some cards look like they fit in two places, but there is only one way to sort them all. Yellow is the easiest group, then green, blue, and purple.${today ? ' It pays 20 points, minus 3 for each mistake or hint, plus 1 for each day in a row, up to 10.' : z.paid ? ' You already took your shot at the points here, so this one is just for fun.' : ' It pays 8 points, minus 1 for each mistake or hint.'}</p>
+    <ul class="so-got" data-got hidden></ul><div class="so-table"><div class="so-cards" data-cards role="group" aria-label="Cards"></div><p class="so-pop" data-pop aria-hidden="true"></p></div><p class="so-hint" data-hint-on hidden></p><p class="so-say" data-say role="status"></p><p class="so-left" data-left></p>
+    <div class="row so-do"><button class="btn go" data-check>Submit</button><button class="btn" data-hint>Hint</button><button class="btn" data-mix>Shuffle</button><button class="btn" data-clear>Deselect all</button></div><div class="row"><a class="lk" href="#play/sort/more">Older puzzles</a><a class="lk" href="#play">Leave the game</a></div>`; paint();
     el().onclick = e => {
       const b = e.target.closest('[data-card]');
       if (b) {
         const i = +b.dataset.card; if (picked.includes(i)) picked = picked.filter(x => x !== i); else if (picked.length < 4) picked.push(i); else { say('You already have four. Take one out first.'); return; }
         b.setAttribute('aria-pressed', picked.includes(i)); say(picked.length ? `${picked.length} of 4 picked.` : ''); buttons(); return;
       }
+      if (e.target.closest('[data-hint]')) { const g = easiest(solved()), n = z.hint?.[g] || 0; if (n > 1) { say('That is every hint for this group. Find it, and you can get one for the next.'); return; } z.hint = { ...z.hint, [g]: n + 1 }; save(); clue(solved()); say(at('[data-hint-on]').textContent); return; }
       if (e.target.closest('[data-mix]')) { order.splice(0, order.length, ...shuffle([...order])); paint(); at('[data-mix]').focus({ preventScroll: true }); return; }
       if (e.target.closest('[data-clear]')) { picked = []; el().querySelectorAll('[data-card]').forEach(x => x.setAttribute('aria-pressed', false)); say(''); buttons(); return; }
       if (!e.target.closest('[data-check]')) return; if (picked.length !== 4) { say('Pick four cards first.'); return; }
@@ -83,13 +93,13 @@ const startPuzzles = h => {
   };
   const finish = (z, today) => {
     if (z.tries.length && right(z.n, z.tries[0]) && tone(z.n)[cardsOf(z.n)[z.tries[0][0]].g] === 3) F.purple = 1; const found = z.tries.filter(t => right(z.n, t)).length, m = misses(z), before = F.sort[z.n]?.paid;
-    if (today) { const y = new Date(z.day + 'T12:00'); y.setDate(y.getDate() - 1); if ((F.sortLast || '') < z.day) { F.sortStreak = F.sortLast === day(y) ? (F.sortStreak || 0) + 1 : 1; F.sortLast = z.day; } F.best.sortStreak = Math.max(F.best.sortStreak || 0, F.sortStreak); F.sort[z.n] = { n: z.n, tries: z.tries, won: z.won, ...(F.sort[z.n]?.did ? { did: 1 } : {}) }; }
+    if (today) { const y = new Date(z.day + 'T12:00'); y.setDate(y.getDate() - 1); if ((F.sortLast || '') < z.day) { F.sortStreak = F.sortLast === day(y) ? (F.sortStreak || 0) + 1 : 1; F.sortLast = z.day; } F.best.sortStreak = Math.max(F.best.sortStreak || 0, F.sortStreak); F.sort[z.n] = { n: z.n, tries: z.tries, won: z.won, ...(z.hint ? { hint: z.hint } : {}), ...(F.sort[z.n]?.did ? { did: 1 } : {}) }; }
     const kept = F.sort[z.n]; if (z.won && !before) F.sorted = (F.sorted || 0) + 1; if (z.won || before) kept.paid = 1; if (z.won) kept.did = 1; save();
-    const n = today ? z.won ? 20 - m * 3 + Math.min(10, F.sortStreak) : found * 2 : before ? 0 : z.won ? 8 - m : found; win(n); if (z.won) party(); return () => over(z, today, true, n);
+    const n = today ? z.won ? Math.max(5, 20 - (m + hinted(z)) * 3) + Math.min(10, F.sortStreak) : Math.max(0, found * 2 - hinted(z)) : before ? 0 : z.won ? Math.max(1, 8 - m - hinted(z)) : Math.max(0, found - hinted(z)); win(n); if (z.won) party(); return () => over(z, today, true, n);
   };
   const over = (z, today, fresh, paid = null) => {
     const m = misses(z), cards = cardsOf(z.n), tones = tone(z.n), grid = z.tries.map(t => t.map(i => squares[tones[cards[i].g]]).join('')).join('\n');
-    const text = `Family Guy Sort it out, puzzle ${no(z.n)}: ${z.won ? m ? `solved with ${plural(m, 'mistake')}` : 'solved with no mistakes' : 'not this time'}${today && F.sortStreak > 1 ? `, ${F.sortStreak} days in a row` : ''}\n${grid}\n`;
+    const text = `Family Guy Sort it out, puzzle ${no(z.n)}: ${z.won ? m ? `solved with ${plural(m, 'mistake')}` : 'solved with no mistakes' : 'not this time'}${hinted(z) ? ` (${plural(hinted(z), 'hint')})` : ''}${today && F.sortStreak > 1 ? `, ${F.sortStreak} days in a row` : ''}\n${grid}\n`;
     el().innerHTML = `${endBox({ head: z.won ? m ? 'Sorted!' : 'Sorted, with no mistakes!' : 'Not this time', pay: paid, stamp: z.won ? m ? 'Solved!' : 'Perfect!' : '', say: `${z.won ? m ? `You solved it with ${plural(m, 'mistake')}. ` : '' : `You found ${z.tries.length - m} of the 4 groups. `}${today ? `${F.sortStreak > 1 ? `That is ${F.sortStreak} days in a row. ` : ''}A new one comes at midnight.` : `This was puzzle ${no(z.n)}.`}`,
       row: `${today ? '<a class="btn go" href="#play/sort/more">Play an older puzzle</a>' : '<button class="btn go" data-over>Play it again</button>'}<button class="btn" data-copy>Copy my result</button>${today ? '' : '<a class="lk" href="#play/sort/more">Older puzzles</a>'}<a class="lk" href="#play">More games</a>` })}<p role="status" data-said></p>${stats()}${today ? '<p>Everybody gets the same puzzle today. This is how your guesses went:</p>' : ''}
     <div class="so-grid" role="img" aria-label="${plural(z.tries.length, 'guess').replace(/guesss$/, 'guesses')}, ${plural(m, 'mistake')}">${grid.split('\n').map(l => `<div>${l}</div>`).join('')}</div>
@@ -114,7 +124,7 @@ const startPuzzles = h => {
   };
   const archive = () => {
     const l = open().reverse(), did = n => F.sort[n]?.won || F.sort[n]?.did; el().onclick = null;
-    el().innerHTML = `<h2>Older puzzles</h2><p>Every puzzle lands here the day after it comes out. Each one pays 8 points the first time, minus 1 for each mistake. <b>${l.filter(did).length} of ${l.length} solved.</b></p><div class="row"><a class="btn go" href="#play/sort">Today's puzzle</a>${back}</div>
+    el().innerHTML = `<h2>Older puzzles</h2><p>Every puzzle lands here the day after it comes out. Each one pays 8 points the first time, minus 1 for each mistake or hint. <b>${l.filter(did).length} of ${l.length} solved.</b></p><div class="row"><a class="btn go" href="#play/sort">Today's puzzle</a>${back}</div>
     <ul class="so-old">${l.map(n => { const z = F.sort[n], s = did(n) ? 'Solved' : !z || !z.tries.length ? z?.paid ? 'Play again' : 'Not played' : z.won ? 'Solved' : isDone(z) ? 'Missed' : 'Started'; return `<li class="${s === 'Solved' ? 'done' : ''}"><a href="#play/sort/${no(n)}"><b>Puzzle ${no(n)}</b><span>${s}</span></a></li>`; }).join('')}</ul>`;
   };
 

@@ -58,6 +58,8 @@
 14|5|R|Music|Happy|Peter also listens to the Pharrell Williams hit as he drives.
 14|5|R|Books & stage|The Bell Jar|Brian tells Chris that Spider-Man wrote the Sylvia Plath novel, with alarming results.
 14|5|R|Books & stage|Portnoy's Complaint|Brian says the Philip Roth novel concerns a man bothered by noise from a port.
+14|5|R|Movies|Rocky|Peter wants to share Chris's new taste for French cinema, so he studies up with this boxing movie dubbed into French.
+14|5|R|People|Lenny Kravitz|Peter tells Chris that the way to look worldly is to dress like this rocker, with one piece from every part of the globe.
 14|5|L|Hidden details|The last white domino|Stewie calls the sale of Thelma's old house the fall of the block's last "white domino." The buyer turns out to be white anyway.
 14|5|L|Hidden details|Teenage Peter guesses wrong|Peter's teenage prediction about Doogie Howser's love life is a joke on Neil Patrick Harris, who is openly gay.
 14|5|L|Callbacks across seasons|Peter lists his future jobs|On the tape, young Peter is glad he will never be stuck in a toy factory, on a fishing boat, or in a brewery. He went on to work at all three.
@@ -410,11 +412,13 @@
 14|10|L|Hidden details|The pizza never shows up|Sujin says her guests will only pick at the Korean food before she serves pizza. At dinner they eat what she cooked, and no pizza is seen.
 14|10|L|Small facts|Quagmire becomes a grandfather|Sujin has kept Quagmire's old cat, Buttercup, who had kittens after he left. She tells him that this makes him a grandfather.
 14|10|L|Small facts|Quagmire's quiet hobby|Along with his acting past, this episode reveals that Quagmire likes to polish rocks.
+14|10|L|Small facts|Quagmire's jokes have a source|Joe asks where he will get his wiener jokes if Quagmire stays in Korea. Quagmire confesses that they all came out of a book.
 14|20|R|Movies|Eat Pray Love|Stewie struggles to remember the name of a Julia Roberts movie, and this travel romance is the one he means.
 14|20|R|Movies|Slumdog Millionaire|Brian's turn on a game show restages this film, with a cricket question and the same actor, Anil Kapoor, as host.
 14|20|R|TV|Kaun Banega Crorepati|Brian goes on this Indian quiz show to repay the cost of Padma's canceled wedding. He gets the very first question wrong.
 14|20|R|Places|Bangalore|Brian and Stewie track Padma to a call center in this Indian city, where she stands up so that they can spot her.
 14|20|R|Movies|Bollywood|The ending imitates this film industry's big dance numbers, putting the Griffins and Padma's family in Indian dress for one last song.
+14|20|R|Movies|Life of Pi|The Bollywood-style opening puts Stewie in a small boat with Brian as the tiger, like the castaways in this film.
 14|20|L|Small facts|A tiger ends Brian's dance|Brian joins the big closing number and is mauled by a Bengal tiger. Everyone else goes right on dancing.
 14|20|L|Small facts|Joe is the Big Cheese|Joe is a star at the bingo hall, where the players call him "The Big Cheese." Then Peter wins a game and takes his place.
 14|20|L|Small facts|Lois's secret weapon at bingo|When Peter refuses to give Joe back his spot, Lois sets Meg and Chris loose on him until he gives up and goes home.
@@ -511,6 +515,11 @@
 14|3|L|Behind the scenes|Who plays the robots|Impressionist Josh Robert Thompson is credited as Stewie's robots, and Fred Tatasciore plays Buffalo Bill.
 14|3|L|Callbacks across seasons|Stewie's next homemade friend|Stewie tries again in "Bri, Robot," and this time he builds a robot version of Brian. Even the title is a second pun on "I, Robot."
 14|3|L|Callbacks across seasons|Peter comes clean about The Simpsons|A drunk Peter admits that his show took a lot from "The Simpsons."
+14|3|L|Small facts|Consuela tries stand-up|Brian shares the bill at the Chuckle Bucket with Consuela. Her whole act is the word "no."
+14|3|L|Small facts|Six Flags is all kids in coats|Stewie and Lyle topple over in their trench coat and expose the ride attendant as two stacked children as well. The manager who comes running looks like two more, and the story makes the newspaper.
+14|3|L|Small facts|Lois likes her own post|Nobody has responded to anything Lois put on Facebook. She gives one of her own posts a like to get things rolling.
+14|3|L|Small facts|The mattress had a second career|Peter finally tracks down his old mattress at a warehouse where adult films are made. The crew was using it as a table.
+14|3|L|Small facts|Lyle's initiation drink|To join the robots' clique, Stewie has to drink a bottle of garlic blue cheese dressing. Then Lyle orders him to put it all back in the bottle without spilling any.
 14|9|L|Small facts|Officially an accident|Joe tells Cleveland that the police consider the shooting an accident. That does not satisfy him, and he takes his case to television.
 14|9|L|Small facts|Orders from above|Joe does not want to arrest Peter at the fire. His superiors tell him to, hoping to calm the crowd.
 14|9|L|Small facts|The Griffins are shunned|After Cleveland's television appeal, the whole Griffin family becomes unwelcome around town.
@@ -528,18 +537,31 @@
 14|20|L|Small facts|A very public breakup|Brian learns that Padma is engaged at a party with her family. She ends the engagement in front of everyone.
 14|20|L|Small facts|The groom gets a sister|Padma's former fiance does not leave empty-handed. Her father offers him her younger sister.
 14|20|L|Small facts|The game show was Stewie's idea|Brian promises to pay for the wedding even though he is broke, and Stewie suggests that he try to win the money on television.
+14|20|L|Small facts|Peter becomes the Bingo Captain|Joe is content to be called the Big Cheese at bingo. When Peter takes over, he gives himself a title, the Bingo Captain, and a costume to go with it.
 14|2|L|Small facts|The question that starts it all|Cleveland mentions that Father's Day is near, and Peter wonders why nobody has ever been introduced to Joe's father.
 14|2|L|Small facts|Cleveland plans the swap|After the horse idea flops, Cleveland suggests that Peter and Joe trade outfits and lives.
 14|2|L|Small facts|Joe among the Griffins|While Peter plays Joe, the real Joe stays at the Griffins' house. The family cannot work out what he is doing there.
 14|2|L|Small facts|Garbage duty ends the act|Bud sees Joe hauling trash outside, so Peter goes over to order him back indoors. That argument becomes the fight that exposes the truth.
 14|2|L|Small facts|Tom Cruise comes to daycare|Stewie thinks that he is rid of Tom Cruise until the star pops up at playtime. Stewie bolts for home and tells Brian, who has his doubts.
 14|2|L|Small facts|The trap in the park|Stewie and Brian choose the park as the place to snare their tiny movie star.
+14|2|L|Small facts|Tom Cruise on a tricycle|The pint-size Tom Cruise does not take rejection well. He lurks outside the Griffins' house on a child's tricycle.
+14|2|L|Small facts|Cleveland's week in the hat|Cleveland ends the episode in a Toronto Raptors hat. It was a Father's Day present, and he has to wear it for the customary week.
+14|2|L|Small facts|Caught in a shoe box|Stewie and Brian do not need a big trap for the miniature Tom Cruise. Stewie plays bait, and Brian catches the actor in a shoe box.
+14|2|L|Small facts|Joe spends the visit as Peter|Peter squeezes into a huge corset to pass for Joe. Joe waits at the Griffins' house dressed as Peter, fake glasses included, and takes them off for the big reveal.
 14|1|L|Hidden details|Same pills, opposite results|The attention medicine leaves Stewie in a daze. Brian takes the same prescription and becomes a man possessed.
 14|1|L|Small facts|Quagmire proves it with dinner|Nobody expects much when Quagmire has the guys over to eat. The food is so good that they tell him to try television.
 14|1|L|Small facts|Quagmire fires Peter first|Peter's clowning gets him kicked off their joint show by Quagmire. The producer promptly gives him a program of his own.
 14|1|L|Small facts|Too loud next door|Quagmire cannot film in peace because of the racket from Peter's show, so he insists that one of them must leave.
 14|1|L|Small facts|Cleveland helps Peter|Peter's teammate for the cook-off is Cleveland.
 14|1|L|Small facts|Winning is not enough|Quagmire keeps his show after the cook-off, then decides that he would rather have Peter as a friend.
+14|1|L|Small facts|Junior Chef Peter's hand warmer|While Quagmire cooks, Peter is supposed to post kitchen tips on the screen. One of them is about keeping your hands warm at a football game with a bottle of your own pee.
+14|1|L|Small facts|The dehumidifier show|On his attention pills, Stewie takes Rupert down to the basement to admire all the water that has collected in the dehumidifier. It amazes him.
+14|1|L|Small facts|Stewie schedules a blink|Before a trip to Hartford, a heavily medicated Stewie announces that he should wet his eyes first. Then he shuts and opens them very slowly.
+14|1|L|Small facts|Erica pays for the lettuce trick|Quagmire tosses a head of lettuce and slices it in midair. Peter tries the same move, misses the lettuce, and sends his knife flying into Erica offstage.
+14|1|L|Small facts|How Joe burns down the cook-off|Asked to look up a recipe, Joe says that he is not a good reader and throws the cookbook down. It starts a chain reaction of vegetables, wine bottles, and a running mixer that ends in a fire.
+14|1|L|Small facts|The winning dish is tartar sauce|Peter has eaten his whole entry, so Quagmire only needs something on his plate. A warm packet of tartar sauce from Joe wins him the cook-off.
+14|1|L|Small facts|Page two of the teacher's manual|Stewie's teacher does not need long to settle on pills. Her manual is three pages long, and page two says that difficult students should be medicated.
+14|1|L|Small facts|A voice cast of one|Brian does not stop at writing Space Shire 7. He also records every voice for it himself.
 14|7|L|Small facts|Lois is flattered|Peter stews over Quagmire's crush for days, while Lois finds the whole thing funny.
 14|7|L|Small facts|The fear behind Peter's anger|Peter confesses that he is scared Lois will leave him. She promises that she is staying, but he still wants Quagmire punished.
 14|7|L|Hidden details|Peter's toothpick leads to the crush|Peter and Lois run into Quagmire and Ida only because Peter goes back for a new toothpick. They sit down together, and Quagmire is smitten.
@@ -549,6 +571,8 @@
 14|7|L|Small facts|Carter was watching the kids|Peter and Lois have a night out only because Lois's father is babysitting. They get home from dinner to find Carter ready to be relieved.
 14|7|L|Behind the scenes|A fast answer to Westeros|The "Game of Thrones" scene that Quagmire's walk copies was first shown in June 2015. This version was on the air by November.
 14|7|L|Hidden details|The Browns at the cookout|Cleveland's family turns up in small roles for a second week in a row. Kevin Michael Richardson is credited as Cleveland Jr.
+14|7|L|Small facts|The Griffins' staircase ghost|Brian mentions that a colonial woman died falling down the family's stairs and that her ghost is still around. Peter's policy is to pretend that he does not see her.
+14|7|L|Small facts|Chris really does know the Turtles|Chris says he hurt himself lifting sewer covers to visit his friends below. It sounds crazy until Donatello brings flowers to his hospital bed and asks him to stop.
 14|4|L|Small facts|Four against one|The guys work up the nerve to rush the man with the hook only after they realize that he is outnumbered.
 14|4|L|Small facts|Cleveland pitches what he sees|Cleveland's zombie idea takes place in a deserted hospital, not much of a leap for somebody pitching it inside a deserted asylum.
 14|5|L|Small facts|It begins with a letter|Peter's trip to his mother's old place is set off by a letter from her estate.
@@ -557,12 +581,19 @@
 14|5|L|Small facts|Making up at the zoo|Chris finds Peter at the panda exhibit and tells him the thing Peter feared most: he wants to grow up to be just like his dad.
 14|5|L|Small facts|First, a word about Vodka Beer|The episode begins with a made-up commercial for a drink called Vodka Beer.
 14|5|L|Behind the scenes|The writer at the airport|Chris Sheridan, another of the show's writers, is the voice of a man in an airport.
+14|5|L|Small facts|World's Greatest Sun|Peter tries to win Chris back with a personalized mug, but the last word is spelled "Sun." Chris, now cultured, asks what idiot made it.
+14|5|L|Small facts|Eleven minutes was enough|Peter goes to a lot of trouble to recover his adult collection from his mother's house. Eleven minutes later, he swears off it for good.
+14|5|L|Small facts|Lois is no substitute|With Chris off being cultured, Peter has nobody to throw biscuits at during dinner. He tries one on Lois and says that it is not the same.
 14|11|L|Small facts|Lois's ideas are ignored|Lois suggests sensible ways to raise college money. Peter goes with a metal detector.
 14|11|L|Small facts|Still practicing|When Brian comes to talk Stewie out of show business, the baby is busy with the drills his parents assigned him.
 14|8|L|Small facts|Joe calls their bluff|The guys invent a look-alike contest to keep Joe away from the bull run. Joe shows up ready to compete, so they have no choice but to bring him along.
 14|8|L|Small facts|Blame the advertisement|The disastrous bull run starts with an ad. Peter, Cleveland, and Quagmire see it and sign up, planning to leave Joe out.
 14|8|L|Behind the scenes|Biden is an impression|The real vice president does not appear. Josh Robert Thompson, who later played President Trump for "Trump Guy," does the voice.
 14|8|L|Behind the scenes|The angry husband|Ralph Garman, a regular voice around Quahog, plays Vic, the Navy SEAL who chains Brian up in the yard.
+14|8|L|Small facts|Peter's overpass pun|Peter sets Lois up with a joke about a "damn" overpass while admitting that he dropped a TV/VCR combo from it. They both laugh until he says that it hit a school bus.
+14|8|L|Small facts|Bonnie has one request|Lois offers Bonnie any help she needs after Joe's accident. Bonnie asks her to pick up the mail forever, because she is leaving.
+14|8|L|Small facts|Everything Joe needs, in his mouth|The guys leave a fully paralyzed Joe on his own with a can of chili, a can opener, a magazine, and the TV remote. Peter puts all of it in Joe's mouth.
+14|8|L|Small facts|The dentist put it there|The tracker that leads Stewie to Brian is not a normal pet chip. It was slipped into his neck while he was having a rotten tooth pulled.
 14|18|L|Hidden details|Two cities, one newsman|The handsome reporter being groomed to replace Tom Tucker is named Dallas Portland, which is just two American cities stuck together.
 14|18|L|Small facts|A fan club for Dallas|The neighborhood wives gather to watch new reporter Dallas Portland on the news. That leaves Peter alone, so he takes his complaints to Jerome at the Clam.
 14|18|L|Small facts|It all began with underwear|Peter ruins Lois's underwear during one of his stunts. Her trip to replace it is the reason the family goes to the mall and leaves without him.
@@ -570,8 +601,12 @@
 14|18|L|Small facts|Ratings save Tom's job|Tom Tucker is not rehired out of kindness. The rooftop drama pulls in so many viewers that Quahog 5 gives him his desk back.
 14|18|L|Banned, cut, and changed|Peter takes Tom to a fight|To make Tom Tucker seem younger, Peter takes him to a mixed martial arts match on the DVD. Tom is horrified, because one of the fighters has clearly been dead for some time.
 14|9|L|Small facts|Not a dry eye in court|Cleveland Jr.'s testimony has the whole courtroom crying. Then Carter's lawyer gets up and starts taking him apart.
+14|9|L|Small facts|Meg rules the breakfast table|The Griffins claim things such as the napkin by calling them first, and Meg is the fastest. When Brian tries to reserve the pizza box early, she explains that you can only call it as it happens.
+14|9|L|Small facts|Peter's jail reading|Peter passes the time behind bars with the owner's manuals for the family's appliances. He is hoping to learn how to reset the clock on the coffee maker.
+14|9|L|Small facts|The hole in Chris's pocket|Stewie has planted notes in Brian's pockets, then sends him to check Chris's. Brian finds no note, only a hole in the bottom, and Chris thanks him.
 14|9|R|People|Chris Brown|Carter's lawyer tries to make Cleveland Jr. look guilty because he has the same last name as this singer.
 14|9|R|People|Jay-Z|The lawyer uses the rapper's words in court as if they were evidence against Cleveland Jr.
+14|9|R|Books & stage|Cyrano de Bergerac|The neighborhood watch beats up a long-nosed man in the bushes who is feeding lines to a suitor, as in this play. The suitor repeats every scream, and the lady on the balcony has a prompter, too.
 14|15|L|Small facts|Dinner at Glenn Close's|One of Stewie's recurring dreams is a dinner party with Glenn Close as host. Brian gets to chat with her there while Stewie is still on his way.
 14|15|L|Small facts|The nightmares start at preschool|The monster first finds Stewie in a dream about his preschool. After that, it follows him from one dream to the next.
 14|15|L|Small facts|Staying awake does not work|Stewie vows never to sleep again, but he soon nods off. He dreams that he is drowning and that the monster has caught him.
@@ -592,6 +627,11 @@
 14|6|L|Small facts|Why Karen picks the Griffins|Karen normally spends Thanksgiving with her mother. That is not possible this year, so she writes to her estranged brother.
 14|6|L|Callbacks across seasons|Milk and a rodeo|Meg's montage of misery also has the rodeo practice from "Dial Meg for Murder" and a spray of milk from "Peter's Got Woods."
 14|6|L|Small facts|Touch football with a pro|A friendly family football game goes badly for Peter when Karen flattens him and then finishes with her trademark wrestling move.
+14|6|L|Small facts|Karen names the chin|Karen greets Quagmire as "chin nuts." Quagmire is stunned by how accurate it is, and Joe cannot believe that none of them ever noticed.
+14|6|L|Small facts|Hypnosis fixes the wrong problem|Quagmire hypnotizes Peter to take him back to the root of his fear of Karen. Peter uses the trip to ask whether his husky jeans can be cut into swim shorts.
+14|6|L|Small facts|Maxi has a backstory|Peter's wrestling character comes with a family tree. Maxi is short for Maxine Patricia, after her father, Maxwell Patrick.
+14|6|L|Small facts|Cleveland's painkiller plan|Cleveland tells Peter that he will get hooked on painkillers at some point anyway, so he should start now. Training stops with everyone flat on the couch.
+14|6|L|Small facts|Nobody told Meg about fake chairs|Wrestlers normally swing prop chairs. Meg grabs a real one, and that is why Aunt Karen ends the episode in a coma.
 14|12|R|Places|Disney's Grand Californian Hotel|Kelsey Grammer took his famous tumble at a preview event for this Anaheim hotel. Peter counts the clip among his favorites.
 14|12|R|TV|Black-ish|Anthony Anderson was starring in this sitcom when Carter demanded to speak with him.
 14|12|R|History & news|Nigerian prince scam|Peter and Carter fall for this notorious email con, which asks for money up front and promises a fortune later.
@@ -611,6 +651,11 @@
 14|4|R|People|John Goodman|He is the star of "Cereal Killer," the horror movie that the guys make out of their night at the asylum.
 14|4|R|History & news|Ku Klux Klan|The caretaker whom the guys killed and buried turns out to have been a leader of this hate group.
 14|4|L|Behind the scenes|The writer plays a burglar|Chris Sheridan wrote the script and also has two small voice parts, a cat burglar and an agent.
+14|4|L|Small facts|Maniac Pope 2|The guys line up for a slasher sequel called "Maniac Pope 2: Thou Shalt Not Live." Its killer beheads people while blessing them with a sword.
+14|4|L|Small facts|Beef stew at the movies|The theater showing the guys' horror movie brings food to your seat. Cleveland is delighted that the menu includes beef stew.
+14|4|L|Small facts|Mayor West waited for his moment|When Brian, Stewie, and Chris finally escape the sauna, Adam West is standing right outside. He is there to tell them how steamed they look.
+14|4|L|Small facts|The threat on the wall was Peter's|"Dead by Dawn" on the asylum wall scares everybody until it turns out that Peter is the one who wrote it.
+14|4|L|Small facts|Quagmire's terrible alibi|Quagmire insists that he was somewhere else on the night of the killing. His proof is a photo so badly edited that it helps nobody.
 14|15|R|Movies|A113|Lois's driver's license in Stewie's dream has this code, which animators have hidden in films for decades.
 14|15|R|Places|Block Island|Lois tells Peter that he can hold it, because he managed to on the ferry to this Rhode Island getaway.
 14|11|R|Brands & games|Denny's|A fried egg in a cutaway is horrified to find out that it has ended up at this diner chain.

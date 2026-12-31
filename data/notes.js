@@ -826,6 +826,7 @@ const NOTES_RAW = String.raw`
 3|12|L|Behind the scenes|Povenmire drew from his own life|Director Dan Povenmire used his own experiences to give the show's visuals more realism, and MacFarlane let him invent gags to fill spare time.
 3|12|L|Behind the scenes|The director knew the South|Dan Povenmire grew up in the Deep South. His childhood inspired the background gag of a local casually kicking a body into the river.
 3|12|L|Behind the scenes|Dakota Fanning is in this one|Dakota Fanning is among the guest voices, with Brian Dunkleman, Kathleen Wilhoite, Ralph Garman, and Waylon Jennings.
+3|12|L|Hidden details|The Cap'n helped phone hackers|Peter only finds an old Crunch Berry, but the cereal once hid something better. A toy whistle packed in 1960s boxes hit the exact tone that let people make free phone calls.
 3|13|R|Books & stage|The New Yorker|Peter stands at a newsstand for days trying to understand one of the magazine's cartoons.
 3|13|R|People|Bill Gates|The Microsoft founder has a seat at Carter Pewterschmidt's poker table.
 3|13|R|People|Ted Turner|The media mogul plays in Carter's poker game even though Carter wanted him left out.
@@ -966,6 +967,7 @@ const NOTES_RAW = String.raw`
 3|20|L|Hidden details|Brian borrows Triumph's catchphrase|Brian insults Stewie with the signature put-down of Triumph, the Insult Comic Dog, one cartoonish talking dog quoting another.
 3|20|L|Hidden details|What the Munich guide shouts|The angry guide yells in German for Brian to sit, be quiet, and stop insulting Germany. The last sentence has its words in the wrong order for proper German.
 3|20|L|Hidden details|Landmarks in the title cards|Brian and Stewie pass the Eiffel Tower, the Leaning Tower of Pisa, a Venetian gondola, Stonehenge, and the Parthenon in the opening credits. The Union Flag and the Pope also appear.
+3|20|L|Hidden details|KISS plays the first gold record|The old standard that Peter Criss and Ace Frehley choose has a place in history. Glenn Miller's "Chattanooga Choo Choo" earned the first gold record ever presented, in 1942.
 3|21|R|TV|The Little Rascals|"Li'l Griffins" recasts the regulars as neighborhood kids with a boys-only club, copying this classic comedy series.
 3|21|R|People|Kelly Ripa|Peter's first wish is to see this talk show host off camera, and she turns out to be a heart-eating alien. Ripa plays herself.
 3|21|R|People|Justin Timberlake|With new shape-shifting powers, Peter helps Meg get hold of a lock of this pop star's hair.
@@ -1482,6 +1484,7 @@ const NOTES_RAW = String.raw`
 4|16|L|Callbacks across seasons|Stewie takes over the banana suit|The dancing banana gag comes back in "The Big Bang Theory" with Stewie in the costume.
 4|16|L|Behind the scenes|Kirker Butler's first script|This was the first episode written by Kirker Butler. He did "Hell Comes to Quahog" and "Barely Legal" the next season.
 4|16|L|Behind the scenes|A complaint nine months late|The Parents Television Council named this its worst show of the week in August 2006, long after the first broadcast.
+4|16|L|Hidden details|Small World was once much louder|"It's a Tiny World," the ride where Stewie is put to work, copies a Disney boat ride that first played many national anthems at once. It was such a racket that Walt Disney asked the Sherman Brothers for one simple song.
 4|17|R|TV|The Honeymooners|Peter sets off Patrick by dressing in a bus driver's uniform like Ralph Kramden's and repeating his threat.
 4|17|R|People|Jackie Gleason|Patrick's trauma goes back to childhood, when he caught his mother with the comedian.
 4|17|R|Books & stage|Superfudge|Brian finds George W. Bush in a treehouse reading this children's novel and tells him about Hurricane Katrina.
@@ -1652,6 +1655,7 @@ const NOTES_RAW = String.raw`
 4|21|L|Banned, cut, and changed|Why Crystal Pepsi stayed on DVD|The soda pitch was kept to the DVD because television rules barred the show from promoting one product above another.
 4|21|L|Banned, cut, and changed|Meg's outburst was toned down|After the exploding watermelon trick, Meg was written to unleash a string of swearing, but Fox had it swapped for her repeatedly yelling that she hates them.
 4|21|L|Behind the scenes|Guest voices for Quagmire's wedding|Alex Trebek, Bryan Cranston, Adam Carolla, Christy Carlson Romano, Nicole Sullivan, Beth Littleford, and Fred Tatasciore are among the guest voices.
+4|21|L|Hidden details|Coke set out to sink Crystal Pepsi|Peter takes credit for a soda that had a real saboteur. A Coca-Cola executive said that Tab Clear was a kamikaze product, made to fail and drag Crystal Pepsi down with it.
 4|22|R|Brands & games|Dungeons & Dragons|During a bedroom role-play, Peter ignores Lois's scenario and plays a Paladin with 18 charisma, 97 hit points, and a +5 Holy Avenger.
 4|22|R|Movies|The Lord of the Rings|The villain Sauron, shown as a giant burning eye, hunts around for the contact lens he dropped.
 4|22|R|People|Sylvester Stallone|The actor costars in a fake movie titled "What?" that teases his hard-to-follow speech.
@@ -1778,6 +1782,7 @@ const NOTES_RAW = String.raw`
 4|24|L|Behind the scenes|The flapper film was there from the start|The old-time adult movie joke dates back to the very first draft of the script.
 4|24|L|Small facts|Carter feeds lawyers to a rancor|A lawyer who tries to sue Carter is dropped into a pit to fight a rancor, as Luke Skywalker was in "Return of the Jedi."
 4|24|L|Behind the scenes|Not a swipe at The Simpsons|Producer David A. Goodman said the fake early short was not a dig at "The Simpsons" but a joke about how much voices and designs change over time.
+4|24|L|Hidden details|Quagmire's song was already a copy|Quagmire is singing one of Hollywood's boldest borrowings. "Make 'Em Laugh" is so close to Cole Porter's "Be a Clown" that people on the film noticed it at once.
 4|25|R|People|Pat Robertson|The anti-gay film that a priest shows Lois is labeled as a product of the televangelist's invented company.
 4|25|R|Brands & games|Honey Smacks|Mayor West causes a scandal by building a statue of Dig 'Em, the cereal's frog mascot.
 4|25|R|People|Matthew McConaughey|Stewie seizes control of air traffic and sends the actor's private plane into the ocean.
@@ -1847,6 +1852,7 @@ const NOTES_RAW = String.raw`
 4|26|L|Small facts|A crowded reference count|The episode may hold the series record for pop culture nods in one airing, with many of them packed into its first half.
 4|26|L|Behind the scenes|Wild's old movie parody|Writer Wellesley Wild came up with "Fast Talking High Trousers," the 1940s film spoof that Peter and Lois watch.
 4|26|L|Hidden details|The TV stays and Meg goes|At the end, Peter brings the television back inside and leaves Meg out, reversing the final moment of "Poltergeist," in which the father banishes the set.
+4|26|L|Hidden details|Nobody drowned in Stewie's song|There is a famous legend that "In the Air Tonight" is about a man who watched somebody drown. Phil Collins says it is not true and that he made up most of the words on the spot.
 4|27|R|Movies|The Godfather|Trapped in the panic room, Peter finally confesses that he does not like this classic because it "insists upon itself."
 4|27|R|History & news|O.J. Simpson car chase|Nate Griffin's escape includes a nod to the slow police pursuit of the former football star.
 4|27|R|Music|Hot for Teacher|This rock song is among the things referenced in the story of Peter's ancestor Nate Griffin.
@@ -2051,6 +2057,7 @@ const NOTES_RAW = String.raw`
 5|2|L|Behind the scenes|Lucasfilm checks every Star Wars joke|The Darth Vader scene was sent to Lucasfilm for its approval, as the show does with all of its "Star Wars" material.
 5|2|L|Hidden details|Tom goes further than the film|Tom spanks Peter after the ice cream standoff, though no spanking happens in "Kramer vs. Kramer." One does occur in its 1995 Indian remake.
 5|2|L|Banned, cut, and changed|Peter objects with a movie|In a longer DVD scene, Peter tells Tom Tucker that he and Thelma are like the couple in "Harold and Maude" and asks what her grandchildren would think.
+5|2|L|Hidden details|The tape's love song set a record|The Starship hit on Peter's cursed tape made Grace Slick, at 47, the oldest woman to reach number one in the United States. She held the record until Cher's "Believe" in 1999.
 5|3|R|People|Jennifer Love Hewitt|The show exaggerates the actor's figure when she is seen on "Ghost Whisperer."
 5|3|R|Places|United Skates of America|The rink where Peter forgets Meg shares its name with a real chain that has a location in Rumford, Rhode Island.
 5|3|R|TV|The Dukes of Hazzard|The show's orange car, the General Lee, is parked for sale on the dealership's lot.
@@ -2090,6 +2097,8 @@ const NOTES_RAW = String.raw`
 5|3|L|Behind the scenes|The writer wanted Paddy gone|Kirker Butler said on the commentary that Paddy Tanniger was killed off because Butler did not like the character.
 5|3|L|Behind the scenes|Carrie Fisher and other guests|Carrie Fisher is a guest voice, along with Phil LaMarr, Rachael MacFarlane, Fred Tatasciore, and Dave Boat.
 5|3|L|Hidden details|How the ping-pong ball shower works|When Joe hits the last ball out of a window, Peter has Mr. Moose tell a knock-knock joke, which always ended in a flood of balls on "Captain Kangaroo."
+5|3|L|Hidden details|Baby Ruth's name is hard to swallow|The candy maker said that Sloth's favorite bar was named after President Grover Cleveland's daughter Ruth. She had been dead for 17 years by then, and a ballplayer named Babe Ruth was getting very famous.
+5|3|L|Hidden details|The Terminator wanted a Hummer|Brian asks who would buy one of these huge vehicles. Arnold Schwarzenegger pushed for a version that ordinary people could own after he saw an Army convoy, and he bought the first two.
 5|4|R|People|Fred Durst|The Grammys sign at Radio City Music Hall welcomes everyone except the Limp Bizkit singer.
 5|4|R|History & news|Grammy Awards|The Griffins look for Marilyn Manson at this music awards show in New York.
 5|4|R|Places|Radio City Music Hall|The New York theater hosts the Grammys, where the Griffins go to confront Marilyn Manson.
@@ -2270,6 +2279,8 @@ const NOTES_RAW = String.raw`
 5|8|L|Behind the scenes|Guest voices at the junior prom|Drew Barrymore, Garrett Morris, Tamera Mowry, Lisa Wilhoit, Natasha Melnick, and Kerrigan Mahan are among the guests.
 5|8|L|Behind the scenes|MacFarlane's salute to a favorite film|Meg's treatment of the captive Brian in the hotel restages "The King of Comedy," which MacFarlane counts among his favorite movies.
 5|8|L|Hidden details|Police Academy music and logo|Both the academy's emblem and the music that plays as Peter, Quagmire, and Cleveland arrive for training imitate the "Police Academy" films.
+5|8|L|Hidden details|One man invented Cool Whip and Pop Rocks|The dessert topping that Stewie cannot say was the work of food chemist William A. Mitchell. He is also the inventor behind Pop Rocks and Tang.
+5|8|L|Hidden details|Mayor West sent the police to the wrong country|Mayor West sends his officers to Cartagena, Colombia, to look for a character from "Romancing the Stone." The filmmakers were not there either. They shot the jungle adventure mostly in Mexico.
 5|8|R|People|Garrett Morris|He shouts Brian's breakup speech at Meg, just as he used to shout the news on Saturday Night Live.
 5|8|R|Places|Cartagena|Mayor West sends the police force to this Colombian city to look for a character from a movie.
 5|8|R|People|Isaac Newton|Peter calls Lois by the scientist's name when she fails to recognize that he is riding a giraffe.
@@ -2760,6 +2771,8 @@ const NOTES_RAW = String.raw`
 6|3|L|Hidden details|Peter's daydream is a Scrubs joke|Peter grabs Joe's gun in despair when the women take over the Clam, but it is all in his head. He says he was having a Scrubs moment.
 6|3|L|Hidden details|Cleveland complains about his own show|When Cleveland gripes about shows that drop the plot for a joke, he is really describing Family Guy as well as Scrubs.
 6|3|L|Hidden details|The Hitler gag pays off later|The unicycle cutaway comes back a second time, and Peter tells viewers that this was the plan all along.
+6|3|L|Hidden details|The hero in the title lost his name|The episode title comes from the theme of "The Greatest American Hero," about Ralph Hinkley. After John Hinckley Jr. shot President Reagan in 1981, the show hurried to call him Hanley for a while.
+6|3|L|Hidden details|The jukebox anthem was an afterthought|The song the women play at the Clam was recorded in a rush as a B-side. Gloria Gaynor sang "I Will Survive" in a back brace, because she had just had surgery after a fall.
 6|4|R|Movies|The Lake House|Stewie says being left behind by his parents hurts nearly as much as watching this movie.
 6|4|R|People|Kate Winslet|Lois feels like her Titanic character, but Peter insists that somebody else played the part.
 6|4|R|People|Philip Seymour Hoffman|Peter is sure that this actor, and not Kate Winslet, played Rose in Titanic.
@@ -5372,6 +5385,7 @@ const NOTES_RAW = String.raw`
 12|21|L|Behind the scenes|A finale that still won its block|The season ended with 3.88 million viewers, the lowest of the season, yet the episode was the most-watched on Fox's animation block that night.
 7|2|L|Behind the scenes|A writer plays Jesus|Jesus is voiced by staff writer Alec Sulkin, not by one of the visiting celebrities.
 7|3|L|Behind the scenes|A sound editing nomination|Bob Newlan's team was up for a Golden Reel Award for the episode's sound editing. The prize went to Star Wars: The Clone Wars.
+7|3|L|Hidden details|The balloons came from a Rolling Stones show|The song behind the uranium lab joke began in West Berlin. Nena's guitarist saw balloons let go at a Rolling Stones concert in 1982 and thought that they looked like a spaceship.
 7|3|R|People|Adolf Hitler|Stewie dresses up as him to steal uranium, then has to act as his reflection when the real one appears.
 7|3|R|People|"Mean" Joe Greene|The former football star is the unlikely person who hands over the uranium in 1939 Berlin.
 7|3|R|History & news|Academy Awards|The neighbors are at the Griffins' house to watch this show when Mort goes looking for a bathroom.
@@ -5392,6 +5406,9 @@ const NOTES_RAW = String.raw`
 7|7|R|People|Don LaFontaine|The famous movie trailer announcer is heard as himself. LaFontaine died in September 2008, about five months before the episode aired.
 7|7|L|Behind the scenes|Frank Welker plays Megatron again|Frank Welker, the voice of Megatron in the original Transformers cartoon, performs the robot's voice here.
 7|7|L|Behind the scenes|The papers noticed the Bale gag|The Los Angeles Times, the New York Post, and The Guardian all wrote about the Christian Bale scene, which aired soon after the real tape leaked.
+7|7|L|Hidden details|Lola cost Ray Davies a long flight|One line in a song on Brian's list took a trip across an ocean. The BBC would not play "Lola" because it mentioned Coca-Cola, so Ray Davies of the Kinks flew from New York to London and back to replace the brand.
+7|7|L|Hidden details|Peggy Sue used to be Cindy Lou|One name on Brian's list was changed late. Buddy Holly named the song for his niece Cindy Lou, then switched to Peggy Sue, the girlfriend of his drummer.
+7|7|L|Hidden details|Mandy got out of Brandy's way|Brian lists both "Brandy" and "Mandy," and one changed because of the other. Barry Manilow's hit was first recorded as "Brandy." It got a new name so that nobody would mix it up with the Looking Glass song.
 7|10|R|People|Al Gore|The former vice president appears in the Fox News story, voiced by The Office's Ed Helms.
 7|10|R|Movies|Willy Wonka & the Chocolate Factory|Lois runs home with her contract the way Charlie does with his golden ticket in this 1971 film.
 7|10|R|Brands & games|FedEx|The shipping company is in a cutaway about a man who talks extremely fast. Speed talker John Moschitta Jr. is in the cast.
@@ -5896,6 +5913,8 @@ const NOTES_RAW = String.raw`
 14|5|R|Music|Happy|Peter also listens to the Pharrell Williams hit as he drives.
 14|5|R|Books & stage|The Bell Jar|Brian tells Chris that Spider-Man wrote the Sylvia Plath novel, with alarming results.
 14|5|R|Books & stage|Portnoy's Complaint|Brian says the Philip Roth novel concerns a man bothered by noise from a port.
+14|5|R|Movies|Rocky|Peter wants to share Chris's new taste for French cinema, so he studies up with this boxing movie dubbed into French.
+14|5|R|People|Lenny Kravitz|Peter tells Chris that the way to look worldly is to dress like this rocker, with one piece from every part of the globe.
 14|5|L|Hidden details|The last white domino|Stewie calls the sale of Thelma's old house the fall of the block's last "white domino." The buyer turns out to be white anyway.
 14|5|L|Hidden details|Teenage Peter guesses wrong|Peter's teenage prediction about Doogie Howser's love life is a joke on Neil Patrick Harris, who is openly gay.
 14|5|L|Callbacks across seasons|Peter lists his future jobs|On the tape, young Peter is glad he will never be stuck in a toy factory, on a fishing boat, or in a brewery. He went on to work at all three.
@@ -8107,6 +8126,8 @@ const NOTES_RAW = String.raw`
 20|13|L|Small facts|Peter cannot tie his shoes|Peter's friends reveal that he does not know how to tie shoelaces and simply tucks them inside.
 20|13|L|Behind the scenes|The rating changed before broadcast|Ads for the episode listed it as TV-PG-L, but it was shown with the stronger TV-14-DLSV rating.
 20|13|L|Behind the scenes|Written by Patrick Meighan|John Holmquist directed from a script by Patrick Meighan, under production code LACX10.
+20|13|L|Hidden details|The Colonel really was a lawyer|Chris compares his father's courtroom voice to Colonel Sanders, who did practice law in Arkansas for about three years. That career ended when he got into a courtroom fight with his own client.
+20|13|L|Hidden details|Jabberjaw is one of the Stooges|The shark Peter most wants to meet is a mix of two old hits. The craze over "Jaws" helped inspire the character, and his voice is an impression of Curly from the Three Stooges.
 20|14|R|People|Norman Fell|A kingdom on the fantasy map takes its name from the Three's Company actor.
 20|14|R|Places|West Hollywood|The map's "West Westeros" plays on gay districts with "West" in the name, this one above all.
 20|14|R|Places|Mykonos|The Greek island, a popular LGBT travel spot, shows up as a location on the fantasy map.
@@ -8301,6 +8322,8 @@ const NOTES_RAW = String.raw`
 20|19|L|Small facts|Peter's camping lesson|Peter sums up the trip by saying that nothing in life is worth having to sleep on the ground.
 20|19|L|Small facts|Peter's advice to young viewers|Peter tells children to avoid trying anything new, because they will just be punished for it.
 20|19|L|Behind the scenes|Written by Alex Carter|Mike Kim directed from a script by Alex Carter, under production code LACX16.
+20|19|L|Hidden details|That sunrise is over a desert|Quagmire's and Joe's dreams open with "Morning Mood," which many people hear as dawn in Norway. Grieg wrote it for a scene in which the hero is stranded in the Moroccan desert.
+20|19|L|Hidden details|Stewie's doctor lost his period|The Dr Pepper that Stewie takes as medicine has no period after "Dr." The company used one on and off until 1950, then dropped it for good, partly because it made the logo harder to read.
 20|20|R|Brands & games|Ruth's Chris Steak House|Heather's father made the family rich by owning several locations of this chain.
 20|20|R|People|Baz Luhrmann|The Australian director of the 1996 film version is listed as a co-writer of the school's Romeo and Juliet.
 20|20|R|Movies|Cedar Rapids|Joe describes this Ed Helms comedy a little too smoothly and gives away that he is quoting reviews.
@@ -8341,6 +8364,8 @@ const NOTES_RAW = String.raw`
 20|20|L|Small facts|Preston says he is on the spectrum|Preston mentions that he is on the autism spectrum while talking about how much he enjoys trains.
 20|20|L|Small facts|A body off the Jersey coast|Peter spots a body in the ocean with its hands and feet missing, and Preston identifies it as a Russian job.
 20|20|L|Behind the scenes|Written by Chris Regan|The script is by Chris Regan, with Brian Iles directing. It carries production code LACX17.
+20|20|L|Hidden details|Even Ruth hated the name|The steakhouse that pays for the school play got its clumsy title from a contract. Ruth Fertel could not use the name Chris Steak House at a new address, so she stuck her own in front. She said that she always hated it.
+20|20|L|Hidden details|One Monopoly square is not in Atlantic City|Fans like Preston can visit most of the Monopoly board in Atlantic City, but not Marvin Gardens. The real place is outside the city and is spelled "Marven." The game's maker apologized for the typo in 1995.
 21|1|R|Music|Two Princes|The Spin Doctors hit keeps coming back as a running joke in all parts of the episode.
 21|1|R|People|Sean Connery|Peter jokes about a costume designer whose name gets leftover applause from the late actor's memorial moment.
 21|1|R|Movies|The Great Ziegfeld|Peter's wheel is about to stop on this 1936 Best Picture winner until he nudges it to The Silence of the Lambs.
@@ -8419,6 +8444,8 @@ const NOTES_RAW = String.raw`
 21|2|L|Callbacks across seasons|The Hindenpeter|The list includes the Hindenpeter, the blimp Peter crashed in "The Cleveland-Loretta Quagmire." That accident is why Lois put him on pills.
 21|2|L|Banned, cut, and changed|A different song at Comic-Con|The drones' music was changed before broadcast. A Comic-Con preview of the season used "Jingle All the Way" in a country style.
 21|2|L|Behind the scenes|Written by Artie Johann|The script is by Artie Johann, with John Holmquist directing. It carries production code LACX19. The LACX prefix belongs to the production run that mostly aired in season 20.
+21|2|L|Hidden details|A trump card from Hell|The rules that Satan explains left a mark on every deck of cards. The joker was added in the 1850s for euchre, as its top trump card.
+21|2|L|Hidden details|Russell Crowe's souvenirs live in Bend|The real last Blockbuster has a display of movie items that belonged to Russell Crowe. John Oliver's show had given them to a store in Alaska, which passed them along when it closed.
 21|3|R|Brands & games|SkyMall|Carter chose a car for Peter and Lois from this in-flight catalog, which Quagmire calls a beginner's mistake.
 21|3|R|Music|Turning Japanese|Lois sings her own version of this song by The Vapors as she cleans dog mess from a pair of shoes.
 21|3|R|TV|Little House on the Prairie|Peter thinks he spots James Cromwell in this series, and the actor did appear in a two-part episode.
@@ -8518,6 +8545,7 @@ const NOTES_RAW = String.raw`
 21|5|L|Small facts|Cleveland's failed safety measure|Hoping to avoid a second bedroom injury, Cleveland tries a painful trick with a rubber band. It does not work.
 21|5|L|Hidden details|The union head seen twice|The postal union's "head" already appeared earlier in the episode, when Joe tried to convince Jerome that being disabled has an upside.
 21|5|L|Behind the scenes|Written by Matt McElaney and Matt Pabian|The script is by Matt McElaney and Matt Pabian, with Julius Wu directing. It carries production code MACX06.
+21|5|L|Hidden details|Les Dawson played badly on purpose|Meg's comedy hero had a second act at the piano. Les Dawson had worked as a pianist, and he got big laughs by carefully hitting all the wrong notes.
 21|6|R|People|Harley Quinn|Roberta comes to the Halloween carnival as this DC Comics villain, and Cleveland catches Peter staring.
 21|6|R|People|Pauly Shore|Preston's Halloween costume is this comedian, though all it amounts to is a brightly colored cap.
 21|6|R|Brands & games|UNTUCKit|The carnival's "House of Unskippable Podcast Ads" tortures the Griffins with a commercial for this shirt company.
@@ -8583,6 +8611,7 @@ const NOTES_RAW = String.raw`
 21|6|L|Small facts|Peter's modest promise|Peter pledges to be a better husband and father, aiming for half the quality of his hologram.
 21|6|L|Behind the scenes|Written by Evan Waite|Evan Waite wrote the script and Joseph Lee directed it. The production code is MACX03.
 21|6|L|Small facts|No car keys, no escape|Lois and the kids work out that the perfect new Peter is a fake and try to leave. They get nowhere, because he is the one with the car keys.
+21|6|L|Hidden details|Lois's soda had a secret ingredient|The 7 Up on Lois's old T-shirt used to be sold as a mood lifter. In the early 1930s its name was "7up Lithiated Lemon Soda," and it claimed to contain lithium citrate.
 21|7|R|Brands & games|Ben & Jerry's|Lois gets Peter to bid on a Vermont trip by dangling a visit to this ice cream maker.
 21|7|R|Brands & games|TED Talks|Brian says that he is preparing one of these lectures, but Stewie sees adult videos reflected in his eyes.
 21|7|R|Brands & games|Kibbles 'n Bits|Brian insists on first class to Paris, no male flight attendants, and this dog food with the kibbles taken out.
@@ -8764,6 +8793,7 @@ const NOTES_RAW = String.raw`
 21|10|L|Small facts|Stewie was half an accident|Stewie hears from a silhouette of Chris that only one parent was surprised by him. The figure is really Peter in disguise.
 21|10|L|Small facts|How Stewie's classmates came to be|Seven in ten of Stewie's classmates had unmarried parents, and the rest were accidents. One boy simply appeared, and he lives in the classroom and sleeps in his cubby.
 21|10|L|Behind the scenes|Written by Mark Hentemann|John Holmquist directed from a script by Mark Hentemann, under production code MACX08.
+21|10|L|Hidden details|Goldfish were a gift for a Pisces|The snack in Stewie's classroom started in Switzerland in 1958. A baker made the first fish-shaped crackers for his wife, whose star sign was Pisces.
 21|11|R|TV|Spectrum Originals|Joe reports that an internet search for this cable company's programming brand turned up nothing.
 21|11|R|Brands & games|Ambien|Peter was warned by a doctor against mixing this sleep medication with alcohol.
 21|11|R|People|Melanie Griffith|Peter can't remember for a moment whether his first love was this actress or Meg Ryan.
@@ -8813,6 +8843,7 @@ const NOTES_RAW = String.raw`
 21|11|L|Behind the scenes|Written by Patrick Meighan|The script is by Patrick Meighan, with Steve Robertson directing. It carries production code MACX02. It is number 2 in its production run but aired eleventh in the season.
 21|11|R|Movies|In the Cut|Peter follows Meg Ryan from one of her movies to the next. They finally say that they love each other in the middle of this dark 2003 thriller.
 21|11|L|Small facts|Two jaw operations in one love story|Joe's first dance partner, Dancy McGee, drops out because of jaw trouble. His new partner, Jennifer Schnozz, needs a jaw operation, too, before the two of them dance in the talent show.
+21|11|L|Hidden details|Swayze wrote it first|The song that Joe cannot explain was years older than "Dirty Dancing." Patrick Swayze helped write "She's Like the Wind" in 1984 and played his demo for the filmmakers during production.
 21|12|R|People|Al Pacino|News of a scavenger hunt brings out Peter's "inner" version of this actor, shown as movie clips playing inside his mouth.
 21|12|R|Movies|Nomadland|Principal Shepherd's pedal bus is filthy because he has been living in it, in the style of this film.
 21|12|R|Brands & games|Goodwill|Cleveland Jr. and Meg each got their very first bra from this thrift store.
@@ -8920,6 +8951,7 @@ const NOTES_RAW = String.raw`
 21|13|L|Small facts|Lois almost forgives Peter|Lois tells Peter that his apology comes close to covering all that he did, but doesn't quite get there.
 21|13|L|Behind the scenes|Written by Artie Johann|Jerry Langford directed from a script by Artie Johann, under production code MACX11.
 21|13|L|Behind the scenes|The first time under a million|About 0.94 million people watched the first broadcast. Every episode before it had drawn at least a million on its first night.
+21|13|L|Hidden details|Peter's favorite game was nearly Popeye|Donkey Kong began as a Popeye game. In that plan, the player would rescue Olive Oyl from Bluto, and nobody had heard of Mario or Pauline.
 21|14|R|Brands & games|Stouffer's|A student in the school scenes claims to belong to the Stouffer family, as in the frozen food label.
 21|14|R|Brands & games|YouTube|Stewie falls for YouTube completely and calls it the most glorious site ever made, which sets up his subplot.
 21|14|R|Brands & games|Costco|Stewie's proof that Brian is a boomer is that he hangs on to old issues of the Costco magazine.
@@ -8965,6 +8997,7 @@ const NOTES_RAW = String.raw`
 21|14|L|Small facts|Brian blames the missed naps|Brian thinks Stewie's collapse comes partly from going several days without a nap.
 21|14|L|Quahog history|Shepherd's pill problem|Principal Shepherd is shown to be dependent on Xanax while he coaches the team.
 21|14|L|Behind the scenes|Written by Emily Towers|The script is by Emily Towers, with Joe Vaux directing. It carries production code MACX09.
+21|14|L|Hidden details|From one bird to another|Gilbert Gottfried, honored in this episode, made a career of loud birds. He voiced Iago, the parrot in Disney's "Aladdin," and he was the Aflac duck until 2011.
 21|15|R|TV|American Dad!|The story begins with a cold open before the titles, the way later seasons of American Dad! do.
 21|15|R|History & news|Sinking of the Titanic|Strapped into his high chair, Stewie uses his Return Pad to take himself and Brian to the sinking Titanic instead of hearing Lois's dream.
 21|15|R|TV|Bob's Burgers|Peter slips away from breakfast to the Bob's Burgers restaurant, where he runs into Bob.
@@ -9222,6 +9255,7 @@ const NOTES_RAW = String.raw`
 22|1|L|Small facts|Peter tries another drug|The scene with Lois's donated sweater also shows that Peter has moved on to fentanyl.
 22|1|L|Small facts|A nightclub lullaby|To get Liza to sleep, Jeffrey flicks the lights and Bruce keeps up a dance beat with his voice.
 22|1|L|Behind the scenes|Written by Maggie Mull|Julius Wu directed from a script by Maggie Mull, under production code NACX01.
+22|1|L|Hidden details|A bowling song about leaving Earth|The bowling duel between Stewie and William gets its drama from a space song. The words of "The Final Countdown" were inspired by David Bowie's "Space Oddity."
 22|2|R|Music|Bitch Better Have My Money|The credit card company's whole letter to the overdrawn Griffins is the title phrase of this song.
 22|2|R|People|Joe Biden|Peter faults Delaware's loose banking rules for his debt, and Chris uses the nickname "Sleepy Joe" to blame Biden.
 22|2|R|Brands & games|Stop & Shop|Peter works at the local Stop N Shop, where the assistant manager volunteers that he is not a spy sent to block a union.
@@ -9261,6 +9295,7 @@ const NOTES_RAW = String.raw`
 22|2|L|Small facts|Exit by Mickeycopter|Having won Lois her shopping rights back, Peter flies away in something called the Mickeycopter.
 22|2|L|Small facts|Eight more chances for confidence|Preston forgives the man who drained the budget, granting eight further chances because he has long hair and self-assurance.
 22|2|L|Behind the scenes|Written by Joanna Quraishi|The script is by Joanna Quraishi, with Greg Colton directing. It carries production code MACX18. The MACX prefix belongs to the production run that mostly aired in season 21.
+22|2|L|Hidden details|A supermarket chain called Humpty Dumpty|Peter's new workplace owes a lot to an Oklahoma grocer named Sylvan Goldman. He built one of the first shopping carts in 1937 from a folding chair on wheels for his Humpty Dumpty stores.
 22|2|R|TV|Curb Your Enthusiasm|A TV gag presents this HBO comedy as a show in which Jeff Garlin does nothing but loudly repeat whatever Larry David says.
 22|3|R|Movies|Coraline|Peter expects the flea market to be like the flea circus in Coraline and is let down when it is an ordinary sale.
 22|3|R|Music|I'm a Little Teapot|Stewie sings this nursery rhyme to check the quality of a teapot at Bruce's stall.
@@ -9382,6 +9417,8 @@ const NOTES_RAW = String.raw`
 22|5|L|Behind the scenes|Written by Danny Smith|The script is by Danny Smith, with Joseph Lee directing. It carries production code NACX02.
 22|5|L|Small facts|Seamus lends the boat|Peter's anniversary is rescued by Seamus, who lends him a boat for dinner at sea. The evening sours when Peter swims away from a dolphin he takes for a shark and leaves Lois behind.
 22|5|L|Small facts|The University of College|Stewie turns his room into a dorm around his found mini fridge, with a roommate named Guy and a claim that he has enrolled at the University of College.
+22|5|L|Hidden details|The horror movie on Peter's list|10,000 Maniacs, the biggest number Peter comes up with, got its name from a cheap 1964 horror film. The movie was "Two Thousand Maniacs!," so the band added 8,000.
+22|5|L|Hidden details|Peter quotes Arthur Miller by accident|One band on Peter's list has a very serious name. Twenty One Pilots comes from the play "All My Sons," in which a man sells faulty airplane parts and 21 pilots die.
 22|6|R|Movies|Alice in Wonderland|Meg wishes Chris a "Happy Unbirthday," an idea sung about in Disney's animated Alice.
 22|6|R|Music|The Unbirthday Song|Meg's greeting to Chris borrows from this Disney tune about celebrating every day that is not your birthday.
 22|6|R|Brands & games|Lane Bryant|Lois is a customer of this clothing chain, and its fall catalog is in the mail Stewie goes through.
@@ -9480,6 +9517,9 @@ const NOTES_RAW = String.raw`
 22|7|L|Small facts|Stewie polices blueberry muffins|Stewie complains to restaurants whose muffins are short on blueberries and tells them to rename the item.
 22|7|L|Behind the scenes|Written by Travis Bowe|Brian Iles directed from a script by Travis Bowe, under production code NACX04.
 22|7|L|Small facts|A secret trip for two|Lois and Meg slip away on a mother-daughter trip from Quahog International Airport. Lois keeps Peter busy by hiring his favorite babysitter.
+22|7|L|Hidden details|Peter's fake iPad has a French name|The Etch A Sketch that Peter mistakes for a tablet already had a high-tech name. The French electrician who invented it called it "L'Ecran Magique," or "the magic screen."
+22|7|L|Hidden details|The FBI studied Brian's tune|"Louie Louie," the melody under Brian's song for Stewie, was once investigated by the FBI. After 31 months of looking for dirty words, agents decided that they could not make out the lyrics at all.
+22|7|L|Hidden details|Listen to Lois's purse|Lois's toothbrush substitute is named for a noise. Tic Tacs were sold as "Refreshing Mints" until 1970, when they were renamed for the click of the box.
 22|8|R|TV|The View|The show jokes that cats in a party dress took Meghan McCain's seat on The View and few viewers noticed.
 22|8|R|TV|Chip 'n' Dale: Rescue Rangers|Peter and his friends once held a serious talk about how to tell Disney's two chipmunks apart.
 22|8|R|People|Post Malone|Meg looks so rough that Stewie takes her for the rapper Post Malone.
@@ -9512,6 +9552,10 @@ const NOTES_RAW = String.raw`
 22|8|L|Deaths and returns|Mr. Fields dies laughing|Mr. Fields and everyone else in building 2105 let out an evil laugh and then die from a gas leak.
 22|8|L|Contradictions and retcons|Brian eats chocolate safely|Brian has Meg's chocolate chip cookies with no ill effects, though chocolate is toxic to dogs and killed him in "Stewie Griffin: The Untold Story."
 22|8|L|Behind the scenes|Written by Damien Fahey|The script is by Damien Fahey, with John Holmquist directing. It carries production code NACX05.
+22|8|L|Hidden details|A child named Otis Spunkmeyer|Chris is not the only young person to love that cookie name. The company's founder let his 12-year-old daughter make it up.
+22|8|L|Hidden details|The guys had the right song after all|Peter's crew changes "Girls" to "Guys" in their theme song, but a man wrote it. Robert Hazard came up with "Girls Just Want to Have Fun" in 1979, and Cyndi Lauper later changed some of his words.
+22|8|L|Hidden details|Look at the nose|Here is the answer to Peter's chipmunk debate. Chip has the small black nose, and Dale has the big red one. The difference was added because the two used to look nearly the same.
+22|8|L|Hidden details|Regis has a record for talking|It makes sense that Regis Philbin keeps going in his grave. He holds the Guinness World Record for the most hours on American television, more than 15,000.
 22|8|R|People|Jamie Lee Curtis|The actress pops up in a commercial-style gag right after the kids discover that Meg can no longer cry.
 22|9|R|TV|Chicago Fire|Peter only likes shows on network television, and Chicago Fire is one of his favorites.
 22|9|R|People|Cedric the Entertainer|Peter defends network comedy because only there can you see Cedric make fun of how a white man walks, and Cleveland agrees.
@@ -9642,6 +9686,8 @@ const NOTES_RAW = String.raw`
 22|12|L|Hidden details|Quagmire produced both stories|Cleveland's story finishes with the production logos seen after Quagmire's, and Quagmire cuts in to say he made the two of them.
 22|12|L|Behind the scenes|Written by Steve Callaghan|Steve Callaghan wrote the script and Joe Vaux directed it. The production code is NACX08.
 22|12|L|Behind the scenes|The smallest audience of season 22|About 0.72 million people watched on March 20, 2024, fewer than for any other episode that season.
+22|12|L|Hidden details|James Bond was a bird watcher|The agent that Peter spoofs has a name off a bookshelf. Ian Fleming took it from the American author of "Birds of the West Indies," an expert on Caribbean birds.
+22|12|L|Hidden details|The cube stumped its inventor|If the Rubik's Cube in Quagmire's apartment looks untouched, he has an excuse. Erno Rubik needed a month to solve his own puzzle the first time he scrambled it.
 22|13|R|TV|Abbott Elementary|A coffee shop owner is canceled for praising this sitcom on Twitter without using capital letters.
 22|13|R|People|Sam Elliott|Elliott narrates that, under hipster law, a coffee shop goes to whoever wins a contest for the best pun name.
 22|13|R|Music|Yakety Sax|Meg's slow-motion walk is staged as glamorous but set to this comic Boots Randolph tune.
@@ -9980,6 +10026,7 @@ const NOTES_RAW = String.raw`
 23|9|L|Small facts|Joe and Bonnie's arrangement|Joe says that he provides Bonnie with the romance, while other men are invited in for the physical side.
 23|9|L|Callbacks across seasons|Brian turns on Stewie this time|Brian's mistreatment of a Griffin male in the subplot echoes what happens in "Once Bitten."
 23|9|L|Behind the scenes|Written by Alex Carter|Alex Carter wrote the script and John Holmquist directed it. The production code is PACX03.
+23|9|L|Hidden details|Pickles came second|The game that swallowed Brian's movie theater is often said to be named after a dog called Pickles. The founding family says that it was the other way around: the dog was named for the game.
 23|10|R|Brands & games|Hulu|Peter thought the streaming service existed only to show Family Guy, and has just learned that the other tiles are programs too.
 23|10|R|History & news|Emmy Awards|Peter learns about the streaming service's other shows only when their stars pick up trophies on television.
 23|10|R|TV|Pam & Tommy|Peter says studio rules kept this miniseries from being spoofed, and The Bear took its place.
@@ -11030,6 +11077,7 @@ const NOTES_RAW = String.raw`
 19|14|L|Behind the scenes|Mindy Sterling checks in|Mindy Sterling, who played Frau Farbissina in the "Austin Powers" movies, voices a businesswoman.
 19|14|L|Behind the scenes|Hotel staff and one squirrel|Rachael MacFarlane plays a front desk clerk, Charlet Chung plays a waitress, and executive producer Mark Hentemann plays a squirrel.
 19|14|L|Behind the scenes|Doug is on the cast list|Chris Parnell is credited as Doug, Stewie's daycare rival.
+19|14|L|Small facts|Meg breaks a plate, too|Lois makes her point by smashing a plate. Meg yells back that she already understood, and then she smashes one of her own.
 9|6|R|People|Christopher Hitchens|Brian is booked to discuss church and state with him on the talk show, but he cannot attend and other panelists fill in.
 9|6|R|People|Renee Zellweger|Brian spots the actress at the front of a restaurant and berates Stewie for not getting them a table up there.
 9|6|L|Small facts|A very bad finish on air|Trying to win back Bill Maher's respect, Brian panics and wets himself, and Maher chases him off the set with a newspaper.
@@ -11250,7 +11298,7 @@ const NOTES_RAW = String.raw`
 21|19|R|Music|Sarah McLachlan|A flashback shows that young Lois calmed panic attacks by lying in the dark and trying to play this singer, but chose the wrong song.
 21|19|R|Brands & games|Tinder|Quagmire and Stephanie met through this dating app, which leads to the awkward double date with Peter and Lois.
 21|19|R|Brands & games|Trouble|Young Lois stuffed her bra with the dome-shaped dice popper from this board game.
-21|19|R|People|Lee Harvey Oswald|The Russian airport where the travelers land is named for him, a nod to the time he spent living in Russia.
+21|19|R|People|Lee Harvey Oswald|The Russian airport where the travelers land is named for him, a nod to the time he spent living in the Soviet Union.
 21|19|R|People|Steve Harvey|Brian's so-called brand on Instagram consists of posting jokes about this television host.
 21|19|R|Brands & games|Tommy Hilfiger|The Russians who get hold of Brian's credit card details go on a spree buying T-shirts from this clothing label.
 21|19|R|History & news|Russian invasion of Ukraine|Brian reveals that he had heard nothing about the war until his trip in this episode.
@@ -11322,6 +11370,8 @@ const NOTES_RAW = String.raw`
 3|5|L|Callbacks across seasons|Shatner by way of Stewie|Stewie's "Rocket Man" copies the way William Shatner performed it. The show had used Shatner as a character back in "I Never Met the Dead Man."
 3|5|L|Callbacks across seasons|Connie and Gina, together again|Connie and her friend Gina are both back in "A Fish Out of Water," the episode with the spring break trip.
 3|5|L|Small facts|Chris passes the test Peter set|Peter plans the hunting trip to prove that he is more of a man than his son. When a bear attacks, it is Chris who saves them.
+3|5|L|Hidden details|Where Shatner did it first|Stewie's spoken "Rocket Man" copies a real night in January 1978. William Shatner did his version at a televised science fiction awards show, sharing the screen with two more copies of himself.
+3|5|L|Hidden details|Electric Avenue is a real street|The song the marching band plays is named for a road in the Brixton area of London. It got its name by being the first market street lit by electricity.
 3|17|R|Books & stage|The Music Man|Lois discusses Brian's love life while a piano student practices scales, staged as a parody of this musical.
 3|17|R|TV|Schoolhouse Rock!|A line about how great it is to learn because knowledge is power comes from this series of educational cartoons.
 3|17|R|Movies|The Miracle Worker|A gag involving binary code spoofs the famous scene in which Helen Keller first connects a word to water.
@@ -11565,6 +11615,8 @@ const NOTES_RAW = String.raw`
 7|11|L|Places and things|A universe in a lampshade|The ending reveals that the entire "Family Guy" universe exists within a lampshade in a bedroom shared by Adam West and Rob Lowe, seen in live action.
 7|11|L|Small facts|How Meg got the mumps|Peter pushes Meg next to a convention guest for a photo, taking the person for an alien costume when it is really someone sick with mumps.
 7|11|L|Small facts|A terrible day with idols|Stewie beams the cast to his room to ask questions, spends the day taking them around town, and sends them home declaring the show ruined for him.
+7|11|L|Hidden details|Dorn's burger once had George Costanza|The burger that Michael Dorn cannot stop asking for came in a two-sided foam box to keep its hot and cool parts separate. Jason Alexander sang and danced for it in a 1985 ad, years before "Seinfeld."
+7|11|L|Hidden details|Calvin was never for sale|Stewie sends Meg's photo to a boy who never had an official T-shirt or doll. Creator Bill Watterson fought his own syndicate to keep Calvin and Hobbes off merchandise, and in 1991 he won legal control.
 10|3|R|Movies|As Good as It Gets|One of Jeff's angry lines about not being finished drawing someone is a nod to this film.
 10|3|R|Movies|Grave of the Fireflies|Dr. Hartman's remark about everyone being lucky to be alive on a lovely day references this 1988 animated war film.
 10|3|R|TV|Late Show with David Letterman|Jeff beats Brenda for switching the channel to this talk show, the moment that convinces Joe to join the murder plot.
@@ -11663,6 +11715,7 @@ const NOTES_RAW = String.raw`
 15|9|L|Hidden details|The drummer's slippery arm|As the little drummer's single drum turns into a full kit, his right arm passes through the rope that held the old drum.
 15|9|L|Hidden details|Two belts for Santa|Santa uses his belt to strangle Peter, yet one close-up shows it still around his waist.
 15|9|L|Behind the scenes|McKinnon's third Quahog role|Kate McKinnon had two other parts the season before, Peter's sister in "Peter's Sister" and Philippa in "An App a Day."
+15|9|L|Small facts|Peter's snowflake science|Peter tells the kids that it is a miracle how every snowflake is exactly alike. When Chris doubts him, he adds that fingerprints are the same way.
 15|10|R|Sports|Stephen Curry|A San Francisco gag has Peter sitting on the basketball star's lap, spoofing Curry's interviews with his young daughter Riley.
 15|10|R|People|Henry Ford|The guys watch a film about the inventor that brings up the antisemitic articles published in his newspaper, The Dearborn Independent.
 15|10|R|TV|Game of Thrones|Peter asks a mother on the plane, who had told him to stop watching this series on his laptop, whether he is still the worst passenger.
@@ -11973,6 +12026,8 @@ const NOTES_RAW = String.raw`
 4|12|L|Small facts|Seamus gives a fishing tip|Peter's catch is so poor that he lets Santos and Pasquel go. Seamus then points him toward Pelican's Reef, which leads straight into the hurricane.
 4|12|L|Behind the scenes|Written by John Viener|John Viener wrote this episode and James Purdum directed it.
 4|12|L|Behind the scenes|Viener's first script|This was the first episode written by John Viener. He followed it with "The Griffin Family History."
+4|12|L|Hidden details|The hurricane is named after a soup base|The storm that sinks Peter's boat honors a star with a tasty name. RuPaul's mother took the "Ru" from roux, the base for gumbo and other Creole soups.
+4|12|L|Hidden details|Peter's contest tune ended up in court|The banjo duel that Peter and Michael Moore copy was used in "Deliverance" without permission. Its composer, Arthur Smith, sued and won.
 10|13|R|Movies|Tucker: The Man and His Dream|The episode borrows this film's full title, needing only to put "Tom" in front of the matching last name.
 10|13|R|Movies|Jurassic Park|Chris loses his temper with Lois and spits at her in the manner of this film's dilophosaurus.
 10|13|R|TV|NCIS|Posing as Tom's agent, Peter manages to get him a role on this crime drama during their stay in Hollywood.
@@ -12256,11 +12311,13 @@ const NOTES_RAW = String.raw`
 14|10|L|Hidden details|The pizza never shows up|Sujin says her guests will only pick at the Korean food before she serves pizza. At dinner they eat what she cooked, and no pizza is seen.
 14|10|L|Small facts|Quagmire becomes a grandfather|Sujin has kept Quagmire's old cat, Buttercup, who had kittens after he left. She tells him that this makes him a grandfather.
 14|10|L|Small facts|Quagmire's quiet hobby|Along with his acting past, this episode reveals that Quagmire likes to polish rocks.
+14|10|L|Small facts|Quagmire's jokes have a source|Joe asks where he will get his wiener jokes if Quagmire stays in Korea. Quagmire confesses that they all came out of a book.
 14|20|R|Movies|Eat Pray Love|Stewie struggles to remember the name of a Julia Roberts movie, and this travel romance is the one he means.
 14|20|R|Movies|Slumdog Millionaire|Brian's turn on a game show restages this film, with a cricket question and the same actor, Anil Kapoor, as host.
 14|20|R|TV|Kaun Banega Crorepati|Brian goes on this Indian quiz show to repay the cost of Padma's canceled wedding. He gets the very first question wrong.
 14|20|R|Places|Bangalore|Brian and Stewie track Padma to a call center in this Indian city, where she stands up so that they can spot her.
 14|20|R|Movies|Bollywood|The ending imitates this film industry's big dance numbers, putting the Griffins and Padma's family in Indian dress for one last song.
+14|20|R|Movies|Life of Pi|The Bollywood-style opening puts Stewie in a small boat with Brian as the tiger, like the castaways in this film.
 14|20|L|Small facts|A tiger ends Brian's dance|Brian joins the big closing number and is mauled by a Bengal tiger. Everyone else goes right on dancing.
 14|20|L|Small facts|Joe is the Big Cheese|Joe is a star at the bingo hall, where the players call him "The Big Cheese." Then Peter wins a game and takes his place.
 14|20|L|Small facts|Lois's secret weapon at bingo|When Peter refuses to give Joe back his spot, Lois sets Meg and Chris loose on him until he gives up and goes home.
@@ -13531,6 +13588,7 @@ const NOTES_RAW = String.raw`
 19|5|L|Hidden details|More dons with silly names|The voice credits list a Don Amnesia, played by John Colella, and a Don De-Don-Don, played by show writer Damien Fahey.
 19|5|L|Small facts|Dressed for the job|Peter's idea of a crime boss includes a white suit, a cat, and Italian greetings for everybody he meets.
 19|5|L|Small facts|A rabbi steps in|There is no priest available for Susie's christening, so a rabbi performs it.
+19|5|L|Small facts|Peter's cat is allowed in church|Lois tells Peter that he cannot bring a cat to church. Peter says that he can, because it is "cat-olic."
 19|12|L|Small facts|Junk with a story|Peter and Chris stock their first memorabilia show with a pile of secondhand sports gear.
 19|12|L|Small facts|Chris thinks bigger|It is Chris who decides that fake sports souvenirs are not enough, which is how a phony pilot's cap gets onto their table.
 19|12|L|Small facts|Peter offers to run the errand|Desperate to keep the fake cap away from its supposed owner, Peter volunteers to get it signed himself. Quagmire insists on going.
@@ -13602,6 +13660,7 @@ const NOTES_RAW = String.raw`
 15|19|L|Callbacks across seasons|Peter was once the one being deported|Of all the Griffins, Peter should understand Isabella best. In "Padre de Familia," he found out that he was born in Mexico and had no papers.
 15|19|L|Callbacks across seasons|Consuela has looked after a Griffin|Stewie once ran away and moved in with Consuela, in "Stewie Goes for a Drive." She proved just as hard to get away from as she is to get rid of.
 15|19|L|Behind the scenes|The traffic office|Daniele Gaither voices the traffic violations officer in an episode with a gag about Chris taking the blame for Peter's tickets.
+15|19|L|Small facts|The slide that was not there|At the water park, Peter reaches the top of a ride with no slide and is handed a Starburst. He enjoys a fruit-filled trip, hits the ground, and learns that a park worker's candy is always acid.
 16|18|L|Places and things|The internet has an address|The whole internet turns out to live inside a single building, and Peter is given a tour of it.
 16|18|L|Small facts|The first videos flop|Peter's campaign for the brewery takes several misfires before one of his videos catches on.
 16|18|L|Small facts|The guys become a video crew|Peter ropes his friends into helping him make the brewery's social media videos.
@@ -13718,6 +13777,7 @@ const NOTES_RAW = String.raw`
 15|1|L|Small facts|Red Shirt Blue Shirt|That is the name of Stewie and Brian's group. It is also a fair description of the two of them on stage.
 15|1|L|Behind the scenes|Charlie Bucket has a real kid's voice|Child actor Max Charles plays Charlie in the scene from the sinister version of "Willy Wonka."
 15|1|L|Callbacks across seasons|Olivia was the first partner|Before the marriage and the fire, Olivia and Stewie were a song and dance team in "From Method to Madness." She knows exactly how to break up an act.
+15|1|L|Small facts|The rubber boots question|Quagmire asks Chris during his interview whether he has the kind of rubber boots worn on a fishing boat. Chris does not, so Quagmire promises him a light first day.
 17|14|L|Small facts|Millions in water damage|The fire alarm that Peter pulls on the stairs floods the brewery and leaves a repair bill in the millions.
 17|14|L|Small facts|Found on a wine run|Brian works out who inspired Lois's story on a trip to buy wine, when the grocery store matches the setting in her pages.
 17|14|L|Small facts|A tough writing group|Donna and Bonnie are not won over by Lois's romance novel. The one reader it truly affects is Brian, who was not supposed to see it.
@@ -13769,6 +13829,8 @@ const NOTES_RAW = String.raw`
 20|10|L|Small facts|The mayor carved it himself|The nativity scene that Brian flattens was carved by hand by Mayor West.
 20|10|L|Small facts|Christmas morning behind bars|Brian wakes up in jail on Christmas and can see his family and the rest of the town celebrating in the square.
 20|10|L|Small facts|Past fixing|Once he is free, Brian tries to put the nativity scene back together, but too much of it is in pieces.
+20|10|L|Hidden details|McGruff was almost Shurlocked Homes|The crime dog Brian claims as a partner went nameless for months. "Shurlocked Homes" finished second in the 1980 naming contest, and a New Orleans police officer sent in the winner.
+20|10|L|Hidden details|Blitzen used to be Blixem|Brian may be on to something about that reindeer's odd name. In the 1823 printing of the famous Christmas poem, the last pair were Dunder and Blixem, from Dutch words for thunder and lightning.
 23|2|R|Brands & games|Facebook|Lois uses the site to track down Shellie Barnes, the woman Principal Shepherd has never gotten over.
 23|2|R|Places|Washington, D.C.|The school trip heads to the nation's capital with so few adults that Lois signs on as a chaperone.
 23|2|L|Places and things|The Area Hotel|The students stay at a place simply called the Area Hotel. Shepherd's lost love turns out to live only 30 miles away.
@@ -13783,6 +13845,8 @@ const NOTES_RAW = String.raw`
 3|18|L|Small facts|Peter and Lois join in|After making Meg miserable by rejecting the nudist boy, Peter and Lois take off their own clothes so he will feel welcome.
 3|18|L|Small facts|Olivia does better alone|When the duet breaks up, Olivia becomes even more famous. Stewie is the one who cannot let go of his short run in the spotlight.
 3|18|L|Callbacks across seasons|Olivia will be back|This is Olivia's first appearance. She returns in "Chick Cancer," where she finally gets a last name, Fuller, and marries Stewie.
+3|18|L|Hidden details|Seussical really was a disaster|The heckler who compares Stewie's solo show to "Seussical" had the numbers on his side. The musical closed in May 2001 after 198 performances and lost about 11 million dollars.
+3|18|L|Hidden details|The sexy party song is a spy leftover|The Burt Bacharach tune at Stewie's parties started life under another name. It is a new version of a piece he wrote for "Casino Royale," the 1967 James Bond comedy.
 4|10|R|TV|American Dad!|The newspaper that Lois holds after the boat race winks at this sister show, whose early seasons ran a headline joke in the same spirit.
 4|10|R|Brands & games|Vogue|Peter and Carter snatch Lois from a party thrown by this fashion magazine.
 4|10|L|Places and things|Cash$cam|Stewie's company puts a dollar sign in its name and practically admits what it is, a pyramid scheme.
@@ -13840,6 +13904,11 @@ const NOTES_RAW = String.raw`
 14|3|L|Behind the scenes|Who plays the robots|Impressionist Josh Robert Thompson is credited as Stewie's robots, and Fred Tatasciore plays Buffalo Bill.
 14|3|L|Callbacks across seasons|Stewie's next homemade friend|Stewie tries again in "Bri, Robot," and this time he builds a robot version of Brian. Even the title is a second pun on "I, Robot."
 14|3|L|Callbacks across seasons|Peter comes clean about The Simpsons|A drunk Peter admits that his show took a lot from "The Simpsons."
+14|3|L|Small facts|Consuela tries stand-up|Brian shares the bill at the Chuckle Bucket with Consuela. Her whole act is the word "no."
+14|3|L|Small facts|Six Flags is all kids in coats|Stewie and Lyle topple over in their trench coat and expose the ride attendant as two stacked children as well. The manager who comes running looks like two more, and the story makes the newspaper.
+14|3|L|Small facts|Lois likes her own post|Nobody has responded to anything Lois put on Facebook. She gives one of her own posts a like to get things rolling.
+14|3|L|Small facts|The mattress had a second career|Peter finally tracks down his old mattress at a warehouse where adult films are made. The crew was using it as a table.
+14|3|L|Small facts|Lyle's initiation drink|To join the robots' clique, Stewie has to drink a bottle of garlic blue cheese dressing. Then Lyle orders him to put it all back in the bottle without spilling any.
 14|9|L|Small facts|Officially an accident|Joe tells Cleveland that the police consider the shooting an accident. That does not satisfy him, and he takes his case to television.
 14|9|L|Small facts|Orders from above|Joe does not want to arrest Peter at the fire. His superiors tell him to, hoping to calm the crowd.
 14|9|L|Small facts|The Griffins are shunned|After Cleveland's television appeal, the whole Griffin family becomes unwelcome around town.
@@ -13857,6 +13926,7 @@ const NOTES_RAW = String.raw`
 14|20|L|Small facts|A very public breakup|Brian learns that Padma is engaged at a party with her family. She ends the engagement in front of everyone.
 14|20|L|Small facts|The groom gets a sister|Padma's former fiance does not leave empty-handed. Her father offers him her younger sister.
 14|20|L|Small facts|The game show was Stewie's idea|Brian promises to pay for the wedding even though he is broke, and Stewie suggests that he try to win the money on television.
+14|20|L|Small facts|Peter becomes the Bingo Captain|Joe is content to be called the Big Cheese at bingo. When Peter takes over, he gives himself a title, the Bingo Captain, and a costume to go with it.
 15|8|L|Deaths and returns|Angela's next appearance as a ghost|Brewery boss Angela is alive and answering to Carter here. By "No Giggity, No Doubt," two seasons later, she is among the glowing ghosts of Quahog.
 15|8|R|Movies|Indiana Jones|Peter is sent to assist a very old version of this film hero on one more adventure.
 15|8|R|Movies|Frankenstein|Peter decides that the mad scientist would be a better boss than Carter.
@@ -13864,6 +13934,7 @@ const NOTES_RAW = String.raw`
 15|8|L|Hidden details|A cast of one|Stewie plays every person in the scary driving film that he makes for Brian.
 15|8|L|Deaths and returns|Shown weeks before Carrie Fisher died|Carrie Fisher's boss, Angela, was back on the air on December 4, 2016. The actress died that same month, on December 27.
 15|8|L|Banned, cut, and changed|Carter's terrible punishment|On the DVD, the law makes Carter sell his company after Tricia's story, and he earns a fortune. Chris points out that he is also stuck with the flashy car she had him buy.
+15|8|L|Small facts|The Uber driver is Joe|Officer Joe refuses to give Brian a ride after taking his license. Brian orders an Uber, Joe's phone rings, and Joe asks if he is Brian.
 17|8|R|TV|How I Met Your Mother|The sitcom's whole title is hidden among the surnames in Pip's ridiculous full name.
 17|8|R|TV|Game of Thrones|Pip's string of surnames includes Lannister, the family of Cersei on this fantasy series.
 17|8|R|Movies|The Sound of Music|Von Trapp, the name of this musical's singing family, is one of Pip's many surnames.
@@ -13906,6 +13977,7 @@ const NOTES_RAW = String.raw`
 19|17|L|Behind the scenes|The writer keeps moving Meg around|Emily Towers wrote "Better Off Meg" a season earlier. There, Meg left her family for a new life. Here, her parents leave her.
 19|17|L|Behind the scenes|New friends, familiar voices|Rachael MacFarlane plays Kate, show writer Damien Fahey plays Matt, and Liam McIntyre plays Isaac.
 19|17|L|Behind the scenes|Stewie's teacher and classmate|Laura Bell Bundy voices Miss Laura, and Issac Ryan Brown voices a child named Cobain.
+19|17|L|Behind the scenes|Richard Marx's friend on the staff|Richard Marx is a good friend of showrunner Rich Appel, who had wanted him on the show for a long time. The casting directors say that the singer was happy to be teased.
 19|19|L|Small facts|An apology too late|Brian means to tell Meg that he is sorry for making a scene, but by morning Pouncy has already led her away.
 19|19|L|Small facts|No one listens to Brian|Brian learns that the cat can talk and has plans for Meg, but he cannot get anybody in the house to hear him out.
 19|19|L|Small facts|Too far gone to save|Quagmire takes the sweater in Meg's place because he figures that the cats already have him anyway.
@@ -13917,6 +13989,8 @@ const NOTES_RAW = String.raw`
 20|5|L|Small facts|Funny to everyone but two|Once the mix-up is explained, Peter and Quagmire can barely face each other. Everybody else has a great time with it.
 20|5|L|Hidden details|Who really killed the cat?|Doug is ready with a camera the moment Stewie finds Miss Tiggywinkles dead. The story never settles whether Doug did the deed himself.
 20|5|L|Small facts|Doug keeps his half|Doug deals with the monkey right on schedule. When Stewie stalls on the cat, Doug threatens to let everyone know that he backs out of deals.
+20|5|L|Hidden details|A murder plan with a train ticket|Stewie and Doug's trade is the plot of Alfred Hitchcock's "Strangers on a Train," in which one passenger suggests that he and another man swap murders so neither has a motive.
+20|5|L|Hidden details|Doug's murder music was a test record|Henry Hall's 1932 recording of "The Teddy Bears' Picnic" had such a wide range of sound that BBC engineers used it for about 30 years to check their equipment.
 23|4|R|People|Louis C.K.|The episode's title fits Lois into the name of this stand-up comedian.
 23|4|R|Brands & games|Squatty Potty|The arena where Lois was supposed to spend her big night out is named after this bathroom product.
 23|4|L|Small facts|Lois starts out as a heckler|Before she ever tells a joke, Lois is in the crowd making fun of Seamus's act. Her friends then push her to try it herself.
@@ -13924,6 +13998,7 @@ const NOTES_RAW = String.raw`
 23|4|L|Small facts|The guys break the news|Peter does not find out about the act from Lois. His friends are the ones who tell him that she earns money by making fun of him.
 23|4|L|Small facts|A regional star|Weeks of sets around Quahog earn Lois a television special, but only on a regional station.
 23|4|L|Hidden details|No time for a long apology|Peter and Lois patch things up at top speed because the episode is nearly over, and they know it.
+23|4|L|Hidden details|The whoopee cushion came from scraps|Peter's fallen friend has humble roots. Workers at a Toronto rubber company came up with the modern whoopee cushion in the 1930s while playing with scraps.
 24|6|L|Hidden details|Wrong way on the wagon trail|The pioneer Griffins travel the famous route in reverse. They begin in Oregon and head for Rhode Island.
 24|6|L|Hidden details|Three questions, three stories|Each segment answers a fan. One asked about Chris's missing earring, one about how the family reached Quahog, and one about a series for Quagmire.
 24|6|L|Small facts|One earring starts a war|Sauron's piece of jewelry is all it takes to set the elves and the orcs against each other.
@@ -13992,6 +14067,10 @@ const NOTES_RAW = String.raw`
 14|2|L|Small facts|Garbage duty ends the act|Bud sees Joe hauling trash outside, so Peter goes over to order him back indoors. That argument becomes the fight that exposes the truth.
 14|2|L|Small facts|Tom Cruise comes to daycare|Stewie thinks that he is rid of Tom Cruise until the star pops up at playtime. Stewie bolts for home and tells Brian, who has his doubts.
 14|2|L|Small facts|The trap in the park|Stewie and Brian choose the park as the place to snare their tiny movie star.
+14|2|L|Small facts|Tom Cruise on a tricycle|The pint-size Tom Cruise does not take rejection well. He lurks outside the Griffins' house on a child's tricycle.
+14|2|L|Small facts|Cleveland's week in the hat|Cleveland ends the episode in a Toronto Raptors hat. It was a Father's Day present, and he has to wear it for the customary week.
+14|2|L|Small facts|Caught in a shoe box|Stewie and Brian do not need a big trap for the miniature Tom Cruise. Stewie plays bait, and Brian catches the actor in a shoe box.
+14|2|L|Small facts|Joe spends the visit as Peter|Peter squeezes into a huge corset to pass for Joe. Joe waits at the Griffins' house dressed as Peter, fake glasses included, and takes them off for the big reveal.
 16|7|R|People|Jeff Probst|The Survivor host opens the episode by catching viewers up on how Brian has been living.
 16|7|R|Brands & games|Facebook|When charm fails on Martha, Brian studies her page on this site instead.
 16|7|L|Small facts|Peter's big claim|Peter's letter to Vladimir Putin goes well past a complaint about a movie. He declares that no Russian could beat an American in a fight.
@@ -14004,12 +14083,15 @@ const NOTES_RAW = String.raw`
 18|7|L|Small facts|An anniversary getaway on foot|The bookstore will not accept Peter and Lois's card, so they grab an armful of goods and bolt.
 18|7|L|Hidden details|The boy fires the last shot|Peter's Dan thinks that he has finished off Alex in the bathtub. When she rises again, Stewie is the one who shoots her.
 18|7|L|Small facts|The wrong pie, and a hot one|Chris settles for chicken pot pie only because the store had sold out of apple. He gets a nasty burn for his trouble.
+18|7|L|Behind the scenes|Romeo gets the Tchaikovsky treatment|Walter Murphy scored the show's take on Romeo and Juliet with lush, traditional music in the manner of Tchaikovsky.
 20|2|L|Small facts|Bad rock movies start the talk|The musical tales grow out of a record store gripe about how poorly films treat rock stars.
 20|2|L|Small facts|Jerome corrects Peter|Jerome tells the Muddy Drawers story because Peter has just given white musicians the credit for creating rock.
 20|2|L|Small facts|Stewie's story starts with a record|Stewie is browsing the same store as the guys. The album he stops at decides whose life he will act out.
 20|2|R|Places|Hollywood Hills|Elton and Bernie's big falling-out happens on the way to a party in this Los Angeles neighborhood.
 20|2|R|Places|Paris|Peter's Jim Morrison moves to this city once his career collapses, and he dies there.
 20|2|L|Small facts|A hospital stay ends the feud|Elton and Bernie stay apart until Elton lands in the hospital, where the two make up.
+20|2|L|Hidden details|Jerome borrows a different bluesman's legend|The deal with the Devil in Jerome's story is a tale usually told about Robert Johnson, not Muddy Waters. Johnson is the one said to have traded his soul at a Mississippi crossroads.
+20|2|L|Hidden details|Muddy was a childhood nickname|The real Muddy Waters got the first half of his name from his grandmother, because he loved to play in a muddy creek. Decades later, the Rolling Stones named themselves after one of his songs.
 21|7|L|Small facts|The best hiding spot backfires|Stewie climbs into Quagmire's luggage to win at hide-and-seek and is carried off to France.
 21|7|L|Small facts|One fundraiser, two trips|A daycare fundraiser launches both stories. Stewie learns his new favorite game there, and his parents come away with a Vermont vacation.
 21|7|L|Small facts|Lois talks Quagmire into babysitting|Quagmire does not want a toddler along for his two days in Paris. Lois makes him feel guilty enough to say yes.
@@ -14066,17 +14148,29 @@ const NOTES_RAW = String.raw`
 14|1|L|Small facts|Too loud next door|Quagmire cannot film in peace because of the racket from Peter's show, so he insists that one of them must leave.
 14|1|L|Small facts|Cleveland helps Peter|Peter's teammate for the cook-off is Cleveland.
 14|1|L|Small facts|Winning is not enough|Quagmire keeps his show after the cook-off, then decides that he would rather have Peter as a friend.
+14|1|L|Small facts|Junior Chef Peter's hand warmer|While Quagmire cooks, Peter is supposed to post kitchen tips on the screen. One of them is about keeping your hands warm at a football game with a bottle of your own pee.
+14|1|L|Small facts|The dehumidifier show|On his attention pills, Stewie takes Rupert down to the basement to admire all the water that has collected in the dehumidifier. It amazes him.
+14|1|L|Small facts|Stewie schedules a blink|Before a trip to Hartford, a heavily medicated Stewie announces that he should wet his eyes first. Then he shuts and opens them very slowly.
+14|1|L|Small facts|Erica pays for the lettuce trick|Quagmire tosses a head of lettuce and slices it in midair. Peter tries the same move, misses the lettuce, and sends his knife flying into Erica offstage.
+14|1|L|Small facts|How Joe burns down the cook-off|Asked to look up a recipe, Joe says that he is not a good reader and throws the cookbook down. It starts a chain reaction of vegetables, wine bottles, and a running mixer that ends in a fire.
+14|1|L|Small facts|The winning dish is tartar sauce|Peter has eaten his whole entry, so Quagmire only needs something on his plate. A warm packet of tartar sauce from Joe wins him the cook-off.
+14|1|L|Small facts|Page two of the teacher's manual|Stewie's teacher does not need long to settle on pills. Her manual is three pages long, and page two says that difficult students should be medicated.
+14|1|L|Small facts|A voice cast of one|Brian does not stop at writing Space Shire 7. He also records every voice for it himself.
 22|13|L|Small facts|A coffee shop with no coffee|Brian and Stewie use up their whole preparation period picking a name, so opening day arrives with nothing to pour. Brian swipes Folgers from a neighboring bodega.
 22|13|L|Small facts|How Meg gets hired|Stewie nearly drowns among the marine mammals, and Meg pulls him out. The rescue lands her the lifeguard job.
 22|13|L|Small facts|Peter goes under in the shallowest water|Meg finally throws Peter and his friends out for breaking rules, then has to give him CPR when he passes out in the kiddie pool.
 22|13|L|Small facts|Stewie takes over the CPR|Peter collapses a second time, on the stairs at home. This time it is Stewie who brings him around.
 22|13|L|Places and things|Sunny Side Cup's last makeover|Once Brian and Stewie are canceled too, Principal Shepherd inherits the coffee shop and makes it look like a teachers' lounge.
+22|13|L|Hidden details|Meg's walk has a rock and roll parent|The silly saxophone tune behind Meg's poolside walk was inspired by a solo on the Coasters' 1958 hit "Yakety Yak." That is where "Yakety Sax" gets its sound and its name.
+22|13|L|Hidden details|Hoobastank cannot explain it either|Lois cannot name the Hoobastank bassist, and the band is no clearer about its own name. Members have called it a misheard German street, slang for a person with many sneakers, and a word they made up.
 22|13|R|Brands & games|Kohl's|Meg's painful turn in ruby slippers ends as an ad for this store's wide shoes.
 22|13|R|Brands & games|Chase Bank|Peter tries to say "I love you" in sign language and accuses this bank of paying for a pipeline instead.
 23|18|R|People|Mark Twain|Of all the writers on Stewie's time travel tour, he impresses Brian the most and is the only one invited home.
 23|18|R|Movies|Wayne's World|The title swaps Mark Twain into the name of this Mike Myers comedy.
 23|18|L|Behind the scenes|Sharpe's other season 23 script|Julius Sharpe also wrote "Drunk with Power," shown in March 2025.
 23|18|L|Behind the scenes|A July finale|Season 23 ended in the middle of summer. Its last three episodes aired on three Thursdays in a row in July 2025.
+23|18|L|Hidden details|Twain sold a book with no words|Mark Twain's side business in this story has a real cousin. He patented three inventions, and the one that sold best was a scrapbook with glue already on the pages.
+23|18|L|Hidden details|Twain came and went with a comet|Stewie's machine is not the only ride tied to Mark Twain. He was born around the 1835 visit of Halley's Comet, said that he expected to leave with it, and died when it returned in 1910.
 23|18|R|Brands & games|Bud Light|The beer brand comes up in one of the episode's cutaways.
 24|7|L|Small facts|Brian's nose at the pharmacy|Brian first shows off his talent for smelling illness at Goldman's Pharmacy, where he diagnoses the people around him.
 24|7|L|Small facts|What really bothered Peter|Peter admits that Lois's secret number was not his main complaint. He was sore that he had done a dare and she had not.
@@ -14149,6 +14243,8 @@ const NOTES_RAW = String.raw`
 19|10|L|Small facts|A rough resuscitation|Ernie does die for a moment. Peter storms in and pounds on him so hard that he comes back to life.
 19|10|L|Hidden details|Peter's strange night-light|The story closes with Peter spotting Ernie outside in the dark. He switches the outdoor lights back off and goes to bed content.
 19|10|L|Small facts|Stewie writes Brian a report|Stewie makes his own version of Brian's DNA results. It is mainly a list of flaws, but it ends by calling him a great guy.
+19|10|L|Small facts|Peter shops by car|Peter does not bother to park on one of his store trips. He drives right through the inside of the building.
+19|10|L|Small facts|Meg stops the clock|Meg gets to freeze time in this one, and she uses it to rough up the rest of the family while they cannot fight back.
 19|10|R|Movies|X-Men: Days of Future Past|Meg's burst of super speed copies the scene in which Quicksilver runs around a room of frozen people.
 20|17|L|Small facts|How Alana gets in the door|Alana says that she cannot afford college. Lois feels sorry for her and persuades Peter to take her on as the housekeeper.
 20|17|L|Hidden details|Lois pays for her own hitmen|Lois offers Alana tuition money just to get her to leave. Alana spends it on two men hired to kill Lois.
@@ -14169,6 +14265,9 @@ const NOTES_RAW = String.raw`
 24|3|L|Small facts|Brian creates the monster|Stewie learns about memes from Brian, who then spends the rest of the episode wishing that he had never explained them.
 24|3|L|Small facts|Nobody listens to Brian|Brian tries to convince the public that memes are lazy and unoriginal. The speech gets him nowhere, so he turns to surgery.
 24|3|L|Small facts|How the guys get lost|The search for a famous terrorist's remains is cut short by a storm, which leaves Peter and his friends stranded on an island.
+24|3|L|Hidden details|A biologist invented Stewie's new word|The word that Stewie has to ask Brian about is older than the internet jokes. Richard Dawkins coined "meme" in a 1976 book on evolution, for ideas that spread from person to person.
+24|3|L|Hidden details|Dolly says that she lost to a Dolly|Joe might have a shot at the real thing. Dolly Parton has joked that she once entered a drag contest for Dolly look-alikes and lost.
+24|3|L|Hidden details|The meeting was in Texas|The executives in Meg's cutaway may have had one real ride in mind. The first modern log flume opened at Six Flags Over Texas in 1963 with a fancier name, El Aserradero, Spanish for "the sawmill."
 2|19|L|Small facts|Meg's corrected headline|Meg's follow-up article announces that Luke Perry is straight and complains in the same breath that this has done nothing for her.
 2|19|L|Small facts|Peter's photo trap|Peter hopes to beat the lawsuit by getting a picture that will prove his false story. Luke Perry does not take the bait.
 2|19|L|Small facts|Why Stewie takes over Chris|The mind control scheme starts with envy. Stewie is sick of being short and wants somebody larger to carry out his orders.
@@ -14212,15 +14311,19 @@ const NOTES_RAW = String.raw`
 14|7|L|Small facts|Carter was watching the kids|Peter and Lois have a night out only because Lois's father is babysitting. They get home from dinner to find Carter ready to be relieved.
 14|7|L|Behind the scenes|A fast answer to Westeros|The "Game of Thrones" scene that Quagmire's walk copies was first shown in June 2015. This version was on the air by November.
 14|7|L|Hidden details|The Browns at the cookout|Cleveland's family turns up in small roles for a second week in a row. Kevin Michael Richardson is credited as Cleveland Jr.
+14|7|L|Small facts|The Griffins' staircase ghost|Brian mentions that a colonial woman died falling down the family's stairs and that her ghost is still around. Peter's policy is to pretend that he does not see her.
+14|7|L|Small facts|Chris really does know the Turtles|Chris says he hurt himself lifting sewer covers to visit his friends below. It sounds crazy until Donatello brings flowers to his hospital bed and asks him to stop.
 23|3|L|Small facts|The worst student on the tour|Brett Kavanaugh gets a personal tour of the brewery but pays no attention to how it operates. He is there for the samples.
 23|3|L|Small facts|Brian reads Peter the job description|Peter is having a fine time joking around with the justices until Brian points out that he has to help decide a case.
 23|3|L|Small facts|Brett returns before the vote|Peter's plan to end marriage never reaches an actual vote. Brett walks back in first and wants his identity returned.
 24|4|L|Small facts|Meg mistakes work for friendship|While she feeds Tom Brady his lines, Meg believes the two of them have really clicked. She is wrong, and she finds out by eavesdropping.
 24|4|L|Small facts|The dinner party ends the IKEA era|Stewie and Brian drop the whole furniture store fantasy once keeping the secret means taking their own guests captive.
+24|4|L|Hidden details|Stewie was shopping in Norway|IKEA names its beds after places in Norway, so every bed Stewie turned down is also a spot on the map. The founder was dyslexic and found names easier to keep straight than product codes.
 24|10|L|Small facts|Robbed through a train window|Nobody boards the train to steal Vivienne's sack of money. The thief reaches in from outside, and his hired guards have to saddle up.
 24|10|L|Small facts|Burp's gang fires its leader|Burp admits to his men that he has fallen for the very thief they were paid to catch. They turn on him, and he and Lucy run.
 24|10|L|Small facts|A tough crowd in Golden Stream|Kitt and Dog Holloway's first improv show in town goes so badly that they are lucky to get out of it.
 24|10|L|Small facts|Gold saves the act|Kitt and Dog Holloway are in the middle of a fight over whether to keep performing when they notice gold in a cliff.
+24|10|L|Hidden details|Before Studio 54 there was Studio 52|The numbered nightclub joke has some truth behind it. The New York disco took over a former CBS television studio that had been known as Studio 52.
 2|2|L|Small facts|Retirement is not Francis's idea|Francis moves in with the Griffins after the mill makes him stop working. Peter hopes that living together will finally win him some affection.
 2|2|L|Small facts|Holding hands is too much for Francis|Meg gets a dose of her grandfather's guilt for nothing worse than holding a local boy's hand.
 2|2|L|Small facts|Fired by his own father|Francis is so good at toy making that he is soon promoted to foreman. His first move is to get rid of Peter.
@@ -14232,6 +14335,8 @@ const NOTES_RAW = String.raw`
 6|2|L|Small facts|A baby covers half the rent|Brian cannot afford the apartment, so Stewie chips in with his newspaper money. Brian keeps that from Jillian and claims that Stewie was lonely without him.
 6|2|L|Small facts|Chris gets Meg's promotion|Meg finds Chris a job at her store, and Carl gives him the better position he had promised to her. She complains and is fired.
 6|2|L|Small facts|Chris goes on a movie opinion strike|To get Meg rehired, Chris stops sharing his thoughts on films with Carl until Carl gives in. Meg then decides that she does not want the job.
+6|2|L|Hidden details|The robot has a union card|Sico, the robot that Stewie brings in to cheer up Brian, was built by a real New York robotics company. Its makers say that it was a member of the Screen Actors Guild.
+6|2|L|Hidden details|Jinx's movie had awful timing|The robot Stewie shows Brian comes from "SpaceCamp," a film about children launched into orbit by accident. It opened less than five months after the space shuttle Challenger was lost.
 8|6|L|Small facts|Chris explains the static|Chris is the one who tells Peter that radio static can be a line to the dead, which sets up the Reagan mix-up.
 8|6|L|Small facts|An argument ends at a basket|Peter and Quagmire are still fighting over a refund for the radio when they notice that somebody has left a baby.
 8|6|L|Small facts|Anna Lee ruins the mood|The baby's crying keeps spoiling Quagmire's dates, and that is what pushes him to look into adoption.
@@ -14286,11 +14391,14 @@ const NOTES_RAW = String.raw`
 16|15|L|Behind the scenes|Esther Ku guest stars|Esther Ku is credited as the secretary.
 19|16|L|Small facts|Joe has to arrest his friend|Peter's raid on the Henderson house wins Brian back, but it is also a crime, and Joe is the officer who takes him in.
 19|16|L|Small facts|A break-in proves Peter's love|The Griffins try to adjust to life without Brian until Peter goes to fetch him by force. Brian is moved that anyone would go to that much trouble.
+19|16|L|Callbacks across seasons|Cool Whip drives Chris crazy|Stewie's odd way of saying "Cool Whip" finds a new victim. This time it is Chris, not Brian, who cannot take it.
 21|3|L|Small facts|A wrong turn at the mansion|The trouble starts at Carter and Babs's party, when Joe opens the bathroom door while Lois is getting out of her swimsuit.
 21|3|L|Small facts|Lois gets no reaction at home|Lois tries the same charms on Peter that worked so well on Joe, and he could not care less. He later says that she no longer excites him.
 21|3|L|Small facts|Joe puts a stop to it|Joe is the one who ends the window shows. He tells Lois that his friendship with Peter matters more.
 21|3|L|Small facts|Making up behind bars|Peter and Lois patch things up at the jail. Each admits that the mystery is gone and that they would still choose each other.
 21|3|L|Small facts|A carload of plush passengers|Rupert is not riding alone when Stewie crashes. Other stuffed animals are along for the drive.
+21|3|L|Hidden details|Ms. Pac-Man was a knockoff|The star of Lois's cutaway began life as "Crazy Otto," an unapproved add-on that an outside company built for the first Pac-Man machine. The game's American distributor liked it and bought it.
+21|3|L|Hidden details|Carter's catalog had seen better days|SkyMall, the in-flight catalog where Carter finds the anniversary car, had gone bankrupt in 2015, seven years before this episode aired. A new owner bought it in court.
 21|3|R|Brands & games|Range Rover|Carter means to give Peter and Lois a real one for their anniversary. He buys the child-size version by mistake, and Stewie takes up the fancy lifestyle that goes with it.
 23|1|L|Hidden details|The school takes the sequel's name|Maverick comes back after decades away to find that the flight academy is now called Top Gun: Maverick.
 23|1|L|Small facts|How Goose is lost|Goose dies on a mission during their training, when the plane he shares with Maverick goes down.
@@ -14300,6 +14408,7 @@ const NOTES_RAW = String.raw`
 23|13|L|Hidden details|The story rewinds a week|After the casket goes onto the plane, the episode jumps back seven days, and viewers spend the trip guessing who is inside.
 23|13|L|Small facts|One bite of guilt|Peter thinks he is about to expose an affair. What Lois and Quagmire are really hiding is that each had a single taste of his cheesecake and then got rid of it.
 23|13|L|Small facts|Stewie's new vacation friends|Stewie spends the trip with Bruce, Jeffrey, and Dennis. They like him so much that they bring him along on their volcano hike.
+23|13|L|Hidden details|Joe's favorite song is missing a Brian|A man named Brian runs the resort in this story, but there is no Brian on "Kokomo." Brian Wilson was the only current Beach Boy who did not sing on it.
 24|15|L|Time travel and other universes|The time machine needs tech support|Stewie is trying to get help with his broken time machine when Brian brags that a history book does the same job and never breaks down.
 24|15|L|Small facts|The king sends the peasants his bill|Louis XVI finds out that his spending has put France in debt, and his solution is to tax the poor.
 24|15|L|Small facts|The revolution eats its leaders|Robespierre and Danton enjoy the guillotine too much. They use it on anyone who bothers them and finally on each other.
@@ -14374,11 +14483,13 @@ const NOTES_RAW = String.raw`
 21|20|L|Small facts|Chris is missing from his yearbook|Chris searches the whole Adam West High yearbook without finding himself. He never joined anything, so nobody took his picture.
 21|20|L|Small facts|A scare leads to a proposal|Ivan decides to marry Meg after a short scare about her health convinces him that he cannot be without her.
 21|20|L|Callbacks across seasons|Meg was left in Russia|The story continues directly from the episode before it, which ended with Meg choosing to stay in Russia with Ivan.
+21|20|L|Hidden details|Shepherd's car is the last of its line|Principal Shepherd's beloved 1992 Cressida comes from the end of the road. Toyota soon replaced the model in North America with the Avalon.
 24|2|L|Small facts|Bonnie's nose cracks the case|The police have no suspects, but Bonnie needs only a sniff. She bumps into Lois at the Stop N Shop and recognizes the spice.
 24|2|L|Small facts|Bonnie's price for silence|Bonnie promises not to talk as long as the lattes keep coming. She then tells several other women, who all want some.
 24|2|L|Places and things|The garage speakeasy|Lois turns the Griffin garage into a secret coffee bar, and she has to keep robbing Starbucks to stay in stock.
 24|2|L|Small facts|Lois leaves a footprint|A footprint at the break-in is the clue that sinks Lois. Joe matches it to her with some expert help from Quagmire.
 24|2|L|Small facts|They forgot about peppermint mocha|Meg and Lois feel sorry for their crime spree once they remember that another seasonal drink, the peppermint mocha, comes next.
+24|2|L|Hidden details|Twelve years without pumpkin|Lois and Meg would have needed no pumpkins to copy the early recipe. Starbucks started selling its pumpkin spice latte in 2003 and did not put any real pumpkin in it until 2015.
 1|7|L|Small facts|The prize was for an air conditioner|Peter wants the dog show's 500 dollars for one reason. Quahog is sweltering, and the Griffins have no way to cool the house.
 1|7|L|Small facts|One biscuit too many|Brian goes along with the dog show until Peter balances a bone-shaped treat on his nose. That is where his patience ends.
 1|7|L|Small facts|A ticket for having no leash|Brian walks off after the dog show and is cited under the leash law. Peter gets stuck with the fine, which makes the quarrel worse.
@@ -14413,6 +14524,7 @@ const NOTES_RAW = String.raw`
 15|7|L|Small facts|The homeowner turns the key|Peter's reading room is really a holding cell. The man whose house he hit with his car shuts him in there until the police can come.
 15|7|L|Small facts|Homework, years late|Peter was supposed to read these novels as a teenager. He never finished them, so a car accident finally gets the assignment done.
 15|7|L|Small facts|Nick is family|Gatsby gets lucky with his new neighbor. The woman he pines for is a cousin of Stewie's Nick.
+15|7|L|Behind the scenes|Three books, three scores|Walter Murphy wrote separate music for each novel. "The Great Gatsby" got a 1920s sound, and "Of Mice and Men" was modeled on the open, folksy style of Aaron Copland.
 16|14|L|Small facts|It started at a thrift store|The cap that turns Peter into a fake veteran is a secondhand find. He buys more of them once strangers start being nice to him.
 16|14|L|Small facts|Quagmire gives up on his crew|Quagmire tries to teach his friends to act like professionals, gets nowhere, and walks out on the Coast Guard in disgust.
 16|14|L|Small facts|Quagmire returns well armed|The guys are losing to the frat boys on a party boat when Quagmire comes to the rescue with a machine gun.
@@ -14429,6 +14541,7 @@ const NOTES_RAW = String.raw`
 18|14|L|Small facts|Carter only has himself to blame|The coach whose activism costs Carter so many ticket sales was hired by Carter.
 18|14|L|Small facts|Meg is an afterthought|The family gets around to seeing how Meg is doing on "American Dad!" only once Peter's baseball story is finished.
 19|6|L|Contradictions and retcons|When did Meg figure it out?|Meg tells her doubtful family that Bruce is straight and will not hear otherwise. At the wedding, she says that she knows he is gay.
+19|6|L|Small facts|How to decorate for climate change|Principal Shepherd plans to heat the gym to 92 degrees and flood it with six inches of water. After that, it is the usual balloons and streamers.
 20|12|L|Small facts|The uniform gets Quagmire invited|Lois has no plan to take Quagmire to her reunion until she runs into him buying coffee, looking sharp in his pilot's outfit.
 20|12|L|Small facts|Quagmire turns loyal|Lois demands to know why Quagmire is paying her so little attention. He says that he would never do that to Peter.
 20|12|L|Deaths and returns|Georgie never leaves the bathroom|Georgie asks to use the Griffins' bathroom while dropping off their pizza, and that is where he dies.
@@ -14474,6 +14587,7 @@ const NOTES_RAW = String.raw`
 18|13|L|Callbacks across seasons|Conway Twitty holds no grudge|In the afterlife, Conway Twitty turns out to be fine with all those times the show cut to him. He got to wear the helmet.
 18|13|L|Small facts|Stewie collects the others|Future Stewie does not go straight to Peter's bedside. He and Brian stop along the way for Chris and Meg, who have lives of their own by then.
 18|13|L|Hidden details|Brian ends the daydream|The fantasy stops at a grim moment. The house has blown up, and Brian is pleading with Stewie to finish him off.
+18|13|L|Small facts|The shape-shifting valet|Rich old Stewie employs a valet who can take on any form he likes. Stewie has no requests, since the valet is already a handsome man with no shirt.
 20|4|L|Small facts|It started with a girl|Chris only wants some advice about a girl. Peter answers with a stack of old videotapes, and the whole 1980s mess grows from there.
 20|4|L|Small facts|Lois throws the decade out|Peter copies so many 1980s movie scenes that Lois finally kicks him out of the house.
 20|4|L|Small facts|Winning was the easy part|Stewie does beat Doug up the jungle gym. Then his foot gets wedged on the way down, and the two are caught there as a storm rolls in.
@@ -14522,6 +14636,9 @@ const NOTES_RAW = String.raw`
 14|5|L|Small facts|Making up at the zoo|Chris finds Peter at the panda exhibit and tells him the thing Peter feared most: he wants to grow up to be just like his dad.
 14|5|L|Small facts|First, a word about Vodka Beer|The episode begins with a made-up commercial for a drink called Vodka Beer.
 14|5|L|Behind the scenes|The writer at the airport|Chris Sheridan, another of the show's writers, is the voice of a man in an airport.
+14|5|L|Small facts|World's Greatest Sun|Peter tries to win Chris back with a personalized mug, but the last word is spelled "Sun." Chris, now cultured, asks what idiot made it.
+14|5|L|Small facts|Eleven minutes was enough|Peter goes to a lot of trouble to recover his adult collection from his mother's house. Eleven minutes later, he swears off it for good.
+14|5|L|Small facts|Lois is no substitute|With Chris off being cultured, Peter has nobody to throw biscuits at during dinner. He tries one on Lois and says that it is not the same.
 16|4|L|Small facts|Chris throws away a fortune|Chris is so insulted by a one-dollar birthday present that he tosses it on the floor. Stewie grabs it, and then Peter takes it from him.
 16|4|L|Small facts|Brian bets he can quit|The drug den visit starts with a bet. Stewie does not think that Brian can stop drinking, and then he catches him buying more at the Mini-Mart.
 16|4|L|Small facts|Cleveland Jr. is at the drug den|Stewie's friend makes a bad decision and tries to rob Dr. Hartman. Cleveland Jr. is the one who shoots him.
@@ -14543,6 +14660,7 @@ const NOTES_RAW = String.raw`
 18|17|L|Hidden details|Faces on the passenger list|Among those aboard the ship of the dead are Big Fat Paulie, Paddy Tanniger, and Nigel Pinchley.
 19|12|L|Small facts|Dr. Hartman gets one right|For once, Dr. Hartman does a fine job. He repairs Stewie's overdone face, and it is Stewie who ruins the work.
 19|12|L|Small facts|Chris and Peter just watch|Peter and Chris are at the airport when Quagmire presents his fake cap to be signed. All they can do is stand there and wait for disaster.
+19|12|L|Small facts|The gum toll|Chris needs a bathroom, but Joe will not let him use it until Peter buys something. Joe's choice is an overpriced pack of gum.
 21|4|L|Small facts|The hypnotist looks like a fraud|Lois assumes that the hypnosis did nothing. It worked perfectly, but Peter had latched on to the wrong cue.
 21|4|L|Small facts|Nobody says a word|The drive back from the Pewterschmidts' is long and silent. Peter saves his reaction for home, where he is violently sick.
 21|4|L|Small facts|Stewie remodels|Stewie takes the first round of insults as a challenge. He overhauls the tree house and invites Brian and Chris back, only to overhear them again.
@@ -14551,6 +14669,7 @@ const NOTES_RAW = String.raw`
 24|12|L|Small facts|Three clean results|Peter is the only one of the four friends with a surprise inside him. Cleveland, Joe, and Quagmire all pass their exams.
 24|12|L|Small facts|Whose cat was it?|Brian thinks that he has gotten away with the accident at the shelter. Then he learns that the kitten belongs to the mayor.
 24|12|L|Small facts|Same time in five years|Quagmire suggests renting the same cabin for the next round of colonoscopies, five years from now. Peter has to tell him that the owner is furious about the mess.
+24|12|L|Hidden details|Peter did not swallow a doll|The toy found in Peter gave us the term "action figure." It was coined for G.I. Joe in the 1960s.
 2|9|R|TV|Jeopardy!|At the TV station, ABC's screen is devoted to quiz programs in the style of this one.
 2|9|R|TV|Dawson's Creek|The WB's screen in the network hallway stands for teen dramas like this one.
 2|9|R|People|Greg Gumbel|He and his brother Bryant are the stars of the canceled beach crime show that Peter cannot live without.
@@ -14612,11 +14731,16 @@ const NOTES_RAW = String.raw`
 23|17|L|Small facts|What the book group says it wants|Lois's group will rewrite any children's book it finds troubling, all in the name of keeping Quahog's kids innocent.
 23|17|R|Books & stage|Fahrenheit 451|The title crosses this Ray Bradbury novel about burning books with the slang name for a pushy complainer.
 23|17|L|Behind the scenes|Mike Kim's other one|Director Mike Kim had made "Pitch Imperfect" earlier in the season.
+23|17|L|Hidden details|Fahrenheit 451 was censored, too|The novel in this episode's title had the same trouble as Brian's favorite. Its publisher quietly cleaned up 75 passages for a school edition in 1967, and Ray Bradbury did not learn about it until 1979.
+23|17|L|Hidden details|Brian's favorite had been edited before|"Charlie and the Chocolate Factory" did not need Lois's group to be rewritten. Roald Dahl himself changed how the Oompa-Loompas were described after the NAACP objected to the first edition.
 24|13|L|Small facts|Brian is only the ring bearer|Brian expects better from Stewie's wedding. He is given the rings to carry, while Chris gets the best man job.
 24|13|L|Small facts|The ring from Rupert|Stewie shows off an engagement ring and says that it came from his teddy bear.
 24|13|L|Small facts|Chris scolds Brian|When Brian refuses to attend the wedding, it is Chris who tells him that he is thinking only of himself.
 24|13|L|Small facts|The tape makes the news|Peter and Lois learn how far their private video has traveled when Quahog 5 News reports on it.
 24|13|L|Small facts|Chris is up for the award, too|Chris wraps up the wedding story as the narrator. He adds that he is in the running for the same award that his parents won for their tape.
+24|13|L|Hidden details|Rest in Pringles|Peter's pizza topping meant more to the man who designed the can. Some of Fredric Baur's ashes were buried in a Pringles container in 2008, just as he had asked.
+24|13|L|Hidden details|Peter used the site as first intended|Uploading a romantic video to YouTube is close to the original plan. Its founders first pictured a video dating service and offered attractive women $100 to post clips.
+24|13|L|Hidden details|An empty box of Star Wars|Peter is lucky to have Star Wars figures to bury. The first ones were not ready for Christmas in 1977, so the toy company sold a package with a certificate to mail in for them.
 7|9|L|Small facts|The wire is discovered|O.J. finds out that Peter is recording him and is sad that he cannot get away from the accusations. Peter feels so bad that he declares him innocent.
 7|9|L|Small facts|Peter's shrug of a verdict|Peter defends his new friend for most of the episode. After the stabbings, he calmly concedes that O.J. was probably guilty.
 7|9|L|Small facts|The party was meant to help|Peter invites the town over so that people can get to know O.J. The guests arrive as a mob instead.
@@ -14664,6 +14788,8 @@ const NOTES_RAW = String.raw`
 20|1|L|Small facts|Meg's idea for a sad Lois|The first video is Meg's suggestion. She wants her mother to talk about her feelings and cheer up.
 20|1|L|Small facts|An offer about some shoes|Doug's father ignores him to go and see his mistress. Chris and Brian each volunteer to use the man's shoes as a toilet.
 20|1|L|Small facts|Rivals at school only|Stewie and Doug make a deal that their feud will stay out of their home lives.
+20|1|L|Hidden details|Hartman borrows Shaggy's voice|The Casey Kasem impression that Dr. Hartman does has a cartoon history of its own. Kasem was the first voice of Shaggy in Scooby-Doo, starting in 1969.
+20|1|L|Hidden details|No bananas in Bananarama|Peter's orangutan was never going to like that concert. Part of the group's name comes from "Pyjamarama," a Roxy Music song, and "Venus" was first a 1969 hit for the band Shocking Blue.
 2|7|L|Hidden details|What A.N.N.A. stands for|The teacher from the musical becomes a robot ninja from planet England. Her name is short for Automaton Nuclear Neo-Human Android.
 2|7|L|Hidden details|The grim future of 2015|Peter's show takes place in 2015, when the world has been ruined by nine nuclear wars.
 2|7|L|Small facts|Anna's penguin friend|One of Peter's first changes as producer is to give Anna a penguin who can talk as her best friend.
@@ -14674,6 +14800,7 @@ const NOTES_RAW = String.raw`
 2|7|L|Small facts|Peter ends up as Anna|Diane walks out over the endless rewrites, so Peter takes the leading lady's part. Brian plays the king.
 3|6|L|Hidden details|The scavenger hunt is a cover|Lois's anniversary hunt looks romantic. Peter set it up to keep her busy while he plays golf at Barrington.
 3|6|L|Small facts|Death wants a favor|Death's advice about the marriage is not free. Peter has to help him get a date with a pet shop worker.
+3|6|L|Hidden details|Orson Welles had Peter's backstory first|The past that Peter tries to pass off as his own belongs to The Shadow. A 22-year-old Orson Welles played the hero on the radio in 1937.
 6|5|L|Small facts|Lois's job at the camp|The weight-loss camp is in North Carolina. Lois is hired there to stop the hungry children from eating one another.
 6|5|L|Small facts|Two very small agents|Stewie and Brian get past security at CIA headquarters by pretending that they work there.
 6|5|L|Small facts|How Stewie takes over|Stewie becomes ruler of the world by seizing control of its power grid and threatening to shut off the electricity.
@@ -14715,6 +14842,10 @@ const NOTES_RAW = String.raw`
 14|8|L|Small facts|Blame the advertisement|The disastrous bull run starts with an ad. Peter, Cleveland, and Quagmire see it and sign up, planning to leave Joe out.
 14|8|L|Behind the scenes|Biden is an impression|The real vice president does not appear. Josh Robert Thompson, who later played President Trump for "Trump Guy," does the voice.
 14|8|L|Behind the scenes|The angry husband|Ralph Garman, a regular voice around Quahog, plays Vic, the Navy SEAL who chains Brian up in the yard.
+14|8|L|Small facts|Peter's overpass pun|Peter sets Lois up with a joke about a "damn" overpass while admitting that he dropped a TV/VCR combo from it. They both laugh until he says that it hit a school bus.
+14|8|L|Small facts|Bonnie has one request|Lois offers Bonnie any help she needs after Joe's accident. Bonnie asks her to pick up the mail forever, because she is leaving.
+14|8|L|Small facts|Everything Joe needs, in his mouth|The guys leave a fully paralyzed Joe on his own with a can of chili, a can opener, a magazine, and the TV remote. Peter puts all of it in Joe's mouth.
+14|8|L|Small facts|The dentist put it there|The tracker that leads Stewie to Brian is not a normal pet chip. It was slipped into his neck while he was having a rotten tooth pulled.
 14|18|L|Hidden details|Two cities, one newsman|The handsome reporter being groomed to replace Tom Tucker is named Dallas Portland, which is just two American cities stuck together.
 14|18|L|Small facts|A fan club for Dallas|The neighborhood wives gather to watch new reporter Dallas Portland on the news. That leaves Peter alone, so he takes his complaints to Jerome at the Clam.
 14|18|L|Small facts|It all began with underwear|Peter ruins Lois's underwear during one of his stunts. Her trip to replace it is the reason the family goes to the mall and leaves without him.
@@ -14742,6 +14873,7 @@ const NOTES_RAW = String.raw`
 19|1|L|Hidden details|A resort with a view of the view|Lois goes to calm down at a place called Vista Del Vista. Since "vista" means "view" in Spanish, the fancy name goes in a circle.
 19|1|L|Small facts|Nobody begs Lois to stay|When Lois suggests going away to a resort, the family is quick to support her. They have realized that they will get the house to themselves.
 19|1|L|Small facts|Lois stands by her word|Lois's classmates at the resort are horrified by the curse she picks to center herself. Rather than choose another, she defends it and leaves.
+19|1|L|Small facts|Quagmire calls dibs on legs|The guys find a pair of working legs, and Quagmire claims them on the spot. Joe protests, then has to admit that Quagmire did say "dibs."
 19|20|R|Sports|1984 Olympics|Jerome says that he took home a track and field bronze from these games, but he owns only half of the medal.
 19|20|R|Sports|Crystal Light National Aerobics Championship|Joe does not believe his friends' tall tales, but he casually mentions competing in this event in 1988.
 19|20|R|Sports|Wimbledon|Quagmire's life story as a tennis prodigy includes winning this famous English tournament.
@@ -14758,6 +14890,8 @@ const NOTES_RAW = String.raw`
 20|18|L|Small facts|Stewie goes through the wall|The handyman story begins with Stewie trying to get in shape to impress Doug. His workout sends him crashing through a wall, and Lois insists on a repairman.
 20|18|L|Small facts|Jamie's very short recovery|Meg and Lois's showing off launches handyman Jamie into power lines. He says that he is fine, and then a truck runs him over where he lies.
 20|18|L|Small facts|A history lesson sinks Peter|Peter thinks his old school lie is finally airtight at the reunion. Then somebody notices that his historical facts do not add up.
+20|18|L|Hidden details|The birds and the burger|Melanie said that "Brand New Key," the song behind Peter's big talk with Chris, came to her right after a McDonald's meal that ended a 27-day fast.
+20|18|L|Hidden details|Peter's bait was made for bourbon|The Mountain Dew that lures Chris into the car was created by two Tennessee brothers who wanted something to mix with their bourbon. Its name is an old slang word for whiskey.
 23|16|R|Brands & games|Instagram|Banksy uses this app to announce that he saw the ruined auction coming, and that the people who took part in the sale were the true artwork.
 23|16|R|Places|Texas|Brian sails to this state in his prize boat, hoping to show Stewie that his political beliefs are more than talk.
 23|16|L|Small facts|The prize with a $40,000 catch|Winning a boat on a game show turns out to be expensive. Brian is hit with a $40,000 tax bill and ends up giving the boat away.
@@ -14787,6 +14921,7 @@ const NOTES_RAW = String.raw`
 7|1|L|Hidden details|Same car, same surprise|Brian learns about Carolyn and Cleveland by finding them together in her car. Later Cleveland finds her in her car the same way, this time with Quagmire.
 7|1|L|Small facts|Cleveland turns Loretta down|Loretta asks Cleveland for a fresh start. He says that she will always matter to him, but that he is moving on and she should, too.
 7|1|L|Small facts|Friends after all|Carolyn cheats on both Brian and Cleveland, and that shared bad luck is what keeps their friendship going.
+7|1|L|Hidden details|The dynamite line came from a bad night|The phrase Cleveland says so flatly was coined in 2005 by Brian Collins, a Ball State freshman filling in on the campus news. His script pages were out of order, so he had to make it up as he went.
 8|18|R|People|Nancy Sinatra|She sings the boot-stomping hit that Quagmire plays as his father makes a grand entrance down the stairs.
 8|18|L|Small facts|Quagmire storms over|As soon as Ida names Brian as her new boyfriend, Quagmire races to the Griffins' house and gives the dog a terrible beating.
 9|14|L|Small facts|Lois will not switch cleaners|After his shirt vanishes, Peter orders Lois to find another dry cleaner. She refuses, and the feud gets much worse from there.
@@ -14829,8 +14964,12 @@ const NOTES_RAW = String.raw`
 13|6|L|Small facts|Jesus claims it was a lesson|Once his plan with Lois falls through, Jesus congratulates the Griffins on resisting temptation, as if teaching them had been his goal all along.
 13|6|L|Behind the scenes|The man on the raft|Executive producer Steve Callaghan voices a character listed only as "Guy on Raft."
 14|9|L|Small facts|Not a dry eye in court|Cleveland Jr.'s testimony has the whole courtroom crying. Then Carter's lawyer gets up and starts taking him apart.
+14|9|L|Small facts|Meg rules the breakfast table|The Griffins claim things such as the napkin by calling them first, and Meg is the fastest. When Brian tries to reserve the pizza box early, she explains that you can only call it as it happens.
+14|9|L|Small facts|Peter's jail reading|Peter passes the time behind bars with the owner's manuals for the family's appliances. He is hoping to learn how to reset the clock on the coffee maker.
+14|9|L|Small facts|The hole in Chris's pocket|Stewie has planted notes in Brian's pockets, then sends him to check Chris's. Brian finds no note, only a hole in the bottom, and Chris thanks him.
 14|9|R|People|Chris Brown|Carter's lawyer tries to make Cleveland Jr. look guilty because he has the same last name as this singer.
 14|9|R|People|Jay-Z|The lawyer uses the rapper's words in court as if they were evidence against Cleveland Jr.
+14|9|R|Books & stage|Cyrano de Bergerac|The neighborhood watch beats up a long-nosed man in the bushes who is feeding lines to a suitor, as in this play. The suitor repeats every scream, and the lady on the balcony has a prompter, too.
 14|15|L|Small facts|Dinner at Glenn Close's|One of Stewie's recurring dreams is a dinner party with Glenn Close as host. Brian gets to chat with her there while Stewie is still on his way.
 14|15|L|Small facts|The nightmares start at preschool|The monster first finds Stewie in a dream about his preschool. After that, it follows him from one dream to the next.
 14|15|L|Small facts|Staying awake does not work|Stewie vows never to sleep again, but he soon nods off. He dreams that he is drowning and that the monster has caught him.
@@ -14885,6 +15024,8 @@ const NOTES_RAW = String.raw`
 20|11|L|Small facts|A vow of silence|After their brawl in church, Peter and the altar boys reach a truce with one rule: nobody will ever bring it up again.
 20|11|L|Hidden details|Lois trips on her own advice|The closing tribute salutes workout machines left to collect dust. Lois finishes her message by stumbling over a stray weight.
 22|11|L|Small facts|Pity starts a teaching career|Lois's stint as a substitute begins at the Homecoming game, where seeing Chris honored as the Homecoming Dunce makes her feel sorry for him.
+22|11|L|Hidden details|Tommy Lee Jones played in that rivalry|This episode has both a Harvard-Yale trophy and a gag about Tommy Lee Jones. The actor was an all-Ivy lineman for Harvard and played in the famous 1968 Yale game.
+22|11|L|Hidden details|The band in the trophy case likes magpies|Counting Crows, pictured with Principal Shepherd in the school trophy case, are named for an old British rhyme that tells fortunes by counting magpies.
 24|14|R|People|George Michael|Peter's big ambition for his used saxophone is to play the solo from this singer's "Careless Whisper."
 24|14|L|Small facts|Sleepwalking on legs that do not work|The strangest side effect of Joe's sleeping pills is that he goes for walks. Awake, he still needs his wheelchair.
 24|14|L|Small facts|Joe takes the pills for everyone else|Joe is hurt that people like his sleeping self better. He goes on swallowing the pills because he thinks his loved ones deserve the fun version.
@@ -14954,6 +15095,11 @@ const NOTES_RAW = String.raw`
 14|6|L|Small facts|Why Karen picks the Griffins|Karen normally spends Thanksgiving with her mother. That is not possible this year, so she writes to her estranged brother.
 14|6|L|Callbacks across seasons|Milk and a rodeo|Meg's montage of misery also has the rodeo practice from "Dial Meg for Murder" and a spray of milk from "Peter's Got Woods."
 14|6|L|Small facts|Touch football with a pro|A friendly family football game goes badly for Peter when Karen flattens him and then finishes with her trademark wrestling move.
+14|6|L|Small facts|Karen names the chin|Karen greets Quagmire as "chin nuts." Quagmire is stunned by how accurate it is, and Joe cannot believe that none of them ever noticed.
+14|6|L|Small facts|Hypnosis fixes the wrong problem|Quagmire hypnotizes Peter to take him back to the root of his fear of Karen. Peter uses the trip to ask whether his husky jeans can be cut into swim shorts.
+14|6|L|Small facts|Maxi has a backstory|Peter's wrestling character comes with a family tree. Maxi is short for Maxine Patricia, after her father, Maxwell Patrick.
+14|6|L|Small facts|Cleveland's painkiller plan|Cleveland tells Peter that he will get hooked on painkillers at some point anyway, so he should start now. Training stops with everyone flat on the couch.
+14|6|L|Small facts|Nobody told Meg about fake chairs|Wrestlers normally swing prop chairs. Meg grabs a real one, and that is why Aunt Karen ends the episode in a coma.
 14|12|R|Places|Disney's Grand Californian Hotel|Kelsey Grammer took his famous tumble at a preview event for this Anaheim hotel. Peter counts the clip among his favorites.
 14|12|R|TV|Black-ish|Anthony Anderson was starring in this sitcom when Carter demanded to speak with him.
 14|12|R|History & news|Nigerian prince scam|Peter and Carter fall for this notorious email con, which asks for money up front and promises a fortune later.
@@ -14972,6 +15118,7 @@ const NOTES_RAW = String.raw`
 15|4|L|Small facts|Fired twice in one story|The producers actually give Peter another chance after the table read. He behaves so badly that they throw him off the show all over again.
 15|4|L|Small facts|From luxury hotel to dingy digs|Out of work, Peter moves into a fancy hotel. When his new acting career goes nowhere, he is thrown out and ends up in a shabby apartment.
 15|4|L|Small facts|Spade's charm has a short shelf life|David Spade is a hit when he first joins the cast. The thrill is gone before the week is out.
+15|4|L|Banned, cut, and changed|Peter's lost stand-up set|A deleted scene shows Peter as a 1980s comic in front of a brick wall, amazed by elevators and Starbucks cups. The episode then questions whether he ever did stand-up at all.
 19|3|R|Brands & games|Keebler|Peter takes a chainsaw to a tree because he wants to make an opening for the cookie brand's elves. A baby squirrel loses its home instead.
 19|3|R|Brands & games|Slender Man|Newly stretched Peter frightens children at the Quahog fair by claiming to be this tall, spooky internet legend.
 19|3|L|Small facts|Lois overdoes the insults|Lois's put-downs work too well. By the time she stops, Peter has gone from towering to just inches tall.
@@ -14981,11 +15128,13 @@ const NOTES_RAW = String.raw`
 19|13|R|Brands & games|Instagram|The picture that ruins everything shows Stewie posing with his own future self. Brian's snide comment on it brings a whole crowd of robots.
 19|13|L|Small facts|Stewie blames the wrong person|Stewie and Brian first assume that some enemy from the future reprogrammed the robot. The culprit turns out to be Brian himself.
 19|13|L|Small facts|Good intentions do not last|Back from 2060, Stewie and Brian are set on never having their big falling-out. They are soon irritating each other anyway.
+19|13|L|Behind the scenes|No orchestra for the Terminator|Walter Murphy usually writes for live players. For the Terminator parody, he made the score entirely electronic.
 19|13|R|Movies|Terminator 2: Judgment Day|The logo, the highway chase, and the liquid metal robot all come from this 1991 sequel.
 19|13|R|Movies|When Harry Met Sally...|Brian's rude comment on Stewie's selfie is a twist on this title, and it wrecks their friendship for decades.
 19|13|R|History & news|Make America Great Again|Cleveland explains that he is armed in case anybody tries to make this slogan come true.
 19|19|R|Places|Charles University|The real scientist in Quagmire's photo teaches at this school in Prague. Besides the cat parasite, he has studied how the Rh blood factor affects people.
 19|19|L|Small facts|A shared love of home shows|The renovation business starts after Peter learns that his friends all enjoy watching HGTV.
+19|19|L|Small facts|Who is Neg?|Peter cleans his shoes by dumping the dirt in Meg's bedroom. He then wonders who "Neg" is.
 21|1|R|Movies|Rocky|The boxing film has a space on Peter's wheel of Oscar winners, but it does not get a parody.
 21|1|R|Movies|The Godfather|The crime classic is one of the choices on Peter's wheel of past Oscar winners, yet it is never picked.
 21|1|R|Movies|The Sound of Music|This musical is among the eight films on Peter's wheel. Only three of the eight get spoofed.
@@ -14993,6 +15142,9 @@ const NOTES_RAW = String.raw`
 21|1|R|People|Jodie Foster|When Lois's Clarice collects an Oscar, the joke blends the FBI trainee with the actress who played her.
 21|1|L|Small facts|Lecter gives up on hints|Stewie's Lecter gets so frustrated trying to guide Lois's Clarice that he simply tells her the killer's name.
 21|1|L|Hidden details|Brian is on the menu|Brian plays Frederick Chilton, who takes Clarice to meet Lecter. When Lecter calls her at the end, he has just seen Brian get off a plane and has dinner plans for him.
+21|1|L|Hidden details|Forrest Gump went to space|Peter's version of Forrest is tame beside the original. In the 1986 novel, Forrest joins NASA, crash-lands with an orangutan named Sue, and later becomes a professional wrestler called the Dunce.
+21|1|L|Hidden details|What the Oscar stands on|There is a film reel on the real Oscar, but it is under the knight's feet. Its five spokes stand for the Academy's first five branches: actors, writers, directors, producers, and technicians.
+21|1|L|Hidden details|People keep eating Good & Plenty|Peter's Forrest says that most people toss this candy, but somebody must like it. Good & Plenty dates from 1893 and is called the oldest candy brand in the country made without a break.
 24|1|R|Brands & games|Oreo|Stewie's scheme to steal the cookies from Lois's shopping sets the whole story in motion. At the end, she still will not give him one.
 24|1|L|Small facts|Candy that was not candy|Stewie's first high is an accident. He finds Brian's gummies from the dispensary and takes them for ordinary sweets.
 24|1|L|Small facts|Daycare catches Stewie|Stewie's condition is noticed at daycare. He is sent home, and Lois loses custody of him for a while to Joe and Bonnie.
@@ -15048,6 +15200,7 @@ const NOTES_RAW = String.raw`
 24|5|L|Small facts|Tears for a dead phone|Lois thinks that Peter is finally grieving at his father's grave. He is really crying because his phone died before he could watch a video from Frances.
 24|5|L|Small facts|Peter's parenting homework|Therapy sends Peter off to share his kids' hobbies. He watches a Russian cockfight with Meg and goes camping with Chris.
 24|5|L|Hidden details|Saved by a sound-alike name|Peter blurts out the name of the Clam's new waitress, Frances. Lois hears "Francis" and thinks that he is talking about his late father.
+24|5|L|Hidden details|Joe can stop looking|The dress that still haunts Joe was blue and black. A bride's mother in Britain took the photo shortly before a wedding, and the band there was so busy arguing about it that they nearly missed their cue.
 4|10|L|Behind the scenes|A story told on another commentary|The tale of how Lois's agent got her name is not from this episode's own commentary. It came up on the DVD track for "Turkey Guys."
 4|10|L|Small facts|Peter's jealousy starts the kidnapping|Peter teams up with Carter to end Lois's modeling career because he cannot stand the way other men look at her.
 4|10|L|Small facts|A teenage dream comes back|Lois takes up modeling after a visit to her parents reminds her of what she wanted as a teenager. Her father still objects.
@@ -15070,6 +15223,8 @@ const NOTES_RAW = String.raw`
 19|8|L|Small facts|A house divided|The statue fight splits the Griffin house as well as the town. Peter wants the brewery founder left standing, and Brian wants him gone.
 19|15|L|Small facts|Coffee as an escape|Before the award takes over her life, the coffee shop is Lois's one calm stop in a day full of chores.
 19|15|L|Small facts|Suspicious roommates|Lois does not set out to take three hostages. She ties up the second and third only after they begin to suspect her.
+19|15|L|Hidden details|Giving Seth's voices a rest|Meg wonders whether the episode is resting Seth MacFarlane's voices. All of the characters he plays show up and nod at her.
+19|15|L|Callbacks across seasons|Stewie shoots down Lois's list|Lois lists reasons that she ought to do better, and Stewie answers each one with a reason not to. He did the same thing to Brian's run for mayor in "Adam West High."
 20|16|L|Small facts|Netflix sends Joe over|Joe drops in on Lois because his own Netflix account nudged him to see how she was doing.
 20|16|L|Small facts|It starts with half a pill|Lois's habit has a small beginning. She is bored, Brian has painkillers from his fall, and she takes only half of one.
 20|16|L|Small facts|No dealers at the high school|Lois goes to the high school hoping to buy pills and strikes out. Not one student there has anything to sell.
@@ -15081,6 +15236,9 @@ const NOTES_RAW = String.raw`
 22|3|L|Small facts|From jailbirds to extras|Peter and Wild West are arrested before they can confront Tom Selleck. They break out of jail and reach him by getting hired on his show.
 22|3|L|Small facts|One teapot starts a business|Stewie resells his flea market teapot for a big profit and puts the money into more antiques, which leads to his own booth.
 22|3|L|Small facts|Winner stays, then quits|The loser of the contest with Bruce must give up selling at the market for good. Stewie and Brian win, then close their booth because the work is tiring.
+22|3|L|Hidden details|The first one was a real potato|Peter's $600 collectible once came without a potato. Early Mr. Potato Head sets were just the face parts, and families had to push them into a vegetable from the kitchen.
+22|3|L|Hidden details|Peter's jet ski and London Bridge|Lake Havasu has odder things than unused jet skis. The city's founder bought London Bridge in 1968 and shipped its stones to Arizona so that people would come and buy homes.
+22|3|L|Hidden details|Selleck was nearly Indiana Jones|Tom Selleck lost out on "Raiders of the Lost Ark" because "Magnum, P.I." would not let him go. A strike then delayed his show so long that he could have made the movie after all.
 2|5|R|Brands & games|Prada|Girls at school mock Meg's cheap purse, so she takes a waitressing job to afford a bag from this fashion brand.
 2|5|L|Places and things|Flappy Jack's House of Pancakes|This is where Meg goes to work. Her boss, Flappy, believes her story that she is a single mother and that Stewie is her baby.
 2|5|L|Small facts|A kind customer causes the trouble|Meg's sob story works too well. A diner who feels sorry for Stewie asks where she lives, and soon child services is asking the neighbors questions.
@@ -15104,6 +15262,8 @@ const NOTES_RAW = String.raw`
 5|5|L|Small facts|Lois does the typing|Peter's boss, Angela, threatens to fire him for falling behind. Lois goes to the brewery and types for him until his hand gets better.
 5|5|L|Small facts|Last call is only a suggestion|When the Clam closes for the night, Peter and his friends are not finished drinking, so they carry on at the brewery where he works.
 5|5|L|Small facts|Stewie arranges the dinner|Brian tries to keep Jillian away from his family. Stewie fools her into coming over for dinner, and Lois teases Brian about dating someone so dim.
+5|5|L|Hidden details|Stewie's mix tape song is about road rage|Gary Numan wrote "Cars" after angry drivers cornered him in London and he locked himself in. He said the whole song took half an hour, starting with the first notes he played on a new bass guitar.
+5|5|L|Hidden details|Darkness was slow to get dressed|The horned Lord of Darkness who joins the guys' night out comes from the film "Legend." Tim Curry needed five and a half hours in the makeup chair to become him.
 5|5|R|Brands & games|Matchbox|Stewie can think of only one thing a grown man might do with Jillian's chest, which is to drive these toy cars over it.
 5|5|R|People|Adolf Hitler|Jillian has just heard of him from a TV program and thinks that somebody ought to stop him.
 12|21|L|Small facts|Smarter brothers are worse|Stewie's older brothers in his British life pick on him, and he cannot outwit them as easily as he does the Griffins.
@@ -15128,6 +15288,7 @@ const NOTES_RAW = String.raw`
 23|5|L|Small facts|Ernie's ultimatum|Ernie tells Meg to disown Peter or get out of his house. She loves her dad too much to do it, and Ernie pays for asking.
 23|11|L|Small facts|The great escape does not last|Brian's tunnel gets him and Stewie out of the Chinese prison, but they are soon captured again and need a new way out.
 23|11|L|Small facts|A trip for Rupert's sake|Stewie goes to China because he suspects that Rupert is homesick for his family. Brian comes along without much enthusiasm.
+23|11|L|Hidden details|The poem started as a joke|Robert picks his path in a hurry in the cutaway, but the real poem teases a man who could not choose. Robert Frost wrote "The Road Not Taken" about his friend Edward Thomas, who fretted on walks that they should have gone the other way.
 4|8|L|Small facts|The price of a daughter|Peter's pharmacy tab reaches $34,000 before Mort asks for the money. Peter offers Meg to the Goldmans to clear it.
 4|8|L|Small facts|It began with a forgotten wallet|Peter gets his ruinous tab at Goldman's Pharmacy only because he left his wallet at home and Mort kindly offered him credit.
 4|8|L|Small facts|Neil has moved on|Peter's deal has a flaw. By the time Mort agrees to take Meg for Neil, Neil is already going out with somebody else.
@@ -15200,6 +15361,11 @@ const NOTES_RAW = String.raw`
 14|4|R|People|John Goodman|He is the star of "Cereal Killer," the horror movie that the guys make out of their night at the asylum.
 14|4|R|History & news|Ku Klux Klan|The caretaker whom the guys killed and buried turns out to have been a leader of this hate group.
 14|4|L|Behind the scenes|The writer plays a burglar|Chris Sheridan wrote the script and also has two small voice parts, a cat burglar and an agent.
+14|4|L|Small facts|Maniac Pope 2|The guys line up for a slasher sequel called "Maniac Pope 2: Thou Shalt Not Live." Its killer beheads people while blessing them with a sword.
+14|4|L|Small facts|Beef stew at the movies|The theater showing the guys' horror movie brings food to your seat. Cleveland is delighted that the menu includes beef stew.
+14|4|L|Small facts|Mayor West waited for his moment|When Brian, Stewie, and Chris finally escape the sauna, Adam West is standing right outside. He is there to tell them how steamed they look.
+14|4|L|Small facts|The threat on the wall was Peter's|"Dead by Dawn" on the asylum wall scares everybody until it turns out that Peter is the one who wrote it.
+14|4|L|Small facts|Quagmire's terrible alibi|Quagmire insists that he was somewhere else on the night of the killing. His proof is a photo so badly edited that it helps nobody.
 12|3|R|Brands & games|Apple Store|Quagmire takes his broken laptop here for repair, and that is where he meets Sonja.
 12|3|L|Behind the scenes|Two actors from very different shows|Chad L. Coleman of The Wire and Phil LaMarr, the voice of Green Lantern on Justice League, both have small parts.
 24|7|R|Movies|Scent of a Woman|The title comes from this 1992 drama, but here it points to Brian's knack for smelling illness on people.
@@ -15346,8 +15512,10 @@ const NOTES_RAW = String.raw`
 1|1|L|Behind the scenes|The biggest audience of all|About 22 million people in the United States saw the first broadcast. No other episode in the first six seasons came close.
 1|2|L|Behind the scenes|Fox called this one the premiere|Fox's ads for April 1999 billed this as the official start of the series, even though "Death Has a Shadow" had already run after the Super Bowl.
 1|2|L|Behind the scenes|A top score from IGN|IGN's Ahsan Haque gave this episode a perfect 10 when he looked back at it in 2008. He also put the broccoli plot at the top of his list of Stewie's evil plans.
+1|2|L|Hidden details|Sinatra named Scooby-Doo|The cartoon dog in Peter's murder spoof was nearly called Too Much. A CBS executive changed the name on a red-eye flight, after hearing Frank Sinatra scat at the end of "Strangers in the Night."
 1|3|L|Behind the scenes|Third on TV, fourth off the line|The production codes show that this was the fourth episode made. "Mind Over Murder" was the third, but it aired a week later.
 1|3|L|Behind the scenes|The manager of Cheesie Charlie's|Patrick Bristow voices the restaurant manager who has to deal with Peter.
+1|3|L|Hidden details|The poison book starts on page 145|"Couplehood," the Paul Reiser book that goes into the cult's punch, has no early pages to rip out. Reiser began it on page 145 so that readers would feel they had already gotten somewhere.
 1|4|L|Behind the scenes|A favorite evil plan|IGN once ranked Stewie's most wicked schemes, and the time machine from this episode came in fifth.
 1|4|R|People|Lola Falana|She is the performer Peter claims he could have dated before the gag brings out Leslie Uggams instead.
 1|4|R|Sports|Wimbledon|Interrupting this tennis tournament is one of the crimes Peter counts among the ones he got away with.
@@ -15355,15 +15523,22 @@ const NOTES_RAW = String.raw`
 1|4|L|Behind the scenes|Wingert is both a beer mascot and Bert|Wally Wingert voices the Pawtucket Patriot and also plays Bert in the crime drama spoof.
 1|4|L|Callbacks across seasons|Goldman and Donovan like a clean slate|Neil Goldman and Garrett Donovan end this story by turning back time. Their next script, "Da Boom," turns out to be a dream.
 1|4|L|Contradictions and retcons|Stewie's first drink|Stewie has some alcohol in this episode. Years later, in "Brian & Stewie," he says that he has never tried it.
+1|4|L|Hidden details|Pong was a training exercise|The game that Peter's ankle monitor screen resembles began as busywork. Atari's Nolan Bushnell had new engineer Allan Alcorn build it for practice, and it came out so well that the company decided to sell it.
 1|6|L|Behind the scenes|The smallest crowd of season one|This had the lowest audience of the seven season 1 episodes, though 11.2 million viewers would be a hit by the numbers of the next two seasons.
 1|6|L|Behind the scenes|Leonard Cornfeathers has a comic's voice|Stand-up comedian Bobby Slayton is the guest voice of Leonard Cornfeathers at the casino.
 1|6|L|Behind the scenes|The Fonz is an impression|Fred Tatasciore voices Fonzie, and Kevin Michael Richardson is Howard Cunningham.
+1|6|L|Hidden details|Stewie's fancy ship went to war|Stewie's sarcastic comparison for a bowl of Jell-O is the Queen Elizabeth 2. In 1982 that luxury liner was turned into a troopship for the Falklands War, with helicopter pads added and lounges made into dormitories.
+1|6|L|Hidden details|The tree song is about a politician|The words the singing trees perform began as a poem by Harry Chapin's wife, Sandy. She was thinking of the strained relationship between her first husband and his father, a Brooklyn borough president.
+1|6|L|Hidden details|ABC was afraid of the Fonz's jacket|Peter's spirit guide was not always in black leather. ABC thought the jacket made him look like a criminal, so he wore a windbreaker unless he was near his motorcycle. The writers then put the motorcycle in all of his scenes.
+1|6|L|Hidden details|Speed Racer's movie star name|The driver who shows up at the soap box derby is called Go Mifune in the original Japanese version. The last name salutes the film star Toshiro Mifune.
 1|7|R|History & news|Plessy v. Ferguson|Brian tries to bring up this 1896 Supreme Court case on segregation while he speaks to the city council, but he does not get to finish.
 1|7|L|Behind the scenes|The end of a seven-episode season|This finale closed the shortest season of the show. It also ended the Sunday night run, and Fox did not make Sunday the show's regular home again until 2005.
 1|7|L|Behind the scenes|Van Patten plays his old part|Dick Van Patten voices Tom Bradford, the father he played on "Eight Is Enough." Mary Scheer voices Mary Bradford.
-1|7|L|Behind the scenes|The Eight Is Enough dad joins in|Dick Van Patten is in the guest cast of an episode that opens on Eight Is Enough. Mary Scheer and Rachael MacFarlane also have parts.
+1|7|L|Hidden details|The guest star had his own pet food company|Dick Van Patten was an ideal guest for a story about Brian. The "Eight Is Enough" father was an animal lover who co-founded the pet food company Natural Balance in 1989.
+1|7|L|Hidden details|The Fonz was behind MacGyver|Peter writes to MacGyver one episode after he meets the Fonz. The two heroes have a real link, because Henry Winkler was an executive producer of "MacGyver."
 2|1|L|Behind the scenes|Three guests among the upper crust|Robin Leach appears as himself and Gregory Jbara plays Jonathan. Fairuza Balk is in the guest cast too.
 2|1|L|Behind the scenes|A season opener left over from season one|The code 1ACX08 shows that this was made in the show's first batch, right after "Brian: Portrait of a Dog." Jeff Myers directed it.
+2|1|L|Hidden details|The Temptations missed the first dance|The Contours were not supposed to have the hit that plays for Peter and Lois's first dance. Berry Gordy wrote "Do You Love Me" for the Temptations, but he could not find them that day. They had gone to hear gospel groups at a church.
 2|2|L|Behind the scenes|The first voices of Peter's parents|Charles Durning plays Francis and Florence Stanley plays Thelma. Phyllis Diller was the voice of Thelma by the time of "Mother Tucker."
 2|2|L|Behind the scenes|The pope is a guest star|Dwight Schultz supplies the voice of the pope. Olivia Hack is also in the cast, as Cindy Brady.
 2|2|L|Behind the scenes|A columnist objects|Conservative columnist L. Brent Bozell III used a column in October 1999 to accuse this episode of being anti-Catholic.
@@ -15371,24 +15546,30 @@ const NOTES_RAW = String.raw`
 2|3|L|Behind the scenes|Three months of silence|"Holy Crap" had aired on September 30, 1999. The show then left the schedule until this episode at the end of December, and disappeared again until March.
 2|4|L|Behind the scenes|Brian's therapist is Sam Waterston|Sam Waterston, best known for "Law & Order," is the guest voice of Dr. Kaplan.
 2|4|L|Behind the scenes|First of the second batch|The code 2ACX01 makes this the first episode of the second production season. It was the eleventh to air. Gary Janetti wrote it and Jack Dyer directed.
+2|4|L|Hidden details|Dan Rather had a truly strange night|Peter offers Dan Rather as proof that odd people can do fine. The newsman's strangest story is real. In 1986 a stranger attacked him on a New York street while demanding, "Kenneth, what is the frequency?" The question later inspired an R.E.M. song.
 2|5|L|Behind the scenes|One guest, two roles|Debra Wilson plays both Mrs. Kraner and Sandy Belford.
 2|5|R|Movies|Mulan|A boy at the foster home throws this Disney title at a girl during the fight over what Santa looks like.
 2|5|R|People|Mahatma Gandhi|One foster child calls another by his name while they argue about Santa Claus.
 2|6|L|Behind the scenes|DiMartino's third episode|Michael Dante DiMartino directed this after two in season 1, "I Never Met the Dead Man" and "Brian: Portrait of a Dog."
 2|7|L|Behind the scenes|One director, one busy night|Monte Young directed this and "I Am Peter, Hear Me Roar," the two new episodes that Fox ran on March 28, 2000.
+2|7|L|Hidden details|Peter's audition show had its own language|"Land of the Lost," whose theme Peter bellows at his audition, was more serious than it looked. A linguist invented a whole language for its ape people so that children could pick it up week by week.
 2|8|L|Behind the scenes|Second in line, eighth on air|This was only the second episode made for season 2. "The King Is Dead," shown the same night, came from the batch before it.
 2|9|L|Behind the scenes|Mr. Harris is Martin Mull|Martin Mull is the guest voice of Mr. Harris. A joke in "Lethal Weapons" later mentions the actor by name.
 2|9|L|Behind the scenes|Swinton O. Scott III directs|This is the only episode in the first six seasons directed by Swinton O. Scott III. Chris Sheridan wrote the script.
 2|10|L|Behind the scenes|Real people on the campaign trail|Lee Majors and political adviser James Carville both voice themselves. Dwight Schultz, the pope in "Holy Crap," plays Randall Fargus.
 2|10|L|Behind the scenes|A director who came back years later|John Holmquist directed this in 2000. His next one on the air was "Airport '07" in 2007, and he then made "Stewie Kills Lois."
 2|10|L|Behind the scenes|A first-season leftover|The code 1ACX09 shows that this was made with the first batch, though it aired almost a year after season 1 ended.
+2|10|L|Hidden details|Shabba-Doo had a famous dance crew|The dancer whose good deed Peter steals was an original member of the Lockers, the street dance group that also included Toni Basil and Fred Berry, who played Rerun on "What's Happening!!"
 2|10|R|People|Lee Majors|The Six Million Dollar Man star is standing by the school lockers, and Peter blames him for a sexist remark.
 2|11|L|Behind the scenes|Gavin Dell's first|Gavin Dell directed this one, then "The Story on Page One" and "Brian Does Hollywood." Craig Hoffman wrote the script.
 2|12|L|Behind the scenes|Steve Callaghan's first script|This was the first aired episode written by Steve Callaghan, who went on to write many more, including "Lois Kills Stewie." Scott Wood directed.
 2|12|L|Behind the scenes|On the watchdogs' list|The Parents Television Council used this episode as an example of what it did not want to see on TV.
+2|12|L|Quahog history|The root that ate Roger Williams|The real founder behind Quahog's origin story has an odd afterlife. When Providence dug up his grave in 1860, it found an apple tree root shaped like a body, with a spine and bent legs. The root is still on display in the city.
 2|13|L|Behind the scenes|An Emmy nomination|This was up for the Emmy for best animated program under an hour. It lost to "Behind the Laughter" from "The Simpsons."
 2|14|L|Behind the scenes|Gregg Allman stops by|Rock singer Gregg Allman is the guest star, and he plays himself.
 2|14|L|Behind the scenes|Glen Hill's debut|Glen Hill directed this episode first. "He's Too Sexy for His Fat" and "The Thin White Line" followed.
+2|14|L|Hidden details|Souter's real lunch was odd enough|The justice who runs the obstacle course had an unusual routine in real life. David Souter ate yogurt and a whole apple for lunch every day, core and all, and he wrote with a fountain pen instead of a computer.
+2|14|L|Hidden details|Machines have licked the Tootsie Pop question|The candy ad behind the toad joke asks something that students have tried to answer. A licking machine at Purdue needed about 365 licks to reach the center, while human volunteers needed about 253.
 2|14|R|Brands & games|Tootsie Pop|An ad against toad licking copies the candy's famous commercial about how many licks it takes.
 2|15|L|Behind the scenes|Bert Ring takes the wheel|This was the first Family Guy episode directed by Bert Ring. He came back for "Wasted Talent" and three more in season 3.
 2|15|R|People|Kurt Cobain|A cutaway imagines how things might have gone if the Nirvana singer had quit.
@@ -15398,29 +15579,42 @@ const NOTES_RAW = String.raw`
 2|16|L|Behind the scenes|The mob and a sitcom star|Alan King voices the Don, Robert Costanzo plays Biff and Louie, and Jon Cryer is Kevin.
 2|17|L|Behind the scenes|A second episode the same night|Fox aired this right alongside "There's Something About Paulie" on June 27, 2000. The two were made in different production seasons.
 2|17|L|Behind the scenes|Jay Mohr is Logan|Comedian Jay Mohr is the guest voice of Logan.
+2|17|L|Hidden details|The title song was born at a gym|The Right Said Fred hit behind the title fits a story about Peter and his looks. The brothers in the band ran a London gym, and one of them invented the line while posing shirtless at the mirror as a joke.
 2|18|L|Behind the scenes|Rob Renzetti's first|Rob Renzetti directed this one, and "Death Lives" a year later. Writers Neil Goldman and Garrett Donovan had also written "Mind Over Murder" and "Da Boom."
 2|18|L|Behind the scenes|A Wednesday broadcast|Most of season 2 ran on Tuesdays, but this one was shown on a Wednesday, July 12, 2000.
 2|19|L|Behind the scenes|Luke Perry plays along|Luke Perry voices himself in a story about Meg printing a false rumor about him.
 2|19|L|Behind the scenes|Hoffman's last script|Craig Hoffman wrote three episodes, all in season 2. This was the last, after "The King Is Dead" and "A Picture Is Worth 1,000 Bucks."
 2|19|L|Callbacks across seasons|Brian goes back to Brown|The university that Meg visits is Brian's old school. He returns to finish his degree in "Brian Goes Back to College."
+2|19|L|Hidden details|TCM tried Peter's movie trick|The legend that Peter tells Luke Perry was once put on television. In July 2000 Turner Classic Movies showed "The Wizard of Oz" with "The Dark Side of the Moon" as an optional soundtrack. The band has always denied any plan.
+2|19|L|Small facts|Luke Perry was turned down hundreds of times|The star Meg writes about had a long wait for fame. Luke Perry went to more than 250 auditions before he landed his first acting job in 1988, and his jobs before that included a doorknob factory.
 2|20|L|Behind the scenes|Two teams share the script|Dave Collard and Ken Goin came up with the story, and Mike Barker and Matt Weitzman turned it into the script.
 2|21|L|Behind the scenes|Bobby Bowman closes the season|Bobby Bowman wrote this finale and Scott Wood directed it. It is Bowman's only script in the first six seasons.
+2|21|L|Hidden details|Stewie's houseboat had a real address|The houseboat that Stewie builds from Brian's shredded books was tied to a real place. Surfside 6 was an actual address in Miami Beach, and a houseboat was moored there when the show was made.
 3|1|L|Behind the scenes|Rocky's real voice|June Foray, who first gave Rocky the flying squirrel his voice, returns to the part here.
 3|1|L|Behind the scenes|Leif Garrett as himself|The former teen idol Leif Garrett is one of the guest voices. Haley Joel Osment also plays a kid in a bathroom.
 3|1|L|Behind the scenes|Almost a year between seasons|Season 2 ended on August 1, 2000. Fox had canceled the show and then changed its mind, so this premiere did not arrive until July 11, 2001.
+3|1|L|Hidden details|Peter's gum was cooked up in a kitchen|The gum Peter misses was created by Portland Mavericks pitching coach Rob Nelson and the baseball team's bat boy, Todd Field, who made the first batch in the Field family's kitchen. The bat boy grew up to be a film director.
+3|1|L|Hidden details|Jasper's song haunts its singer|The party hit that Brian's cousin performs was a lasting headache for the man who made it famous. David Johansen, who sang it as Buster Poindexter, called it the bane of his life.
 3|2|L|Behind the scenes|Ray Liotta is Zack|Ray Liotta is in the guest cast as Zack. Joan and Melissa Rivers are only imitated, by Louise DuArt and Olivia Hack.
 3|3|L|Behind the scenes|The real voice of a singing bill|Jack Sheldon sang "I'm Just a Bill" on "Schoolhouse Rock!," and the show hired him to play the Bill here.
 3|3|L|Behind the scenes|A long wait on the shelf|The code 2ACX11 comes right before the one for "Road to Rhode Island," which aired in May 2000. This episode was held until July 2001.
 3|3|L|Behind the scenes|Hogan's three episodes|Brian Hogan directed this one, "Lethal Weapons," and "A Very Special Family Guy Freakin' Christmas," all part of season 3.
 3|3|L|Behind the scenes|Blitt's other season 3 story|Ricky Blitt wrote one more episode that counts toward season 3, "When You Wish Upon a Weinstein," the one that Fox would not show at first.
+3|3|L|Hidden details|Lassie was a boy|The collie in the smoking parody has a secret. The character is female, but a male dog named Pal took over the part in the first film, and the dogs that followed him were from his own line.
+3|3|L|Hidden details|Schoolhouse Rock! began with a times table problem|The series behind the singing bill began with an advertising man's son. The boy had trouble learning his multiplication tables, yet he knew the words to plenty of Rolling Stones songs.
 3|4|L|Behind the scenes|New writers, familiar director|Jim Bernstein and Michael Shipley wrote the script. They later wrote the "Li'l Griffins" story in the first viewer mail episode.
+3|4|L|Hidden details|The poem in the title is bad history|Longfellow's poem about Paul Revere, which the title plays on, is famously loose with the facts. It gives Revere all the credit, although William Dawes and Samuel Prescott were riding that night too.
+3|4|L|Hidden details|That car's doors do not match|Take a look at the AMC Pacer parked by the Clam in the 1977 flashback. On the real car, the passenger door was built four inches longer than the driver's.
 3|7|L|Behind the scenes|New Yorkers played by known actors|Michael Chiklis is one of the men from the Bronx, and Peter Gallagher plays Jared.
 3|7|L|Behind the scenes|Last of the held-over summer run|The first seven episodes of season 3 were all made for season 2. "The Kiss Seen Around the World" was the first of the new batch to air.
+3|7|L|Hidden details|Operation sold for 500 dollars|The game Stewie advertises was invented by a college student, John Spinello. He sold his rights to it for 500 dollars and the promise of a job that never came.
+3|7|L|Hidden details|The real Speed 2 was a bad dream|Peter's glacier movie is hardly sillier than the film before it. Director Jan de Bont based "Speed 2" on a nightmare he kept having about a cruise ship crashing into an island.
 3|8|L|Behind the scenes|Two TV veterans as themselves|Newsman Hugh Downs and actor Abe Vigoda both voice themselves here.
 3|8|L|Behind the scenes|Josh Peck before "Drake & Josh"|Josh Peck plays Charlie, although his name is not in the credits.
 3|8|L|Behind the scenes|Season three's best audience|About 6.46 million people watched, more than for any other season 3 episode. It was also the first one directed by Pete Michels.
 3|9|L|Behind the scenes|The Black Knight is Will Ferrell|Will Ferrell voices the Black Knight. Drill instructor turned actor R. Lee Ermey plays the coach.
 3|9|L|Behind the scenes|Death's dog is Jimmy Kimmel|Jimmy Kimmel has three small parts, including Death's dog. His old "The Man Show" partner, Adam Carolla, is the voice of Death.
+3|9|L|Hidden details|Mort's alter ego was drawn by a schoolboy|Mr. Peanut, whom Mort once believed he was, came from a 1916 contest won by young Antonio Gentile. The prize was five dollars, but the head of Planters later paid the boy's way through college and medical school.
 3|10|L|Behind the scenes|A seven-week break|This aired on Wednesday, September 19, 2001. The show then vanished until November 8, when it came back on Thursdays with "Emission Impossible."
 3|11|L|Behind the scenes|Bertram's first voice|Wallace Shawn plays Bertram here and again in "Sibling Rivalry." Carol Kane voices Lois's sister, Carol.
 3|11|R|Movies|Star Wars|Stewie's battle inside Peter plays like the Millennium Falcon taking on the Empire's ships.
@@ -15433,8 +15627,12 @@ const NOTES_RAW = String.raw`
 3|15|L|Behind the scenes|The movie version gets real actors|Tony Danza and Valerie Bertinelli play themselves playing Joe and Bonnie. Bea Arthur is their Peter, but Alex Rocco does that voice.
 3|15|L|Behind the scenes|Two new episodes in two days|Fox ran this on Thursday, December 20, 2001, and showed the Christmas special the very next night.
 3|16|L|Behind the scenes|A Christmas special that waited|The code 2ACX03 shows that this was the third episode made for season 2. Fox did not show it until December 21, 2001, in the middle of season 3.
+3|16|L|Hidden details|KISS and the Scooby-Doo studio|The KISS movie behind "KISS Saves Santa" came from an unlikely place. "KISS Meets the Phantom of the Park" was produced by Hanna-Barbera, the studio that made "Scooby-Doo."
+3|16|L|Hidden details|The special Peter quotes killed a fad|Peter borrows a line from "A Charlie Brown Christmas." The 1965 special took such a dim view of shiny aluminum trees that it helped wipe out the demand for them. By 1967 they were no longer regularly made.
 3|17|L|Behind the scenes|Povenmire waits for his statue|After Seth MacFarlane said that Dan Povenmire deserved the Emmy for this episode's song, Povenmire joked that MacFarlane had never offered to hand it over.
 3|19|L|Behind the scenes|Jennifer Love Hewitt plays herself|She voices her own cartoon double in this episode. Mark Hentemann wrote it and Michael Dante DiMartino directed.
+3|19|L|Hidden details|Q*bert swears by computer|The ghosts drop Pac-Man for a hero with a foul mouth. Q*bert's famous cursing came from a speech synthesizer that spat out nonsense sounds.
+3|19|L|Hidden details|The Goldmans' record had a sillier title|Mort and Muriel ran "Hotel California" against old movies. The Eagles first called the tune "Mexican Reggae," because that is how Don Henley described the demo.
 3|21|L|Behind the scenes|A Valentine's Day goodbye|Fox showed this on February 14, 2002. The network canceled the show that spring, and its next new episode on Fox was more than two years away.
 3|21|L|Behind the scenes|Not the last one made|The code 3ACX12 comes just before the one for "Road to Europe," which aired a week earlier.
 3|21|L|Behind the scenes|From 22 million to under 5|The pilot had about 22 million viewers after the Super Bowl. When Fox showed its last new episode before the cancellation, about 4.63 million were watching.
@@ -15451,15 +15649,22 @@ const NOTES_RAW = String.raw`
 4|3|L|Behind the scenes|Fourth made, third shown|The code 4ACX04 comes after the one for "Don't Make Me Over," but Fox aired this one first.
 4|4|L|Behind the scenes|Music people as themselves|Record producer Jimmy Iovine and Gene Simmons of KISS both voice themselves. Simmons also plays a prisoner.
 4|4|L|Behind the scenes|Made third, shown fourth|The production codes put this one before "Blind Ambition," but Fox held it until June 5, 2005. Gene Laufenberg wrote it and Sarah Frost directed.
+4|4|L|Hidden details|There is no South Detroit|The guys sing about a boy from a place that does not exist. Steve Perry of Journey tried the other compass points, but "south Detroit" was the one that sounded right.
+4|4|L|Hidden details|Mort's karaoke pick won an Oscar|Mort's song was written in a single night for "The Poseidon Adventure." It went on to win the Academy Award for best original song.
 4|5|L|Behind the scenes|Three episodes with a longer wait|The three parts of the "Stewie Griffin" movie have codes 05, 06, and 07, just ahead of this episode's 08. This one aired in June 2005, and those did not air until May 2006.
 4|5|L|Behind the scenes|New actors for an old witch show|Miriam Flynn plays Samantha and Jane Carr plays Endora in the "Bewitched" scene. Fred Tatasciore is wrestler Randy Savage.
 4|5|R|Sports|Annika Sorenstam|Stewie has a rude question for the golf champion when they share a course.
 4|5|R|People|John Edward|The TV psychic's show gets a cutaway.
 4|5|L|Callbacks across seasons|Mike Henry wrote both ends|Mike Henry wrote the end of Cleveland's marriage here. He also wrote "Love, Blactually," in which Cleveland finds new love and Loretta returns.
 4|5|L|Callbacks across seasons|The quartet gets more bookings|Peter's barbershop quartet sings again in "Sibling Rivalry" and "Road to the Multiverse."
+4|5|L|Hidden details|The wrestler on the ceiling is from Providence|Peter's chapel art has a Rhode Island connection. Shepard Fairey started the Andre the Giant sticker campaign in 1989 as a student at the Rhode Island School of Design, where Seth MacFarlane also studied.
+4|5|L|Hidden details|A duchess dreamed up the Petercopter's twin|The children's cartoon that Peter's helicopter resembles has royal roots. "Budgie the Little Helicopter" is based on books by Sarah Ferguson, who was the Duchess of York.
 4|6|L|Behind the scenes|IGN's number one|In 2014, IGN put this first on its list of the show's 15 best episodes.
 4|6|L|Behind the scenes|Why the ending is so quick|Some viewers thought the story stopped too suddenly. Seth MacFarlane answered that he would rather use the time for jokes than for a neat explanation.
+4|6|L|Hidden details|Trivial Pursuit fell for a fake fact|Peter's genius rests on a game that has been fooled itself. An early edition gave Columbo's first name as Philip, an answer that a trivia author had invented to catch people copying his book.
 4|7|L|Behind the scenes|Jessica Biel is Brooke|Jessica Biel voices the woman at the center of the dating show, and Dr. Drew Pinsky plays the skin doctor.
+4|7|L|Hidden details|Brian's ballad is a sitcom success story|The song in Brian's confession scene barely made a dent when it was new. Five years later "Family Ties" used it for Alex Keaton's romance, and it went to number one.
+4|7|L|Hidden details|Franken Berry has a medical claim to fame|The contestant who complains about Count Chocula once made medical news. In 1972 a dye in his cereal passed right through some children and turned the results pink. The symptom became known as Franken Berry stool.
 4|8|L|Behind the scenes|Liddane's voice|Joanna Garcia is the guest voice of Liddane, the babysitter Stewie falls for.
 4|9|L|Behind the scenes|A small summer audience|This July 2005 broadcast had the lowest total of season 4, at a little under 6 million. It still led everything else on Fox that night among adults under 50.
 4|9|L|Behind the scenes|Guest voices for the Asiantown trip|Comedian Dat Phan and actor Brian Tochi are the guests. Tochi plays the helicopter pilot.
@@ -15472,16 +15677,19 @@ const NOTES_RAW = String.raw`
 4|9|L|Behind the scenes|Devanney comes back|After this first script, Tom Devanney's next scripts were "Mother Tucker" and "Airport '07."
 4|10|L|Behind the scenes|Callaghan and Frost|Steve Callaghan wrote this one and Sarah Frost directed it. It was the last new episode of summer 2005, and the show returned that September.
 4|10|L|Behind the scenes|Frost and the makeovers|Sarah Frost also directed "Don't Make Me Over," in which Meg is the one who gets a new look.
+4|10|L|Hidden details|Cookie Monster has a first name|Stewie will not take calls from an old friend named Sid. Cookie Monster revealed his real name in a 2004 song. He started out as a snack thief drawn for a 1960s commercial.
 4|13|L|Behind the scenes|Loka's voice|Argentine actress Mía Maestro plays Loka, Chris's wife from the village.
 4|13|R|Movies|Dazed and Confused|The older students' hunt for freshmen to paddle comes from this 1993 film about the last day of school.
 4|13|L|Behind the scenes|Jay Mohr as Joe Pesci|Comedian Jay Mohr has a guest role as actor Joe Pesci.
 4|13|L|Behind the scenes|Nicole Sullivan as Sandy Duncan|Nicole Sullivan voices Sandy Duncan in the cutaway about the actress's eye.
+4|13|L|Hidden details|That trivia question once cost a man James Bond|Chris is quizzed about "Remington Steele," the show that kept its star from a bigger part for years. Pierce Brosnan was offered James Bond, but NBC revived the series, and Timothy Dalton got "The Living Daylights" instead.
 4|14|L|Behind the scenes|An Emmy nomination in 2006|The episode was up for the Emmy for best animated program under an hour, a year after "North by North Quahog" was nominated for the same prize.
 4|14|L|Behind the scenes|The FCC wrote a letter|Seth MacFarlane said the agency did send the show a letter of inquiry, but that people there found the episode funny.
 4|14|L|Behind the scenes|The song opened the Emmys|A rewritten version of the FCC song kicked off the 2007 Primetime Emmy Awards.
 4|14|L|Behind the scenes|BBC Three's favorite|For the show's 100th episode, the British channel BBC Three named this the best episode up to that point.
 4|15|L|Behind the scenes|A new name on the script|Matt Fleckenstein wrote this episode, his only one in the first six seasons. Greg Colton directed.
 4|18|L|Behind the scenes|The parents from "Happy Days" are here|Tom Bosley and Marion Ross play Howard and Marion Cunningham again. Sherman Hemsley guests as himself.
+4|18|L|Hidden details|Lumbergh created a real stapler|The boss at the Griffins' table is famous for taking a red stapler. The one in "Office Space" was painted that color for the film. Swingline added a red stapler to its line afterward.
 4|19|L|Behind the scenes|The real pair from "American Movie"|Mark Borchardt and Mike Schank, from the documentary "American Movie," are guest voices.
 4|22|L|Behind the scenes|Cherry Chevapravatdumrong's first|This was the first aired episode written by Cherry Chevapravatdumrong. She wrote three more in season 5.
 4|27|L|Behind the scenes|John Viener's Annie nomination|His script was up for the 2006 Annie Award for writing in an animated TV production.
@@ -15506,6 +15714,7 @@ const NOTES_RAW = String.raw`
 4|29|L|Callbacks across seasons|Al Harrington's first sale|The Wacky Waving Inflatable Arm-Flailing Tubeman ad introduces Al Harrington. He returns with more to sell in "The Former Life of Brian."
 4|29|L|Behind the scenes|A writer in the showroom|Danny Smith, a writer and producer on the show, is the voice of Al Harrington.
 4|29|L|Behind the scenes|Katie Couric is another MacFarlane|Rachael MacFarlane, Seth's sister, does the voice of Katie Couric in the "Today" cutaway.
+4|29|L|Hidden details|That chase keeps passing the same Beetle|Stewie's taxi pursuit copies "Bullitt," a chase with a well-known slip. The same scenes were filmed from several angles, so the cars pass one green Volkswagen Beetle over and over.
 4|30|L|Behind the scenes|Joy Behar's cameo|The longtime host of "The View" plays herself in this last part of the movie.
 4|30|R|TV|American Dad!|The DVD of the movie carried a preview of this sister show's first home video set.
 4|30|L|Behind the scenes|The top DVD premiere of 2005|The movie went on to earn about $78.2 million, more than any other DVD premiere of 2005.
@@ -15527,19 +15736,24 @@ const NOTES_RAW = String.raw`
 5|13|L|Callbacks across seasons|This time it is the real Chuck E. Cheese's|Season 1 needed a made-up pizza place called Cheesie Charlie's for "Chitty Chitty Death Bang." Here the show uses the actual name.
 5|13|L|Behind the scenes|Polcino's next stop was space|Dominic Polcino directed this in season 5 and then opened season 6 with "Blue Harvest," the show's first Star Wars hour.
 5|13|L|Small facts|The older student fails|Stewie and Brian study the toilet training video together. Brian is the one who ends up in diapers.
+5|13|L|Hidden details|Conway Twitty got his name from a map|The singer who takes over this episode was born Harold Jenkins. One account says that he picked his stage name from two towns, Conway in Arkansas and Twitty in Texas.
 5|14|L|Behind the scenes|Ben Stiller's secret part|Ben Stiller voices himself here, but the credits do not mention him.
 5|16|L|Behind the scenes|The storyboards also won an Emmy|Steve Fonti's boards for this episode earned a Primetime Emmy for individual achievement in animation as well as an Annie.
 5|17|L|Behind the scenes|Lowest of the season|About 7.22 million people watched this Mother's Day broadcast, fewer than for any other season 5 episode.
 5|18|L|Behind the scenes|It started with Cleveland|The first idea was about newly single Cleveland and a jealous Peter.
+5|18|L|Hidden details|Earth Angel was a garage demo|The song playing at the dance as Peter kisses Lois was never properly finished. The Penguins cut it as a demo in a Los Angeles garage, and the rough version became the hit.
 6|1|L|Behind the scenes|George Lucas laughed|The makers screened this for George Lucas in person. Writer Alec Sulkin recalled that he laughed all the way through and called it a high point of his career.
 6|1|L|Behind the scenes|One of TV Guide's hundred|TV Guide put this at number 99 on its 2009 list of the 100 greatest TV episodes.
 6|4|L|Behind the scenes|Planned as a season finale|The two-part story was made to end season 5. It was moved into season 6 and aired in November 2007.
+6|4|L|Hidden details|An octopus fact inspired Ringo|Ringo Starr wrote "Octopus's Garden" after a boat trip in Sardinia in 1968. The captain told him that octopuses collect stones and shiny objects from the sea floor to make gardens.
 6|6|L|Behind the scenes|The comics in the cast|Gabriel Iglesias is one of the guest voices. Phyllis Diller is back as Thelma, and Carrie Fisher as Angela.
+6|6|L|Hidden details|Quagmire's inner song sat in a basement|Eddie Rabbitt sang one line of "I Love a Rainy Night" into a tape recorder during a storm in the 1960s. He forgot about it until 1980, when he found the tape in his basement.
 6|7|L|Behind the scenes|Chris Sheridan's script|Chris Sheridan wrote this and Zac Moncrief directed it. It was the last new episode of 2007.
 6|7|L|Behind the scenes|Caught by the strike|The episode was not finished when the writers' strike began in November 2007. It was completed and aired later that month.
 6|7|L|Behind the scenes|Seven weeks until the next one|Fans waited from November 25, 2007, until January 13, 2008, for "McStroke."
 6|7|L|Callbacks across seasons|Twitty's second engagement|Conway Twitty had first interrupted the show in "Bill & Peter's Bogus Journey," just eight months earlier.
 6|7|L|Banned, cut, and changed|The ten-speed guy explains himself|On the DVD, Tricia Takanawa asks a man known for riding a ten-speed bike everywhere how long he has lived in Quahog. He used to live in the city and finds the town more relaxing.
+6|7|L|Hidden details|Tom Tucker's tune came at 4 a.m.|The Vapors song that Tom Tucker slips into started as a love song about an old girlfriend's photo. Songwriter David Fenton woke up in the night with the chorus in his head and used it, although it did not make much sense.
 6|8|L|Behind the scenes|Season six's biggest crowd|About 11.33 million viewers tuned in, even more than for "Blue Harvest."
 6|8|L|Behind the scenes|Connie and Gina's voices|Lisa Wilhoit plays Connie D'Amico, and Camille Guaty plays her friend Gina.
 6|8|L|Banned, cut, and changed|The secret mustache meeting|A DVD scene has Peter join a secret club for men with mustaches. Tom Tucker guards the door and runs the meeting, and the password is "mustache."
@@ -15560,24 +15774,30 @@ const NOTES_RAW = String.raw`
 6|11|L|Callbacks across seasons|Dylan stays away for years|Brian's son does not show up again until "Brian's a Bad Father," where he is a teenage TV star.
 6|11|L|Behind the scenes|Smaller parts in the family drama|Chace Crawford is Paul, Erinn Hayes is the mother Brian tries to impress, and Max Burkholder is a child at the magic show.
 6|12|L|Behind the scenes|A season cut short|Because of the 2007-2008 writers' strike, this finale closed season 6 after only 12 episodes.
+6|12|L|Hidden details|That scream belongs to an alligator victim|The famous scream from the worker on the pole dates to the 1951 film "Distant Drums." It was recorded for a man being bitten by an alligator, probably by singer Sheb Wooley.
 6|12|R|Brands & games|Snapple|Peter's parrot repeats what it heard in the car and asks for an empty bottle of this drink, for an unpleasant reason.
 6|12|R|Music|Down Under|Peter serenades Chris and his date with this Men at Work hit.
 4|20|L|Behind the scenes|Everybody looked up "Shipoopi"|The Television Academy reports that the song's odd title was the most searched word online the day after this aired.
+4|20|L|Hidden details|The London team had one great year|Peter joins a hopeless team, but the real London Monarchs were champions. They won the very first World Bowl in 1991, shutting out Barcelona 21-0 at Wembley.
 4|20|R|People|Carol Channing|The Broadway star gets up after every punch until Mike Tyson is too tired to go on, and Brian loses his bet.
 4|20|R|People|Bob Costas|The sportscaster plays himself and interviews Peter and Tom Brady.
 4|1|L|Behind the scenes|An album arrived first|"Family Guy: Live in Vegas" went on sale on April 26, 2005, five days before this comeback. Walter Murphy and his orchestra played on it, and it was nominated for a Grammy for comedy.
 4|2|L|Behind the scenes|Hugh Laurie drops in again|Hugh Laurie is heard here as a TV presenter. He had already played a pub customer in "One If by Clam, Two If by Sea."
 4|23|L|Behind the scenes|Kermit has Fred's voice|Frank Welker plays the frog that Brian meets as his secret source. Welker is also the longtime voice of Fred on "Scooby-Doo."
+4|23|L|Hidden details|Peter's fry song began in Ukraine|"Ding! Fries Are Done" uses the tune of "Carol of the Bells." That melody comes from a Ukrainian New Year's song that has nothing to do with Christmas, bells, or fries.
 4|28|L|Behind the scenes|Elmer Fudd runs in the family|Noel Blanc plays Elmer Fudd here. His father, Mel Blanc, was the original voice of Bugs Bunny.
 4|28|L|Behind the scenes|"Office Space" star at the video store|Ron Livingston is the guest voice of the video store clerk.
 4|28|L|Banned, cut, and changed|Tricia ruins an interview|On the DVD's red carpet, Tricia Takanawa gets one sentence out of David Bowie before she wraps herself around his leg.
 4|28|L|Banned, cut, and changed|The wrong kind of remains|Diane Simmons reports that Big Fat Paulie's remains have been found. The station has no footage, so the DVD's newscast shows clips from "The Remains of the Day."
+4|28|L|Hidden details|Stewie's drinking song was written by a teenager|Robert Altman wanted the dumbest song possible for "M*A*S*H," so he gave the job to his 15-year-old son, Mike. Altman said that he made 70,000 dollars for directing the film and that his son made over a million from the song.
 5|10|L|Behind the scenes|The drinking song was up for an Emmy|"My Drunken Irish Dad" was nominated in 2007 for the Emmy for original music and lyrics.
 5|10|L|Behind the scenes|High on MacFarlane's list|Seth MacFarlane has named this as one of his favorites, along with "PTV" and "Road to Rhode Island."
 6|5|L|Behind the scenes|Side by side in the top ten|BBC Three once ranked its ten best Family Guy episodes. "Stewie Kills Lois" came eighth and this one ninth.
 6|5|R|Books & stage|The Mikado|On the DVD, Stewie sings his own version of the "little list" song from this Gilbert and Sullivan operetta.
 6|5|R|People|Dennis Miller|Tom Tucker borrows this comedian's Weekend Update sign-off and scribbles on his papers as he does it.
 2|13|L|Behind the scenes|First among their adventures|IGN once put this at the top of its list of Stewie and Brian's adventures.
+2|13|L|Hidden details|Stewie gives out a Brown University number|867-5309 became a real nuisance in Rhode Island. In 1999 Brown University got a phone exchange that gave the number to two freshmen, whose dorm phone rang day and night for Jenny. Brown is Brian's old school.
+2|13|L|Hidden details|The Good Ship Lollipop flies|Stewie picked the right tune for an airport. The ship in Shirley Temple's song is an airplane, and in the 1934 film "Bright Eyes" she sings it on board one.
 25|0|R|People|Kieran Culkin|The "Succession" star guest-voices the Devil, who is worn out by his own job.
 25|0|R|Movies|Lady Mobster|An ad for this 1988 TV movie plays in Hell, where having to watch it counts as a punishment.
 25|0|R|People|Susan Lucci|The soap opera star is the lead of the old TV movie that Hell uses to torment its residents.
@@ -15656,6 +15876,7 @@ const NOTES_RAW = String.raw`
 23|0b|L|Behind the scenes|That is not really Goldblum|Impressionist Matt Friend does the Jeff Goldblum voice for the special.
 23|0b|L|Behind the scenes|Who made the first Hulu Christmas|Joanna Quraishi wrote the special and Jerry Langford directed it, under production code NACX20. Quraishi had earlier written "Supermarket Pete."
 23|0b|L|Small facts|The gift swap is graded|The brewery's White Elephant exchange is not optional. How Peter does there counts toward his yearly review.
+23|0b|L|Hidden details|Lois's favorite was a flop|The Christmas classic Peter has never seen did not come close to breaking even in theaters. "It's a Wonderful Life" became a holiday habit after its copyright ran out in 1974 and stations could show it for free.
 23|2|R|People|Casey Wilson|She voices Shellie Barnes, the first love whom Principal Shepherd never got over.
 23|3|R|People|Ketanji Brown Jackson|Peter makes friends with this justice, voiced by Toks Olagundoye, during his spell on the Supreme Court.
 23|3|R|People|Samuel Alito|He is one of the justices who take a liking to Peter. Josh Robert Thompson does the voice.
@@ -15666,7 +15887,9 @@ const NOTES_RAW = String.raw`
 23|3|L|Behind the scenes|The man who plays Brett|Chris Cox is the voice of the show's Brett Kavanaugh. The real justice had no part in the episode.
 23|5|R|People|Brittney Griner|Peter offers the basketball star to Ernie's family as a trade for Meg, and they turn him down.
 23|5|L|Behind the scenes|Nugget's voice|Amir Talai is the voice of Nugget, the young chicken who falls for Meg on a dating show.
+23|5|L|Hidden details|Nugget has two reasons to worry|Kenny Rogers did not open his roast chicken chain alone. His partner was John Y. Brown Jr., who had run Kentucky Fried Chicken.
 23|7|L|Behind the scenes|That is not Stanley Tucci|Comedian Matt Friend does the impression of Stanley Tucci heard in the cutaway about Lois watching him.
+23|7|L|Hidden details|An ear problem started all this|Brian and Chris's line of work began in Iowa in 1895. The first chiropractic patient was a man with poor hearing, who said that having his back adjusted fixed his ears.
 23|10|R|People|Jeffrey Dahmer|Chris plays the real killer as a neighbor in the first spoof, and the podcasters insist on his innocence.
 23|10|R|People|Patton Oswalt|He was the voice of the rat chef in "Ratatouille," and he plays Remy again for a short stint in the show's version of The Bear.
 23|10|R|Brands & games|Quibi|The short-lived phone streaming service gets a spot in Peter's closing tribute to dead platforms.
@@ -15709,6 +15932,7 @@ const NOTES_RAW = String.raw`
 24|1|L|Behind the scenes|A reading at PaleyFest|The live reading was part of PaleyFest, as part of a celebration of the show's 25th anniversary. Alex Borstein got to play the big conversation face to face with Seth MacFarlane.
 24|1|L|Behind the scenes|Borstein needed this one|Alex Borstein said that the episode felt like therapy, both for Lois and for herself as a mother. She hopes that it leads to more stories about Lois and Stewie.
 24|1|L|Behind the scenes|The 450th, or maybe the 447th|Fox promoted this as episode 450. Count the episodes in the order that they came out, with the Hulu specials included, and it is number 447. The same thing happened with "Get Stewie" and number 400.
+24|1|L|Hidden details|Lois is guarding the copycat|The cookies Stewie never gets were not the original. Oreo was launched in 1912 as an imitation of Hydrox, a sandwich cookie that came out four years earlier.
 24|4|R|Sports|Super Bowl|Meg picks the biggest game of the year as the place to trick Tom Brady into proposing.
 24|5|R|People|Alfred Molina|He voices Dr. Snelling, the therapist who tells Peter to write to his dead father.
 24|6|R|People|Chris Diamantopoulos|The voice of Sauron in the fantasy segment is this actor, who has also been a voice of Mickey Mouse.
@@ -15747,28 +15971,36 @@ const NOTES_RAW = String.raw`
 24|15|L|Small facts|A guillotine for an annoying post|One of the revolution's victims is a man named Josh, whose offense is sharing a beach photo and calling it his office.
 19|8|R|People|Lou Diamond Phillips|The actor voices the Narragansett leader who points out that nobody asked his people about the statue.
 20|3|L|Behind the scenes|A guest at the party|Haley Tju voices the engagement party guest who compliments all the dogs that are ruining Quagmire's life.
+20|3|L|Contradictions and retcons|Brian picked the wrong grave|Brian blames William Hoover for the vacuum cleaner, but Hoover only bought the patent. The inventor was James Murray Spangler, a department store janitor with asthma whose cousin was Hoover's wife.
+20|3|L|Hidden details|The real Matt Foley is a priest|Peter's Halloween outfit has a real namesake. Chris Farley named his motivational speaker after a college rugby teammate who grew up to be a Catholic priest and an Army chaplain.
 20|4|R|People|Chris Pine|Stewie sees a trailer for a movie about the jungle gym climb. This handsome actor has been cast as Doug.
 20|4|R|People|Paul Giamatti|Stewie is not happy to find that this is the actor playing him in the movie about the frisbee.
 20|4|R|People|Chris Hemsworth|Stewie is ready to skip the movie about the jungle gym climb until he sees that this actor is in it too.
 20|5|R|People|Patton Oswalt|The comedian voices Tyler, a bully who picks on Doug.
 20|8|R|Movies|Back to the Future|Peter borrows Marty McFly's giant amplifier for a secret office party, and the noise gives everyone away.
 20|8|L|Behind the scenes|Preston's voice|Peter Macon voices Preston Lloyd, the strict new boss who puts an end to the brewery's birthday parties.
+20|8|L|Hidden details|Preston and the queen shared a fish|Preston Lloyd's office wall is in grand company. Queen Elizabeth II was reported to keep a Big Mouth Billy Bass on a piano at Balmoral Castle.
+20|8|L|Hidden details|Medals made for a battle that never came|So many Purple Hearts were made ahead of a planned invasion of Japan in World War II that the military was still handing out leftovers decades later. Preston has one on his office wall.
 20|13|R|People|Jay Pharoah|The "Saturday Night Live" alum voices Brick Baker, who is both Peter's new neighbor and the lawyer he hires.
 20|15|R|People|Zachary Levi|The star of "Chuck" voices Seymour, the crook Meg meets at the bowling alley.
 20|17|R|People|Elizabeth Gillies|She voices Alana, the piano student who moves in with the Griffins to earn money for school.
 20|18|R|People|Justin Hartley|The "This Is Us" star voices Jamie the handyman and also Jamie's identical twin.
 21|4|L|Behind the scenes|The hypnotist's voice|Comedian Naomi Ekperigin voices the therapist who helps Lois and her friends hypnotize Peter.
 21|4|L|Small facts|The trigger goes off upstairs|Peter is bringing a plate of food to Babs, who is ill in bed, when the music from "Extra" comes out of her television. That is why nobody wants to talk on the way home.
+21|4|L|Hidden details|Stewie's hotel is a copy of a castle|"Chateau Stewmont" copies a copy. The real Chateau Marmont in Hollywood was loosely modeled on the Chateau d'Amboise, a royal castle in France.
 21|7|L|Behind the scenes|Going once, going twice|Toks Olagundoye voices the auctioneer who sells Peter and Lois their trip to Vermont.
 21|7|L|Small facts|Lois leaves by air|Lois's fall from the cliff puts an end to the Vermont trip. She is flown out to the nearest hospital with a broken leg.
+21|7|L|Hidden details|Ice cream by mail|The Vermont ice cream that wins Peter over exists because bagel equipment cost too much. Ben and Jerry gave up on a bagel shop and took a correspondence course in ice cream from Penn State.
 21|8|R|People|Emmy Raver-Lampman|The "Umbrella Academy" star voices the pop singer whom Stewie adores until his post about her takes off.
 21|9|R|People|Nicole Sullivan|She voices Amber, the carnival worker Brian expects to date for only three days.
 21|9|R|People|Mark Davis|Peter will not forgive Lois until she gets the same bowl haircut as this football team owner.
 21|9|L|Small facts|Last place in Generation Gap|Peter and Chris finish at the bottom of the festival's parent and child quiz because they know so little about each other. That is why Lois makes them spend time together.
 21|9|L|Small facts|Peter goes after a whale|Near the end, Peter walks out on Lois to track down the killer whale that he says killed his father. Then it turns out that none of the story was real.
+21|9|L|Hidden details|The insult that named Grave Digger|The truck name that Brian gets wrong began as a comeback. Other drivers mocked Dennis Anderson for using salvaged parts, and he promised to dig them a grave with his old junk.
 21|12|R|People|Gerald McRaney|He voices Old West, the father Mayor Wild West has never forgiven for leaving.
 21|12|R|People|Tony Hale|The "Veep" star voices Allen, stepfather to Mayor Wild West.
 21|12|L|Small facts|Story time in the backyard|Old West camps out in the Griffins' yard. That is where he explains how he tried, and failed, to stop being an outlaw for his son's sake.
+21|12|L|Hidden details|Whiskey from a dry county|Wild West's wound cleaner comes from a place that frowns on drinking it. The Jack Daniel's distillery is in a dry Tennessee county, and it needs a special exception in state law to sell bottles there.
 21|13|R|Movies|Dumbo|Timothy, the mouse from this Disney classic, gets mixed up in Peter's dinner disaster. Jay Pharoah does the voice.
 21|16|R|People|Richard Kind|He voices Rabbi Goldstein, whom Peter visits for advice about his parrot.
 21|17|R|People|Casey Wilson|She voices Dottie, the rental owner who gives Lois a terrible review.
@@ -15800,12 +16032,14 @@ const NOTES_RAW = String.raw`
 18|9|L|Small facts|Why Meg dreads Christmas|Meg is not looking forward to the holiday at first. It only reminds her how lonely she is.
 18|9|L|Small facts|Meg and "beard boy"|Meg is still asleep at 2:00 in the afternoon when Lois wakes her up. She says that she has met somebody, and she calls him "beard boy."
 18|9|L|Behind the scenes|Connors's surprise run|Jimmy Connors was 39 in the old match shown here, and went on to reach the semifinals of that 1991 US Open.
+18|9|L|Small facts|Peter and the escalator|Meg wants one honest answer about the mall Santa. Peter has a question for her in return: does the escalator really have a weight limit, or were some kids just being mean?
 23|12|L|Behind the scenes|A Mother's Day fight|This story about Lois losing her friends to her son first aired on May 11, 2025, which was Mother's Day.
 23|12|L|Small facts|The bark that ruined the rice|Brian barks to warn the street about coyotes. It startles Quagmire into wrecking his own rice sculpture, and that is what the police complaint is about.
 23|12|L|Small facts|Where the second collar came from|The shock collar that Brian puts on Quagmire is stolen. He takes it from Joe's police car.
 23|14|L|Behind the scenes|The move to Thursdays|Fox moved the show from Sunday nights to Thursdays on May 29, 2025, and this was the first episode in the new spot.
 23|14|R|Movies|Cool Hand Luke|Lois takes Luke's place in the name of this Paul Newman prison film.
 23|14|L|Callbacks across seasons|Peter had this title first|Season 10's "Cool Hand Peter" made the same movie pun. That one fit better, since the guys really did land in a prison.
+23|14|L|Hidden details|Peter's butler watches a hospital orderly|Peter Mayhew was working as a hospital orderly when he was cast as Chewbacca. He kept the job and went back to it between Star Wars movies.
 3|21|L|Small facts|Your hosts for the evening|Brian and Stewie introduce the three stories, which come from viewers' ideas and do not count as part of the show's history.
 3|21|L|Callbacks across seasons|A tune borrowed from Communists|The music for Peter's happy skip through a shopping spree was first heard in "Dammit Janet," in the cutaway about TV Communists.
 13|17|L|Behind the scenes|Neeson really could box|Peter picked a bad target. Liam Neeson started boxing lessons at age nine and won several regional titles before quitting at 17.
@@ -15820,12 +16054,15 @@ const NOTES_RAW = String.raw`
 20|7|L|Small facts|The wrong tool for a toilet|Peter is not playing ball when the flood starts. He is trying to unclog a toilet with his pitching machine.
 20|7|L|Small facts|Three states away|The nanny's funeral is three states away, which gives Lois and Carter plenty of time together in the car.
 20|7|L|Small facts|One airport ride, one lake|Carter gets Lois's new pond built by calling in a favor from somebody whom he once picked up at the Los Angeles airport.
+20|7|L|Hidden details|Sussudio means nothing|The song that gave Babs a five-year headache has a made-up word for a title. Phil Collins blurted it out while playing with a drum machine and could not find a real word that fit as well.
 2|15|L|Callbacks across seasons|Was Brad really Fred Savage?|Camryn Manheim voices Brad here. In "Fox-y Lady," Fred Savage confesses that Camryn Manheim was one of his disguises.
 2|15|L|Behind the scenes|An Oscar nominee at daycare|Haley Joel Osment plays a boy named Leonard. Osment had just been up for an Academy Award that spring for "The Sixth Sense."
 2|15|L|Behind the scenes|The first Osment in Quahog|Haley Joel Osment got here before his sister did. Emily Osment has had many parts since then, including Meg's friend Ruth.
 7|10|L|Small facts|The guys play the ducks|Peter does not hire real actors for "Handi-Quacks." Cleveland, Quagmire, and Joe do the voices.
 7|10|L|Small facts|Peter turns down everything he wanted|The Fox boss offers Peter full control of "Handi-Quacks" after the fight over the nose. Peter is still insulted, says no, and regrets it at once.
 7|10|L|Callbacks across seasons|One disguise had been here before|Fred Savage's list of false identities includes Camryn Manheim, who had already been on the show as Brad in "Dammit Janet."
+7|10|L|Hidden details|How fast the FedEx man could talk|Lois's fast-talking old boyfriend is no exaggeration. Guinness once listed John Moschitta Jr. as the world's fastest talker, at 586 words a minute.
+7|10|L|Hidden details|The drummer on the list was a tennis hopeful|One of Fred Savage's false identities nearly had a different career. Lars Ulrich came from a family of tennis players and moved to Los Angeles as a teenager to train before he chose the drums.
 10|10|L|Behind the scenes|Back after four weeks|The show took four weeks off for the holidays. "Grumpy Old Man" aired on December 11, 2011, and this one followed on January 8, 2012.
 10|10|L|Callbacks across seasons|Quagmire finds a line|Quagmire goes after Peter's daughter here. Ten years later, in "The Lois Quagmire," he will not make a move on Peter's wife because he would never do that to Peter.
 10|10|L|Callbacks across seasons|Meg still takes his help|There are no hard feelings later on. In "Dr. C and the Women," Quagmire is the one who gets Meg a job at the airport.
@@ -15852,9 +16089,14 @@ const NOTES_RAW = String.raw`
 23|8|L|Behind the scenes|Six weeks, two scripts|Writer Steve Callaghan was back six weeks later with "The Fat Lotus."
 18|8|L|Small facts|The wrong crime|The plan is to be caught stealing packages from doorsteps. Peter is arrested for getting much too friendly with a neighbor's garden gnome instead.
 18|8|L|Small facts|Definitely not cops|Joe joins a prison gang whose members describe themselves as "definitely not cops."
+18|8|L|Small facts|The one chore that breaks Peter|Peter calmly agrees to buy napkins and wine for Thanksgiving. Then Lois asks him to put the extra leaf in the dining room table, and he screams a very long curse.
 20|6|L|Small facts|A cause close to home|Stewie does not suffer quietly. He sets out to raise awareness of cooties and to make peace with the end, while Brian refuses to take any of it seriously.
+20|6|L|Hidden details|Stewie went to the wrong Burlington|The real Burlington Coat Factory is not a Vermont business. Its home is another Burlington, the one in New Jersey.
+20|6|L|Hidden details|Stewie's snack used to clean walls|The Play-Doh that Stewie eats with a classmate began as something much less tasty. The same goop was sold in the 1930s for wiping soot off wallpaper.
+20|6|L|Hidden details|Nobody in the band is Hootie|The group behind this episode's title is named for two of the members' college friends. One had owlish glasses, and the other had puffy cheeks. Neither was in the band.
 23|0|L|Small facts|Rupert hears it all from Stewie|Rupert is an ordinary toy again by the end. Stewie gets him back from the dryer and tells him everything that he missed.
 23|0|L|Small facts|Brian tries to trade up|Brian walks out on Stewie on Halloween and looks for new friends. He comes back and admits that he does not have any others.
+23|0|L|Contradictions and retcons|Fort Bragg had another name that night|Peter's pun was out of date when it streamed in October 2024. The Army base was called Fort Liberty from 2023 until February 2025, when the name Bragg came back in honor of a different soldier.
 24|0b|L|Places and things|Cityopolis, the other half of the joke|Townsville is not the only place with a lazy name. The big city where Lois works is called Cityopolis.
 24|0b|L|Small facts|Big Pie cannot stand second place|Carter wants the recipe because a tiny shop, Aunt Maude's Pies, keeps finishing ahead of his giant company in the pie rankings.
 24|0b|L|Small facts|The town mechanic also bakes|Peter fixes cars and owns Aunt Maude's Pies, so the man repairing Lois's car is also the man she came to rob.
@@ -15870,7 +16112,14 @@ const NOTES_RAW = String.raw`
 15|10|R|Places|Yosemite National Park|The plane is passing over this California park during the fight on the landing gear.
 19|9|L|Small facts|Lois on lookout|Lois uses binoculars at the motel to keep an eye on her family. She expects to see them fall apart.
 21|19|L|Small facts|One talk too many|Letting go of an old grudge puts Lois in the mood to work on her marriage, too. Peter will do anything to get out of that talk.
+21|19|L|Contradictions and retcons|Meg catches a disease that no longer exists|The cattle disease Meg picks up in Russia was declared wiped out worldwide in 2011. Rinderpest and smallpox are the only two diseases ever erased this way.
+21|19|L|Contradictions and retcons|Oswald's airport is in the wrong country|Lee Harvey Oswald did live in the Soviet Union, but mostly in Minsk, where he had a factory job. That city is in Belarus today, not Russia.
+21|19|L|Hidden details|Everybody yellow bell tonight|Wang Chung, whose hit plays twice in this episode, has a name that means "yellow bell" in Chinese. It is the first note in the classical Chinese scale.
+21|19|L|Hidden details|Ivan's hometown made the news in 2013|Chelyabinsk is the city where a meteor blew up overhead in February 2013. The blast damaged more than 7,000 buildings and hurt well over a thousand people, mostly with flying glass.
 24|11|L|Small facts|A profile with no face|Peter wonders why nobody likes his dating profile. He did not put a picture of himself on it.
+24|11|L|Hidden details|Stewie's costume was once a villain|Woody was not always a friendly cowboy. In an early draft of "Toy Story," he was a mean ventriloquist's dummy who pushed the other toys around.
+24|11|L|Hidden details|Slender Man came from a contest|The figure Chris mistakes for Stewie has a known birthday. An internet user made him up in June 2009 for a Photoshop contest that asked for spooky fake photos.
+24|11|L|Hidden details|The man behind the stilts sold meat|Legend says that the Uncle Sam on Stewie's costume was Samuel Wilson, a meatpacker from Troy, New York. Soldiers joked that the "U.S." on his War of 1812 rations stood for Uncle Sam.
 8|13|L|Small facts|Brian reads about the tryouts|Stewie only hears about the American "Jolly Farm" because Brian remembers seeing a story about it in the local paper.
 8|13|L|Small facts|Karina's life story is a lie|Stewie wins over the producers at his audition by telling them a personal story, and he makes up every bit of it.
 8|13|L|Small facts|Julie's mother has the last word|Stewie does not get to explain himself to Julie. After the big reveal, her mother will not let the two of them talk.
@@ -15888,22 +16137,29 @@ const NOTES_RAW = String.raw`
 13|17|L|Behind the scenes|A phone call from a movie set|Seth MacFarlane was making "A Million Ways to Die in the West" when he called Jaydi Samuels and asked for a script. She did not know then that Fox would call it number 250.
 13|17|L|Behind the scenes|She found the job on Facebook|Jaydi Samuels landed her first job at the show, in 2008, by sending Facebook messages to people who worked there.
 15|11|L|Small facts|Why the bees get steroids|Brian and Stewie sell all of their first honey and make good money. The steroids are Stewie's way of filling the shelves again.
+15|11|L|Behind the scenes|Gronk and the writers' bathroom|Longtime writer Chris Sheridan says that Rob Gronkowski famously wrecked the restroom beside the writers' room during a visit. When somebody called him on it, he laughed and admitted it.
 16|11|R|People|Paul Walker|Rupert drives off into the stars beside the late "Fast and the Furious" actor. Producer Rich Appel said that it was meant as a sincere tribute.
 16|11|L|Behind the scenes|The writer ranked the movies herself|Stewie's order for the "Fast and the Furious" movies is the real opinion of Cherry Chevapravatdumrong, who wrote the script. The other writers left it alone.
 16|11|L|Behind the scenes|Harmony for one|Seth MacFarlane recorded Brian's half of the duet first and then sang along with himself as Stewie. Nobody had written the harmony down for him.
 16|11|L|Small facts|Stewie chooses to believe|Stewie decides that the bear from the toy store is the same old Rupert, back from the great beyond.
+16|11|L|Small facts|The secret kept from Rupert|Stewie lets Brian join his "Fast and the Furious" marathon on one condition. Brian must not say that Paul Walker is dead, because Rupert has not been told.
 5|15|L|Small facts|Super Devil|A Texas newscast warns of a new threat called Super Devil. He is at least six inches taller than the regular one, he rides a flying motorcycle, and his jar of marmalade is said to lead people into adultery.
 24|6|L|Small facts|Pioneer Peter's excuse|Peter has a reason ready when he throws a Native family out of their home. They never invented guns, he says.
 24|8|L|Small facts|A ghost with a to-do list|Hamlet's dead father wants more than revenge. He also asks his son to take down some posters.
 24|8|L|Hidden details|Familiar faces in the balcony|Donna, Ollie Williams, Preston Lloyd, and Brick Baker are among the people sitting in the shaky balcony.
 24|14|L|Small facts|The band is gone|Peter's saxophone used to belong to the band at Adam West High, which no longer has one.
+24|14|L|Hidden details|A teenager wrote the saxophone song|The song that Peter wants from his used saxophone was dreamed up on a bus. George Michael was 17 and on his way to a job as a restaurant DJ.
 24|15|L|Hidden details|Nazis with familiar faces|Stewie's Hitler argues about the Von Trapps with three of his men. They are played by Ernie the Giant Chicken, Principal Shepherd, and Seamus.
 24|15|L|Small facts|Shepherd has bad news for the king|Principal Shepherd plays the adviser who tells the French royals that they are broke.
 24|15|L|Small facts|Chris runs two countries|Chris starts the episode as King Louis XVI and ends it as President Truman. Neither country is better off for it.
 24|15|L|Small facts|Brian needs a favor|Brian finishes by asking viewers to open an email from the Quahog County Courthouse and fill out a short web form about his community service.
 24|15|L|Small facts|The missing jogging bras|Lois is asking Chris and Meg what happened to her jogging bras when Brian barges in with the Civil War.
+24|15|L|Hidden details|The French court dances to New Orleans|"Lady Marmalade" sounds right at the palace only until you check its address. Its writers were inspired by a visit to New Orleans, which is also where LaBelle recorded it.
+24|15|L|Hidden details|Booth waited for the laugh|The studio audience in Brian's version fits the grim truth. John Wilkes Booth knew "Our American Cousin" well and timed his shot to one of its biggest laughs.
 24|15|R|People|Abbott and Costello|General Lee's name leads to a mix-up in the style of this comedy team. The World War II lesson does it again with Stalin's.
 24|15|R|Books & stage|Our American Cousin|Lincoln is shot at this play, as he was in real life, but here it is performed for a live studio audience.
 25|0|L|Callbacks across seasons|The Devil and Peter go way back|The show had a Devil long before this one. In "A Picture Is Worth 1,000 Bucks," Peter offers him his soul, and he finds out that Peter has already sold it.
+25|0|L|Hidden details|The star of Hell's ad knows about losing|Susan Lucci, seen in the TV movie that torments the dead, was up for the Daytime Emmy 18 times for "All My Children" and lost every time. She finally won in 1999.
+25|0|L|Quahog history|Block Island has its own ghost ship|Stewie and Brian picked a spooky destination. Block Island is known for the 1738 wreck of the Princess Augusta and for the Palatine Light, a ghostly ship said to burn offshore.
 25|0b|L|Small facts|Three carolers|Brian, Stewie, and Chris go caroling together, and Chris gets to pick the first song.
 `;

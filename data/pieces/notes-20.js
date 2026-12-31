@@ -299,6 +299,8 @@
 20|13|L|Small facts|Peter cannot tie his shoes|Peter's friends reveal that he does not know how to tie shoelaces and simply tucks them inside.
 20|13|L|Behind the scenes|The rating changed before broadcast|Ads for the episode listed it as TV-PG-L, but it was shown with the stronger TV-14-DLSV rating.
 20|13|L|Behind the scenes|Written by Patrick Meighan|John Holmquist directed from a script by Patrick Meighan, under production code LACX10.
+20|13|L|Hidden details|The Colonel really was a lawyer|Chris compares his father's courtroom voice to Colonel Sanders, who did practice law in Arkansas for about three years. That career ended when he got into a courtroom fight with his own client.
+20|13|L|Hidden details|Jabberjaw is one of the Stooges|The shark Peter most wants to meet is a mix of two old hits. The craze over "Jaws" helped inspire the character, and his voice is an impression of Curly from the Three Stooges.
 20|14|R|People|Norman Fell|A kingdom on the fantasy map takes its name from the Three's Company actor.
 20|14|R|Places|West Hollywood|The map's "West Westeros" plays on gay districts with "West" in the name, this one above all.
 20|14|R|Places|Mykonos|The Greek island, a popular LGBT travel spot, shows up as a location on the fantasy map.
@@ -493,6 +495,8 @@
 20|19|L|Small facts|Peter's camping lesson|Peter sums up the trip by saying that nothing in life is worth having to sleep on the ground.
 20|19|L|Small facts|Peter's advice to young viewers|Peter tells children to avoid trying anything new, because they will just be punished for it.
 20|19|L|Behind the scenes|Written by Alex Carter|Mike Kim directed from a script by Alex Carter, under production code LACX16.
+20|19|L|Hidden details|That sunrise is over a desert|Quagmire's and Joe's dreams open with "Morning Mood," which many people hear as dawn in Norway. Grieg wrote it for a scene in which the hero is stranded in the Moroccan desert.
+20|19|L|Hidden details|Stewie's doctor lost his period|The Dr Pepper that Stewie takes as medicine has no period after "Dr." The company used one on and off until 1950, then dropped it for good, partly because it made the logo harder to read.
 20|20|R|Brands & games|Ruth's Chris Steak House|Heather's father made the family rich by owning several locations of this chain.
 20|20|R|People|Baz Luhrmann|The Australian director of the 1996 film version is listed as a co-writer of the school's Romeo and Juliet.
 20|20|R|Movies|Cedar Rapids|Joe describes this Ed Helms comedy a little too smoothly and gives away that he is quoting reviews.
@@ -533,6 +537,8 @@
 20|20|L|Small facts|Preston says he is on the spectrum|Preston mentions that he is on the autism spectrum while talking about how much he enjoys trains.
 20|20|L|Small facts|A body off the Jersey coast|Peter spots a body in the ocean with its hands and feet missing, and Preston identifies it as a Russian job.
 20|20|L|Behind the scenes|Written by Chris Regan|The script is by Chris Regan, with Brian Iles directing. It carries production code LACX17.
+20|20|L|Hidden details|Even Ruth hated the name|The steakhouse that pays for the school play got its clumsy title from a contract. Ruth Fertel could not use the name Chris Steak House at a new address, so she stuck her own in front. She said that she always hated it.
+20|20|L|Hidden details|One Monopoly square is not in Atlantic City|Fans like Preston can visit most of the Monopoly board in Atlantic City, but not Marvin Gardens. The real place is outside the city and is spelled "Marven." The game's maker apologized for the typo in 1995.
 20|6|R|Music|Hootie & the Blowfish|The episode title is a play on the name of this rock band, swapping in the childhood affliction of cooties.
 20|6|R|Movies|9 1/2 Weeks|Stewie and the girl share Play-Doh in a parody of the film's food scene, which is set to the song "Bread and Butter."
 20|6|R|People|Nancy Reagan|Stewie and fellow cootie sufferers plan a protest at Bloomingdale's to catch the attention of this former first lady.
@@ -622,18 +628,24 @@
 20|10|L|Small facts|The mayor carved it himself|The nativity scene that Brian flattens was carved by hand by Mayor West.
 20|10|L|Small facts|Christmas morning behind bars|Brian wakes up in jail on Christmas and can see his family and the rest of the town celebrating in the square.
 20|10|L|Small facts|Past fixing|Once he is free, Brian tries to put the nativity scene back together, but too much of it is in pieces.
+20|10|L|Hidden details|McGruff was almost Shurlocked Homes|The crime dog Brian claims as a partner went nameless for months. "Shurlocked Homes" finished second in the 1980 naming contest, and a New Orleans police officer sent in the winner.
+20|10|L|Hidden details|Blitzen used to be Blixem|Brian may be on to something about that reindeer's odd name. In the 1823 printing of the famous Christmas poem, the last pair were Dunder and Blixem, from Dutch words for thunder and lightning.
 20|5|L|Small facts|The present that causes trouble|Lois brings home a toy monkey for Stewie, and life with Rupert soon gets tense.
 20|5|L|Small facts|Lois likes the wrong briefs|Lois has no complaints about Peter while he is wearing Quagmire's underwear, because romance picks up. Brian finds the new Peter much harder to enjoy.
 20|5|L|Small facts|Quagmire almost leaves|The swap embarrasses Quagmire so badly that he thinks about moving away. In the end, he values Peter too much to go.
 20|5|L|Small facts|Funny to everyone but two|Once the mix-up is explained, Peter and Quagmire can barely face each other. Everybody else has a great time with it.
 20|5|L|Hidden details|Who really killed the cat?|Doug is ready with a camera the moment Stewie finds Miss Tiggywinkles dead. The story never settles whether Doug did the deed himself.
 20|5|L|Small facts|Doug keeps his half|Doug deals with the monkey right on schedule. When Stewie stalls on the cat, Doug threatens to let everyone know that he backs out of deals.
+20|5|L|Hidden details|A murder plan with a train ticket|Stewie and Doug's trade is the plot of Alfred Hitchcock's "Strangers on a Train," in which one passenger suggests that he and another man swap murders so neither has a motive.
+20|5|L|Hidden details|Doug's murder music was a test record|Henry Hall's 1932 recording of "The Teddy Bears' Picnic" had such a wide range of sound that BBC engineers used it for about 30 years to check their equipment.
 20|2|L|Small facts|Bad rock movies start the talk|The musical tales grow out of a record store gripe about how poorly films treat rock stars.
 20|2|L|Small facts|Jerome corrects Peter|Jerome tells the Muddy Drawers story because Peter has just given white musicians the credit for creating rock.
 20|2|L|Small facts|Stewie's story starts with a record|Stewie is browsing the same store as the guys. The album he stops at decides whose life he will act out.
 20|2|R|Places|Hollywood Hills|Elton and Bernie's big falling-out happens on the way to a party in this Los Angeles neighborhood.
 20|2|R|Places|Paris|Peter's Jim Morrison moves to this city once his career collapses, and he dies there.
 20|2|L|Small facts|A hospital stay ends the feud|Elton and Bernie stay apart until Elton lands in the hospital, where the two make up.
+20|2|L|Hidden details|Jerome borrows a different bluesman's legend|The deal with the Devil in Jerome's story is a tale usually told about Robert Johnson, not Muddy Waters. Johnson is the one said to have traded his soul at a Mississippi crossroads.
+20|2|L|Hidden details|Muddy was a childhood nickname|The real Muddy Waters got the first half of his name from his grandmother, because he loved to play in a muddy creek. Decades later, the Rolling Stones named themselves after one of his songs.
 20|17|L|Small facts|How Alana gets in the door|Alana says that she cannot afford college. Lois feels sorry for her and persuades Peter to take her on as the housekeeper.
 20|17|L|Hidden details|Lois pays for her own hitmen|Lois offers Alana tuition money just to get her to leave. Alana spends it on two men hired to kill Lois.
 20|17|L|Small facts|A shop too good to be true|The hitmen catch Lois with a brand-new store, a fake that lures her in during her errands.
@@ -663,6 +675,8 @@
 20|1|L|Small facts|Meg's idea for a sad Lois|The first video is Meg's suggestion. She wants her mother to talk about her feelings and cheer up.
 20|1|L|Small facts|An offer about some shoes|Doug's father ignores him to go and see his mistress. Chris and Brian each volunteer to use the man's shoes as a toilet.
 20|1|L|Small facts|Rivals at school only|Stewie and Doug make a deal that their feud will stay out of their home lives.
+20|1|L|Hidden details|Hartman borrows Shaggy's voice|The Casey Kasem impression that Dr. Hartman does has a cartoon history of its own. Kasem was the first voice of Shaggy in Scooby-Doo, starting in 1969.
+20|1|L|Hidden details|No bananas in Bananarama|Peter's orangutan was never going to like that concert. Part of the group's name comes from "Pyjamarama," a Roxy Music song, and "Venus" was first a 1969 hit for the band Shocking Blue.
 20|9|L|Small facts|The client becomes the bride|Heddy first comes to Mac as a mother hiring a detective to find her missing daughter. By the end of the case, the two are planning their wedding.
 20|9|L|Small facts|Running for the docks|Mac follows Heddy to the waterfront after the cardinal's murder. She tells him that she is running away because she is afraid for her life.
 20|9|L|Small facts|One very long grudge|The secretary's crimes are all part of a complicated plan to get even with every person who ever wronged him.
@@ -672,6 +686,8 @@
 20|18|L|Small facts|Stewie goes through the wall|The handyman story begins with Stewie trying to get in shape to impress Doug. His workout sends him crashing through a wall, and Lois insists on a repairman.
 20|18|L|Small facts|Jamie's very short recovery|Meg and Lois's showing off launches handyman Jamie into power lines. He says that he is fine, and then a truck runs him over where he lies.
 20|18|L|Small facts|A history lesson sinks Peter|Peter thinks his old school lie is finally airtight at the reunion. Then somebody notices that his historical facts do not add up.
+20|18|L|Hidden details|The birds and the burger|Melanie said that "Brand New Key," the song behind Peter's big talk with Chris, came to her right after a McDonald's meal that ended a 27-day fast.
+20|18|L|Hidden details|Peter's bait was made for bourbon|The Mountain Dew that lures Chris into the car was created by two Tennessee brothers who wanted something to mix with their bourbon. Its name is an old slang word for whiskey.
 20|8|R|Music|June Is Busting Out All Over|Peter and the family close the episode with this song after Chris points out that he does not need a birthday to perform.
 20|8|R|People|Leslie Uggams|The singer leads the Griffins through the closing musical number, a tune about the joys of June.
 20|8|R|History & news|Purple Heart|One of these U.S. military medals hangs on Preston Lloyd's office wall, not far from a novelty singing fish.
@@ -690,12 +706,16 @@
 20|16|L|Hidden details|Cleveland's gentle serve|On the deciding point, Cleveland sees that Peter is out of breath and gives him a soft serve. Peter swings so hard that he flattens the table.
 20|16|L|Small facts|Trash, treasure, trash|The ping-pong table ends up right where it began. Peter throws it out, Cleveland rescues it, and after their big match it goes out with the garbage again.
 20|3|L|Behind the scenes|A guest at the party|Haley Tju voices the engagement party guest who compliments all the dogs that are ruining Quagmire's life.
+20|3|L|Contradictions and retcons|Brian picked the wrong grave|Brian blames William Hoover for the vacuum cleaner, but Hoover only bought the patent. The inventor was James Murray Spangler, a department store janitor with asthma whose cousin was Hoover's wife.
+20|3|L|Hidden details|The real Matt Foley is a priest|Peter's Halloween outfit has a real namesake. Chris Farley named his motivational speaker after a college rugby teammate who grew up to be a Catholic priest and an Army chaplain.
 20|4|R|People|Chris Pine|Stewie sees a trailer for a movie about the jungle gym climb. This handsome actor has been cast as Doug.
 20|4|R|People|Paul Giamatti|Stewie is not happy to find that this is the actor playing him in the movie about the frisbee.
 20|4|R|People|Chris Hemsworth|Stewie is ready to skip the movie about the jungle gym climb until he sees that this actor is in it too.
 20|5|R|People|Patton Oswalt|The comedian voices Tyler, a bully who picks on Doug.
 20|8|R|Movies|Back to the Future|Peter borrows Marty McFly's giant amplifier for a secret office party, and the noise gives everyone away.
 20|8|L|Behind the scenes|Preston's voice|Peter Macon voices Preston Lloyd, the strict new boss who puts an end to the brewery's birthday parties.
+20|8|L|Hidden details|Preston and the queen shared a fish|Preston Lloyd's office wall is in grand company. Queen Elizabeth II was reported to keep a Big Mouth Billy Bass on a piano at Balmoral Castle.
+20|8|L|Hidden details|Medals made for a battle that never came|So many Purple Hearts were made ahead of a planned invasion of Japan in World War II that the military was still handing out leftovers decades later. Preston has one on his office wall.
 20|13|R|People|Jay Pharoah|The "Saturday Night Live" alum voices Brick Baker, who is both Peter's new neighbor and the lawyer he hires.
 20|15|R|People|Zachary Levi|The star of "Chuck" voices Seymour, the crook Meg meets at the bowling alley.
 20|17|R|People|Elizabeth Gillies|She voices Alana, the piano student who moves in with the Griffins to earn money for school.
@@ -706,7 +726,11 @@
 20|7|L|Small facts|The wrong tool for a toilet|Peter is not playing ball when the flood starts. He is trying to unclog a toilet with his pitching machine.
 20|7|L|Small facts|Three states away|The nanny's funeral is three states away, which gives Lois and Carter plenty of time together in the car.
 20|7|L|Small facts|One airport ride, one lake|Carter gets Lois's new pond built by calling in a favor from somebody whom he once picked up at the Los Angeles airport.
+20|7|L|Hidden details|Sussudio means nothing|The song that gave Babs a five-year headache has a made-up word for a title. Phil Collins blurted it out while playing with a drum machine and could not find a real word that fit as well.
 20|12|L|Small facts|What killed Georgie|The pizza man has a heart attack while he is sitting on the Griffins' toilet.
 20|12|L|Small facts|Lois wanted to say no|Lois admits that she was waiting for Quagmire to make a move. She was looking forward to turning him down.
 20|6|L|Small facts|A cause close to home|Stewie does not suffer quietly. He sets out to raise awareness of cooties and to make peace with the end, while Brian refuses to take any of it seriously.
+20|6|L|Hidden details|Stewie went to the wrong Burlington|The real Burlington Coat Factory is not a Vermont business. Its home is another Burlington, the one in New Jersey.
+20|6|L|Hidden details|Stewie's snack used to clean walls|The Play-Doh that Stewie eats with a classmate began as something much less tasty. The same goop was sold in the 1930s for wiping soot off wallpaper.
+20|6|L|Hidden details|Nobody in the band is Hootie|The group behind this episode's title is named for two of the members' college friends. One had owlish glasses, and the other had puffy cheeks. Neither was in the band.
 `;

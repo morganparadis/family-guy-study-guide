@@ -478,6 +478,7 @@
 4|16|L|Callbacks across seasons|Stewie takes over the banana suit|The dancing banana gag comes back in "The Big Bang Theory" with Stewie in the costume.
 4|16|L|Behind the scenes|Kirker Butler's first script|This was the first episode written by Kirker Butler. He did "Hell Comes to Quahog" and "Barely Legal" the next season.
 4|16|L|Behind the scenes|A complaint nine months late|The Parents Television Council named this its worst show of the week in August 2006, long after the first broadcast.
+4|16|L|Hidden details|Small World was once much louder|"It's a Tiny World," the ride where Stewie is put to work, copies a Disney boat ride that first played many national anthems at once. It was such a racket that Walt Disney asked the Sherman Brothers for one simple song.
 4|17|R|TV|The Honeymooners|Peter sets off Patrick by dressing in a bus driver's uniform like Ralph Kramden's and repeating his threat.
 4|17|R|People|Jackie Gleason|Patrick's trauma goes back to childhood, when he caught his mother with the comedian.
 4|17|R|Books & stage|Superfudge|Brian finds George W. Bush in a treehouse reading this children's novel and tells him about Hurricane Katrina.
@@ -648,6 +649,7 @@
 4|21|L|Banned, cut, and changed|Why Crystal Pepsi stayed on DVD|The soda pitch was kept to the DVD because television rules barred the show from promoting one product above another.
 4|21|L|Banned, cut, and changed|Meg's outburst was toned down|After the exploding watermelon trick, Meg was written to unleash a string of swearing, but Fox had it swapped for her repeatedly yelling that she hates them.
 4|21|L|Behind the scenes|Guest voices for Quagmire's wedding|Alex Trebek, Bryan Cranston, Adam Carolla, Christy Carlson Romano, Nicole Sullivan, Beth Littleford, and Fred Tatasciore are among the guest voices.
+4|21|L|Hidden details|Coke set out to sink Crystal Pepsi|Peter takes credit for a soda that had a real saboteur. A Coca-Cola executive said that Tab Clear was a kamikaze product, made to fail and drag Crystal Pepsi down with it.
 4|22|R|Brands & games|Dungeons & Dragons|During a bedroom role-play, Peter ignores Lois's scenario and plays a Paladin with 18 charisma, 97 hit points, and a +5 Holy Avenger.
 4|22|R|Movies|The Lord of the Rings|The villain Sauron, shown as a giant burning eye, hunts around for the contact lens he dropped.
 4|22|R|People|Sylvester Stallone|The actor costars in a fake movie titled "What?" that teases his hard-to-follow speech.
@@ -774,6 +776,7 @@
 4|24|L|Behind the scenes|The flapper film was there from the start|The old-time adult movie joke dates back to the very first draft of the script.
 4|24|L|Small facts|Carter feeds lawyers to a rancor|A lawyer who tries to sue Carter is dropped into a pit to fight a rancor, as Luke Skywalker was in "Return of the Jedi."
 4|24|L|Behind the scenes|Not a swipe at The Simpsons|Producer David A. Goodman said the fake early short was not a dig at "The Simpsons" but a joke about how much voices and designs change over time.
+4|24|L|Hidden details|Quagmire's song was already a copy|Quagmire is singing one of Hollywood's boldest borrowings. "Make 'Em Laugh" is so close to Cole Porter's "Be a Clown" that people on the film noticed it at once.
 4|25|R|People|Pat Robertson|The anti-gay film that a priest shows Lois is labeled as a product of the televangelist's invented company.
 4|25|R|Brands & games|Honey Smacks|Mayor West causes a scandal by building a statue of Dig 'Em, the cereal's frog mascot.
 4|25|R|People|Matthew McConaughey|Stewie seizes control of air traffic and sends the actor's private plane into the ocean.
@@ -843,6 +846,7 @@
 4|26|L|Small facts|A crowded reference count|The episode may hold the series record for pop culture nods in one airing, with many of them packed into its first half.
 4|26|L|Behind the scenes|Wild's old movie parody|Writer Wellesley Wild came up with "Fast Talking High Trousers," the 1940s film spoof that Peter and Lois watch.
 4|26|L|Hidden details|The TV stays and Meg goes|At the end, Peter brings the television back inside and leaves Meg out, reversing the final moment of "Poltergeist," in which the father banishes the set.
+4|26|L|Hidden details|Nobody drowned in Stewie's song|There is a famous legend that "In the Air Tonight" is about a man who watched somebody drown. Phil Collins says it is not true and that he made up most of the words on the spot.
 4|27|R|Movies|The Godfather|Trapped in the panic room, Peter finally confesses that he does not like this classic because it "insists upon itself."
 4|27|R|History & news|O.J. Simpson car chase|Nate Griffin's escape includes a nod to the slow police pursuit of the former football star.
 4|27|R|Music|Hot for Teacher|This rock song is among the things referenced in the story of Peter's ancestor Nate Griffin.
@@ -980,6 +984,8 @@
 4|12|L|Small facts|Seamus gives a fishing tip|Peter's catch is so poor that he lets Santos and Pasquel go. Seamus then points him toward Pelican's Reef, which leads straight into the hurricane.
 4|12|L|Behind the scenes|Written by John Viener|John Viener wrote this episode and James Purdum directed it.
 4|12|L|Behind the scenes|Viener's first script|This was the first episode written by John Viener. He followed it with "The Griffin Family History."
+4|12|L|Hidden details|The hurricane is named after a soup base|The storm that sinks Peter's boat honors a star with a tasty name. RuPaul's mother took the "Ru" from roux, the base for gumbo and other Creole soups.
+4|12|L|Hidden details|Peter's contest tune ended up in court|The banjo duel that Peter and Michael Moore copy was used in "Deliverance" without permission. Its composer, Arthur Smith, sued and won.
 4|8|R|Books & stage|X-Men|Lois dresses up as Mystique for a phony convention about these heroes, all to tempt Neil into cheating on Meg.
 4|8|L|Small facts|Eight cases of ipecac|Peter buys eight cases of the syrup on his pharmacy tab, all for one contest.
 4|8|L|Small facts|Chris wins, technically|Four contestants drink the ipecac and nobody comes out of it well, but Chris is the official winner.
@@ -1041,15 +1047,22 @@
 4|3|L|Behind the scenes|Fourth made, third shown|The code 4ACX04 comes after the one for "Don't Make Me Over," but Fox aired this one first.
 4|4|L|Behind the scenes|Music people as themselves|Record producer Jimmy Iovine and Gene Simmons of KISS both voice themselves. Simmons also plays a prisoner.
 4|4|L|Behind the scenes|Made third, shown fourth|The production codes put this one before "Blind Ambition," but Fox held it until June 5, 2005. Gene Laufenberg wrote it and Sarah Frost directed.
+4|4|L|Hidden details|There is no South Detroit|The guys sing about a boy from a place that does not exist. Steve Perry of Journey tried the other compass points, but "south Detroit" was the one that sounded right.
+4|4|L|Hidden details|Mort's karaoke pick won an Oscar|Mort's song was written in a single night for "The Poseidon Adventure." It went on to win the Academy Award for best original song.
 4|5|L|Behind the scenes|Three episodes with a longer wait|The three parts of the "Stewie Griffin" movie have codes 05, 06, and 07, just ahead of this episode's 08. This one aired in June 2005, and those did not air until May 2006.
 4|5|L|Behind the scenes|New actors for an old witch show|Miriam Flynn plays Samantha and Jane Carr plays Endora in the "Bewitched" scene. Fred Tatasciore is wrestler Randy Savage.
 4|5|R|Sports|Annika Sorenstam|Stewie has a rude question for the golf champion when they share a course.
 4|5|R|People|John Edward|The TV psychic's show gets a cutaway.
 4|5|L|Callbacks across seasons|Mike Henry wrote both ends|Mike Henry wrote the end of Cleveland's marriage here. He also wrote "Love, Blactually," in which Cleveland finds new love and Loretta returns.
 4|5|L|Callbacks across seasons|The quartet gets more bookings|Peter's barbershop quartet sings again in "Sibling Rivalry" and "Road to the Multiverse."
+4|5|L|Hidden details|The wrestler on the ceiling is from Providence|Peter's chapel art has a Rhode Island connection. Shepard Fairey started the Andre the Giant sticker campaign in 1989 as a student at the Rhode Island School of Design, where Seth MacFarlane also studied.
+4|5|L|Hidden details|A duchess dreamed up the Petercopter's twin|The children's cartoon that Peter's helicopter resembles has royal roots. "Budgie the Little Helicopter" is based on books by Sarah Ferguson, who was the Duchess of York.
 4|6|L|Behind the scenes|IGN's number one|In 2014, IGN put this first on its list of the show's 15 best episodes.
 4|6|L|Behind the scenes|Why the ending is so quick|Some viewers thought the story stopped too suddenly. Seth MacFarlane answered that he would rather use the time for jokes than for a neat explanation.
+4|6|L|Hidden details|Trivial Pursuit fell for a fake fact|Peter's genius rests on a game that has been fooled itself. An early edition gave Columbo's first name as Philip, an answer that a trivia author had invented to catch people copying his book.
 4|7|L|Behind the scenes|Jessica Biel is Brooke|Jessica Biel voices the woman at the center of the dating show, and Dr. Drew Pinsky plays the skin doctor.
+4|7|L|Hidden details|Brian's ballad is a sitcom success story|The song in Brian's confession scene barely made a dent when it was new. Five years later "Family Ties" used it for Alex Keaton's romance, and it went to number one.
+4|7|L|Hidden details|Franken Berry has a medical claim to fame|The contestant who complains about Count Chocula once made medical news. In 1972 a dye in his cereal passed right through some children and turned the results pink. The symptom became known as Franken Berry stool.
 4|8|L|Behind the scenes|Liddane's voice|Joanna Garcia is the guest voice of Liddane, the babysitter Stewie falls for.
 4|9|L|Behind the scenes|A small summer audience|This July 2005 broadcast had the lowest total of season 4, at a little under 6 million. It still led everything else on Fox that night among adults under 50.
 4|9|L|Behind the scenes|Guest voices for the Asiantown trip|Comedian Dat Phan and actor Brian Tochi are the guests. Tochi plays the helicopter pilot.
@@ -1062,16 +1075,19 @@
 4|9|L|Behind the scenes|Devanney comes back|After this first script, Tom Devanney's next scripts were "Mother Tucker" and "Airport '07."
 4|10|L|Behind the scenes|Callaghan and Frost|Steve Callaghan wrote this one and Sarah Frost directed it. It was the last new episode of summer 2005, and the show returned that September.
 4|10|L|Behind the scenes|Frost and the makeovers|Sarah Frost also directed "Don't Make Me Over," in which Meg is the one who gets a new look.
+4|10|L|Hidden details|Cookie Monster has a first name|Stewie will not take calls from an old friend named Sid. Cookie Monster revealed his real name in a 2004 song. He started out as a snack thief drawn for a 1960s commercial.
 4|13|L|Behind the scenes|Loka's voice|Argentine actress Mía Maestro plays Loka, Chris's wife from the village.
 4|13|R|Movies|Dazed and Confused|The older students' hunt for freshmen to paddle comes from this 1993 film about the last day of school.
 4|13|L|Behind the scenes|Jay Mohr as Joe Pesci|Comedian Jay Mohr has a guest role as actor Joe Pesci.
 4|13|L|Behind the scenes|Nicole Sullivan as Sandy Duncan|Nicole Sullivan voices Sandy Duncan in the cutaway about the actress's eye.
+4|13|L|Hidden details|That trivia question once cost a man James Bond|Chris is quizzed about "Remington Steele," the show that kept its star from a bigger part for years. Pierce Brosnan was offered James Bond, but NBC revived the series, and Timothy Dalton got "The Living Daylights" instead.
 4|14|L|Behind the scenes|An Emmy nomination in 2006|The episode was up for the Emmy for best animated program under an hour, a year after "North by North Quahog" was nominated for the same prize.
 4|14|L|Behind the scenes|The FCC wrote a letter|Seth MacFarlane said the agency did send the show a letter of inquiry, but that people there found the episode funny.
 4|14|L|Behind the scenes|The song opened the Emmys|A rewritten version of the FCC song kicked off the 2007 Primetime Emmy Awards.
 4|14|L|Behind the scenes|BBC Three's favorite|For the show's 100th episode, the British channel BBC Three named this the best episode up to that point.
 4|15|L|Behind the scenes|A new name on the script|Matt Fleckenstein wrote this episode, his only one in the first six seasons. Greg Colton directed.
 4|18|L|Behind the scenes|The parents from "Happy Days" are here|Tom Bosley and Marion Ross play Howard and Marion Cunningham again. Sherman Hemsley guests as himself.
+4|18|L|Hidden details|Lumbergh created a real stapler|The boss at the Griffins' table is famous for taking a red stapler. The one in "Office Space" was painted that color for the film. Swingline added a red stapler to its line afterward.
 4|19|L|Behind the scenes|The real pair from "American Movie"|Mark Borchardt and Mike Schank, from the documentary "American Movie," are guest voices.
 4|22|L|Behind the scenes|Cherry Chevapravatdumrong's first|This was the first aired episode written by Cherry Chevapravatdumrong. She wrote three more in season 5.
 4|27|L|Behind the scenes|John Viener's Annie nomination|His script was up for the 2006 Annie Award for writing in an animated TV production.
@@ -1096,6 +1112,7 @@
 4|29|L|Callbacks across seasons|Al Harrington's first sale|The Wacky Waving Inflatable Arm-Flailing Tubeman ad introduces Al Harrington. He returns with more to sell in "The Former Life of Brian."
 4|29|L|Behind the scenes|A writer in the showroom|Danny Smith, a writer and producer on the show, is the voice of Al Harrington.
 4|29|L|Behind the scenes|Katie Couric is another MacFarlane|Rachael MacFarlane, Seth's sister, does the voice of Katie Couric in the "Today" cutaway.
+4|29|L|Hidden details|That chase keeps passing the same Beetle|Stewie's taxi pursuit copies "Bullitt," a chase with a well-known slip. The same scenes were filmed from several angles, so the cars pass one green Volkswagen Beetle over and over.
 4|30|L|Behind the scenes|Joy Behar's cameo|The longtime host of "The View" plays herself in this last part of the movie.
 4|30|R|TV|American Dad!|The DVD of the movie carried a preview of this sister show's first home video set.
 4|30|L|Behind the scenes|The top DVD premiere of 2005|The movie went on to earn about $78.2 million, more than any other DVD premiere of 2005.
@@ -1104,13 +1121,16 @@
 4|30|L|Behind the scenes|Britney Spears is a MacFarlane|Rachael MacFarlane, Seth's sister, is the voice of Britney Spears in the movie.
 4|30|L|Banned, cut, and changed|Tom Tucker's handheld habit|The DVD ends with a party after the movie. Tom Tucker is caught playing a Game Boy under the table instead of doing his job.
 4|20|L|Behind the scenes|Everybody looked up "Shipoopi"|The Television Academy reports that the song's odd title was the most searched word online the day after this aired.
+4|20|L|Hidden details|The London team had one great year|Peter joins a hopeless team, but the real London Monarchs were champions. They won the very first World Bowl in 1991, shutting out Barcelona 21-0 at Wembley.
 4|20|R|People|Carol Channing|The Broadway star gets up after every punch until Mike Tyson is too tired to go on, and Brian loses his bet.
 4|20|R|People|Bob Costas|The sportscaster plays himself and interviews Peter and Tom Brady.
 4|1|L|Behind the scenes|An album arrived first|"Family Guy: Live in Vegas" went on sale on April 26, 2005, five days before this comeback. Walter Murphy and his orchestra played on it, and it was nominated for a Grammy for comedy.
 4|2|L|Behind the scenes|Hugh Laurie drops in again|Hugh Laurie is heard here as a TV presenter. He had already played a pub customer in "One If by Clam, Two If by Sea."
 4|23|L|Behind the scenes|Kermit has Fred's voice|Frank Welker plays the frog that Brian meets as his secret source. Welker is also the longtime voice of Fred on "Scooby-Doo."
+4|23|L|Hidden details|Peter's fry song began in Ukraine|"Ding! Fries Are Done" uses the tune of "Carol of the Bells." That melody comes from a Ukrainian New Year's song that has nothing to do with Christmas, bells, or fries.
 4|28|L|Behind the scenes|Elmer Fudd runs in the family|Noel Blanc plays Elmer Fudd here. His father, Mel Blanc, was the original voice of Bugs Bunny.
 4|28|L|Behind the scenes|"Office Space" star at the video store|Ron Livingston is the guest voice of the video store clerk.
 4|28|L|Banned, cut, and changed|Tricia ruins an interview|On the DVD's red carpet, Tricia Takanawa gets one sentence out of David Bowie before she wraps herself around his leg.
 4|28|L|Banned, cut, and changed|The wrong kind of remains|Diane Simmons reports that Big Fat Paulie's remains have been found. The station has no footage, so the DVD's newscast shows clips from "The Remains of the Day."
+4|28|L|Hidden details|Stewie's drinking song was written by a teenager|Robert Altman wanted the dumbest song possible for "M*A*S*H," so he gave the job to his 15-year-old son, Mike. Altman said that he made 70,000 dollars for directing the film and that his son made over a million from the song.
 `;

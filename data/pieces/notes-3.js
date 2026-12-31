@@ -233,6 +233,7 @@
 3|12|L|Behind the scenes|Povenmire drew from his own life|Director Dan Povenmire used his own experiences to give the show's visuals more realism, and MacFarlane let him invent gags to fill spare time.
 3|12|L|Behind the scenes|The director knew the South|Dan Povenmire grew up in the Deep South. His childhood inspired the background gag of a local casually kicking a body into the river.
 3|12|L|Behind the scenes|Dakota Fanning is in this one|Dakota Fanning is among the guest voices, with Brian Dunkleman, Kathleen Wilhoite, Ralph Garman, and Waylon Jennings.
+3|12|L|Hidden details|The Cap'n helped phone hackers|Peter only finds an old Crunch Berry, but the cereal once hid something better. A toy whistle packed in 1960s boxes hit the exact tone that let people make free phone calls.
 3|13|R|Books & stage|The New Yorker|Peter stands at a newsstand for days trying to understand one of the magazine's cartoons.
 3|13|R|People|Bill Gates|The Microsoft founder has a seat at Carter Pewterschmidt's poker table.
 3|13|R|People|Ted Turner|The media mogul plays in Carter's poker game even though Carter wanted him left out.
@@ -373,6 +374,7 @@
 3|20|L|Hidden details|Brian borrows Triumph's catchphrase|Brian insults Stewie with the signature put-down of Triumph, the Insult Comic Dog, one cartoonish talking dog quoting another.
 3|20|L|Hidden details|What the Munich guide shouts|The angry guide yells in German for Brian to sit, be quiet, and stop insulting Germany. The last sentence has its words in the wrong order for proper German.
 3|20|L|Hidden details|Landmarks in the title cards|Brian and Stewie pass the Eiffel Tower, the Leaning Tower of Pisa, a Venetian gondola, Stonehenge, and the Parthenon in the opening credits. The Union Flag and the Pope also appear.
+3|20|L|Hidden details|KISS plays the first gold record|The old standard that Peter Criss and Ace Frehley choose has a place in history. Glenn Miller's "Chattanooga Choo Choo" earned the first gold record ever presented, in 1942.
 3|21|R|TV|The Little Rascals|"Li'l Griffins" recasts the regulars as neighborhood kids with a boys-only club, copying this classic comedy series.
 3|21|R|People|Kelly Ripa|Peter's first wish is to see this talk show host off camera, and she turns out to be a heart-eating alien. Ripa plays herself.
 3|21|R|People|Justin Timberlake|With new shape-shifting powers, Peter helps Meg get hold of a lock of this pop star's hair.
@@ -520,6 +522,8 @@
 3|5|L|Callbacks across seasons|Shatner by way of Stewie|Stewie's "Rocket Man" copies the way William Shatner performed it. The show had used Shatner as a character back in "I Never Met the Dead Man."
 3|5|L|Callbacks across seasons|Connie and Gina, together again|Connie and her friend Gina are both back in "A Fish Out of Water," the episode with the spring break trip.
 3|5|L|Small facts|Chris passes the test Peter set|Peter plans the hunting trip to prove that he is more of a man than his son. When a bear attacks, it is Chris who saves them.
+3|5|L|Hidden details|Where Shatner did it first|Stewie's spoken "Rocket Man" copies a real night in January 1978. William Shatner did his version at a televised science fiction awards show, sharing the screen with two more copies of himself.
+3|5|L|Hidden details|Electric Avenue is a real street|The song the marching band plays is named for a road in the Brixton area of London. It got its name by being the first market street lit by electricity.
 3|17|R|Books & stage|The Music Man|Lois discusses Brian's love life while a piano student practices scales, staged as a parody of this musical.
 3|17|R|TV|Schoolhouse Rock!|A line about how great it is to learn because knowledge is power comes from this series of educational cartoons.
 3|17|R|Movies|The Miracle Worker|A gag involving binary code spoofs the famous scene in which Helen Keller first connects a word to water.
@@ -653,6 +657,8 @@
 3|18|L|Small facts|Peter and Lois join in|After making Meg miserable by rejecting the nudist boy, Peter and Lois take off their own clothes so he will feel welcome.
 3|18|L|Small facts|Olivia does better alone|When the duet breaks up, Olivia becomes even more famous. Stewie is the one who cannot let go of his short run in the spotlight.
 3|18|L|Callbacks across seasons|Olivia will be back|This is Olivia's first appearance. She returns in "Chick Cancer," where she finally gets a last name, Fuller, and marries Stewie.
+3|18|L|Hidden details|Seussical really was a disaster|The heckler who compares Stewie's solo show to "Seussical" had the numbers on his side. The musical closed in May 2001 after 198 performances and lost about 11 million dollars.
+3|18|L|Hidden details|The sexy party song is a spy leftover|The Burt Bacharach tune at Stewie's parties started life under another name. It is a new version of a piece he wrote for "Casino Royale," the 1967 James Bond comedy.
 3|7|L|Quahog history|The leafers|Fall is tourist season in Quahog. New Yorkers pour in to see the foliage, and the locals call them leafers.
 3|7|L|Small facts|Bonnie's bright idea|Lois takes up Tae Jitsu because Bonnie asks her along. She races to a black belt.
 3|7|L|Small facts|Lois turns on her teacher|One sign that Lois has gone too far is that she beats up the man who taught her to fight.
@@ -681,6 +687,7 @@
 3|19|L|Small facts|One restaurant, two dates|The trial separation has terrible luck. Peter and Lois go out with other people and end up in the very same restaurant.
 3|6|L|Hidden details|The scavenger hunt is a cover|Lois's anniversary hunt looks romantic. Peter set it up to keep her busy while he plays golf at Barrington.
 3|6|L|Small facts|Death wants a favor|Death's advice about the marriage is not free. Peter has to help him get a date with a pet shop worker.
+3|6|L|Hidden details|Orson Welles had Peter's backstory first|The past that Peter tries to pass off as his own belongs to The Shadow. A 22-year-old Orson Welles played the hero on the radio in 1937.
 3|16|L|Small facts|One gift was the plan|Lois asks Peter to drop off a single present for charity. He hands over every gift the family has, and they all have to go shopping again.
 3|16|L|Small facts|Lois has a target|Lois does not climb the town Christmas tree for the view. She is on her way up to destroy the star at the top.
 3|16|L|Small facts|Stewie makes it up as he goes|The speech about Jesus that calms Lois down is not in any script. Stewie improvises it, mainly to look good to Santa.
@@ -699,19 +706,28 @@
 3|1|L|Behind the scenes|Rocky's real voice|June Foray, who first gave Rocky the flying squirrel his voice, returns to the part here.
 3|1|L|Behind the scenes|Leif Garrett as himself|The former teen idol Leif Garrett is one of the guest voices. Haley Joel Osment also plays a kid in a bathroom.
 3|1|L|Behind the scenes|Almost a year between seasons|Season 2 ended on August 1, 2000. Fox had canceled the show and then changed its mind, so this premiere did not arrive until July 11, 2001.
+3|1|L|Hidden details|Peter's gum was cooked up in a kitchen|The gum Peter misses was created by Portland Mavericks pitching coach Rob Nelson and the baseball team's bat boy, Todd Field, who made the first batch in the Field family's kitchen. The bat boy grew up to be a film director.
+3|1|L|Hidden details|Jasper's song haunts its singer|The party hit that Brian's cousin performs was a lasting headache for the man who made it famous. David Johansen, who sang it as Buster Poindexter, called it the bane of his life.
 3|2|L|Behind the scenes|Ray Liotta is Zack|Ray Liotta is in the guest cast as Zack. Joan and Melissa Rivers are only imitated, by Louise DuArt and Olivia Hack.
 3|3|L|Behind the scenes|The real voice of a singing bill|Jack Sheldon sang "I'm Just a Bill" on "Schoolhouse Rock!," and the show hired him to play the Bill here.
 3|3|L|Behind the scenes|A long wait on the shelf|The code 2ACX11 comes right before the one for "Road to Rhode Island," which aired in May 2000. This episode was held until July 2001.
 3|3|L|Behind the scenes|Hogan's three episodes|Brian Hogan directed this one, "Lethal Weapons," and "A Very Special Family Guy Freakin' Christmas," all part of season 3.
 3|3|L|Behind the scenes|Blitt's other season 3 story|Ricky Blitt wrote one more episode that counts toward season 3, "When You Wish Upon a Weinstein," the one that Fox would not show at first.
+3|3|L|Hidden details|Lassie was a boy|The collie in the smoking parody has a secret. The character is female, but a male dog named Pal took over the part in the first film, and the dogs that followed him were from his own line.
+3|3|L|Hidden details|Schoolhouse Rock! began with a times table problem|The series behind the singing bill began with an advertising man's son. The boy had trouble learning his multiplication tables, yet he knew the words to plenty of Rolling Stones songs.
 3|4|L|Behind the scenes|New writers, familiar director|Jim Bernstein and Michael Shipley wrote the script. They later wrote the "Li'l Griffins" story in the first viewer mail episode.
+3|4|L|Hidden details|The poem in the title is bad history|Longfellow's poem about Paul Revere, which the title plays on, is famously loose with the facts. It gives Revere all the credit, although William Dawes and Samuel Prescott were riding that night too.
+3|4|L|Hidden details|That car's doors do not match|Take a look at the AMC Pacer parked by the Clam in the 1977 flashback. On the real car, the passenger door was built four inches longer than the driver's.
 3|7|L|Behind the scenes|New Yorkers played by known actors|Michael Chiklis is one of the men from the Bronx, and Peter Gallagher plays Jared.
 3|7|L|Behind the scenes|Last of the held-over summer run|The first seven episodes of season 3 were all made for season 2. "The Kiss Seen Around the World" was the first of the new batch to air.
+3|7|L|Hidden details|Operation sold for 500 dollars|The game Stewie advertises was invented by a college student, John Spinello. He sold his rights to it for 500 dollars and the promise of a job that never came.
+3|7|L|Hidden details|The real Speed 2 was a bad dream|Peter's glacier movie is hardly sillier than the film before it. Director Jan de Bont based "Speed 2" on a nightmare he kept having about a cruise ship crashing into an island.
 3|8|L|Behind the scenes|Two TV veterans as themselves|Newsman Hugh Downs and actor Abe Vigoda both voice themselves here.
 3|8|L|Behind the scenes|Josh Peck before "Drake & Josh"|Josh Peck plays Charlie, although his name is not in the credits.
 3|8|L|Behind the scenes|Season three's best audience|About 6.46 million people watched, more than for any other season 3 episode. It was also the first one directed by Pete Michels.
 3|9|L|Behind the scenes|The Black Knight is Will Ferrell|Will Ferrell voices the Black Knight. Drill instructor turned actor R. Lee Ermey plays the coach.
 3|9|L|Behind the scenes|Death's dog is Jimmy Kimmel|Jimmy Kimmel has three small parts, including Death's dog. His old "The Man Show" partner, Adam Carolla, is the voice of Death.
+3|9|L|Hidden details|Mort's alter ego was drawn by a schoolboy|Mr. Peanut, whom Mort once believed he was, came from a 1916 contest won by young Antonio Gentile. The prize was five dollars, but the head of Planters later paid the boy's way through college and medical school.
 3|10|L|Behind the scenes|A seven-week break|This aired on Wednesday, September 19, 2001. The show then vanished until November 8, when it came back on Thursdays with "Emission Impossible."
 3|11|L|Behind the scenes|Bertram's first voice|Wallace Shawn plays Bertram here and again in "Sibling Rivalry." Carol Kane voices Lois's sister, Carol.
 3|11|R|Movies|Star Wars|Stewie's battle inside Peter plays like the Millennium Falcon taking on the Empire's ships.
@@ -724,8 +740,12 @@
 3|15|L|Behind the scenes|The movie version gets real actors|Tony Danza and Valerie Bertinelli play themselves playing Joe and Bonnie. Bea Arthur is their Peter, but Alex Rocco does that voice.
 3|15|L|Behind the scenes|Two new episodes in two days|Fox ran this on Thursday, December 20, 2001, and showed the Christmas special the very next night.
 3|16|L|Behind the scenes|A Christmas special that waited|The code 2ACX03 shows that this was the third episode made for season 2. Fox did not show it until December 21, 2001, in the middle of season 3.
+3|16|L|Hidden details|KISS and the Scooby-Doo studio|The KISS movie behind "KISS Saves Santa" came from an unlikely place. "KISS Meets the Phantom of the Park" was produced by Hanna-Barbera, the studio that made "Scooby-Doo."
+3|16|L|Hidden details|The special Peter quotes killed a fad|Peter borrows a line from "A Charlie Brown Christmas." The 1965 special took such a dim view of shiny aluminum trees that it helped wipe out the demand for them. By 1967 they were no longer regularly made.
 3|17|L|Behind the scenes|Povenmire waits for his statue|After Seth MacFarlane said that Dan Povenmire deserved the Emmy for this episode's song, Povenmire joked that MacFarlane had never offered to hand it over.
 3|19|L|Behind the scenes|Jennifer Love Hewitt plays herself|She voices her own cartoon double in this episode. Mark Hentemann wrote it and Michael Dante DiMartino directed.
+3|19|L|Hidden details|Q*bert swears by computer|The ghosts drop Pac-Man for a hero with a foul mouth. Q*bert's famous cursing came from a speech synthesizer that spat out nonsense sounds.
+3|19|L|Hidden details|The Goldmans' record had a sillier title|Mort and Muriel ran "Hotel California" against old movies. The Eagles first called the tune "Mexican Reggae," because that is how Don Henley described the demo.
 3|21|L|Behind the scenes|A Valentine's Day goodbye|Fox showed this on February 14, 2002. The network canceled the show that spring, and its next new episode on Fox was more than two years away.
 3|21|L|Behind the scenes|Not the last one made|The code 3ACX12 comes just before the one for "Road to Europe," which aired a week earlier.
 3|21|L|Behind the scenes|From 22 million to under 5|The pilot had about 22 million viewers after the Super Bowl. When Fox showed its last new episode before the cancellation, about 4.63 million were watching.

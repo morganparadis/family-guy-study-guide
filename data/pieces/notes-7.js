@@ -483,6 +483,7 @@
 7|16|L|Hidden details|Fake shows in the Fox banners|The made-up promos include Cross-Armed Opposites, Shovin' Buddies, and Slowly Rotating Black Man, mocking the pop-ups Fox ran during its programs.
 7|2|L|Behind the scenes|A writer plays Jesus|Jesus is voiced by staff writer Alec Sulkin, not by one of the visiting celebrities.
 7|3|L|Behind the scenes|A sound editing nomination|Bob Newlan's team was up for a Golden Reel Award for the episode's sound editing. The prize went to Star Wars: The Clone Wars.
+7|3|L|Hidden details|The balloons came from a Rolling Stones show|The song behind the uranium lab joke began in West Berlin. Nena's guitarist saw balloons let go at a Rolling Stones concert in 1982 and thought that they looked like a spaceship.
 7|3|R|People|Adolf Hitler|Stewie dresses up as him to steal uranium, then has to act as his reflection when the real one appears.
 7|3|R|People|"Mean" Joe Greene|The former football star is the unlikely person who hands over the uranium in 1939 Berlin.
 7|3|R|History & news|Academy Awards|The neighbors are at the Griffins' house to watch this show when Mort goes looking for a bathroom.
@@ -503,6 +504,9 @@
 7|7|R|People|Don LaFontaine|The famous movie trailer announcer is heard as himself. LaFontaine died in September 2008, about five months before the episode aired.
 7|7|L|Behind the scenes|Frank Welker plays Megatron again|Frank Welker, the voice of Megatron in the original Transformers cartoon, performs the robot's voice here.
 7|7|L|Behind the scenes|The papers noticed the Bale gag|The Los Angeles Times, the New York Post, and The Guardian all wrote about the Christian Bale scene, which aired soon after the real tape leaked.
+7|7|L|Hidden details|Lola cost Ray Davies a long flight|One line in a song on Brian's list took a trip across an ocean. The BBC would not play "Lola" because it mentioned Coca-Cola, so Ray Davies of the Kinks flew from New York to London and back to replace the brand.
+7|7|L|Hidden details|Peggy Sue used to be Cindy Lou|One name on Brian's list was changed late. Buddy Holly named the song for his niece Cindy Lou, then switched to Peggy Sue, the girlfriend of his drummer.
+7|7|L|Hidden details|Mandy got out of Brandy's way|Brian lists both "Brandy" and "Mandy," and one changed because of the other. Barry Manilow's hit was first recorded as "Brandy." It got a new name so that nobody would mix it up with the Looking Glass song.
 7|10|R|People|Al Gore|The former vice president appears in the Fox News story, voiced by The Office's Ed Helms.
 7|10|R|Movies|Willy Wonka & the Chocolate Factory|Lois runs home with her contract the way Charlie does with his golden ticket in this 1971 film.
 7|10|R|Brands & games|FedEx|The shipping company is in a cutaway about a man who talks extremely fast. Speed talker John Moschitta Jr. is in the cast.
@@ -546,6 +550,8 @@
 7|11|L|Places and things|A universe in a lampshade|The ending reveals that the entire "Family Guy" universe exists within a lampshade in a bedroom shared by Adam West and Rob Lowe, seen in live action.
 7|11|L|Small facts|How Meg got the mumps|Peter pushes Meg next to a convention guest for a photo, taking the person for an alien costume when it is really someone sick with mumps.
 7|11|L|Small facts|A terrible day with idols|Stewie beams the cast to his room to ask questions, spends the day taking them around town, and sends them home declaring the show ruined for him.
+7|11|L|Hidden details|Dorn's burger once had George Costanza|The burger that Michael Dorn cannot stop asking for came in a two-sided foam box to keep its hot and cool parts separate. Jason Alexander sang and danced for it in a 1985 ad, years before "Seinfeld."
+7|11|L|Hidden details|Calvin was never for sale|Stewie sends Meg's photo to a boy who never had an official T-shirt or doll. Creator Bill Watterson fought his own syndicate to keep Calvin and Hobbes off merchandise, and in 1991 he won legal control.
 7|9|L|Small facts|A very late raffle prize|Peter wins his golf game with O.J. Simpson from a 1989 raffle ticket that he finds while hunting for his tools.
 7|9|L|Small facts|Peter wears a wire on the golf course|Peter's friends hide a microphone on him so that he can coax a confession out of O.J. Simpson during their round.
 7|9|L|Small facts|O.J. wins them over, then ruins it|In the episode, O.J. Simpson calms the mob with a touching speech about nobody being perfect. Moments later he stabs three people to death and runs.
@@ -565,6 +571,7 @@
 7|1|L|Hidden details|Same car, same surprise|Brian learns about Carolyn and Cleveland by finding them together in her car. Later Cleveland finds her in her car the same way, this time with Quagmire.
 7|1|L|Small facts|Cleveland turns Loretta down|Loretta asks Cleveland for a fresh start. He says that she will always matter to him, but that he is moving on and she should, too.
 7|1|L|Small facts|Friends after all|Carolyn cheats on both Brian and Cleveland, and that shared bad luck is what keeps their friendship going.
+7|1|L|Hidden details|The dynamite line came from a bad night|The phrase Cleveland says so flatly was coined in 2005 by Brian Collins, a Ball State freshman filling in on the campus news. His script pages were out of order, so he had to make it up as he went.
 7|16|L|Small facts|A war settled by talent show|Griffin Peterson and King Stewart each threaten a hostage and get nowhere. They agree to let a talent show decide things.
 7|16|L|Small facts|The king steals his jokes|King Stewart's talent show act is made of material taken from his own jester. Most of it is not funny, but the crowd laughs anyway.
 7|16|L|Small facts|The jester gives it away|Lady Redbush believes that Griffin Peterson is dead until the king's jester, threatened with death, admits that he is alive in the New World.
@@ -586,4 +593,6 @@
 7|10|L|Small facts|The guys play the ducks|Peter does not hire real actors for "Handi-Quacks." Cleveland, Quagmire, and Joe do the voices.
 7|10|L|Small facts|Peter turns down everything he wanted|The Fox boss offers Peter full control of "Handi-Quacks" after the fight over the nose. Peter is still insulted, says no, and regrets it at once.
 7|10|L|Callbacks across seasons|One disguise had been here before|Fred Savage's list of false identities includes Camryn Manheim, who had already been on the show as Brad in "Dammit Janet."
+7|10|L|Hidden details|How fast the FedEx man could talk|Lois's fast-talking old boyfriend is no exaggeration. Guinness once listed John Moschitta Jr. as the world's fastest talker, at 586 words a minute.
+7|10|L|Hidden details|The drummer on the list was a tennis hopeful|One of Fred Savage's false identities nearly had a different career. Lars Ulrich came from a family of tennis players and moved to Los Angeles as a teenager to train before he chose the drums.
 `;

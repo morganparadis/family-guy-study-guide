@@ -51,6 +51,7 @@
 22|1|L|Small facts|Peter tries another drug|The scene with Lois's donated sweater also shows that Peter has moved on to fentanyl.
 22|1|L|Small facts|A nightclub lullaby|To get Liza to sleep, Jeffrey flicks the lights and Bruce keeps up a dance beat with his voice.
 22|1|L|Behind the scenes|Written by Maggie Mull|Julius Wu directed from a script by Maggie Mull, under production code NACX01.
+22|1|L|Hidden details|A bowling song about leaving Earth|The bowling duel between Stewie and William gets its drama from a space song. The words of "The Final Countdown" were inspired by David Bowie's "Space Oddity."
 22|2|R|Music|Bitch Better Have My Money|The credit card company's whole letter to the overdrawn Griffins is the title phrase of this song.
 22|2|R|People|Joe Biden|Peter faults Delaware's loose banking rules for his debt, and Chris uses the nickname "Sleepy Joe" to blame Biden.
 22|2|R|Brands & games|Stop & Shop|Peter works at the local Stop N Shop, where the assistant manager volunteers that he is not a spy sent to block a union.
@@ -90,6 +91,7 @@
 22|2|L|Small facts|Exit by Mickeycopter|Having won Lois her shopping rights back, Peter flies away in something called the Mickeycopter.
 22|2|L|Small facts|Eight more chances for confidence|Preston forgives the man who drained the budget, granting eight further chances because he has long hair and self-assurance.
 22|2|L|Behind the scenes|Written by Joanna Quraishi|The script is by Joanna Quraishi, with Greg Colton directing. It carries production code MACX18. The MACX prefix belongs to the production run that mostly aired in season 21.
+22|2|L|Hidden details|A supermarket chain called Humpty Dumpty|Peter's new workplace owes a lot to an Oklahoma grocer named Sylvan Goldman. He built one of the first shopping carts in 1937 from a folding chair on wheels for his Humpty Dumpty stores.
 22|2|R|TV|Curb Your Enthusiasm|A TV gag presents this HBO comedy as a show in which Jeff Garlin does nothing but loudly repeat whatever Larry David says.
 22|3|R|Movies|Coraline|Peter expects the flea market to be like the flea circus in Coraline and is let down when it is an ordinary sale.
 22|3|R|Music|I'm a Little Teapot|Stewie sings this nursery rhyme to check the quality of a teapot at Bruce's stall.
@@ -211,6 +213,8 @@
 22|5|L|Behind the scenes|Written by Danny Smith|The script is by Danny Smith, with Joseph Lee directing. It carries production code NACX02.
 22|5|L|Small facts|Seamus lends the boat|Peter's anniversary is rescued by Seamus, who lends him a boat for dinner at sea. The evening sours when Peter swims away from a dolphin he takes for a shark and leaves Lois behind.
 22|5|L|Small facts|The University of College|Stewie turns his room into a dorm around his found mini fridge, with a roommate named Guy and a claim that he has enrolled at the University of College.
+22|5|L|Hidden details|The horror movie on Peter's list|10,000 Maniacs, the biggest number Peter comes up with, got its name from a cheap 1964 horror film. The movie was "Two Thousand Maniacs!," so the band added 8,000.
+22|5|L|Hidden details|Peter quotes Arthur Miller by accident|One band on Peter's list has a very serious name. Twenty One Pilots comes from the play "All My Sons," in which a man sells faulty airplane parts and 21 pilots die.
 22|6|R|Movies|Alice in Wonderland|Meg wishes Chris a "Happy Unbirthday," an idea sung about in Disney's animated Alice.
 22|6|R|Music|The Unbirthday Song|Meg's greeting to Chris borrows from this Disney tune about celebrating every day that is not your birthday.
 22|6|R|Brands & games|Lane Bryant|Lois is a customer of this clothing chain, and its fall catalog is in the mail Stewie goes through.
@@ -309,6 +313,9 @@
 22|7|L|Small facts|Stewie polices blueberry muffins|Stewie complains to restaurants whose muffins are short on blueberries and tells them to rename the item.
 22|7|L|Behind the scenes|Written by Travis Bowe|Brian Iles directed from a script by Travis Bowe, under production code NACX04.
 22|7|L|Small facts|A secret trip for two|Lois and Meg slip away on a mother-daughter trip from Quahog International Airport. Lois keeps Peter busy by hiring his favorite babysitter.
+22|7|L|Hidden details|Peter's fake iPad has a French name|The Etch A Sketch that Peter mistakes for a tablet already had a high-tech name. The French electrician who invented it called it "L'Ecran Magique," or "the magic screen."
+22|7|L|Hidden details|The FBI studied Brian's tune|"Louie Louie," the melody under Brian's song for Stewie, was once investigated by the FBI. After 31 months of looking for dirty words, agents decided that they could not make out the lyrics at all.
+22|7|L|Hidden details|Listen to Lois's purse|Lois's toothbrush substitute is named for a noise. Tic Tacs were sold as "Refreshing Mints" until 1970, when they were renamed for the click of the box.
 22|8|R|TV|The View|The show jokes that cats in a party dress took Meghan McCain's seat on The View and few viewers noticed.
 22|8|R|TV|Chip 'n' Dale: Rescue Rangers|Peter and his friends once held a serious talk about how to tell Disney's two chipmunks apart.
 22|8|R|People|Post Malone|Meg looks so rough that Stewie takes her for the rapper Post Malone.
@@ -341,6 +348,10 @@
 22|8|L|Deaths and returns|Mr. Fields dies laughing|Mr. Fields and everyone else in building 2105 let out an evil laugh and then die from a gas leak.
 22|8|L|Contradictions and retcons|Brian eats chocolate safely|Brian has Meg's chocolate chip cookies with no ill effects, though chocolate is toxic to dogs and killed him in "Stewie Griffin: The Untold Story."
 22|8|L|Behind the scenes|Written by Damien Fahey|The script is by Damien Fahey, with John Holmquist directing. It carries production code NACX05.
+22|8|L|Hidden details|A child named Otis Spunkmeyer|Chris is not the only young person to love that cookie name. The company's founder let his 12-year-old daughter make it up.
+22|8|L|Hidden details|The guys had the right song after all|Peter's crew changes "Girls" to "Guys" in their theme song, but a man wrote it. Robert Hazard came up with "Girls Just Want to Have Fun" in 1979, and Cyndi Lauper later changed some of his words.
+22|8|L|Hidden details|Look at the nose|Here is the answer to Peter's chipmunk debate. Chip has the small black nose, and Dale has the big red one. The difference was added because the two used to look nearly the same.
+22|8|L|Hidden details|Regis has a record for talking|It makes sense that Regis Philbin keeps going in his grave. He holds the Guinness World Record for the most hours on American television, more than 15,000.
 22|8|R|People|Jamie Lee Curtis|The actress pops up in a commercial-style gag right after the kids discover that Meg can no longer cry.
 22|9|R|TV|Chicago Fire|Peter only likes shows on network television, and Chicago Fire is one of his favorites.
 22|9|R|People|Cedric the Entertainer|Peter defends network comedy because only there can you see Cedric make fun of how a white man walks, and Cleveland agrees.
@@ -471,6 +482,8 @@
 22|12|L|Hidden details|Quagmire produced both stories|Cleveland's story finishes with the production logos seen after Quagmire's, and Quagmire cuts in to say he made the two of them.
 22|12|L|Behind the scenes|Written by Steve Callaghan|Steve Callaghan wrote the script and Joe Vaux directed it. The production code is NACX08.
 22|12|L|Behind the scenes|The smallest audience of season 22|About 0.72 million people watched on March 20, 2024, fewer than for any other episode that season.
+22|12|L|Hidden details|James Bond was a bird watcher|The agent that Peter spoofs has a name off a bookshelf. Ian Fleming took it from the American author of "Birds of the West Indies," an expert on Caribbean birds.
+22|12|L|Hidden details|The cube stumped its inventor|If the Rubik's Cube in Quagmire's apartment looks untouched, he has an excuse. Erno Rubik needed a month to solve his own puzzle the first time he scrambled it.
 22|13|R|TV|Abbott Elementary|A coffee shop owner is canceled for praising this sitcom on Twitter without using capital letters.
 22|13|R|People|Sam Elliott|Elliott narrates that, under hipster law, a coffee shop goes to whoever wins a contest for the best pun name.
 22|13|R|Music|Yakety Sax|Meg's slow-motion walk is staged as glamorous but set to this comic Boots Randolph tune.
@@ -576,6 +589,8 @@
 22|13|L|Small facts|Peter goes under in the shallowest water|Meg finally throws Peter and his friends out for breaking rules, then has to give him CPR when he passes out in the kiddie pool.
 22|13|L|Small facts|Stewie takes over the CPR|Peter collapses a second time, on the stairs at home. This time it is Stewie who brings him around.
 22|13|L|Places and things|Sunny Side Cup's last makeover|Once Brian and Stewie are canceled too, Principal Shepherd inherits the coffee shop and makes it look like a teachers' lounge.
+22|13|L|Hidden details|Meg's walk has a rock and roll parent|The silly saxophone tune behind Meg's poolside walk was inspired by a solo on the Coasters' 1958 hit "Yakety Yak." That is where "Yakety Sax" gets its sound and its name.
+22|13|L|Hidden details|Hoobastank cannot explain it either|Lois cannot name the Hoobastank bassist, and the band is no clearer about its own name. Members have called it a misheard German street, slang for a person with many sneakers, and a word they made up.
 22|13|R|Brands & games|Kohl's|Meg's painful turn in ruby slippers ends as an ad for this store's wide shoes.
 22|13|R|Brands & games|Chase Bank|Peter tries to say "I love you" in sign language and accuses this bank of paying for a pipeline instead.
 22|15|L|Small facts|Brian competes with Jesus|Brian's first plan in ancient Israel is to outshine Jesus so that nobody will bother to follow him.
@@ -585,12 +600,17 @@
 22|15|R|People|John Hinckley Jr.|In one changed timeline, he gets the credit for painting the Sistine Chapel.
 22|15|R|People|Moses|Stewie goes back in time and pays him to walk away, so Judaism never begins.
 22|11|L|Small facts|Pity starts a teaching career|Lois's stint as a substitute begins at the Homecoming game, where seeing Chris honored as the Homecoming Dunce makes her feel sorry for him.
+22|11|L|Hidden details|Tommy Lee Jones played in that rivalry|This episode has both a Harvard-Yale trophy and a gag about Tommy Lee Jones. The actor was an all-Ivy lineman for Harvard and played in the famous 1968 Yale game.
+22|11|L|Hidden details|The band in the trophy case likes magpies|Counting Crows, pictured with Principal Shepherd in the school trophy case, are named for an old British rhyme that tells fortunes by counting magpies.
 22|3|L|Small facts|A $600 potato|The Mr. Potato Head that Peter wants at the flea market costs $600. Lois says no, and that refusal sets off the whole mortgage mess.
 22|3|L|Small facts|Cursed with optimism|When the flea market turns out to have no performing fleas, Peter blames himself for being hopeful and calls his optimism a curse.
 22|3|L|Small facts|Peter wants a line, too|Tom Selleck's check is enough to save the Griffin house, but Peter asks for one more thing: a single line on "Blue Bloods."
 22|3|L|Small facts|From jailbirds to extras|Peter and Wild West are arrested before they can confront Tom Selleck. They break out of jail and reach him by getting hired on his show.
 22|3|L|Small facts|One teapot starts a business|Stewie resells his flea market teapot for a big profit and puts the money into more antiques, which leads to his own booth.
 22|3|L|Small facts|Winner stays, then quits|The loser of the contest with Bruce must give up selling at the market for good. Stewie and Brian win, then close their booth because the work is tiring.
+22|3|L|Hidden details|The first one was a real potato|Peter's $600 collectible once came without a potato. Early Mr. Potato Head sets were just the face parts, and families had to push them into a vegetable from the kitchen.
+22|3|L|Hidden details|Peter's jet ski and London Bridge|Lake Havasu has odder things than unused jet skis. The city's founder bought London Bridge in 1968 and shipped its stones to Arizona so that people would come and buy homes.
+22|3|L|Hidden details|Selleck was nearly Indiana Jones|Tom Selleck lost out on "Raiders of the Lost Ark" because "Magnum, P.I." would not let him go. A strike then delayed his show so long that he could have made the movie after all.
 22|3|R|People|Josh Robert Thompson|The impressionist provides the voice of Tom Selleck in the commercial that talks Peter into a bad loan.
 22|4|R|People|Henry Winkler|He voices the leader of the friendly retirees who secretly want Peter and Lois's organs.
 22|9|R|People|Tony Danza|He is among the old sitcom stars who come walking out of the corn at the end.

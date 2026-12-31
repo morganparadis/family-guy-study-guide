@@ -329,6 +329,7 @@
 15|9|L|Hidden details|The drummer's slippery arm|As the little drummer's single drum turns into a full kit, his right arm passes through the rope that held the old drum.
 15|9|L|Hidden details|Two belts for Santa|Santa uses his belt to strangle Peter, yet one close-up shows it still around his waist.
 15|9|L|Behind the scenes|McKinnon's third Quahog role|Kate McKinnon had two other parts the season before, Peter's sister in "Peter's Sister" and Philippa in "An App a Day."
+15|9|L|Small facts|Peter's snowflake science|Peter tells the kids that it is a miracle how every snowflake is exactly alike. When Chris doubts him, he adds that fingerprints are the same way.
 15|10|R|Sports|Stephen Curry|A San Francisco gag has Peter sitting on the basketball star's lap, spoofing Curry's interviews with his young daughter Riley.
 15|10|R|People|Henry Ford|The guys watch a film about the inventor that brings up the antisemitic articles published in his newspaper, The Dearborn Independent.
 15|10|R|TV|Game of Thrones|Peter asks a mother on the plane, who had told him to stop watching this series on his laptop, whether he is still the worst passenger.
@@ -541,6 +542,7 @@
 15|19|L|Callbacks across seasons|Peter was once the one being deported|Of all the Griffins, Peter should understand Isabella best. In "Padre de Familia," he found out that he was born in Mexico and had no papers.
 15|19|L|Callbacks across seasons|Consuela has looked after a Griffin|Stewie once ran away and moved in with Consuela, in "Stewie Goes for a Drive." She proved just as hard to get away from as she is to get rid of.
 15|19|L|Behind the scenes|The traffic office|Daniele Gaither voices the traffic violations officer in an episode with a gag about Chris taking the blame for Peter's tickets.
+15|19|L|Small facts|The slide that was not there|At the water park, Peter reaches the top of a ride with no slide and is handed a Starburst. He enjoys a fruit-filled trip, hits the ground, and learns that a park worker's candy is always acid.
 15|1|L|Small facts|The 50-dollar shamrock|Chris needs a job because he wants 50 dollars for a shamrock tattoo and his parents will not simply hand it over.
 15|1|L|Small facts|Quagmire hires an assistant|Chris goes to work as Quagmire's personal assistant, screening his dates for him, and turns out to be a natural.
 15|1|L|Small facts|Paid to quit|Lois is so bothered by Chris's job with Quagmire that she gives him more than a thousand dollars to leave it.
@@ -552,6 +554,7 @@
 15|1|L|Small facts|Red Shirt Blue Shirt|That is the name of Stewie and Brian's group. It is also a fair description of the two of them on stage.
 15|1|L|Behind the scenes|Charlie Bucket has a real kid's voice|Child actor Max Charles plays Charlie in the scene from the sinister version of "Willy Wonka."
 15|1|L|Callbacks across seasons|Olivia was the first partner|Before the marriage and the fire, Olivia and Stewie were a song and dance team in "From Method to Madness." She knows exactly how to break up an act.
+15|1|L|Small facts|The rubber boots question|Quagmire asks Chris during his interview whether he has the kind of rubber boots worn on a fishing boat. Chris does not, so Quagmire promises him a light first day.
 15|8|L|Deaths and returns|Angela's next appearance as a ghost|Brewery boss Angela is alive and answering to Carter here. By "No Giggity, No Doubt," two seasons later, she is among the glowing ghosts of Quahog.
 15|8|R|Movies|Indiana Jones|Peter is sent to assist a very old version of this film hero on one more adventure.
 15|8|R|Movies|Frankenstein|Peter decides that the mad scientist would be a better boss than Carter.
@@ -559,6 +562,7 @@
 15|8|L|Hidden details|A cast of one|Stewie plays every person in the scary driving film that he makes for Brian.
 15|8|L|Deaths and returns|Shown weeks before Carrie Fisher died|Carrie Fisher's boss, Angela, was back on the air on December 4, 2016. The actress died that same month, on December 27.
 15|8|L|Banned, cut, and changed|Carter's terrible punishment|On the DVD, the law makes Carter sell his company after Tricia's story, and he earns a fortune. Chris points out that he is also stuck with the flashy car she had him buy.
+15|8|L|Small facts|The Uber driver is Joe|Officer Joe refuses to give Brian a ride after taking his license. Brian orders an Uber, Joe's phone rings, and Joe asks if he is Brian.
 15|3|L|Small facts|Quagmire's secret gets out|Quagmire makes an excuse to skip a night with his friends. They tail him and find him on stage at a strip club.
 15|3|L|Small facts|Peter's first cut|Peter's career as a manager begins with a ride home. Quagmire has no money for one, so Peter picks him up, and he leaves with a share of the fee.
 15|3|L|Small facts|Brian the expert|A job at Mega Hardware turns Brian into a know-it-all handyman, though he has none of the skills. Customers, coworkers, and Stewie all tire of it.
@@ -570,6 +574,7 @@
 15|7|L|Small facts|The homeowner turns the key|Peter's reading room is really a holding cell. The man whose house he hit with his car shuts him in there until the police can come.
 15|7|L|Small facts|Homework, years late|Peter was supposed to read these novels as a teenager. He never finished them, so a car accident finally gets the assignment done.
 15|7|L|Small facts|Nick is family|Gatsby gets lucky with his new neighbor. The woman he pines for is a cousin of Stewie's Nick.
+15|7|L|Behind the scenes|Three books, three scores|Walter Murphy wrote separate music for each novel. "The Great Gatsby" got a 1920s sound, and "Of Mice and Men" was modeled on the open, folksy style of Aaron Copland.
 15|16|L|Small facts|Ten dollars a sandwich|Peter's food truck career starts when strangers follow the smell of his cooking and hand over $10 apiece for a sandwich made in his car.
 15|16|L|Small facts|Cleveland follows his nose|Cleveland is stuck on a health kick at home, too. The smell of Peter's late-night cooking leads him right to the car, and Peter shares.
 15|16|L|Small facts|Discovered at Ruth's birthday|Meg is not looking for a sport when roller derby finds her. A coach spots her at the rink while she is celebrating her friend Ruth's birthday.
@@ -594,6 +599,7 @@
 15|4|L|Small facts|Fired twice in one story|The producers actually give Peter another chance after the table read. He behaves so badly that they throw him off the show all over again.
 15|4|L|Small facts|From luxury hotel to dingy digs|Out of work, Peter moves into a fancy hotel. When his new acting career goes nowhere, he is thrown out and ends up in a shabby apartment.
 15|4|L|Small facts|Spade's charm has a short shelf life|David Spade is a hit when he first joins the cast. The thrill is gone before the week is out.
+15|4|L|Banned, cut, and changed|Peter's lost stand-up set|A deleted scene shows Peter as a 1980s comic in front of a brick wall, amazed by elevators and Starbucks cups. The episode then questions whether he ever did stand-up at all.
 15|3|L|Behind the scenes|The season's second-biggest crowd|About 3.68 million people watched on October 16, 2016. Only "Passenger Fatty-Seven" drew more in season 15.
 15|3|L|Behind the scenes|Two parts, no names|Kelen Coleman has two small parts here, and neither character has a name. One is listed only as "Woman #3."
 15|12|L|Behind the scenes|Another night against the Grammys|The season's smallest audience had a reason. The Grammy Awards were on that same night, just as they were for "Friends of Peter G."
@@ -606,4 +612,5 @@
 15|10|R|Places|Lake Mead|Quagmire brings the damaged airliner down on this reservoir near Las Vegas, and all of the passengers live.
 15|10|R|Places|Yosemite National Park|The plane is passing over this California park during the fight on the landing gear.
 15|11|L|Small facts|Why the bees get steroids|Brian and Stewie sell all of their first honey and make good money. The steroids are Stewie's way of filling the shelves again.
+15|11|L|Behind the scenes|Gronk and the writers' bathroom|Longtime writer Chris Sheridan says that Rob Gronkowski famously wrecked the restroom beside the writers' room during a visit. When somebody called him on it, he laughed and admitted it.
 `;

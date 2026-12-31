@@ -2989,6 +2989,7 @@ const CUTAWAYS_RAW = String.raw`
 24|14|Lazy mini-golf|Peter Griffin|Peter plays a round of miniature golf without being willing to walk the course.||putt putt cart windmill holes sitting
 25|0|Lady Mobster in Hell||Hell plays an ad for an old Susan Lucci TV movie, and having to watch it is part of the punishment.|Lady Mobster|susan lucci 1988 devil halloween commercial
 12|4|Stewie's Seussian cycle|Stewie Griffin|Stewie takes the term "menstrual cycle" literally and pictures a whimsical riding machine straight out of a children's book.|Dr. Seuss|bike contraption rhyme period meg ride
+19|16|Cartoon rocket||Peter draws himself a rocket and flies it into space, then starves because he never drew any food.||draw pencil space astronaut hungry drawing
 19|16|The Dutch family misses Chris|Lois Griffin|Lois claims that she and Peter stole Chris from a Dutch home. Later we visit it, where his mother pines for him and his father makes a wooden shoe pun.||netherlands holland clogs stolen baby parents
 20|11|The exercise bike injury video|Dr. Hartman|Dr. Hartman plays a medical film in which Oliver Platt covers the workout troubles of heavy men, from jump rope tangles to "jog fog."|Oliver Platt|pedalton peloton health sock-skin foot push-up
 20|11|In memory of unused gym gear||A mournful tribute set to a Bee Gees tune honors home workout machines that now only collect dust.|Bee Gees, "Tragedy"|exercise equipment memorial treadmill lois weight

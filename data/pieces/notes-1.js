@@ -231,8 +231,10 @@
 1|1|L|Behind the scenes|The biggest audience of all|About 22 million people in the United States saw the first broadcast. No other episode in the first six seasons came close.
 1|2|L|Behind the scenes|Fox called this one the premiere|Fox's ads for April 1999 billed this as the official start of the series, even though "Death Has a Shadow" had already run after the Super Bowl.
 1|2|L|Behind the scenes|A top score from IGN|IGN's Ahsan Haque gave this episode a perfect 10 when he looked back at it in 2008. He also put the broccoli plot at the top of his list of Stewie's evil plans.
+1|2|L|Hidden details|Sinatra named Scooby-Doo|The cartoon dog in Peter's murder spoof was nearly called Too Much. A CBS executive changed the name on a red-eye flight, after hearing Frank Sinatra scat at the end of "Strangers in the Night."
 1|3|L|Behind the scenes|Third on TV, fourth off the line|The production codes show that this was the fourth episode made. "Mind Over Murder" was the third, but it aired a week later.
 1|3|L|Behind the scenes|The manager of Cheesie Charlie's|Patrick Bristow voices the restaurant manager who has to deal with Peter.
+1|3|L|Hidden details|The poison book starts on page 145|"Couplehood," the Paul Reiser book that goes into the cult's punch, has no early pages to rip out. Reiser began it on page 145 so that readers would feel they had already gotten somewhere.
 1|4|L|Behind the scenes|A favorite evil plan|IGN once ranked Stewie's most wicked schemes, and the time machine from this episode came in fifth.
 1|4|R|People|Lola Falana|She is the performer Peter claims he could have dated before the gag brings out Leslie Uggams instead.
 1|4|R|Sports|Wimbledon|Interrupting this tennis tournament is one of the crimes Peter counts among the ones he got away with.
@@ -240,11 +242,17 @@
 1|4|L|Behind the scenes|Wingert is both a beer mascot and Bert|Wally Wingert voices the Pawtucket Patriot and also plays Bert in the crime drama spoof.
 1|4|L|Callbacks across seasons|Goldman and Donovan like a clean slate|Neil Goldman and Garrett Donovan end this story by turning back time. Their next script, "Da Boom," turns out to be a dream.
 1|4|L|Contradictions and retcons|Stewie's first drink|Stewie has some alcohol in this episode. Years later, in "Brian & Stewie," he says that he has never tried it.
+1|4|L|Hidden details|Pong was a training exercise|The game that Peter's ankle monitor screen resembles began as busywork. Atari's Nolan Bushnell had new engineer Allan Alcorn build it for practice, and it came out so well that the company decided to sell it.
 1|6|L|Behind the scenes|The smallest crowd of season one|This had the lowest audience of the seven season 1 episodes, though 11.2 million viewers would be a hit by the numbers of the next two seasons.
 1|6|L|Behind the scenes|Leonard Cornfeathers has a comic's voice|Stand-up comedian Bobby Slayton is the guest voice of Leonard Cornfeathers at the casino.
 1|6|L|Behind the scenes|The Fonz is an impression|Fred Tatasciore voices Fonzie, and Kevin Michael Richardson is Howard Cunningham.
+1|6|L|Hidden details|Stewie's fancy ship went to war|Stewie's sarcastic comparison for a bowl of Jell-O is the Queen Elizabeth 2. In 1982 that luxury liner was turned into a troopship for the Falklands War, with helicopter pads added and lounges made into dormitories.
+1|6|L|Hidden details|The tree song is about a politician|The words the singing trees perform began as a poem by Harry Chapin's wife, Sandy. She was thinking of the strained relationship between her first husband and his father, a Brooklyn borough president.
+1|6|L|Hidden details|ABC was afraid of the Fonz's jacket|Peter's spirit guide was not always in black leather. ABC thought the jacket made him look like a criminal, so he wore a windbreaker unless he was near his motorcycle. The writers then put the motorcycle in all of his scenes.
+1|6|L|Hidden details|Speed Racer's movie star name|The driver who shows up at the soap box derby is called Go Mifune in the original Japanese version. The last name salutes the film star Toshiro Mifune.
 1|7|R|History & news|Plessy v. Ferguson|Brian tries to bring up this 1896 Supreme Court case on segregation while he speaks to the city council, but he does not get to finish.
 1|7|L|Behind the scenes|The end of a seven-episode season|This finale closed the shortest season of the show. It also ended the Sunday night run, and Fox did not make Sunday the show's regular home again until 2005.
 1|7|L|Behind the scenes|Van Patten plays his old part|Dick Van Patten voices Tom Bradford, the father he played on "Eight Is Enough." Mary Scheer voices Mary Bradford.
-1|7|L|Behind the scenes|The Eight Is Enough dad joins in|Dick Van Patten is in the guest cast of an episode that opens on Eight Is Enough. Mary Scheer and Rachael MacFarlane also have parts.
+1|7|L|Hidden details|The guest star had his own pet food company|Dick Van Patten was an ideal guest for a story about Brian. The "Eight Is Enough" father was an animal lover who co-founded the pet food company Natural Balance in 1989.
+1|7|L|Hidden details|The Fonz was behind MacGyver|Peter writes to MacGyver one episode after he meets the Fonz. The two heroes have a real link, because Henry Winkler was an executive producer of "MacGyver."
 `;

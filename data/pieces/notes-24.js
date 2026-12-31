@@ -476,12 +476,17 @@
 24|3|L|Small facts|Brian creates the monster|Stewie learns about memes from Brian, who then spends the rest of the episode wishing that he had never explained them.
 24|3|L|Small facts|Nobody listens to Brian|Brian tries to convince the public that memes are lazy and unoriginal. The speech gets him nowhere, so he turns to surgery.
 24|3|L|Small facts|How the guys get lost|The search for a famous terrorist's remains is cut short by a storm, which leaves Peter and his friends stranded on an island.
+24|3|L|Hidden details|A biologist invented Stewie's new word|The word that Stewie has to ask Brian about is older than the internet jokes. Richard Dawkins coined "meme" in a 1976 book on evolution, for ideas that spread from person to person.
+24|3|L|Hidden details|Dolly says that she lost to a Dolly|Joe might have a shot at the real thing. Dolly Parton has joked that she once entered a drag contest for Dolly look-alikes and lost.
+24|3|L|Hidden details|The meeting was in Texas|The executives in Meg's cutaway may have had one real ride in mind. The first modern log flume opened at Six Flags Over Texas in 1963 with a fancier name, El Aserradero, Spanish for "the sawmill."
 24|4|L|Small facts|Meg mistakes work for friendship|While she feeds Tom Brady his lines, Meg believes the two of them have really clicked. She is wrong, and she finds out by eavesdropping.
 24|4|L|Small facts|The dinner party ends the IKEA era|Stewie and Brian drop the whole furniture store fantasy once keeping the secret means taking their own guests captive.
+24|4|L|Hidden details|Stewie was shopping in Norway|IKEA names its beds after places in Norway, so every bed Stewie turned down is also a spot on the map. The founder was dyslexic and found names easier to keep straight than product codes.
 24|10|L|Small facts|Robbed through a train window|Nobody boards the train to steal Vivienne's sack of money. The thief reaches in from outside, and his hired guards have to saddle up.
 24|10|L|Small facts|Burp's gang fires its leader|Burp admits to his men that he has fallen for the very thief they were paid to catch. They turn on him, and he and Lucy run.
 24|10|L|Small facts|A tough crowd in Golden Stream|Kitt and Dog Holloway's first improv show in town goes so badly that they are lucky to get out of it.
 24|10|L|Small facts|Gold saves the act|Kitt and Dog Holloway are in the middle of a fight over whether to keep performing when they notice gold in a cliff.
+24|10|L|Hidden details|Before Studio 54 there was Studio 52|The numbered nightclub joke has some truth behind it. The New York disco took over a former CBS television studio that had been known as Studio 52.
 24|15|L|Time travel and other universes|The time machine needs tech support|Stewie is trying to get help with his broken time machine when Brian brags that a history book does the same job and never breaks down.
 24|15|L|Small facts|The king sends the peasants his bill|Louis XVI finds out that his spending has put France in debt, and his solution is to tax the poor.
 24|15|L|Small facts|The revolution eats its leaders|Robespierre and Danton enjoy the guillotine too much. They use it on anyone who bothers them and finally on each other.
@@ -496,17 +501,22 @@
 24|2|L|Places and things|The garage speakeasy|Lois turns the Griffin garage into a secret coffee bar, and she has to keep robbing Starbucks to stay in stock.
 24|2|L|Small facts|Lois leaves a footprint|A footprint at the break-in is the clue that sinks Lois. Joe matches it to her with some expert help from Quagmire.
 24|2|L|Small facts|They forgot about peppermint mocha|Meg and Lois feel sorry for their crime spree once they remember that another seasonal drink, the peppermint mocha, comes next.
+24|2|L|Hidden details|Twelve years without pumpkin|Lois and Meg would have needed no pumpkins to copy the early recipe. Starbucks started selling its pumpkin spice latte in 2003 and did not put any real pumpkin in it until 2015.
 24|9|L|Small facts|Love at a rally|Brian meets Carmen at a rally for migrants who were bused to Quahog. She is there selling food.
 24|9|L|Small facts|The neighbors know the signs|Peter does not work out what Crystal and Clay are by himself. Quagmire, Joe, and Cleveland have to warn him.
 24|12|L|Small facts|Cleveland looks it up|Peter has no idea what his old toy is worth. Cleveland does the research and comes up with $100,000.
 24|12|L|Small facts|Three clean results|Peter is the only one of the four friends with a surprise inside him. Cleveland, Joe, and Quagmire all pass their exams.
 24|12|L|Small facts|Whose cat was it?|Brian thinks that he has gotten away with the accident at the shelter. Then he learns that the kitten belongs to the mayor.
 24|12|L|Small facts|Same time in five years|Quagmire suggests renting the same cabin for the next round of colonoscopies, five years from now. Peter has to tell him that the owner is furious about the mess.
+24|12|L|Hidden details|Peter did not swallow a doll|The toy found in Peter gave us the term "action figure." It was coined for G.I. Joe in the 1960s.
 24|13|L|Small facts|Brian is only the ring bearer|Brian expects better from Stewie's wedding. He is given the rings to carry, while Chris gets the best man job.
 24|13|L|Small facts|The ring from Rupert|Stewie shows off an engagement ring and says that it came from his teddy bear.
 24|13|L|Small facts|Chris scolds Brian|When Brian refuses to attend the wedding, it is Chris who tells him that he is thinking only of himself.
 24|13|L|Small facts|The tape makes the news|Peter and Lois learn how far their private video has traveled when Quahog 5 News reports on it.
 24|13|L|Small facts|Chris is up for the award, too|Chris wraps up the wedding story as the narrator. He adds that he is in the running for the same award that his parents won for their tape.
+24|13|L|Hidden details|Rest in Pringles|Peter's pizza topping meant more to the man who designed the can. Some of Fredric Baur's ashes were buried in a Pringles container in 2008, just as he had asked.
+24|13|L|Hidden details|Peter used the site as first intended|Uploading a romantic video to YouTube is close to the original plan. Its founders first pictured a video dating service and offered attractive women $100 to post clips.
+24|13|L|Hidden details|An empty box of Star Wars|Peter is lucky to have Star Wars figures to bury. The first ones were not ready for Christmas in 1977, so the toy company sold a package with a certificate to mail in for them.
 24|14|R|People|George Michael|Peter's big ambition for his used saxophone is to play the solo from this singer's "Careless Whisper."
 24|14|L|Small facts|Sleepwalking on legs that do not work|The strangest side effect of Joe's sleeping pills is that he goes for walks. Awake, he still needs his wheelchair.
 24|14|L|Small facts|Joe takes the pills for everyone else|Joe is hurt that people like his sleeping self better. He goes on swallowing the pills because he thinks his loved ones deserve the fun version.
@@ -522,6 +532,7 @@
 24|5|L|Small facts|Tears for a dead phone|Lois thinks that Peter is finally grieving at his father's grave. He is really crying because his phone died before he could watch a video from Frances.
 24|5|L|Small facts|Peter's parenting homework|Therapy sends Peter off to share his kids' hobbies. He watches a Russian cockfight with Meg and goes camping with Chris.
 24|5|L|Hidden details|Saved by a sound-alike name|Peter blurts out the name of the Clam's new waitress, Frances. Lois hears "Francis" and thinks that he is talking about his late father.
+24|5|L|Hidden details|Joe can stop looking|The dress that still haunts Joe was blue and black. A bride's mother in Britain took the photo shortly before a wedding, and the band there was so busy arguing about it that they nearly missed their cue.
 24|0b|R|TV|Lifetime|The special's stacked-up title names this network right beside Hallmark, since both are known for cozy holiday movies.
 24|0b|R|Brands & games|Hulu|The long title makes room for the streaming service that the holiday special was made for.
 24|0b|R|Brands & games|Disney|The title begins with this company, which owns Hulu, and then piles one possessive name on top of another.
@@ -581,6 +592,7 @@
 24|1|L|Behind the scenes|A reading at PaleyFest|The live reading was part of PaleyFest, as part of a celebration of the show's 25th anniversary. Alex Borstein got to play the big conversation face to face with Seth MacFarlane.
 24|1|L|Behind the scenes|Borstein needed this one|Alex Borstein said that the episode felt like therapy, both for Lois and for herself as a mother. She hopes that it leads to more stories about Lois and Stewie.
 24|1|L|Behind the scenes|The 450th, or maybe the 447th|Fox promoted this as episode 450. Count the episodes in the order that they came out, with the Hulu specials included, and it is number 447. The same thing happened with "Get Stewie" and number 400.
+24|1|L|Hidden details|Lois is guarding the copycat|The cookies Stewie never gets were not the original. Oreo was launched in 1912 as an imitation of Hydrox, a sandwich cookie that came out four years earlier.
 24|4|R|Sports|Super Bowl|Meg picks the biggest game of the year as the place to trick Tom Brady into proposing.
 24|5|R|People|Alfred Molina|He voices Dr. Snelling, the therapist who tells Peter to write to his dead father.
 24|6|R|People|Chris Diamantopoulos|The voice of Sauron in the fantasy segment is this actor, who has also been a voice of Mickey Mouse.
@@ -623,15 +635,21 @@
 24|0b|L|Small facts|Lois gets the job and gives it up|Carter is fired, and Lois finally becomes the head of Big Pie. She misses Peter so much that she soon quits.
 24|0b|L|Behind the scenes|Who made the holiday movie spoof|Mark Hentemann wrote the special, and Steve Robertson directed it. The production code is PACX20.
 24|11|L|Small facts|A profile with no face|Peter wonders why nobody likes his dating profile. He did not put a picture of himself on it.
+24|11|L|Hidden details|Stewie's costume was once a villain|Woody was not always a friendly cowboy. In an early draft of "Toy Story," he was a mean ventriloquist's dummy who pushed the other toys around.
+24|11|L|Hidden details|Slender Man came from a contest|The figure Chris mistakes for Stewie has a known birthday. An internet user made him up in June 2009 for a Photoshop contest that asked for spooky fake photos.
+24|11|L|Hidden details|The man behind the stilts sold meat|Legend says that the Uncle Sam on Stewie's costume was Samuel Wilson, a meatpacker from Troy, New York. Soldiers joked that the "U.S." on his War of 1812 rations stood for Uncle Sam.
 24|6|L|Small facts|Pioneer Peter's excuse|Peter has a reason ready when he throws a Native family out of their home. They never invented guns, he says.
 24|8|L|Small facts|A ghost with a to-do list|Hamlet's dead father wants more than revenge. He also asks his son to take down some posters.
 24|8|L|Hidden details|Familiar faces in the balcony|Donna, Ollie Williams, Preston Lloyd, and Brick Baker are among the people sitting in the shaky balcony.
 24|14|L|Small facts|The band is gone|Peter's saxophone used to belong to the band at Adam West High, which no longer has one.
+24|14|L|Hidden details|A teenager wrote the saxophone song|The song that Peter wants from his used saxophone was dreamed up on a bus. George Michael was 17 and on his way to a job as a restaurant DJ.
 24|15|L|Hidden details|Nazis with familiar faces|Stewie's Hitler argues about the Von Trapps with three of his men. They are played by Ernie the Giant Chicken, Principal Shepherd, and Seamus.
 24|15|L|Small facts|Shepherd has bad news for the king|Principal Shepherd plays the adviser who tells the French royals that they are broke.
 24|15|L|Small facts|Chris runs two countries|Chris starts the episode as King Louis XVI and ends it as President Truman. Neither country is better off for it.
 24|15|L|Small facts|Brian needs a favor|Brian finishes by asking viewers to open an email from the Quahog County Courthouse and fill out a short web form about his community service.
 24|15|L|Small facts|The missing jogging bras|Lois is asking Chris and Meg what happened to her jogging bras when Brian barges in with the Civil War.
+24|15|L|Hidden details|The French court dances to New Orleans|"Lady Marmalade" sounds right at the palace only until you check its address. Its writers were inspired by a visit to New Orleans, which is also where LaBelle recorded it.
+24|15|L|Hidden details|Booth waited for the laugh|The studio audience in Brian's version fits the grim truth. John Wilkes Booth knew "Our American Cousin" well and timed his shot to one of its biggest laughs.
 24|15|R|People|Abbott and Costello|General Lee's name leads to a mix-up in the style of this comedy team. The World War II lesson does it again with Stalin's.
 24|15|R|Books & stage|Our American Cousin|Lincoln is shot at this play, as he was in real life, but here it is performed for a live studio audience.
 `;

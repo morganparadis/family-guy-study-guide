@@ -639,6 +639,7 @@
 2|20|L|Small facts|They were warned about the beer|Pawtucket Pat tells his tour group that the never-flat beer still has problems. Peter and Brian slip away to drink it anyway.
 2|1|L|Behind the scenes|Three guests among the upper crust|Robin Leach appears as himself and Gregory Jbara plays Jonathan. Fairuza Balk is in the guest cast too.
 2|1|L|Behind the scenes|A season opener left over from season one|The code 1ACX08 shows that this was made in the show's first batch, right after "Brian: Portrait of a Dog." Jeff Myers directed it.
+2|1|L|Hidden details|The Temptations missed the first dance|The Contours were not supposed to have the hit that plays for Peter and Lois's first dance. Berry Gordy wrote "Do You Love Me" for the Temptations, but he could not find them that day. They had gone to hear gospel groups at a church.
 2|2|L|Behind the scenes|The first voices of Peter's parents|Charles Durning plays Francis and Florence Stanley plays Thelma. Phyllis Diller was the voice of Thelma by the time of "Mother Tucker."
 2|2|L|Behind the scenes|The pope is a guest star|Dwight Schultz supplies the voice of the pope. Olivia Hack is also in the cast, as Cindy Brady.
 2|2|L|Behind the scenes|A columnist objects|Conservative columnist L. Brent Bozell III used a column in October 1999 to accuse this episode of being anti-Catholic.
@@ -646,24 +647,30 @@
 2|3|L|Behind the scenes|Three months of silence|"Holy Crap" had aired on September 30, 1999. The show then left the schedule until this episode at the end of December, and disappeared again until March.
 2|4|L|Behind the scenes|Brian's therapist is Sam Waterston|Sam Waterston, best known for "Law & Order," is the guest voice of Dr. Kaplan.
 2|4|L|Behind the scenes|First of the second batch|The code 2ACX01 makes this the first episode of the second production season. It was the eleventh to air. Gary Janetti wrote it and Jack Dyer directed.
+2|4|L|Hidden details|Dan Rather had a truly strange night|Peter offers Dan Rather as proof that odd people can do fine. The newsman's strangest story is real. In 1986 a stranger attacked him on a New York street while demanding, "Kenneth, what is the frequency?" The question later inspired an R.E.M. song.
 2|5|L|Behind the scenes|One guest, two roles|Debra Wilson plays both Mrs. Kraner and Sandy Belford.
 2|5|R|Movies|Mulan|A boy at the foster home throws this Disney title at a girl during the fight over what Santa looks like.
 2|5|R|People|Mahatma Gandhi|One foster child calls another by his name while they argue about Santa Claus.
 2|6|L|Behind the scenes|DiMartino's third episode|Michael Dante DiMartino directed this after two in season 1, "I Never Met the Dead Man" and "Brian: Portrait of a Dog."
 2|7|L|Behind the scenes|One director, one busy night|Monte Young directed this and "I Am Peter, Hear Me Roar," the two new episodes that Fox ran on March 28, 2000.
+2|7|L|Hidden details|Peter's audition show had its own language|"Land of the Lost," whose theme Peter bellows at his audition, was more serious than it looked. A linguist invented a whole language for its ape people so that children could pick it up week by week.
 2|8|L|Behind the scenes|Second in line, eighth on air|This was only the second episode made for season 2. "The King Is Dead," shown the same night, came from the batch before it.
 2|9|L|Behind the scenes|Mr. Harris is Martin Mull|Martin Mull is the guest voice of Mr. Harris. A joke in "Lethal Weapons" later mentions the actor by name.
 2|9|L|Behind the scenes|Swinton O. Scott III directs|This is the only episode in the first six seasons directed by Swinton O. Scott III. Chris Sheridan wrote the script.
 2|10|L|Behind the scenes|Real people on the campaign trail|Lee Majors and political adviser James Carville both voice themselves. Dwight Schultz, the pope in "Holy Crap," plays Randall Fargus.
 2|10|L|Behind the scenes|A director who came back years later|John Holmquist directed this in 2000. His next one on the air was "Airport '07" in 2007, and he then made "Stewie Kills Lois."
 2|10|L|Behind the scenes|A first-season leftover|The code 1ACX09 shows that this was made with the first batch, though it aired almost a year after season 1 ended.
+2|10|L|Hidden details|Shabba-Doo had a famous dance crew|The dancer whose good deed Peter steals was an original member of the Lockers, the street dance group that also included Toni Basil and Fred Berry, who played Rerun on "What's Happening!!"
 2|10|R|People|Lee Majors|The Six Million Dollar Man star is standing by the school lockers, and Peter blames him for a sexist remark.
 2|11|L|Behind the scenes|Gavin Dell's first|Gavin Dell directed this one, then "The Story on Page One" and "Brian Does Hollywood." Craig Hoffman wrote the script.
 2|12|L|Behind the scenes|Steve Callaghan's first script|This was the first aired episode written by Steve Callaghan, who went on to write many more, including "Lois Kills Stewie." Scott Wood directed.
 2|12|L|Behind the scenes|On the watchdogs' list|The Parents Television Council used this episode as an example of what it did not want to see on TV.
+2|12|L|Quahog history|The root that ate Roger Williams|The real founder behind Quahog's origin story has an odd afterlife. When Providence dug up his grave in 1860, it found an apple tree root shaped like a body, with a spine and bent legs. The root is still on display in the city.
 2|13|L|Behind the scenes|An Emmy nomination|This was up for the Emmy for best animated program under an hour. It lost to "Behind the Laughter" from "The Simpsons."
 2|14|L|Behind the scenes|Gregg Allman stops by|Rock singer Gregg Allman is the guest star, and he plays himself.
 2|14|L|Behind the scenes|Glen Hill's debut|Glen Hill directed this episode first. "He's Too Sexy for His Fat" and "The Thin White Line" followed.
+2|14|L|Hidden details|Souter's real lunch was odd enough|The justice who runs the obstacle course had an unusual routine in real life. David Souter ate yogurt and a whole apple for lunch every day, core and all, and he wrote with a fountain pen instead of a computer.
+2|14|L|Hidden details|Machines have licked the Tootsie Pop question|The candy ad behind the toad joke asks something that students have tried to answer. A licking machine at Purdue needed about 365 licks to reach the center, while human volunteers needed about 253.
 2|14|R|Brands & games|Tootsie Pop|An ad against toad licking copies the candy's famous commercial about how many licks it takes.
 2|15|L|Behind the scenes|Bert Ring takes the wheel|This was the first Family Guy episode directed by Bert Ring. He came back for "Wasted Talent" and three more in season 3.
 2|15|R|People|Kurt Cobain|A cutaway imagines how things might have gone if the Nirvana singer had quit.
@@ -673,14 +680,20 @@
 2|16|L|Behind the scenes|The mob and a sitcom star|Alan King voices the Don, Robert Costanzo plays Biff and Louie, and Jon Cryer is Kevin.
 2|17|L|Behind the scenes|A second episode the same night|Fox aired this right alongside "There's Something About Paulie" on June 27, 2000. The two were made in different production seasons.
 2|17|L|Behind the scenes|Jay Mohr is Logan|Comedian Jay Mohr is the guest voice of Logan.
+2|17|L|Hidden details|The title song was born at a gym|The Right Said Fred hit behind the title fits a story about Peter and his looks. The brothers in the band ran a London gym, and one of them invented the line while posing shirtless at the mirror as a joke.
 2|18|L|Behind the scenes|Rob Renzetti's first|Rob Renzetti directed this one, and "Death Lives" a year later. Writers Neil Goldman and Garrett Donovan had also written "Mind Over Murder" and "Da Boom."
 2|18|L|Behind the scenes|A Wednesday broadcast|Most of season 2 ran on Tuesdays, but this one was shown on a Wednesday, July 12, 2000.
 2|19|L|Behind the scenes|Luke Perry plays along|Luke Perry voices himself in a story about Meg printing a false rumor about him.
 2|19|L|Behind the scenes|Hoffman's last script|Craig Hoffman wrote three episodes, all in season 2. This was the last, after "The King Is Dead" and "A Picture Is Worth 1,000 Bucks."
 2|19|L|Callbacks across seasons|Brian goes back to Brown|The university that Meg visits is Brian's old school. He returns to finish his degree in "Brian Goes Back to College."
+2|19|L|Hidden details|TCM tried Peter's movie trick|The legend that Peter tells Luke Perry was once put on television. In July 2000 Turner Classic Movies showed "The Wizard of Oz" with "The Dark Side of the Moon" as an optional soundtrack. The band has always denied any plan.
+2|19|L|Small facts|Luke Perry was turned down hundreds of times|The star Meg writes about had a long wait for fame. Luke Perry went to more than 250 auditions before he landed his first acting job in 1988, and his jobs before that included a doorknob factory.
 2|20|L|Behind the scenes|Two teams share the script|Dave Collard and Ken Goin came up with the story, and Mike Barker and Matt Weitzman turned it into the script.
 2|21|L|Behind the scenes|Bobby Bowman closes the season|Bobby Bowman wrote this finale and Scott Wood directed it. It is Bowman's only script in the first six seasons.
+2|21|L|Hidden details|Stewie's houseboat had a real address|The houseboat that Stewie builds from Brian's shredded books was tied to a real place. Surfside 6 was an actual address in Miami Beach, and a houseboat was moored there when the show was made.
 2|13|L|Behind the scenes|First among their adventures|IGN once put this at the top of its list of Stewie and Brian's adventures.
+2|13|L|Hidden details|Stewie gives out a Brown University number|867-5309 became a real nuisance in Rhode Island. In 1999 Brown University got a phone exchange that gave the number to two freshmen, whose dorm phone rang day and night for Jenny. Brown is Brian's old school.
+2|13|L|Hidden details|The Good Ship Lollipop flies|Stewie picked the right tune for an airport. The ship in Shirley Temple's song is an airplane, and in the 1934 film "Bright Eyes" she sings it on board one.
 2|15|L|Callbacks across seasons|Was Brad really Fred Savage?|Camryn Manheim voices Brad here. In "Fox-y Lady," Fred Savage confesses that Camryn Manheim was one of his disguises.
 2|15|L|Behind the scenes|An Oscar nominee at daycare|Haley Joel Osment plays a boy named Leonard. Osment had just been up for an Academy Award that spring for "The Sixth Sense."
 2|15|L|Behind the scenes|The first Osment in Quahog|Haley Joel Osment got here before his sister did. Emily Osment has had many parts since then, including Meg's friend Ruth.

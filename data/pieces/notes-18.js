@@ -586,6 +586,7 @@
 18|7|L|Small facts|An anniversary getaway on foot|The bookstore will not accept Peter and Lois's card, so they grab an armful of goods and bolt.
 18|7|L|Hidden details|The boy fires the last shot|Peter's Dan thinks that he has finished off Alex in the bathtub. When she rises again, Stewie is the one who shoots her.
 18|7|L|Small facts|The wrong pie, and a hot one|Chris settles for chicken pot pie only because the store had sold out of apple. He gets a nasty burn for his trouble.
+18|7|L|Behind the scenes|Romeo gets the Tchaikovsky treatment|Walter Murphy scored the show's take on Romeo and Juliet with lush, traditional music in the manner of Tchaikovsky.
 18|8|L|Small facts|Peter's early release has a catch|Peter gets out sooner than expected thanks to a fellow prisoner, who has probably just stabbed the warden.
 18|8|L|Small facts|Lois answers the big speech|Peter's prison speech ends with a wish to be home, and Lois is able to tell him that she will be there when he gets out.
 18|14|L|Small facts|Carter only has himself to blame|The coach whose activism costs Carter so many ticket sales was hired by Carter.
@@ -597,6 +598,7 @@
 18|13|L|Callbacks across seasons|Conway Twitty holds no grudge|In the afterlife, Conway Twitty turns out to be fine with all those times the show cut to him. He got to wear the helmet.
 18|13|L|Small facts|Stewie collects the others|Future Stewie does not go straight to Peter's bedside. He and Brian stop along the way for Chris and Meg, who have lives of their own by then.
 18|13|L|Hidden details|Brian ends the daydream|The fantasy stops at a grim moment. The house has blown up, and Brian is pleading with Stewie to finish him off.
+18|13|L|Small facts|The shape-shifting valet|Rich old Stewie employs a valet who can take on any form he likes. Stewie has no requests, since the valet is already a handsome man with no shirt.
 18|2|L|Small facts|Quagmire's bosses can watch too|Quagmire's body camera video causes trouble beyond his family. The people at his job are able to see it as well.
 18|2|L|Small facts|Ida expects him to leave|After their night at the hotel, Ida assumes that Brian will slip away again. He surprises her by staying.
 18|2|L|Small facts|Awkward at Proietto's|Brian takes Ida to dinner at Proietto's, but he is plainly embarrassed to be there with her.
@@ -649,10 +651,12 @@
 18|9|L|Small facts|Why Meg dreads Christmas|Meg is not looking forward to the holiday at first. It only reminds her how lonely she is.
 18|9|L|Small facts|Meg and "beard boy"|Meg is still asleep at 2:00 in the afternoon when Lois wakes her up. She says that she has met somebody, and she calls him "beard boy."
 18|9|L|Behind the scenes|Connors's surprise run|Jimmy Connors was 39 in the old match shown here, and went on to reach the semifinals of that 1991 US Open.
+18|9|L|Small facts|Peter and the escalator|Meg wants one honest answer about the mall Santa. Peter has a question for her in return: does the escalator really have a weight limit, or were some kids just being mean?
 18|16|L|Behind the scenes|Zach Braff raised more|The real campaign behind this story was for Zach Braff's film "Wish I Was Here." It took in about $3.1 million in 2013, roughly twice what Brian, Stewie, and Chris get.
 18|16|L|Behind the scenes|A king comes down in the world|Khary Payton voices a father here. Two episodes earlier, in "The Movement," Payton was a king.
 18|20|L|Behind the scenes|The principal was a lawyer first|Gary Cole, the voice of Principal Shepherd, also starred as the cartoon lawyer in "Harvey Birdman, Attorney at Law."
 18|20|L|Behind the scenes|Four months until the next one|Season 18 ended here on May 17, 2020. The next new episode, "Stewie's First Word," arrived on September 27.
 18|8|L|Small facts|The wrong crime|The plan is to be caught stealing packages from doorsteps. Peter is arrested for getting much too friendly with a neighbor's garden gnome instead.
 18|8|L|Small facts|Definitely not cops|Joe joins a prison gang whose members describe themselves as "definitely not cops."
+18|8|L|Small facts|The one chore that breaks Peter|Peter calmly agrees to buy napkins and wine for Thanksgiving. Then Lois asks him to put the extra leaf in the dining room table, and he screams a very long curse.
 `;

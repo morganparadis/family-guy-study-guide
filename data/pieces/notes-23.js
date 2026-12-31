@@ -249,6 +249,7 @@
 23|9|L|Small facts|Joe and Bonnie's arrangement|Joe says that he provides Bonnie with the romance, while other men are invited in for the physical side.
 23|9|L|Callbacks across seasons|Brian turns on Stewie this time|Brian's mistreatment of a Griffin male in the subplot echoes what happens in "Once Bitten."
 23|9|L|Behind the scenes|Written by Alex Carter|Alex Carter wrote the script and John Holmquist directed it. The production code is PACX03.
+23|9|L|Hidden details|Pickles came second|The game that swallowed Brian's movie theater is often said to be named after a dog called Pickles. The founding family says that it was the other way around: the dog was named for the game.
 23|10|R|Brands & games|Hulu|Peter thought the streaming service existed only to show Family Guy, and has just learned that the other tiles are programs too.
 23|10|R|History & news|Emmy Awards|Peter learns about the streaming service's other shows only when their stars pick up trophies on television.
 23|10|R|TV|Pam & Tommy|Peter says studio rules kept this miniseries from being spoofed, and The Bear took its place.
@@ -553,6 +554,7 @@
 23|4|L|Small facts|The guys break the news|Peter does not find out about the act from Lois. His friends are the ones who tell him that she earns money by making fun of him.
 23|4|L|Small facts|A regional star|Weeks of sets around Quahog earn Lois a television special, but only on a regional station.
 23|4|L|Hidden details|No time for a long apology|Peter and Lois patch things up at top speed because the episode is nearly over, and they know it.
+23|4|L|Hidden details|The whoopee cushion came from scraps|Peter's fallen friend has humble roots. Workers at a Toronto rubber company came up with the modern whoopee cushion in the 1930s while playing with scraps.
 23|7|L|Small facts|No sympathy for the elbow|When Peter's arm fails at the fair, his friends and family do not worry about him. They question his manhood.
 23|7|L|Small facts|BS Chiropractics starts strong|Brian and Stewie's clinic does good business at first, even though it is built on milking patients and not on curing them.
 23|15|L|Small facts|Rejection sends Meg to space|Meg signs up for Mars because she feels unwanted. Finding out that her mother went to the show with other people is the last straw.
@@ -560,6 +562,8 @@
 23|18|R|Movies|Wayne's World|The title swaps Mark Twain into the name of this Mike Myers comedy.
 23|18|L|Behind the scenes|Sharpe's other season 23 script|Julius Sharpe also wrote "Drunk with Power," shown in March 2025.
 23|18|L|Behind the scenes|A July finale|Season 23 ended in the middle of summer. Its last three episodes aired on three Thursdays in a row in July 2025.
+23|18|L|Hidden details|Twain sold a book with no words|Mark Twain's side business in this story has a real cousin. He patented three inventions, and the one that sold best was a scrapbook with glue already on the pages.
+23|18|L|Hidden details|Twain came and went with a comet|Stewie's machine is not the only ride tied to Mark Twain. He was born around the 1835 visit of Halley's Comet, said that he expected to leave with it, and died when it returned in 1910.
 23|18|R|Brands & games|Bud Light|The beer brand comes up in one of the episode's cutaways.
 23|10|R|People|Sunny Balwani|In the spoof of The Dropout, Peter plays this executive, who takes over Elizabeth's blood testing company and steers it where she does not want to go.
 23|10|L|Hidden details|Peter's three parts|Peter has a role in every spoof. He is the murdered neighbor Tim, then the pushy executive Sunny, and finally the chef Carmy.
@@ -575,6 +579,7 @@
 23|13|L|Hidden details|The story rewinds a week|After the casket goes onto the plane, the episode jumps back seven days, and viewers spend the trip guessing who is inside.
 23|13|L|Small facts|One bite of guilt|Peter thinks he is about to expose an affair. What Lois and Quagmire are really hiding is that each had a single taste of his cheesecake and then got rid of it.
 23|13|L|Small facts|Stewie's new vacation friends|Stewie spends the trip with Bruce, Jeffrey, and Dennis. They like him so much that they bring him along on their volcano hike.
+23|13|L|Hidden details|Joe's favorite song is missing a Brian|A man named Brian runs the resort in this story, but there is no Brian on "Kokomo." Brian Wilson was the only current Beach Boy who did not sing on it.
 23|14|L|Small facts|Peter keeps quiet about Joe|Lois comes home having done nothing. Peter is the one with a secret, and he is a nervous wreck trying to hide it.
 23|14|L|Behind the scenes|Fox sent out the wrong plot|One of Fox's two announcements for this episode described a trip to a fancy resort with Quagmire. That was the plot of "The Fat Lotus," which had aired 11 days earlier.
 23|8|L|Small facts|Chris's first plan|Before anyone mentions a time machine, Chris means to deal with his awful book report by running away from home.
@@ -585,6 +590,8 @@
 23|17|L|Small facts|What the book group says it wants|Lois's group will rewrite any children's book it finds troubling, all in the name of keeping Quahog's kids innocent.
 23|17|R|Books & stage|Fahrenheit 451|The title crosses this Ray Bradbury novel about burning books with the slang name for a pushy complainer.
 23|17|L|Behind the scenes|Mike Kim's other one|Director Mike Kim had made "Pitch Imperfect" earlier in the season.
+23|17|L|Hidden details|Fahrenheit 451 was censored, too|The novel in this episode's title had the same trouble as Brian's favorite. Its publisher quietly cleaned up 75 passages for a school edition in 1967, and Ray Bradbury did not learn about it until 1979.
+23|17|L|Hidden details|Brian's favorite had been edited before|"Charlie and the Chocolate Factory" did not need Lois's group to be rewritten. Roald Dahl himself changed how the Oompa-Loompas were described after the NAACP objected to the first edition.
 23|16|R|Brands & games|Instagram|Banksy uses this app to announce that he saw the ruined auction coming, and that the people who took part in the sale were the true artwork.
 23|16|R|Places|Texas|Brian sails to this state in his prize boat, hoping to show Stewie that his political beliefs are more than talk.
 23|16|L|Small facts|The prize with a $40,000 catch|Winning a boat on a game show turns out to be expensive. Brian is hit with a $40,000 tax bill and ends up giving the boat away.
@@ -606,6 +613,7 @@
 23|5|L|Small facts|Ernie's ultimatum|Ernie tells Meg to disown Peter or get out of his house. She loves her dad too much to do it, and Ernie pays for asking.
 23|11|L|Small facts|The great escape does not last|Brian's tunnel gets him and Stewie out of the Chinese prison, but they are soon captured again and need a new way out.
 23|11|L|Small facts|A trip for Rupert's sake|Stewie goes to China because he suspects that Rupert is homesick for his family. Brian comes along without much enthusiasm.
+23|11|L|Hidden details|The poem started as a joke|Robert picks his path in a hurry in the cutaway, but the real poem teases a man who could not choose. Robert Frost wrote "The Road Not Taken" about his friend Edward Thomas, who fretted on walks that they should have gone the other way.
 23|1|R|Places|San Diego|The Top Gun spoof opens in this California city in 1969, with Maverick and Goose hoping to do well at flight school.
 23|4|R|Brands & games|Cheerios|A spoonful of this cereal misses Stewie's mouth and hits him in the cheek, and the pieces come to life.
 23|13|R|Places|Bermuda|The Griffins and Quagmire spend their vacation at a fancy resort on this island, and not every guest goes home.
@@ -631,6 +639,7 @@
 23|0b|L|Behind the scenes|That is not really Goldblum|Impressionist Matt Friend does the Jeff Goldblum voice for the special.
 23|0b|L|Behind the scenes|Who made the first Hulu Christmas|Joanna Quraishi wrote the special and Jerry Langford directed it, under production code NACX20. Quraishi had earlier written "Supermarket Pete."
 23|0b|L|Small facts|The gift swap is graded|The brewery's White Elephant exchange is not optional. How Peter does there counts toward his yearly review.
+23|0b|L|Hidden details|Lois's favorite was a flop|The Christmas classic Peter has never seen did not come close to breaking even in theaters. "It's a Wonderful Life" became a holiday habit after its copyright ran out in 1974 and stations could show it for free.
 23|2|R|People|Casey Wilson|She voices Shellie Barnes, the first love whom Principal Shepherd never got over.
 23|3|R|People|Ketanji Brown Jackson|Peter makes friends with this justice, voiced by Toks Olagundoye, during his spell on the Supreme Court.
 23|3|R|People|Samuel Alito|He is one of the justices who take a liking to Peter. Josh Robert Thompson does the voice.
@@ -641,7 +650,9 @@
 23|3|L|Behind the scenes|The man who plays Brett|Chris Cox is the voice of the show's Brett Kavanaugh. The real justice had no part in the episode.
 23|5|R|People|Brittney Griner|Peter offers the basketball star to Ernie's family as a trade for Meg, and they turn him down.
 23|5|L|Behind the scenes|Nugget's voice|Amir Talai is the voice of Nugget, the young chicken who falls for Meg on a dating show.
+23|5|L|Hidden details|Nugget has two reasons to worry|Kenny Rogers did not open his roast chicken chain alone. His partner was John Y. Brown Jr., who had run Kentucky Fried Chicken.
 23|7|L|Behind the scenes|That is not Stanley Tucci|Comedian Matt Friend does the impression of Stanley Tucci heard in the cutaway about Lois watching him.
+23|7|L|Hidden details|An ear problem started all this|Brian and Chris's line of work began in Iowa in 1895. The first chiropractic patient was a man with poor hearing, who said that having his back adjusted fixed his ears.
 23|10|R|People|Jeffrey Dahmer|Chris plays the real killer as a neighbor in the first spoof, and the podcasters insist on his innocence.
 23|10|R|People|Patton Oswalt|He was the voice of the rat chef in "Ratatouille," and he plays Remy again for a short stint in the show's version of The Bear.
 23|10|R|Brands & games|Quibi|The short-lived phone streaming service gets a spot in Peter's closing tribute to dead platforms.
@@ -662,6 +673,7 @@
 23|14|L|Behind the scenes|The move to Thursdays|Fox moved the show from Sunday nights to Thursdays on May 29, 2025, and this was the first episode in the new spot.
 23|14|R|Movies|Cool Hand Luke|Lois takes Luke's place in the name of this Paul Newman prison film.
 23|14|L|Callbacks across seasons|Peter had this title first|Season 10's "Cool Hand Peter" made the same movie pun. That one fit better, since the guys really did land in a prison.
+23|14|L|Hidden details|Peter's butler watches a hospital orderly|Peter Mayhew was working as a hospital orderly when he was cast as Chewbacca. He kept the job and went back to it between Star Wars movies.
 23|15|L|Behind the scenes|A very small crowd|About 460,000 people watched on June 5, 2025. Only "Row v. Wade" had a smaller audience in season 23.
 23|15|L|Small facts|An argument over the ocean|Commander Bensinger flies over the wreck in a helicopter and argues with Lois about her weight while she is being rescued.
 23|15|L|Behind the scenes|The commander used to be a gargoyle|Keith David, the voice of Commander Bensinger, was also Goliath, the leader of the stone heroes in the cartoon "Gargoyles."
@@ -669,4 +681,5 @@
 23|8|L|Behind the scenes|Six weeks, two scripts|Writer Steve Callaghan was back six weeks later with "The Fat Lotus."
 23|0|L|Small facts|Rupert hears it all from Stewie|Rupert is an ordinary toy again by the end. Stewie gets him back from the dryer and tells him everything that he missed.
 23|0|L|Small facts|Brian tries to trade up|Brian walks out on Stewie on Halloween and looks for new friends. He comes back and admits that he does not have any others.
+23|0|L|Contradictions and retcons|Fort Bragg had another name that night|Peter's pun was out of date when it streamed in October 2024. The Army base was called Fort Liberty from 2023 until February 2025, when the name Bragg came back in honor of a different soldier.
 `;

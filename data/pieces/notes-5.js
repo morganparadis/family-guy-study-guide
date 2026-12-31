@@ -84,6 +84,7 @@
 5|2|L|Behind the scenes|Lucasfilm checks every Star Wars joke|The Darth Vader scene was sent to Lucasfilm for its approval, as the show does with all of its "Star Wars" material.
 5|2|L|Hidden details|Tom goes further than the film|Tom spanks Peter after the ice cream standoff, though no spanking happens in "Kramer vs. Kramer." One does occur in its 1995 Indian remake.
 5|2|L|Banned, cut, and changed|Peter objects with a movie|In a longer DVD scene, Peter tells Tom Tucker that he and Thelma are like the couple in "Harold and Maude" and asks what her grandchildren would think.
+5|2|L|Hidden details|The tape's love song set a record|The Starship hit on Peter's cursed tape made Grace Slick, at 47, the oldest woman to reach number one in the United States. She held the record until Cher's "Believe" in 1999.
 5|3|R|People|Jennifer Love Hewitt|The show exaggerates the actor's figure when she is seen on "Ghost Whisperer."
 5|3|R|Places|United Skates of America|The rink where Peter forgets Meg shares its name with a real chain that has a location in Rumford, Rhode Island.
 5|3|R|TV|The Dukes of Hazzard|The show's orange car, the General Lee, is parked for sale on the dealership's lot.
@@ -123,6 +124,8 @@
 5|3|L|Behind the scenes|The writer wanted Paddy gone|Kirker Butler said on the commentary that Paddy Tanniger was killed off because Butler did not like the character.
 5|3|L|Behind the scenes|Carrie Fisher and other guests|Carrie Fisher is a guest voice, along with Phil LaMarr, Rachael MacFarlane, Fred Tatasciore, and Dave Boat.
 5|3|L|Hidden details|How the ping-pong ball shower works|When Joe hits the last ball out of a window, Peter has Mr. Moose tell a knock-knock joke, which always ended in a flood of balls on "Captain Kangaroo."
+5|3|L|Hidden details|Baby Ruth's name is hard to swallow|The candy maker said that Sloth's favorite bar was named after President Grover Cleveland's daughter Ruth. She had been dead for 17 years by then, and a ballplayer named Babe Ruth was getting very famous.
+5|3|L|Hidden details|The Terminator wanted a Hummer|Brian asks who would buy one of these huge vehicles. Arnold Schwarzenegger pushed for a version that ordinary people could own after he saw an Army convoy, and he bought the first two.
 5|4|R|People|Fred Durst|The Grammys sign at Radio City Music Hall welcomes everyone except the Limp Bizkit singer.
 5|4|R|History & news|Grammy Awards|The Griffins look for Marilyn Manson at this music awards show in New York.
 5|4|R|Places|Radio City Music Hall|The New York theater hosts the Grammys, where the Griffins go to confront Marilyn Manson.
@@ -303,6 +306,8 @@
 5|8|L|Behind the scenes|Guest voices at the junior prom|Drew Barrymore, Garrett Morris, Tamera Mowry, Lisa Wilhoit, Natasha Melnick, and Kerrigan Mahan are among the guests.
 5|8|L|Behind the scenes|MacFarlane's salute to a favorite film|Meg's treatment of the captive Brian in the hotel restages "The King of Comedy," which MacFarlane counts among his favorite movies.
 5|8|L|Hidden details|Police Academy music and logo|Both the academy's emblem and the music that plays as Peter, Quagmire, and Cleveland arrive for training imitate the "Police Academy" films.
+5|8|L|Hidden details|One man invented Cool Whip and Pop Rocks|The dessert topping that Stewie cannot say was the work of food chemist William A. Mitchell. He is also the inventor behind Pop Rocks and Tang.
+5|8|L|Hidden details|Mayor West sent the police to the wrong country|Mayor West sends his officers to Cartagena, Colombia, to look for a character from "Romancing the Stone." The filmmakers were not there either. They shot the jungle adventure mostly in Mexico.
 5|8|R|People|Garrett Morris|He shouts Brian's breakup speech at Meg, just as he used to shout the news on Saturday Night Live.
 5|8|R|Places|Cartagena|Mayor West sends the police force to this Colombian city to look for a character from a movie.
 5|8|R|People|Isaac Newton|Peter calls Lois by the scientist's name when she fails to recognize that he is riding a giraffe.
@@ -692,6 +697,8 @@
 5|5|L|Small facts|Lois does the typing|Peter's boss, Angela, threatens to fire him for falling behind. Lois goes to the brewery and types for him until his hand gets better.
 5|5|L|Small facts|Last call is only a suggestion|When the Clam closes for the night, Peter and his friends are not finished drinking, so they carry on at the brewery where he works.
 5|5|L|Small facts|Stewie arranges the dinner|Brian tries to keep Jillian away from his family. Stewie fools her into coming over for dinner, and Lois teases Brian about dating someone so dim.
+5|5|L|Hidden details|Stewie's mix tape song is about road rage|Gary Numan wrote "Cars" after angry drivers cornered him in London and he locked himself in. He said the whole song took half an hour, starting with the first notes he played on a new bass guitar.
+5|5|L|Hidden details|Darkness was slow to get dressed|The horned Lord of Darkness who joins the guys' night out comes from the film "Legend." Tim Curry needed five and a half hours in the makeup chair to become him.
 5|5|R|Brands & games|Matchbox|Stewie can think of only one thing a grown man might do with Jillian's chest, which is to drive these toy cars over it.
 5|5|R|People|Adolf Hitler|Jillian has just heard of him from a TV program and thinks that somebody ought to stop him.
 5|1|L|Behind the scenes|Mike Kim directs the opener|Mark Hentemann wrote this premiere and Mike Kim directed it. With about 9.93 million viewers, it was the most watched episode of season 5.
@@ -708,10 +715,12 @@
 5|13|L|Callbacks across seasons|This time it is the real Chuck E. Cheese's|Season 1 needed a made-up pizza place called Cheesie Charlie's for "Chitty Chitty Death Bang." Here the show uses the actual name.
 5|13|L|Behind the scenes|Polcino's next stop was space|Dominic Polcino directed this in season 5 and then opened season 6 with "Blue Harvest," the show's first Star Wars hour.
 5|13|L|Small facts|The older student fails|Stewie and Brian study the toilet training video together. Brian is the one who ends up in diapers.
+5|13|L|Hidden details|Conway Twitty got his name from a map|The singer who takes over this episode was born Harold Jenkins. One account says that he picked his stage name from two towns, Conway in Arkansas and Twitty in Texas.
 5|14|L|Behind the scenes|Ben Stiller's secret part|Ben Stiller voices himself here, but the credits do not mention him.
 5|16|L|Behind the scenes|The storyboards also won an Emmy|Steve Fonti's boards for this episode earned a Primetime Emmy for individual achievement in animation as well as an Annie.
 5|17|L|Behind the scenes|Lowest of the season|About 7.22 million people watched this Mother's Day broadcast, fewer than for any other season 5 episode.
 5|18|L|Behind the scenes|It started with Cleveland|The first idea was about newly single Cleveland and a jealous Peter.
+5|18|L|Hidden details|Earth Angel was a garage demo|The song playing at the dance as Peter kisses Lois was never properly finished. The Penguins cut it as a demo in a Los Angeles garage, and the rough version became the hit.
 5|10|L|Behind the scenes|The drinking song was up for an Emmy|"My Drunken Irish Dad" was nominated in 2007 for the Emmy for original music and lyrics.
 5|10|L|Behind the scenes|High on MacFarlane's list|Seth MacFarlane has named this as one of his favorites, along with "PTV" and "Road to Rhode Island."
 5|15|L|Small facts|Super Devil|A Texas newscast warns of a new threat called Super Devil. He is at least six inches taller than the regular one, he rides a flying motorcycle, and his jar of marmalade is said to lead people into adultery.

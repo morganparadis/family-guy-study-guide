@@ -632,4 +632,5 @@
 16|11|L|Behind the scenes|The writer ranked the movies herself|Stewie's order for the "Fast and the Furious" movies is the real opinion of Cherry Chevapravatdumrong, who wrote the script. The other writers left it alone.
 16|11|L|Behind the scenes|Harmony for one|Seth MacFarlane recorded Brian's half of the duet first and then sang along with himself as Stewie. Nobody had written the harmony down for him.
 16|11|L|Small facts|Stewie chooses to believe|Stewie decides that the bear from the toy store is the same old Rupert, back from the great beyond.
+16|11|L|Small facts|The secret kept from Rupert|Stewie lets Brian join his "Fast and the Furious" marathon on one condition. Brian must not say that Paul Walker is dead, because Rupert has not been told.
 `;

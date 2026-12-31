@@ -412,6 +412,7 @@
 19|14|L|Behind the scenes|Mindy Sterling checks in|Mindy Sterling, who played Frau Farbissina in the "Austin Powers" movies, voices a businesswoman.
 19|14|L|Behind the scenes|Hotel staff and one squirrel|Rachael MacFarlane plays a front desk clerk, Charlet Chung plays a waitress, and executive producer Mark Hentemann plays a squirrel.
 19|14|L|Behind the scenes|Doug is on the cast list|Chris Parnell is credited as Doug, Stewie's daycare rival.
+19|14|L|Small facts|Meg breaks a plate, too|Lois makes her point by smashing a plate. Meg yells back that she already understood, and then she smashes one of her own.
 19|9|R|TV|The Road Runner Show|Quagmire, Mort, Stella, and the Greased-up Deaf Guy each dash up to the house with this cartoon bird's trademark sound.
 19|9|R|TV|The Crown|With Lois gone, Chris gleefully deletes her unwatched recordings of this drama while the DVR keeps pleading with him.
 19|9|R|TV|Modern Family|Chris gloats over deleting Lois's shows as revenge for the time he wanted to watch this sitcom instead.
@@ -533,6 +534,7 @@
 19|5|L|Hidden details|More dons with silly names|The voice credits list a Don Amnesia, played by John Colella, and a Don De-Don-Don, played by show writer Damien Fahey.
 19|5|L|Small facts|Dressed for the job|Peter's idea of a crime boss includes a white suit, a cat, and Italian greetings for everybody he meets.
 19|5|L|Small facts|A rabbi steps in|There is no priest available for Susie's christening, so a rabbi performs it.
+19|5|L|Small facts|Peter's cat is allowed in church|Lois tells Peter that he cannot bring a cat to church. Peter says that he can, because it is "cat-olic."
 19|12|L|Small facts|Junk with a story|Peter and Chris stock their first memorabilia show with a pile of secondhand sports gear.
 19|12|L|Small facts|Chris thinks bigger|It is Chris who decides that fake sports souvenirs are not enough, which is how a phony pilot's cap gets onto their table.
 19|12|L|Small facts|Peter offers to run the errand|Desperate to keep the fake cap away from its supposed owner, Peter volunteers to get it signed himself. Quagmire insists on going.
@@ -570,6 +572,7 @@
 19|17|L|Behind the scenes|The writer keeps moving Meg around|Emily Towers wrote "Better Off Meg" a season earlier. There, Meg left her family for a new life. Here, her parents leave her.
 19|17|L|Behind the scenes|New friends, familiar voices|Rachael MacFarlane plays Kate, show writer Damien Fahey plays Matt, and Liam McIntyre plays Isaac.
 19|17|L|Behind the scenes|Stewie's teacher and classmate|Laura Bell Bundy voices Miss Laura, and Issac Ryan Brown voices a child named Cobain.
+19|17|L|Behind the scenes|Richard Marx's friend on the staff|Richard Marx is a good friend of showrunner Rich Appel, who had wanted him on the show for a long time. The casting directors say that the singer was happy to be teased.
 19|19|L|Small facts|An apology too late|Brian means to tell Meg that he is sorry for making a scene, but by morning Pouncy has already led her away.
 19|19|L|Small facts|No one listens to Brian|Brian learns that the cat can talk and has plans for Meg, but he cannot get anybody in the house to hear him out.
 19|19|L|Small facts|Too far gone to save|Quagmire takes the sweater in Meg's place because he figures that the cats already have him anyway.
@@ -579,12 +582,17 @@
 19|10|L|Small facts|A rough resuscitation|Ernie does die for a moment. Peter storms in and pounds on him so hard that he comes back to life.
 19|10|L|Hidden details|Peter's strange night-light|The story closes with Peter spotting Ernie outside in the dark. He switches the outdoor lights back off and goes to bed content.
 19|10|L|Small facts|Stewie writes Brian a report|Stewie makes his own version of Brian's DNA results. It is mainly a list of flaws, but it ends by calling him a great guy.
+19|10|L|Small facts|Peter shops by car|Peter does not bother to park on one of his store trips. He drives right through the inside of the building.
+19|10|L|Small facts|Meg stops the clock|Meg gets to freeze time in this one, and she uses it to rough up the rest of the family while they cannot fight back.
 19|10|R|Movies|X-Men: Days of Future Past|Meg's burst of super speed copies the scene in which Quicksilver runs around a room of frozen people.
 19|16|L|Small facts|Joe has to arrest his friend|Peter's raid on the Henderson house wins Brian back, but it is also a crime, and Joe is the officer who takes him in.
 19|16|L|Small facts|A break-in proves Peter's love|The Griffins try to adjust to life without Brian until Peter goes to fetch him by force. Brian is moved that anyone would go to that much trouble.
+19|16|L|Callbacks across seasons|Cool Whip drives Chris crazy|Stewie's odd way of saying "Cool Whip" finds a new victim. This time it is Chris, not Brian, who cannot take it.
 19|6|L|Contradictions and retcons|When did Meg figure it out?|Meg tells her doubtful family that Bruce is straight and will not hear otherwise. At the wedding, she says that she knows he is gay.
+19|6|L|Small facts|How to decorate for climate change|Principal Shepherd plans to heat the gym to 92 degrees and flood it with six inches of water. After that, it is the usual balloons and streamers.
 19|12|L|Small facts|Dr. Hartman gets one right|For once, Dr. Hartman does a fine job. He repairs Stewie's overdone face, and it is Stewie who ruins the work.
 19|12|L|Small facts|Chris and Peter just watch|Peter and Chris are at the airport when Quagmire presents his fake cap to be signed. All they can do is stand there and wait for disaster.
+19|12|L|Small facts|The gum toll|Chris needs a bathroom, but Joe will not let him use it until Peter buys something. Joe's choice is an overpriced pack of gum.
 19|4|R|People|Donald Trump|Tom Brady's hat supporting this president kills the mood when Peter and Lois visit his shower.
 19|4|L|Small facts|The other party is a hit|Principal Shepherd comes back to find the Griffins' house empty and hosts his fellow principals there. It goes far better than Meg's party.
 19|4|L|Small facts|A fan theory to the rescue|Joe's escape plan for Peter and Lois comes from a devoted fan's theory about how the cutaways work.
@@ -596,6 +604,7 @@
 19|1|L|Hidden details|A resort with a view of the view|Lois goes to calm down at a place called Vista Del Vista. Since "vista" means "view" in Spanish, the fancy name goes in a circle.
 19|1|L|Small facts|Nobody begs Lois to stay|When Lois suggests going away to a resort, the family is quick to support her. They have realized that they will get the house to themselves.
 19|1|L|Small facts|Lois stands by her word|Lois's classmates at the resort are horrified by the curse she picks to center herself. Rather than choose another, she defends it and leaves.
+19|1|L|Small facts|Quagmire calls dibs on legs|The guys find a pair of working legs, and Quagmire claims them on the spot. Joe protests, then has to admit that Quagmire did say "dibs."
 19|20|R|Sports|1984 Olympics|Jerome says that he took home a track and field bronze from these games, but he owns only half of the medal.
 19|20|R|Sports|Crystal Light National Aerobics Championship|Joe does not believe his friends' tall tales, but he casually mentions competing in this event in 1988.
 19|20|R|Sports|Wimbledon|Quagmire's life story as a tennis prodigy includes winning this famous English tournament.
@@ -618,17 +627,21 @@
 19|13|R|Brands & games|Instagram|The picture that ruins everything shows Stewie posing with his own future self. Brian's snide comment on it brings a whole crowd of robots.
 19|13|L|Small facts|Stewie blames the wrong person|Stewie and Brian first assume that some enemy from the future reprogrammed the robot. The culprit turns out to be Brian himself.
 19|13|L|Small facts|Good intentions do not last|Back from 2060, Stewie and Brian are set on never having their big falling-out. They are soon irritating each other anyway.
+19|13|L|Behind the scenes|No orchestra for the Terminator|Walter Murphy usually writes for live players. For the Terminator parody, he made the score entirely electronic.
 19|13|R|Movies|Terminator 2: Judgment Day|The logo, the highway chase, and the liquid metal robot all come from this 1991 sequel.
 19|13|R|Movies|When Harry Met Sally...|Brian's rude comment on Stewie's selfie is a twist on this title, and it wrecks their friendship for decades.
 19|13|R|History & news|Make America Great Again|Cleveland explains that he is armed in case anybody tries to make this slogan come true.
 19|19|R|Places|Charles University|The real scientist in Quagmire's photo teaches at this school in Prague. Besides the cat parasite, he has studied how the Rh blood factor affects people.
 19|19|L|Small facts|A shared love of home shows|The renovation business starts after Peter learns that his friends all enjoy watching HGTV.
+19|19|L|Small facts|Who is Neg?|Peter cleans his shoes by dumping the dirt in Meg's bedroom. He then wonders who "Neg" is.
 19|8|L|Hidden details|A lesson that only goes one way|The Griffins try to name a story in which somebody's misguided liberal opinion had to be corrected. Nobody in the family can come up with one.
 19|8|L|Small facts|Brian acts alone, almost|Brian's exposé divides Quahog, but he cannot get enough backing to remove the statue. That is when he recruits Stewie for a do-it-yourself job.
 19|8|L|Small facts|Stewie worries about jail|Dumping the statue gets Brian the result he wanted. Stewie enjoys it less once he hears from Brian that getting caught might mean jail.
 19|8|L|Small facts|A house divided|The statue fight splits the Griffin house as well as the town. Peter wants the brewery founder left standing, and Brian wants him gone.
 19|15|L|Small facts|Coffee as an escape|Before the award takes over her life, the coffee shop is Lois's one calm stop in a day full of chores.
 19|15|L|Small facts|Suspicious roommates|Lois does not set out to take three hostages. She ties up the second and third only after they begin to suspect her.
+19|15|L|Hidden details|Giving Seth's voices a rest|Meg wonders whether the episode is resting Seth MacFarlane's voices. All of the characters he plays show up and nod at her.
+19|15|L|Callbacks across seasons|Stewie shoots down Lois's list|Lois lists reasons that she ought to do better, and Stewie answers each one with a reason not to. He did the same thing to Brian's run for mayor in "Adam West High."
 19|15|R|Brands & games|Amazon Alexa|Lois starts her day with news and celebrity birthdays from this voice assistant.
 19|8|R|People|Lou Diamond Phillips|The actor voices the Narragansett leader who points out that nobody asked his people about the statue.
 19|9|R|Music|The First Noel|The title respells this carol to say that Christmas has "No L." The missing L is Lois.

@@ -63,5 +63,7 @@
 25|0b|L|Small facts|It starts with a flyer|Peter and the guys see a flyer about Santa auditions for the Quahog Christmas Festival, and they decide to try out.
 25|0b|L|Hidden details|The new Santa works at the library|Elle Hitler, who ends up with the Santa job, is Quahog's librarian. Alex Borstein, who plays Lois, does her voice as well.
 25|0|L|Callbacks across seasons|The Devil and Peter go way back|The show had a Devil long before this one. In "A Picture Is Worth 1,000 Bucks," Peter offers him his soul, and he finds out that Peter has already sold it.
+25|0|L|Hidden details|The star of Hell's ad knows about losing|Susan Lucci, seen in the TV movie that torments the dead, was up for the Daytime Emmy 18 times for "All My Children" and lost every time. She finally won in 1999.
+25|0|L|Quahog history|Block Island has its own ghost ship|Stewie and Brian picked a spooky destination. Block Island is known for the 1738 wreck of the Princess Augusta and for the Palatine Light, a ghostly ship said to burn offshore.
 25|0b|L|Small facts|Three carolers|Brian, Stewie, and Chris go caroling together, and Chris gets to pick the first song.
 `;

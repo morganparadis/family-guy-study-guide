@@ -113,6 +113,8 @@
 6|3|L|Hidden details|Peter's daydream is a Scrubs joke|Peter grabs Joe's gun in despair when the women take over the Clam, but it is all in his head. He says he was having a Scrubs moment.
 6|3|L|Hidden details|Cleveland complains about his own show|When Cleveland gripes about shows that drop the plot for a joke, he is really describing Family Guy as well as Scrubs.
 6|3|L|Hidden details|The Hitler gag pays off later|The unicycle cutaway comes back a second time, and Peter tells viewers that this was the plan all along.
+6|3|L|Hidden details|The hero in the title lost his name|The episode title comes from the theme of "The Greatest American Hero," about Ralph Hinkley. After John Hinckley Jr. shot President Reagan in 1981, the show hurried to call him Hanley for a while.
+6|3|L|Hidden details|The jukebox anthem was an afterthought|The song the women play at the Clam was recorded in a rush as a B-side. Gloria Gaynor sang "I Will Survive" in a back brace, because she had just had surgery after a fall.
 6|4|R|Movies|The Lake House|Stewie says being left behind by his parents hurts nearly as much as watching this movie.
 6|4|R|People|Kate Winslet|Lois feels like her Titanic character, but Peter insists that somebody else played the part.
 6|4|R|People|Philip Seymour Hoffman|Peter is sure that this actor, and not Kate Winslet, played Rose in Titanic.
@@ -340,6 +342,8 @@
 6|2|L|Small facts|A baby covers half the rent|Brian cannot afford the apartment, so Stewie chips in with his newspaper money. Brian keeps that from Jillian and claims that Stewie was lonely without him.
 6|2|L|Small facts|Chris gets Meg's promotion|Meg finds Chris a job at her store, and Carl gives him the better position he had promised to her. She complains and is fired.
 6|2|L|Small facts|Chris goes on a movie opinion strike|To get Meg rehired, Chris stops sharing his thoughts on films with Carl until Carl gives in. Meg then decides that she does not want the job.
+6|2|L|Hidden details|The robot has a union card|Sico, the robot that Stewie brings in to cheer up Brian, was built by a real New York robotics company. Its makers say that it was a member of the Screen Actors Guild.
+6|2|L|Hidden details|Jinx's movie had awful timing|The robot Stewie shows Brian comes from "SpaceCamp," a film about children launched into orbit by accident. It opened less than five months after the space shuttle Challenger was lost.
 6|8|L|Small facts|Mistaken for a fireman|Peter's mustache gets him taken for a firefighter, since every one of them seems to have one. He ends up at a real fire.
 6|8|L|Small facts|The mustache dies a hero|Peter rescues the owner of McBurgertown from a burning restaurant, but his beloved mustache does not make it out.
 6|8|R|Brands & games|Dancing baby video|If Stewie wins the bet, Brian has to send this kind of clip to everyone he knows.
@@ -374,12 +378,15 @@
 6|1|L|Behind the scenes|George Lucas laughed|The makers screened this for George Lucas in person. Writer Alec Sulkin recalled that he laughed all the way through and called it a high point of his career.
 6|1|L|Behind the scenes|One of TV Guide's hundred|TV Guide put this at number 99 on its 2009 list of the 100 greatest TV episodes.
 6|4|L|Behind the scenes|Planned as a season finale|The two-part story was made to end season 5. It was moved into season 6 and aired in November 2007.
+6|4|L|Hidden details|An octopus fact inspired Ringo|Ringo Starr wrote "Octopus's Garden" after a boat trip in Sardinia in 1968. The captain told him that octopuses collect stones and shiny objects from the sea floor to make gardens.
 6|6|L|Behind the scenes|The comics in the cast|Gabriel Iglesias is one of the guest voices. Phyllis Diller is back as Thelma, and Carrie Fisher as Angela.
+6|6|L|Hidden details|Quagmire's inner song sat in a basement|Eddie Rabbitt sang one line of "I Love a Rainy Night" into a tape recorder during a storm in the 1960s. He forgot about it until 1980, when he found the tape in his basement.
 6|7|L|Behind the scenes|Chris Sheridan's script|Chris Sheridan wrote this and Zac Moncrief directed it. It was the last new episode of 2007.
 6|7|L|Behind the scenes|Caught by the strike|The episode was not finished when the writers' strike began in November 2007. It was completed and aired later that month.
 6|7|L|Behind the scenes|Seven weeks until the next one|Fans waited from November 25, 2007, until January 13, 2008, for "McStroke."
 6|7|L|Callbacks across seasons|Twitty's second engagement|Conway Twitty had first interrupted the show in "Bill & Peter's Bogus Journey," just eight months earlier.
 6|7|L|Banned, cut, and changed|The ten-speed guy explains himself|On the DVD, Tricia Takanawa asks a man known for riding a ten-speed bike everywhere how long he has lived in Quahog. He used to live in the city and finds the town more relaxing.
+6|7|L|Hidden details|Tom Tucker's tune came at 4 a.m.|The Vapors song that Tom Tucker slips into started as a love song about an old girlfriend's photo. Songwriter David Fenton woke up in the night with the chorus in his head and used it, although it did not make much sense.
 6|8|L|Behind the scenes|Season six's biggest crowd|About 11.33 million viewers tuned in, even more than for "Blue Harvest."
 6|8|L|Behind the scenes|Connie and Gina's voices|Lisa Wilhoit plays Connie D'Amico, and Camille Guaty plays her friend Gina.
 6|8|L|Banned, cut, and changed|The secret mustache meeting|A DVD scene has Peter join a secret club for men with mustaches. Tom Tucker guards the door and runs the meeting, and the password is "mustache."
@@ -400,6 +407,7 @@
 6|11|L|Callbacks across seasons|Dylan stays away for years|Brian's son does not show up again until "Brian's a Bad Father," where he is a teenage TV star.
 6|11|L|Behind the scenes|Smaller parts in the family drama|Chace Crawford is Paul, Erinn Hayes is the mother Brian tries to impress, and Max Burkholder is a child at the magic show.
 6|12|L|Behind the scenes|A season cut short|Because of the 2007-2008 writers' strike, this finale closed season 6 after only 12 episodes.
+6|12|L|Hidden details|That scream belongs to an alligator victim|The famous scream from the worker on the pole dates to the 1951 film "Distant Drums." It was recorded for a man being bitten by an alligator, probably by singer Sheb Wooley.
 6|12|R|Brands & games|Snapple|Peter's parrot repeats what it heard in the car and asks for an empty bottle of this drink, for an unpleasant reason.
 6|12|R|Music|Down Under|Peter serenades Chris and his date with this Men at Work hit.
 6|5|L|Behind the scenes|Side by side in the top ten|BBC Three once ranked its ten best Family Guy episodes. "Stewie Kills Lois" came eighth and this one ninth.
