@@ -215,6 +215,7 @@
 22|5|L|Small facts|The University of College|Stewie turns his room into a dorm around his found mini fridge, with a roommate named Guy and a claim that he has enrolled at the University of College.
 22|5|L|Hidden details|The horror movie on Peter's list|10,000 Maniacs, the biggest number Peter comes up with, got its name from a cheap 1964 horror film. The movie was "Two Thousand Maniacs!," so the band added 8,000.
 22|5|L|Hidden details|Peter quotes Arthur Miller by accident|One band on Peter's list has a very serious name. Twenty One Pilots comes from the play "All My Sons," in which a man sells faulty airplane parts and 21 pilots die.
+22|5|L|Behind the scenes|Dua Lipa puts the joke to work|Dua Lipa shared the clip about Brian's comments on her own Instagram and used it to advertise cassettes of her single "Houdini."
 22|6|R|Movies|Alice in Wonderland|Meg wishes Chris a "Happy Unbirthday," an idea sung about in Disney's animated Alice.
 22|6|R|Music|The Unbirthday Song|Meg's greeting to Chris borrows from this Disney tune about celebrating every day that is not your birthday.
 22|6|R|Brands & games|Lane Bryant|Lois is a customer of this clothing chain, and its fall catalog is in the mail Stewie goes through.
@@ -612,6 +613,8 @@
 22|3|L|Hidden details|Peter's jet ski and London Bridge|Lake Havasu has odder things than unused jet skis. The city's founder bought London Bridge in 1968 and shipped its stones to Arizona so that people would come and buy homes.
 22|3|L|Hidden details|Selleck was nearly Indiana Jones|Tom Selleck lost out on "Raiders of the Lost Ark" because "Magnum, P.I." would not let him go. A strike then delayed his show so long that he could have made the movie after all.
 22|3|R|People|Josh Robert Thompson|The impressionist provides the voice of Tom Selleck in the commercial that talks Peter into a bad loan.
+22|3|R|Brands & games|Del Taco|Meghan Markle reminds Prince Harry that it is time for their daily sponsored post for this fast-food chain, worth $250,000.
+22|3|R|Brands & games|Netflix|A butler brings Prince Harry his millions from this company, and nobody can say what the money is for.
 22|4|R|People|Henry Winkler|He voices the leader of the friendly retirees who secretly want Peter and Lois's organs.
 22|9|R|People|Tony Danza|He is among the old sitcom stars who come walking out of the corn at the end.
 22|9|R|People|George Wendt|The man who played Norm on "Cheers" joins the group of sitcom stars in the cornfield.

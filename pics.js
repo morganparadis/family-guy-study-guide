@@ -80,6 +80,12 @@ const makePics = ({ clips, videos = [], frames = {}, stills, refPics, people, FA
   // a video of that exact moment comes before a silent clip of it
   const films = new Map(videos.filter(v => v[3]).reverse().flatMap(v => v[3].split(';').map(n => [v[2] + '|' + n, v]))), film = (e, name) => { const v = e && (films.get(e.s + 'x' + e.e + '|' + name) || films.get(key(e) + '|' + name)); return v ? { src: `https://i.ytimg.com/vi/${v[0]}/hqdefault.jpg`, alt: v[1], tag: '', film: v, exact: true } : null; };
   const exact = (e, name) => { const f = film(e, name); if (f) return f; const c = e && (byEp.get(e.s + 'x' + e.e) || []).find(c => c[4] && c[4].split(';').includes(name)); return c ? ofClip(c, '', true) : null; };
+  // one video can show several entries on a page. The first gets its cover, the next ones get other frames of it, and once those run out the entry gets its usual picture
+  const shown = (e, name, used) => {
+    const p = exact(e, name); if (!p || !used) return p; const take = q => { used.add(q.src); if (q.clip) used.add(q.clip[1]); return q; };
+    if (!used.has(p.src) && !(p.clip && used.has(p.clip[1]))) return take(p); if (!p.film) return null;
+    const n = [...(frames[p.film[0]] || '').matchAll(/([13])/g)].map(m => m[1]).find(n => !used.has(`https://i.ytimg.com/vi/${p.film[0]}/hq${n}.jpg`)); return n ? take({ ...p, src: `https://i.ytimg.com/vi/${p.film[0]}/hq${n}.jpg`, film: Object.assign([...p.film], { cover: 'hq' + n }) }) : null;
+  };
   // the person in this very episode, then the usual portrait of a smaller character, then the best other scene of this episode, and only then the person somewhere else
   const seen = (s, e, seed, used) => { if (!s) return null; const here = e && (bySlug.get(s) || []).some(c => c[3] === e.s + 'x' + e.e && !used?.has(c[1])); if (here && !used) return who(s, seed, e, used); if (here) { const p = fresh(e, used, seed, s); if (p) return p; } if (!SHORT[s] && !used?.has('face ' + s)) { used?.add('face ' + s); return who(s); } return e ? used ? fresh(e, used, seed, s) || who(s, seed, null, used) : who(s, seed) : who(s, seed, null, used); };
   const someone = (e, title, text, by, used) => seen(whoIn(title, e) || whoIn(text, e) || (by || []).map(n => names.get(n)).find(s => s && (PIC[s] || FACE[s])), e, title + ' ' + text, used);
@@ -95,12 +101,14 @@ const makePics = ({ clips, videos = [], frames = {}, stills, refPics, people, FA
   const ALSO = { loretta: ['ZjVWXs7C_QQ'] }, watch = slug => videos.filter(v => ALSO[slug]?.includes(v[0]) || whoIn(v[1]) === slug);
   // for somebody nobody has a picture of yet
   const plate = p => ({ plate: `<span class="plate"><b aria-hidden="true">${p.name.replace(/^(The|Dr\.|Mr\.|Mrs\.|Miss|Aunt|Rabbi|Prince|Lady|King|Mother) /, '').split(/[ -]/).filter(w => /^[A-ZÀ-Ý]/.test(w)).slice(0, 2).map(w => w[0]).join('')}</b><i>No picture yet</i></span>` });
+  // the two sides of a canon conflict. The title says whom it is about; when it names two people, each side gets one of them. When only one picture is left, it is the same for both
+  const versus = (c, used) => { const two = cast(c.title, null, 2); return [c.first, c.later].map((s, i) => { const w = two[i] || two[0] || whoIn(s.text, s.ep) || (c.who || []).find(x => who(x)); return moment(s.ep, used, s.text) || w && (who(w, s.text, s.ep, used) || who(w, s.text) || who(w)) || null; }); };
   return {
-    gag: (name, note, e, used) => exact(e, name) || seen(whoIn(name, e) || whoIn(note, e), e, name + ' ' + note, used) || moment(e, used, name + ' ' + note),
+    versus, gag: (name, note, e, used) => shown(e, name, used) || seen(whoIn(name, e) || whoIn(note, e), e, name + ' ' + note, used) || moment(e, used, name + ' ' + note),
     any: () => null, place, clip: ofClip, about, watch, plate, scene, moment, beats, cast, ref, who, whoIn, exact,
-    cut: (c, used) => exact(c.ep, c.title) || once(ref(c.ref), used) || someone(c.ep, c.title, c.text, c.by, used) || moment(c.ep, used, c.title + ' ' + c.text),
-    refer: (e, target, text, used) => exact(e, target) || once(ref(target), used) || someone(e, '', text, [], used) || moment(e, used, text),
-    lore: (x, used) => x.eps.map(e => exact(e, x.title)).find(Boolean) || once(refIn(x.title), used) || someone(x.eps[0], x.title, '', [], used) || once(refIn(x.text), used) || someone(x.eps[0], '', x.text, [], used) || x.eps.map(e => moment(e, used, x.title + ' ' + x.text)).find(Boolean),
+    cut: (c, used) => shown(c.ep, c.title, used) || once(ref(c.ref), used) || someone(c.ep, c.title, c.text, c.by, used) || moment(c.ep, used, c.title + ' ' + c.text),
+    refer: (e, target, text, used) => shown(e, target, used) || once(ref(target), used) || someone(e, '', text, [], used) || moment(e, used, text),
+    lore: (x, used) => x.eps.reduce((p, e) => p || shown(e, x.title, used), null) || once(refIn(x.title), used) || someone(x.eps[0], x.title, '', [], used) || once(refIn(x.text), used) || someone(x.eps[0], '', x.text, [], used) || x.eps.map(e => moment(e, used, x.title + ' ' + x.text)).find(Boolean),
     fact: (p, f, used) => { const other = whoIn(f.text.replaceAll(p.name, ''), f.eps[0]); return once(refIn(f.text), used) || f.eps.map(e => fresh(e, used, p.name + ' ' + f.text, p.slug)).find(Boolean) || (other && other !== p.slug ? who(other, f.text, f.eps[0], used) : null) || who(p.slug, f.text, f.eps[0], used); },
   };
 };

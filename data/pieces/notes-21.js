@@ -902,6 +902,7 @@
 21|1|L|Hidden details|Forrest Gump went to space|Peter's version of Forrest is tame beside the original. In the 1986 novel, Forrest joins NASA, crash-lands with an orangutan named Sue, and later becomes a professional wrestler called the Dunce.
 21|1|L|Hidden details|What the Oscar stands on|There is a film reel on the real Oscar, but it is under the knight's feet. Its five spokes stand for the Academy's first five branches: actors, writers, directors, producers, and technicians.
 21|1|L|Hidden details|People keep eating Good & Plenty|Peter's Forrest says that most people toss this candy, but somebody must like it. Good & Plenty dates from 1893 and is called the oldest candy brand in the country made without a break.
+21|1|L|Callbacks across seasons|Two Princes gets a second run|The Spin Doctors hit that runs through the movie parodies was also the song Peter practiced his DJ patter over in "Follow the Money," five seasons earlier.
 21|15|R|History & news|Emmy Awards|Peter gets only black coffee and toast at Bob's restaurant, because he has none of these trophies to show.
 21|15|R|TV|House Hunters|A cutaway imagines an Australian edition of the real estate show.
 21|15|L|Small facts|Peter looks in from a giraffe|At the end, Peter turns up outside the Pewterschmidt mansion on a giraffe. He agrees that Carter's dinner table is too long.
@@ -929,6 +930,7 @@
 21|12|R|People|Tony Hale|The "Veep" star voices Allen, stepfather to Mayor Wild West.
 21|12|L|Small facts|Story time in the backyard|Old West camps out in the Griffins' yard. That is where he explains how he tried, and failed, to stop being an outlaw for his son's sake.
 21|12|L|Hidden details|Whiskey from a dry county|Wild West's wound cleaner comes from a place that frowns on drinking it. The Jack Daniel's distillery is in a dry Tennessee county, and it needs a special exception in state law to sell bottles there.
+21|12|L|Hidden details|Next week's show has a new name|At the end, Peter invites viewers back for "David Geffen's Family Guy," as if the mogul had bought the whole series.
 21|13|R|Movies|Dumbo|Timothy, the mouse from this Disney classic, gets mixed up in Peter's dinner disaster. Jay Pharoah does the voice.
 21|16|R|People|Richard Kind|He voices Rabbi Goldstein, whom Peter visits for advice about his parrot.
 21|17|R|People|Casey Wilson|She voices Dottie, the rental owner who gives Lois a terrible review.

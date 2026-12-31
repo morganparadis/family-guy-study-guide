@@ -643,6 +643,7 @@
 19|8|L|Small facts|Brian acts alone, almost|Brian's exposé divides Quahog, but he cannot get enough backing to remove the statue. That is when he recruits Stewie for a do-it-yourself job.
 19|8|L|Small facts|Stewie worries about jail|Dumping the statue gets Brian the result he wanted. Stewie enjoys it less once he hears from Brian that getting caught might mean jail.
 19|8|L|Small facts|A house divided|The statue fight splits the Griffin house as well as the town. Peter wants the brewery founder left standing, and Brian wants him gone.
+19|8|L|Behind the scenes|Cardi B answers the joke|After the joke about her was posted on X, Cardi B replied there with a deadpan crack about having become irrelevant.
 19|15|L|Small facts|Coffee as an escape|Before the award takes over her life, the coffee shop is Lois's one calm stop in a day full of chores.
 19|15|L|Small facts|Suspicious roommates|Lois does not set out to take three hostages. She ties up the second and third only after they begin to suspect her.
 19|15|L|Hidden details|Giving Seth's voices a rest|Meg wonders whether the episode is resting Seth MacFarlane's voices. All of the characters he plays show up and nod at her.
@@ -650,6 +651,7 @@
 19|15|L|Behind the scenes|It began with a real coffee shop|Someone close to Richard Appel kept trying to be named customer of the week at a Peet's Coffee, with bigger tips and praise for a barista's art. Appel walked in and won it within a day.
 19|15|R|Brands & games|Amazon Alexa|Lois starts her day with news and celebrity birthdays from this voice assistant.
 19|8|R|People|Lou Diamond Phillips|The actor voices the Narragansett leader who points out that nobody asked his people about the statue.
+19|8|R|People|Cardi B|The rapper's social media comes up in Brian's job interview at the news site, in a joke about how smart he thinks he is.
 19|9|R|Music|The First Noel|The title respells this carol to say that Christmas has "No L." The missing L is Lois.
 19|9|L|Callbacks across seasons|Cabo is a handy holiday excuse|Lois claims to be with a cousin in Cabo San Lucas for Christmas. In "Gift of the White Guy," it is Bonnie who spends the holidays there, with a shirtless "nephew."
 19|9|L|Behind the scenes|One of the season's bigger nights|About 1.84 million people watched on December 13, 2020. Only two other season 19 episodes did better.

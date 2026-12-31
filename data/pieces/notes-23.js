@@ -564,7 +564,9 @@
 23|18|L|Behind the scenes|A July finale|Season 23 ended in the middle of summer. Its last three episodes aired on three Thursdays in a row in July 2025.
 23|18|L|Hidden details|Twain sold a book with no words|Mark Twain's side business in this story has a real cousin. He patented three inventions, and the one that sold best was a scrapbook with glue already on the pages.
 23|18|L|Hidden details|Twain came and went with a comet|Stewie's machine is not the only ride tied to Mark Twain. He was born around the 1835 visit of Halley's Comet, said that he expected to leave with it, and died when it returned in 1910.
+23|18|L|Callbacks across seasons|Harry has been here before|Prince Harry's complaint that the show is picking on him again is earned. Less than two years earlier, "A 'Stache from the Past" showed him and Meghan Markle beside their pool.
 23|18|R|Brands & games|Bud Light|The beer brand comes up in one of the episode's cutaways.
+23|18|R|People|Prince Harry|Stewie counts the prince's wedding to Meghan Markle among the worst things in history, next to the Crusades.
 23|10|R|People|Sunny Balwani|In the spoof of The Dropout, Peter plays this executive, who takes over Elizabeth's blood testing company and steers it where she does not want to go.
 23|10|L|Hidden details|Peter's three parts|Peter has a role in every spoof. He is the murdered neighbor Tim, then the pushy executive Sunny, and finally the chef Carmy.
 23|10|L|Hidden details|Stewie the food critic|Stewie plays the local reviewer whom Carmy hopes to impress in the last spoof, after hosting a podcast in the first.

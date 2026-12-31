@@ -18,6 +18,7 @@ for (const [text, want] of [['Scenes from The Prince of Tides', ''], ['Scenes fr
   ['A role for Tom Hanks', 'Tom Hanks'], ["Then Tom Hanks's film", 'Tom Hanks'], ['Writers in Starbucks', 'Starbucks'], ['Return of the Kool-Aid Man', 'Kool-Aid'], ['On American Airlines Flight 11', 'American Airlines'], ["A trip with Star Trek's captain", 'Star Trek']]) is('photo for ' + text, photoIn(text), want);
 // clips and videos
 is('a clip of the moment', pics.exact(ep, 'Boats')?.clip?.[1], 'P-HERE'); is('both names on a video', pics.exact(ep, 'One')?.film?.[0] + pics.exact(ep, 'Two')?.film?.[0], 'VIDEO000001VIDEO000001');
+{ const used = new Set(), two = ['One', 'Two', 'One'].map(target => pics.refer(ep, target, '', used)?.src.slice(-7)); is('one video, two entries, two frames, then the usual picture', two.map(x => x || '-').join(), 'ult.jpg,hq1.jpg,0/1.jpg'); }
 is('part of a name is not a match', pics.exact(ep, 'Boat'), null); is('the right name in the wrong episode', pics.exact(far, 'Boats'), null);
 const cut = (title, used = new Set(), e = ep) => pics.cut({ ep: e, title, text: '', by: [], ref: '' }, used);
 is('Lois in this episode', cut('Lois plays the piano').clip?.[1], 'L-HERE'); is('Peter in this episode', cut('Peter rows a rowboat').clip?.[1], 'P-HERE');

@@ -184,7 +184,7 @@
 18|10|L|Small facts|Connie's campaign against Lois|After her third offense gets her expelled, Connie makes fake Facebook groups in Lois's name, sticks false bumper stickers on her car, and buys every paper towel in the store.
 18|10|L|Behind the scenes|Written by Kevin Biggins|Joseph Lee directed from a script by Kevin Biggins, under production code JACX08.
 18|10|L|Small facts|Lois becomes a murder suspect|Lois threatens Connie in public, and then Connie is reported killed in a crash caused by tampered brakes. Lois is the main suspect.
-18|10|L|Small facts|How Connie faked her death|Joe reveals that Connie is alive. She had put a blonde wig on a body and left it in her car to fool the police.
+18|10|L|Small facts|How Connie faked her death|Joe reveals that Connie is alive. She had left a pig in a blonde wig in her car to fool the police, and the pig was somebody: Peppa.
 18|10|L|Small facts|Peter's failed investigation|Realizing he would have to look after himself with Lois locked up, Peter tries to prove she is innocent and gets nowhere.
 18|11|R|Brands & games|Volkswagen Karmann Ghia|Brian spots one of these German cars, whose body was styled by the Italian firm Ghia.
 18|11|R|Music|Hava Nagila|The Jewish party song in this episode borrows the tune of this folk classic.
@@ -381,6 +381,7 @@
 18|10|L|Small facts|Prison-buffed Lois|Lois comes home from jail muscular and amorous, and Peter ends the episode as her victim.
 18|10|L|Small facts|The crime report nobody hears|Lois does not want to call the police because she cannot compete with ringing phones and typewriters. The station is just that loud for her, and then quiet when Peter reports something.
 18|10|R|Brands & games|Nerf|Peter finds out that Lois has been hiding his toy gun from this brand.
+18|10|R|TV|Scooby-Doo|Peter decides that a man and a dog solving a crime must be like this cartoon. He starts pulling at people's faces to unmask them, but they are not wearing masks.
 18|10|L|Callbacks across seasons|Innocent this time|Lois did not hurt Connie, but her record is not clean. She confesses to killing a jaywalker in "Boy (Dog) Meets Girl (Dog)" and turns out to have killed a waitress in "Undergrounded."
 18|10|L|Callbacks across seasons|Connie gets back into school|Being expelled does not stick. Connie is on the class trip to Washington, D.C., in "Live, Laugh, Love."
 18|10|L|Small facts|Lois sees herself in Connie|Lois was a popular girl once too. She feels that she understands Connie and hopes to win her over with music.
@@ -608,6 +609,7 @@
 18|17|L|Small facts|Van Halen saves the marriage|Peter speeds to the airport with "Panama" playing and catches his family before they can go.
 18|17|L|Hidden details|Where the ship is sailing|Peter's ship of the dead is in the Panama Canal. The song "Panama" turns up elsewhere in the episode too.
 18|17|L|Hidden details|Faces on the passenger list|Among those aboard the ship of the dead are Big Fat Paulie, Paddy Tanniger, and Nigel Pinchley.
+18|17|L|Callbacks across seasons|Jeremy is on the ship|Stewie locked the babysitter's boyfriend in a car trunk in season 4. Peter sees him among the dead in his coma dream, which suggests that nobody ever let him out.
 18|4|L|Small facts|Peter wrote the survey|The focus group's questions about The Q come straight from Peter, and they are not very professional.
 18|4|L|Small facts|Chris spoils his own show|Chris points out that somebody in The Q is bound to become a film star. Then he starts to fade away and is delighted to be the one leaving.
 18|4|L|Small facts|Sheriff Peter|In "The Q," Peter kills the attacking wolf and turns out to be the local sheriff. The dead wolf changes into Brian.

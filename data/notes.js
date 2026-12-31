@@ -7259,7 +7259,7 @@ const NOTES_RAW = String.raw`
 18|10|L|Small facts|Connie's campaign against Lois|After her third offense gets her expelled, Connie makes fake Facebook groups in Lois's name, sticks false bumper stickers on her car, and buys every paper towel in the store.
 18|10|L|Behind the scenes|Written by Kevin Biggins|Joseph Lee directed from a script by Kevin Biggins, under production code JACX08.
 18|10|L|Small facts|Lois becomes a murder suspect|Lois threatens Connie in public, and then Connie is reported killed in a crash caused by tampered brakes. Lois is the main suspect.
-18|10|L|Small facts|How Connie faked her death|Joe reveals that Connie is alive. She had put a blonde wig on a body and left it in her car to fool the police.
+18|10|L|Small facts|How Connie faked her death|Joe reveals that Connie is alive. She had left a pig in a blonde wig in her car to fool the police, and the pig was somebody: Peppa.
 18|10|L|Small facts|Peter's failed investigation|Realizing he would have to look after himself with Lois locked up, Peter tries to prove she is innocent and gets nowhere.
 18|11|R|Brands & games|Volkswagen Karmann Ghia|Brian spots one of these German cars, whose body was styled by the Italian firm Ghia.
 18|11|R|Music|Hava Nagila|The Jewish party song in this episode borrows the tune of this folk classic.
@@ -9431,6 +9431,7 @@ const NOTES_RAW = String.raw`
 22|5|L|Small facts|The University of College|Stewie turns his room into a dorm around his found mini fridge, with a roommate named Guy and a claim that he has enrolled at the University of College.
 22|5|L|Hidden details|The horror movie on Peter's list|10,000 Maniacs, the biggest number Peter comes up with, got its name from a cheap 1964 horror film. The movie was "Two Thousand Maniacs!," so the band added 8,000.
 22|5|L|Hidden details|Peter quotes Arthur Miller by accident|One band on Peter's list has a very serious name. Twenty One Pilots comes from the play "All My Sons," in which a man sells faulty airplane parts and 21 pilots die.
+22|5|L|Behind the scenes|Dua Lipa puts the joke to work|Dua Lipa shared the clip about Brian's comments on her own Instagram and used it to advertise cassettes of her single "Houdini."
 22|6|R|Movies|Alice in Wonderland|Meg wishes Chris a "Happy Unbirthday," an idea sung about in Disney's animated Alice.
 22|6|R|Music|The Unbirthday Song|Meg's greeting to Chris borrows from this Disney tune about celebrating every day that is not your birthday.
 22|6|R|Brands & games|Lane Bryant|Lois is a customer of this clothing chain, and its fall catalog is in the mail Stewie goes through.
@@ -10829,6 +10830,7 @@ const NOTES_RAW = String.raw`
 18|10|L|Small facts|Prison-buffed Lois|Lois comes home from jail muscular and amorous, and Peter ends the episode as her victim.
 18|10|L|Small facts|The crime report nobody hears|Lois does not want to call the police because she cannot compete with ringing phones and typewriters. The station is just that loud for her, and then quiet when Peter reports something.
 18|10|R|Brands & games|Nerf|Peter finds out that Lois has been hiding his toy gun from this brand.
+18|10|R|TV|Scooby-Doo|Peter decides that a man and a dog solving a crime must be like this cartoon. He starts pulling at people's faces to unmask them, but they are not wearing masks.
 18|10|L|Callbacks across seasons|Innocent this time|Lois did not hurt Connie, but her record is not clean. She confesses to killing a jaywalker in "Boy (Dog) Meets Girl (Dog)" and turns out to have killed a waitress in "Undergrounded."
 18|10|L|Callbacks across seasons|Connie gets back into school|Being expelled does not stick. Connie is on the class trip to Washington, D.C., in "Live, Laugh, Love."
 18|10|L|Small facts|Lois sees herself in Connie|Lois was a popular girl once too. She feels that she understands Connie and hopes to win her over with music.
@@ -14189,7 +14191,9 @@ const NOTES_RAW = String.raw`
 23|18|L|Behind the scenes|A July finale|Season 23 ended in the middle of summer. Its last three episodes aired on three Thursdays in a row in July 2025.
 23|18|L|Hidden details|Twain sold a book with no words|Mark Twain's side business in this story has a real cousin. He patented three inventions, and the one that sold best was a scrapbook with glue already on the pages.
 23|18|L|Hidden details|Twain came and went with a comet|Stewie's machine is not the only ride tied to Mark Twain. He was born around the 1835 visit of Halley's Comet, said that he expected to leave with it, and died when it returned in 1910.
+23|18|L|Callbacks across seasons|Harry has been here before|Prince Harry's complaint that the show is picking on him again is earned. Less than two years earlier, "A 'Stache from the Past" showed him and Meghan Markle beside their pool.
 23|18|R|Brands & games|Bud Light|The beer brand comes up in one of the episode's cutaways.
+23|18|R|People|Prince Harry|Stewie counts the prince's wedding to Meghan Markle among the worst things in history, next to the Crusades.
 24|7|L|Small facts|Brian's nose at the pharmacy|Brian first shows off his talent for smelling illness at Goldman's Pharmacy, where he diagnoses the people around him.
 24|7|L|Small facts|What really bothered Peter|Peter admits that Lois's secret number was not his main complaint. He was sore that he had done a dare and she had not.
 24|7|L|Small facts|Brian hears it from the doctor|Meg's lie lasts one day. Dr. Hartman's news reaches Brian by phone, and he scolds her for being selfish.
@@ -14678,6 +14682,7 @@ const NOTES_RAW = String.raw`
 18|17|L|Small facts|Van Halen saves the marriage|Peter speeds to the airport with "Panama" playing and catches his family before they can go.
 18|17|L|Hidden details|Where the ship is sailing|Peter's ship of the dead is in the Panama Canal. The song "Panama" turns up elsewhere in the episode too.
 18|17|L|Hidden details|Faces on the passenger list|Among those aboard the ship of the dead are Big Fat Paulie, Paddy Tanniger, and Nigel Pinchley.
+18|17|L|Callbacks across seasons|Jeremy is on the ship|Stewie locked the babysitter's boyfriend in a car trunk in season 4. Peter sees him among the dead in his coma dream, which suggests that nobody ever let him out.
 19|12|L|Small facts|Dr. Hartman gets one right|For once, Dr. Hartman does a fine job. He repairs Stewie's overdone face, and it is Stewie who ruins the work.
 19|12|L|Small facts|Chris and Peter just watch|Peter and Chris are at the airport when Quagmire presents his fake cap to be signed. All they can do is stand there and wait for disaster.
 19|12|L|Small facts|The gum toll|Chris needs a bathroom, but Joe will not let him use it until Peter buys something. Joe's choice is an overpriced pack of gum.
@@ -15171,6 +15176,7 @@ const NOTES_RAW = String.raw`
 21|1|L|Hidden details|Forrest Gump went to space|Peter's version of Forrest is tame beside the original. In the 1986 novel, Forrest joins NASA, crash-lands with an orangutan named Sue, and later becomes a professional wrestler called the Dunce.
 21|1|L|Hidden details|What the Oscar stands on|There is a film reel on the real Oscar, but it is under the knight's feet. Its five spokes stand for the Academy's first five branches: actors, writers, directors, producers, and technicians.
 21|1|L|Hidden details|People keep eating Good & Plenty|Peter's Forrest says that most people toss this candy, but somebody must like it. Good & Plenty dates from 1893 and is called the oldest candy brand in the country made without a break.
+21|1|L|Callbacks across seasons|Two Princes gets a second run|The Spin Doctors hit that runs through the movie parodies was also the song Peter practiced his DJ patter over in "Follow the Money," five seasons earlier.
 24|1|R|Brands & games|Oreo|Stewie's scheme to steal the cookies from Lois's shopping sets the whole story in motion. At the end, she still will not give him one.
 24|1|L|Small facts|Candy that was not candy|Stewie's first high is an accident. He finds Brian's gummies from the dispensary and takes them for ordinary sweets.
 24|1|L|Small facts|Daycare catches Stewie|Stewie's condition is noticed at daycare. He is sent home, and Lois loses custody of him for a while to Joe and Bonnie.
@@ -15247,6 +15253,7 @@ const NOTES_RAW = String.raw`
 19|8|L|Small facts|Brian acts alone, almost|Brian's exposé divides Quahog, but he cannot get enough backing to remove the statue. That is when he recruits Stewie for a do-it-yourself job.
 19|8|L|Small facts|Stewie worries about jail|Dumping the statue gets Brian the result he wanted. Stewie enjoys it less once he hears from Brian that getting caught might mean jail.
 19|8|L|Small facts|A house divided|The statue fight splits the Griffin house as well as the town. Peter wants the brewery founder left standing, and Brian wants him gone.
+19|8|L|Behind the scenes|Cardi B answers the joke|After the joke about her was posted on X, Cardi B replied there with a deadpan crack about having become irrelevant.
 19|15|L|Small facts|Coffee as an escape|Before the award takes over her life, the coffee shop is Lois's one calm stop in a day full of chores.
 19|15|L|Small facts|Suspicious roommates|Lois does not set out to take three hostages. She ties up the second and third only after they begin to suspect her.
 19|15|L|Hidden details|Giving Seth's voices a rest|Meg wonders whether the episode is resting Seth MacFarlane's voices. All of the characters he plays show up and nod at her.
@@ -16017,6 +16024,7 @@ const NOTES_RAW = String.raw`
 24|15|L|Small facts|Why the narrator plays violin|Mayor Wild West says that he had to learn the violin because the French Revolution lesson had used up the money for music.
 24|15|L|Small facts|A guillotine for an annoying post|One of the revolution's victims is a man named Josh, whose offense is sharing a beach photo and calling it his office.
 19|8|R|People|Lou Diamond Phillips|The actor voices the Narragansett leader who points out that nobody asked his people about the statue.
+19|8|R|People|Cardi B|The rapper's social media comes up in Brian's job interview at the news site, in a joke about how smart he thinks he is.
 20|3|L|Behind the scenes|A guest at the party|Haley Tju voices the engagement party guest who compliments all the dogs that are ruining Quagmire's life.
 20|3|L|Contradictions and retcons|Brian picked the wrong grave|Brian blames William Hoover for the vacuum cleaner, but Hoover only bought the patent. The inventor was James Murray Spangler, a department store janitor with asthma whose cousin was Hoover's wife.
 20|3|L|Hidden details|The real Matt Foley is a priest|Peter's Halloween outfit has a real namesake. Chris Farley named his motivational speaker after a college rugby teammate who grew up to be a Catholic priest and an Army chaplain.
@@ -16048,6 +16056,7 @@ const NOTES_RAW = String.raw`
 21|12|R|People|Tony Hale|The "Veep" star voices Allen, stepfather to Mayor Wild West.
 21|12|L|Small facts|Story time in the backyard|Old West camps out in the Griffins' yard. That is where he explains how he tried, and failed, to stop being an outlaw for his son's sake.
 21|12|L|Hidden details|Whiskey from a dry county|Wild West's wound cleaner comes from a place that frowns on drinking it. The Jack Daniel's distillery is in a dry Tennessee county, and it needs a special exception in state law to sell bottles there.
+21|12|L|Hidden details|Next week's show has a new name|At the end, Peter invites viewers back for "David Geffen's Family Guy," as if the mogul had bought the whole series.
 21|13|R|Movies|Dumbo|Timothy, the mouse from this Disney classic, gets mixed up in Peter's dinner disaster. Jay Pharoah does the voice.
 21|16|R|People|Richard Kind|He voices Rabbi Goldstein, whom Peter visits for advice about his parrot.
 21|17|R|People|Casey Wilson|She voices Dottie, the rental owner who gives Lois a terrible review.
@@ -16056,6 +16065,8 @@ const NOTES_RAW = String.raw`
 21|18|L|Small facts|A lost dog named Rover|Stewie and Brian find a flyer that offers $1,000 for a missing dog. Rover looks a lot like Brian, so they decide to collect the money with a disguise.
 21|18|L|Small facts|Brian becomes an ad|Chase ties Brian to a drone and sends him out over the ocean to film a commercial. The drone goes out of control when Chris jumps on Chase.
 22|3|R|People|Josh Robert Thompson|The impressionist provides the voice of Tom Selleck in the commercial that talks Peter into a bad loan.
+22|3|R|Brands & games|Del Taco|Meghan Markle reminds Prince Harry that it is time for their daily sponsored post for this fast-food chain, worth $250,000.
+22|3|R|Brands & games|Netflix|A butler brings Prince Harry his millions from this company, and nobody can say what the money is for.
 22|4|R|People|Henry Winkler|He voices the leader of the friendly retirees who secretly want Peter and Lois's organs.
 22|9|R|People|Tony Danza|He is among the old sitcom stars who come walking out of the corn at the end.
 22|9|R|People|George Wendt|The man who played Norm on "Cheers" joins the group of sitcom stars in the cornfield.
@@ -16206,6 +16217,7 @@ const NOTES_RAW = String.raw`
 24|15|L|Hidden details|Booth waited for the laugh|The studio audience in Brian's version fits the grim truth. John Wilkes Booth knew "Our American Cousin" well and timed his shot to one of its biggest laughs.
 24|15|R|People|Abbott and Costello|General Lee's name leads to a mix-up in the style of this comedy team. The World War II lesson does it again with Stalin's.
 24|15|R|Books & stage|Our American Cousin|Lincoln is shot at this play, as he was in real life, but here it is performed for a live studio audience.
+24|15|R|Brands & games|YouTube|King Louis raises taxes so that he can afford "VouzTube Premium," a French twist on this site's paid plan.
 25|0|L|Callbacks across seasons|The Devil and Peter go way back|The show had a Devil long before this one. In "A Picture Is Worth 1,000 Bucks," Peter offers him his soul, and he finds out that Peter has already sold it.
 25|0|L|Hidden details|The star of Hell's ad knows about losing|Susan Lucci, seen in the TV movie that torments the dead, was up for the Daytime Emmy 18 times for "All My Children" and lost every time. She finally won in 1999.
 25|0|L|Quahog history|Block Island has its own ghost ship|Stewie and Brian picked a spooky destination. Block Island is known for the 1738 wreck of the Princess Augusta and for the Palatine Light, a ghostly ship said to burn offshore.

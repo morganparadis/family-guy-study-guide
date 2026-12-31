@@ -656,4 +656,5 @@
 24|15|L|Hidden details|Booth waited for the laugh|The studio audience in Brian's version fits the grim truth. John Wilkes Booth knew "Our American Cousin" well and timed his shot to one of its biggest laughs.
 24|15|R|People|Abbott and Costello|General Lee's name leads to a mix-up in the style of this comedy team. The World War II lesson does it again with Stalin's.
 24|15|R|Books & stage|Our American Cousin|Lincoln is shot at this play, as he was in real life, but here it is performed for a live studio audience.
+24|15|R|Brands & games|YouTube|King Louis raises taxes so that he can afford "VouzTube Premium," a French twist on this site's paid plan.
 `;

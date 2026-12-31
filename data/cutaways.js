@@ -2952,6 +2952,7 @@ const CUTAWAYS_RAW = String.raw`
 23|17|Cleveland's barbecue daydream|Cleveland Brown|Asked what could be better than puzzles with sober friends, Cleveland pictures himself grilling with his family.||cookout grill jigsaw sober
 23|18|Dating in the 1800s|Brian Griffin|Jules Verne meets Ashley for a blind date, and both are startled to find another man.|Jules Verne|author victorian restaurant name confusion
 23|18|Volcanic Pilates|Brian Griffin|Two ancient people stay focused on Pilates and miss the volcano exploding behind them.|Mount Vesuvius; Pompeii|exercise eruption lava stretching workout
+23|18|Prince Harry watches from the couch|Stewie Griffin|Prince Harry is at home watching the show when his marriage lands on a list of history's worst events. He groans that it is happening again, then asks the viewers whether their own wives are any better.|Prince Harry; Meghan Markle|royals duke sussex hitler crusades fourth wall sofa
 24|0|Michael Jackson's monkey|Stewie Griffin|The show's version of Michael Jackson's pet chimp speaks about life at Neverland Ranch.|Michael Jackson; Bubbles|interview documentary pop star witness
 24|0|Box sorting day|Lois Griffin|Delivery companies are matched up with the kinds of customers who will use them.|Harry Potter Sorting Hat|ups fedex usps packages mail shipping
 24|0|Quagmire's Alexa|Glenn Quagmire|Quagmire tells his smart speaker a lie about heading to the game.|Amazon Alexa|amazon echo voice assistant jealous device
@@ -3048,7 +3049,9 @@ const CUTAWAYS_RAW = String.raw`
 20|6|The postgame press conference||Peter takes questions about the episode like a coach after a game, and walks out when somebody brings up the later time slot.||sports interview reporters microphone storms off fourth wall ending
 21|2|Euchre in Hell||Lois's explanation of euchre is too much for Peter, who shoots himself. In Hell, Satan starts explaining the same rules.|Euchre|card game devil dies boring instructions cabin
 21|2|Chris's happy place||Chris calms down by picturing himself playing Fortnite while small children scream at him.|Fortnite|video game headset imagine relax online kids yelling
+21|2|Stallone jumps off the cliff||On the Blockbuster trip, the show cuts away to Sylvester Stallone's famous cliff jump from First Blood.|First Blood|rambo action movie leap fall chase
 21|10|A shortcut through Stoolbend||The guys' scooter rolls through Stoolbend, Virginia, and the old jingle plays. Quagmire lets Cleveland sleep through it.|The Cleveland Show|spinoff canceled town memory theme song ride
+21|12|A plain photo of David Geffen|Peter Griffin|Peter says that they messed up like David Geffen, but all that appears is an ordinary picture of him. Peter tells a puzzled Joe that Geffen paid the show $10 million to be left alone.|David Geffen|billionaire record producer dreamworks bribe old west
 21|15|Dream story or Titanic||Stewie is stuck in his high chair while Lois describes a dream. He takes himself and Brian to the sinking Titanic instead.|Sinking of the Titanic|return pad time travel escape ship iceberg boring breakfast
 21|15|Cartoon dads at the burger counter||Peter hides from Lois's dream story at Bob's Burgers, next to Homer Simpson. He has no Emmys, so he gets black coffee and toast.|Bob's Burgers; The Simpsons|homer bob belcher diner restaurant awards crossover
 21|16|The longest book reading||Brian reads his entire book aloud. By the time he is done, Chris is middle-aged and has twins who play volleyball.||years pass old future author boring bookstore chasing my tale
