@@ -34,7 +34,7 @@ export const bankSteps = function* (d) {
   const whoFor = byWord(people, p => p.first), epFor = byWord(eps.filter(e => e.f.length > 5), e => [e.f.split(' ')[0]]), spotFor = byWord(places, p => p.words.map(w => w.split(' ')[0]));
 
   // ---- the questions, word for word from the two lists ----
-  const items = [], byId = new Map();
+  const items = [], byId = new Map(), common = new Map(); // common: how many questions have each word
   const read = function* (raw, from) { let n = 0; for (const l of lines(raw)) { if (++n % 40 === 0) yield;
     const [q, ans, wrong, level, extra, reasons = ''] = l.split('|').map(x => (x || '').trim()); if (!q || !ans) continue;
     const spell = ans.split('~').map(x => x.trim()).filter(Boolean), a = spell[0], taken = new Set(spell.map(flat)), opts = [], told = reasons.split(';;').map(x => x.trim()), notes = {};
@@ -48,7 +48,7 @@ export const bankSteps = function* (d) {
     const topic = at ? 'Places' : /\b(voic(e|es|ed|ing)|actor|actress|writer|wrote|written|directed|creator|created|composer|network|aired|emmy)\b/i.test(text) ? 'Behind the scenes' : mine.length ? 'Episodes' : who.length ? 'Characters' : 'Show facts';
     const it = { id, key: id, seen: seenKey(id), kind: 'fact', own: true, from, level: lv, topic, q, a, wrong: opts.slice(0, 3), extra, notes, who, seasons: [...seasons], eps: mine.map(e => e.key), named: mine.filter(e => (q + ' ' + extra).split('"').some(x => flat(x) === e.f)).map(e => e.key), places: near, place: at ? at.slug : '',
       short: q.length <= Q_MAX && a.length <= OPT_MAX && opts.slice(0, 3).every(o => o.length <= OPT_MAX), link: mine[0] ? '../#ep/' + mine[0].key : at ? '../#town/' + at.slug : who[0] ? '../#who/' + who[0] : '../#cards' };
-    items.push(it); byId.set(id, it);
+    items.push(it); byId.set(id, it); for (const w of words) common.set(w, (common.get(w) || 0) + 1);
   } };
   yield* read(d.FACTS_RAW, 'facts'); yield* read(d.HARD_RAW, 'hard'); yield* read(d.MORE_RAW || '', 'more');
 
@@ -66,7 +66,7 @@ export const bankSteps = function* (d) {
   const isAbout = (it, a) => subject(it, a) && !tells(it, a);
   const subject = (it, a) => { const k = aboutKind(a); return k === 'episode' ? it.named.includes(a) : k === 'season' ? it.seasons.includes(+a) : (k === 'who' || k === 'both') && it.who.includes(a) || (k === 'place' || k === 'both') && it.places.includes(a); };
   const about = a => items.filter(it => isAbout(it, String(a)));
-  return { items, byId, make, about, aboutKind, isAbout, people, places, eps, kinds: ['fact'], topics: [...new Set(items.map(it => it.topic))], size: items.length };
+  return { items, byId, common, make, about, aboutKind, isAbout, people, places, eps, kinds: ['fact'], topics: [...new Set(items.map(it => it.topic))], size: items.length };
 };
 
 // ---- which question comes next ----
@@ -75,12 +75,21 @@ export const bankSteps = function* (d) {
 // for review, then whatever was seen longest ago. It returns null only when there are no questions at all.
 const PLACE_KINDS = ['where', 'place', 'places'];
 // before: ids missed on earlier visits. A question never comes back on the visit it was asked.
+// Two questions can be about the same moment in different words, and that feels like a repeat. The rarer the words they share, the closer they are.
+const SMALL = new Set('the and for his her him she they them that this with what which who whom whose does did was were has had have from into when where how why season episode one about after before says say get gets not but out all any name'.split(' '));
+const makeKin = (items, df) => {
+  const bags = new Map(), bag = it => { let b = bags.get(it); if (!b) bags.set(it, b = new Set(flat(`${it.q} ${it.a} ${it.extra}`).split(' ').filter(w => w.length > 2 && !SMALL.has(w)))); return b; };
+  const weigh = w => Math.log(items.length / (1 + (df.get(w) || 0))) ** 2, size = b => { let n = 0; for (const w of b) n += weigh(w); return Math.sqrt(n) || 1; };
+  return (a, b) => { const x = bag(a), y = bag(b); let n = 0; for (const w of x) if (y.has(w)) n += weigh(w); return n / (size(x) * size(y)) > .42; };
+};
 export const makeSession = (bank, rnd = Math.random, seen = {}, saved = () => {}, before = []) => {
   const missed = before.filter(id => bank.byId.has(id)).map((id, i) => ({ id, due: 8 + i * 6 })), now = new Set(); let turn = 0, count = 0;
   for (const k of Object.keys(seen)) turn = Math.max(turn, seen[k]);
   { const live = new Set(bank.items.map(it => it.seen)); for (const k of Object.keys(seen)) if (!live.has(k)) delete seen[k]; } // questions that were rewritten or removed are forgotten
-  const mark = it => { seen[it.seen] = ++turn; now.add(it.id); saved(); };
-  const pickOf = list => list[Math.floor(rnd() * list.length)];
+  const mark = it => { last.push(it); if (last.length > 60) last.shift(); seen[it.seen] = ++turn; now.add(it.id); saved(); };
+  const kin = makeKin(bank.items, bank.common), last = bank.items.filter(it => seen[it.seen]).sort((a, b) => seen[b.seen] - seen[a.seen]).slice(0, 60).reverse(); // the newest ones asked, this visit and before
+  const near = it => last.some((x, i) => x !== it && (i > last.length - 15 && flat(x.a) === flat(it.a) || kin(x, it)));
+  const pickOf = list => { let it; for (let i = 0; i < 12; i++) { it = list[Math.floor(rnd() * list.length)]; if (!near(it)) break; } return it; };
   return {
     seen, missed, asked: { delete: key => { const it = bank.byId.get(key); if (it) { delete seen[it.seen]; now.delete(it.id); saved(); } } },
     shown(id) { const it = bank.byId.get(id); if (it && !now.has(id)) mark(it); const i = missed.findIndex(m => m.id === id); if (i >= 0) missed.splice(i, 1); }, // asked some other way, such as the daily run
@@ -99,9 +108,7 @@ export const makeSession = (bank, rnd = Math.random, seen = {}, saved = () => {}
         const on = rest.filter(it => onTopic(it) && (!opts.short || it.short)), cost = it => (now.has(it.id) ? 1e7 : 0) + (seen[it.seen] ? 1e5 + seen[it.seen] * 10 : 0) + Math.abs(it.level - level) + (!opts.short && it.short ? 3 : 0) + rnd() * .9; let got = null, low = 1e12;
         for (const it of on) { const c = cost(it); if (c < low) { low = c; got = it; } } return got && give(got);
       }
-      // a missed question comes back after a few others, when it fits the request
-      const due = missed.findIndex(m => m.due <= count && bank.byId.has(m.id) && use.includes(bank.byId.get(m.id)) && onTopic(bank.byId.get(m.id)));
-      if (due >= 0 && rnd() < .25) return give(bank.byId.get(missed.splice(due, 1)[0].id), 'again');
+      // a missed question waits until there is nothing new left to ask: coming back sooner, it only looked like a repeat
       // 1. the request as asked   2. any topic, same level   3. neighboring levels, on topic first
       let list = use.filter(it => it.level === level && fresh(it) && onTopic(it)); if (list.length) return give(pickOf(list));
       if (narrow) { list = use.filter(it => it.level === level && fresh(it)); if (list.length) return give(pickOf(list)); }

@@ -145,7 +145,7 @@ const asLevel = (x, lv) => x.level === lv || (lv === 2 && x.level === 3);
 // What nobody has asked you yet comes first, then what the driving game has asked you, then what you saw longest ago.
 const fresh = l => { const heard = PLAY.heard(), at = x => store.asked[keyOf(x)] || (x.wrong && heard(x) ? .5 : 0); return shuffle(l).sort((a, b) => at(a) - at(b)); };
 const keyed = m => x => { const q = m(x); return q && { ...q, k: keyOf(x) }; };
-const remember = qs => { let n = store.askedN || 0; for (const q of qs) if (q.k) store.asked[q.k] = ++n; store.askedN = n; return qs; };
+const remember = qs => { let n = store.askedN || 0; for (const q of qs) if (q.k) store.asked[q.k] = ++n; store.askedN = n; store.lately = [...(Array.isArray(store.lately) ? store.lately : []), ...qs.map(q => q.k).filter(Boolean)].slice(-50); return qs; }; // and the last 50 asked, so the next quiz stays off the same moments too
 for (const set of [makers, hardMakers]) for (const k in set) set[k] = keyed(set[k]);
 // treats sequels and "The Simpsons"/"Simpsons" style overlaps as the same answer
 const stem = t => norm(t).replace(/^(the|a) /, '').replace(/[^a-z0-9 ]/g, '');
@@ -159,8 +159,8 @@ const build = () => {
   const lv = +store.level, n = +store.len, [lo, hi] = RANGES[store.range], ok = s => s >= lo && s <= hi, all = allTyped(), tenth = Math.round(n / 10);
   const open = q => typed(q, q.also), show = x => all || (store.answers === 'mix' && openEnded(x) && isName(x.a)) ? { ...open({ ...x, k: keyOf(x) }), swap: !all } : factQ(x);
   const left = store.only === 'left', mine = suited(), at = l => fresh(mine.filter(x => asLevel(x, l) && !WHICH_EP.test(x.q)));
-  const used = new Set(), out = [], add = q => { if (out.length < n && !used.has(q.a) && !used.has(q.q) && (q.typed || q.opts.length === 4)) { used.add(q.a).add(q.q); out.push(q); } }, some = (list, k) => { const to = Math.min(n, out.length + k); for (const q of list) { if (out.length >= to) break; add(q); } };
-  if (left) { some(fresh(mine.filter(x => x.level === lv)).map(x => lv === 5 || x.wrong.length !== 3 || (all && openEnded(x)) ? open({ ...x, k: keyOf(x) }) : all ? factQ(x) : show(x)), n); return out; } // only the ones still to get right, at this level
+  const late = new Set(store.lately), recent = pool().filter(x => late.has(keyOf(x))); let strict = true; const used = new Set(), out = [], add = q => { if (out.length < n && !used.has(q.a) && !used.has(q.q) && (q.typed || q.opts.length === 4) && !(strict && (out.some(x => sameScene(x, q)) || recent.some(x => sameScene(x, q))))) { used.add(q.a).add(q.q); out.push(q); } }, some = (list, k) => { const to = Math.min(n, out.length + k); for (const q of list) { if (out.length >= to) break; add(q); } };
+  if (left) { const l = fresh(mine.filter(x => x.level === lv)).map(x => lv === 5 || x.wrong.length !== 3 || (all && openEnded(x)) ? open({ ...x, k: keyOf(x) }) : all ? factQ(x) : show(x)); some(l, n); strict = false; some(l, n); return out; } // only the ones still to get right, at this level
 
   if (lv > 2) { // the one in ten
     const notes = fresh(gags.filter(g => g.at.length > 3).flatMap(g => g.at.filter(x => ok(x.ep.s) && x.note.length > 24 && !VAGUE.test(x.note) && !says(`${g.name} ${x.note}`, x.ep.title)).map(x => ({ g, x }))));
@@ -169,6 +169,7 @@ const build = () => {
   }
   some(at(lv).slice(0, n * 3).map(show), n);
   for (const l of [lv + 1, lv - 1]) if (l > 2 && l < 6) some(at(l).filter(x => (l < 5 && (!all || lv === 5)) || openEnded(x)).slice(0, n * 3).map(show), n); // a narrow season range borrows from the next level
+  if (out.length < n) { strict = false; some(at(lv).slice(0, n * 3).map(show), n); }
   return shuffle(out);
 };
 // What a quiz needs before it can start: enough questions that fit the settings and have not been asked yet. That is almost always one file of the 12.
