@@ -294,7 +294,7 @@ Is the ancestor whose story got Peter reparations from Carter.|3x14
 Holds third place on Quahog's comedy leaderboard.|23x4
 Tried out to take Joe's place in the group.|6x3
 Was a guest star's favorite cutaway in the episode.|5x5
-Brings inkblots to a drinking party.|5x5
+Brings etchings to a drinking party.|5x5
 Is the Victorian gentleman who ends all fun.|5x5
 # who|pearl-burton|Pearl Burton
 Sang at Carnegie Hall and got requests for commercials.|3x17

@@ -618,7 +618,6 @@
 15|4|R|TV|The Fresh Prince of Bel-Air|Peter asks Uncle Phil to throw him out of the hotel, hoping to go flying like Jazz did in this sitcom's reused clip.
 15|4|L|Hidden details|Mayor West gives away a Batman trick|Dressed as Batman with a rope, Mayor West walks past and says that is how they did it. The 1960s show faked its wall climbs by laying the set flat.
 15|12|R|Movies|A Dangerous Method|This is the film Stewie means when he brings up a movie with Keira Knightley and Michael Fassbender.
-15|18|R|Movies|Casino Royale|Peter punishes a student with the seatless chair and swinging rope from this James Bond film's torture scene.
 15|18|R|TV|Girls|A rude Sesame Street moment with Cookie Monster and Big Bird copies a much-discussed scene from this HBO comedy.
 15|20|L|Small facts|Peter's other children, by name|The sperm bank children include Katie, who leads the group, and Larry, who looks like a young Peter and flirts with Lois. Tyler dies because Peter forgets to feed him.
 15|16|L|Small facts|The Quahog Thugs and the Dumpcakes|Meg skates for a roller derby team called the Quahog Thugs, and their first match is against the Medford Dumpcakes. Nobody sees them win the title, because a kid is doing well on a dance game.

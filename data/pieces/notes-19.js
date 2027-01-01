@@ -669,7 +669,6 @@
 19|6|R|Brands & games|Chia Pet|Dr. Hartman regrows Peter's arms like one of these sprouting clay figures, and Peter even sings a little jingle.
 19|6|R|Movies|The Sound of Music|In the rapid run of tiny-arm jokes, Peter spins around like Maria on her mountain in this musical.
 19|6|R|Movies|Top Gun|One of the tiny-arm jokes has Peter trying to play in this film's beach volleyball game.
-19|7|L|Deaths and returns|Peter has died 39 times, or 52|Peter says that Reddit counts 39 deaths for him. On the night it aired, the show's own Twitter account put the number at 52.
 19|7|L|Quahog history|Principal Shepherd's pioneer family|Principal Shepherd says that he is descended from the early pioneers of Quahog.
 19|8|R|Movies|All the President's Men|A Berenstain Bear tells Bob Woodward to follow the honey, after the "follow the money" advice in this Watergate film.
 19|8|R|TV|All in the Family|Peter tells Lois to stifle herself and sits in an easy chair with a cigar, turning into Archie Bunker from this sitcom.

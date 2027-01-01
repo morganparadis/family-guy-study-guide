@@ -16276,7 +16276,7 @@ const NOTES_RAW = String.raw`
 2|3|L|Hidden details|Joe melts where nobody was standing|Joe's empty driveway is visible as Peter heads to the backyard. Minutes later, Joe is found melted into that same spot.
 2|4|R|People|Bob Barker|The host of "The Price Is Right" gives his usual closing plea to have pets spayed or neutered.
 2|4|R|Movies|All of Me|Brian tells his therapist that he has never been to Europe, the same regret Lily Tomlin's character voices in this 1984 comedy.
-2|4|R|People|Amelia Earhart|She happens to see Charles Lindbergh's bathroom accident, and he promises to "handle it." That is the joke's reason for why she vanished.
+2|4|R|People|Amelia Earhart|She walks in just as Charles Lindbergh's potty training lesson for his son goes wrong, and he promises to "handle it." That is the joke's reason for why she vanished.
 2|5|L|Behind the scenes|The episode that settled Quagmire|In a DVD feature on the show's rude humor, Seth MacFarlane says this is where Quagmire became the sex-obsessed neighbor we know.
 2|5|L|Behind the scenes|Meg's old voice comes back|Lacey Chabert is Meg here, although Mila Kunis had already been heard in the role. The episodes did not air in the order they were made.
 2|6|R|People|Roscoe "Fatty" Arbuckle|The doctor says the lump is a fatty corpuscle. Peter hears the name of this silent film comedian and wonders how he got in there.
@@ -16329,7 +16329,7 @@ const NOTES_RAW = String.raw`
 2|14|R|Movies|Star Wars|Peter goes undercover as a teenager named Lando, after the smooth-talking Lando Calrissian of this series.
 2|14|R|TV|Sports Night|One lick of a toad makes a teenager "finally get" this Aaron Sorkin series. He says it is a comedy that is too good to be funny.
 2|14|R|Brands & games|Doublemint gum|The Griffins watch a commercial for this gum starring conjoined twins. The real ads always featured identical ones.
-2|14|R|TV|The Muppet Show|The students call toad licking "doing Kermit," after this show's famous frog.
+2|14|R|TV|The Muppet Show|"Doing Kermit" is on Tom Tucker's list of slang for toad licking, after this show's famous frog.
 2|14|R|Brands & games|Pillsbury Doughboy|Peter fakes teenage slang by dropping in "Poppin' Fresh," which is really this baking mascot's name.
 2|14|R|Movies|The Breakfast Club|The last scene copies the end of this detention movie, and the song "Don't You (Forget About Me)" plays over it.
 2|14|R|Music|Thompson Twins|Peter tries to look cool by spray painting a wall with praise for this 1980s band, showing how dated his idea of youth is.
@@ -16825,7 +16825,6 @@ const NOTES_RAW = String.raw`
 15|4|R|TV|The Fresh Prince of Bel-Air|Peter asks Uncle Phil to throw him out of the hotel, hoping to go flying like Jazz did in this sitcom's reused clip.
 15|4|L|Hidden details|Mayor West gives away a Batman trick|Dressed as Batman with a rope, Mayor West walks past and says that is how they did it. The 1960s show faked its wall climbs by laying the set flat.
 15|12|R|Movies|A Dangerous Method|This is the film Stewie means when he brings up a movie with Keira Knightley and Michael Fassbender.
-15|18|R|Movies|Casino Royale|Peter punishes a student with the seatless chair and swinging rope from this James Bond film's torture scene.
 15|18|R|TV|Girls|A rude Sesame Street moment with Cookie Monster and Big Bird copies a much-discussed scene from this HBO comedy.
 16|2|R|People|Ryan Seacrest|Peter ends his talk with Stryker Foxx by using this TV host's old sign-off, "Seacrest out."
 16|3|L|Hidden details|Peter and Seamus share a number|Peter's phone number is 555-0112. One episode later, in "Follow the Money," Seamus has exactly the same number.
@@ -16939,7 +16938,6 @@ const NOTES_RAW = String.raw`
 19|6|R|Brands & games|Chia Pet|Dr. Hartman regrows Peter's arms like one of these sprouting clay figures, and Peter even sings a little jingle.
 19|6|R|Movies|The Sound of Music|In the rapid run of tiny-arm jokes, Peter spins around like Maria on her mountain in this musical.
 19|6|R|Movies|Top Gun|One of the tiny-arm jokes has Peter trying to play in this film's beach volleyball game.
-19|7|L|Deaths and returns|Peter has died 39 times, or 52|Peter says that Reddit counts 39 deaths for him. On the night it aired, the show's own Twitter account put the number at 52.
 19|7|L|Quahog history|Principal Shepherd's pioneer family|Principal Shepherd says that he is descended from the early pioneers of Quahog.
 19|8|R|Movies|All the President's Men|A Berenstain Bear tells Bob Woodward to follow the honey, after the "follow the money" advice in this Watergate film.
 19|8|R|TV|All in the Family|Peter tells Lois to stifle herself and sits in an easy chair with a cigar, turning into Archie Bunker from this sitcom.

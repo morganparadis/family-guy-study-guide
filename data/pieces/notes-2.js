@@ -720,7 +720,7 @@
 2|3|L|Hidden details|Joe melts where nobody was standing|Joe's empty driveway is visible as Peter heads to the backyard. Minutes later, Joe is found melted into that same spot.
 2|4|R|People|Bob Barker|The host of "The Price Is Right" gives his usual closing plea to have pets spayed or neutered.
 2|4|R|Movies|All of Me|Brian tells his therapist that he has never been to Europe, the same regret Lily Tomlin's character voices in this 1984 comedy.
-2|4|R|People|Amelia Earhart|She happens to see Charles Lindbergh's bathroom accident, and he promises to "handle it." That is the joke's reason for why she vanished.
+2|4|R|People|Amelia Earhart|She walks in just as Charles Lindbergh's potty training lesson for his son goes wrong, and he promises to "handle it." That is the joke's reason for why she vanished.
 2|5|L|Behind the scenes|The episode that settled Quagmire|In a DVD feature on the show's rude humor, Seth MacFarlane says this is where Quagmire became the sex-obsessed neighbor we know.
 2|5|L|Behind the scenes|Meg's old voice comes back|Lacey Chabert is Meg here, although Mila Kunis had already been heard in the role. The episodes did not air in the order they were made.
 2|6|R|People|Roscoe "Fatty" Arbuckle|The doctor says the lump is a fatty corpuscle. Peter hears the name of this silent film comedian and wonders how he got in there.
@@ -773,7 +773,7 @@
 2|14|R|Movies|Star Wars|Peter goes undercover as a teenager named Lando, after the smooth-talking Lando Calrissian of this series.
 2|14|R|TV|Sports Night|One lick of a toad makes a teenager "finally get" this Aaron Sorkin series. He says it is a comedy that is too good to be funny.
 2|14|R|Brands & games|Doublemint gum|The Griffins watch a commercial for this gum starring conjoined twins. The real ads always featured identical ones.
-2|14|R|TV|The Muppet Show|The students call toad licking "doing Kermit," after this show's famous frog.
+2|14|R|TV|The Muppet Show|"Doing Kermit" is on Tom Tucker's list of slang for toad licking, after this show's famous frog.
 2|14|R|Brands & games|Pillsbury Doughboy|Peter fakes teenage slang by dropping in "Poppin' Fresh," which is really this baking mascot's name.
 2|14|R|Movies|The Breakfast Club|The last scene copies the end of this detention movie, and the song "Don't You (Forget About Me)" plays over it.
 2|14|R|Music|Thompson Twins|Peter tries to look cool by spray painting a wall with praise for this 1980s band, showing how dated his idea of youth is.

@@ -172,7 +172,7 @@ const GAGS_RAW = String.raw`
 15x4|He attends the cast party
 19x9|He is back once more
 # Buzz Killington|who|A gentleman from the 1800s who ruins every party.
-5x5|He brings inkblots to a drinking party
+5x5|He brings etchings to a drinking party
 6x3|He tries out to replace Joe in the group
 7x5|Stewie compares New Brian to him
 23x4|He ranks third on the comedy leaderboard

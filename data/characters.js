@@ -766,8 +766,8 @@ const CHARACTERS_RAW = String.raw`
 - Peter found out about him from a photograph.|3x14
 - He and his wife had three children who look just like Meg, Chris, and Stewie.|4x27
 # buzz-killington|Buzz Killington|Buzz Killington|Victorian party guest|Danny Smith|5x5
-> He was the life of the party in the late 1800s, and he has the inkblots to prove it.
-- He stopped a drinking party cold by asking everyone to discuss inkblot drawings.|5x5
+> He was the life of the party in the late 1800s, and he has the etchings to prove it.
+- He stopped a drinking party cold by asking everyone to sit down and look at etchings.|5x5
 - He auditioned to fill Joe's place in the group when Joe got his legs back.|6x3
 - Stewie used him as an insult when describing New Brian.|7x5
 - He holds third place on Quahog's comedy leaderboard, against all available evidence.|23x4
@@ -1447,7 +1447,7 @@ const CHARACTERS_RAW = String.raw`
 - The sharks that got him had been drawn in by a cheesecake that Lois and Quagmire threw away.|23x13
 - What was left of him went home in a pair of little coffins.|23x13
 - He was walking in the woods with Bruce when they came across Chris and Stewie, who had been reported missing.|8x12
-- In a Star Wars spoof, he phones his friend, an Imperial admiral, about a stolen dog named Zeus.|8x20
+- In a Star Wars spoof, his friend, an Imperial admiral, phones him about a stolen dog named Zeus.|8x20
 - Bruce hinted about marriage while performing Brian's wedding, and he looked the other way.|17x1
 - He was still only a name when Bruce sang that he wanted a wedding ring from him for Christmas.|9x7
 # elle-hitler|Elle Hitler|Elle Hitler|Quahog's town librarian|Alex Borstein|4x26
@@ -1787,7 +1787,7 @@ const CHARACTERS_RAW = String.raw`
 - His final battle with Herbert was very slow, with breaks for pills and rest.|9x11
 - He died falling off a single porch step.|9x11
 - He is aboard the ship of dead characters in Peter's coma.|18x17
-- As a prisoner in his camp, Herbert was made to sort recycling, which left his hands greasy.|9x11
+- As a prisoner in his camp, Herbert was made to sort recycling, which left his hands sticky.|9x11
 # bobby-briggs|Bobby Briggs|Bobby "The Shirt" Briggs|Drug dealer who shot Joe|Will Sasso|11x5
 > Joe blamed the Grinch for years because the truth had a name.
 - He built a heroin business that started small in 1996.|11x5
@@ -2994,7 +2994,7 @@ const CHARACTERS_RAW = String.raw`
 - Peter's blunt confession about him is echoed by one that Brian makes to Quagmire a season later.|8x18
 - He was a stray, and Quagmire loved him so much that he forgot about his friends.|7x12
 - He was shaved while Quagmire was out buying him a birthday present.|7x12
-- When Cleveland came to borrow a lawn mower, Quagmire made him speak through the cat.|7x12
+- When Cleveland came to borrow a lawn mower, Quagmire spoke as the cat in a high voice to get out of lending it.|7x12
 # loka|Loka|Loka|Chris's accidental wife||4x13
 > One dance, and Chris was a married man. Nobody had explained the custom to him.
 - She is the daughter of a chief in the South American village where Chris went with the Peace Corps.|4x13
@@ -3152,7 +3152,7 @@ const CHARACTERS_RAW = String.raw`
 - His masseuse was with him when he got the news that Meg had been vaporized.|23x0b
 - He somehow knew what Stewie really wanted for Christmas, and he brought him plutonium.|3x16
 - According to a Kansas school lesson, he was created by Jeannie from I Dream of Jeannie.|4x27
-- He told Mrs. Claus that the missing mail wasn't hers to worry about, since nobody ever writes to her.|13x10
+- When Mrs. Claus saw that the two of them had no mail, he told her that nobody ever writes to her.|13x10
 - Brian and Stewie took him on the local news to beg everyone to ask for just one gift a year, and it cured him.|9x7
 - Peter assumes that anybody he sees at 2 in the morning is Santa.|20x17
 # cult-leader|The Cult Leader|The Cult Leader|Man in the white robe|John O'Hurley|1x3
@@ -3505,7 +3505,7 @@ const CHARACTERS_RAW = String.raw`
 > Her son told everybody that she had died. Nobody seems to have checked with her.
 - She is married to LeVar Brown, and both of them were regulars on The Cleveland Show.|17x15
 - On this show, she first turns up in a crowd with her husband and the rest of her old cast.|17x15
-- Cleveland learned from a letter that she was dead.|18x15
+- Cleveland got word that she was dead.|18x15
 - He mentioned her death again a season later, so it did not seem to be a mix-up.|19x13
 - She was alive and well years after that, sitting through the guys' drunken wedding.|23x17
 - She and LeVar did not want to be at that wedding at all.|23x17
@@ -3625,7 +3625,7 @@ const CHARACTERS_RAW = String.raw`
 > She is very moved by your story. It says so right there in her last name.
 - Her talk show is known for handing money to good causes.|20x1
 - She booked Lois after a video about being blind made her famous.|20x1
-- Lois could see again by then, and choosing a dress by its color for the show made Meg suspicious.|20x1
+- Lois could see again by then, and choosing a dress by its color for the show gave her away to Meg.|20x1
 - Lois fooled nobody once Reese Witherspoon walked out with a giant check and she reacted to it.|20x1
 - The money was for a charity that Lois had never explained very clearly.|20x1
 - She and her show are a spoof of talk show host Ellen DeGeneres.|20x1
@@ -3684,7 +3684,7 @@ const CHARACTERS_RAW = String.raw`
 - He is known for one catchphrase, "Oooo, that dog of mine!"|12x11
 - Stewie borrowed it to complain about Brian, then told viewers to look it up online.|12x11
 # marlin-johnson|Marlin Johnson|Marlin Johnson|Comedian only Jerome remembers||12x15
-> Jerome will tell you that he was the greatest. He will also tell you the whole act, because it is very short.
+> Jerome cannot believe that you have never heard of him. He will do the whole act for you, because it is very short.
 - His picture hangs on the wall of the Drunken Clam.|12x15
 - Joe asked who the man in the picture was, and Jerome could not believe that he had to explain.|12x15
 - His famous routine is mostly the noise "Oh-Ee-Oh-Ee-Hey-Yo."|12x15
@@ -4211,7 +4211,7 @@ const CHARACTERS_RAW = String.raw`
 - The bear was meant to cheer him up about moving from Quahog to Aspen, Colorado.|5x9
 - Stewie and Brian crossed the country to get the bear back from him.|5x9
 - Stewie and his father raced on skis, and he stood to gain both Rupert and Brian.|5x9
-- His father won, but he kept neither. Hot tea was spilled on him, and Stewie ran off with the bear.|5x9
+- His father won the race for it, but Stewie told a butler to pour hot tea on him and ran off with the bear.|5x9
 # brenda-old-flame|Brenda the Old Flame|Brenda the Old Flame|Peter's ex, and a busy mother|Meredith Scott Lynn|3x19
 > Peter went to see her to make Lois jealous. He left with a new respect for how things had turned out.
 - Peter had dated her years before, and he looked her up when he and Lois were fighting over jealousy.|3x19
