@@ -121,7 +121,7 @@
 3|8|L|Quahog history|Channel 5 gets a night skyline|Starting with this episode, the Channel 5 news desk has a city at night behind it.
 3|8|L|Hidden details|Charlie does his homework|Charlie, the kid who torments Stewie, reads Bully Weekly, which has an article on wedgie tips.
 3|8|L|Contradictions and retcons|The rifle that is really a pistol|Tom and Diane are warned that the Mass Media Murderer has a powerful rifle, but he is carrying a pistol when he appears.
-3|8|L|Callbacks across seasons|The other school board candidate|Tom Tucker reports that Betsy LeBeau lost a school board race to Fred Johnson. She was first mentioned as a candidate in "Running Mates."
+3|8|L|Callbacks across seasons|The other school board candidate|Tom Tucker reports that Betsy LaBeau lost a school board race to Fred Johnson. She was first mentioned as a candidate in "Running Mates."
 3|8|L|Small facts|Meg has a peanut allergy|Meg turns out to be allergic to peanuts, a fact first revealed here.
 3|8|L|Small facts|Is it "Round" or "Around"?|The DVD box, the disc menu, and some TV listings use "Round" in the title, while Fox's own site had "Around."
 3|8|L|Quahog history|The Goldmans arrive|Neil's parents, Mort and Muriel Goldman, are introduced in this episode.
@@ -328,7 +328,7 @@
 3|19|R|People|Hugh Grant|A flashback has the Griffins at a movie starring Grant, poking fun at his many bumbling, charming romantic leads.
 3|19|R|Music|National Emblem|Quagmire learns that everybody can hear what he is thinking and starts humming part of this E. E. Bagley march.
 3|19|R|Books & stage|Peanuts|Peter visits grown-up versions of Peppermint Patty and Marcie, playing on a long-running fan reading of them as a couple.
-3|19|R|Brands & games|Pac-Man|Three ghosts let a heartbroken Pac-Man eat them to cheer him up after his split from Ms. Pac-Man.
+3|19|R|Brands & games|Pac-Man|Three ghosts try to cheer up a heartbroken Pac-Man and even turn edible for him. He just keeps smoking after his split from Ms. Pac-Man.
 3|19|R|Brands & games|Pac-Mania|One of the three ghosts comforting Pac-Man is Funky, who comes from this sequel and not the original game.
 3|19|R|Brands & games|Q*bert|When nothing cheers up Pac-Man, the ghosts leave to spend time with this arcade character instead.
 3|19|L|Quahog history|Mort has a famous niece|Within the show, actress Jennifer Love Hewitt is the niece of Mort Goldman.
@@ -845,4 +845,24 @@
 3|22|R|People|Dennis Miller|Stewie's loss to Sinbad on "Star Search" has a real model. This comedian also lost to Sinbad on the show.
 3|22|R|People|David Copperfield|The rabbi at Chris's bar mitzvah in Las Vegas is a magician called Rabbi Copperfeld, after this illusionist.
 3|22|L|Contradictions and retcons|Chris never needed converting|Peter tries to turn Chris Jewish in Las Vegas. In "Family Goy," Lois learns that her mother is Jewish, so Chris counted all along.
+3|5|L|Contradictions and retcons|Doug the jock changes looks|Connie's football friend Doug is white here, holding the pig for the closet prank on Meg. In "Let's Go to the Hop," "Jungle Love," and later episodes, he is Black.
+3|20|L|Small facts|Melody Sheep plays the lute|Melody Sheep is the lute player on the British Jolly Farm Revue. Like the rest of the barnyard, he is only a man in a costume. He never made it into the American version in "Go, Stewie, Go!"
+3|1|L|Small facts|Horowitz, the cop with the accent|Joe's fellow officer Horowitz does a fine Irish accent and a good impression of Joe. He is back in "To Love and Die in Dixie," running the police lineup for Chris.
+3|5|R|TV|Rudolph the Red-Nosed Reindeer|Rudolph visits a cancer doctor and learns why his nose glows. It is a brain tumor, and it cannot be removed.
+3|22|L|Small facts|The Brides of Christ have an alarm|The nuns who chase Peter with rulers belong to the Brides of Christ. Their headquarters has a monitor that goes off when a Catholic tries another faith, and it catches him putting on a yarmulke.
+3|20|L|Small facts|Donny Sciberra has two forums|Donny Sciberra hosts KISS Forum on public access and rages at anybody who knocks the band. When it ends, he goes straight into his other show, Battlestar Galactica Forum.
+3|10|L|Small facts|Mordecai the clown and Harelip Steve|Peter's boat runs into a bar mitzvah on a dock and kills Mordecai, the Dancing Yiddish Clown. Stewie hires a shady man called Harelip Steve, who has a rowboat, to scrape him off the bow.
+3|10|L|Small facts|The Stevensons buy the whole house|The bank sells the Griffins' home and all that is in it to Jim and Abby Stevenson. Jim is so bad at Pictionary that he guesses "jackal" eight times. Abby treats Peter like a son.
+3|3|L|Small facts|Aunt Bea comes with the buyout|When the cigarette company takes over the toy factory, one of the new perks is Aunt Bea, who bakes pies for the workers. She shares a name with the aunt on The Andy Griffith Show.
+3|7|L|Small facts|Father Sapienza's tough sermon|The New Yorkers who come to see the leaves have their own priest, Father Sapienza, a cousin of the local one. He says God will bust their skulls if they are not good, and it starts a fight.
+3|18|L|Small facts|Olivia's mother has a dream|Lois worries that Olivia and Stewie are too young to tour. Mrs. Fuller says it is fine, since she always wanted to be an actress. She sees no link between the two.
+3|4|L|Small facts|Greg the Weather Mime|Channel 5 once had Greg, a mime, in front of the weather map. Tom reads his gestures as a warning that parents will throw waste off the roofs. Greg only means rain.
+3|9|L|Small facts|Leonard Hale hits fast-forward|Lawyer Leonard Hale plays Mr. Weed's last message to the toy factory workers. First he has to skip past a stretch of Mr. Weed making breakfast in his underwear.
+3|15|L|Small facts|Paul Lewis looks forward to baseball|The sick classmate whom the car wash is for is Paul Lewis, a boy in an iron lung. He tells Tricia Takanawa that he cannot wait to play baseball.
+3|8|L|Small facts|Fred Lubbins left his coffee on the set|Neil says that Shatner's stunt double was a man named Fred Lubbins. He stops the Star Trek fight to point out Fred's coffee cup sitting on a rock. The name is made up.
+3|17|L|Small facts|Dr. Goodman protects the beard|The bird expert who tells Peter that the nest in his beard is protected by law is Dr. Goodman, head of the Quahog Ornithological Society. He happens to be eating at the same restaurant.
+3|12|L|Small facts|Oinky is top of the class|At the school in Bumblescum, the best student is a pig named Oinky. At least one boy is smart enough to copy off him.
+3|15|L|Small facts|People Afraid of Yellow Tape|One race at the Special People's Games is for people who are afraid of yellow tape. Odai Mutambo of Kenya wins it, which means that he has to run through one.
+3|21|L|Small facts|Carol, Nick, and the antidote|On The Newlywed Game, Carol guesses that what her husband will not give her is money. Nick's real answer is the antidote. She begins to ask what he means and then drops.
+3|21|L|Small facts|Hector pays for "Chris Gristle"|A classmate named Hector once called Chris "Chris Gristle." When Chris gets the power to make fire, he gets even by setting Hector on fire.
 `;

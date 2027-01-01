@@ -574,4 +574,15 @@
 13|12|R|TV|The Burning Bed|Stewie threatens to set fire to Brian's bed while he sleeps, as an abused wife does in this 1984 TV movie with Farrah Fawcett.
 13|12|R|Movies|The Grudge|The pale blue child who shows up in Peter's video is the ghost boy from this horror movie.
 13|12|R|Movies|Titanic|Two of Stewie and Brian's babies are called Jack and Rose, the names of the lovers in this film.
+13|12|R|TV|Sylvester the Cat|On the Looney Tunes edition of Top Chef, Sylvester wins with a dish named for his catchphrase, sufferin' succotash, and beats Elmer Fudd's rabbit.
+13|16|L|Small facts|Peter's revenge on Jamie, Karen, and Becca|Peter's coffee shop friends mock Lois and him too. He outdives Jamie's daughter to end her Olympic dream, has the groom stabbed at Karen's daughter's wedding, and cuts his own brakes instead of Becca's.
+13|3|L|Small facts|The cookie shop staff were hired by name|Peter's bikini-clad bakers are Cookie, Sugar, Spice, Cinnamon, Brown Sugar, and Butter. Their names were the only thing he looked for. Half the shop's cash goes to bail out Cinnamon's kid.
+13|16|L|Small facts|Cock-a-Doodle-Doo stars Quagmire|A wolf named Phil is talked into crowing and laughed out of the pack, and his life falls apart. It turns out to be Peter's film. He drugged Quagmire to get him to play Phil.
+13|6|L|Small facts|God's vacation gets interrupted|God is relaxing at his timeshare in Coral Gables when a couple named Ken and Pam ask whether their son Scott's disability is part of a plan. God says yes, and that Scott will live to be 74.
+13|9|L|Small facts|Dr. Finklestein robs graves for cash|A mad scientist named Dr. Finklestein and his helper Igor dig up a body. They do not want to bring it to life. They go through its pockets and are thrilled to find five dollars.
+13|6|R|Brands & games|Tommy Bahama|Peter wants clothes that scare girls but might not mean to. He finds them at this beachwear chain, where the clerk says its founder built the store on that very idea.
+13|9|L|Small facts|Brian ruins Sing What We See|Stewie and Brian once rode with the Quahog Baptist Choir, who sang about everything they passed. Stewie fit right in. Brian fumbled his turn, and nobody sang for the rest of the trip.
+13|14|L|Small facts|Manettii wore it first|Joe stays out of fashion talk because of one bad day. He walked into the station with a bold new outfit and haircut, and a cop named Manettii already had both.
+13|5|L|Small facts|Ka-Ya changes everybody's lunch|A newly divorced mother falls for a personal trainer named Ka-Ya. Her kids pay for it, with almond butter and sugar-free jam in their sandwiches.
+13|8|L|Small facts|Chris rides Artemis through town|Chris gallops through town on a horse named Artemis to say that Brian ruined Meg's SAT. Everybody is relieved, because it means this is not a Meg episode.
 `;

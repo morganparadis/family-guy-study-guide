@@ -452,4 +452,35 @@
 6|12|R|Movies|Full Metal Jacket|Peter's badly hurt parrot begs to be shot, as the wounded sniper does near the end of this Vietnam War film.
 6|12|R|History & news|Kristallnacht|Mort shouts the name of the 1938 Nazi attacks on Jewish shops when Peter's pirates smash their way into his pharmacy.
 6|12|R|Brands & games|Crazy Calls|The 1980s answering machine rap recalls this real cassette of joke greetings, sold for people to play to their callers.
+6|1|R|TV|Deal or No Deal|Leia hides the Death Star plans in one of 26 briefcases, so Darth Vader has to play a round of this game show. He is happy just to be on TV.
+6|1|R|Brands & games|Asteroids|The Falcon flies into an asteroid field, and the view out the window is this classic arcade game.
+6|1|R|Movies|The Blues Brothers|The heroes sneak off the Falcon to the opening of "Minnie the Moocher," with the same walk that Jake and Elwood use to slip into the theater.
+6|1|R|TV|Sanford and Son|Redd Foxx's pilot dies calling out to Elizabeth, as his character did on this sitcom whenever he faked a heart attack.
+6|1|R|Movies|The Breakfast Club|General Dodonna warns a rebel about messing with the bull, one of the principal's best-known threats in this John Hughes film.
+6|1|R|People|Tupac Shakur|After Darth Vader's ship shoots R2-D2, the droid starts calling himself "R-Tupac," after this rapper.
+6|1|R|TV|The Muppet Show|Brian's Chewbacca gives some takeoff advice and finishes with "Wocka wocka," Fozzie Bear's favorite way to end a bad joke.
+6|1|L|Hidden details|A second Airplane! joke|Leslie Nielsen is not the only nod to "Airplane!" Near the end, Quagmire lunges at Lois with "And Leia is getting larger," a twist on a line from that film.
+6|2|L|Hidden details|Stewie's ride arrives from nowhere|A wide shot of the mini-mart shows no coin-operated airplane outside. Seconds later, Stewie is riding one.
+6|2|R|Brands & games|OshKosh B'gosh|Herbert sees Stewie doing the paper route and says the name of this children's clothing brand as if it were an exclamation.
+6|2|R|Movies|Clerks|Chris and Carl's endless movie talk behind the counter is a tribute to this Kevin Smith comedy about bored store workers.
+6|3|R|TV|My Name Is Earl|Peter's silly question for the guys includes going into business with "the fat guy" from this sitcom, meaning Earl's brother, Randy.
+6|4|R|People|Harrison Ford|Brian watches a film in which this actor tells everybody he meets that he wants his family back, a joke about how many of his thrillers run on that plot.
+6|4|R|Movies|Say Anything|Herbert holds an old phonograph over his head outside Chris's window, as John Cusack does with a boombox in this romance.
+6|4|R|Movies|Mr. & Mrs. Smith|The poster for this episode copies the one for this 2005 film about married assassins played by Brad Pitt and Angelina Jolie.
+6|5|L|Hidden details|Chris loses his cap between episodes|Chris has his cap on at Peter's trial in "Stewie Kills Lois." This episode picks up seconds later, and his head is bare.
+6|5|L|Hidden details|Cuts that come and go in the big fight|Lois's bloody nose, the scratches by Stewie's eyes, and the blood on his hands all disappear partway through the White House fight. Some come back later.
+6|5|L|Hidden details|Lois's wounds move, then vanish|Lois was shot in the shoulders in the last episode. Seen again here, she bleeds from the chest instead, and she has no wounds at all once she reaches shore.
+6|5|R|Movies|Star Trek IV: The Voyage Home|One of Stewie's machines sends Meg to the Enterprise, where Scotty announces that there be whales here, his line from this film.
+6|12|L|Small facts|Shelley Boothbishop goes down with his car|Peter's pirates rob the Englishman in the Mini, then fire a last cannon shot that sends it into the lake. Shelley Boothbishop salutes like a captain sinking with his ship.
+6|1|L|Hidden details|A Xenomorph with eyes|One of the customers in the cantina is the monster from Alien, except that somebody has given it a pair of eyes. The movie creature has none.
+6|1|R|Movies|Grand Moff Tarkin|Mayor West plays the cold-blooded commander of the Death Star, the part that Peter Cushing had in the first Star Wars movie.
+6|6|L|Small facts|Peter forgets Gerardo|Gerardo is the Pewterschmidts' head groundskeeper, and Peter swears that he will never forget him. By the end of the episode, he is calling him Ronaldo.
+6|7|L|Small facts|Mr. Stoneberg hears the Flintstones|Fred and Wilma take their troubled marriage to Mr. Stoneberg. His name turns Steinberg into a rock pun, just like the names in their cartoon.
+6|6|L|Small facts|Rapid Dave, the American Speedy|Fed up with a cartoon hero from Mexico, Peter invents his own. Rapid Dave is a rat from the Upper West Side of New York, and Sylvester the Cat chases him just as he chased Speedy Gonzales.
+6|3|L|Small facts|Dr. Terry Fabulous|The show on at the Clam is Dr. Terry Fabulous: Homosexual Gynecologist. The joke is that he cannot hide how little he enjoys his work.
+6|8|L|Small facts|Meowsy McDermott, cat attorney|Peter's lawyer against McBurgertown is a cat, Meowsy McDermott, and everything he says is a cat pun. Stewie hires him afterward for a case against Connie.
+6|9|L|Small facts|The Handlemans of Chicago|Peter's business trips have a secret. In Chicago he has a husband, Adam Kenneth Handleman, and a second set of kids.
+6|12|L|Small facts|Dr. Jewish treats a cricket|Quahog's vet is called Dr. Jewish, and his patients include Mayor West's pet cricket. Chris meets Anna because she is an intern there.
+6|10|L|Small facts|Haskell, the horse who writes|The prize for Most Mediocre Children's Book at the Martha's Vineyard awards goes to Haskell The Mystery Horse. Its author, Haskell, is a horse.
+6|8|L|Small facts|Meaty the Quick-to-Anger Clown|McBurgertown is trying out a new mascot, Meaty the Quick-to-Anger Clown. His name tells you how the test goes.
 `;

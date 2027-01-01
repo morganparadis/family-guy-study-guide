@@ -2770,7 +2770,7 @@ const CUTAWAYS_RAW = String.raw`
 20|15|Quagmire's funeral|Glenn Quagmire|Quagmire asks for his Hawaiian shirts to be folded with military funeral precision.||navy flag coffin clothes honor guard
 20|15|Guarding Jeffrey Epstein|Peter Griffin|Peter offers his stint as Jeffrey Epstein's guard as proof that he keeps his word.|Jeffrey Epstein|jail prison cell asleep conspiracy
 20|15|Front row for Nickelback|Peter Griffin|Peter splits his black jeans at a Nickelback concert and has to leave covered by a napkin.|Nickelback|rock show ripped pants embarrassing
-20|16|Target cashier|Lois Griffin|Lois dreams of leaving her life behind with a man who works the register at Target.|Target|store checkout affair romance escape
+20|16|Target cashier|Lois Griffin|Lois dreams of leaving her life behind with Esperanza, a woman who works the register at Target.|Target|store checkout affair romance escape
 20|16|Peter goes insane|Peter Griffin|The constant sound of table tennis pushes Peter toward madness.||ping pong noise bouncing ball crazy
 20|16|Lois's withdrawal nightmare|Lois Griffin|Lois dreams that Carter foresees her meeting Peter, and that all her pill coupons have expired.||pills drugs father expired pharmacy
 20|16|Cocky jogger||A runner who is far too pleased with himself trots by, and the gag keeps coming back.||smug running exercise recurring

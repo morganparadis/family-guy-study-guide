@@ -654,4 +654,14 @@
 22|12|L|Hidden details|Revoking diplomatic immunity|Cleveland tells Carter that his diplomatic immunity has been revoked. Danny Glover says almost the same thing to the villain at the end of Lethal Weapon 2.
 22|12|R|History & news|Attempted assassination of Ronald Reagan|Quagmire thinks that Jodie Foster left him a note and considers taking out his anger on the president. In 1981, a man shot Reagan in order to impress her.
 22|14|R|People|James Corden|Stewie says that the talk show host was canceled for sending back his eggs, a nod to a 2022 restaurant dispute that made headlines.
+22|1|L|Small facts|Liza Judy Barbara's full name|The baby Meg carries for Bruce and Jeffrey is Liza Judy Barbara. That covers three singers loved by gay fans: Liza Minnelli, Judy Garland, and Barbra Streisand.
+22|7|L|Small facts|Janet and Robert's big day|The wedding where Brian and Stewie make up belongs to Janet and Robert. They nearly called it off over something that happened in Jamaica, and Stewie thinks Janet is spineless for forgiving him.
+22|14|L|Small facts|Josh Universal hires a fat expert|Movie producer Josh Universal asks to use the Griffins' bathroom and to borrow a dollar bill. Then he hires Peter to teach Brad Pitt how to play a fat man.
+22|9|L|Small facts|The dogs before Brian|Lois daydreams about Barkley, a dog they had before Brian. Peter nearly uses another one, Bartholomew, as the favorite pet in a password question, and Brian begs him not to.
+22|8|L|Small facts|Gene Koslowski's video|The first viewer clip on the guys' talk show comes from Gene Koslowski of Kenosha, Wisconsin. He passes gas at a urinal for the camera, and Joe reviews it like a sausage expert.
+22|15|L|Small facts|Lenny Tucker forgets the sports|In the world where everybody is Jewish, Tom hands the sports report to his brother, Lenny. Lenny says that he did not get around to reading it.
+22|6|L|Small facts|Teacher Jeremy gives up|Stewie and Boston Stewie scare Teacher Jeremy so badly that he lets Stewie run show-and-tell and names him star of the class every month.
+22|4|L|Small facts|A Dutch boy gets a shout-out|At an eye exam, Peter reads the chart as a word: Gledjeb. In the Netherlands, a boy named Gledjeb is thrilled to be on TV. His dad says there could be others.
+22|12|L|Small facts|Mama Celeste drove Quagmire to aerobics|Quagmire says that he invented aerobics in the 1980s. He had put on weight in a bad romance with Mama Celeste, the grandmother on the frozen pizza box.
+22|6|L|Small facts|Tokyo Daily has a question|Reporter Kenji Mufune of Tokyo Daily sits down with Stranger Things star David Harbour. She wants to know why he smells as if he woke up in a dumpster.
 `;

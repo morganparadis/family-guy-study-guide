@@ -989,4 +989,13 @@
 21|19|L|Small facts|Lois is mistaken for a bin|At the pool party, Lois is so covered up that Peter takes her for the towel return bin and throws a wet towel on her.
 21|19|L|Small facts|Peter never meant to complete the pass|Peter's football throw is what sends Stephanie crashing into Lois. He admits that he was only showing off for the other wives.
 21|20|R|Brands & games|Best Western|A Russian hotel is called the Asbestos Western, which adds a dangerous building material to this chain's name.
+21|8|L|Small facts|MEBR and the Marionettes|Mary Elizabeth Becca Ryan, or MEBR, is a pop star who got her start on Jolly Farm Revue. Her fans, the Marionettes, hound Stewie for days over one tweet. She barely remembers reading it.
+21|13|L|Small facts|The mouse gets even with Peter|Timothy, the mouse from Dumbo, gives Peter a magic feather so that he can fly off the roof. It is a fake, and Peter lands on his face. This is payback for putting locks on the trash cans.
+21|13|L|Small facts|O'Malley takes the orchid|Peter and Lois lose custody of a houseplant. Agent O'Malley takes their orchid away over too much water and afternoon sun, and he is sad that he and his wife cannot have one of their own.
+21|9|L|Small facts|Uncle Earl is also an ex|Amber's Uncle Earl warns Brian that the last man who broke her heart ended up dead. He adds that he is not only her uncle. He is her ex-boyfriend, too.
+21|7|L|Small facts|Terrance wants no part of it|Quagmire's copilot, Terrance, listens to him flirt with flight attendants Amelie and Naomi. All he says is that he prefers not to talk about sex at work.
+21|12|L|Small facts|The Melanoma Kid rides again|One of Old West's posse is still alive, just about. The Melanoma Kid talks through an electric voice box, and Quagmire thought that he was a giant autumn leaf.
+21|20|L|Small facts|Merve, the onion man|Meg's song about her Russian town salutes Merve, who sells onions and is drunk by 9:15 in the morning. She takes one from his cart, and he passes out.
+21|15|L|Small facts|Uncomfortable Audio Delay Gina|Channel 5 has a field reporter named for her one problem. Every time Tom asks Gina a question, the sound takes so long to reach her that the story goes nowhere.
+21|14|L|Small facts|Exasperated Mouthguard Mary|Meg's rival in the title game is named for her look. Exasperated Mouthguard Mary flattens Meg, and it is a foul.
 `;

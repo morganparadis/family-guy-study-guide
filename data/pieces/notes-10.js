@@ -752,4 +752,18 @@
 10|12|R|People|Kevin Smith|Stewie mentions the time this director was taken off a Southwest Airlines flight over his size, a news story from 2010.
 10|13|R|Brands & games|Tinactin|The line "Tough actin' Tinactin" is the real slogan of this athlete's foot treatment.
 10|16|L|Behind the scenes|MacFarlane feared that album too|Stewie's terror of Queen's News of the World cover comes from real life. Seth MacFarlane was scared of the same robot picture as a child.
+10|8|L|Small facts|Sheriff Nichols throws away Joe's badge|The crooked lawman in Georgia is Sheriff Nichols. When he learns that Joe is a police officer, he tosses Joe's badge off the road. In Quahog, Joe lectures him about abusing power before he shoots him.
+10|4|L|Small facts|Adzin and the building of clones|The gloomy 1970s movie Stewie watches stars Adzin, a man in a turtleneck on the run from the Corporation. He finds a building full of his own clones, and his companion turns out to be a robot.
+10|14|L|Small facts|Joanne Finn takes Billy back|Peter's dolphin guest will not leave until his wife, Joanne, forgives him. Peter's first try sends Quagmire as Aquaman and Joe as Neptune. Billy saying sorry is what works.
+10|18|L|Small facts|Dr. Hartman meets Mr. Pat-see-ent|Dr. Hartman reads the word "patient" on a chart and thinks that it is the man's odd last name. He is Mr. Saunders, and it is Meg who tells him to quit smoking.
+10|17|L|Small facts|Robes of Teal was taken|With no memories, Peter wants the guys to form a band called Robes of Teal. Then he sees a billboard for a band with that name. He quits, because the name was the whole idea.
+10|1|L|Small facts|Carstairs is still standing there|When the lottery money runs out, a waiter named Carstairs tells Peter that his card was declined. Peter tries to claim that Carstairs has killed himself out of grief, with Carstairs beside him.
+10|10|L|Small facts|Two Lame Chicks on Vacation in Mexico|Meg and Quagmire watch a TV movie in which two friends keep shouting that they are in Mexico. Back at work, one of them, Jeanine, still cannot stop, and her boss has had enough.
+10|10|L|Small facts|The Peterdactyl's short flight|Peter sets out to rescue Meg on a pterodactyl, the newest in a line of rides named for him, after the Petercopter and the Hindenpeter. It hits a power line and dies.
+10|16|L|Small facts|Justin Voorhees takes after his dad|Jason from the Friday the 13th movies drops off his son, Justin, at camp. Justin tries to stab him goodbye, and Jason points out that it does not work on him.
+10|20|L|Small facts|Tom Brunelle, baby salesman|What could be worse than a crying baby on a plane? For one passenger, it is a baby named Tom Brunelle who sells insurance and talks about it for the whole flight.
+10|10|L|Small facts|Peter takes the wrong names|Peter sets out to kick butt and take names. He beats up Derek and asks his name. Then he beats up Michael, who says that his name is Derek.
+10|7|L|Small facts|Old Dumper earns his name|Told to stay away from Eli, Meg gets kind words from an Amish man on a horse called Old Dumper. The horse relieves himself on her, more than once, as he speaks.
+10|22|L|Small facts|Duncan, Rhys, and Laird will not go first|The British Griffins watch Wheel of Politeness. Duncan, Rhys, and Laird each insist that another player spin first, and time runs out before anybody does.
+10|22|L|Small facts|Pavel is next on the slide|Stewie lands at the bottom of a slide, and the other toddlers warn him that gassy Pavel is coming down. Stewie looks up just in time to see where Pavel will land.
 `;

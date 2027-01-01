@@ -661,4 +661,10 @@
 7|16|L|Small facts|Quahog said the other way|This is the first time anyone says the town's name as "kway-hog." It is nearly always "ko-hog."
 7|16|R|Movies|The Wizard of Oz|Peter says that he doubts there is anything in the black bag for him, Dorothy's line about the Wizard's gifts.
 7|16|R|Movies|Cool Runnings|Quagmire calls the Jamaican psychic Madame Claude by this Disney film's title, which is about a Jamaican bobsled team.
+7|5|L|Small facts|Bernie the hamster ends the episode|No sooner is Brian home than Peter falls for a talking hamster named Bernie. Brian lets him have the moment. Bernie's voice is the comedian Will Sasso.
+7|14|L|Small facts|B. Ryan gets the invitation|Brian thinks that his invitation to Jillian's wedding has come. The name on it is B. Ryan, a man who had been staying at the house for weeks. He takes it and goes.
+7|3|L|Small facts|Jensen stays cheerful|Jensen is the British airman who has lost both arms and everything below the waist in one battle after another. It has not hurt his good mood.
+7|3|L|Small facts|Mort's grandparents, Chaim and Sarah|The wedding that Mort lands in belongs to his grandparents, Chaim and Sarah. They are married in Warsaw on September 1, 1939, the day that Germany invaded Poland.
+7|13|L|Small facts|Smiley McGee nearly beats Chris|Connie wants to date the least popular boy in school. It is almost a tie between Chris and Smiley McGee, who never stops grinning. Smiley is ruled out because he wets the bed.
+7|9|L|Small facts|Millie raises the rich kid|At the rich boy's house, the maid, Millie, is more of a father to him than his own father. She is voiced by writer John Viener.
 `;

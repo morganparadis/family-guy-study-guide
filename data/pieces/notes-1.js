@@ -290,4 +290,12 @@
 1|7|R|People|Joyce DeWitt|Brian stumbles on this "Three's Company" actress while hiding from the police, as if she were a forgotten relic.
 1|7|R|TV|Match Game|Meg says it is hot, and the whole family shouts back "How hot is it?" like the studio audience on this game show.
 1|7|R|Movies|Midnight Express|A dog visits Brian in jail and flashes him through the glass, copying a prison visit from this 1978 drama.
+1|1|L|Small facts|Nancy the Postal Lady|Nancy is the mail carrier who hands Lois the welfare check without knowing it is part of a fraud. She stays on the Spooner Street route for years and tries out for Peter's play in "The King Is Dead."
+1|7|L|Small facts|Fluffy, the cat who replaced Brian|With Brian gone, the family tries a cat named Fluffy, which was Stewie's idea. Fluffy throws firecrackers at them and pulls Peter's eyelids up with its claws.
+1|4|L|Small facts|Johnny Muldoon at the piano|The man playing piano for Lois at Peter's basement bar is Johnny Muldoon. He is in the theater audience for "The King Is Dead" as well.
+1|3|L|Small facts|Heaven's Helpers drink too soon|The cult that Jennifer brings Meg to is called Heaven's Helpers. Its leader steps out to put on his robe, and the members drink their poison in a toast without him. He goes after Meg so he will not die alone.
+1|6|L|Small facts|Studying WASPs for a merit badge|Peter takes Chris to watch wasps, but he means WASPs. They spy on a stiff dinner where the husband picks at his wife Margaret's ham in front of their daughter, Patty.
+1|2|R|Movies|Creature from the Black Lagoon|When the Griffins go fishing without TV to distract them, their catch is the gill-man from this 1954 monster movie.
+1|6|L|Small facts|Saunders knows Rule 142-B|Chris wants to sit apart and draw, but a scout named Saunders can quote the rule that everybody must sit in the semicircle. His reward is push-ups with the scoutmaster on his back.
+1|3|L|Small facts|Jolene thinks Stewie is lost|Stewie tries to buy a plane ticket to Nicaragua. The agent, Jolene, does not understand a word and calls a guard named Henry to report a lost child.
 `;

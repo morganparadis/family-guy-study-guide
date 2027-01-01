@@ -675,4 +675,13 @@
 14|14|R|TV|The Office|Stewie sits on an exercise ball and talks about it like Dwight Schrute, who brought a "fitness orb" to work on this sitcom.
 14|15|R|Movies|Fatal Attraction|In Stewie's dream, Glenn Close serves boiled rabbit. It is a dark joke about what her character does to a pet in this thriller, and Stewie misses it.
 14|18|R|TV|The Daily Show|The jokes about a roast beef chain that makes people sick follow Jon Stewart's running gag about Arby's on this program.
+14|7|R|Movies|General Zod|The Superman II villain is a neighbor in Quagmire's new apartment building, and he complains that Quagmire is blocking his trapezoid-shaped thing.
+14|16|L|Small facts|Mrs. Parkers forgets who Meg is|Mrs. Parkers, at the retirement home, tells Meg how much she hates her new volunteer, Meg, without knowing who is listening. Hers is the brooch that starts Meg's stealing.
+14|13|L|Small facts|Dimitri learns that Brian lied|Brian signs up for doubles by calling himself an expert. Tennis coach Dimitri gets him on the court, and Brian has to admit that he has never played.
+14|20|L|Small facts|Ranita dodges a python|In the packed call center, Brian asks Padma to stand up. Ranita stands first, but only because there is a python in her cubicle. She is also in the big dance number at the end.
+14|4|L|Behind the scenes|The sauna joke is credited to a kid|Mayor West's pun about the boys looking steamed is credited on screen to Jimmy Sullivan, age 9, of Decatur, Georgia. The DVD commentary says the boy is director Steve Robertson's own child.
+14|13|L|Small facts|Burt is paying for lunch|Brian skips tennis to eat and drink with Phillipa, on her husband Burt's credit card. He says that Burt would know about it if he were not always at work.
+14|19|L|Small facts|Chris trashes Kathleen's memorial|The homecoming queen is Kathleen Fitzpatrick, who died in a car crash. Chris learns that he was voted king out of pity too, kicks over her memorial, and storms off the stage.
+14|12|L|Small facts|Cheebo gets the memoirs|Held captive in a village, Peter writes his life story and trusts it to a chimp named Cheebo. He is to give it to a French-Canadian flight attendant, who Peter is sure will tell everybody.
+14|6|L|Small facts|Her Majesty's Secret Cervix|Before Peter gets into the ring as Maxi Paddy, Heavy Flo beats a wrestler with this name, a pun on the Bond story On Her Majesty's Secret Service.
 `;

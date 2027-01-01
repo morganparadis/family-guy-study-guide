@@ -727,4 +727,113 @@
 5|10|L|Behind the scenes|The drinking song was up for an Emmy|"My Drunken Irish Dad" was nominated in 2007 for the Emmy for original music and lyrics.
 5|10|L|Behind the scenes|High on MacFarlane's list|Seth MacFarlane has named this as one of his favorites, along with "PTV" and "Road to Rhode Island."
 5|15|L|Small facts|Super Devil|A Texas newscast warns of a new threat called Super Devil. He is at least six inches taller than the regular one, he rides a flying motorcycle, and his jar of marmalade is said to lead people into adultery.
+5|1|L|Hidden details|Peter appears in an empty bed|The bed looks empty at first as Stewie pesters Lois. Once she yells at him, Peter is suddenly lying in it.
+5|1|L|Hidden details|The beer glass mends itself|Peter shoves his beer off the table at the Clam, and it can be heard smashing. The next shot shows the glass in one piece on the floor.
+5|1|L|Hidden details|Peter's shirt beats him home|Peter runs from his prostate exam with his pants down and his shirt left behind at the doctor's. He comes in the back door with the shirt on.
+5|2|L|Hidden details|Quagmire's plane has a name|The plane is called "The French Tickler," a slang name for a kind of condom. That goes with his choice of billboards to fly through.
+5|2|R|TV|Dudley Do-Right|Peter's evil twin, Thaddeus, is a copy of Snidely Whiplash, the villain with a top hat and a curly mustache from this cartoon.
+5|2|R|Movies|Master and Commander: The Far Side of the World|Peter and Lois watch a movie whose title turns this Russell Crowe sea adventure into a dirty joke.
+5|2|R|History & news|Azaria Chamberlain disappearance|Brian and Stewie's radio name, Dingo and the Baby, is a dark play on this famous 1980 case from the Australian outback.
+5|3|L|Hidden details|The ping-pong balls evaporate|The ping-pong balls that bury Peter each bounce once on the floor and then simply vanish.
+5|3|R|Movies|Shallow Hal|Quagmire admires a woman from behind and gets a surprise when she turns around, a gag in the style of this Jack Black comedy.
+5|3|R|Movies|Dog Day Afternoon|Peter tries to start the "Attica!" chant that Al Pacino made famous in this film, but he gets the word wrong.
+5|3|R|Movies|Gattaca|Peter pumps his fist outside the superstore and shouts the name of this science fiction film when he means to chant "Attica!"
+5|3|R|People|Rita Moreno|Diane Simmons belts out "Hey, you guys!" on the news, the yell this actor used to open "The Electric Company."
+5|3|R|TV|Superstar USA|The giant store's name is close to this short-lived talent show, a prank on "American Idol" that secretly searched for the worst singer.
+5|4|L|Hidden details|The blood disappears with the war|Brian and Stewie have bloody feet when they ask to be sent home from Iraq. After a cut to news of the war's end, the blood is gone.
+5|4|R|Music|Private Dancer|The drill sergeant works words from this Tina Turner hit into his abuse of Brian.
+5|4|R|Music|Sgt. Baker|Part of the drill sergeant's tirade at Brian is taken from this Primus song about a brutal army instructor.
+5|4|R|TV|Mary Hartman, Mary Hartman|Stewie's panicked radio call for help turns into the title of this 1970s spoof of soap operas.
+5|4|R|Movies|Tango & Cash|Stewie garbles the radio alphabet into "Charlie Tango Cash," which slips in this Sylvester Stallone and Kurt Russell cop movie.
+5|4|R|Books & stage|Dogs Playing Poker|Chris falls through the floor at the school dance and finds Mayor West in a card game with the dogs from this much-copied series of paintings.
+5|4|R|History & news|Abu Ghraib prison scandal|A notorious photo from this Iraq War scandal is redone as a pile of giggling college students who collapse in a heap.
+5|5|L|Hidden details|The finger on Joe's wheel|Joe rolls up after the fireworks accident with nothing on his wheels. Once Chris points, one of Peter's missing fingers is stuck to the same wheel.
+5|6|L|Hidden details|The tooth fairy trap leaves no trace|Stewie cuts Brian down from the trap he set for the Tooth Fairy. The rope that was tied to Brian's ankle is gone when he lands.
+5|6|R|TV|The King of Queens|Mayor West watches "Rodney King of Queens," which fuses this CBS sitcom with the name of the man whose 1991 police beating was caught on tape.
+5|6|L|Hidden details|The Opal Ring Crusade is a parody|The abstinence rally at Meg's school spoofs the Silver Ring Thing, a real group that gave teens rings and put on shows like rock concerts.
+5|7|L|Hidden details|The comet hits a bridge|Stewie and Olivia see a comet from their bench at night. It flies behind the bridge, which should be far in front of it, and never comes out.
+5|7|R|Music|American Pie|Stewie works a mangled version of the Chevy and levee line from this Don McLean song into a chat with Brian.
+5|7|L|Hidden details|The chick flick's school|The romantic movie that Peter and Lois see is set at the Barncliff School for Girls. The name splices together two real women's colleges, Barnard and Radcliffe.
+5|8|L|Hidden details|Joe is watching the wrong house|Joe says that his binoculars are aimed at Bonnie in their home. Judging by where he points them, he is looking at Cleveland's.
+5|8|L|Hidden details|Bruce's line goes to Cleveland|The captions make a mistake with one of Bruce's lines, an offer to check something. They say that Cleveland is the one talking.
+5|9|L|Hidden details|Stanford's door is not needed|Brian and Stewie are talking to Stanford outside his house. Stewie notices his trophies, and suddenly all of them are inside.
+5|9|L|Hidden details|Meg's hair dries fast|Quagmire soaks Meg's head with beer in the car. The camera swings around as she beats up the other driver, and her hair is clean and dry.
+5|9|R|Movies|Borat|The opening travel photos end with Brian on a horse beside Stewie, who wears a mustache and a flag shirt like this film's rodeo scene.
+5|9|R|Movies|Dumb and Dumber|Two friends from Rhode Island head for Aspen, as in this comedy. Travel photos of a tiny scooter and a tongue frozen to a ski lift copy it, too.
+5|9|R|Movies|Stand by Me|Peter leans out of a moving car to smash mailboxes with a bat, the game Ace's gang plays in this film. Then he gets to Mort.
+5|9|R|Movies|Reservoir Dogs|Brian and Stewie smash a car window and drag out the driver while swearing, like Steve Buscemi's Mr. Pink on the run in this crime film.
+5|9|R|Movies|Better Off Dead|Stewie has to win a downhill ski race against Rupert's new owner, a finish modeled on this 1985 John Cusack comedy.
+5|9|R|TV|Full House|Peter and Meg's heart-to-heart before he gets his license back plays like the sweet lesson at the end of this family sitcom.
+5|9|R|People|Stuart Scott|Peter calls Meg cooler than the other side of the pillow, a line that this ESPN anchor made famous.
+5|9|L|Hidden details|2112 miles to go|A road sign gives the distance back to Rhode Island as 2112 miles. That number is the title of the rock band Rush's breakthrough album.
+5|9|L|Hidden details|Stanford blames boarding school|Stewie offers Stanford a strange favor from Brian. Stanford stops to think and mentions that he went to Choate, a fancy New England prep school.
+5|10|R|TV|South Park|Fox's online preview said that manatees had picked this episode's plot by choosing balls. That is how this rival cartoon claimed "Family Guy" gets written.
+5|10|R|Movies|Requiem for a Dream|Thelma asks if Peter is there to return her TV, and he says he sold it for drugs, like Harry and his mother in this film.
+5|10|R|Movies|Losing Isaiah|Peter cries over a pillow and says that the government took his baby, a takeoff on Halle Berry's role as a mother in this drama.
+5|10|R|Movies|Mommie Dearest|Stewie ends his fantasy of a harsh Lois by calling her by the title of this film about Joan Crawford as a mother.
+5|10|L|Places and things|JetGreen was a real airline|Peter flies to Ireland on JetGreen, a joke on JetBlue. A real Irish airline had that name too, but it flew for only a short time.
+5|10|L|Hidden details|Why he is called McFinnigan|The name of Peter's father plays on a Mickey Finn, an old term for a drugged drink, and on "Finnegan's Wake," an Irish song about a drinker.
+5|10|R|Movies|Little Shop of Horrors|Stewie yells "thank you" as Lois torments him in his fantasy, like Bill Murray's pain-loving dental patient in this musical.
+5|10|R|Movies|Caddyshack|Peter's "So what? So let's dance!" is borrowed from Rodney Dangerfield's loud golfer at the country club in this comedy.
+5|11|R|Brands & games|Nokia|Herbert says that his phone is ringing and then sings the tune himself. It is this brand's famous default ringtone.
+5|11|R|Music|Please, Please, Please Let Me Get What I Want|The gentle music in the Chicago museum scene is the Dream Academy's version of this Smiths song, the same one heard in "Ferris Bueller's Day Off."
+5|12|L|Hidden details|The fire misses the news|Quagmire's plane has a burning engine on its wing right after the crash. In Channel 5's footage of the same wreck, there is no fire.
+5|12|L|Hidden details|Who is who in "Will & Grace"|The fake sitcom opening gives everybody a part. Peter is Will, Lois is Grace, Stewie is Jack, and Brian is Karen.
+5|12|R|People|Jeff Foxworthy|One of the Redneck Comedy Tour acts copies this comic's "you might be a redneck" routine.
+5|12|R|History & news|Gimli Glider|Quagmire gliding a Boeing 767 to the ground with no fuel recalls this 1983 flight, which landed safely on an old runway turned drag strip.
+5|12|R|Movies|Executive Decision|Peter, Joe, and Cleveland's rough landing in Quagmire's plane looks like the way the hijacked jet comes down in this thriller.
+5|13|L|Hidden details|Peter makes coffee twice|Peter offers to go and make Lois some coffee. The pot in the kitchen is already full.
+5|13|L|Contradictions and retcons|Brian already knew how to do it|Brian and Stewie have to be taught to use the toilet in this story. Brian had used one just fine in "Stewie Loves Lois."
+5|13|L|Banned, cut, and changed|Stars who missed the final cut|A draft script that turned up on eBay lists Donald Rumsfeld, George Kennedy, and Jillian. None of them made it into the finished episode.
+5|13|L|Banned, cut, and changed|Roy Scheider's helper line|After his toilet demonstration, Roy Scheider calls for Susan Saint James to help him wipe. In another version of the episode, she only gets to powder him.
+5|13|R|People|Linda Tripp|Bill Clinton's first prank call with Peter goes to this figure from his White House scandal, and he uses it to yell at her.
+5|13|R|TV|Hee Haw|The abrupt switch to Conway Twitty singing looks like the way this country variety show used to bring on its musical guests.
+5|13|R|TV|Medium|Carter Pewterschmidt is watching this drama about a psychic who helps solve crimes.
+5|13|R|TV|The Arsenio Hall Show|Bill Clinton's sax solo recalls his visit to this talk show as a candidate in 1992. He played "Heartbreak Hotel" there, not the "Night Court" theme.
+5|13|R|Brands & games|Wacky WallWalker|Seamus throws the octopus at a wall, and it flops its way down like this sticky toy from the 1980s.
+5|13|R|History & news|Hurricane Katrina|The aquarium's "Lost City of New Orleans" tank treats the city like Atlantis after this 2005 storm, with a party video cameraman's skeleton inside.
+5|13|R|Movies|Cape Fear|The octopus waits outside the Griffins' house, smoking by a red sports car, just as the vengeful Max Cady does in this thriller.
+5|14|L|Hidden details|The rug arrives late|Peter shuffles his feet to give Chris a static shock, but there is no rug under him. It appears in the next shot, and his cuff turns from red to white.
+5|14|L|Hidden details|Two extra puppies|Peter is supposed to adopt 30 puppies, but there are 32 in the scene. His shoes also come off by themselves when he rips off his clothes.
+5|14|L|Hidden details|The parking lot is remodeled|Peter's restaurant has one accessible space and a sloped curb until he bans Joe. When Joe's friends roll up in protest, there are two spaces and no slope.
+5|14|L|Hidden details|Chris misses the robot battle|Chris is on the roof with Peter and Stewie as Joe's friends join into a giant robot. In the next wide shot he is gone, and he stays gone until the hospital.
+5|14|R|TV|Voltron|Joe and his friends lock their wheelchairs together into one giant robot, the way the lion ships do in this cartoon.
+5|14|R|Movies|Dawn of the Dead|Peter and the boys watch from the restaurant roof as Joe's friends close in, like the survivors looking down at zombies around the mall in this film.
+5|14|R|Movies|Superman II|Peter shouts "Kneel before Christ!" in the style of General Zod, the villain who wants everybody to kneel before him in this sequel.
+5|15|L|Hidden details|A window with no inside|Quagmire walks into the church past a window beside the door. From inside, the church has no window there.
+5|15|R|People|Victor Borge|Jake Tucker plays the "William Tell Overture" upside down at his organ tryout, a bit this comic pianist often did on stage.
+5|15|R|TV|Partnership for a Drug-Free America|Meg lies flat on the couch like a deflated balloon, just like the girl in one of this group's anti-marijuana ads.
+5|15|R|Music|Bat Out of Hell|The news calls Stewie a "Brat out of Hell" and shows the Super Devil on his motorcycle in the pose from this Meat Loaf album's cover.
+5|15|R|Movies|National Lampoon's Vacation|Peter flirts with a woman in a red Ferrari on the road to Texas, just as Clark Griswold does. The same June Pointer song plays.
+5|15|R|Movies|Sixteen Candles|Chris shows off President Bush's stolen underwear to a crowd of Texas teens, as the geek does with a borrowed pair in this comedy.
+5|15|R|Movies|The Naked Gun|Stewie's wig falls off at the pageant and somebody yells "Hey, it's Enrico Pallazzo!" The line is from this film's baseball game, where a disguise also fails.
+5|16|L|Hidden details|Ernie heals in the sewer|The chicken goes down the manhole with two cuts on his stomach and loses a chunk of feathers to a crocodile. Both wounds are gone when he climbs out.
+5|16|L|Hidden details|The crowd under the subway|The subway train bursts up onto the street during the chicken fight. The people in its path do not get hit, they just disappear.
+5|16|L|Hidden details|The academy updates its sign|Morningwood Academy's sign says "No Irish," crossed out and changed to "Irish OK," a dig at old New England prejudice. The next morning, all of it is gone.
+5|16|R|Movies|The Quiet Man|Peter and Ernie make peace over dinner and fight again over the check. In this film, John Wayne's big brawl also stops for a drink and restarts over who pays.
+5|16|R|Movies|Speed|The chicken fight sends a subway train off its track and up onto the street, as in the finale of this action film.
+5|17|R|Movies|Brokeback Mountain|Peter's campfire song is about two cowboys who become more than friends, a nod to this 2005 romance.
+5|17|R|History & news|2003 State of the Union|Lois warns voters that Darth Vader tried to buy yellowcake uranium, a spoof of the false claim about Iraq in this speech by President Bush.
+5|17|R|Books & stage|Brigadoon|Don Most appears from the mist once every hundred years, like the magical village in this musical. A choir sings his name to its title tune.
+5|18|L|Hidden details|The band plays on without Brian|Brian's guitar can be heard during "Earth Angel" at moments when his paws are plainly not playing it.
+5|18|L|Hidden details|Ernie leaves the dance floor|The Giant Chicken dances beside Peter and Lois at the country club. He is missing from the shot when Brian hits his high note.
+5|18|L|Hidden details|Peter's second chance starts later|Death says that he has returned Peter to the very same moment. The first time, Lois walked by on the way to the pool. This time, she is already in the water.
+5|18|L|Hidden details|Ms. Pac-Man stops chewing|In Peter's odd version of the arcade game, Ms. Pac-Man eats the dots without ever moving her mouth.
+5|18|R|TV|Quantum Leap|The effect used when Peter and Brian travel through time is drawn to look like the glowing jumps in this series.
+5|18|R|Books & stage|Harry Potter|Quagmire explains a ridiculous belief about women by comparing it to Platform 9 3/4, the hidden train platform that you have to trust is there.
+5|18|R|Movies|Sixteen Candles|A poster of Jake Ryan, the dream boyfriend from this 1984 teen movie, hangs in the living room of the changed timeline where Lois married Quagmire.
+5|12|L|Small facts|The whole Redneck Comedy Tour|The tour's bill is Mike Drunkbeater, Stink Fleaman, Walt "Coffee & Pie" Abernathy, and a fourth man known only as Larry, the guy who works for the department of water and power.
+5|15|L|Small facts|The Lynches are less friendly than they look|The Griffins' Texas neighbors, the Lynches, welcome them with a needlepoint of Chuck Norris. Later Mr. Lynch is the one who tries to put Peter in the electric chair.
+5|9|L|Small facts|The Cordrays of 89 Spooner Street|The man who buys Rupert for a dollar lived on the Griffins' own street, at number 89. Stanford Cordray wanted the bear for his son, Timmy, to make their move to Aspen easier.
+5|9|R|TV|The Jackie Gleason Show|Stewie's top-hatted butler, Chrone, is modeled on Reginald Van Gleason III, the rich playboy whom Gleason played in his sketches.
+5|16|L|Small facts|Chris's rich classmates|At prep school, Chris meets James Bottomtooth IV, who has his father's huge jaw and mumble. He also meets the heirs to two brands: Rogers Chapstick and Virgil Mastercard, who groans when he laughs.
+5|13|L|Small facts|Ol' Woody has eight peg legs|Seamus says that he once caught an octopus called Ol' Woody the same way. Woody is in the aquarium too, and all eight of his arms are wooden pegs that creak when he moves.
+5|4|L|Small facts|Sergeant Extreme and Major Awesome|The Army recruiters at Chris's school are Major Awesome and Sergeant Extreme. Their video promises thrills, medals, and dates with Hollywood stars. A line at the bottom says none of it is guaranteed.
+5|4|L|Small facts|Chris's band is a toilet joke|Chris's rock band is called Splash Log, which is exactly what it sounds like. Its one hit is about the Evil Monkey, and a talk with Marilyn Manson ends it.
+5|15|L|Small facts|Dixie Ann Thomas comes in second|Stewie enters a Texas pageant as Stephanie Griffin. His last rival is Dixie Ann Thomas, and the two hold hands like old friends as they wait to hear who won.
+5|5|L|Small facts|Mr. Cohen's birthday song|Stewie sings "There's a Hole in the Bottom of the Sea" at a nursing home and adds a part for Mr. Cohen's birthday. The cake is wheeled out, and Mr. Cohen drops.
+5|2|L|Small facts|Bill and Tim, the bats upstairs|Thelma says that Tom Tucker will get the bats out of her plumbing. Two bats named Bill and Tim, hanging from the ceiling, decide to write their own story and fly out the window.
+5|15|L|Small facts|Dallas Houston has the religion beat|In Texas, even the newsman is named for the state's big cities. Dallas Houston reports on the Super Devil while the town hunts for Stewie.
+5|6|L|Small facts|Paul, the mayor's cat|Mayor West fires cats at pizza boys who get his order wrong. One is named Paul, and it tickles him that a cat has a person's name.
+5|7|L|Small facts|Autumn's Piano makes Peter a director|The weepy movie that wins over Peter is Autumn's Piano, with a character named Sassy. He is so taken with it that he makes his own, Steel Vaginas.
 `;

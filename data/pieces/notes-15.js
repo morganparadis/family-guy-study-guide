@@ -620,4 +620,13 @@
 15|12|R|Movies|A Dangerous Method|This is the film Stewie means when he brings up a movie with Keira Knightley and Michael Fassbender.
 15|18|R|Movies|Casino Royale|Peter punishes a student with the seatless chair and swinging rope from this James Bond film's torture scene.
 15|18|R|TV|Girls|A rude Sesame Street moment with Cookie Monster and Big Bird copies a much-discussed scene from this HBO comedy.
+15|20|L|Small facts|Peter's other children, by name|The sperm bank children include Katie, who leads the group, and Larry, who looks like a young Peter and flirts with Lois. Tyler dies because Peter forgets to feed him.
+15|16|L|Small facts|The Quahog Thugs and the Dumpcakes|Meg skates for a roller derby team called the Quahog Thugs, and their first match is against the Medford Dumpcakes. Nobody sees them win the title, because a kid is doing well on a dance game.
+15|9|L|Small facts|Gail Devaraux has a bad week|Stewie livens up an office party with a drinking contest in which the losers are fired. He takes a job there and then finds out that Gail Devaraux lost hers in the same week as her divorce.
+15|17|L|Small facts|Shelly wants to keep Stewie|Shelly nearly hits Stewie with her car and is kind about it. Then she starts talking about having no children of her own. Stewie runs, and she follows him home and begs at the window.
+15|5|L|Small facts|Kara Morris calls Chris a robot|Before he tries Taylor Swift, Chris asks out Kara Morris. She tells him he looks like the robot from Big Hero 6. All he can do is shout after her that its name is Baymax.
+15|19|L|Small facts|Nobody can follow Peter's game show|Peter says he made big money hosting a game show. We see him give a player named Phil orders that contradict each other. Then Ashley answers wrong, and she wins.
+15|8|L|Small facts|Billy Christ gets no sympathy|Jesus has a son named Billy, who says that he is being bullied. Jesus sarcastically reminds him how his own life went and how his own father treated him.
+15|16|L|Small facts|Food Kills has a bad website|Lois makes everybody watch a food documentary called Food Kills. Host Steven McCormick shows a future of flying cars too loaded to fly, then gives out a badly chosen web address.
+15|13|L|Small facts|Evelyn Fong starts a quartet|An 11-year-old in the junior class, Evelyn Fong, plays violin at the school talent show. Peter is so moved that he makes the guys form a string quartet.
 `;

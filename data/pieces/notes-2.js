@@ -511,7 +511,7 @@
 2|10|R|People|James Carville|Quagmire brings in the political consultant to rescue Peter's image, and his advice is to pin the magazine scandal on Lois.
 2|10|L|Small facts|Condor eggs for the egg drop|Mr. Fargus loses his job after his students' egg drop contest uses eggs from the endangered California condor.
 2|10|L|Hidden details|The hall monitor opens fire|Mr. Fargus gets his job back during the credits, but the XL-K, a hall monitor robot that Peter had installed, fires on him.
-2|10|L|Small facts|Betsy Lebeau drops out|Lois briefly has no opponent for the school board, because candidate Betsy Lebeau has quit the race. Then Peter decides to run.
+2|10|L|Small facts|Betsy LaBeau drops out|Lois briefly has no opponent for the school board, because candidate Betsy LaBeau has quit the race. Then Peter decides to run.
 2|10|L|Small facts|Peter's baby-eating charge|Cornered in the debate by Lois's facts, Peter falls back on telling the crowd that his wife eats babies.
 2|10|L|Small facts|How the magazines reached school|The scandal that sinks Peter begins at home. He gave Chris his old adult magazines, and they ended up being read by boys in the school library.
 2|10|L|Small facts|Stewie misses his enemy|With Lois busy campaigning, Stewie discovers that his evil schemes are no fun without her around to get in the way.
@@ -822,4 +822,19 @@
 2|21|R|People|Fyodor Dostoevsky|This Russian novelist's work is among Brian's books when Stewie gets hold of them. Brian reads him again in "Ready, Willing, and Disabled."
 2|21|R|Music|The Doobie Brothers|Lois blames an old incident on special brownies that she had been saving for this band's concert. Meg found them first.
 2|21|L|Hidden details|Peter's Mr. T library|Peter owns "T and Me" by George Peppard and "For the Last Time, I'm Not Mr. T" by Ving Rhames. Only the book by Mr. T himself is real.
+2|16|L|Behind the scenes|Stifworth and Boothbishop came from Larry|Reginald B. Stifworth and Shelley Boothbishop, who settle a debate about a united Europe with a drive-by, were taken from Seth MacFarlane's student film The Life of Larry.
+2|10|L|Small facts|Betsy LaBeau, seen from the ankles down|When school board president Betsy LaBeau quits the race, the news shows only her feet in a bathroom stall. She is trailing in another election in "The Kiss Seen Around the World."
+2|5|L|Small facts|Jack and Sarah's other children|Stewie's foster parents are Jack and Sarah, and the children he lives with there include Pablo and Li. The kids are back in the audience for "The King Is Dead," without their parents.
+2|9|L|Small facts|Mr. McCloud and the yarmulke|Chris's teacher, Mr. McCloud, keeps telling a boy named Steinberg to take off his hat. It is a yarmulke, which McCloud has never heard of. He does believe that Chris is dying.
+2|14|L|Small facts|Toad Girl at lunch|Undercover at the high school, Peter asks Meg whether the girl across the room is the one to win over. It is Toad Girl, who has green skin and catches a fly with her long tongue.
+2|3|L|Small facts|Jorad's roadside survey|On the road to Natick, a survivor named Jorad stops the Griffins for food. They have none, so he asks a Family Feud question. Nothing lights up on the board that is not there, and they drive off.
+2|12|L|Small facts|Wilshard Watkins recasts the Griffins|Agent Wilshard Watkins talks the family into a reality show, then replaces them as they quit. The first new hire is a prettier Meg, billed as Other Meg. Jay Mohr voices him.
+2|20|L|Small facts|Jimmy the piano player|Jimmy is the student Lois was counting on for the competition. Stewie beats him up because his practicing drowns out the TV, and Jimmy is too scared to say who did it.
+2|9|L|Small facts|Little Johnny Gobraun, quarterback|A charity lets dying Johnny Gobraun start at quarterback for the Patriots against the Steelers. He gets flattened. Reporter Dirk Bandit says that he should have wished for some blocking.
+2|9|L|Small facts|Peter's hunger strike at NBC|NBC boss Steven C. Callaghan will not bring back Gumbel 2 Gumbel. Peter starts a hunger strike and then asks whether he is going to eat that stapler. Callaghan is also a writer's name.
+2|12|L|Small facts|Uncle Chet died around Leno|Asked when his great-uncle Chet passed away, Cleveland says that it was somewhere between The Tonight Show and the Today show.
+2|4|L|Small facts|Glenn and Judy Isaac, a perfect match|Tricia Takanawa's story on love lives meets a man who is turned on by brain tumors. His wife, Judy, has one the size of Tricia's fist.
+2|20|L|Small facts|A ninja wins a brewery tour|One of the four winning scrolls goes to Jerry Nelson, a local ninja. He brings his wife, Janey, to the Pawtucket Brewery.
+2|11|L|Small facts|Bobby Williams loses his date|Peter plants a bomb in the wrong child, thinking that she is baby Chris. Years later she is about to become Bobby Williams's girlfriend when it goes off.
+2|11|L|Small facts|Carter Banks fills in for Brian|The episode opens with a human actor, Carter Banks, standing in for Brian. He forgets his lines.
 `;

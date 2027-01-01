@@ -666,4 +666,16 @@
 16|17|L|Small facts|Quagmire figures it out at once|Stewie tries to pass as Peter, but Quagmire immediately realizes that everyone has swapped bodies.
 16|18|R|People|Ellen DeGeneres|Peter brings up the star-packed group selfie that she took while hosting the 2014 Oscars.
 16|18|R|Brands & games|Mr. Skin|Given a chance to question a tech boss, Peter and Chris both ask at once about this website, which catalogs nude scenes in movies.
+16|15|L|Small facts|Edgar the bull lied about studying|Edgar, the bull that wrecks the Clam, has to face his father at home. He says he was studying for college tests, then gets caught because he does not know the word "sanguine."
+16|18|R|TV|Keyboard Cat|After a hipster named Hammer dies on a hoverboard while texting, the music at his funeral is played by the cat from the viral video. Peter thinks it is in poor taste.
+16|18|R|Books & stage|Bloom County|At Coachella, Peter sees Neil Young asleep in front of a TV and mistakes him for Bill the Cat, the scruffy orange wreck from this 1980s comic strip.
+16|14|R|History & news|Christian the lion|Peter films himself hugging a lion to go viral. The real Christian was bought at Harrods in 1969, set free in Africa, and filmed greeting his old owners a year later.
+16|3|L|Small facts|Frank Maxwell, the mouse next door|The assassin nanny wants Fievel from An American Tail, but the only mouse around is Frank Maxwell. His tiny car blows up when he leaves for work, and Mickey Mouse turns out to be behind it.
+16|15|R|Movies|Rover Dangerfield|The dogs about to be blended into protein shakes include Rover, the cartoon dog Rodney Dangerfield voiced in this 1991 movie. He does some of his act.
+16|16|L|Small facts|Professor Knockers tests the soil|The sci-fi movie in the 1956 version of the show has one woman on the crew, a geologist called Professor Knockers. Her full scientific report on the alien soil is that it is good.
+16|12|L|Small facts|Pritchfield's orphanage friends|At the orphanage, Dr. Pritchfield's friends were Sebastian, Declan, Flibbit, Pipadoodle, Scudger, and Nonsenseword. Stewie cuts the story off because it is running long.
+16|18|L|Small facts|Jedidiah's crowd work|With the internet dead, people go to see an Amish comedian named Jedidiah. He asks where they are from but has not heard of Chicago or Boston. They do not know his towns either, so he is done.
+16|20|L|Small facts|Sophie the cat shreds Peter|To show God that he is a family man, Peter brings home Sophie, a wild and pregnant cat. She rips him up, and he calls the emergency room a chance for family time.
+16|18|L|Small facts|"Morning Breath" Mike|Peter asks around at the brewery about a surprise meeting. "Morning Breath" Mike does not know either, but he lets out a long breath in Peter's face.
+16|5|L|Small facts|Gene Porterfield beats Brian, briefly|In the Wes Anderson story, Gene Porterfield wins at pickleball. Brian notices that Gene's shoes mark the court, files a complaint, and is made the winner.
 `;

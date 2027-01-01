@@ -695,4 +695,25 @@
 19|20|R|People|Bjorn Borg|Quagmire's calm opponent, Head Bansen, is based on this Swedish champion, who lost the 1981 Wimbledon final to John McEnroe.
 19|20|R|People|Tatum O'Neal|Quagmire's love interest, Tatum O'Seventies, is modeled on this former child star, who really did marry John McEnroe.
 19|20|R|Movies|The Bad News Bears|Tatum O'Seventies was in a Little League movie at age 11, a nod to Tatum O'Neal's pitcher role in this film.
+19|10|R|Sports|Pawtucket Red Sox|Alone at Fenway Park, Peter strikes out in his own fantasy and sends himself down to this real Triple-A team. Then he strikes out there and demotes himself again.
+19|7|L|Callbacks across seasons|Who sings at the campfire|Animals from old episodes join in on "Blue Shadows on the Trail": Edgar the bull, Bingo the dingo, Bernie the hamster, and Fluffy, the mean cat from season 1.
+19|2|L|Small facts|Rupert the Giraffe lasts one night|Stewie's rebound toy is also named Rupert, but he is a giraffe. Stewie puts him in an Uber the next morning. The giraffe throws up in the car, and Stewie's rider rating drops.
+19|5|L|Small facts|Every don in the Quahog Mafia|The bosses at the table are Don Duck, Don Key Kong, Don Amnesia, Don Omatopoeia, the Land Don Under, Don Imus, and Don De-Don-Don, with his suspenseful son, Don-Don-Don.
+19|17|L|Small facts|Matt and Kate never catch on|Matt and Kate are the millennial parents who take Peter and Lois for people their own age. They are fooled twice, since the other young couple in the building is Meg and Chris in disguise.
+19|20|L|Small facts|Peter's list of boxing opponents|Peter says he fought I Can't Believe It's Not Butterbean, Sugar Ray Leonard Nimoy, Lennox Lewis and the News, Evander Sally Field, Roberto Duran Duran, and, for the title, Marvelous Marvin Mrs. Maisel.
+19|15|L|Small facts|Kyle, Lisa, and Kyle H.|The House of Brews baristas are Kyle with the nose ring, Lisa, and Kyle H. Lois buys one's art, loads her car with peanuts to save Lisa from her allergy, and ends up kidnapping Kyle H.
+19|18|L|Small facts|Dean Nearby and Dean Distantfaraway|Brown University has two deans. Dean Nearby is close enough to overhear that Meg's transcript is fake. Dean Distantfaraway runs the trials where she must do everything on it.
+19|15|L|Small facts|Terri Newcustomer beats Lois|Lois works hard to be customer of the week at House of Brews. The title goes to people like Lester and a woman whose last name is Newcustomer.
+19|20|L|Small facts|Quagmire's six brothers|Quagmire says he comes from a tennis dynasty. He had six brothers, one of them named Newellen, and every one of them cut off a hand while opening a can of tennis balls.
+19|2|L|Small facts|Peaches and Cream|Stewie says that Chris and Rupert go together like peaches and cream. We then see Peaches wiping off her face while Cream says sorry, and he backs off before it can happen again.
+19|18|L|Small facts|Alpha Delta Pi never lets go|Meg goes to see the sorority with the best parties. The door opens on a wall of chanting sisters, with Peter stuck in the middle, warning her that they will not let him leave.
+19|18|L|Small facts|Zander cheers Meg on|Meg meets a boy named Zander in biology class, and Peter hits her in the head with a football as they talk. He is back at the end with a "Go Meg!" sign. Seth Green voices him.
+19|13|L|Small facts|Stewie I'Like calls Brian|Just as Brian swears that he likes Stewie, his phone shows a call from "Stewie I'Like." That sounds like there is a Stewie he does not. It is his ukulele teacher.
+19|6|L|Small facts|The Great Sebastian's vest|Peter's magic vest belonged to the Great Sebastian, who does card tricks at the Clam. He set Peter's hair on fire, put it out with the vest, and left it behind.
+19|6|L|Small facts|The Shropniks drove from Colorado|Peter is amazed that the Shropnik family drove all the way from Colorado for Meg's wedding. It falls apart at the altar, so they get back in the car for the 21-hour drive home.
+19|20|R|TV|The Muppet Show|Quagmire's tennis rival, Head Banssen, travels with the Swedish Chef, who throws food at Quagmire during the match. The umpire is the wild drummer Animal.
+19|6|L|Small facts|Susan Davis wins with Peter's method|Peter teaches acting in Shreveport. His student Susan Davis knows him as the man her husband chased away from their recycling. Peter tells her to use that, and she wins an award.
+19|20|L|Small facts|Yo, Delayheehoo|On his morning run as a young boxer, Peter shouts "Yo" and a name at everybody he passes, like Rocky. One shopkeeper is called Delayheehoo, so it comes out as a yodel.
+19|20|L|Small facts|Tatum O'Seventies|After he wins Wimbledon, Quagmire falls for a woman named Tatum O'Seventies. The name is a pun on Tatum O'Neal, the young movie star of that decade.
+19|10|L|Small facts|Sadie makes the rounds|Dr. Hartman cannot find a dog sitter, so Sadie comes with him to see patients. She whines while he talks to Peter, and he snaps at her and says that she is a rescue.
 `;

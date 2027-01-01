@@ -693,4 +693,17 @@
 9|18|R|Movies|Wilhelm scream|The Sarlacc's first victim lets out this stock scream, which the real Star Wars films also use often.
 9|18|R|Movies|Pee-wee's Big Adventure|Pee-wee Herman's cameos refer to this film, where he hunts for his stolen bicycle and then plays a bit part with a dubbed voice.
 9|18|R|Brands & games|LucasArts|The Ewoks call C-3PO "Gold Guy," which was also the nickname of the golden figure in this game company's logo.
+9|18|L|Callbacks across seasons|Jeremy's wish comes true again|Jeremy, the sick boy from "If I'm Dyin', I'm Lyin'," has another wish granted: a tour of the Death Star. He also turns up in the Emperor's honor guard.
+9|18|L|Callbacks across seasons|Pignose turns 63|Pignose is the cantina bully who tells Luke that he does not like him either in "Blue Harvest." Here Entertainment Tonight wishes him a happy 63rd birthday, as if he were a movie star.
+9|5|L|Small facts|Mrs. West still gives orders|Mayor West lives by his parents' rules. His party ends the second they come home. In "The Heartbreak Dog," his mother asks whether he has done his "mayor homework." He means a bill.
+9|16|L|Small facts|Yousef sells plutonium at the market|Stewie gets the plutonium for his time machine from a man named Yousef at the farmers market. Yousef tells jokes between tunes on a flute while his cobra dances.
+9|5|L|Small facts|Floyd Wetherton calls the fight|The guest expert at Lois's title fight is Floyd Wetherton, a battered old boxer whose answers to Tom Tucker make no sense at all.
+9|4|L|Banned, cut, and changed|Floyd Wetherton's Halloween speech|On the DVD, Stewie also trick-or-treats at the home of Floyd Wetherton, the punch-drunk boxer. Floyd rambles on about turkey day and a lamp.
+9|7|L|Small facts|Jerry the goose takes a truck|Stewie's ride north is hauling geese who are too tired to fly. One asks Jerry whether that is cheating. He says that at least they are sitting in a V. Then a flare goes off in the back.
+9|9|L|Small facts|Raul and the pet store|In college Lois used up all of Raul's cocaine and could not pay him back. He gave her a job at his pet store, where she met the man who put her in an adult film.
+9|17|L|Banned, cut, and changed|Father McNamara sells Jeez-Its|The longer cut has an ad for Jeez-Its, a cheese cracker that Father McNamara offers as a tastier communion wafer. Jesus gives it his approval.
+9|15|L|Small facts|Still Awake with Otto Von Shtad|Carol watches Germany's top late-night show after she leaves Mayor West. Host Otto Von Shtad praises how well kept the buildings are in Munich and says good night, since he has no guests.
+9|15|L|Small facts|Carol's husbands, Evan and Randall|Peter has a soft spot for Carol's exes. Evan Johnson, her first, bonded with him over the Red Sox. Her second, Randall Carrington, gave awkward presents, such as tropical fish.
+9|17|L|Small facts|Ken Radowski exposes scams|Channel 5's scam reporter is Ken Radowski. He shouts like Ollie Williams, and the thing that he has just found out about is digital bathroom scales.
+9|4|L|Small facts|Dick Pump gets Quagmire's kind of mail|Quagmire keeps getting letters for a man named Richard "Dick" Pump. For once, the name that sounds like a Quagmire joke belongs to somebody else.
 `;

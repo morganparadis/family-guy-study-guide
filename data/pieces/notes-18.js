@@ -702,4 +702,17 @@
 18|19|R|Movies|Ferris Bueller's Day Off|As Pontius Pilate, Carter calls for Grace in the way that Principal Rooney calls his secretary in this comedy.
 18|19|R|Brands & games|Simon|Jesus imitates the apostle Simon and makes electronic beeps, like this memory game with four colored buttons.
 18|19|R|Books & stage|Jesus Christ Superstar|Judas greets Pilate with words from "What's the Buzz," a number in this rock musical.
+18|17|L|Deaths and returns|Who is on the ship of the dead|Passengers in Peter's coma dream include Nancy the Postal Lady, Fire Captain Beckman, who was shot by a fire in "Ratings Guy," and the school librarian who died of shock in "An App a Day."
+18|11|L|Small facts|Bentley sits alone at lunch|Brewery worker Bentley once put up a sign-up sheet for his wife's AIDS walk, and his coworkers have hated him since. When Lois sells jewelry there, Peter is sent to sit with him.
+18|4|L|Small facts|Ermagerd and the Tweeters|Ermagerd and the Tweeters are the club band in the teen drama reboot. The characters must stop talking and nod along, since the network's parent company owns the band's label.
+18|8|L|Small facts|Denise and Wendell, Bonnie's family|Bonnie's sister, Denise, is married to Wendell, a show-off who insists on calling Joe "Joseph." When he meets Chris, he calls him "Christopher" and gets corrected again.
+18|14|L|Small facts|Kenneth and the Nike commercial|In his Nike ad, Peter has secret families all over the country, including a partner named Kenneth in Santa Fe. Their kiss stuns Kenneth's war hero father, Chuck, and he falls down dead.
+18|11|L|Small facts|Sensei Dan is on his phone|Brian's karate teacher is Sensei Dan. When a boy in the class pulls a real sword on Brian, Dan is too busy with his phone to look up. He is no more help the second time.
+18|8|L|Small facts|Peter signs Mad Dog's yearbook|Peter loses a front tooth in state prison and hopes that it will look cute in the prison yearbook. We see him signing a copy for an inmate called Mad Dog.
+18|10|L|Small facts|Mr. Mason has to tell his wife|The bird who teaches music at Chris's school is Mr. Mason. When Lois takes his job, he flies home to the nest and lets down Mrs. Mason, who was ready to settle down and have children.
+18|14|L|Small facts|Johnny "Feedback" Robinson|The announcer for Carter's baseball team stands too close to the microphone, and everybody has to tell him so. Peter's kneeling shocks even him, and he is Canadian.
+18|18|L|Time travel and other universes|Kent and Bradley sue for cookies|Thirty years from now, Stewie will not sell his rude Christmas cookies to a couple named Kent and Bradley. The court makes him, and a narrator says it kept him out of heaven.
+18|9|L|Small facts|Dr. Baby Violin agrees|Meg forces Stewie onto Santa's lap, and a mother scolds her for pushing him too early. Her baby agrees, and he has already been pushed into being Dr. Baby Violin.
+18|5|L|Small facts|Albertine thinks she is French|The star of Quagmire's cat cafe is Albertine. He says that she loves to smoke and will not call it a meal unless there is bread. Cleveland has his doubts.
+18|13|L|Small facts|Lane Bergen hosts Man of the Year|Old Stewie's award show has a host picked by the Dwayne Johnson Center for Confusing Ethnicity. His own fame, we are told, came at some point in May 2020.
 `;

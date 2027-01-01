@@ -771,4 +771,17 @@
 20|19|R|Movies|Hannah and Her Sisters|Stewie says that Martin Luther King Jr. would never stop throwing up if he saw what is done in his name. In this Woody Allen film, the same line is about Jesus.
 20|20|R|Movies|The Big Lebowski|Preston drifts through the sky like the Dude in this film's dream scene, then mentions that he has never watched it.
 20|20|R|Music|The Man in Me|This Bob Dylan song plays while Preston floats through the sky. The Big Lebowski used it for the same kind of dream.
+20|18|L|Small facts|Jennifaire is paid in coffee|Chris's Canadian girlfriend, Jennifaire, is a model for the coffee chain Tim Hortons. Her pay includes her own weight in coffee, free, every month.
+20|12|L|Small facts|Lois's rich classmates|Madison gives scholarships to WASPs who can only afford Cornell. Vivian sails her yacht straight into the hotel. Scowly is the granddaughter of Henry Tight and Randolph Anus.
+20|14|L|Small facts|Boise is bullied over a cheap Tesla|In the Big Little Lies spoof, Quagmire's daughter is named Boise. The other rich kids pick on her because her dad drives the cheapest Tesla, and she says that Chris's son did it.
+20|1|L|Small facts|The Helen Disingenuous Show|Lois's fame as a blind role model gets her booked on The Helen Disingenuous Show by an agent named Wanda Keptmymaidenname. By then Lois can see again and is hiding it.
+20|8|L|Small facts|Francesca Louise Allessandro|Fired from the brewery, Peter says goodbye to guards whose names he never learned. Then he reaches the pretty janitor, and he knows her full name, her family, and her friends.
+20|3|L|Small facts|Mr. Feldman hears everything|Chris will not say where he is taking Stewie because there are ears everywhere. Mr. Feldman, jogging across the street, has heard it all. He also turns up at Quagmire's engagement party.
+20|16|L|Small facts|Esperanza never leaves Target|Lois dreams of running off with a cashier named Esperanza. She makes a break for the door and is cut in two by a laser from the Target logo. Stephanie Beatriz is her voice.
+20|10|L|Small facts|Edgar Chavez works alone on Christmas|Tom has the holiday off, and so does the crew. Stand-in anchor Edgar Chavez has to cut to the mayor in a hurry because nobody is there to stop the camera from tipping over backward.
+20|3|L|Small facts|Backsie, the dog who keeps fighting|Carrie's favorite of her disabled rescue dogs is Backsie, whom she calls a fighter. Quagmire, who is only pretending to like dogs, says that maybe she should stop.
+20|7|L|Small facts|The Tarczynskis win for a fainting groom|Peter's video of hitting Chris with a pitching machine loses on America's Funniest Home Videos to a Michigan couple, the Tarczynskis. He turns the machine on them.
+20|2|L|Small facts|Yoko Oh Yes|In the Doors story, Quagmire's character brings his girlfriend to the recording session. She is called Yoko Oh Yes, and she promises that she will not get in the way.
+20|3|L|Small facts|Arid the iguana|Peter works up the nerve to touch an iguana and is surprised that it is dry. He buys it and calls it Arid. The pet store is named What's That Smell?
+20|11|L|Small facts|Cody Spraytan almost met a star|The coach on Lois's Pedalton screen is Cody Spraytan. To push riders through a sprint, he tells an emotional story about nearly meeting Adam Levine.
 `;

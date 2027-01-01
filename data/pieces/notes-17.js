@@ -653,4 +653,21 @@
 17|18|R|People|Marie Kondo|Lois's sudden urge to throw everything out is based on this tidying expert, who tells people to keep only things that bring them joy.
 17|18|R|Movies|Goodfellas|A spider is killed with a shot to the head, in a scene staged like Tommy's sudden death in this mob film.
 17|18|R|Movies|Jurassic Park|Peter says that his "Surfin' Bird" record finds a way, echoing Jeff Goldblum's line about life in this film.
+17|16|L|Hidden details|Alien and Predator at the O.J. trial|The O.J. Simpson trial joke in the Griffins' DVD commentary puts two movie monsters in the scene: the creature from Alien and the Predator.
+17|1|L|Small facts|Helen Schlotz, mother-in-law|Jess's mother, Helen, moves in with the newlyweds and makes Brian drop HBO. She wants to spend the money on protest posters to hold up outside Panera Bread.
+17|1|L|Small facts|Dr. Gravitas takes the serious cases|Jess's cancer is too serious for Dr. Hartman, so the hospital sends Dr. Gravitas. He gives her two weeks to live, then walks into the wedding with the news that she is cured.
+17|20|L|Small facts|Cody waits on the cool kids|The popular table in the school cafeteria has its own waiter, Cody. He brings Chris's group a bread basket and later lets them know that a table on the terrace has opened up.
+17|15|L|Small facts|Courtney Quagmire is good at improv|Quagmire's newfound daughter, Courtney, is a gymnast, and she shares his gift for making up a skit on the spot. Their camping trip ends when he sets the woods on fire with a magnifying glass.
+17|9|L|Small facts|Greg in the Window|Greg Mitchell yells at Peter about dinosaur droppings until Peter says he is only a cutaway character. The scene becomes an ad for a show called Greg in the Window, and Greg is back at his window at the end.
+17|12|L|Small facts|Barnaby Bananas goes to Harvard|Joe says he will be a monkey's uncle, and then he is one. He tells his nephew, Barnaby Bananas, that Harvard is only for humans. Next comes Barnaby's graduation day.
+17|9|L|Small facts|Officer Goosefear tempts fate|When Peter says that things cannot get worse, parking guard Goosefear points out that at least no angry goose is after him. One attacks, and Goosefear hides in his hut.
+17|9|R|Brands & games|Energizer Bunny|The drumming pink rabbit from the battery ads is a guest when Peter, the new face of Pawtucket Patriot Ale, has other brand mascots over.
+17|20|L|Small facts|Eddie Payups collects from Shepherd|Principal Shepherd owes his bookie, Eddie Payups. He goes out a window to dodge him and gets beaten up. The next time, he gets away on a flying cloud of his own coffee breath.
+17|8|L|Small facts|Fredrick does the zoo show alone|As a zookeeper, Peter only wants to show off his thighs, and he jumps into the elephant pen. That leaves a parrot named Fredrick to run the show for a crowd that does not care.
+17|2|L|Small facts|Brice broke Peter's fall|Peter recalls a summer house at Lake George with a college kid named Brice. They dove into shallow water, and Peter landed on him and broke his neck.
+17|2|L|Small facts|Jager should not make plans|Stewie picks out a popular boy named Jager at the party as the one who will be dead by tomorrow. Somebody asks whether Jager will be at the soup kitchen then, and he sees no reason why not.
+17|5|L|Small facts|Hideki, sushi, and the 1980s|Carter closes a deal in the 1980s with a Japanese businessman named Hideki over sushi and cocaine. He leans in for the wrong one and gets a fish up his nose.
+17|9|L|Small facts|Jane Duncan would like to hear from her aunt|The parade announcer says that band leader Jane Duncan is Bebe Neuwirth's niece. Her hobbies are twirling a baton and trying to get in touch with her aunt.
+17|10|L|Small facts|Joe Horrigan has terrible eyes|After a report from the prison, Tom Tucker says that Joe Horrigan is a good reporter with terrible eyes.
+17|15|L|Small facts|"Kermit Legs" Kyle is prom king|Connie is prom queen, and the king is "Kermit Legs" Kyle. Kermit the Frog is there, and he is crushed to have come so close.
 `;

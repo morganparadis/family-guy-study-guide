@@ -700,4 +700,21 @@
 11|18|R|TV|Gilligan's Island|Peter says he is as shipshape as the S.S. Minnow. That was the boat that got wrecked at the start of this castaway sitcom.
 11|20|R|TV|Looney Tunes|Peter suggests that the approaching tornado might be the Tasmanian Devil, the cartoon character who travels as a whirlwind.
 11|22|R|TV|Peter Potamus|The "vaguely Hanna-Barbera looking" rhino that Peter ties to his luggage is a knockoff of this 1960s cartoon hippo, who traveled by balloon.
+11|12|R|TV|Tom and Jerry|Peter and Lois watch the cartoon's last episode, in which Tom gives up and hires an exterminator to get rid of Jerry. One of the giant mallets goes home as a souvenir.
+11|2|L|Deaths and returns|Captain Beckman fights fire by hand|Fire Captain Beckman shows how crews once fought fires with bare hands. The fire pulls a gun, shoots him twice, and then shoots itself. He is on the ship of the dead in "Coma Guy."
+11|19|L|Small facts|Mort's parents come to the game|Mr. and Mrs. Goldman watch their son play softball, and his mother shouts about another boy's two soccer medals. Mort says he cannot play soccer because he has the ankles of a newborn calf.
+11|19|L|Small facts|JoAnne Fuller beats Amanda Small|At the high school party, Peter dumps Amanda Small, the hottest girl there, for plain JoAnne Fuller. He cites a law of '80s movies: a made-over tomboy outranks a girl who was always pretty.
+11|22|L|Small facts|Topsy's trigger word is "what"|The club lends Carter a polo horse on steroids named Topsy. Peter warns him about a trigger word. Carter asks what it is, and that is the word.
+11|9|L|Small facts|Following Mrs. Donovan|Chris's essay is about trailing his teacher, Mrs. Donovan, home from school. He describes her sweatpants and her tub of cookie dough, and decides that she cries because she is allergic to it.
+11|10|L|Small facts|Stanley greets Bokyavroychesku|At the playwrights' party, Stanley from A Streetcar Named Desire bellows every guest's name as if it were Stella's. Then he meets a man named Bokyavroychesku and only says hello.
+11|10|L|Small facts|Stewie steals Brian's understudy|Randall Even Battencourt is the stand-in star of Brian's play. Stewie hires him for Broadway to get even, and Randall calls Brian's play "crap" on his way to finish it.
+11|14|L|Small facts|Fairy God Peter has plans|Peter's guardian is a winged version of himself, who tells him the courage was inside him all along. Then he leaves to meet Fairy God Joe and Fairy God Quagmire at the Fairy God Clam.
+11|17|L|Small facts|Stabbed in the Butt, the game show|The rules of this quiz show are in its name. A player called Bradley does not know the atomic weight of nitrogen, so he makes a run for it, and the host sends three men after him.
+11|5|L|Small facts|The farthest cops from the case|The chief says that Joe is too close to the Bobby Briggs case. He gives it to Officers Grant and Casey, who were standing the farthest from it.
+11|15|R|TV|Jeopardy!|The Clam's TV has a whole special made up of the small talk between rounds. Alex Trebek jokes about cheese with a man who is allergic to milk, then asks another about a night in a tent.
+11|17|L|Small facts|J. Private Planington|The jet that the guys fly to Montreal has a portrait of the man who invented private planes, J. Private Planington. Quagmire adds that he was the world's top squid hunter.
+11|19|L|Small facts|The Clam had the same regulars in 1901|Around 1901, the stools at the Drunken Clam are taken by ancestors of Peter, Joe, and Quagmire. Horace's ancestor is there with them, and they all sound just like the guys do today.
+11|10|L|Small facts|Jean De Menard nails it|An understudy's big break can come at a bad time. Jean De Menard goes on for Louis XVI at the guillotine. His head comes off, and it smiles and says that he nailed it.
+11|8|L|Small facts|Donna Magdalene's sister|Joseph and Mary's date passes a woman named Donna Magdalene being stoned. Mary is surprised, since the sister is worse. That would be Mary Magdalene.
+11|17|R|TV|Inspector Gadget|The gadget-filled cartoon detective breaks it to a woman named Susanne that he has been cheating and that there is a baby on the way.
 `;

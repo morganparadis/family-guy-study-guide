@@ -718,4 +718,10 @@
 23|17|R|Brands & games|Tide Pods|Stewie is rushed to the hospital after he eats one of these laundry packs, a nod to a dangerous online dare from 2018.
 23|18|L|Hidden details|Twain's first title was worse|Mark Twain plans to call his novel The Adventures of Hankenberry Flan. Brian lets the real title slip, and Twain decides that it is much better.
 23|18|R|People|Greta Gerwig|Brian's teacher says that writing takes more than marrying Noah Baumbach. It is a dig at this director, who is married to him and wrote Barbie with him.
+23|5|L|Small facts|Barton James plugs his album|Country singer Barton James guests on the dating show Sex Farm. Nugget is thrilled, and Meg has no idea who he is. The narrator says that he was a pain the whole time.
+23|18|L|Time travel and other universes|Cooter Duncan's Mark Twain product|Mark Twain takes a modern sex toy back to his own time and builds a business on it. In today's version of the world, NASCAR driver Cooter Duncan stars in the brand's commercial.
+23|17|L|Small facts|Jax helps with the wrong intervention|Lois invites Jax to speak to Peter about drinking. Jax says that he changed his life by quitting therapy and taking up alcohol, and he tells Peter to try it. It was Lois's first intervention.
+23|11|L|Small facts|Don Mulaney, John's brother|On the plane to Beijing, Brian spots Don Mulaney, an invented brother of comedian John Mulaney. He is after Olivia Munn's sister too. John is married to Munn in real life.
+23|17|L|Small facts|Hilman Hollister speaks for free speech|At his rally against banning books, Brian calls up a local author, Hilman Hollister. The old man starts to list races with "the" in front of each one, and Brian hurries him off.
+23|9|L|Deaths and returns|Nestor loved Elle too|Elle Hitler is cheating on Quagmire with Nestor, one of the airport ground crew who wave planes in. Nestor does not survive a night with her.
 `;

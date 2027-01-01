@@ -899,4 +899,17 @@
 8|20|L|Hidden details|Dak takes over the driver's seat|Dak lifts off in the gunner's seat of his snowspeeder. Once he reaches space, he is the one flying it.
 8|20|R|Movies|Three Amigos|Luke, Yoda, and a severed head sing "My Little Buttercup," the saloon song from this 1986 comedy.
 8|20|R|TV|Looney Tunes|Luke hangs in midair with a "Help!" sign before he drops, just as Wile E. Coyote does.
+8|13|L|Small facts|Pengrove Pig and the magic tome|Pengrove Pig is from the British Jolly Farm Revue. He reads from a book that holds every story ever written. The man inside the suit is a filthy wreck, and his book is full of dirty pictures of Mother Maggie.
+8|15|L|Small facts|Todd Goldstein and Mr. Nubbins|CBS boss Todd Goldstein turns Brian's drama into a comedy. The chimp, Mr. Nubbins, is there because James Woods asked for him. Woods also pitches a cop show where the chimp is his partner come back to life.
+8|6|L|Small facts|Brian's clone makes him a craft|Brian's clone is no help with chores. Asked to do a job, Bitch-Brian makes Brian a yarn God's eye instead. He also needs help in the bathroom, and in the end his jaw falls off.
+8|5|L|Banned, cut, and changed|Brian's brother Jerry|On the DVD, Stewie rounds up Brian's brothers and sisters and blows up one named Jerry with a collar to make Brian help him. Brian asks why he could get them but not concert tickets.
+8|0|L|Small facts|Ziggy the Zygote|The protesters outside the clinic show Peter a film called Abortion Madness! Its hero is Ziggy the Zygote, a cheerful cartoon who cannot wait to be a baby. It works on Peter.
+8|0|L|Small facts|Ozone and Turbo arrive too late|Peter means to hire two 1980s break dancers, Ozone and Turbo, named for the heroes of the movie Breakin'. He books 1990s rappers by mistake, and the shooting starts as the dancers walk in.
+8|12|L|Small facts|Estelle Lewis turns Lois into a believer|Psychic Estelle Lewis says that the lost boys will be found, but not when or how. They are, and Lois is sold on psychics, which sets off the rest of the plot.
+8|16|R|Brands & games|Masters of the Universe|One of Stewie's toys is Trap Jaw, the villain with a steel jaw who fights He-Man. He stands with Optimus Prime and G.I. Joe's enemy Destro.
+8|9|L|Small facts|Kenneth Gould has a video for everything|Carter's lawyer, Kenneth Gould, has a stack of video wills, one for each way that Carter could die or be knocked out. A coma caused by Peter is covered.
+8|5|L|Small facts|Meg has an evil monkey too|Chris finally proves to the family that his Evil Monkey is real. Meg says that there is a bigger, scarier one in her closet, and nobody cares.
+8|14|L|Small facts|Ron finds Paul in China|Two brothers, Ron and Paul, lose each other in a crowd in China. They meet up again with no trouble at all, and Ron says what a pretty country it is.
+8|3|L|Small facts|Cornelius guards the bathroom|The Griffins' bathroom has a headwaiter named Cornelius, and Lois has a reservation. Peter bluffs with a made-up name, and it belongs to somebody who left four years ago.
+8|5|L|Small facts|The world's worst duelist|Sir Joseph Broadfront insults a man named Sir Henry Giantholeinthetorso Wickenshire and has to duel him. Wickenshire has a huge gap where his chest should be, and Broadfront is an easy target.
 `;

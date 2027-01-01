@@ -654,4 +654,20 @@
 12|20|L|Contradictions and retcons|The bear's voice did not quit for that|Quagmire says Seth MacFarlane dropped the talking bear on The Cleveland Show because it was not funny. MacFarlane really left to make his film Ted.
 12|21|L|Hidden details|Mort's spot goes to Cleveland|Mort suddenly becomes Cleveland partway through the theme song, a slip in the animation.
 12|21|L|Hidden details|Stewie's room switches back and forth|In the changed past, Stewie's room is full of TV equipment. For one shot by the window, his crib and baby furniture return, then vanish again.
+12|2|L|Small facts|Bingo the dingo turns on Peter|Peter brings home a dingo named Bingo to eat Chip. Chip tosses the steak he was given back to Peter, who tucks it in his pants, and that is where Bingo bites.
+12|11|L|Callbacks across seasons|Stewie quotes Mike Drunkbeater|Stewie grumbles "Oooo, that dog of mine!" about Brian and tells viewers to look it up. It is Mike Drunkbeater's catchphrase from the redneck comedy show in "Airport '07."
+12|15|L|Small facts|Marlin Johnson, a comic with one bit|The Clam has a photo of Marlin Johnson, an invented comedian known for a bit where he says "Oh-Ee-Oh-Ee-Hey-Yo." Jerome cannot believe Joe has never heard of him. He comes up again in "Roasted Guy."
+12|11|L|Small facts|Josh and Derek swap jobs|A surgeon vanishes in the middle of an operation, so a janitor named Josh steps in to finish it. A doctor named Derek then finds Josh's mop and happily cleans the hall.
+12|5|L|Small facts|Peter beats up Bob Hanley|Halfway through beating up a referee from Edenville, Peter sees that it is his old friend Bob Hanley. They catch up on family news, and Peter keeps hitting him the whole time.
+12|1|L|Small facts|Jane Musket, wife of Chatterbox|Meg once played Jane, the wife of Miles "Chatterbox" Musket, in a school play. None of the other Griffins could sit through it. Jane and Miles had a son, Timmy, buried on Block Island.
+12|21|L|Small facts|The Cadwalliders of Essex|Stewie's favorite British drama moves at a crawl. Lady Cadwallider wants a bath, and Lord Cadwallider says that all he hears is vexing. Stewie finds the episode very fast.
+12|9|L|Small facts|Tom Huang's yearbook photo|With no money for school pictures, Lois has the kids dash behind other students as the camera goes off. In the yearbook, Chris looms at the back of Tom Huang's portrait.
+12|3|L|Small facts|Blue and Yellow share custody|Scott Blue and Alisha Yellow are a divorced couple who argue on the doorstep as he brings their children home late. The kids are green.
+12|13|L|Small facts|Mr. Carlisle likes a good shot|Peter shoots down a hawk with a crossbow at a tailgate to impress the brewery's boss, Mr. Carlisle. It works too well. Carlisle strokes his cheek, and Peter turns down the promotion.
+12|19|L|Small facts|Retep grew from Peter's hand|Peter loses a hand by hanging his arm out of the car under a bridge. The hand grows a whole new, evil Peter named Retep, which is Peter spelled backward. He cackles at other people's pain.
+12|8|L|Small facts|Sal Casella holds the box|Vinny mails mobsters a toy train when he meant to send a severed foot. As they argue about what the train means, a shootout takes Sal, whose nickname is about holding the box.
+12|19|L|Small facts|Drunkee, the Dakota mascot|At the college fair, Peter says that Dakota University's mascot, Drunkee, is offensive. Drunkee knows it, but he says that what he does is important for sports.
+12|11|L|Small facts|Billy Bird almost falls for it|Joe's birdcall is to shout that he is a lady bird who wants company. A bird named Billy gets his hopes up until his friend tells him not to be stupid.
+12|7|L|Small facts|Earth, Wind, Fire and Pollen|Mort ran a label in the 1970s called Mort Town Records and managed Earth, Wind, Fire and Pollen. Allergies and a weakness for olives drove him out of the business.
+12|7|L|Small facts|A very specific backup choir|Peter and Quagmire are backed on one song by the All Five-Foot-One Black Albino Choir, a group with the narrowest entry rules in music.
 `;
