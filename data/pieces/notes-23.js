@@ -685,4 +685,37 @@
 23|0|L|Small facts|Rupert hears it all from Stewie|Rupert is an ordinary toy again by the end. Stewie gets him back from the dryer and tells him everything that he missed.
 23|0|L|Small facts|Brian tries to trade up|Brian walks out on Stewie on Halloween and looks for new friends. He comes back and admits that he does not have any others.
 23|0|L|Contradictions and retcons|Fort Bragg had another name that night|Peter's pun was out of date when it streamed in October 2024. The Army base was called Fort Liberty from 2023 until February 2025, when the name Bragg came back in honor of a different soldier.
+23|0|R|Movies|Chinatown|Patrick McCloskey tells Peter to forget it because "it's Pumpkintown." It is a twist on this detective movie's famous last line.
+23|0b|R|Movies|How the Grinch Stole Christmas|The poster for this special puts Peter in the same pose that Jim Carrey strikes on the poster for this 2000 movie.
+23|0b|L|Hidden details|Nobody pulls the trigger|Look closely when Meg is turned to ash. The vaporizer goes off, but neither she nor Stewie pulls the trigger.
+23|2|L|Hidden details|A title off a kitchen wall|The title is the "Live, Laugh, Love" slogan, which was printed on a great many wall signs and throw pillows in the 2000s.
+23|3|R|TV|The Voice|Peter gets bored at a Supreme Court hearing and suggests that the justices sit in swivel chairs, like the coaches on this singing contest.
+23|3|R|People|Esther Williams|Peter and Brett's synchronized swimming is a spoof of the splashy pool musicals that made this swimmer a star in the 1940s and 1950s.
+23|3|L|Hidden details|Clarence Thomas takes his time|Clarence Thomas waits a very long time before he says a word. The real justice once went ten years without asking a question in court.
+23|3|R|TV|Super Friends|The "Supreme Friends" opening turns the justices into a team of heroes, copying this old Saturday morning cartoon about the Justice League.
+23|4|R|TV|The Three Stooges|We get a look inside Peter's body, where his blood cells act like this slapstick trio.
+23|4|R|History & news|Will Smith-Chris Rock slap|Somebody in the crowd at Lois's comedy special says that Will Smith has made it all right to hit comedians.
+23|5|R|Music|When a Man Loves a Woman|The love song for Meg and Nugget is "When a Girl Loves a Chicken," a spoof of this Percy Sledge classic.
+23|5|R|Movies|Lady and the Tramp|Meg and Nugget share a romantic bite from both ends, like the dogs in this Disney film. They use a worm instead of spaghetti.
+23|5|R|Movies|Saving Private Ryan|Peter imagines having two sons, and then he is told that both died as soldiers. It is staged like the scene in this film when a mother gets the same news.
+23|6|R|TV|Arthur|Arthur Read, the aardvark from this PBS cartoon, turns up in Caillou's spoof of the last scene of The Sopranos.
+23|6|R|History & news|United Express Flight 3411|An airline executive says that they have dragged another doctor off a plane. In 2017, security officers did that to a passenger who would not give up his seat.
+23|7|L|Hidden details|Peter knows about his lookalikes|Peter mentions a heavy man who likes to dress up as him, a wink at the real fans who cosplay as Peter Griffin.
+23|8|L|Contradictions and retcons|Chris forgets the time machine|Chris has no idea that Stewie owns a time machine. He rode in it in "Stewie, Chris, & Brian's Excellent Adventure," but the others told him that it was a dream.
+23|8|R|TV|The Fugitive|Stewie says that Rupert killed his wife and blamed a man with eight arms. In this drama, the hero really is innocent, and the killer has one arm.
+23|8|R|Movies|Cool Hand Luke|Peter tells another prisoner that he can eat fifty eggs, the bet that Paul Newman's character makes in this prison movie.
+23|11|L|Contradictions and retcons|Where was Rupert made|This episode says that Rupert was made in China. In "Total Recall," he came from a toy factory in the United States.
+23|12|L|Hidden details|Chris's mask is a family joke|Chris's wrestling outfit is based on Matt Classic, a character played by wrestler Colt Cabana. Cabana's brother, Greg Colton, directed this episode.
+23|12|R|People|Excalibur|Principal Shepherd's wrestling mask is modeled on the one worn by this wrestler turned commentator.
+23|16|R|History & news|Roe v. Wade|The title is a pun on this 1973 Supreme Court ruling on abortion rights, which was overturned in 2022. Here, the "row" is the kind done in a boat.
+23|16|R|People|Bob Barker|Brian is still sore about this host of The Price Is Right, who ended his shows by asking viewers to have their pets spayed or neutered.
+23|16|R|TV|Saturday Night Live|Brian compares Drew Carey to Matt Foley, the loud motivational speaker whom Chris Farley played on this show.
+23|16|L|Banned, cut, and changed|Brian's complaint was cut in season 1|An early script for "Chitty Chitty Death Bang" had Brian objecting to the pet neutering message on The Price Is Right. It was gone by the time the episode was finished.
+23|17|L|Contradictions and retcons|Cleveland's mother is back again|Both of Cleveland's parents attend the guys' wedding. His mother was said to be dead in "Baby Stewie" and "PeTerminator."
+23|17|R|Movies|Wonka|As Brian reads Charlie and the Chocolate Factory aloud, Stewie tells him to get to the Chalamet. Timothée Chalamet played the candy maker in this 2023 film.
+23|17|R|History & news|Will Smith-Chris Rock slap|As they split up, Cleveland promises Quagmire that he will still slap anybody who insults him at the Oscars.
+23|17|R|Movies|Beetlejuice|Stewie tells Brian to say "Dominion" three times. In this movie, saying a name three times is how you call up the ghost.
+23|17|R|Brands & games|Tide Pods|Stewie is rushed to the hospital after he eats one of these laundry packs, a nod to a dangerous online dare from 2018.
+23|18|L|Hidden details|Twain's first title was worse|Mark Twain plans to call his novel The Adventures of Hankenberry Flan. Brian lets the real title slip, and Twain decides that it is much better.
+23|18|R|People|Greta Gerwig|Brian's teacher says that writing takes more than marrying Noah Baumbach. It is a dig at this director, who is married to him and wrote Barbie with him.
 `;

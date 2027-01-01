@@ -633,4 +633,37 @@
 16|11|L|Behind the scenes|Harmony for one|Seth MacFarlane recorded Brian's half of the duet first and then sang along with himself as Stewie. Nobody had written the harmony down for him.
 16|11|L|Small facts|Stewie chooses to believe|Stewie decides that the bear from the toy store is the same old Rupert, back from the great beyond.
 16|11|L|Small facts|The secret kept from Rupert|Stewie lets Brian join his "Fast and the Furious" marathon on one condition. Brian must not say that Paul Walker is dead, because Rupert has not been told.
+16|2|R|People|Ryan Seacrest|Peter ends his talk with Stryker Foxx by using this TV host's old sign-off, "Seacrest out."
+16|3|L|Hidden details|Peter and Seamus share a number|Peter's phone number is 555-0112. One episode later, in "Follow the Money," Seamus has exactly the same number.
+16|5|R|Movies|Pulp Fiction|In the Tarantino segment, Peter and Cleveland wear outfits from this film, and a glowing keg stands in for its mysterious briefcase.
+16|5|R|Movies|Kill Bill|The Tarantino segment sends in the "Tricia Takanawa 88," a takeoff on the Crazy 88 gang from this revenge film.
+16|5|R|Movies|The Grand Budapest Hotel|In the Wes Anderson segment, the Pawtucket Brewery is redesigned to look like the pink hotel from this film.
+16|5|R|Movies|The Royal Tenenbaums|Peter's funeral in the Wes Anderson segment is staged like the graveside ending of this film.
+16|5|R|Movies|Armageddon|In the Michael Bay segment, Peter rounds up his friends for a mission like the drilling crew in this asteroid movie.
+16|5|R|Brands & games|Microsoft Surface|Joe stops to plug this tablet in the Michael Bay segment, a jab at all the product placement in the director's movies.
+16|5|R|TV|Ironside|Peter's car alarm plays the siren-like theme from this detective series.
+16|7|R|Music|Octopus's Garden|The "octopus song" that Ringo talks about is this Beatles tune, one of only two he wrote alone for the band.
+16|7|R|Movies|Back to the Future Part II|Peter cannot stand it when Putin calls him a chicken, and he answers just like Marty McFly.
+16|7|L|Hidden details|Shirtless like the real photos|Putin goes bare-chested, and the guys copy him. The look comes from the famous publicity pictures of his 2009 Siberian vacation.
+16|13|R|Books & stage|V for Vendetta|The title plays on this graphic novel about a masked rebel in a future Britain.
+16|13|R|Brands & games|RCA|On composer Walter Murphy's title card, Brian poses like Nipper, the dog listening to a phonograph in this company's old trademark.
+16|13|R|Movies|Big|Brian and Stewie play "Heart and Soul" on bagpipes made from Meg's body, a gruesome take on this film's giant floor piano scene.
+16|13|R|Books & stage|Sweeney Todd|"The Tale of Constance" is told in the style of lurid Victorian villains such as this murderous London barber.
+16|13|R|People|Basil Rathbone|Quagmire makes an innuendo from the names of two Sherlock Holmes actors. This one played the detective in films of the 1930s and 1940s.
+16|13|R|People|Benedict Cumberbatch|Quagmire turns the surname of this modern Sherlock Holmes actor into a dirty joke, alongside Basil Rathbone's.
+16|14|R|People|Jimmy Buffett|The Coast Guard barracks are named for "James J. Buffett," after the singer best known for songs about boats and beaches.
+16|14|R|Brands & games|World of Warcraft|Joe works out the odds before Leeroy charges in and ruins the plan, just as in the famous video made in this game.
+16|15|L|Hidden details|The old he didn't say joke|On the phone with Toshi, Stewie keeps repeating "You don't say." Brian asks what the news was, and Stewie answers that he did not say. The gag is decades old.
+16|15|R|TV|Cheers|Michael Vick and Eli Manning each get a loud group greeting at the bar, the way Norm always did on this sitcom.
+16|15|R|Movies|Star Wars|Brian uses Darth Vader's line to Obi-Wan about having once been the learner and now being the master.
+16|15|R|Movies|Airplane!|Stewie talks so long that Rupert is found hanging. A bored passenger next to Ted Striker does the same in this comedy.
+16|16|R|TV|Welcome Back, Kotter|The 1973 segment opens with gritty city street scenes like those in the credits of this Brooklyn school sitcom.
+16|16|L|Callbacks across seasons|A tourist adds the extra word|A tourist at the museum calls the series "The Family Guy," an error the show had already mocked in "Boopa-dee Bappa-dee."
+16|16|L|Small facts|The fake first airdate|The made-up history of the show gives November 11, 1956, as the broadcast date of its featured 1950s episode.
+16|16|L|Hidden details|Mike Brady uses his real name|The Mike Brady figure goes by Robert Reed, which was the name of the actor who played the father on The Brady Bunch.
+16|16|L|Small facts|How Joe dodged the draft|In the 1970s story, Joe says that he told the draft board he was gay and was then hit by a bus. He calls it a service injury.
+16|17|L|Hidden details|Birth years on two gravestones|The headstones of Diane Simmons and Muriel Goldman say that Diane was born in 1970 and Muriel in 1968.
+16|17|L|Small facts|Quagmire figures it out at once|Stewie tries to pass as Peter, but Quagmire immediately realizes that everyone has swapped bodies.
+16|18|R|People|Ellen DeGeneres|Peter brings up the star-packed group selfie that she took while hosting the 2014 Oscars.
+16|18|R|Brands & games|Mr. Skin|Given a chance to question a tech boss, Peter and Chris both ask at once about this website, which catalogs nude scenes in movies.
 `;

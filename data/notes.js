@@ -3879,7 +3879,7 @@ const NOTES_RAW = String.raw`
 8|16|L|Hidden details|Friends in the headset|Listen at the end of Peter's game and Quagmire and Joe can both be heard insulting his playing.
 8|16|L|Banned, cut, and changed|Hawking's insult was softened|Fox and Adult Swim have Stephen Hawking call Tricia Takanawa a common insult. The uncensored version uses an anti-Asian slur instead.
 8|16|L|Behind the scenes|Joseph Lee's first as director|Joseph Lee, formerly an assistant director and storyboard artist, directed his first episode. John Viener wrote it, after "Jerome Is the New Black."
-8|16|L|Behind the scenes|The crossover ad fooled fans|Fox released pictures of the Griffins with American Dad!'s Smiths and outside the King of the Hill house. When no crossover aired, the publicity was called an April Fools' prank.
+8|16|L|Behind the scenes|The crossover ad fooled fans|Fox released pictures of the Griffins with American Dad!'s Smiths and outside the King of the Hill house. No crossover aired that night, and the publicity was called an April Fools' prank. The scenes were real, though, and turned up three seasons later in "Bigfat."
 8|16|L|Behind the scenes|Jason Mraz and Anne Hathaway guest|Singer Jason Mraz and Anne Hathaway both lend their voices. Hathaway plays herself as an Oscar presenter.
 8|16|L|Hidden details|Hawking drops the act|During a Channel 5 interview the show jokes that Stephen Hawking has been faking, as he leaps from his wheelchair and goes surfing.
 8|16|L|Hidden details|Mayor West punches Orion|Mayor West sends an angry letter to outer space, then flies up with a jetpack and a fishbowl helmet to punch a constellation.
@@ -11345,7 +11345,7 @@ const NOTES_RAW = String.raw`
 2|15|R|People|Julia Roberts|Worn out by her new job, Lois complains about having sat through one of this actress's movies dozens of times on flights.
 2|15|R|Sports|WNBA|When Janet cries after a game of Duck, Duck, Goose, Stewie compares the fuss to why people do not respect this basketball league.
 2|15|L|Hidden details|A marriage proposal in Egyptian Arabic|A passenger on Lois's flight speaks to her in Egyptian Arabic, which she does not understand. He is asking her to marry him.
-2|15|L|Callbacks across seasons|Brian bites an apple|Brian teases Stewie about being in love and bites an apple. Stewie later does the same when he catches Brian's feelings for Lois.
+2|15|L|Callbacks across seasons|Brian bites an apple|Brian teases Stewie about being in love and bites an apple. Stewie did it to him first, when he caught Brian's feelings for Lois in "Brian in Love."
 2|15|L|Callbacks across seasons|The Communists' theme returns|The music in the Communists cutaway comes back as Peter's theme as he skips through a shopping spree in "Family Guy Viewer Mail #1."
 2|15|L|Small facts|Written and directed by|Mike Barker and Matt Weitzman wrote the episode and Bert Ring directed it, under production code 2ACX09.
 2|16|R|Movies|There's Something About Mary|The episode's title is a play on the name of this comedy film.
@@ -16222,4 +16222,890 @@ const NOTES_RAW = String.raw`
 25|0|L|Hidden details|The star of Hell's ad knows about losing|Susan Lucci, seen in the TV movie that torments the dead, was up for the Daytime Emmy 18 times for "All My Children" and lost every time. She finally won in 1999.
 25|0|L|Quahog history|Block Island has its own ghost ship|Stewie and Brian picked a spooky destination. Block Island is known for the 1738 wreck of the Princess Augusta and for the Palatine Light, a ghostly ship said to burn offshore.
 25|0b|L|Small facts|Three carolers|Brian, Stewie, and Chris go caroling together, and Chris gets to pick the first song.
+1|1|R|Movies|Casablanca|The stag party film is called "Assablanca," and its actors borrow lines from the famous airport goodbye in this classic romance.
+1|1|R|Brands & games|Fox|A Fox guard grabs a weapon from a rack marked "Just One Gun." It twists the network's slogan of the time, "Just One Fox," which is on his uniform.
+1|1|R|Movies|Forrest Gump|Stewie borrows this film's line comparing life to a box of chocolates, one more nod to Tom Hanks in the same episode.
+1|1|L|Hidden details|Brian's newspaper changes names|Brian swats Peter with a paper called the "Daily Informant." Once it is lying on the table, the same paper is the "Daily Times."
+1|1|L|Hidden details|The TV at the party has no plug|Look behind the television the guys watch at the stag party. It has no cord at all, yet it works fine.
+1|2|R|Brands & games|NBC|Peter mutters "Must See TV!" in his sleep during his television withdrawal. That was this network's slogan for its big comedy nights.
+1|2|R|History & news|World War II|A German sausage seller attacks a Polish one, takes his stand, then eyes the Czech one. It is the run-up to this war, acted out with festival food.
+1|2|L|Hidden details|Shatner's last words are a Trek joke|As he dies, William Shatner asks God to beam him up. It is a twist on "Beam me up, Scotty," the line everyone links to Captain Kirk.
+1|3|R|Brands & games|Purina Chuck Wagon|Brian chases a tiny covered wagon, just like the dog in this pet food's old commercials.
+1|3|L|Hidden details|Peter's lost watch keeps coming back|Peter loses his watch at the start of the episode, but it pops on and off his wrist for the rest of the story.
+1|4|R|People|Antonio Salieri|Stewie screams "E-flat, Salieri" at a piano student who hits a wrong note. The real Salieri was a composer remembered as Mozart's rival.
+1|4|R|Movies|Field of Dreams|The Pawtucket Patriot comes alive on a beer label and inspires Peter to build a basement bar, as a voice inspires a ball field in this film.
+1|4|R|TV|Home Improvement|Peter compares himself to Tim Allen partly because they both build things, a nod to the handyman Allen played on this sitcom.
+1|4|L|Hidden details|Stewie teethes with a full set of teeth|The plot is about Stewie getting his very first teeth, but he can be seen with a whole mouthful while he complains about them.
+1|5|R|Movies|Full Metal Jacket|Stuck for something to say to a Japanese ballplayer, Peter blurts out a streetwalker's well-known line from this Vietnam War movie.
+1|5|R|TV|Mickey Mouse|The moment Peter says "copyright infringement," he turns into this Disney star, complete with the high voice and laugh.
+1|5|R|Music|Wham!|Peter settles in for a "Biography" about "that other guy" from this pop duo. He means Andrew Ridgeley, the partner overshadowed by George Michael.
+1|5|R|History & news|Lindbergh kidnapping|Trapped listening to Lois and Bonnie chat, Stewie says he envies the baby in this notorious 1932 case.
+1|5|R|Brands & games|KFC|Joe calls his barbecue "finger-suckin' good," which is one word away from this chicken chain's slogan.
+1|5|R|Music|They Can't Take That Away from Me|Peter, sulking because Joe has won over his friends, starts listing things Joe cannot have, in the words of this Gershwin standard.
+1|5|L|Hidden details|Joe's uniform demotes him|Joe says that he is a police lieutenant, but the stripes drawn on his uniform belong to a much lower rank.
+1|6|R|Movies|Indecent Proposal|After Lois gambles away the car, Peter's plan is to find a millionaire who will pay for a night with her, the plot of this 1993 drama.
+1|6|R|History & news|Purchase of Manhattan|Peter expects to outsmart the tribe because of the old story that Native Americans sold this island to the Dutch for just $24.
+1|6|L|Hidden details|The scoutmaster shouts with a closed mouth|As he runs from Chris's soapbox car, the scoutmaster yells that Griffin is disqualified. His lips never move.
+1|7|R|Books & stage|The Merchant of Venice|Brian asks the court whether a scratched dog's leg does not shake. It is a canine version of Shylock's speech about being pricked and bleeding.
+1|7|R|TV|Star Trek: The Next Generation|When Lois knocks on the bathroom door, Brian answers with a single grand "Come," as Captain Picard does from his ready room.
+1|7|R|Movies|The Sound of Music|Peter stops Brian from driving off by holding up a car part he removed, the same trick the nuns play on the Nazis in this musical.
+1|7|R|Movies|Lady and the Tramp|Thrown out of a Sicilian restaurant, Brian meets this film's two dogs over their famous plate of spaghetti.
+1|7|R|Movies|Raiders of the Lost Ark|Brian's hunt for a hiding place from the police copies a scene from this adventure, but what he discovers is a sitcom star.
+1|7|R|People|Joyce DeWitt|Brian stumbles on this "Three's Company" actress while hiding from the police, as if she were a forgotten relic.
+1|7|R|TV|Match Game|Meg says it is hot, and the whole family shouts back "How hot is it?" like the studio audience on this game show.
+1|7|R|Movies|Midnight Express|A dog visits Brian in jail and flashes him through the glass, copying a prison visit from this 1978 drama.
+2|1|R|TV|Press Your Luck|At the reading of the will, Peter chants for big money and no "whammies," the cartoon crooks who stole players' cash on this game show.
+2|1|R|Movies|Dirty Dancing|Lois slips away to dance with Peter at a party for the staff only, as Baby does at the resort in this film.
+2|1|R|People|Jackie Gleason|After Brian's makeover, Peter looks and acts like Reginald Van Gleason III, the tipsy millionaire this comedian used to play.
+2|1|R|Brands & games|De Beers|A jewelry ad with people shown only as shadows copies this diamond company's moody commercials.
+2|1|R|Movies|Austin Powers|Peter puts a pinky to his mouth as he says "100 million dollars," the pose Dr. Evil strikes when he names a ransom.
+2|1|R|Movies|The Empire Strikes Back|Peter's howl of "That's impossible" and the pose that goes with it are Luke Skywalker's reaction to Darth Vader's big news.
+2|1|R|People|Ted Turner|The media mogul has the Moon colorized. His company was known for adding color to old black and white movies.
+2|1|L|Hidden details|The staff door has two spellings|From outside, the door to the help's party reads "Resort Staff Only." From inside, it reads "Resort Stafe Only."
+2|1|L|Hidden details|The opening forgets its creators|The signs that credit Seth MacFarlane and David Zuckerman are missing from this episode's theme song sequence.
+2|2|R|Music|Take Me Out to the Ball Game|Peter and Brian have a chat about baseball that slowly turns into the words of this seventh-inning favorite.
+2|2|R|Music|Lollapalooza|The jacket worn by one of the pope's road crew says "Pope-a-Palooza," as if his visit were this touring rock festival.
+2|2|R|Movies|Cool Hand Luke|As Peter drives the pope through the countryside, they pass the chain gang from this 1967 prison film.
+2|2|R|TV|Batman|Peter's cry of "To the Popemobile!" copies the dash to the Batmobile on this 1960s series. Its star, Adam West, later became Quahog's mayor.
+2|2|R|Movies|Star Wars|The pope's vehicle has an escape pod modeled on the one that carries the droids to safety in this film.
+2|2|R|Books & stage|Curious George|Asked for a favorite book of the Bible, Peter describes the one where the monkey swallows a puzzle piece. He just thinks the patient was Jesus.
+2|3|R|People|Fred Astaire|Mutant Stewie walks on the ceiling and declares that he is this dancer, who did a famous ceiling number in "Royal Wedding."
+2|3|R|History & news|1928 presidential election|Peter admires his guns with a rude twist on "a chicken in every pot," the slogan tied to Herbert Hoover's campaign that year.
+2|3|R|TV|Night Court|Peter warns that in the afterlife you could meet this sitcom's two late bailiffs and not know which is which. Both actresses died during its run.
+2|3|L|Small facts|Bonnie's hair turns black|Counting by airdate, this is the first episode where Bonnie has black hair. She had brown hair when the Swansons moved in.
+2|3|L|Hidden details|Joe melts where nobody was standing|Joe's empty driveway is visible as Peter heads to the backyard. Minutes later, Joe is found melted into that same spot.
+2|4|R|People|Bob Barker|The host of "The Price Is Right" gives his usual closing plea to have pets spayed or neutered.
+2|4|R|Movies|All of Me|Brian tells his therapist that he has never been to Europe, the same regret Lily Tomlin's character voices in this 1984 comedy.
+2|4|R|People|Amelia Earhart|She happens to see Charles Lindbergh's bathroom accident, and he promises to "handle it." That is the joke's reason for why she vanished.
+2|5|L|Behind the scenes|The episode that settled Quagmire|In a DVD feature on the show's rude humor, Seth MacFarlane says this is where Quagmire became the sex-obsessed neighbor we know.
+2|5|L|Behind the scenes|Meg's old voice comes back|Lacey Chabert is Meg here, although Mila Kunis had already been heard in the role. The episodes did not air in the order they were made.
+2|6|R|People|Roscoe "Fatty" Arbuckle|The doctor says the lump is a fatty corpuscle. Peter hears the name of this silent film comedian and wonders how he got in there.
+2|6|R|TV|Ally McBeal|Asked who he is, bony Death sarcastically says that he is Calista Flockhart, the star of this Fox series.
+2|6|R|People|Oscar Wilde|Stewie complains that his turkey is drier than this Irish writer, a pun on Wilde's famously dry wit.
+2|6|R|TV|Three's Company|Peter does not want Death to move in because he cannot explain him to Mr. Roper, the nosy landlord on this sitcom.
+2|6|R|Movies|Airport 1975|Karen Black lands the plane because she did it in this disaster movie. Tom Tucker even calls it an obscure reference on the news.
+2|6|R|Movies|Airplane!|The doomed flight is packed with nuns, Girl Scouts, and other innocents, like the passenger list in this disaster spoof.
+2|6|R|Movies|The Omen|Stewie uses his tricycle to knock Lois down the stairs, a nod to the devil child who makes his mother fall in this horror film.
+2|6|L|Hidden details|The lump switches sides|Lois finds the lump on the right side of Peter's chest. At the doctor's office, Peter talks about the left.
+2|6|L|Hidden details|A pool table with two cue balls|Peter asks the men at the pool table whether they are Richard Simmons. Look down, and they are playing with two white balls.
+2|7|R|Books & stage|Richard III|Stewie auditions with this play's opening speech about the winter of discontent. He uses it again in "And the Wiener Is..."
+2|7|R|People|Spike Lee|The theater marquee calls the show "A Peter Griffin Joint," copying the way this director signs his films.
+2|7|R|Music|Shall We Dance?|Peter's loud finale, "A.N.N.A. Rules," is loosely built on this ballroom number from "The King and I."
+2|8|L|Hidden details|Peter's Tibet deal is an old saying|Peter offers China the country of Tibet for all of its tea. It acts out the phrase "not for all the tea in China."
+2|9|R|TV|Hart to Hart|Peter's favorite crime show, "Gumbel 2 Gumbel," borrows from this 1980s series about a glamorous pair who solve mysteries.
+2|9|R|TV|Pacific Blue|The beach patrol side of "Gumbel 2 Gumbel: Beach Justice" points to this drama about police officers on bicycles.
+2|9|R|TV|Suddenly Susan|An NBC executive pitches a show about a single woman at a magazine. The network already had this sitcom, which is exactly that.
+2|9|R|History & news|Moon landing conspiracy theories|Begging God for mercy, Peter admits that he is a fake and puts himself on a list with the Moon landing.
+2|9|L|Contradictions and retcons|Brian used to believe in God|Brian warns Peter that the plagues mean God is angry. By "Love, Blactually" in season 7, he says he is an atheist.
+2|10|R|Movies|Fast Times at Ridgemont High|Randall Fargus is a play on Mr. Vargas, the offbeat biology teacher in this 1982 high school comedy.
+2|10|R|TV|The Munsters|Stewie stomps and shouts until the room shakes, the way Herman threw his tantrums on this monster sitcom.
+2|10|R|Music|Milli Vanilli|Lois tells Meg that winning without honor does not count, and calls on one half of this duo. The pair lost a Grammy for not singing on their album.
+2|10|R|TV|Monday Night Football|Channel 5 presents the school board face-off as the "Monday Night Debate," packaged like this weekly sports broadcast.
+2|10|R|Movies|Psycho|Stewie flips through a photo album of his attempts to kill Lois. The last picture copies this film's shower scene.
+2|10|R|TV|Diff'rent Strokes|Peter's opening speech at the debate is stitched together from sitcom themes: this one, "One Day at a Time," and "The Facts of Life."
+2|10|R|TV|Family Ties|Peter ends his debate speech with "Sit, Ubu, sit. Good dog!" It is the sign-off from the company that made this sitcom.
+2|10|R|History & news|1988 presidential election|Peter smears Lois with Willie Horton and Donna Rice, two names that hurt Michael Dukakis and Gary Hart in this race.
+2|10|R|TV|Schoolhouse Rock!|Peter's sex education class gets its own version of "Conjunction Junction," this series' song about joining words together.
+2|10|R|Movies|RoboCop|The XL-K hall pass robot is a school version of ED-209, the police machine that goes haywire in this film.
+2|10|R|Movies|Raiders of the Lost Ark|Peter cannot look at James Carville's face and asks if somebody opened the Ark, the box that melts the villains in this film.
+2|12|R|TV|The Joy of Painting|Peter paints along with this soothing public television show in the opening scene and produces a portrait of a sitcom family.
+2|12|R|TV|Family Ties|The picture Peter paints is the Keaton family. This sitcom's opening credits showed a family portrait being painted.
+2|12|R|Movies|The Little Mermaid|The magic clam's underwater rescue in Quahog's founding story copies the one in this Disney film.
+2|12|R|TV|Geraldo|Peter grabs a chair on Diane's show after hearing an insult, recalling the 1988 brawl on this talk show.
+2|12|R|People|Richard Nixon|Hiding behind a Ronald Reagan mask, Peter says "I am not a crook." He has the wrong president, since that was Nixon's line.
+2|12|R|TV|The Brady Bunch|Peter promises Meg's friends that he can get Davy Jones for the school dance. Marcia made the same promise on this sitcom.
+2|12|R|TV|The Real World|Cameras move in and film the Griffins' every argument, a takeoff on this pioneering MTV reality show.
+2|12|R|TV|M*A*S*H|As a plan to write Meg out, her plane is shot down like Henry Blake's. Then Stewie walks in wearing a dress, like Corporal Klinger.
+2|12|R|Movies|Indiana Jones and the Temple of Doom|Peter tells Meg that she has just drunk poison and holds back the antidote, as a gangster does in this film's nightclub scene.
+2|12|R|TV|Doogie Howser, M.D.|The episode closes with Meg typing her thoughts on a computer to this show's music, as the teen doctor did every week.
+2|12|L|Hidden details|The prank call about Prince Albert|Stewie and Brian phone Diane to ask if she has Prince Albert in a can. It is a brand of pipe tobacco, and the punch line is to let him out.
+2|13|R|Brands & games|Excedrin|Brian remembers an "Excedrin headache" at the puppy mill. This pain reliever's old ads gave each kind of headache a number.
+2|13|R|Movies|Leaving Las Vegas|Brian's sad scene with a woman in a bar is based on this drama about a man who sets out to drink himself to death.
+2|13|R|Books & stage|Dogs Playing Poker|Stewie sees a picture of Jesus alone and doubts that the bulldogs would deal him in, a nod to this series of paintings.
+2|13|R|Movies|Thelma & Louise|The big duet on the train mentions this movie about two friends on the run, a fair match for Brian and Stewie's trip.
+2|13|L|Hidden details|Two new holes appear overnight|There are five bullet holes over Brian and Stewie's motel bed at night. When Stewie answers the phone in the morning, there are seven.
+2|13|L|Hidden details|The 86 on Brian's back aged well|Brian's Red Sox shirt says 86, for the 1986 loss. In 2004, four years after this aired, the team won its first title in 86 years.
+2|13|L|Hidden details|The song gets Rhode Island history right|Brian and Stewie's train duet mentions Newport, Brown University, and the colony's founders being banished from Massachusetts for their beliefs.
+2|14|R|Movies|Star Wars|Peter goes undercover as a teenager named Lando, after the smooth-talking Lando Calrissian of this series.
+2|14|R|TV|Sports Night|One lick of a toad makes a teenager "finally get" this Aaron Sorkin series. He says it is a comedy that is too good to be funny.
+2|14|R|Brands & games|Doublemint gum|The Griffins watch a commercial for this gum starring conjoined twins. The real ads always featured identical ones.
+2|14|R|TV|The Muppet Show|The students call toad licking "doing Kermit," after this show's famous frog.
+2|14|R|Brands & games|Pillsbury Doughboy|Peter fakes teenage slang by dropping in "Poppin' Fresh," which is really this baking mascot's name.
+2|14|R|Movies|The Breakfast Club|The last scene copies the end of this detention movie, and the song "Don't You (Forget About Me)" plays over it.
+2|14|R|Music|Thompson Twins|Peter tries to look cool by spray painting a wall with praise for this 1980s band, showing how dated his idea of youth is.
+2|14|R|TV|The Fresh Prince of Bel-Air|Peter's run-in over graffiti at school recalls the spray can gag in this sitcom's opening credits.
+2|14|R|TV|The Brady Bunch|"Lando" dumps Meg with "Something suddenly came up," the excuse Marcia's date gave her after she got a swollen nose.
+2|14|R|Music|Fight for Your Right|Peter vows to fight for his right to party, which he takes straight from this 1986 Beastie Boys hit.
+2|14|R|Movies|Fast Times at Ridgemont High|Peter sneaks out of his own bedroom like Stacy in this film, to music that imitates Jackson Browne's "Somebody's Baby."
+2|14|R|Movies|Grease 2|"Lando" says farewell and rides off up Dead Man's Curve, like the mystery biker near the end of this sequel.
+2|14|L|Hidden details|A Breakfast Club made of cereal|Peter thinks he has found the Breakfast Club in detention. It is Toucan Sam, Tony the Tiger, the Trix Rabbit, Lucky, and Cap'n Crunch.
+2|14|L|Contradictions and retcons|Connie's father is alive here|Both of Connie's parents quiz "Lando" before the dance. In "Stew-Roids," she says that her father died when she was little.
+2|14|L|Banned, cut, and changed|Meg's ending was going to be worse|In an early draft, the students blamed Meg for Lando's death and treated her worse than before.
+2|14|L|Small facts|The sister nobody mentions|Chris says that Meg once strangled their other sister. Peter and Lois brush it off so fast that it sounds true.
+2|16|R|Brands & games|Krazy Glue|Peter tries to rescue a mobster's insult by claiming that Lois was called crazy "like the glue," meaning this brand.
+2|18|R|TV|It's the Great Pumpkin, Charlie Brown|As the guys compare tax refunds, Charlie Brown turns up in his ghost costume and says he "got a rock," as he does in this special.
+2|18|R|Brands & games|AOL|Quagmire's electric companion says "Goodbye" as it powers down, in the style of this internet service when users signed off.
+2|18|R|Movies|As Good as It Gets|Peter insists on sketching the repairman nude, like the artist who draws Helen Hunt's character in this film.
+2|18|R|People|Jacqueline Kennedy|In a pink suit, Lois gives Tricia Takanawa a televised tour of the house, as this first lady did at the White House in 1962.
+2|18|R|Movies|Lethal Weapon 2|Peter's song compares him to this film's villain, a crooked diplomat who hides behind his immunity.
+2|18|R|People|MC Hammer|The rapper appears in Peter's music video, where Peter brags that diplomatic immunity means Hammer cannot sue over the tune.
+2|18|R|Brands & games|Woodsy Owl|This anti-litter mascot pops up in the music video to react when Peter throws trash on the ground.
+2|18|R|TV|The Brady Bunch|A political panel is split into squares on the screen, and Alice the housekeeper shows up in the middle, as in this show's opening.
+2|18|L|Hidden details|MacFar Lane is on the map|As Peter studies a map of the area around Spooner Street, one road is labeled "MacFar Lane," after creator Seth MacFarlane.
+2|18|L|Hidden details|Petoria flies a bath towel|Peter's new country has no real flag. The thing flying over Petoria is an ordinary bath towel.
+2|18|L|Hidden details|Maxico and Morrocco join the UN|Two nameplates at the United Nations are misspelled: "Maxico" and "Morrocco." "Danmark" looks wrong too, but that is how Danes spell it.
+2|18|L|Hidden details|The war on Petoria has a seafood name|The army calls its standoff with Peter "Operation Desert Clam." The joke is on Operation Desert Storm, the 1991 war against Iraq.
+2|19|R|History & news|Kent State shootings|Lois says the National Guard shot some of her college friends, a very dark nod to this 1970 campus tragedy.
+2|19|R|TV|Buck Rogers in the 25th Century|Peter says he wanted to name Meg after Twiki, the little silver robot on this space series.
+2|19|R|Movies|The Terminator|Mayor West meets Meg at the door by asking if she is Sarah Connor, the woman hunted by the killer robot in this film.
+2|19|R|Brands & games|Stephen J. Cannell Productions|Peter pulls a page from his typewriter and tosses it, and it lands as a logo. This TV company ended its shows that way.
+2|19|R|TV|Looney Tunes|A bomb blows up in Meg's hands and leaves her with Daffy Duck's bill on the wrong side of her head. She declares war, as these cartoons do.
+2|19|R|Movies|Young Frankenstein|Stewie uses mind control to make Chris sing "Puttin' on the Ritz," the number the monster performs in this comedy.
+2|19|R|Movies|Ferris Bueller's Day Off|Stewie hides from Chris in a trench coat and sunglasses, dressed like this film's famous school skipper.
+2|19|R|Movies|Big|Stewie makes a wish at a Zoltar fortune-telling machine, the one that turns a boy into Tom Hanks in this film.
+2|19|R|Movies|Star Wars|Luke Perry is called to dinner from off screen with "Luke! Luke!" in the tone Aunt Beru uses in this film.
+2|19|R|Brands & games|Connect 4|Mayor West interrupts his interview with Meg to say "Pretty sneaky, sis!" It comes from an old commercial for this game.
+2|19|R|Brands & games|Got Milk?|Mayor West answers Meg's questions with advertising lines, including this two-word slogan of the dairy industry.
+2|19|L|Hidden details|The dean is guarded like the Wizard|The guard at the college dean's door says nobody gets in, "not nobody, not no how." The gatekeeper of Oz says the same thing.
+2|20|R|Places|Radcliffe College|Lois's piano rival is named Alexis Radcliffe, a nod to this former women's college that was the partner of Harvard.
+2|20|R|TV|The Mary Tyler Moore Show|Peter plays this sitcom's theme, and Mary herself throws her hat in the concert hall. She and the hat freeze while the crowd keeps moving.
+2|20|R|TV|The Twilight Zone|The last brain cell left in Peter's head acts out "Time Enough at Last," the episode about a lone survivor and his broken glasses.
+2|20|R|TV|The Incredible Hulk|The sad piano music that closes the episode copies the tune that played as this show's hero walked away each week.
+2|20|R|Brands & games|Partnership for a Drug-Free America|A family at the concert discusses drugs in a scene that resembles this group's 1980s "I learned it by watching you" commercial.
+2|20|L|Small facts|Peter only knows TV and movie tunes|Drunk Peter is a brilliant pianist, but he plays only screen themes, including "Dallas," "Nine to Five," "The X-Files," and "The Incredible Hulk."
+2|21|R|TV|Fish|Cleveland has opinions on TV scheduling. He thinks that this "Barney Miller" spin-off should have aired right before "CHiPs."
+2|21|R|People|Ruth Bader Ginsburg|The family all talk at once, stop, and blurt out this Supreme Court justice's name, each hoping to catch the others. It fails.
+2|21|R|People|Fyodor Dostoevsky|This Russian novelist's work is among Brian's books when Stewie gets hold of them. Brian reads him again in "Ready, Willing, and Disabled."
+2|21|R|Music|The Doobie Brothers|Lois blames an old incident on special brownies that she had been saving for this band's concert. Meg found them first.
+2|21|L|Hidden details|Peter's Mr. T library|Peter owns "T and Me" by George Peppard and "For the Last Time, I'm Not Mr. T" by Ving Rhames. Only the book by Mr. T himself is real.
+3|1|R|Books & stage|The Most Dangerous Game|Mr. Weed hunts his own employees for sport, as a bored aristocrat hunts a castaway in this 1924 story.
+3|1|R|Movies|Ace Ventura: Pet Detective|Quagmire learns the truth about somebody he slept with and runs off screaming, as the hero does in this comedy.
+3|1|R|TV|CHiPs|Brian and Joe make a cocaine bust to the theme music of this 1970s series about highway patrol officers.
+3|1|R|TV|McGruff the Crime Dog|The school assembly introduces Brian as "McGriffin, the Drug Dog," a play on this trench-coated mascot.
+3|1|R|Brands & games|Got Milk?|Brian sees the white powder on his nose and blurts out this slogan. The ads showed celebrities with milk mustaches.
+3|1|R|TV|The Rocky and Bullwinkle Show|Rocky flies in to promise something "we hope you'll really like," his usual way of moving to the next segment.
+3|1|R|Books & stage|The Stepford Wives|Brian compares Lois to the eerily perfect homemakers of this Ira Levin novel.
+3|1|R|Movies|The Usual Suspects|Peter makes up a name for the rehab clinic out of things he sees around the room, the trick at the heart of this thriller.
+3|2|R|Movies|Debbie Does Dallas|The episode's title plays on this 1970s adult film, a hint about the kind of movie Brian ends up directing.
+3|2|R|TV|Miami Vice|In the fake recap at the start, Peter and Cleveland race a speedboat in pastel suits, dressed for this 1980s police drama.
+3|2|R|Movies|The Net|Brian's warning that everyone he told about the file is dead makes the opening recap sound like this 1995 computer thriller.
+3|2|R|Movies|The Matrix|Stewie opens fire at a helicopter and crashes through glass in the fake recap, much like a rescue scene in this film.
+3|2|R|Places|Musso & Frank Grill|The Griffins eat at this real Hollywood restaurant. Brian is right that Ernest Hemingway and William Faulkner used to drink there.
+3|2|R|Movies|Porky's|Brian admires the great authors who drank at a famous Hollywood grill. Peter wants to know where the writer of this raunchy comedy went.
+3|2|R|Movies|Throw Momma from the Train|This comedy's title gets a dirty makeover in Brian's filmography, along with "The Purple Rose of Cairo" and "You've Got Mail."
+3|2|R|Movies|Saving Private Ryan|One of Brian's adult films takes this war movie's title and changes only the first word, to "Shaving."
+3|2|R|People|Joan Rivers|She and her daughter Melissa work the red carpet at the adult film awards, as they did at Hollywood's real ceremonies.
+3|4|L|Hidden details|Nigel and Eliza have famous namesakes|"The Wild Thornberrys" also has a British father and daughter called Nigel and Eliza. Lacey Chabert, the first Meg, was in that cast.
+3|4|L|Hidden details|The British already had apple pie|Peter fears that the British will take away apple pie. The dish was being baked in England long before the United States existed.
+3|5|R|Brands & games|National Rifle Association|The gun club's film ends by blaming a group of people instead of guns. It warps this group's slogan, "Guns don't kill people; people kill people."
+3|5|R|TV|When Animals Attack!|Chris brings up a special called "Where Bears Attack," a play on Fox's violent wildlife shows.
+3|5|L|Hidden details|Stewie is wrong about drinking|Stewie says that alcohol narrows the blood vessels. It does the opposite, which is why a drink feels warming while the body loses heat.
+3|5|L|Hidden details|Ally McBeal did not outlast the joke|Chris plugs a new "Ally McBeal" to a bear. That show and "Family Guy" both left Fox in 2002, only months apart.
+3|6|L|Behind the scenes|Death has changed actors|Norm Macdonald was the first voice of Death. Adam Carolla took over in "Wasted Talent" and returns here in a much bigger part.
+3|6|L|Hidden details|Glasses do not stop Death's fingers|After Peter rips his arm off, Death jabs him right in the eyes. Peter is wearing his glasses the whole time.
+3|7|R|People|Muhammad Ali|Peter promotes his fighting wife with the boxer's line about floating like a butterfly, then ruins the part about the bee.
+3|7|R|Movies|Superman II|Peter says at the bar that Krypton stinks, and General Zod's gang takes offense. They end up spinning through space in a flat prison.
+3|7|R|Movies|Mad Max Beyond Thunderdome|Lois taunts Jared with "Spin the wheel, raggedy man," a dare based on this post-apocalyptic sequel.
+3|7|L|Small facts|Stewie's bomb has a due date|Stewie says that he left a time bomb inside Lois. It is set to go off on her 50th birthday.
+3|8|R|Books & stage|The Catcher in the Rye|The man who keeps shouting "phony" is called Holden Caulfield by the staff, after this novel's teenager who hates fakes.
+3|8|R|Brands & games|Toys "R" Us|The Griffins shop at "Toys R Overpriced," a jab at this chain and its prices.
+3|8|R|Brands & games|Stratego|Brian lifts this board game off a shelf and finds actor Abe Vigoda, who says Steve Guttenberg is behind the Chinese checkers.
+3|8|R|People|Yanni|Pretending to play a keyboard, Peter compares himself to this new age musician, only "sans the attitude."
+3|8|R|Books & stage|Uncle Sam "I Want You" poster|Neil gives Meg a note saying "I Want You" and points at her in full Uncle Sam costume, like this army recruiting poster.
+3|8|R|People|Mr. T|Tom Tucker warns the students off drugs with "I pity the fool," this actor's famous catchphrase.
+3|8|R|Music|Huey Lewis and the News|Meg panics that she is missing the news. Peter thinks she means this band and says that Huey needs time to create.
+3|8|R|People|Dustin Hoffman|Tom Tucker's "interview" with this actor is really old clips of him from "The Graduate," "Rain Man," and "Hook" cut together.
+3|8|R|TV|Peabody's Improbable History|Peter and Brian drop in on 1492 like the boy and his genius dog in this time travel cartoon.
+3|8|R|Movies|American Beauty|Peter films a bag blowing in the wind and gets choked up about the beauty of the world, as a teenager does in this film.
+3|8|R|TV|Quantum Leap|Neil asks a hologram named Al why he has not leaped yet, as if he were the stranded time traveler on this series.
+3|8|R|Movies|The Sound of Music|The bully tells Stewie he is seven, and Stewie says he is "practically a lady." Maria teases the youngest child that way in this film.
+3|8|L|Callbacks across seasons|The Mass Media Murderer strikes twice|The criminal who takes a newsman hostage here is also the store robber who comes after Chris in "To Love and Die in Dixie."
+3|9|R|Movies|Full Metal Jacket|The jousting coach is R. Lee Ermey screaming insults at Peter, a replay of his drill sergeant in this war film.
+3|9|R|TV|The Incredible Hulk|Peter's eulogy for Mr. Weed wanders off and becomes the narration from the opening of this series.
+3|9|R|Books & stage|Mutt and Jeff|A food stall at the Renaissance fair is named "Mutton Jeff," after this early newspaper comic strip.
+3|9|R|Movies|Love and Death|Peter flirts across the fair by waving objects, including his mutton, like a silent flirtation in this Woody Allen comedy.
+3|9|R|Music|Rock and Roll Part 2|The fair's monks chant this stadium favorite as if it were solemn medieval church music.
+3|10|L|Contradictions and retcons|The station wagon is in two places|Lois and Meg have taken the red station wagon to spring break. Peter is still seen driving it back in Quahog.
+3|11|R|Brands & games|Sunny Delight|Stewie opens the fridge and lists the drinks word for word like the thirsty kids in this orange drink's old commercial.
+3|11|R|TV|The Smurfs|Stewie watches a scene that mocks how this cartoon's blue villagers use their own name in place of nearly any word.
+3|11|R|TV|Freakazoid!|Peter stops for fast food while rushing Carol to the hospital. A policeman did the same with the hero of this cartoon.
+3|11|R|TV|The Honeymooners|Stewie leaves, understands at last that a new baby is coming, and storms back in yelling like Ralph Kramden.
+3|11|R|Movies|Gone with the Wind|Stewie swears "as God is my witness" that Peter and Lois will not have a baby, borrowing Scarlett's vow never to go hungry.
+3|11|R|TV|Hogan's Heroes|Cleveland watches Stewie climb out of a robot Peter and says "I see nothing!" like Sergeant Schultz, the guard who never reports anything.
+3|11|R|Movies|Fantastic Voyage|Stewie shrinks down and flies a ship into Peter's body, the same idea as this 1966 science fiction film.
+3|12|R|Movies|Cape Fear|A freed convict follows a family to get revenge on the one who got him locked up, which is also the plot of this thriller.
+3|12|R|Books & stage|The Odd Couple|The two FBI agents describe themselves as a sloppy liberal and a tidy conservative, like the roommates in this comedy.
+3|12|R|Brands & games|Shake 'n Bake|Lois mentions cooking with this coating mix, and Stewie pipes up with "And I helped!" like the little girl in its ads.
+3|12|R|Music|Helter Skelter|Stewie finishes his banjo solo by yelling about the blisters on his fingers, as Ringo Starr does at the end of this Beatles song.
+3|12|R|TV|T.J. Hooker|When the robber asks for names, Peter says that he is this TV police officer, played by William Shatner.
+3|12|R|TV|McMillan & Wife|Peter gives Brian a fake name on the spot, and picks the title of this 1970s mystery series about a married couple.
+3|12|L|Hidden details|Lois's phone updates itself|Lois answers the FBI's call on an old phone with a dial. By the time she hangs up, it has push buttons.
+3|13|R|Books & stage|Winnie-the-Pooh|Peter climbs into a kangaroo's pouch and says that he is just like Roo, the baby kangaroo in these stories.
+3|13|R|TV|World's Wildest Police Videos|Brian finds a Fox show called "World's Sluttiest Dogs," named in the style of this network's endless "World's" specials.
+3|13|R|Books & stage|A Christmas Carol|Told to find common ground with Carter, Peter bullies a clerk like Scrooge and orders Bob Cratchit to work on the holiday.
+3|13|R|People|Tiny Tim|Cratchit asks about his son, and Peter says the boy and his ukulele will do without. He is thinking of this falsetto singer.
+3|13|R|Movies|Pretty Woman|Lois says Peter has become cultured like Julia Roberts in this film. Peter then tells Carter that there is no kissing on the lips.
+3|13|R|People|Chris Farley|Peter's failed bit of time travel ends with him smashing the furniture, like this comedian's motivational speaker Matt Foley.
+3|13|R|Movies|Dazed and Confused|Peter, Carter, and their billionaire friends bash mailboxes and lie on a school football field, like the teens in this film.
+3|13|R|Brands & games|Microsoft Windows|Bill Gates calls his helicopter by shining this software's logo into the sky like the Bat-Signal. Its colors are upside down.
+3|14|L|Hidden details|Peter picks a language from the wrong coast|Peter's African name is Swahili, which is spoken in East Africa. Nearly all the people enslaved and brought to America came from West Africa.
+3|14|L|Contradictions and retcons|Stewie forgets O.J. Simpson|A cutaway shows Stewie drinking Mai Tais with O.J. Simpson. In "The Juice Is Loose," he has no idea who O.J. is.
+3|16|L|Hidden details|Joe's house is on the wrong side|When Peter and Lois walk over to the Swansons on Christmas, Joe's house is to the left of theirs. It is normally on the right.
+3|16|L|Hidden details|The FBI quotes the football disclaimer|The agents who smash Peter's VCR recite the legal warning that airs during games, the one that bans copying the broadcast.
+3|18|L|Contradictions and retcons|Bamm-Bamm forgot how to talk|The grown-up Bamm-Bamm in the taxi can say only his own name. In the real Flintstones spin-offs, he grows up and speaks normally.
+3|19|R|TV|Fantasy Island|Brian and Stewie watch Magnum knock Higgins down and demand to be called Tattoo, the name of the small sidekick on this show.
+3|19|R|Movies|Raiders of the Lost Ark|Peter finds his little black book by setting up a beam of light and a medallion, as Indiana Jones does in the map room.
+3|19|R|Movies|The Silence of the Lambs|Stewie looks down at the woman in the well and orders her to put on lotion, as the killer does in this thriller.
+3|20|R|People|Richard Nixon|Before he boards the plane, Stewie throws up both arms in this president's pose from the day he resigned and flew off.
+3|20|R|Movies|Dude, Where's My Car?|A movie seller in the desert village offers a long, polite, and grateful local version of this stoner comedy's title.
+3|20|R|Movies|The Empire Strikes Back|Brian cuts open a dead camel to keep Stewie warm, as Han Solo does for Luke with a snow beast in this film.
+3|20|L|Behind the scenes|The last one made before the ax fell|This was the final episode produced before Fox canceled the show. Others that had been finished earlier aired after it.
+3|22|R|TV|The Honeymooners|Jackie Gleason bursts in and yells at Indiana Jones to just pick the idol up, his reaction to Norton's endless fussing on this show.
+3|22|R|Movies|The Warriors|The nuns hunt for Peter by riding around in a bus, a takeoff on the gang that prowls the city in this 1979 film.
+3|22|R|Movies|Star Trek II: The Wrath of Khan|William Shatner sings in "Fiddler on the Roof" and suddenly screams "Khan!" It is his most famous outburst from this film.
+3|22|R|Books & stage|The Picture of Dorian Gray|Stewie tells Meg that a portrait of her in the attic is getting prettier. In this novel, the painting gets uglier so the man does not.
+3|22|R|People|Dennis Miller|Stewie's loss to Sinbad on "Star Search" has a real model. This comedian also lost to Sinbad on the show.
+3|22|R|People|David Copperfield|The rabbi at Chris's bar mitzvah in Las Vegas is a magician called Rabbi Copperfeld, after this illusionist.
+3|22|L|Contradictions and retcons|Chris never needed converting|Peter tries to turn Chris Jewish in Las Vegas. In "Family Goy," Lois learns that her mother is Jewish, so Chris counted all along.
+4|2|R|TV|Law & Order|The opening credits copy this crime drama, and the narrator is Steven Zirnkilton, who does the real show's introduction.
+4|2|R|TV|Welcome Back, Kotter|Lois greets Brian the teacher with a drawn-out "Mr. Kot-tair," the way Horshack used to call out on this sitcom.
+4|2|R|Movies|Teachers|Brian dresses as an author to liven up a lesson, like the costumed history teacher in this 1984 comedy.
+4|2|R|Movies|Dead Poets Society|Brian's students climb on their desks and recite "O Captain! My Captain!" in the style of this film's ending.
+4|2|R|TV|Barney & Friends|Stewie does the robot and dares the boy with the hearing aid from this show to match it. The early cast really had such a boy.
+4|2|L|Hidden details|The Order half has an odd lawyer|The Greased-up Deaf Guy stands with the lawyers in the opening. It fits, since he said in "North by North Quahog" that he used to be one.
+4|3|R|Movies|Caddyshack|Stewie aims paper wads at the cone on Brian's neck and promises a wild night if he scores, echoing this golf comedy's last line.
+4|3|R|Brands & games|Woodsy Owl|Gary the No Trash Cougar has a nonsense slogan that barely rhymes. It mocks this mascot's "Give a hoot, don't pollute."
+4|3|R|Brands & games|Atkins diet|One of the giant twins on motorbikes is trying this low-carb plan. His brother warns him that it is not good for him.
+4|3|L|Hidden details|Gary fires three shots from two bullets|Dressed as Gary the No Trash Cougar, Peter shoots into the air three times. Only two empty casings hit the ground.
+4|3|L|Small facts|Peter notices how pregnant Bonnie is|Peter says out loud that Bonnie has been pregnant for about six years. Viewers had been wondering the same thing since season 1.
+4|4|R|Movies|This Is Spinal Tap|Peter greets the inmates at the Quahog prison with "Hello, Cleveland!" It is the cry of the lost band in this mock documentary.
+4|4|R|TV|The Partridge Family|The Griffins' family band has the matching outfits and sunny sound of this sitcom group and the Bradys' variety show.
+4|4|R|Movies|The Empire Strikes Back|Stewie rides on Brian's back and talks like Yoda. Brian says he cannot believe it, and Stewie replies that this is why he fails.
+4|4|R|People|Buzz Aldrin|A fan asks Neil Armstrong why he is not on the Moon and gets hit. It recalls this astronaut punching a man who called the landing a fake.
+4|4|R|TV|Fat Albert and the Cosby Kids|Bill Cosby pops up to lead into the commercials, as he did between scenes of this cartoon.
+4|4|R|Music|Devo|Peter dresses for the guys' band like a member of this new wave group. Joe goes for glam rock, and Cleveland picks funk.
+4|4|R|Music|Motley Crue|Quagmire models his look for the band on Tommy Lee, the drummer of this hard rock group.
+4|4|R|People|Dr. Dre|The music man Dr. Diddy is two hip-hop producers in one. His name joins this rapper's with Sean Combs's "Diddy."
+4|4|R|Movies|Revenge of the Nerds|The fixing-up montage uses "One Foot in Front of the Other" from this film. The robot sweeping the floor is from it, too.
+4|4|L|Hidden details|No Coke, Pepsi|Lois worries about Meg and a "coke problem," and Peter answers "No Coke! Pepsi!" It is from a 1970s "Saturday Night Live" diner sketch.
+4|5|R|Books & stage|Johnny Tremain|Drunk Peter reads this children's novel aloud in the library until a guard chases him. The cover spells the name "Tremaine."
+4|5|R|TV|The Flintstones|Peter tells Cleveland about the affair mostly by saying "Bam." When he tires, Bamm-Bamm from this cartoon takes over.
+4|5|R|People|Emeril Lagasse|The long string of "Bams" about Loretta's affair is finished off by this TV chef, whose catchphrase it was.
+4|5|R|Movies|Superman II|Peter asks Cleveland to explain the moment in this film when the hero peels off a see-through S and throws it at a villain.
+4|5|R|TV|Monty Python's Flying Circus|Quagmire leaves Mayor West's care with a banana for protection, after this show's sketch on defending yourself from fresh fruit.
+4|5|R|TV|Kicked in the Nuts|The prank show that gets Peter was a real series of web videos. Mike Henry, the voice of Cleveland, helped create it.
+4|5|L|Behind the scenes|Why Loretta left|The DVD commentary says that Alex Borstein was tired of doing Loretta's voice, and that the writers found her dull. They wrote her out.
+4|5|L|Hidden details|The hospital patient is a writer|The man who gets bad news from Peter's barbershop quartet is named after Tom Devanney, who wrote for the show.
+4|5|L|Hidden details|Meg gets Peter's CPR card|The Griffins are handed cards when they finish the CPR class. The one that goes to Meg has Peter's name on it.
+4|5|L|Contradictions and retcons|Everybody forgets Cleveland Jr.|Cleveland and Loretta split up, and nobody says what will happen to their son. "The Cleveland Show" finally explains that he lives with his father.
+4|5|L|Callbacks across seasons|The quartet walks backward later|In "Yug Ylimaf," time runs in reverse, and Peter's barbershop group is seen backing into the house from the hospital.
+4|5|L|Banned, cut, and changed|A show title Fox bleeped|The host of "Kicked in the Nuts" says its name to Peter and Lois. Fox bleeped the last word, but Cartoon Network let it through.
+4|5|L|Small facts|The Petercopter has a big brother|After the Petercopter crashes in Joe's yard, the "Hindenpeter" blimp comes down on his house. Joe demands to know how Peter can afford them.
+6|6|R|People|Michael McDonald|Peter brings the singer along on border patrol to echo whatever the guys say, a joke about how often he sings backup on other people's records.
+6|6|R|Movies|Star Wars|While ranting about immigrants to Brian, Peter slips into Darth Vader's order to arrest Princess Leia as a rebel and a traitor.
+6|6|R|Brands & games|Burger King|Asked about the national anthem for his citizenship test, Peter swaps "the brave" for "the Whopper," this chain's old slogan.
+6|6|R|Movies|Mary Poppins|Peter's turn as a nanny is modeled on the magical one from this Disney musical.
+6|6|R|TV|The $25,000 Pyramid|Peter's citizenship interview turns into this game show, with someone feeding him clues until he blurts out the right answer.
+6|6|R|People|Dick Clark|The longtime Pyramid host appears after the buzzer to give Peter the perfect clue he needed in his immigration interview.
+6|6|R|Movies|Jurassic Park|Peter leaves out a goat for Toby Keith, and Lois says that the singer wants to hunt, not be fed. Dr. Grant says the same of the T. rex.
+6|6|R|People|Cheech Marin|After his first day working for Carter, Peter calls a coworker named Gerardo by this comedian's first name.
+6|6|R|TV|Speedy Gonzales|Peter comes up with Rapid Dave, an all-American answer to the cartoon's fast Mexican mouse.
+6|6|R|People|John McCain|Peter is locked in a cage for the "John McCain Experience," a dark nod to the senator's years as a prisoner of war in Vietnam.
+6|7|R|History & news|Hurricane Katrina|Cleveland is moved to the Quahog stadium during the flood, as New Orleans residents were sent to the Superdome in 2005.
+6|7|R|TV|Scrubs|Peter asks Meg's medical student boyfriend whether "Scrubs" and "Black Scrubs" work with him, meaning the sitcom's J.D. and Turk.
+6|7|R|Brands & games|Fanta|The Sanka ad with dancing old ladies copies this soda's commercials, which starred dancing young women.
+6|7|R|Brands & games|Pepto-Bismol|A deep voice names Peter's stomach troubles as the words appear on his body, in the style of this medicine's early ads.
+6|7|L|Hidden details|Why the blast plays over and over|The gasoline explosion repeats from several angles. Action movies do this with their biggest stunts, partly to get their money's worth out of all those cameras.
+6|8|L|Banned, cut, and changed|The bet used to be about a dentist|In the first draft, Stewie would have had to see a dentist named Dr. Rodriguez if he lost. Brian's penalty was passing gas in the middle of a yoga class.
+6|8|R|Movies|Super Size Me|Peter's burger binge and its medical bill recall this 2004 documentary, whose director ate only McDonald's for a month.
+6|8|R|Movies|Star Trek II: The Wrath of Khan|The cow mourns his "beloved wife" in the words of Khan. Ricardo Montalban played both of them.
+6|8|R|Movies|Spider-Man|Peter tells a firefighter that a great mustache brings great responsibility, a twist on the superhero's motto about power.
+6|8|R|Brands & games|Heinz|Peter's fire helmet has a 57 in an odd shape, a nod to this ketchup maker's "57 Varieties."
+6|8|R|TV|The Monkees|The split-screen chase through McBurgertown's headquarters, cut with a pop song, copies this 1960s sitcom about a made-for-TV band.
+6|9|L|Deaths and returns|Vern and Johnny are back, sort of|Stewie shot the vaudeville duo in "Saving Private Brian." They still turn up here, Vern as a ghost and Johnny in Hell.
+6|9|R|History & news|September 11 attacks|To wreck James Woods's career, Peter poses as him on TV and plugs a tasteless comedy that turns the attacks into pies in the face.
+6|10|L|Hidden details|Quagmire's house changes color|A brown house stands on Quagmire's lot near the end of Herbert's song. His usual blue one is back by the time Herbert goes inside the Griffins' home.
+6|10|R|Movies|Casablanca|The title uses this film's most famous misquote. Nobody in the movie actually says "Play it again, Sam."
+6|10|R|Movies|Animal House|When Peter hears about Brian and Lois, his first question is about size, a line taken from this college comedy.
+6|10|R|Movies|The Shawshank Redemption|Stewie says he carved "Brooks was here" inside Lois before he was born, copying the message an old inmate leaves in this prison film.
+6|10|R|Movies|Indiana Jones and the Temple of Doom|Peter lifts a keg over his head, takes a kick below the belt, and drops it on himself. A cult guard has the same bad luck with a rock in this film.
+6|11|R|Brands & games|Owens Corning|The Pink Panther's lungs are full of this company's pink insulation, which he spent years advertising.
+6|12|L|Contradictions and retcons|Vet or hospital for Brian?|A sick Brian goes to the vet here. In "Brian Sings and Swings," he was taken to the regular hospital and treated by Dr. Hartman after Peter backed over him.
+6|12|R|Movies|Full Metal Jacket|Peter's badly hurt parrot begs to be shot, as the wounded sniper does near the end of this Vietnam War film.
+6|12|R|History & news|Kristallnacht|Mort shouts the name of the 1938 Nazi attacks on Jewish shops when Peter's pirates smash their way into his pharmacy.
+6|12|R|Brands & games|Crazy Calls|The 1980s answering machine rap recalls this real cassette of joke greetings, sold for people to play to their callers.
+7|1|L|Contradictions and retcons|Brian used to talk about God|Brian is an atheist here, but in "If I'm Dyin', I'm Lyin'" he slapped Peter while explaining that God was angry with him.
+7|1|R|Movies|Airplane!|Brian's nose grows as he lies about Loretta, and he borrows a line about religious fulfillment. Both come from Leslie Nielsen's doctor in this spoof.
+7|1|R|Books & stage|Pinocchio|Brian's nose gets longer as he pretends to admire Loretta, just like the wooden puppet's.
+7|1|R|Books & stage|The Emperor's New Clothes|Caught naked at the hotel, Quagmire says people told him he was wearing beautiful silk robes, the trick played on the ruler in this tale.
+7|2|L|Hidden details|The record comes out of nowhere|There is nothing to the right of the couch in the last scene. Then Peter jumps up and plays "Surfin' Bird" on a stool that is suddenly there.
+7|2|R|Movies|Mission: Impossible|Brian is lowered from the ceiling to take the record without waking Peter, like Tom Cruise in this film's vault scene.
+7|2|R|Movies|Tears of the Sun|Jesus compares an attack on a church and the killing of its priest to a scene in this Bruce Willis war film.
+7|2|R|Movies|Cloverfield|Stewie gets a bloody nose and says he feels ill on the couch, like a doomed partygoer in this monster movie.
+7|2|R|People|John Lennon|The headline "Jesus Bigger Than Jesus" plays on the uproar after this singer said that the Beatles were more popular than Jesus.
+7|2|R|People|Dwight D. Eisenhower|The 1950s diner has an "I like Ike" badge on its wall, from this president's campaign.
+7|2|R|Movies|Aladdin|In "Me and Jesus," Jesus tells Peter that he has never had a friend like him, a nod to the Genie's big number.
+7|2|R|Movies|Dr. Strangelove|The musical montage has Jesus riding a falling bomb, as a cowboy-hatted pilot does at the end of this Cold War comedy.
+7|2|R|Movies|E.T. the Extra-Terrestrial|Peter pedals a bicycle with Jesus huddled in the basket, the way Elliott carries his alien friend.
+7|3|L|Hidden details|Initials left in a shot|As Mort talks about his Aunt Flo at the temple, production initials flash at the bottom right, near Brian's tail, for about three frames.
+7|3|L|Hidden details|The return pad was not there before|Stewie grabs the return pad from beside the time machine. An earlier shot of the same spot shows nothing next to the machine.
+7|3|R|Movies|The Terminator|Brian and Stewie arrive in the past inside a glowing sphere, the way time travelers do in this series.
+7|3|R|Music|The Jerky Boys|Mort's odd complaint about his nipples when the pad breaks is a line from this prank call duo's comedy albums.
+7|3|R|Movies|Bill & Ted's Excellent Adventure|The return pad sinks out of 1939 Berlin with the same effect as the phone booth in this time travel comedy.
+7|3|R|Books & stage|Little Shop of Horrors|Brian and Stewie ask Rick Moranis and the backup singers about Mort. They explain in a song set to "Da-Doo" from this musical.
+7|3|R|Movies|Star Wars|Stewie, Brian, and Mort lure Nazis out of sight and take them down, as the heroes do with stormtroopers on the Death Star.
+7|3|R|Movies|Top Gun|In the bomber, Stewie calls Brian "Goose," the nickname of Maverick's back-seat partner in this film.
+7|3|R|TV|Cheers|The scientists in the Nazi lab greet Stewie all together, the way the bar's regulars greet Norm.
+7|3|R|Brands & games|Coca-Cola|Joe Greene tosses Stewie uranium as he tossed a boy his jersey in this drink's ad. The ad came out in 1979, 40 years after the story is set.
+7|3|R|Places|Disneyland|A cheery Berlin is introduced as "The Happiest Place on Earth," the theme park's own nickname.
+7|3|R|Books & stage|A Sound of Thunder|Stewie warns that stepping on one bug could change history, the idea behind this Ray Bradbury story.
+7|4|L|Hidden details|Stewie grows to reach the window|Stewie looks out of the living room window at the end. Other scenes show that his head does not even reach the wall below it.
+7|4|L|Contradictions and retcons|Peter forgets his own car's TV|Peter is amazed to see a TV in somebody else's car. In "Road to Rupert," he watched SpongeBob SquarePants on a screen in the Griffins' own.
+7|4|L|Hidden details|Brian cannot do a Stewie voice|Brian says that he can't imitate Stewie. Seth MacFarlane voices both of them, and Brian is close to his normal speaking voice.
+7|4|L|Callbacks across seasons|Iron Eagle and the novel, again|Brian's book comes up along with the movie Iron Eagle, as it did in "Movin' Out." Stewie plans to replace every "and" in it with "fart."
+7|4|L|Small facts|Stewie says Mommy and Daddy|Stewie calls his parents "Mommy" and "Daddy" in this one. He normally says "Lois" and "the Fat Man."
+7|4|R|Movies|Operation Dumbo Drop|Don Knotts stars in a made-up sequel about getting an elephant pregnant. Its title spoofs this Disney army comedy.
+7|4|R|TV|Seinfeld|Lois tells Peter to do the reverse of whatever his instincts say, the plan George Costanza follows in "The Opposite."
+7|4|R|Movies|The Muppet Movie|Fozzie Bear's disastrous stand-up set is based on his first scene in this film, where he bombs in a rough bar.
+7|4|R|Music|The Power of Love|This Huey Lewis and the News song plays as Peter skateboards behind cars, just as it does for Marty McFly.
+7|5|R|Movies|Back to the Future|Peter wears Doc Brown's mind-reading helmet in the kitchen and announces that it does not work at all.
+7|6|R|Movies|Billy Madison|Peter must repeat a grade to get a promotion. In this Adam Sandler comedy, a man redoes all of school to earn his father's company.
+7|6|R|People|Barack Obama|A homeless man asks for change and Peter gives him "hope" instead, a pun on this candidate's 2008 slogans.
+7|6|R|Movies|The Departed|The made-up film title "The Detarded" is a crude play on this Martin Scorsese crime drama.
+7|7|L|Contradictions and retcons|Bonnie's pregnancy math|Bonnie is said to have been pregnant for seven years, which matches the season number. She had really been expecting on screen for about ten.
+7|7|R|Music|Wrapped Around Your Finger|Stewie dances among rows of candles in Sting's outfit, copying this Police song's video in the middle of his Bryan Adams one.
+7|7|R|TV|Droopy|The sad-voiced cartoon dog fills in for Alan Colmes opposite Sean Hannity, a joke about how meek Colmes seemed on their show.
+7|8|R|TV|The Winner|One racehorse is named for this short-lived Fox sitcom, which Seth MacFarlane helped produce.
+7|9|R|Movies|Back to the Future|Michael J. Fox, dressed as Marty McFly, tries to warn Stewie about his future while Stewie fixes the dish on the roof.
+7|9|R|Books & stage|Peanuts|Stewie says "Good grief," Charlie Brown's catchphrase, after O.J. and Chris use him as a football.
+7|9|R|History & news|O.J. Simpson trial|O.J. struggles to pull on an oven mitt that is too small, a nod to the glove demonstration from his 1995 trial.
+7|10|L|Callbacks across seasons|The third Griffin in the news|Lois joins Fox News after two others in the family worked for Channel 5. Meg was an intern, and Peter had his "Grind My Gears" segment.
+7|10|L|Small facts|Quagmire's age and his secret|Quagmire's driver's license shows that he is 61. He credits his young looks to eating carrots.
+7|10|L|Callbacks across seasons|Michael Moore has been here before|Peter once beat Michael Moore in a farting contest, in a flashback from "The Perfect Castaway."
+7|11|L|Callbacks across seasons|Stewie can say "ruined" after all|Stewie drags out the word "ruined" in a silly way in "Love, Blactually." He says it normally here when he scolds the Star Trek cast.
+7|11|L|Small facts|Michael Dorn orders a beer|At the McDonald's drive-through, Michael Dorn also asks for beer. Some McDonald's in Europe do sell it, but not the ones in Rhode Island.
+7|12|R|Movies|Screen Songs|A white dot bounces along the words in "A Bag o' Weed," a trick made popular by this old series of sing-along cartoons.
+7|13|L|Hidden details|The bat that went through glass|A bat escapes from under Chris's hat and flies out of Connie's car. The window is closed at the time.
+7|14|R|Movies|The Karate Kid|Derek heals a waiter's elbow with a hands-on method like Mr. Miyagi's.
+7|14|R|History & news|2000 presidential election|Lauren says that America elected Bush twice, and Brian says once. Al Gore had won more votes in 2000 but lost the Electoral College.
+7|15|L|Hidden details|A double-barreled gun fires three times|Stewie's Misery captor shoots Officer Buster three times without reloading. Her shotgun can hold only two shells.
+7|15|L|Hidden details|The escape hole goes missing|Peter leaves through a hole behind a David Cassidy poster. When the guard checks the cell, both the hole and the poster are gone.
+7|15|L|Hidden details|The phone number that hurts feelings|Roy Scheider is insulted when Richard Dreyfuss gives him a number starting with 555. Movies and TV use that prefix for fake numbers.
+7|15|L|Hidden details|Stephen King gets hit by a car|The Misery story opens with its author being run over. A van really did hit King while he was walking in Maine in 1999, and he also likes to put himself in his films.
+7|15|R|Movies|Caddyshack|The lamp that gets knocked off the warden's desk comes from a scene in this golf comedy.
+7|16|L|Small facts|Quahog said the other way|This is the first time anyone says the town's name as "kway-hog." It is nearly always "ko-hog."
+7|16|R|Movies|The Wizard of Oz|Peter says that he doubts there is anything in the black bag for him, Dorothy's line about the Wizard's gifts.
+7|16|R|Movies|Cool Runnings|Quagmire calls the Jamaican psychic Madame Claude by this Disney film's title, which is about a Jamaican bobsled team.
+8|0|R|Movies|Breakin'|Ozone and Turbo, the dancers from this 1984 film, appear as Peter describes the sequel's plot about saving a rec center.
+8|0|R|Movies|The Wizard of Oz|Brian does a bit of the Cowardly Lion when he learns that Lois's old friend Naomi is coming over.
+8|1|R|TV|Dynasty|In the dog universe, Brian introduces himself as Blake Carrington, the oil tycoon from this 1980s soap.
+8|2|R|Movies|The Kentucky Fried Movie|The shower scene is close to one in this 1977 sketch comedy film.
+8|2|R|Movies|The Empire Strikes Back|Peter asks his father's ghost to send him to the Dagobah system, as Obi-Wan's spirit does for Luke.
+8|3|R|Movies|Raiders of the Lost Ark|Vladimir Putin pulls out something scary that turns out to be a coat hanger, the same fake-out used by the Nazi Toht.
+8|3|R|Movies|Stripes|Putin's story about soldiers of fortune invading Czech territory is the plot of this Bill Murray army comedy.
+8|3|R|Brands & games|Russian nesting dolls|Stewie dolls keep popping out of bigger Stewie dolls, like the wooden toys sold as souvenirs in Russia.
+8|3|R|Movies|Dead Poets Society|Quagmire has Peter shut his eyes and describe what he sees, as Robin Williams's teacher does with a shy student.
+8|3|L|Hidden details|The joke in the name Improvda|Quagmire's first name for the improv group plays on "pravda," the Russian word for truth. It was also the name of the Soviet Communist Party's newspaper.
+8|4|R|Movies|Air Force One|Peter orders Brian off his plane with Harrison Ford's best-known line from this thriller.
+8|5|L|Small facts|Meg has a worse monkey|Meg reveals that an evil monkey lives in her closet too. Hers is bigger and more muscular, with black fur.
+8|5|R|Movies|Raiders of the Lost Ark|Chris has "HATE YOU" written on his eyelids. In this film, a student flirts with Indiana Jones by writing "LOVE YOU" on hers.
+8|5|R|Movies|Saw|Stewie's cruel threat against Brian's siblings was inspired by this horror series, according to the DVD commentary.
+8|5|R|Books & stage|The Incredible Hulk|The broken Miley robot shouts "Miley smash!" in the style of the green giant.
+8|5|R|Movies|The Matrix Reloaded|The Evil Monkey is caught in midair after falling from a skyscraper, as Neo catches Trinity in this sequel.
+8|5|R|Movies|Return of the Jedi|Chris crushes Peter's head between two swinging logs, the way the Ewoks flatten an Imperial walker.
+8|5|R|TV|Road Runner|Chris's bait, a pile of "free monkey seed," is the kind of trap Wile E. Coyote sets for his bird.
+8|7|R|Movies|Airplane!|Jerome and Quagmire trade lines in jive, a nod to the two passengers who need subtitles in this comedy.
+8|7|R|TV|Diff'rent Strokes|Jerome uses Gary Coleman's "What you talkin' about?" catchphrase from this sitcom, and Peter laughs when he recognizes it.
+8|8|L|Hidden details|The TV works by itself|Brian shows the town a video about animals. The set turns on and off at the right moments, but he is not holding a remote.
+8|8|R|Books & stage|Who's on First?|Peter and Lois's mix-up over "PETA" and "Peter" works like this Abbott and Costello routine, where names sound like ordinary words.
+8|9|L|Hidden details|Carter wakes up without a pulse|The heart monitor shows a flat line as Carter comes out of his coma. It starts beating again only the next time it talks.
+8|9|R|Movies|Glengarry Glen Ross|Peter fires a whole room to get its attention, then fires it again. Alec Baldwin's ruthless sales boss inspired the speech.
+8|11|L|Hidden details|Wesley Snipes in a women's prison|Meg says that Wesley Snipes was a fellow inmate. She was locked up in a women's prison, so he should not have been there.
+8|11|L|Hidden details|Meg's tattoos wash right off|Meg comes home from prison covered in tattoos. By the last scene, every one of them is gone.
+8|11|R|Movies|American History X|Meg hurts Peter's teeth against a step, a tamer echo of this drama's most brutal scene.
+8|11|R|History & news|2004 presidential election|Two Black cellmates ask Meg whether she was also arrested for trying to vote in Ohio, a jab at claims of voter suppression there that year.
+8|12|L|Hidden details|Chris's back says Citibank|The pimples on Chris's back are laid out as braille. Anyone who could read them by touch would find the word "citibank."
+8|12|R|Books & stage|Of Mice and Men|Stewie makes a remark about Ellen once having a bunny, a dark nod to Lennie and his pets in this John Steinbeck story.
+8|15|L|Hidden details|Two real writers ruin Brian's script|The hacks CBS hires to fix Brian's show look like Family Guy writers Alec Sulkin and Wellesley Wild, who also voice them.
+8|15|L|Hidden details|The H in H. Brian Griffin|Brian signs his script "H. Brian Griffin." The DVD commentary says the H stands for nothing and is there only to make him look pretentious.
+8|16|L|Hidden details|Peter pulls an eye through glass|In his drugged state, Peter yanks out his own eyeball. He somehow manages it with his glasses still on.
+8|17|R|Movies|Fletch|Stewie bursts into "Moon River" in a high voice at an uncomfortable moment. Chevy Chase does it during a medical exam in this comedy.
+8|17|R|Movies|The Errand Boy|The original broadcast had a wordless number set to Count Basie's "Blues in Hoss' Flat," a tribute to Jerry Lewis's boardroom mime.
+8|19|L|Hidden details|Joe switches hands in a gunfight|Joe shoots left-handed out of the car window on the way to Washington. The next angle has the gun in his right hand.
+8|19|L|Hidden details|The mirror leaves out a triangle|The art on Quagmire's bedroom wall has a red triangle. Its reflection in the mirrored ceiling does not.
+8|20|L|Hidden details|Han's hands come untied|Han goes into the carbonite freezer with his hands bound. When he comes out, they are free.
+8|20|L|Hidden details|C-3PO teleports onto the Falcon|Only Leia, Han, and Chewbacca run into the cockpit as they flee Hoth. As soon as Han gives the order to go, C-3PO is sitting behind them.
+8|20|L|Hidden details|Dak takes over the driver's seat|Dak lifts off in the gunner's seat of his snowspeeder. Once he reaches space, he is the one flying it.
+8|20|R|Movies|Three Amigos|Luke, Yoda, and a severed head sing "My Little Buttercup," the saloon song from this 1986 comedy.
+8|20|R|TV|Looney Tunes|Luke hangs in midair with a "Help!" sign before he drops, just as Wile E. Coyote does.
+9|1|L|Hidden details|Quagmire is in two places|Quagmire drives off with Stephanie's body in his trunk, yet he is standing by Peter as Lois and Diane leave. The DVD version removes the extra Quagmire.
+9|1|L|Hidden details|Meg and Tom escape the maze early|Meg and Tom Tucker are in the crowd that finds Muriel dead, although both were supposed to be stuck in the maze.
+9|1|L|Hidden details|Joe joins in while knocked out|Joe is supposed to be unconscious when the group goes down to the second secret room. He can be seen at the back anyway.
+9|1|L|Hidden details|Diane's knife has no table setting|Diane says that she took a knife from the dinner table. Her own flashback shows that no silverware was laid out.
+9|1|L|Hidden details|The cliff behind the mansion|The mansion backs straight onto a cliff when the guests arrive. By the end, there is a good stretch of land behind it.
+9|1|L|Behind the scenes|The first one shown in high definition|This was the first episode to air in widescreen HD. "It's a Trap!" was made that way earlier, but it did not air until the end of the season.
+9|1|L|Quahog history|How Seamus says he lost his limbs|Seamus blames James Woods for his missing arms and legs. In his story, the show's version of Woods was on acid, mistook him for a steak, then grilled and ate them.
+9|1|R|Movies|Indiana Jones and the Temple of Doom|Stephanie starts to bleed just as Brian pops a champagne cork, like a shooting at a nightclub early in this film.
+9|1|R|Books & stage|Pinocchio|Seamus's story about how he was made follows the tale of the wooden puppet who comes to life.
+9|1|R|Movies|Strangers on a Train|Peter says "criss-cross" when James Woods is found dead, the phrase used for a murder swap in this Hitchcock thriller.
+9|1|R|TV|Inspector Gadget|Wearing a suit of armor, Peter calls for "Go-go Gadget skis," the cartoon detective's way of turning on his tools.
+9|1|R|Music|Hava Nagila|Peter hums this tune as the group carries Joe upstairs. It is played when guests of honor are lifted in chairs at Jewish celebrations.
+9|1|R|Movies|Psycho|Dr. Hartman makes the shrieking violin sound from this film's shower scene when he pretends to attack Seamus.
+9|2|L|Hidden details|A table arrives with the paper bag|Brian says he would rather stare at a paper bag. One appears beside the stereo, on a table that was not there a moment earlier.
+9|2|R|Movies|The Kentucky Fried Movie|Rush Limbaugh's American-made appliances break one after another, like the vanishing household goods in the "Zinc Oxide and You" sketch.
+9|3|R|TV|Doctor Who|Peter mentions an owl named "Doctor Hoo," a pun on this long-running British series.
+9|3|R|People|Joseph McCarthy|Carter compares a private problem to this senator, who spent the 1950s hunting for anything "red," meaning communist.
+9|3|R|Movies|Say Anything...|Peter holds up a boombox and sings "Surfin' Bird," copying John Cusack's romantic gesture under a window.
+9|3|R|Movies|Taken|Carter says that the woman on his boat is one whom Liam Neeson did not manage to rescue in this thriller.
+9|4|L|Hidden details|Candy with fake brand names|The Halloween haul includes Kookie Nut Pops for Tootsie Pops, a 64 Thousand Dollar Bar for 100 Grand, and Dawkin's Peanut Butter Disks for Reese's Cups.
+9|4|R|TV|Batman|Mayor Adam West gives candy to a child in a Batman costume. The real West played that hero on TV in the 1960s.
+9|4|R|Movies|The 'Burbs|Stewie's tumble off the roof as he takes aim at the bullies copies a fall in this Tom Hanks comedy.
+9|5|L|Hidden details|Lois has no belly button|Lois boxes in front of a mirror in a sports bra, and the artists forgot to give her a navel.
+9|5|L|Hidden details|The man behind Quagmire grows hair|A bald man in a purple shirt sits behind Quagmire at the boxing bar. After Lois is picked to fight, he has hair and a red shirt.
+9|5|R|People|Muhammad Ali|The newspaper photo of Lois over her beaten opponent copies the famous 1965 picture of this champion standing over Sonny Liston.
+9|5|R|Movies|Action Jackson|Tom Tucker introduces a boxer as "Deirdra 'Action' Jackson," after this 1988 Carl Weathers movie.
+9|6|L|Banned, cut, and changed|The separate beds had to wait|A side plot about Peter and Lois getting separate beds was cut from this episode. It was used a season later in "Mr. and Mrs. Stewie."
+9|7|L|Hidden details|The blood trail cleans itself up|Brian and Stewie drag Dan into a closet and leave a thick trail of blood. It is gone once they shut the door.
+9|7|L|Hidden details|A missing house on Spooner Street|Cleveland's old house cannot be found in the overhead shots of the neighborhood.
+9|7|R|Books & stage|Curious George Rides a Bike|Stewie talks about the monkey folding newspapers into boats, which happens in this 1952 picture book.
+9|8|L|Hidden details|Dr. Hartman's tan fades fast|Dr. Hartman comes back from Cancun with a deep tan. In the next scene, he is as pale as ever.
+9|8|L|Hidden details|Night and day at the Clam|It is dark outside the Drunken Clam, but the window behind Quagmire shows daylight when Charles in Charge comes on.
+9|8|R|TV|Woody Woodpecker|Full of Red Bull, Peter laughs at high speed and says that it is this cartoon bird's laugh.
+9|8|R|TV|The Simpsons|Sick Peter turns yellow and says he could go on for 20 more years, a jab at this show's color and its long run.
+9|8|R|TV|Mystery Science Theater 3000|Quagmire and Joe make fun of the Charles in Charge opening as it plays, the way this show's hosts heckle bad movies.
+9|9|L|Hidden details|A faucet with no sink|In the "Child of the Month" news story, the kitchen in Angus Reid's house has a faucet but nothing under it to catch the water.
+9|9|R|Movies|Lethal Weapon|Lois's odd example of a drugged, topless woman on a windy balcony describes this action film's opening scene.
+9|11|L|Hidden details|Herbert's rank drops|Herbert says he was a lieutenant in World War II. The uniform he puts on later has a corporal's stripes.
+9|11|L|Hidden details|Franz's clocks turn into pictures|Franz offers Peter a clock from a wall that holds three. During the fight, pictures of a church, a pine tree, and a castle hang there instead.
+9|11|L|Hidden details|Peter's gunshot wound heals itself|Chris shoots Peter in the arm by accident. A few moments later, as Chris finds the window, the arm looks fine.
+9|13|R|Movies|Field of Dreams|Mayor West tries to vanish into a cornfield, as the ghostly ballplayers do in this baseball film.
+9|15|L|Contradictions and retcons|Where is Carol's baby?|Carol had a son in "Emission Impossible," with Peter and Lois helping at the birth. He is nowhere to be seen here, and nobody explains why.
+9|15|R|Books & stage|Calvin and Hobbes|Peter packs toys and cans of tuna when he tries to run away. Calvin took tuna along for his tiger, Hobbes.
+9|16|L|Behind the scenes|A real astrophysicist checked it|Neil deGrasse Tyson is credited as this episode's scientific consultant. He later hosted Cosmos, which Seth MacFarlane helped produce.
+9|18|L|Hidden details|Han's pants pull themselves up|Han's pants are down while he is being thawed out. They are back up by the time he falls off the carbonite slab.
+9|18|L|Behind the scenes|The one Dominic Polcino did not direct|Polcino directed the first two Star Wars parodies. This is the only one of the three that he did not.
+9|18|L|Callbacks across seasons|Ackbar's line was teased first|In "Something, Something, Something, Dark Side," an OnStar operator takes Luke for Admiral Ackbar, so he plays along with "It's a trap!"
+9|18|L|Hidden details|The original Ewok song|The ending uses "Yub Nub," the Ewok party song from the first release of Return of the Jedi. George Lucas replaced it in the 1997 special edition.
+9|18|L|Banned, cut, and changed|Vader's hotel trouble was DVD only|Fox's first airing dropped Vader telling the Emperor that his room would not be ready until 4, along with the Emperor shocking children in a pool.
+9|18|L|Banned, cut, and changed|More jokes that Fox left out|The first airing also lost snow shovels worn as helmets, the Emperor sketching a circle on a napkin, and Rallo reading The Cat in the Hat.
+9|18|L|Banned, cut, and changed|A subtitle only TV viewers saw|The broadcast added a subtitle in which C-3PO tells the Ewoks to cook the blond one first. It is missing from the DVD.
+9|18|R|Music|Low Rider|This War song plays as Han rolls down his window to talk to some women.
+9|18|R|Music|Get Ready for This|Han steps on a boombox and sets off this 2 Unlimited dance hit, a favorite at sports arenas.
+9|18|R|Movies|Wilhelm scream|The Sarlacc's first victim lets out this stock scream, which the real Star Wars films also use often.
+9|18|R|Movies|Pee-wee's Big Adventure|Pee-wee Herman's cameos refer to this film, where he hunts for his stolen bicycle and then plays a bit part with a dubbed voice.
+9|18|R|Brands & games|LucasArts|The Ewoks call C-3PO "Gold Guy," which was also the nickname of the golden figure in this game company's logo.
+10|1|L|Hidden details|The waiter takes empty glasses|The guys' beers are about half full until the Russian waiter picks them up. By the time he carries them off, they are empty.
+10|1|R|Books & stage|Scrooge McDuck|Peter dives into a pile of coins like this rich comic book duck and finds out that money is not something you can swim in.
+10|1|R|Movies|Red Hot Riding Hood|A Marine at Peter's USO show goes wild like the howling wolf in this 1943 Tex Avery cartoon.
+10|2|R|Movies|Time Bandits|Stewie demands a map and Brian pushes on a wall during his drug trip, both taken from scenes in this Terry Gilliam fantasy.
+10|2|R|People|Jerry Lewis|Brian reacts to the sight of a naked Lady Gaga with this comedian's style of panic.
+10|2|R|TV|Very special episode|Stewie closes with a serious message to viewers, mocking the sitcom tradition of stopping the jokes for a lesson.
+10|3|L|Contradictions and retcons|Lois forgets the fishing years|Peter brings up his time as a fisherman, and Lois does not remember it. She once believed that he had died in a storm on that job.
+10|5|L|Hidden details|The old footage is a different shape|Scenes inside "Death Has a Shadow" are in the squarer 4:3 picture of 1999. Everything set in the present is widescreen.
+10|5|L|Hidden details|Peter's high score goes missing|At the stag party, the pilot had Peter announce that he was going for the high score. In the redrawn scene, he and Quagmire just walk off.
+10|5|L|Hidden details|The money falls a new way|In the pilot, Peter took cash out of the bag and threw it to the crowd. The redrawn scene has him turn the bag over and pour it all out.
+10|5|L|Hidden details|A hand-drawn pole in a 3D house|As Brian holds the stair pole in the computer-animated future, it suddenly becomes flat and hand-drawn. The rest of the staircase stays 3D.
+10|5|L|Hidden details|A Stewie with no feet|After the army of Brians and Stewies starts to argue, the camera pans past one Stewie whose feet were never drawn.
+10|5|R|Movies|The Terminator|Joe's future robot form looks like this killer machine, down to a foot crushing a skull.
+10|5|R|Movies|Star Wars|From the neck down, future Joe is a copy of IG-88, the thin droid bounty hunter.
+10|5|R|Books & stage|Everyone Poops|One of Stewie's Japanese children's books is titled "You Poop Now," a bossy version of this potty training favorite.
+10|5|R|TV|Star Trek: The Next Generation|The crowd of Brians and Stewies recalls "Parallels," an episode in which countless Enterprises fill the sky.
+10|6|R|TV|All in the Family|A holiday dinner upset by a soldier's desertion is close to "The Draft Dodger," this sitcom's 1976 Christmas episode.
+10|7|R|Movies|National Lampoon's Vacation|The ending copies this road trip comedy's, with Lindsey Buckingham's "Dancin' Across the USA" playing.
+10|7|R|Brands & games|Mennen|The phrase "By Mennonites" is sung like "By Mennen," the jingle from this deodorant maker's ads.
+10|7|R|Movies|Sex Drive|Seth Green voices the Amish teen Eli. In this 2008 comedy, he played an Amish man named Ezekiel, which is the name of Eli's father here.
+10|8|L|Hidden details|The sheriff's car repairs itself|Joe smashes a windshield and a headlight on one of the sheriff's cars. When he orders them out of Quahog, every car looks new.
+10|8|R|Music|The Babbitt and the Bromide|The guys' "white guy work song" is this Gershwin number, which Fred Astaire and Gene Kelly performed in Ziegfeld Follies.
+10|8|R|Movies|Take the Money and Run|Cleveland and the other prisoners sing "Gonna See Miss Eliza," a song the commentary traces to this Woody Allen prison comedy.
+10|9|L|Hidden details|An impossible bingo number|The bingo caller announces G27. On a real card, 27 is always under the letter I, since G covers 46 through 60.
+10|9|R|TV|Scooby-Doo|Peter accuses a retirement home resident of being Old Man Withers from the haunted amusement park, a typical unmasked villain on this show.
+10|9|R|History & news|2000 presidential election|Peter's line about Black voters' ballots being thrown away in Florida refers to the fight over the state's uncounted votes that year.
+10|10|R|Movies|Duck Amuck|The traffic jam gag with its unfinished artwork salutes this cartoon, in which an unseen animator torments Daffy Duck.
+10|10|R|Brands & games|Crystal Light|Offered this drink mix, Meg says that she does believe in herself, which comes from its 1980s "I believe in me" ads.
+10|11|L|Hidden details|Brian's chair comes from nowhere|Stewie takes the seat right beside Kate at the restaurant. When Brian goes to sit by her, a new chair appears between them.
+10|12|R|People|Kevin Smith|Stewie mentions the time this director was taken off a Southwest Airlines flight over his size, a news story from 2010.
+10|13|R|Brands & games|Tinactin|The line "Tough actin' Tinactin" is the real slogan of this athlete's foot treatment.
+11|2|R|Movies|Do the Right Thing|The mob's trash can comes through the Griffins' window just as one does at the climax of this Spike Lee film.
+11|2|R|Movies|The Princess Bride|In his letter to Cary Elwes, Peter guesses that the actor is best known for a role in a mask, meaning Westley in this film.
+11|2|R|Books & stage|Goodnight Moon|David Letterman reads aloud from "Good Night, Truck," a spoof of this bedtime classic.
+10|16|L|Behind the scenes|MacFarlane feared that album too|Stewie's terror of Queen's News of the World cover comes from real life. Seth MacFarlane was scared of the same robot picture as a child.
+11|4|R|Books & stage|Man of La Mancha|Back in time, Brian wears a Spanish knight's hat and calls himself the "Man of La Muncha," a pun on this musical about Don Quixote.
+11|4|R|Movies|Forrest Gump|Leaving the hospital with newborn Stewie, Peter and Lois replay the scene where Forrest asks whether his son is smart or like him.
+11|4|R|Brands & games|Netflix|The movie rental service in this episode is called Netchix, a small twist on the company that mailed out DVDs.
+11|4|R|Brands & games|Blockbuster|Stewie mentions "Boxbuster," a stand-in for the video store chain that was closing most of its shops by then.
+11|4|R|Movies|Ghostbusters|The beam of light bursting through the Griffins' roof was partly inspired by this comedy, according to the DVD commentary.
+11|4|R|Movies|Raiders of the Lost Ark|The makers mixed this film's blazing finale with Ghostbusters when they designed the light that shoots out of the Griffins' roof.
+11|4|L|Callbacks across seasons|Three old scenes run backward|The reversed clips include Peter's stair fall from "The Blind Side," the ipecac vomiting contest, and the barbershop number from "The Cleveland-Loretta Quagmire."
+11|8|L|Callbacks across seasons|Chris expects more Star Wars|When Peter gets ready to tell a story, Chris assumes another Star Wars tale is coming. The family had already sat through three of them.
+11|9|R|Movies|SpaceCamp|The plot follows this 1986 film, in which kids at a space camp are launched by accident in a real shuttle.
+11|9|L|Contradictions and retcons|Peter forgets he has been to space|Peter says "So this is space" as if it were his first visit. He had already been there in "Baby Not on Board" and "Internal Affairs."
+11|11|R|Movies|Pretty Woman|Charmese's clothes shopping trip copies the famous makeover spree in this romantic comedy about a sex worker and a rich man.
+11|11|R|People|Winklevoss twins|Joe spots the brothers at a Harvard bar arguing over who had an idea first, a joke about their fight with Mark Zuckerberg over Facebook.
+11|12|R|Movies|Valentine's Day|The episode opens like the trailer for this 2010 romantic comedy, which also juggled a crowd of separate love stories.
+11|12|R|Movies|Glen or Glenda|Quagmire's turn as "Glenda" recalls this 1953 Ed Wood film about a man who wears women's clothes.
+11|12|R|Movies|The Bachelor|Brian running from a crowd of former girlfriends spoofs this 1999 comedy, in which a mob of would-be brides chases Chris O'Donnell.
+11|12|R|Books & stage|Go, Dog. Go!|The final shot of Brian in bed was inspired by a drawing in this children's book about dogs on the move, the DVD commentary says.
+11|15|R|Movies|Air Force One|Harrison Ford orders someone off his plane, repeating his best-known line from this 1997 action movie about a hijacked president.
+11|16|R|Movies|The Jerk|Peter's offended comeback about being "a plain lippy" borrows from a scene in this Steve Martin comedy.
+11|16|L|Hidden details|Which angry man is which|The jury matches the old film 12 Angry Men. Brian is Juror 8, the first doubter. Herbert is Juror 9, the old man who backs him. Tom Tucker is Juror 10, the ranting bigot.
+11|16|L|Hidden details|The orgy replaces the slow walk|In 12 Angry Men, jurors time a walk across an apartment to break a witness's story. Here the same test is done by acting out an orgy.
+11|17|R|TV|The Twilight Zone|Peter swears there is a man on the plane's wing, copying "Nightmare at 20,000 Feet," the 1963 episode with William Shatner.
+11|18|R|TV|Gilligan's Island|Peter says he is as shipshape as the S.S. Minnow. That was the boat that got wrecked at the start of this castaway sitcom.
+11|20|R|TV|Looney Tunes|Peter suggests that the approaching tornado might be the Tasmanian Devil, the cartoon character who travels as a whirlwind.
+11|22|R|TV|Peter Potamus|The "vaguely Hanna-Barbera looking" rhino that Peter ties to his luggage is a knockoff of this 1960s cartoon hippo, who traveled by balloon.
+12|2|R|Movies|The Sound of Music|Chip sews the kids clothes out of curtains and then tips them out of a boat, two things Maria does with the von Trapp children.
+12|3|R|Movies|Eyes Wide Shut|Quagmire and Sonja have plans for a "Browneyes Wide Shut" party, a crude pun on this Tom Cruise film about secret masked parties.
+12|4|R|Movies|A Christmas Story|Meg's long, slow-motion "fudge" copies the scene in this holiday comedy where Ralphie says a much worse word.
+12|4|R|Brands & games|Mike Tyson's Punch-Out!!|Meg, Quagmire, and Peter turn up inside a game modeled on this 1987 Nintendo boxing classic.
+12|4|R|TV|Saved by the Bell|Principal Shepherd scolds Zack Morris for freezing time to talk to the camera, a trick Zack used constantly on this sitcom.
+12|4|R|Books & stage|The Three Little Pigs|Peter tries to have a serious talk with Brian about this nursery tale while taking off his clothes.
+12|4|R|TV|Star Trek: The Next Generation|As a living heap of garbage, Peter plans to assimilate a new smell into his own, talking like the Borg from this series.
+12|4|R|Music|Kiss on My List|Mental Mike tells Meg that her kiss is not on his list, turning this 1980 Hall & Oates song into an insult.
+12|4|L|Contradictions and retcons|Quagmire was young in 1986|Quagmire's story about his school bully is set in 1986. He is supposed to be 61, and "Meet the Quagmires" shows him as a grown man in the 1980s.
+12|5|R|Books & stage|Romulus and Remus|Stewie's remark about Italians killing their brothers points to this legend, in which Romulus kills his twin and founds Rome.
+12|5|R|Movies|The Godfather Part II|Stewie's coldness toward Chris recalls Michael Corleone in this film, who has his own brother Fredo killed.
+12|5|R|Movies|Back to School|Peter distracts shipyard workers with a sign about Tony Danza, a trick based on a scene in this Rodney Dangerfield comedy.
+12|5|R|TV|Downton Abbey|The show invents a parody called "Downton Syndrome," playing on the title of this British drama about a grand house.
+12|6|L|Callbacks across seasons|Human Brian went the same way|Brian is killed by a car, the same end that the human version of him met in "Road to the Multiverse."
+12|6|R|Brands & games|Meineke|Stewie covers for his tears by saying that he paid too much for a muffler, a nod to this repair chain's long-running ads.
+12|8|L|Behind the scenes|The cast lied to their families|To keep Brian's return a secret, cast members misled even their own relatives, according to the DVD commentary on "Life of Brian."
+12|10|R|Movies|Jurassic Park|Jack waves sparklers to draw the giant's attention, like the flare trick used on the Tyrannosaurus in this film.
+12|10|R|Movies|Fun and Fancy Free|Sliding down the beanstalk while others saw through it recalls the "Mickey and the Beanstalk" half of this 1947 Disney film.
+12|10|R|Books & stage|Mary Had a Little Lamb|Jack's newspaper reports that a woman named Mary has given birth to a lamb, a very literal reading of this nursery rhyme.
+12|11|R|TV|Cheers|When Peter's shadow enters the Clam, the whole bar yells "Shadow!" It is the greeting Norm always got on this sitcom.
+12|12|R|Movies|Airplane!|Peter beats up a string of pests while rushing to a toilet, copying the pilot who fights off airport solicitors in this spoof.
+12|12|R|Movies|National Lampoon's Animal House|Stewie imagines having a funny brother who yells "Food fight!" It was John Belushi's rallying cry in this college comedy.
+12|12|R|Movies|The Seven Year Itch|Evelyn stands over a street grate and her skirt blows up, like Marilyn Monroe's white dress in this 1955 film.
+12|12|R|Movies|Cocoon|Meeting the elderly Evelyn, Peter calls her "Cocoon" and says he has no rocks to make her stronger. In this film, alien pods make old people feel young.
+12|13|R|TV|Iron Chef|One of the cutaway characters crowding the living room is "Iron Man Chef," a blend of this cooking contest and the Marvel hero.
+12|13|R|TV|American Idol|Peter says that Carrie Underwood won her job in a contest. The singer took first place in this show's fourth season.
+12|15|R|TV|This Is Your Brain on Drugs|Peter's anti-smoking ad imitates this 1980s public service spot, which compared a brain on drugs to an egg in a frying pan.
+12|16|R|Movies|Brokeback Mountain|Stewie finds Brian watching a Western and asks whether the cowboys get together, thinking of this romance between two ranch hands.
+12|16|R|History & news|Schrodinger's cat|Peter defends opening a box by describing two universes, one for each choice. He is mangling this physics puzzle about a cat both alive and dead.
+12|16|R|History & news|Hatfield-McCoy feud|A gag features the man who lived between these two families, whose bloody feud ran for years along the West Virginia and Kentucky border.
+12|17|R|Movies|An Inconvenient Truth|A documentary about Weird Al Yankovic is called "An Inconvenient Tooth," a pun on Al Gore's climate change film.
+12|17|L|Hidden details|An eye through the glasses|Peter pulls one of his eyes right out of his head without taking off his glasses first.
+12|18|R|Brands & games|Little Caesars|Joe hallucinates his friends as a pizza, and Quagmire says "Pizza, pizza," the slogan of this chain.
+12|18|R|TV|Girls|Peter watches an HBO series called Boys, a flipped version of this comedy about young women in New York.
+12|19|R|Movies|Cast Away|Brian grows long hair and a beard and spears a fish on the lawn, like Tom Hanks on his island in this film.
+12|20|L|Contradictions and retcons|The bear's voice did not quit for that|Quagmire says Seth MacFarlane dropped the talking bear on The Cleveland Show because it was not funny. MacFarlane really left to make his film Ted.
+12|21|L|Hidden details|Mort's spot goes to Cleveland|Mort suddenly becomes Cleveland partway through the theme song, a slip in the animation.
+12|21|L|Hidden details|Stewie's room switches back and forth|In the changed past, Stewie's room is full of TV equipment. For one shot by the window, his crib and baby furniture return, then vanish again.
+13|1|R|Movies|Dazed and Confused|Chris imitates Matthew McConaughey by drawling "alright" three times, the line that made the actor famous in this film.
+13|4|R|TV|Wheel of Fortune|When Brian chooses Quagmire as his sucker, a model walks out and turns Quagmire's teeth like the letters on this game show.
+13|4|R|Movies|The Silence of the Lambs|Stewie's game with Rupert plays off this thriller, in which a killer keeps a captive at the bottom of a pit.
+13|4|R|Movies|My Dinner with Andre|The family watches "My Dinner with Andre the Giant," which puts the huge wrestler in this film about two men talking over a meal.
+13|5|R|Sports|Detroit Lions|Brian jokes with the zoo's lions about losing at football. This team plays every Thanksgiving, and its record on the day is a losing one.
+13|5|R|History & news|Slender Man|Chris says he is getting conflicting orders from this faceless figure, a horror character who began as an internet meme.
+13|6|R|TV|The Flintstones|Meg works as a tag remover, looks at the camera, and says "It's a living," just like the put-upon animal appliances on this cartoon.
+13|6|R|History & news|Parents Television Council|Peter tells upset Christians to write to a "Family Television Council," a poke at this group, which often campaigned against the show.
+13|6|R|Movies|Love Actually|Rupert gives Stewie a Joni Mitchell CD, and Stewie wonders who got the necklace. It copies Emma Thompson's sad Christmas scene in this film.
+13|7|R|Music|Wonderful World|Chris recalls the singer who did not know much about history, meaning Sam Cooke in this 1960 song.
+13|7|R|Brands & games|Southwest Airlines|Stewie will not board a Titanic lifeboat run by a jokey attendant from this airline, whose crews are known for comic safety speeches.
+13|9|R|Brands & games|Ask Jeeves|Quagmire uses a search engine called "Ask Beaves," a crude twist on this early site with a butler for a mascot.
+13|10|R|Movies|Miracle on 34th Street|Peter tries to defend Quagmire in court with letters to Santa Claus, the evidence that wins the trial in this holiday film.
+13|11|R|People|Garth Brooks|Peter points out that Chris Gaines is really this country star, who released a 1999 album as a made-up rock singer by that name.
+13|11|R|Movies|Taxi Driver|Joe's wish for a rain that will wash the scum off the streets closely follows Travis Bickle's famous speech in this film.
+13|12|R|Movies|Steamboat Bill, Jr.|The Buster Keaton gag uses this silent film's famous stunt, in which a real house front falls over the actor and a window saves him.
+13|12|R|TV|The Burning Bed|Stewie threatens to set fire to Brian's bed while he sleeps, as an abused wife does in this 1984 TV movie with Farrah Fawcett.
+13|12|R|Movies|The Grudge|The pale blue child who shows up in Peter's video is the ghost boy from this horror movie.
+13|12|R|Movies|Titanic|Two of Stewie and Brian's babies are called Jack and Rose, the names of the lovers in this film.
+14|3|R|TV|Star Trek|The two Teds play chess on a stack of small boards, just like the three-level game that Kirk and Spock enjoy on this show.
+14|5|R|Movies|Apollo 13|Brian pictures Chris as a thoughtful flight director at mission control, in a scene modeled on this space drama.
+14|6|R|People|Queen Latifah|Meg enters the wrestling ring as "Teen Laqeefa," a pun on the name of this rapper and actress.
+14|6|R|Movies|Casino Royale|Peter says that his sister put him in the chair with no bottom, the one used for the painful torture scene in this James Bond film.
+14|10|L|Hidden details|The awkward airport statue|As the guys land in Korea they pass a statue of an airship rising off a globe. The DVD commentary jokes about how much it looks like private parts.
+14|14|L|Contradictions and retcons|Jerome should not be pouring drinks|The new drinking age is 50, and Jerome was said to be 42 in "Baby Got Black." He still gets to serve Brian.
+14|14|R|Music|Juicy|Before drinking hot sauce on a dare, Peter dedicates it to teachers who doubted him, as the Notorious B.I.G. does at the start of this song.
+14|14|R|Movies|WarGames|Chris's hacking adventure is modeled on this 1983 film, in which a teenager breaks into a military computer.
+14|14|R|TV|The Office|Stewie sits on an exercise ball and talks about it like Dwight Schrute, who brought a "fitness orb" to work on this sitcom.
+14|15|R|Movies|Fatal Attraction|In Stewie's dream, Glenn Close serves boiled rabbit. It is a dark joke about what her character does to a pet in this thriller, and Stewie misses it.
+14|18|R|TV|The Daily Show|The jokes about a roast beef chain that makes people sick follow Jon Stewart's running gag about Arby's on this program.
+15|1|R|Books & stage|Hamilton|Brian says that he wrote a play about Alexander Hamilton, but not the one everybody is thinking of.
+15|4|R|TV|The Fresh Prince of Bel-Air|Peter asks Uncle Phil to throw him out of the hotel, hoping to go flying like Jazz did in this sitcom's reused clip.
+15|4|L|Hidden details|Mayor West gives away a Batman trick|Dressed as Batman with a rope, Mayor West walks past and says that is how they did it. The 1960s show faked its wall climbs by laying the set flat.
+15|12|R|Movies|A Dangerous Method|This is the film Stewie means when he brings up a movie with Keira Knightley and Michael Fassbender.
+15|18|R|Movies|Casino Royale|Peter punishes a student with the seatless chair and swinging rope from this James Bond film's torture scene.
+15|18|R|TV|Girls|A rude Sesame Street moment with Cookie Monster and Big Bird copies a much-discussed scene from this HBO comedy.
+16|2|R|People|Ryan Seacrest|Peter ends his talk with Stryker Foxx by using this TV host's old sign-off, "Seacrest out."
+16|3|L|Hidden details|Peter and Seamus share a number|Peter's phone number is 555-0112. One episode later, in "Follow the Money," Seamus has exactly the same number.
+16|5|R|Movies|Pulp Fiction|In the Tarantino segment, Peter and Cleveland wear outfits from this film, and a glowing keg stands in for its mysterious briefcase.
+16|5|R|Movies|Kill Bill|The Tarantino segment sends in the "Tricia Takanawa 88," a takeoff on the Crazy 88 gang from this revenge film.
+16|5|R|Movies|The Grand Budapest Hotel|In the Wes Anderson segment, the Pawtucket Brewery is redesigned to look like the pink hotel from this film.
+16|5|R|Movies|The Royal Tenenbaums|Peter's funeral in the Wes Anderson segment is staged like the graveside ending of this film.
+16|5|R|Movies|Armageddon|In the Michael Bay segment, Peter rounds up his friends for a mission like the drilling crew in this asteroid movie.
+16|5|R|Brands & games|Microsoft Surface|Joe stops to plug this tablet in the Michael Bay segment, a jab at all the product placement in the director's movies.
+16|5|R|TV|Ironside|Peter's car alarm plays the siren-like theme from this detective series.
+16|7|R|Music|Octopus's Garden|The "octopus song" that Ringo talks about is this Beatles tune, one of only two he wrote alone for the band.
+16|7|R|Movies|Back to the Future Part II|Peter cannot stand it when Putin calls him a chicken, and he answers just like Marty McFly.
+16|7|L|Hidden details|Shirtless like the real photos|Putin goes bare-chested, and the guys copy him. The look comes from the famous publicity pictures of his 2009 Siberian vacation.
+16|13|R|Books & stage|V for Vendetta|The title plays on this graphic novel about a masked rebel in a future Britain.
+16|13|R|Brands & games|RCA|On composer Walter Murphy's title card, Brian poses like Nipper, the dog listening to a phonograph in this company's old trademark.
+16|13|R|Movies|Big|Brian and Stewie play "Heart and Soul" on bagpipes made from Meg's body, a gruesome take on this film's giant floor piano scene.
+16|13|R|Books & stage|Sweeney Todd|"The Tale of Constance" is told in the style of lurid Victorian villains such as this murderous London barber.
+16|13|R|People|Basil Rathbone|Quagmire makes an innuendo from the names of two Sherlock Holmes actors. This one played the detective in films of the 1930s and 1940s.
+16|13|R|People|Benedict Cumberbatch|Quagmire turns the surname of this modern Sherlock Holmes actor into a dirty joke, alongside Basil Rathbone's.
+16|14|R|People|Jimmy Buffett|The Coast Guard barracks are named for "James J. Buffett," after the singer best known for songs about boats and beaches.
+16|14|R|Brands & games|World of Warcraft|Joe works out the odds before Leeroy charges in and ruins the plan, just as in the famous video made in this game.
+16|15|L|Hidden details|The old he didn't say joke|On the phone with Toshi, Stewie keeps repeating "You don't say." Brian asks what the news was, and Stewie answers that he did not say. The gag is decades old.
+16|15|R|TV|Cheers|Michael Vick and Eli Manning each get a loud group greeting at the bar, the way Norm always did on this sitcom.
+16|15|R|Movies|Star Wars|Brian uses Darth Vader's line to Obi-Wan about having once been the learner and now being the master.
+16|15|R|Movies|Airplane!|Stewie talks so long that Rupert is found hanging. A bored passenger next to Ted Striker does the same in this comedy.
+16|16|R|TV|Welcome Back, Kotter|The 1973 segment opens with gritty city street scenes like those in the credits of this Brooklyn school sitcom.
+16|16|L|Callbacks across seasons|A tourist adds the extra word|A tourist at the museum calls the series "The Family Guy," an error the show had already mocked in "Boopa-dee Bappa-dee."
+16|16|L|Small facts|The fake first airdate|The made-up history of the show gives November 11, 1956, as the broadcast date of its featured 1950s episode.
+16|16|L|Hidden details|Mike Brady uses his real name|The Mike Brady figure goes by Robert Reed, which was the name of the actor who played the father on The Brady Bunch.
+16|16|L|Small facts|How Joe dodged the draft|In the 1970s story, Joe says that he told the draft board he was gay and was then hit by a bus. He calls it a service injury.
+16|17|L|Hidden details|Birth years on two gravestones|The headstones of Diane Simmons and Muriel Goldman say that Diane was born in 1970 and Muriel in 1968.
+16|17|L|Small facts|Quagmire figures it out at once|Stewie tries to pass as Peter, but Quagmire immediately realizes that everyone has swapped bodies.
+16|18|R|People|Ellen DeGeneres|Peter brings up the star-packed group selfie that she took while hosting the 2014 Oscars.
+16|18|R|Brands & games|Mr. Skin|Given a chance to question a tech boss, Peter and Chris both ask at once about this website, which catalogs nude scenes in movies.
+17|5|R|Movies|The Wizard of Oz|Peter works this movie into his Netflix comedy special in a bit about getting a bike.
+17|5|R|TV|Scooby-Doo|Told that he dumps lead in the drinking water, Carter gasps "Zoinks!" like Shaggy from this cartoon.
+17|5|R|Movies|Ghostbusters|Peter wants to call on Zuul, the demon from this comedy, to make Carter mean again.
+17|6|R|Movies|Paranormal Activity|Brian and Stewie watch "Normal Activity," a title that takes all the scares out of this found-footage horror series.
+17|9|R|TV|I Love Lucy|Peter struggles with a conveyor belt that keeps getting faster, a tribute to Lucy's disaster at the chocolate factory.
+17|9|R|Brands & games|Corona|Peter's first ad for Pawtucket Patriot Ale copies the quiet beach scenes used to sell this beer.
+17|9|R|Music|The Beatles|Brian avoids the park for fear of "Beaglemania." His "Bite Album" spoofs this band's White Album, with "K-9" in place of "Revolution 9."
+17|9|R|People|Thomas More|When Greg in the Window talks about the rules of society, Peter mocks him by calling him this author of Utopia.
+17|9|R|Music|Good Riddance (Time of Your Life)|Peter opens his engagement party speech with the first line of this Green Day song, as if he had made it up.
+17|9|L|Hidden details|Angela's eulogy quotes old TV|Peter's speech for his late boss, Angela, borrows from The Mary Tyler Moore Show, Friends, Cheers, Sanford and Son, and Star Wars.
+17|10|R|Brands & games|Eggo|Peter corrects how Lois says the word "ego" and ends up at this waffle brand's old slogan about letting go.
+17|11|R|Books & stage|Hamilton|Stewie notes that Grover Cleveland never got a musical, unlike the founding father at the center of this Broadway hit.
+17|12|R|Brands & games|Monopoly|Peter says he paid $200 for Reading Railroad. That is its exact price on this board game.
+17|12|R|Books & stage|Are You There God? It's Me, Margaret|One title Brian considers for his life story is "Are You There, Dog? It's Me, Brian," after this Judy Blume novel.
+17|12|R|People|Winklevoss twins|Brian and his robot double pose at Harvard as the "Barklevoss twins," after the brothers who said Facebook was their idea.
+17|12|R|Music|Songs of Innocence|The Brian robot comes with the new U2 album. In 2014, this one was added to every iTunes account whether people wanted it or not.
+17|12|R|Books & stage|The Gift of the Magi|Lois sells her hair and Peter buys her a comb, a twist on this O. Henry story about a couple whose sacrifices cancel out.
+17|15|R|Movies|The Usual Suspects|Quagmire describes Courtney's mother by reading words off nearby objects, as the con man does in this film's famous twist.
+17|15|R|Movies|The Graduate|The firefighter and a runaway bride sit together looking more and more unsure, like the couple on the bus at the end of this film.
+17|16|L|Banned, cut, and changed|The Orville ending was vetoed|The writers had an ending in the style of The Orville fan fiction. Seth MacFarlane said no because he did not want his two shows mixed.
+17|16|R|People|Winona Ryder|The distraction gag is based on the many faces this actress made onstage at the 2017 Screen Actors Guild Awards.
+17|16|R|History & news|New phone, who dis?|The fake episode is named for this internet meme, a brush-off text for somebody whose number is no longer saved.
+17|18|R|People|Marie Kondo|Lois's sudden urge to throw everything out is based on this tidying expert, who tells people to keep only things that bring them joy.
+17|18|R|Movies|Goodfellas|A spider is killed with a shot to the head, in a scene staged like Tommy's sudden death in this mob film.
+17|18|R|Movies|Jurassic Park|Peter says that his "Surfin' Bird" record finds a way, echoing Jeff Goldblum's line about life in this film.
+18|1|R|TV|The Bachelorette|Layoffs at the brewery are run like this dating show. Workers who get to stay receive beer steins in place of roses.
+18|1|L|Hidden details|The skylight fixes itself|Water pours through a huge hole in the ship's ceiling. When Chris throws Chad's head back to Meg, the glass up there is whole again.
+18|2|R|Brands & games|Snausages|Room service mentions this dog treat, and Brian's giant head pops up to shout its name as in the 1980s commercials.
+18|2|R|TV|The Sopranos|An unshaven Peter goes out for the paper in the way Tony so often did on this show. The headline admits that it is a reference.
+18|2|R|People|Howard Dean|A billboard says that Joe sneezes like this politician, whose loud yell at a 2004 campaign rally became known as the "Dean scream."
+18|5|R|Movies|The Aristocats|Quagmire's cat cafe, the Barista-Cats, is a pun on this Disney film about fancy Paris cats.
+18|5|R|Brands & games|Kibbles 'n Bits|Left to walk home, Brian mutters this dog food's name over and over, like the dog in its old commercials.
+18|5|L|Places and things|The mountain over the couch|Stewie says that the mountain pictures on the living room wall show Mount Quahog.
+18|6|R|Movies|Airplane!|When the WiFi dies, the panic includes a sword fight and a nun and a Hare Krishna choking each other, like the passengers in this spoof when nobody can fly the plane.
+18|6|R|Brands & games|AOL|Peter sneaks to his computer, and it loudly announces that he has mail, the greeting this internet service made famous in the 1990s.
+18|7|R|Movies|Ferris Bueller's Day Off|The name Abe Froman pops up. It is the "Sausage King of Chicago" alias that Ferris uses to get a restaurant table.
+18|7|R|Books & stage|Vitruvian Man|As Juliet's father, Carter strikes the spread-out pose of this Leonardo da Vinci drawing.
+18|7|R|Movies|Romeo + Juliet|The young lovers first see each other through a fish tank, just as in this 1996 film with Leonardo DiCaprio.
+18|7|R|Books & stage|Macbeth|In the Family Feud gag, the Capulets answer with "Out" to go with a damned spot, a line that belongs to a different Shakespeare play.
+18|7|R|Movies|Say Anything|Romeo holds up a whole harpsichord player outside Juliet's window, a period version of this film's boom box scene.
+18|7|R|Movies|Lethal Weapon 2|Stewie uses this action sequel's one-liner about revoking a villain's immunity. The show also used it in "Lois Kills Stewie."
+18|8|R|People|Rubin Carter|In prison, Cleveland names himself "Cleveland Hurricane Carter" after this boxer, whose murder convictions were thrown out.
+18|8|R|Movies|Cool Hand Luke|Peter wants to match the feat from this prison film, in which Paul Newman's character eats 50 eggs.
+18|8|R|Movies|The Shawshank Redemption|Peter says that his old friend Brooks is waiting on the outside. Another inmate quietly tells him what happened to Brooks in this film.
+18|8|L|Hidden details|The awards nobody has heard of|The opening honors unfamiliar actors in unknown shows on networks nobody knows, a joke about the flood of new streaming services.
+18|9|R|Music|O Come, All Ye Faithful|This carol keeps coming back through the episode as Meg's mall Santa obsession grows.
+18|12|R|People|Tina Fey|Peter brings up the American Express commercials that starred this comedian.
+18|12|R|Brands & games|Airbnb|The Dumb Beaver says that he is running out of "Airbnb" underground, mixing up oxygen and the home rental service.
+18|12|R|Brands & games|Tucks|Peter does wordplay about these medicated pads, whose ads showed a lit match being put out.
+18|13|R|Movies|The Godfather Part II|Stewie's falling-out with Chris is played like Fredo's bitter outburst at Michael in this film.
+18|13|R|Books & stage|Evita|Meg's Eva Peron fantasy draws on this Andrew Lloyd Webber musical about Argentina's famous first lady.
+18|13|R|Movies|Citizen Kane|The opening copies the start of this classic, in which a rich old man dies alone in his mansion.
+18|13|R|Movies|The Usual Suspects|Stewie limps along and then starts walking normally, the final reveal of this crime film.
+18|16|R|Movies|Garden State|The jokes about Zach Braff also cover this 2004 film of his, a favorite with college students.
+18|17|R|People|David Lee Roth|Peter goes to the library and comes home dressed as the wild first singer of Van Halen.
+18|17|R|Places|Denver International Airport|A fly repeats conspiracy theories about this airport, long rumored online to hide secret tunnels and coded messages.
+18|17|L|Hidden details|Characters in two places at once|In the overhead view of the ship, Ross Fishman, Dr. Pritchfield, and Jess each appear in more than one spot at the same time.
+18|18|R|Movies|Better Off Dead|The title puts Meg into the name of this 1985 John Cusack comedy.
+18|18|R|History & news|New phone, who dis?|Chris wears a shirt to school that says "Dead Sis, Who Dis?" It reworks the meme that also named an episode inside "You Can't Handle the Booth!"
+18|18|R|Movies|Hidden Figures|Meg's new friends bring up three Black women doing math for NASA, the true story told in this film.
+18|18|R|History & news|Masterpiece Cakeshop case|Stewie is taken to court for refusing to sell cookies to a gay couple, modeled on a Colorado baker's case that reached the Supreme Court.
+18|18|L|Hidden details|The blood disappears from Meg's license|Bloodstains cover Meg's height and weight on the license Joe gives Lois. When Tom Tucker shows it on the news, both can be read.
+18|19|R|Movies|Babe|Mice squeak out a "39 days later" title, like the singing mice who announce the chapters of this film about a pig.
+18|19|R|Movies|Ferris Bueller's Day Off|As Pontius Pilate, Carter calls for Grace in the way that Principal Rooney calls his secretary in this comedy.
+18|19|R|Brands & games|Simon|Jesus imitates the apostle Simon and makes electronic beeps, like this memory game with four colored buttons.
+18|19|R|Books & stage|Jesus Christ Superstar|Judas greets Pilate with words from "What's the Buzz," a number in this rock musical.
+19|2|R|Movies|Purple Noon|Chris knows that The Talented Mr. Ripley was not the first film of its story. This French version came out in 1960.
+19|2|R|Books & stage|Eat, Pray, Love|In Italy, Stewie sums up his trip with a pun on the title of this travel memoir by Elizabeth Gilbert.
+19|4|R|TV|Quantum Leap|The jumps from one cutaway to the next use a glow like the one that carries Sam Beckett through time on this series.
+19|4|R|TV|Snagglepuss|Peter says "Brexit, stage right," twisting the exit line of this theatrical pink cartoon lion.
+19|4|R|Movies|Summer Stock|A "Judy Garland showtime pill" sends Peter into her "Get Happy" number from this 1950 musical, costume included.
+19|4|R|Movies|Babe|Joe demands a call back in three minutes, and the singing mice from this film appear. The show first did the gag in "Airport '07."
+19|5|L|Contradictions and retcons|Susie's two godfathers|Joe asks Peter to be Susie's godfather. In "Brian's a Bad Father," he had said that the job already belonged to Quagmire.
+19|5|R|TV|Wacky Races|Peter makes a "catolic" pun, and the cat snickers like Muttley, the wheezing dog from this cartoon.
+19|5|R|People|Downtown Julie Brown|Cleveland's mob name is "Downtown Julie Cleveland Brown," after this host of Club MTV.
+19|6|R|Movies|Bruce Almighty|Bruce gets called by the name of this Jim Carrey comedy about a man given God's powers.
+19|6|R|Brands & games|Chia Pet|Dr. Hartman regrows Peter's arms like one of these sprouting clay figures, and Peter even sings a little jingle.
+19|6|R|Movies|The Sound of Music|In the rapid run of tiny-arm jokes, Peter spins around like Maria on her mountain in this musical.
+19|6|R|Movies|Top Gun|One of the tiny-arm jokes has Peter trying to play in this film's beach volleyball game.
+19|7|L|Deaths and returns|Peter has died 39 times, or 52|Peter says that Reddit counts 39 deaths for him. On the night it aired, the show's own Twitter account put the number at 52.
+19|7|L|Quahog history|Principal Shepherd's pioneer family|Principal Shepherd says that he is descended from the early pioneers of Quahog.
+19|8|R|Movies|All the President's Men|A Berenstain Bear tells Bob Woodward to follow the honey, after the "follow the money" advice in this Watergate film.
+19|8|R|TV|All in the Family|Peter tells Lois to stifle herself and sits in an easy chair with a cigar, turning into Archie Bunker from this sitcom.
+19|8|R|TV|The Dukes of Hazzard|The Fox News car is made to look like the General Lee, the orange Dodge Charger from this series.
+19|8|R|History & news|Confederate monument removals|The fight over Pawtucket Pat's statue is based on the real push to take down such statues, which grew in the summer of 2020.
+19|10|L|Behind the scenes|South Park got there first|The main plot was going to have Peter sell his prized waste to Tom Brady. South Park did much the same story, so a rewrite held the episode back nearly a year.
+19|10|L|Hidden details|The hat that stays put|With time slowed, Meg knocks Chris's hat off. Once time speeds up again, it is still on his head.
+19|11|R|People|Elisabeth Shue|A character named Elizabeth Shoe is a pun on this star of The Karate Kid, in a story about a woman who sells shoes.
+19|12|R|TV|The Price Is Right|Stewie's Kenny Rogers joke ends with the sad horns that this game show plays for losers.
+19|12|R|Movies|Star Wars|Quagmire goes by "Obi Wan Quagmire" on eBay. Peter wonders if that means old Glenn Quagmire, echoing Luke's question about Ben Kenobi.
+19|12|R|Movies|Monsters, Inc.|Cleveland has never heard of pilot Sully Sullenberger, so he looks up this film's furry blue Sulley on his phone.
+19|13|R|Books & stage|Where the Sidewalk Ends|The book Peter holds at the end, "Silly Stories From the Sidewalk," honors this Shel Silverstein poetry collection.
+19|15|R|TV|Snagglepuss|Lois starts to leave with "Exit, stage left," the catchphrase of this dramatic cartoon mountain lion.
+19|16|R|History & news|Fyre Festival|Meg and Chris try to buy tickets for a sequel to this luxury festival, where guests got tents and packaged sandwiches.
+19|16|R|Movies|Dirty Dancing|The jury foreman is Patrick Swayze, and he says nobody puts Peter in the corner, a tweak to his own line from this film.
+19|17|R|Movies|The Sound of Music|Peter jokes that the von Trapps stay at Quachella to pick up their prize. In this film, they skip the awards to escape.
+19|17|R|Brands & games|Off!|A protesting mosquito carries a sign that calls this bug spray murder.
+19|18|R|Books & stage|Moby-Dick|Doug attacks Stewie with Captain Ahab's dying words to the whale, the line about stabbing from hell's heart.
+19|19|R|Movies|Our Gang|Stewie's "Lil' Stinker" title cards and jaunty music imitate these old comedy shorts, later shown on TV as The Little Rascals.
+19|19|R|Movies|Star Wars|Brian switches on a laser pointer, and it hums like a lightsaber.
+19|20|R|People|Cuba Gooding Jr.|Cleveland plays baseball for Cuba's national team, which is named the Cuba Goodings Jrs. after this actor.
+19|20|R|People|John McEnroe|Quagmire's headband, outfit, and temper are modeled on this tennis star during the 1981 Wimbledon final.
+19|20|R|People|Bjorn Borg|Quagmire's calm opponent, Head Bansen, is based on this Swedish champion, who lost the 1981 Wimbledon final to John McEnroe.
+19|20|R|People|Tatum O'Neal|Quagmire's love interest, Tatum O'Seventies, is modeled on this former child star, who really did marry John McEnroe.
+19|20|R|Movies|The Bad News Bears|Tatum O'Seventies was in a Little League movie at age 11, a nod to Tatum O'Neal's pitcher role in this film.
+20|1|R|People|Stevie Wonder|Pretending to be blind onstage, Lois sways her head like this singer.
+20|1|R|People|Eminem|Lois sells a colon cleanser called the Eminemina, and its ad is stuffed with nods to this rapper's songs and his film 8 Mile.
+20|2|L|Behind the scenes|Credited without a word|Mike Henry is listed as the voice of Cleveland, though Cleveland says nothing here. The episode was held over from the season before.
+20|3|R|Music|I'm Gonna Be (500 Miles)|Quagmire's engagement toast to Carrie draws on this Proclaimers song about walking a very long way for love.
+20|4|R|TV|Diff'rent Strokes|While living in the 1980s, Peter borrows Arnold's suspicious catchphrase from this sitcom.
+20|4|R|People|Charlie Chaplin|When Peter tries living in the 1910s, his outfit makes him look like this silent film star.
+20|6|R|Music|The Wheels on the Bus|Stewie sings this children's song as if it were an Italian opera.
+20|6|L|Small facts|Joe's street mix-up|Joe did not know that 10th Street and 10th Avenue are different places, which is a bad thing for a police officer to miss.
+20|6|L|Small facts|Joe has bird plumbing|Joe says that he has a cloaca, the single all-purpose opening found in birds and reptiles.
+20|7|R|TV|The Love Boat|Stewie introduces the mansion's guests as they arrive in the style of this cruise ship series.
+20|8|R|Movies|The Shawshank Redemption|A boy Stewie meets in detention is a small version of Red, Morgan Freeman's wise prisoner. Josh Robert Thompson, the show's regular Freeman impressionist, does the voice.
+20|8|R|Books & stage|O Captain! My Captain!|The brewery workers climb onto their desks and salute Peter as "O Fatman! My Fatman!" It bends Walt Whitman's poem the way the students use it in Dead Poets Society.
+20|8|L|Callbacks across seasons|Standing on desks again|The brewery's desk salute to Peter is the show's second take on the Dead Poets Society ending. "Fast Times at Buddy Cianci Jr. High" did it first.
+20|9|R|Places|Nighthawks|The opening shows a late-night place called Dreary's, drawn to look like the lonely diner in this famous Edward Hopper painting.
+20|9|R|People|Humphrey Bogart|Mort and Ernie the Giant Chicken are called Bogie and Bacaw. Bogie was this film noir star's nickname.
+20|9|R|People|Lauren Bacall|Ernie the Giant Chicken goes by Bacaw, which turns the name of Bogart's wife and costar into a chicken noise.
+20|9|R|Sports|St. Louis Cardinals|The crooked churchman is named Cardinal Saint Louis, which is this baseball team's name turned around.
+20|9|R|Movies|King Kong|Brian's Red Wiener passes along news of a huge gorilla that got loose in New York and grabbed a woman. That is the plot of this 1933 monster movie.
+20|9|R|Books & stage|Oliver Twist|Marion says that he was once punished for wanting a second helping of food, just like the hungry orphan in this Dickens novel.
+20|12|R|Movies|Sully|Quagmire takes credit for landing a jet on the Hudson River. Nobody at the reunion knows the real story or has seen this Tom Hanks movie about it, so he gets away with it.
+20|12|R|Brands & games|Mothers Against Drunk Driving|Lois grumbles under her breath about Quagmire's airplane comparisons. He asks if she belongs to "mutterers against drunk driving," a pun on this group.
+20|14|R|TV|That's So Raven|A raven brings Lady Yellowsnow a note that says she is tripping. Her husband's comment is the name of this Disney Channel sitcom.
+20|14|R|Brands & games|Starbucks|King Yellowsnow picks up a modern coffee cup in his castle. In 2019, a stray takeout cup was left in a real Game of Thrones scene, and everybody blamed this chain.
+20|14|R|Music|Shave and a Haircut|In the Big Little Lies story, birds keep flying into Peter's glass house. Their thumps tap out the rhythm of this old seven-note jingle.
+20|16|R|Music|Lucy in the Sky with Diamonds|Lois works this Beatles title into her pitch when she tries to buy drugs from high school students.
+20|16|R|Movies|Superman|Lois's withdrawal nightmare copies General Zod's trial from this 1978 movie. She doesn't recognize it and guesses that it came from "a Spider-Man."
+20|16|R|Movies|Fargo|Cleveland admits that he was ready to be rid of the ping-pong table and brings up this crime movie's famous wood chipper.
+20|17|R|TV|The Incredible Hulk|Lois warns her kidnappers that they wouldn't like her when she's groceries. It is a mangled version of Bruce Banner's warning about getting angry.
+20|17|R|Brands & games|iPad|One of the men holding Lois wants to give her a tablet to keep her quiet, the way worn-out parents do with small children.
+20|17|R|Brands & games|Bud Light|The vows from Peter's first wedding included a line from the beer's "Whassup!" ads, in which friends yell the word at one another over the phone.
+20|18|L|Hidden details|Another world inside the walls|A running gag says that the walls of the Griffin house hide a backward version of the family. In that world, Stewie is on fire and Peter reads.
+20|18|R|Brands & games|Miller Lite|Quagmire and Cleveland bicker over whether the beer tastes great or is less filling. Its TV ads staged that same fight for years, beginning in the 1970s.
+20|19|L|Hidden details|Cake or wildfire|Stewie asks Rupert to choose between a simple cake and burning down Napa for the gender reveal. Smoke devices at real reveal parties have started large wildfires.
+20|19|R|Movies|Hannah and Her Sisters|Stewie says that Martin Luther King Jr. would never stop throwing up if he saw what is done in his name. In this Woody Allen film, the same line is about Jesus.
+20|20|R|Movies|The Big Lebowski|Preston drifts through the sky like the Dude in this film's dream scene, then mentions that he has never watched it.
+20|20|R|Music|The Man in Me|This Bob Dylan song plays while Preston floats through the sky. The Big Lebowski used it for the same kind of dream.
+21|1|R|History & news|1992 presidential election|A "Bush-Quayle '92" sign stands outside Buffalo Bob's house. That ticket lost to Bill Clinton.
+21|1|R|Music|Sussudio|Peter's Forrest Gump names his squid boat the S.S. Sudio, a pun on this 1985 Phil Collins hit.
+21|1|R|Movies|Philadelphia|Jenny hints at why she is ill, and Peter's Forrest says that he made a movie about that. He means this Tom Hanks drama but mixes it up with Splash and Mermaids.
+21|1|R|Brands & games|Sriracha|Peter's Forrest remembers a red sauce from Vietnam with a rooster on the bottle. He is describing the best-known brand of this hot sauce, which is made in California.
+21|2|R|Movies|The Birds|The Griffins creep out of a diner past a crowd that silently watches them. It is staged like the tense walk to the car in this Hitchcock thriller.
+21|2|R|Movies|National Lampoon's Vacation|Peter tries to bargain with a Blockbuster worker and then runs for the car, a scene modeled on this 1983 road trip comedy.
+21|2|R|Music|Holiday Road|Wild West brings up this Lindsey Buckingham song, the theme from National Lampoon's Vacation, and says that the show was not allowed to use it.
+21|2|L|Callbacks across seasons|The Vacation song they could get|The show says that it was refused "Holiday Road." It had better luck in "Amish Guy," which closed with Lindsey Buckingham's other Vacation song, "Dancin' Across the USA."
+21|3|R|Movies|Who Framed Roger Rabbit|We see the last time Peter tried to chop wood, when he was dressed as Jessica Rabbit, the glamorous singer from this movie.
+21|3|R|Books & stage|The Cat in the Hat|For the couple's Dr. Seuss fantasy, Lois is the Cat and Peter is Thing 2, one of the troublemakers that the Cat lets out of a box.
+21|9|R|Movies|Say Anything...|Brian stands holding up a boombox, the romantic gesture that John Cusack made famous in this 1989 movie.
+21|9|R|History & news|Will Smith-Chris Rock slap|Seamus gets slapped at the end of the episode, a nod to what happened on stage at the 2022 Oscars.
+21|10|R|Brands & games|Johnnie Walker|Joe's whiskey is called Johnnie Wheeler, which changes this Scotch brand's name to suit a man in a wheelchair.
+21|11|L|Hidden details|A joke from a bitter Seahawks fan|On-screen text blames the Tom Brady football joke on an angry Seahawks fan. Brady's Patriots beat Seattle in the Super Bowl right after the deflated ball scandal broke.
+21|11|R|Movies|La La Land|Quagmire imagines that he is home with a new love, then sees a human Wilson playing piano in a club. It copies the bittersweet ending of this musical.
+21|11|R|Movies|Sleepless in Seattle|Peter and Stewie act out this romance's ending at the top of the Empire State Building, where the couple in the movie finally meets.
+21|14|R|Movies|The Babadook|Quagmire celebrates with "boom goes the Babadook," which puts this 2014 horror film's monster into a sportscaster's famous flub, "boom goes the dynamite."
+21|14|R|TV|SportsCenter|After his Babadook line, Quagmire sings the little six-note tune that opens this ESPN highlight show.
+21|15|R|History & news|Will Smith-Chris Rock slap|Peter jokes about sending Chris back to the zoo. Chris slaps him and tells him to keep Chris's name out of his mouth, as Will Smith did at the 2022 Oscars.
+21|15|L|Hidden details|An Oscars joke on Oscars night|The episode spoofs the 2022 Oscars slap, and it first aired on March 12, 2023, while the next year's Oscars were on another channel.
+21|15|R|TV|The Brady Bunch|Carter explains the Pewterschmidt family history at the end in the style of this sitcom's opening theme.
+21|15|R|People|Tatum O'Neal|The orphan Tatum shares her name with this actress, who won an Oscar at age 10 for playing a motherless girl in Paper Moon.
+21|15|R|Movies|Adaptation|The title adds one letter to the name of this 2002 movie, in which a screenwriter struggles to turn a book about orchids into a film.
+21|16|R|TV|Squid Game|Principal Shepherd climbs back into a van to rejoin the games. In this Korean thriller's second episode, players who went home choose to return the same way.
+21|17|L|Hidden details|Nantucket's rude welcome sign|The island's sign says that it is "home of the man from," and stops there. It means the man from Nantucket, star of a very old and often dirty limerick.
+21|19|R|People|Kurt Vonnegut|Brian tags this novelist's nephew in his Instagram livestream, as close as he can get to a famous writer.
+21|19|L|Small facts|Lois didn't expect Brian to last|When Brian goes off to start his livestream, Lois says she is surprised that he has lived so long.
+21|19|L|Small facts|What Peter's newspaper is for|Peter does not read the newspaper. He shakes its pages to add weight to what he says, and his second use for it is swatting Meg.
+21|19|L|Small facts|Meg's noogie is not welcome|Meg is so pleased about Quagmire's date that she gives him a noogie. He tells her that they don't have that kind of relationship.
+21|19|R|TV|Dateline NBC|Lois keeps a list of the women Quagmire brings home, in case he ever ends up as a case on this true crime show.
+21|19|L|Small facts|The sandal double standard|Peter was told that he couldn't wear sandals to Proietto's. Then he notices another customer in a pair and is furious.
+21|19|L|Hidden details|Brian's very suspicious security questions|To get verified, Brian is asked for Biscuit's maiden name, the last four digits of his credit card, and then the first twelve. That adds up to the whole number.
+21|19|L|Hidden details|Brian sees gray|Brian is so mad about being hacked that he says he is seeing gray. Stewie tells him that it's red, a joke about how dogs see color.
+21|19|L|Small facts|The whole restaurant is listening|A waiter stops at the table during Stephanie's embarrassing stories about Lois. He asks the group to speak up, because the other diners want to hear.
+21|19|L|Small facts|Lois's healthy salad|Lois says that she won dinner by ordering a salad while the others had fries. Peter points out that it was a wedge, mostly blue cheese and bacon.
+21|19|L|Small facts|Meg's first guess is murder|When Brian and Stewie come to Meg for help, she is ready to help them kill someone. Told that they have another problem, she says that she can track cyberbullies, too.
+21|19|L|Hidden details|A sign explains the English|A Russian sign says that English is conveniently spoken when needed. It mocks movies in which everybody abroad speaks English for the audience's sake.
+21|19|L|Hidden details|A real Russian customs badge|The customs desk in Russia carries the agency's actual emblem, with a winged staff and a torch crossed on a shield in front of a two-headed eagle.
+21|19|L|Small facts|No valentine for Dr. Hartman|Nurse Maguire gives a valentine to everyone except Dr. Hartman. He takes it like a schoolboy and begs his mother to pick him up early.
+21|19|L|Small facts|Two ways to catch Nerd Damage|Severe Nerd Damage has two causes. One is running into an old bully, and the other is being tagged in an ugly Throwback Thursday photo.
+21|19|L|Small facts|Dr. Hartman just learned this|Dr. Hartman treats Lois for her returning scoliosis, although he found out what scoliosis is that very day.
+21|19|L|Small facts|Ivan shoots at the sun|Ivan blames the sun for burning his friends and drying out his last apartment. Every morning he gets even by firing one bullet at it.
+21|19|L|Small facts|Why Joe hosts pool parties|Lois asks why Joe has pool parties when he can't swim. He says that he can be lowered into the water as soon as his harness is repaired.
+21|19|L|Small facts|Lois is mistaken for a bin|At the pool party, Lois is so covered up that Peter takes her for the towel return bin and throws a wet towel on her.
+21|19|L|Small facts|Peter never meant to complete the pass|Peter's football throw is what sends Stephanie crashing into Lois. He admits that he was only showing off for the other wives.
+21|20|R|Brands & games|Best Western|A Russian hotel is called the Asbestos Western, which adds a dangerous building material to this chain's name.
+22|1|R|Movies|Norma Rae|William says to call him Norma Rae, because he is about to have a strike. Sally Field's character in this 1979 film leads a factory strike, and he means bowling.
+22|1|R|Brands & games|Super Mario Bros.|When the pregnancy montage reaches Halloween, Brian is dressed as Mario and Stewie is his brother Luigi.
+22|1|R|TV|Ted Lasso|Chris is dressed as this cheerful soccer coach during the Halloween part of the pregnancy montage.
+22|1|R|TV|She-Hulk: Attorney at Law|Lois goes as the big green superhero lawyer in the montage's Halloween scene.
+22|1|R|TV|The White Lotus|Meg's Halloween costume in the montage is Tanya McQuoid, the rich and needy hotel guest played by Jennifer Coolidge in this series.
+22|3|R|Movies|Blast from the Past|The title works a mustache into the name of this 1999 comedy, in which Brendan Fraser leaves the fallout shelter where he grew up.
+22|3|R|Brands & games|Aunt Jemima|Stewie has a collection of racist syrup memorabilia. It points to this pancake brand, which dropped its name and logo in 2021 and became Pearl Milling Company.
+22|3|R|Books & stage|The Lion, the Witch and the Wardrobe|Brian and Stewie's flea market booth includes a nod to this book, in which an old wardrobe is the way into Narnia.
+22|3|R|People|Wayne LaPierre|Wild West says that only a good guy with a mustache can stop a bad guy with a mustache. This longtime NRA leader said the same about guns in 2012.
+22|4|L|Hidden details|One missing letter in the title|The title is "old-world charm" without the C. That suits a story in which friendly Florida retirees try to kill Peter and Lois.
+22|4|R|Movies|Toy Story|Peter shouts "To a thousand and beyond!" as his version of Buzz Lightyear's motto. A thousand is as high as he can count.
+22|4|R|People|Rudy Giuliani|Stewie sweats over his first shower, and Brian tells him he has a Giuliani drip. Dark streaks ran down the former mayor's face at a 2020 press conference.
+22|5|R|Brands & games|Arm & Hammer|Stewie keeps an open box in his mini-fridge to fight smells, but the label says Armie Hammer. It swaps the actor's name into the baking soda brand.
+22|5|R|Music|Midnight, the Stars and You|This 1930s dance tune plays as frozen Stewie turns up in an old photograph. The Shining ends with the same song over the same kind of picture.
+22|8|L|Hidden details|Shark Tank credits for cartoon people|The closing credits of Long Hallway Shark Tank are Family Guy's own. Some of the crew get made-up jobs, so that it looks like a live-action show.
+22|9|L|Hidden details|A date fit for a king|This episode, named for The Return of the King, aired on December 17, 2023. The Lord of the Rings movie had opened exactly 20 years earlier.
+22|9|R|Movies|Braveheart|Peter asks who this person is that dares to advise him, then throws Meg out of a castle window. He admits that this 1995 movie is a very old one to quote.
+22|9|R|Music|Smash Mouth|Peter's Netflix security answer for his first concert is a 2015 food festival show by this band. The crowd really did throw bread at the stage.
+22|9|R|TV|Small Wonder|Chris's idea for Kevin James's comeback is a sitcom called Big Wonder. This 1980s original was about a family with a robot daughter.
+22|10|R|Places|Clark's Trading Post|Art's Trading Post is based on this roadside stop in Lincoln, New Hampshire, which is known for its trained bear shows.
+22|11|R|TV|Happy Days|The students do an impression of Fonzie, the cool biker in the leather jacket from this sitcom about the 1950s.
+22|12|R|Movies|For Your Eyes Only|Peter's spy story opens with a chase on skis, a James Bond habit. This 1981 film has one of the best-known examples.
+22|12|R|Movies|The Spy Who Loved Me|The parachute in Peter's ski chase copies this Bond film's opening stunt, in which 007 skis off a cliff and opens a Union Jack.
+22|12|L|Hidden details|Why Peter is Agent 555|Peter's spy is number 555 because movies and TV use 555 in made-up phone numbers, so that no real person gets the calls.
+22|12|R|Movies|The Little Mermaid|Peter calls Donna's Agent M the new Little Mermaid. It is a nod to Halle Bailey, the Black actress who played Ariel in the 2023 remake.
+22|12|L|Hidden details|Revoking diplomatic immunity|Cleveland tells Carter that his diplomatic immunity has been revoked. Danny Glover says almost the same thing to the villain at the end of Lethal Weapon 2.
+22|12|R|History & news|Attempted assassination of Ronald Reagan|Quagmire thinks that Jodie Foster left him a note and considers taking out his anger on the president. In 1981, a man shot Reagan in order to impress her.
+22|14|R|People|James Corden|Stewie says that the talk show host was canceled for sending back his eggs, a nod to a 2022 restaurant dispute that made headlines.
+23|0|R|Movies|Chinatown|Patrick McCloskey tells Peter to forget it because "it's Pumpkintown." It is a twist on this detective movie's famous last line.
+23|0b|R|Movies|How the Grinch Stole Christmas|The poster for this special puts Peter in the same pose that Jim Carrey strikes on the poster for this 2000 movie.
+23|0b|L|Hidden details|Nobody pulls the trigger|Look closely when Meg is turned to ash. The vaporizer goes off, but neither she nor Stewie pulls the trigger.
+23|2|L|Hidden details|A title off a kitchen wall|The title is the "Live, Laugh, Love" slogan, which was printed on a great many wall signs and throw pillows in the 2000s.
+23|3|R|TV|The Voice|Peter gets bored at a Supreme Court hearing and suggests that the justices sit in swivel chairs, like the coaches on this singing contest.
+23|3|R|People|Esther Williams|Peter and Brett's synchronized swimming is a spoof of the splashy pool musicals that made this swimmer a star in the 1940s and 1950s.
+23|3|L|Hidden details|Clarence Thomas takes his time|Clarence Thomas waits a very long time before he says a word. The real justice once went ten years without asking a question in court.
+23|3|R|TV|Super Friends|The "Supreme Friends" opening turns the justices into a team of heroes, copying this old Saturday morning cartoon about the Justice League.
+23|4|R|TV|The Three Stooges|We get a look inside Peter's body, where his blood cells act like this slapstick trio.
+23|4|R|History & news|Will Smith-Chris Rock slap|Somebody in the crowd at Lois's comedy special says that Will Smith has made it all right to hit comedians.
+23|5|R|Music|When a Man Loves a Woman|The love song for Meg and Nugget is "When a Girl Loves a Chicken," a spoof of this Percy Sledge classic.
+23|5|R|Movies|Lady and the Tramp|Meg and Nugget share a romantic bite from both ends, like the dogs in this Disney film. They use a worm instead of spaghetti.
+23|5|R|Movies|Saving Private Ryan|Peter imagines having two sons, and then he is told that both died as soldiers. It is staged like the scene in this film when a mother gets the same news.
+23|6|R|TV|Arthur|Arthur Read, the aardvark from this PBS cartoon, turns up in Caillou's spoof of the last scene of The Sopranos.
+23|6|R|History & news|United Express Flight 3411|An airline executive says that they have dragged another doctor off a plane. In 2017, security officers did that to a passenger who would not give up his seat.
+23|7|L|Hidden details|Peter knows about his lookalikes|Peter mentions a heavy man who likes to dress up as him, a wink at the real fans who cosplay as Peter Griffin.
+23|8|L|Contradictions and retcons|Chris forgets the time machine|Chris has no idea that Stewie owns a time machine. He rode in it in "Stewie, Chris, & Brian's Excellent Adventure," but the others told him that it was a dream.
+23|8|R|TV|The Fugitive|Stewie says that Rupert killed his wife and blamed a man with eight arms. In this drama, the hero really is innocent, and the killer has one arm.
+23|8|R|Movies|Cool Hand Luke|Peter tells another prisoner that he can eat fifty eggs, the bet that Paul Newman's character makes in this prison movie.
+23|11|L|Contradictions and retcons|Where was Rupert made|This episode says that Rupert was made in China. In "Total Recall," he came from a toy factory in the United States.
+23|12|L|Hidden details|Chris's mask is a family joke|Chris's wrestling outfit is based on Matt Classic, a character played by wrestler Colt Cabana. Cabana's brother, Greg Colton, directed this episode.
+23|12|R|People|Excalibur|Principal Shepherd's wrestling mask is modeled on the one worn by this wrestler turned commentator.
+23|16|R|History & news|Roe v. Wade|The title is a pun on this 1973 Supreme Court ruling on abortion rights, which was overturned in 2022. Here, the "row" is the kind done in a boat.
+23|16|R|People|Bob Barker|Brian is still sore about this host of The Price Is Right, who ended his shows by asking viewers to have their pets spayed or neutered.
+23|16|R|TV|Saturday Night Live|Brian compares Drew Carey to Matt Foley, the loud motivational speaker whom Chris Farley played on this show.
+23|16|L|Banned, cut, and changed|Brian's complaint was cut in season 1|An early script for "Chitty Chitty Death Bang" had Brian objecting to the pet neutering message on The Price Is Right. It was gone by the time the episode was finished.
+23|17|L|Contradictions and retcons|Cleveland's mother is back again|Both of Cleveland's parents attend the guys' wedding. His mother was said to be dead in "Baby Stewie" and "PeTerminator."
+23|17|R|Movies|Wonka|As Brian reads Charlie and the Chocolate Factory aloud, Stewie tells him to get to the Chalamet. Timothée Chalamet played the candy maker in this 2023 film.
+23|17|R|History & news|Will Smith-Chris Rock slap|As they split up, Cleveland promises Quagmire that he will still slap anybody who insults him at the Oscars.
+23|17|R|Movies|Beetlejuice|Stewie tells Brian to say "Dominion" three times. In this movie, saying a name three times is how you call up the ghost.
+23|17|R|Brands & games|Tide Pods|Stewie is rushed to the hospital after he eats one of these laundry packs, a nod to a dangerous online dare from 2018.
+23|18|L|Hidden details|Twain's first title was worse|Mark Twain plans to call his novel The Adventures of Hankenberry Flan. Brian lets the real title slip, and Twain decides that it is much better.
+23|18|R|People|Greta Gerwig|Brian's teacher says that writing takes more than marrying Noah Baumbach. It is a dig at this director, who is married to him and wrote Barbie with him.
 `;

@@ -1138,4 +1138,38 @@
 4|28|L|Banned, cut, and changed|Tricia ruins an interview|On the DVD's red carpet, Tricia Takanawa gets one sentence out of David Bowie before she wraps herself around his leg.
 4|28|L|Banned, cut, and changed|The wrong kind of remains|Diane Simmons reports that Big Fat Paulie's remains have been found. The station has no footage, so the DVD's newscast shows clips from "The Remains of the Day."
 4|28|L|Hidden details|Stewie's drinking song was written by a teenager|Robert Altman wanted the dumbest song possible for "M*A*S*H," so he gave the job to his 15-year-old son, Mike. Altman said that he made 70,000 dollars for directing the film and that his son made over a million from the song.
+4|2|R|TV|Law & Order|The opening credits copy this crime drama, and the narrator is Steven Zirnkilton, who does the real show's introduction.
+4|2|R|TV|Welcome Back, Kotter|Lois greets Brian the teacher with a drawn-out "Mr. Kot-tair," the way Horshack used to call out on this sitcom.
+4|2|R|Movies|Teachers|Brian dresses as an author to liven up a lesson, like the costumed history teacher in this 1984 comedy.
+4|2|R|Movies|Dead Poets Society|Brian's students climb on their desks and recite "O Captain! My Captain!" in the style of this film's ending.
+4|2|R|TV|Barney & Friends|Stewie does the robot and dares the boy with the hearing aid from this show to match it. The early cast really had such a boy.
+4|2|L|Hidden details|The Order half has an odd lawyer|The Greased-up Deaf Guy stands with the lawyers in the opening. It fits, since he said in "North by North Quahog" that he used to be one.
+4|3|R|Movies|Caddyshack|Stewie aims paper wads at the cone on Brian's neck and promises a wild night if he scores, echoing this golf comedy's last line.
+4|3|R|Brands & games|Woodsy Owl|Gary the No Trash Cougar has a nonsense slogan that barely rhymes. It mocks this mascot's "Give a hoot, don't pollute."
+4|3|R|Brands & games|Atkins diet|One of the giant twins on motorbikes is trying this low-carb plan. His brother warns him that it is not good for him.
+4|3|L|Hidden details|Gary fires three shots from two bullets|Dressed as Gary the No Trash Cougar, Peter shoots into the air three times. Only two empty casings hit the ground.
+4|3|L|Small facts|Peter notices how pregnant Bonnie is|Peter says out loud that Bonnie has been pregnant for about six years. Viewers had been wondering the same thing since season 1.
+4|4|R|Movies|This Is Spinal Tap|Peter greets the inmates at the Quahog prison with "Hello, Cleveland!" It is the cry of the lost band in this mock documentary.
+4|4|R|TV|The Partridge Family|The Griffins' family band has the matching outfits and sunny sound of this sitcom group and the Bradys' variety show.
+4|4|R|Movies|The Empire Strikes Back|Stewie rides on Brian's back and talks like Yoda. Brian says he cannot believe it, and Stewie replies that this is why he fails.
+4|4|R|People|Buzz Aldrin|A fan asks Neil Armstrong why he is not on the Moon and gets hit. It recalls this astronaut punching a man who called the landing a fake.
+4|4|R|TV|Fat Albert and the Cosby Kids|Bill Cosby pops up to lead into the commercials, as he did between scenes of this cartoon.
+4|4|R|Music|Devo|Peter dresses for the guys' band like a member of this new wave group. Joe goes for glam rock, and Cleveland picks funk.
+4|4|R|Music|Motley Crue|Quagmire models his look for the band on Tommy Lee, the drummer of this hard rock group.
+4|4|R|People|Dr. Dre|The music man Dr. Diddy is two hip-hop producers in one. His name joins this rapper's with Sean Combs's "Diddy."
+4|4|R|Movies|Revenge of the Nerds|The fixing-up montage uses "One Foot in Front of the Other" from this film. The robot sweeping the floor is from it, too.
+4|4|L|Hidden details|No Coke, Pepsi|Lois worries about Meg and a "coke problem," and Peter answers "No Coke! Pepsi!" It is from a 1970s "Saturday Night Live" diner sketch.
+4|5|R|Books & stage|Johnny Tremain|Drunk Peter reads this children's novel aloud in the library until a guard chases him. The cover spells the name "Tremaine."
+4|5|R|TV|The Flintstones|Peter tells Cleveland about the affair mostly by saying "Bam." When he tires, Bamm-Bamm from this cartoon takes over.
+4|5|R|People|Emeril Lagasse|The long string of "Bams" about Loretta's affair is finished off by this TV chef, whose catchphrase it was.
+4|5|R|Movies|Superman II|Peter asks Cleveland to explain the moment in this film when the hero peels off a see-through S and throws it at a villain.
+4|5|R|TV|Monty Python's Flying Circus|Quagmire leaves Mayor West's care with a banana for protection, after this show's sketch on defending yourself from fresh fruit.
+4|5|R|TV|Kicked in the Nuts|The prank show that gets Peter was a real series of web videos. Mike Henry, the voice of Cleveland, helped create it.
+4|5|L|Behind the scenes|Why Loretta left|The DVD commentary says that Alex Borstein was tired of doing Loretta's voice, and that the writers found her dull. They wrote her out.
+4|5|L|Hidden details|The hospital patient is a writer|The man who gets bad news from Peter's barbershop quartet is named after Tom Devanney, who wrote for the show.
+4|5|L|Hidden details|Meg gets Peter's CPR card|The Griffins are handed cards when they finish the CPR class. The one that goes to Meg has Peter's name on it.
+4|5|L|Contradictions and retcons|Everybody forgets Cleveland Jr.|Cleveland and Loretta split up, and nobody says what will happen to their son. "The Cleveland Show" finally explains that he lives with his father.
+4|5|L|Callbacks across seasons|The quartet walks backward later|In "Yug Ylimaf," time runs in reverse, and Peter's barbershop group is seen backing into the house from the hospital.
+4|5|L|Banned, cut, and changed|A show title Fox bleeped|The host of "Kicked in the Nuts" says its name to Peter and Lois. Fox bleeped the last word, but Cartoon Network let it through.
+4|5|L|Small facts|The Petercopter has a big brother|After the Petercopter crashes in Joe's yard, the "Hindenpeter" blimp comes down on his house. Joe demands to know how Peter can afford them.
 `;

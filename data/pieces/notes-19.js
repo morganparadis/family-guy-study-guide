@@ -656,4 +656,43 @@
 19|9|L|Callbacks across seasons|Cabo is a handy holiday excuse|Lois claims to be with a cousin in Cabo San Lucas for Christmas. In "Gift of the White Guy," it is Bonnie who spends the holidays there, with a shirtless "nephew."
 19|9|L|Behind the scenes|One of the season's bigger nights|About 1.84 million people watched on December 13, 2020. Only two other season 19 episodes did better.
 19|9|L|Small facts|Lois on lookout|Lois uses binoculars at the motel to keep an eye on her family. She expects to see them fall apart.
+19|2|R|Movies|Purple Noon|Chris knows that The Talented Mr. Ripley was not the first film of its story. This French version came out in 1960.
+19|2|R|Books & stage|Eat, Pray, Love|In Italy, Stewie sums up his trip with a pun on the title of this travel memoir by Elizabeth Gilbert.
+19|4|R|TV|Quantum Leap|The jumps from one cutaway to the next use a glow like the one that carries Sam Beckett through time on this series.
+19|4|R|TV|Snagglepuss|Peter says "Brexit, stage right," twisting the exit line of this theatrical pink cartoon lion.
+19|4|R|Movies|Summer Stock|A "Judy Garland showtime pill" sends Peter into her "Get Happy" number from this 1950 musical, costume included.
+19|4|R|Movies|Babe|Joe demands a call back in three minutes, and the singing mice from this film appear. The show first did the gag in "Airport '07."
+19|5|L|Contradictions and retcons|Susie's two godfathers|Joe asks Peter to be Susie's godfather. In "Brian's a Bad Father," he had said that the job already belonged to Quagmire.
+19|5|R|TV|Wacky Races|Peter makes a "catolic" pun, and the cat snickers like Muttley, the wheezing dog from this cartoon.
+19|5|R|People|Downtown Julie Brown|Cleveland's mob name is "Downtown Julie Cleveland Brown," after this host of Club MTV.
+19|6|R|Movies|Bruce Almighty|Bruce gets called by the name of this Jim Carrey comedy about a man given God's powers.
+19|6|R|Brands & games|Chia Pet|Dr. Hartman regrows Peter's arms like one of these sprouting clay figures, and Peter even sings a little jingle.
+19|6|R|Movies|The Sound of Music|In the rapid run of tiny-arm jokes, Peter spins around like Maria on her mountain in this musical.
+19|6|R|Movies|Top Gun|One of the tiny-arm jokes has Peter trying to play in this film's beach volleyball game.
+19|7|L|Deaths and returns|Peter has died 39 times, or 52|Peter says that Reddit counts 39 deaths for him. On the night it aired, the show's own Twitter account put the number at 52.
+19|7|L|Quahog history|Principal Shepherd's pioneer family|Principal Shepherd says that he is descended from the early pioneers of Quahog.
+19|8|R|Movies|All the President's Men|A Berenstain Bear tells Bob Woodward to follow the honey, after the "follow the money" advice in this Watergate film.
+19|8|R|TV|All in the Family|Peter tells Lois to stifle herself and sits in an easy chair with a cigar, turning into Archie Bunker from this sitcom.
+19|8|R|TV|The Dukes of Hazzard|The Fox News car is made to look like the General Lee, the orange Dodge Charger from this series.
+19|8|R|History & news|Confederate monument removals|The fight over Pawtucket Pat's statue is based on the real push to take down such statues, which grew in the summer of 2020.
+19|10|L|Behind the scenes|South Park got there first|The main plot was going to have Peter sell his prized waste to Tom Brady. South Park did much the same story, so a rewrite held the episode back nearly a year.
+19|10|L|Hidden details|The hat that stays put|With time slowed, Meg knocks Chris's hat off. Once time speeds up again, it is still on his head.
+19|11|R|People|Elisabeth Shue|A character named Elizabeth Shoe is a pun on this star of The Karate Kid, in a story about a woman who sells shoes.
+19|12|R|TV|The Price Is Right|Stewie's Kenny Rogers joke ends with the sad horns that this game show plays for losers.
+19|12|R|Movies|Star Wars|Quagmire goes by "Obi Wan Quagmire" on eBay. Peter wonders if that means old Glenn Quagmire, echoing Luke's question about Ben Kenobi.
+19|12|R|Movies|Monsters, Inc.|Cleveland has never heard of pilot Sully Sullenberger, so he looks up this film's furry blue Sulley on his phone.
+19|13|R|Books & stage|Where the Sidewalk Ends|The book Peter holds at the end, "Silly Stories From the Sidewalk," honors this Shel Silverstein poetry collection.
+19|15|R|TV|Snagglepuss|Lois starts to leave with "Exit, stage left," the catchphrase of this dramatic cartoon mountain lion.
+19|16|R|History & news|Fyre Festival|Meg and Chris try to buy tickets for a sequel to this luxury festival, where guests got tents and packaged sandwiches.
+19|16|R|Movies|Dirty Dancing|The jury foreman is Patrick Swayze, and he says nobody puts Peter in the corner, a tweak to his own line from this film.
+19|17|R|Movies|The Sound of Music|Peter jokes that the von Trapps stay at Quachella to pick up their prize. In this film, they skip the awards to escape.
+19|17|R|Brands & games|Off!|A protesting mosquito carries a sign that calls this bug spray murder.
+19|18|R|Books & stage|Moby-Dick|Doug attacks Stewie with Captain Ahab's dying words to the whale, the line about stabbing from hell's heart.
+19|19|R|Movies|Our Gang|Stewie's "Lil' Stinker" title cards and jaunty music imitate these old comedy shorts, later shown on TV as The Little Rascals.
+19|19|R|Movies|Star Wars|Brian switches on a laser pointer, and it hums like a lightsaber.
+19|20|R|People|Cuba Gooding Jr.|Cleveland plays baseball for Cuba's national team, which is named the Cuba Goodings Jrs. after this actor.
+19|20|R|People|John McEnroe|Quagmire's headband, outfit, and temper are modeled on this tennis star during the 1981 Wimbledon final.
+19|20|R|People|Bjorn Borg|Quagmire's calm opponent, Head Bansen, is based on this Swedish champion, who lost the 1981 Wimbledon final to John McEnroe.
+19|20|R|People|Tatum O'Neal|Quagmire's love interest, Tatum O'Seventies, is modeled on this former child star, who really did marry John McEnroe.
+19|20|R|Movies|The Bad News Bears|Tatum O'Seventies was in a Little League movie at age 11, a nod to Tatum O'Neal's pitcher role in this film.
 `;

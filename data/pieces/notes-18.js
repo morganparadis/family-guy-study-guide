@@ -661,4 +661,45 @@
 18|8|L|Small facts|The wrong crime|The plan is to be caught stealing packages from doorsteps. Peter is arrested for getting much too friendly with a neighbor's garden gnome instead.
 18|8|L|Small facts|Definitely not cops|Joe joins a prison gang whose members describe themselves as "definitely not cops."
 18|8|L|Small facts|The one chore that breaks Peter|Peter calmly agrees to buy napkins and wine for Thanksgiving. Then Lois asks him to put the extra leaf in the dining room table, and he screams a very long curse.
+18|1|R|TV|The Bachelorette|Layoffs at the brewery are run like this dating show. Workers who get to stay receive beer steins in place of roses.
+18|1|L|Hidden details|The skylight fixes itself|Water pours through a huge hole in the ship's ceiling. When Chris throws Chad's head back to Meg, the glass up there is whole again.
+18|2|R|Brands & games|Snausages|Room service mentions this dog treat, and Brian's giant head pops up to shout its name as in the 1980s commercials.
+18|2|R|TV|The Sopranos|An unshaven Peter goes out for the paper in the way Tony so often did on this show. The headline admits that it is a reference.
+18|2|R|People|Howard Dean|A billboard says that Joe sneezes like this politician, whose loud yell at a 2004 campaign rally became known as the "Dean scream."
+18|5|R|Movies|The Aristocats|Quagmire's cat cafe, the Barista-Cats, is a pun on this Disney film about fancy Paris cats.
+18|5|R|Brands & games|Kibbles 'n Bits|Left to walk home, Brian mutters this dog food's name over and over, like the dog in its old commercials.
+18|5|L|Places and things|The mountain over the couch|Stewie says that the mountain pictures on the living room wall show Mount Quahog.
+18|6|R|Movies|Airplane!|When the WiFi dies, the panic includes a sword fight and a nun and a Hare Krishna choking each other, like the passengers in this spoof when nobody can fly the plane.
+18|6|R|Brands & games|AOL|Peter sneaks to his computer, and it loudly announces that he has mail, the greeting this internet service made famous in the 1990s.
+18|7|R|Movies|Ferris Bueller's Day Off|The name Abe Froman pops up. It is the "Sausage King of Chicago" alias that Ferris uses to get a restaurant table.
+18|7|R|Books & stage|Vitruvian Man|As Juliet's father, Carter strikes the spread-out pose of this Leonardo da Vinci drawing.
+18|7|R|Movies|Romeo + Juliet|The young lovers first see each other through a fish tank, just as in this 1996 film with Leonardo DiCaprio.
+18|7|R|Books & stage|Macbeth|In the Family Feud gag, the Capulets answer with "Out" to go with a damned spot, a line that belongs to a different Shakespeare play.
+18|7|R|Movies|Say Anything|Romeo holds up a whole harpsichord player outside Juliet's window, a period version of this film's boom box scene.
+18|7|R|Movies|Lethal Weapon 2|Stewie uses this action sequel's one-liner about revoking a villain's immunity. The show also used it in "Lois Kills Stewie."
+18|8|R|People|Rubin Carter|In prison, Cleveland names himself "Cleveland Hurricane Carter" after this boxer, whose murder convictions were thrown out.
+18|8|R|Movies|Cool Hand Luke|Peter wants to match the feat from this prison film, in which Paul Newman's character eats 50 eggs.
+18|8|R|Movies|The Shawshank Redemption|Peter says that his old friend Brooks is waiting on the outside. Another inmate quietly tells him what happened to Brooks in this film.
+18|8|L|Hidden details|The awards nobody has heard of|The opening honors unfamiliar actors in unknown shows on networks nobody knows, a joke about the flood of new streaming services.
+18|9|R|Music|O Come, All Ye Faithful|This carol keeps coming back through the episode as Meg's mall Santa obsession grows.
+18|12|R|People|Tina Fey|Peter brings up the American Express commercials that starred this comedian.
+18|12|R|Brands & games|Airbnb|The Dumb Beaver says that he is running out of "Airbnb" underground, mixing up oxygen and the home rental service.
+18|12|R|Brands & games|Tucks|Peter does wordplay about these medicated pads, whose ads showed a lit match being put out.
+18|13|R|Movies|The Godfather Part II|Stewie's falling-out with Chris is played like Fredo's bitter outburst at Michael in this film.
+18|13|R|Books & stage|Evita|Meg's Eva Peron fantasy draws on this Andrew Lloyd Webber musical about Argentina's famous first lady.
+18|13|R|Movies|Citizen Kane|The opening copies the start of this classic, in which a rich old man dies alone in his mansion.
+18|13|R|Movies|The Usual Suspects|Stewie limps along and then starts walking normally, the final reveal of this crime film.
+18|16|R|Movies|Garden State|The jokes about Zach Braff also cover this 2004 film of his, a favorite with college students.
+18|17|R|People|David Lee Roth|Peter goes to the library and comes home dressed as the wild first singer of Van Halen.
+18|17|R|Places|Denver International Airport|A fly repeats conspiracy theories about this airport, long rumored online to hide secret tunnels and coded messages.
+18|17|L|Hidden details|Characters in two places at once|In the overhead view of the ship, Ross Fishman, Dr. Pritchfield, and Jess each appear in more than one spot at the same time.
+18|18|R|Movies|Better Off Dead|The title puts Meg into the name of this 1985 John Cusack comedy.
+18|18|R|History & news|New phone, who dis?|Chris wears a shirt to school that says "Dead Sis, Who Dis?" It reworks the meme that also named an episode inside "You Can't Handle the Booth!"
+18|18|R|Movies|Hidden Figures|Meg's new friends bring up three Black women doing math for NASA, the true story told in this film.
+18|18|R|History & news|Masterpiece Cakeshop case|Stewie is taken to court for refusing to sell cookies to a gay couple, modeled on a Colorado baker's case that reached the Supreme Court.
+18|18|L|Hidden details|The blood disappears from Meg's license|Bloodstains cover Meg's height and weight on the license Joe gives Lois. When Tom Tucker shows it on the news, both can be read.
+18|19|R|Movies|Babe|Mice squeak out a "39 days later" title, like the singing mice who announce the chapters of this film about a pig.
+18|19|R|Movies|Ferris Bueller's Day Off|As Pontius Pilate, Carter calls for Grace in the way that Principal Rooney calls his secretary in this comedy.
+18|19|R|Brands & games|Simon|Jesus imitates the apostle Simon and makes electronic beeps, like this memory game with four colored buttons.
+18|19|R|Books & stage|Jesus Christ Superstar|Judas greets Pilate with words from "What's the Buzz," a number in this rock musical.
 `;

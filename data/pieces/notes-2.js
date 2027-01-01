@@ -427,7 +427,7 @@
 2|15|R|People|Julia Roberts|Worn out by her new job, Lois complains about having sat through one of this actress's movies dozens of times on flights.
 2|15|R|Sports|WNBA|When Janet cries after a game of Duck, Duck, Goose, Stewie compares the fuss to why people do not respect this basketball league.
 2|15|L|Hidden details|A marriage proposal in Egyptian Arabic|A passenger on Lois's flight speaks to her in Egyptian Arabic, which she does not understand. He is asking her to marry him.
-2|15|L|Callbacks across seasons|Brian bites an apple|Brian teases Stewie about being in love and bites an apple. Stewie later does the same when he catches Brian's feelings for Lois.
+2|15|L|Callbacks across seasons|Brian bites an apple|Brian teases Stewie about being in love and bites an apple. Stewie did it to him first, when he caught Brian's feelings for Lois in "Brian in Love."
 2|15|L|Callbacks across seasons|The Communists' theme returns|The music in the Communists cutaway comes back as Peter's theme as he skips through a shopping spree in "Family Guy Viewer Mail #1."
 2|15|L|Small facts|Written and directed by|Mike Barker and Matt Weitzman wrote the episode and Bert Ring directed it, under production code 2ACX09.
 2|16|R|Movies|There's Something About Mary|The episode's title is a play on the name of this comedy film.
@@ -698,4 +698,128 @@
 2|15|L|Callbacks across seasons|Was Brad really Fred Savage?|Camryn Manheim voices Brad here. In "Fox-y Lady," Fred Savage confesses that Camryn Manheim was one of his disguises.
 2|15|L|Behind the scenes|An Oscar nominee at daycare|Haley Joel Osment plays a boy named Leonard. Osment had just been up for an Academy Award that spring for "The Sixth Sense."
 2|15|L|Behind the scenes|The first Osment in Quahog|Haley Joel Osment got here before his sister did. Emily Osment has had many parts since then, including Meg's friend Ruth.
+2|1|R|TV|Press Your Luck|At the reading of the will, Peter chants for big money and no "whammies," the cartoon crooks who stole players' cash on this game show.
+2|1|R|Movies|Dirty Dancing|Lois slips away to dance with Peter at a party for the staff only, as Baby does at the resort in this film.
+2|1|R|People|Jackie Gleason|After Brian's makeover, Peter looks and acts like Reginald Van Gleason III, the tipsy millionaire this comedian used to play.
+2|1|R|Brands & games|De Beers|A jewelry ad with people shown only as shadows copies this diamond company's moody commercials.
+2|1|R|Movies|Austin Powers|Peter puts a pinky to his mouth as he says "100 million dollars," the pose Dr. Evil strikes when he names a ransom.
+2|1|R|Movies|The Empire Strikes Back|Peter's howl of "That's impossible" and the pose that goes with it are Luke Skywalker's reaction to Darth Vader's big news.
+2|1|R|People|Ted Turner|The media mogul has the Moon colorized. His company was known for adding color to old black and white movies.
+2|1|L|Hidden details|The staff door has two spellings|From outside, the door to the help's party reads "Resort Staff Only." From inside, it reads "Resort Stafe Only."
+2|1|L|Hidden details|The opening forgets its creators|The signs that credit Seth MacFarlane and David Zuckerman are missing from this episode's theme song sequence.
+2|2|R|Music|Take Me Out to the Ball Game|Peter and Brian have a chat about baseball that slowly turns into the words of this seventh-inning favorite.
+2|2|R|Music|Lollapalooza|The jacket worn by one of the pope's road crew says "Pope-a-Palooza," as if his visit were this touring rock festival.
+2|2|R|Movies|Cool Hand Luke|As Peter drives the pope through the countryside, they pass the chain gang from this 1967 prison film.
+2|2|R|TV|Batman|Peter's cry of "To the Popemobile!" copies the dash to the Batmobile on this 1960s series. Its star, Adam West, later became Quahog's mayor.
+2|2|R|Movies|Star Wars|The pope's vehicle has an escape pod modeled on the one that carries the droids to safety in this film.
+2|2|R|Books & stage|Curious George|Asked for a favorite book of the Bible, Peter describes the one where the monkey swallows a puzzle piece. He just thinks the patient was Jesus.
+2|3|R|People|Fred Astaire|Mutant Stewie walks on the ceiling and declares that he is this dancer, who did a famous ceiling number in "Royal Wedding."
+2|3|R|History & news|1928 presidential election|Peter admires his guns with a rude twist on "a chicken in every pot," the slogan tied to Herbert Hoover's campaign that year.
+2|3|R|TV|Night Court|Peter warns that in the afterlife you could meet this sitcom's two late bailiffs and not know which is which. Both actresses died during its run.
+2|3|L|Small facts|Bonnie's hair turns black|Counting by airdate, this is the first episode where Bonnie has black hair. She had brown hair when the Swansons moved in.
+2|3|L|Hidden details|Joe melts where nobody was standing|Joe's empty driveway is visible as Peter heads to the backyard. Minutes later, Joe is found melted into that same spot.
+2|4|R|People|Bob Barker|The host of "The Price Is Right" gives his usual closing plea to have pets spayed or neutered.
+2|4|R|Movies|All of Me|Brian tells his therapist that he has never been to Europe, the same regret Lily Tomlin's character voices in this 1984 comedy.
+2|4|R|People|Amelia Earhart|She happens to see Charles Lindbergh's bathroom accident, and he promises to "handle it." That is the joke's reason for why she vanished.
+2|5|L|Behind the scenes|The episode that settled Quagmire|In a DVD feature on the show's rude humor, Seth MacFarlane says this is where Quagmire became the sex-obsessed neighbor we know.
+2|5|L|Behind the scenes|Meg's old voice comes back|Lacey Chabert is Meg here, although Mila Kunis had already been heard in the role. The episodes did not air in the order they were made.
+2|6|R|People|Roscoe "Fatty" Arbuckle|The doctor says the lump is a fatty corpuscle. Peter hears the name of this silent film comedian and wonders how he got in there.
+2|6|R|TV|Ally McBeal|Asked who he is, bony Death sarcastically says that he is Calista Flockhart, the star of this Fox series.
+2|6|R|People|Oscar Wilde|Stewie complains that his turkey is drier than this Irish writer, a pun on Wilde's famously dry wit.
+2|6|R|TV|Three's Company|Peter does not want Death to move in because he cannot explain him to Mr. Roper, the nosy landlord on this sitcom.
+2|6|R|Movies|Airport 1975|Karen Black lands the plane because she did it in this disaster movie. Tom Tucker even calls it an obscure reference on the news.
+2|6|R|Movies|Airplane!|The doomed flight is packed with nuns, Girl Scouts, and other innocents, like the passenger list in this disaster spoof.
+2|6|R|Movies|The Omen|Stewie uses his tricycle to knock Lois down the stairs, a nod to the devil child who makes his mother fall in this horror film.
+2|6|L|Hidden details|The lump switches sides|Lois finds the lump on the right side of Peter's chest. At the doctor's office, Peter talks about the left.
+2|6|L|Hidden details|A pool table with two cue balls|Peter asks the men at the pool table whether they are Richard Simmons. Look down, and they are playing with two white balls.
+2|7|R|Books & stage|Richard III|Stewie auditions with this play's opening speech about the winter of discontent. He uses it again in "And the Wiener Is..."
+2|7|R|People|Spike Lee|The theater marquee calls the show "A Peter Griffin Joint," copying the way this director signs his films.
+2|7|R|Music|Shall We Dance?|Peter's loud finale, "A.N.N.A. Rules," is loosely built on this ballroom number from "The King and I."
+2|8|L|Hidden details|Peter's Tibet deal is an old saying|Peter offers China the country of Tibet for all of its tea. It acts out the phrase "not for all the tea in China."
+2|9|R|TV|Hart to Hart|Peter's favorite crime show, "Gumbel 2 Gumbel," borrows from this 1980s series about a glamorous pair who solve mysteries.
+2|9|R|TV|Pacific Blue|The beach patrol side of "Gumbel 2 Gumbel: Beach Justice" points to this drama about police officers on bicycles.
+2|9|R|TV|Suddenly Susan|An NBC executive pitches a show about a single woman at a magazine. The network already had this sitcom, which is exactly that.
+2|9|R|History & news|Moon landing conspiracy theories|Begging God for mercy, Peter admits that he is a fake and puts himself on a list with the Moon landing.
+2|9|L|Contradictions and retcons|Brian used to believe in God|Brian warns Peter that the plagues mean God is angry. By "Love, Blactually" in season 7, he says he is an atheist.
+2|10|R|Movies|Fast Times at Ridgemont High|Randall Fargus is a play on Mr. Vargas, the offbeat biology teacher in this 1982 high school comedy.
+2|10|R|TV|The Munsters|Stewie stomps and shouts until the room shakes, the way Herman threw his tantrums on this monster sitcom.
+2|10|R|Music|Milli Vanilli|Lois tells Meg that winning without honor does not count, and calls on one half of this duo. The pair lost a Grammy for not singing on their album.
+2|10|R|TV|Monday Night Football|Channel 5 presents the school board face-off as the "Monday Night Debate," packaged like this weekly sports broadcast.
+2|10|R|Movies|Psycho|Stewie flips through a photo album of his attempts to kill Lois. The last picture copies this film's shower scene.
+2|10|R|TV|Diff'rent Strokes|Peter's opening speech at the debate is stitched together from sitcom themes: this one, "One Day at a Time," and "The Facts of Life."
+2|10|R|TV|Family Ties|Peter ends his debate speech with "Sit, Ubu, sit. Good dog!" It is the sign-off from the company that made this sitcom.
+2|10|R|History & news|1988 presidential election|Peter smears Lois with Willie Horton and Donna Rice, two names that hurt Michael Dukakis and Gary Hart in this race.
+2|10|R|TV|Schoolhouse Rock!|Peter's sex education class gets its own version of "Conjunction Junction," this series' song about joining words together.
+2|10|R|Movies|RoboCop|The XL-K hall pass robot is a school version of ED-209, the police machine that goes haywire in this film.
+2|10|R|Movies|Raiders of the Lost Ark|Peter cannot look at James Carville's face and asks if somebody opened the Ark, the box that melts the villains in this film.
+2|12|R|TV|The Joy of Painting|Peter paints along with this soothing public television show in the opening scene and produces a portrait of a sitcom family.
+2|12|R|TV|Family Ties|The picture Peter paints is the Keaton family. This sitcom's opening credits showed a family portrait being painted.
+2|12|R|Movies|The Little Mermaid|The magic clam's underwater rescue in Quahog's founding story copies the one in this Disney film.
+2|12|R|TV|Geraldo|Peter grabs a chair on Diane's show after hearing an insult, recalling the 1988 brawl on this talk show.
+2|12|R|People|Richard Nixon|Hiding behind a Ronald Reagan mask, Peter says "I am not a crook." He has the wrong president, since that was Nixon's line.
+2|12|R|TV|The Brady Bunch|Peter promises Meg's friends that he can get Davy Jones for the school dance. Marcia made the same promise on this sitcom.
+2|12|R|TV|The Real World|Cameras move in and film the Griffins' every argument, a takeoff on this pioneering MTV reality show.
+2|12|R|TV|M*A*S*H|As a plan to write Meg out, her plane is shot down like Henry Blake's. Then Stewie walks in wearing a dress, like Corporal Klinger.
+2|12|R|Movies|Indiana Jones and the Temple of Doom|Peter tells Meg that she has just drunk poison and holds back the antidote, as a gangster does in this film's nightclub scene.
+2|12|R|TV|Doogie Howser, M.D.|The episode closes with Meg typing her thoughts on a computer to this show's music, as the teen doctor did every week.
+2|12|L|Hidden details|The prank call about Prince Albert|Stewie and Brian phone Diane to ask if she has Prince Albert in a can. It is a brand of pipe tobacco, and the punch line is to let him out.
+2|13|R|Brands & games|Excedrin|Brian remembers an "Excedrin headache" at the puppy mill. This pain reliever's old ads gave each kind of headache a number.
+2|13|R|Movies|Leaving Las Vegas|Brian's sad scene with a woman in a bar is based on this drama about a man who sets out to drink himself to death.
+2|13|R|Books & stage|Dogs Playing Poker|Stewie sees a picture of Jesus alone and doubts that the bulldogs would deal him in, a nod to this series of paintings.
+2|13|R|Movies|Thelma & Louise|The big duet on the train mentions this movie about two friends on the run, a fair match for Brian and Stewie's trip.
+2|13|L|Hidden details|Two new holes appear overnight|There are five bullet holes over Brian and Stewie's motel bed at night. When Stewie answers the phone in the morning, there are seven.
+2|13|L|Hidden details|The 86 on Brian's back aged well|Brian's Red Sox shirt says 86, for the 1986 loss. In 2004, four years after this aired, the team won its first title in 86 years.
+2|13|L|Hidden details|The song gets Rhode Island history right|Brian and Stewie's train duet mentions Newport, Brown University, and the colony's founders being banished from Massachusetts for their beliefs.
+2|14|R|Movies|Star Wars|Peter goes undercover as a teenager named Lando, after the smooth-talking Lando Calrissian of this series.
+2|14|R|TV|Sports Night|One lick of a toad makes a teenager "finally get" this Aaron Sorkin series. He says it is a comedy that is too good to be funny.
+2|14|R|Brands & games|Doublemint gum|The Griffins watch a commercial for this gum starring conjoined twins. The real ads always featured identical ones.
+2|14|R|TV|The Muppet Show|The students call toad licking "doing Kermit," after this show's famous frog.
+2|14|R|Brands & games|Pillsbury Doughboy|Peter fakes teenage slang by dropping in "Poppin' Fresh," which is really this baking mascot's name.
+2|14|R|Movies|The Breakfast Club|The last scene copies the end of this detention movie, and the song "Don't You (Forget About Me)" plays over it.
+2|14|R|Music|Thompson Twins|Peter tries to look cool by spray painting a wall with praise for this 1980s band, showing how dated his idea of youth is.
+2|14|R|TV|The Fresh Prince of Bel-Air|Peter's run-in over graffiti at school recalls the spray can gag in this sitcom's opening credits.
+2|14|R|TV|The Brady Bunch|"Lando" dumps Meg with "Something suddenly came up," the excuse Marcia's date gave her after she got a swollen nose.
+2|14|R|Music|Fight for Your Right|Peter vows to fight for his right to party, which he takes straight from this 1986 Beastie Boys hit.
+2|14|R|Movies|Fast Times at Ridgemont High|Peter sneaks out of his own bedroom like Stacy in this film, to music that imitates Jackson Browne's "Somebody's Baby."
+2|14|R|Movies|Grease 2|"Lando" says farewell and rides off up Dead Man's Curve, like the mystery biker near the end of this sequel.
+2|14|L|Hidden details|A Breakfast Club made of cereal|Peter thinks he has found the Breakfast Club in detention. It is Toucan Sam, Tony the Tiger, the Trix Rabbit, Lucky, and Cap'n Crunch.
+2|14|L|Contradictions and retcons|Connie's father is alive here|Both of Connie's parents quiz "Lando" before the dance. In "Stew-Roids," she says that her father died when she was little.
+2|14|L|Banned, cut, and changed|Meg's ending was going to be worse|In an early draft, the students blamed Meg for Lando's death and treated her worse than before.
+2|14|L|Small facts|The sister nobody mentions|Chris says that Meg once strangled their other sister. Peter and Lois brush it off so fast that it sounds true.
+2|16|R|Brands & games|Krazy Glue|Peter tries to rescue a mobster's insult by claiming that Lois was called crazy "like the glue," meaning this brand.
+2|18|R|TV|It's the Great Pumpkin, Charlie Brown|As the guys compare tax refunds, Charlie Brown turns up in his ghost costume and says he "got a rock," as he does in this special.
+2|18|R|Brands & games|AOL|Quagmire's electric companion says "Goodbye" as it powers down, in the style of this internet service when users signed off.
+2|18|R|Movies|As Good as It Gets|Peter insists on sketching the repairman nude, like the artist who draws Helen Hunt's character in this film.
+2|18|R|People|Jacqueline Kennedy|In a pink suit, Lois gives Tricia Takanawa a televised tour of the house, as this first lady did at the White House in 1962.
+2|18|R|Movies|Lethal Weapon 2|Peter's song compares him to this film's villain, a crooked diplomat who hides behind his immunity.
+2|18|R|People|MC Hammer|The rapper appears in Peter's music video, where Peter brags that diplomatic immunity means Hammer cannot sue over the tune.
+2|18|R|Brands & games|Woodsy Owl|This anti-litter mascot pops up in the music video to react when Peter throws trash on the ground.
+2|18|R|TV|The Brady Bunch|A political panel is split into squares on the screen, and Alice the housekeeper shows up in the middle, as in this show's opening.
+2|18|L|Hidden details|MacFar Lane is on the map|As Peter studies a map of the area around Spooner Street, one road is labeled "MacFar Lane," after creator Seth MacFarlane.
+2|18|L|Hidden details|Petoria flies a bath towel|Peter's new country has no real flag. The thing flying over Petoria is an ordinary bath towel.
+2|18|L|Hidden details|Maxico and Morrocco join the UN|Two nameplates at the United Nations are misspelled: "Maxico" and "Morrocco." "Danmark" looks wrong too, but that is how Danes spell it.
+2|18|L|Hidden details|The war on Petoria has a seafood name|The army calls its standoff with Peter "Operation Desert Clam." The joke is on Operation Desert Storm, the 1991 war against Iraq.
+2|19|R|History & news|Kent State shootings|Lois says the National Guard shot some of her college friends, a very dark nod to this 1970 campus tragedy.
+2|19|R|TV|Buck Rogers in the 25th Century|Peter says he wanted to name Meg after Twiki, the little silver robot on this space series.
+2|19|R|Movies|The Terminator|Mayor West meets Meg at the door by asking if she is Sarah Connor, the woman hunted by the killer robot in this film.
+2|19|R|Brands & games|Stephen J. Cannell Productions|Peter pulls a page from his typewriter and tosses it, and it lands as a logo. This TV company ended its shows that way.
+2|19|R|TV|Looney Tunes|A bomb blows up in Meg's hands and leaves her with Daffy Duck's bill on the wrong side of her head. She declares war, as these cartoons do.
+2|19|R|Movies|Young Frankenstein|Stewie uses mind control to make Chris sing "Puttin' on the Ritz," the number the monster performs in this comedy.
+2|19|R|Movies|Ferris Bueller's Day Off|Stewie hides from Chris in a trench coat and sunglasses, dressed like this film's famous school skipper.
+2|19|R|Movies|Big|Stewie makes a wish at a Zoltar fortune-telling machine, the one that turns a boy into Tom Hanks in this film.
+2|19|R|Movies|Star Wars|Luke Perry is called to dinner from off screen with "Luke! Luke!" in the tone Aunt Beru uses in this film.
+2|19|R|Brands & games|Connect 4|Mayor West interrupts his interview with Meg to say "Pretty sneaky, sis!" It comes from an old commercial for this game.
+2|19|R|Brands & games|Got Milk?|Mayor West answers Meg's questions with advertising lines, including this two-word slogan of the dairy industry.
+2|19|L|Hidden details|The dean is guarded like the Wizard|The guard at the college dean's door says nobody gets in, "not nobody, not no how." The gatekeeper of Oz says the same thing.
+2|20|R|Places|Radcliffe College|Lois's piano rival is named Alexis Radcliffe, a nod to this former women's college that was the partner of Harvard.
+2|20|R|TV|The Mary Tyler Moore Show|Peter plays this sitcom's theme, and Mary herself throws her hat in the concert hall. She and the hat freeze while the crowd keeps moving.
+2|20|R|TV|The Twilight Zone|The last brain cell left in Peter's head acts out "Time Enough at Last," the episode about a lone survivor and his broken glasses.
+2|20|R|TV|The Incredible Hulk|The sad piano music that closes the episode copies the tune that played as this show's hero walked away each week.
+2|20|R|Brands & games|Partnership for a Drug-Free America|A family at the concert discusses drugs in a scene that resembles this group's 1980s "I learned it by watching you" commercial.
+2|20|L|Small facts|Peter only knows TV and movie tunes|Drunk Peter is a brilliant pianist, but he plays only screen themes, including "Dallas," "Nine to Five," "The X-Files," and "The Incredible Hulk."
+2|21|R|TV|Fish|Cleveland has opinions on TV scheduling. He thinks that this "Barney Miller" spin-off should have aired right before "CHiPs."
+2|21|R|People|Ruth Bader Ginsburg|The family all talk at once, stop, and blurt out this Supreme Court justice's name, each hoping to catch the others. It fails.
+2|21|R|People|Fyodor Dostoevsky|This Russian novelist's work is among Brian's books when Stewie gets hold of them. Brian reads him again in "Ready, Willing, and Disabled."
+2|21|R|Music|The Doobie Brothers|Lois blames an old incident on special brownies that she had been saving for this band's concert. Meg found them first.
+2|21|L|Hidden details|Peter's Mr. T library|Peter owns "T and Me" by George Peppard and "For the Last Time, I'm Not Mr. T" by Ving Rhames. Only the book by Mr. T himself is real.
 `;

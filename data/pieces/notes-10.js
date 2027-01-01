@@ -720,4 +720,36 @@
 10|10|L|Callbacks across seasons|Meg still takes his help|There are no hard feelings later on. In "Dr. C and the Women," Quagmire is the one who gets Meg a job at the airport.
 10|7|L|Small facts|Vandals with good manners|The Amish leave the words "Ye Suck" on the Griffins' house. They also do all of the outdoor chores while they are there.
 10|7|L|Small facts|The fathers part as friends|Peter and Ezekiel go from a fistfight to a truce, and they even talk about visiting each other.
+10|1|L|Hidden details|The waiter takes empty glasses|The guys' beers are about half full until the Russian waiter picks them up. By the time he carries them off, they are empty.
+10|1|R|Books & stage|Scrooge McDuck|Peter dives into a pile of coins like this rich comic book duck and finds out that money is not something you can swim in.
+10|1|R|Movies|Red Hot Riding Hood|A Marine at Peter's USO show goes wild like the howling wolf in this 1943 Tex Avery cartoon.
+10|2|R|Movies|Time Bandits|Stewie demands a map and Brian pushes on a wall during his drug trip, both taken from scenes in this Terry Gilliam fantasy.
+10|2|R|People|Jerry Lewis|Brian reacts to the sight of a naked Lady Gaga with this comedian's style of panic.
+10|2|R|TV|Very special episode|Stewie closes with a serious message to viewers, mocking the sitcom tradition of stopping the jokes for a lesson.
+10|3|L|Contradictions and retcons|Lois forgets the fishing years|Peter brings up his time as a fisherman, and Lois does not remember it. She once believed that he had died in a storm on that job.
+10|5|L|Hidden details|The old footage is a different shape|Scenes inside "Death Has a Shadow" are in the squarer 4:3 picture of 1999. Everything set in the present is widescreen.
+10|5|L|Hidden details|Peter's high score goes missing|At the stag party, the pilot had Peter announce that he was going for the high score. In the redrawn scene, he and Quagmire just walk off.
+10|5|L|Hidden details|The money falls a new way|In the pilot, Peter took cash out of the bag and threw it to the crowd. The redrawn scene has him turn the bag over and pour it all out.
+10|5|L|Hidden details|A hand-drawn pole in a 3D house|As Brian holds the stair pole in the computer-animated future, it suddenly becomes flat and hand-drawn. The rest of the staircase stays 3D.
+10|5|L|Hidden details|A Stewie with no feet|After the army of Brians and Stewies starts to argue, the camera pans past one Stewie whose feet were never drawn.
+10|5|R|Movies|The Terminator|Joe's future robot form looks like this killer machine, down to a foot crushing a skull.
+10|5|R|Movies|Star Wars|From the neck down, future Joe is a copy of IG-88, the thin droid bounty hunter.
+10|5|R|Books & stage|Everyone Poops|One of Stewie's Japanese children's books is titled "You Poop Now," a bossy version of this potty training favorite.
+10|5|R|TV|Star Trek: The Next Generation|The crowd of Brians and Stewies recalls "Parallels," an episode in which countless Enterprises fill the sky.
+10|6|R|TV|All in the Family|A holiday dinner upset by a soldier's desertion is close to "The Draft Dodger," this sitcom's 1976 Christmas episode.
+10|7|R|Movies|National Lampoon's Vacation|The ending copies this road trip comedy's, with Lindsey Buckingham's "Dancin' Across the USA" playing.
+10|7|R|Brands & games|Mennen|The phrase "By Mennonites" is sung like "By Mennen," the jingle from this deodorant maker's ads.
+10|7|R|Movies|Sex Drive|Seth Green voices the Amish teen Eli. In this 2008 comedy, he played an Amish man named Ezekiel, which is the name of Eli's father here.
+10|8|L|Hidden details|The sheriff's car repairs itself|Joe smashes a windshield and a headlight on one of the sheriff's cars. When he orders them out of Quahog, every car looks new.
+10|8|R|Music|The Babbitt and the Bromide|The guys' "white guy work song" is this Gershwin number, which Fred Astaire and Gene Kelly performed in Ziegfeld Follies.
+10|8|R|Movies|Take the Money and Run|Cleveland and the other prisoners sing "Gonna See Miss Eliza," a song the commentary traces to this Woody Allen prison comedy.
+10|9|L|Hidden details|An impossible bingo number|The bingo caller announces G27. On a real card, 27 is always under the letter I, since G covers 46 through 60.
+10|9|R|TV|Scooby-Doo|Peter accuses a retirement home resident of being Old Man Withers from the haunted amusement park, a typical unmasked villain on this show.
+10|9|R|History & news|2000 presidential election|Peter's line about Black voters' ballots being thrown away in Florida refers to the fight over the state's uncounted votes that year.
+10|10|R|Movies|Duck Amuck|The traffic jam gag with its unfinished artwork salutes this cartoon, in which an unseen animator torments Daffy Duck.
+10|10|R|Brands & games|Crystal Light|Offered this drink mix, Meg says that she does believe in herself, which comes from its 1980s "I believe in me" ads.
+10|11|L|Hidden details|Brian's chair comes from nowhere|Stewie takes the seat right beside Kate at the restaurant. When Brian goes to sit by her, a new chair appears between them.
+10|12|R|People|Kevin Smith|Stewie mentions the time this director was taken off a Southwest Airlines flight over his size, a news story from 2010.
+10|13|R|Brands & games|Tinactin|The line "Tough actin' Tinactin" is the real slogan of this athlete's foot treatment.
+10|16|L|Behind the scenes|MacFarlane feared that album too|Stewie's terror of Queen's News of the World cover comes from real life. Seth MacFarlane was scared of the same robot picture as a child.
 `;

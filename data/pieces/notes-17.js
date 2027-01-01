@@ -628,4 +628,29 @@
 17|19|L|Small facts|Bad timing for a health pledge|Meg is in the middle of promising to eat better and save her remaining health when the bleachers full of her fans come down.
 17|15|R|Music|No Diggity|The title turns Blackstreet's number one hit from 1996 into a joke about Quagmire's catchphrase.
 17|15|L|Behind the scenes|Another long-lost daughter|Mandy Moore had played a daughter who finds her real family before. Moore was the voice of Rapunzel in Disney's "Tangled."
+17|5|R|Movies|The Wizard of Oz|Peter works this movie into his Netflix comedy special in a bit about getting a bike.
+17|5|R|TV|Scooby-Doo|Told that he dumps lead in the drinking water, Carter gasps "Zoinks!" like Shaggy from this cartoon.
+17|5|R|Movies|Ghostbusters|Peter wants to call on Zuul, the demon from this comedy, to make Carter mean again.
+17|6|R|Movies|Paranormal Activity|Brian and Stewie watch "Normal Activity," a title that takes all the scares out of this found-footage horror series.
+17|9|R|TV|I Love Lucy|Peter struggles with a conveyor belt that keeps getting faster, a tribute to Lucy's disaster at the chocolate factory.
+17|9|R|Brands & games|Corona|Peter's first ad for Pawtucket Patriot Ale copies the quiet beach scenes used to sell this beer.
+17|9|R|Music|The Beatles|Brian avoids the park for fear of "Beaglemania." His "Bite Album" spoofs this band's White Album, with "K-9" in place of "Revolution 9."
+17|9|R|People|Thomas More|When Greg in the Window talks about the rules of society, Peter mocks him by calling him this author of Utopia.
+17|9|R|Music|Good Riddance (Time of Your Life)|Peter opens his engagement party speech with the first line of this Green Day song, as if he had made it up.
+17|9|L|Hidden details|Angela's eulogy quotes old TV|Peter's speech for his late boss, Angela, borrows from The Mary Tyler Moore Show, Friends, Cheers, Sanford and Son, and Star Wars.
+17|10|R|Brands & games|Eggo|Peter corrects how Lois says the word "ego" and ends up at this waffle brand's old slogan about letting go.
+17|11|R|Books & stage|Hamilton|Stewie notes that Grover Cleveland never got a musical, unlike the founding father at the center of this Broadway hit.
+17|12|R|Brands & games|Monopoly|Peter says he paid $200 for Reading Railroad. That is its exact price on this board game.
+17|12|R|Books & stage|Are You There God? It's Me, Margaret|One title Brian considers for his life story is "Are You There, Dog? It's Me, Brian," after this Judy Blume novel.
+17|12|R|People|Winklevoss twins|Brian and his robot double pose at Harvard as the "Barklevoss twins," after the brothers who said Facebook was their idea.
+17|12|R|Music|Songs of Innocence|The Brian robot comes with the new U2 album. In 2014, this one was added to every iTunes account whether people wanted it or not.
+17|12|R|Books & stage|The Gift of the Magi|Lois sells her hair and Peter buys her a comb, a twist on this O. Henry story about a couple whose sacrifices cancel out.
+17|15|R|Movies|The Usual Suspects|Quagmire describes Courtney's mother by reading words off nearby objects, as the con man does in this film's famous twist.
+17|15|R|Movies|The Graduate|The firefighter and a runaway bride sit together looking more and more unsure, like the couple on the bus at the end of this film.
+17|16|L|Banned, cut, and changed|The Orville ending was vetoed|The writers had an ending in the style of The Orville fan fiction. Seth MacFarlane said no because he did not want his two shows mixed.
+17|16|R|People|Winona Ryder|The distraction gag is based on the many faces this actress made onstage at the 2017 Screen Actors Guild Awards.
+17|16|R|History & news|New phone, who dis?|The fake episode is named for this internet meme, a brush-off text for somebody whose number is no longer saved.
+17|18|R|People|Marie Kondo|Lois's sudden urge to throw everything out is based on this tidying expert, who tells people to keep only things that bring them joy.
+17|18|R|Movies|Goodfellas|A spider is killed with a shot to the head, in a scene staged like Tommy's sudden death in this mob film.
+17|18|R|Movies|Jurassic Park|Peter says that his "Surfin' Bird" record finds a way, echoing Jeff Goldblum's line about life in this film.
 `;

@@ -599,4 +599,66 @@
 7|10|L|Callbacks across seasons|One disguise had been here before|Fred Savage's list of false identities includes Camryn Manheim, who had already been on the show as Brad in "Dammit Janet."
 7|10|L|Hidden details|How fast the FedEx man could talk|Lois's fast-talking old boyfriend is no exaggeration. Guinness once listed John Moschitta Jr. as the world's fastest talker, at 586 words a minute.
 7|10|L|Hidden details|The drummer on the list was a tennis hopeful|One of Fred Savage's false identities nearly had a different career. Lars Ulrich came from a family of tennis players and moved to Los Angeles as a teenager to train before he chose the drums.
+7|1|L|Contradictions and retcons|Brian used to talk about God|Brian is an atheist here, but in "If I'm Dyin', I'm Lyin'" he slapped Peter while explaining that God was angry with him.
+7|1|R|Movies|Airplane!|Brian's nose grows as he lies about Loretta, and he borrows a line about religious fulfillment. Both come from Leslie Nielsen's doctor in this spoof.
+7|1|R|Books & stage|Pinocchio|Brian's nose gets longer as he pretends to admire Loretta, just like the wooden puppet's.
+7|1|R|Books & stage|The Emperor's New Clothes|Caught naked at the hotel, Quagmire says people told him he was wearing beautiful silk robes, the trick played on the ruler in this tale.
+7|2|L|Hidden details|The record comes out of nowhere|There is nothing to the right of the couch in the last scene. Then Peter jumps up and plays "Surfin' Bird" on a stool that is suddenly there.
+7|2|R|Movies|Mission: Impossible|Brian is lowered from the ceiling to take the record without waking Peter, like Tom Cruise in this film's vault scene.
+7|2|R|Movies|Tears of the Sun|Jesus compares an attack on a church and the killing of its priest to a scene in this Bruce Willis war film.
+7|2|R|Movies|Cloverfield|Stewie gets a bloody nose and says he feels ill on the couch, like a doomed partygoer in this monster movie.
+7|2|R|People|John Lennon|The headline "Jesus Bigger Than Jesus" plays on the uproar after this singer said that the Beatles were more popular than Jesus.
+7|2|R|People|Dwight D. Eisenhower|The 1950s diner has an "I like Ike" badge on its wall, from this president's campaign.
+7|2|R|Movies|Aladdin|In "Me and Jesus," Jesus tells Peter that he has never had a friend like him, a nod to the Genie's big number.
+7|2|R|Movies|Dr. Strangelove|The musical montage has Jesus riding a falling bomb, as a cowboy-hatted pilot does at the end of this Cold War comedy.
+7|2|R|Movies|E.T. the Extra-Terrestrial|Peter pedals a bicycle with Jesus huddled in the basket, the way Elliott carries his alien friend.
+7|3|L|Hidden details|Initials left in a shot|As Mort talks about his Aunt Flo at the temple, production initials flash at the bottom right, near Brian's tail, for about three frames.
+7|3|L|Hidden details|The return pad was not there before|Stewie grabs the return pad from beside the time machine. An earlier shot of the same spot shows nothing next to the machine.
+7|3|R|Movies|The Terminator|Brian and Stewie arrive in the past inside a glowing sphere, the way time travelers do in this series.
+7|3|R|Music|The Jerky Boys|Mort's odd complaint about his nipples when the pad breaks is a line from this prank call duo's comedy albums.
+7|3|R|Movies|Bill & Ted's Excellent Adventure|The return pad sinks out of 1939 Berlin with the same effect as the phone booth in this time travel comedy.
+7|3|R|Books & stage|Little Shop of Horrors|Brian and Stewie ask Rick Moranis and the backup singers about Mort. They explain in a song set to "Da-Doo" from this musical.
+7|3|R|Movies|Star Wars|Stewie, Brian, and Mort lure Nazis out of sight and take them down, as the heroes do with stormtroopers on the Death Star.
+7|3|R|Movies|Top Gun|In the bomber, Stewie calls Brian "Goose," the nickname of Maverick's back-seat partner in this film.
+7|3|R|TV|Cheers|The scientists in the Nazi lab greet Stewie all together, the way the bar's regulars greet Norm.
+7|3|R|Brands & games|Coca-Cola|Joe Greene tosses Stewie uranium as he tossed a boy his jersey in this drink's ad. The ad came out in 1979, 40 years after the story is set.
+7|3|R|Places|Disneyland|A cheery Berlin is introduced as "The Happiest Place on Earth," the theme park's own nickname.
+7|3|R|Books & stage|A Sound of Thunder|Stewie warns that stepping on one bug could change history, the idea behind this Ray Bradbury story.
+7|4|L|Hidden details|Stewie grows to reach the window|Stewie looks out of the living room window at the end. Other scenes show that his head does not even reach the wall below it.
+7|4|L|Contradictions and retcons|Peter forgets his own car's TV|Peter is amazed to see a TV in somebody else's car. In "Road to Rupert," he watched SpongeBob SquarePants on a screen in the Griffins' own.
+7|4|L|Hidden details|Brian cannot do a Stewie voice|Brian says that he can't imitate Stewie. Seth MacFarlane voices both of them, and Brian is close to his normal speaking voice.
+7|4|L|Callbacks across seasons|Iron Eagle and the novel, again|Brian's book comes up along with the movie Iron Eagle, as it did in "Movin' Out." Stewie plans to replace every "and" in it with "fart."
+7|4|L|Small facts|Stewie says Mommy and Daddy|Stewie calls his parents "Mommy" and "Daddy" in this one. He normally says "Lois" and "the Fat Man."
+7|4|R|Movies|Operation Dumbo Drop|Don Knotts stars in a made-up sequel about getting an elephant pregnant. Its title spoofs this Disney army comedy.
+7|4|R|TV|Seinfeld|Lois tells Peter to do the reverse of whatever his instincts say, the plan George Costanza follows in "The Opposite."
+7|4|R|Movies|The Muppet Movie|Fozzie Bear's disastrous stand-up set is based on his first scene in this film, where he bombs in a rough bar.
+7|4|R|Music|The Power of Love|This Huey Lewis and the News song plays as Peter skateboards behind cars, just as it does for Marty McFly.
+7|5|R|Movies|Back to the Future|Peter wears Doc Brown's mind-reading helmet in the kitchen and announces that it does not work at all.
+7|6|R|Movies|Billy Madison|Peter must repeat a grade to get a promotion. In this Adam Sandler comedy, a man redoes all of school to earn his father's company.
+7|6|R|People|Barack Obama|A homeless man asks for change and Peter gives him "hope" instead, a pun on this candidate's 2008 slogans.
+7|6|R|Movies|The Departed|The made-up film title "The Detarded" is a crude play on this Martin Scorsese crime drama.
+7|7|L|Contradictions and retcons|Bonnie's pregnancy math|Bonnie is said to have been pregnant for seven years, which matches the season number. She had really been expecting on screen for about ten.
+7|7|R|Music|Wrapped Around Your Finger|Stewie dances among rows of candles in Sting's outfit, copying this Police song's video in the middle of his Bryan Adams one.
+7|7|R|TV|Droopy|The sad-voiced cartoon dog fills in for Alan Colmes opposite Sean Hannity, a joke about how meek Colmes seemed on their show.
+7|8|R|TV|The Winner|One racehorse is named for this short-lived Fox sitcom, which Seth MacFarlane helped produce.
+7|9|R|Movies|Back to the Future|Michael J. Fox, dressed as Marty McFly, tries to warn Stewie about his future while Stewie fixes the dish on the roof.
+7|9|R|Books & stage|Peanuts|Stewie says "Good grief," Charlie Brown's catchphrase, after O.J. and Chris use him as a football.
+7|9|R|History & news|O.J. Simpson trial|O.J. struggles to pull on an oven mitt that is too small, a nod to the glove demonstration from his 1995 trial.
+7|10|L|Callbacks across seasons|The third Griffin in the news|Lois joins Fox News after two others in the family worked for Channel 5. Meg was an intern, and Peter had his "Grind My Gears" segment.
+7|10|L|Small facts|Quagmire's age and his secret|Quagmire's driver's license shows that he is 61. He credits his young looks to eating carrots.
+7|10|L|Callbacks across seasons|Michael Moore has been here before|Peter once beat Michael Moore in a farting contest, in a flashback from "The Perfect Castaway."
+7|11|L|Callbacks across seasons|Stewie can say "ruined" after all|Stewie drags out the word "ruined" in a silly way in "Love, Blactually." He says it normally here when he scolds the Star Trek cast.
+7|11|L|Small facts|Michael Dorn orders a beer|At the McDonald's drive-through, Michael Dorn also asks for beer. Some McDonald's in Europe do sell it, but not the ones in Rhode Island.
+7|12|R|Movies|Screen Songs|A white dot bounces along the words in "A Bag o' Weed," a trick made popular by this old series of sing-along cartoons.
+7|13|L|Hidden details|The bat that went through glass|A bat escapes from under Chris's hat and flies out of Connie's car. The window is closed at the time.
+7|14|R|Movies|The Karate Kid|Derek heals a waiter's elbow with a hands-on method like Mr. Miyagi's.
+7|14|R|History & news|2000 presidential election|Lauren says that America elected Bush twice, and Brian says once. Al Gore had won more votes in 2000 but lost the Electoral College.
+7|15|L|Hidden details|A double-barreled gun fires three times|Stewie's Misery captor shoots Officer Buster three times without reloading. Her shotgun can hold only two shells.
+7|15|L|Hidden details|The escape hole goes missing|Peter leaves through a hole behind a David Cassidy poster. When the guard checks the cell, both the hole and the poster are gone.
+7|15|L|Hidden details|The phone number that hurts feelings|Roy Scheider is insulted when Richard Dreyfuss gives him a number starting with 555. Movies and TV use that prefix for fake numbers.
+7|15|L|Hidden details|Stephen King gets hit by a car|The Misery story opens with its author being run over. A van really did hit King while he was walking in Maine in 1999, and he also likes to put himself in his films.
+7|15|R|Movies|Caddyshack|The lamp that gets knocked off the warden's desk comes from a scene in this golf comedy.
+7|16|L|Small facts|Quahog said the other way|This is the first time anyone says the town's name as "kway-hog." It is nearly always "ko-hog."
+7|16|R|Movies|The Wizard of Oz|Peter says that he doubts there is anything in the black bag for him, Dorothy's line about the Wizard's gifts.
+7|16|R|Movies|Cool Runnings|Quagmire calls the Jamaican psychic Madame Claude by this Disney film's title, which is about a Jamaican bobsled team.
 `;

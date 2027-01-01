@@ -756,4 +756,93 @@
 3|22|L|Behind the scenes|A shrug from The Forward|Lisa Keys of The Forward, a Jewish newspaper, did not find the episode especially insulting. She just did not think that it was funny.
 3|21|L|Small facts|Your hosts for the evening|Brian and Stewie introduce the three stories, which come from viewers' ideas and do not count as part of the show's history.
 3|21|L|Callbacks across seasons|A tune borrowed from Communists|The music for Peter's happy skip through a shopping spree was first heard in "Dammit Janet," in the cutaway about TV Communists.
+3|1|R|Books & stage|The Most Dangerous Game|Mr. Weed hunts his own employees for sport, as a bored aristocrat hunts a castaway in this 1924 story.
+3|1|R|Movies|Ace Ventura: Pet Detective|Quagmire learns the truth about somebody he slept with and runs off screaming, as the hero does in this comedy.
+3|1|R|TV|CHiPs|Brian and Joe make a cocaine bust to the theme music of this 1970s series about highway patrol officers.
+3|1|R|TV|McGruff the Crime Dog|The school assembly introduces Brian as "McGriffin, the Drug Dog," a play on this trench-coated mascot.
+3|1|R|Brands & games|Got Milk?|Brian sees the white powder on his nose and blurts out this slogan. The ads showed celebrities with milk mustaches.
+3|1|R|TV|The Rocky and Bullwinkle Show|Rocky flies in to promise something "we hope you'll really like," his usual way of moving to the next segment.
+3|1|R|Books & stage|The Stepford Wives|Brian compares Lois to the eerily perfect homemakers of this Ira Levin novel.
+3|1|R|Movies|The Usual Suspects|Peter makes up a name for the rehab clinic out of things he sees around the room, the trick at the heart of this thriller.
+3|2|R|Movies|Debbie Does Dallas|The episode's title plays on this 1970s adult film, a hint about the kind of movie Brian ends up directing.
+3|2|R|TV|Miami Vice|In the fake recap at the start, Peter and Cleveland race a speedboat in pastel suits, dressed for this 1980s police drama.
+3|2|R|Movies|The Net|Brian's warning that everyone he told about the file is dead makes the opening recap sound like this 1995 computer thriller.
+3|2|R|Movies|The Matrix|Stewie opens fire at a helicopter and crashes through glass in the fake recap, much like a rescue scene in this film.
+3|2|R|Places|Musso & Frank Grill|The Griffins eat at this real Hollywood restaurant. Brian is right that Ernest Hemingway and William Faulkner used to drink there.
+3|2|R|Movies|Porky's|Brian admires the great authors who drank at a famous Hollywood grill. Peter wants to know where the writer of this raunchy comedy went.
+3|2|R|Movies|Throw Momma from the Train|This comedy's title gets a dirty makeover in Brian's filmography, along with "The Purple Rose of Cairo" and "You've Got Mail."
+3|2|R|Movies|Saving Private Ryan|One of Brian's adult films takes this war movie's title and changes only the first word, to "Shaving."
+3|2|R|People|Joan Rivers|She and her daughter Melissa work the red carpet at the adult film awards, as they did at Hollywood's real ceremonies.
+3|4|L|Hidden details|Nigel and Eliza have famous namesakes|"The Wild Thornberrys" also has a British father and daughter called Nigel and Eliza. Lacey Chabert, the first Meg, was in that cast.
+3|4|L|Hidden details|The British already had apple pie|Peter fears that the British will take away apple pie. The dish was being baked in England long before the United States existed.
+3|5|R|Brands & games|National Rifle Association|The gun club's film ends by blaming a group of people instead of guns. It warps this group's slogan, "Guns don't kill people; people kill people."
+3|5|R|TV|When Animals Attack!|Chris brings up a special called "Where Bears Attack," a play on Fox's violent wildlife shows.
+3|5|L|Hidden details|Stewie is wrong about drinking|Stewie says that alcohol narrows the blood vessels. It does the opposite, which is why a drink feels warming while the body loses heat.
+3|5|L|Hidden details|Ally McBeal did not outlast the joke|Chris plugs a new "Ally McBeal" to a bear. That show and "Family Guy" both left Fox in 2002, only months apart.
+3|6|L|Behind the scenes|Death has changed actors|Norm Macdonald was the first voice of Death. Adam Carolla took over in "Wasted Talent" and returns here in a much bigger part.
+3|6|L|Hidden details|Glasses do not stop Death's fingers|After Peter rips his arm off, Death jabs him right in the eyes. Peter is wearing his glasses the whole time.
+3|7|R|People|Muhammad Ali|Peter promotes his fighting wife with the boxer's line about floating like a butterfly, then ruins the part about the bee.
+3|7|R|Movies|Superman II|Peter says at the bar that Krypton stinks, and General Zod's gang takes offense. They end up spinning through space in a flat prison.
+3|7|R|Movies|Mad Max Beyond Thunderdome|Lois taunts Jared with "Spin the wheel, raggedy man," a dare based on this post-apocalyptic sequel.
+3|7|L|Small facts|Stewie's bomb has a due date|Stewie says that he left a time bomb inside Lois. It is set to go off on her 50th birthday.
+3|8|R|Books & stage|The Catcher in the Rye|The man who keeps shouting "phony" is called Holden Caulfield by the staff, after this novel's teenager who hates fakes.
+3|8|R|Brands & games|Toys "R" Us|The Griffins shop at "Toys R Overpriced," a jab at this chain and its prices.
+3|8|R|Brands & games|Stratego|Brian lifts this board game off a shelf and finds actor Abe Vigoda, who says Steve Guttenberg is behind the Chinese checkers.
+3|8|R|People|Yanni|Pretending to play a keyboard, Peter compares himself to this new age musician, only "sans the attitude."
+3|8|R|Books & stage|Uncle Sam "I Want You" poster|Neil gives Meg a note saying "I Want You" and points at her in full Uncle Sam costume, like this army recruiting poster.
+3|8|R|People|Mr. T|Tom Tucker warns the students off drugs with "I pity the fool," this actor's famous catchphrase.
+3|8|R|Music|Huey Lewis and the News|Meg panics that she is missing the news. Peter thinks she means this band and says that Huey needs time to create.
+3|8|R|People|Dustin Hoffman|Tom Tucker's "interview" with this actor is really old clips of him from "The Graduate," "Rain Man," and "Hook" cut together.
+3|8|R|TV|Peabody's Improbable History|Peter and Brian drop in on 1492 like the boy and his genius dog in this time travel cartoon.
+3|8|R|Movies|American Beauty|Peter films a bag blowing in the wind and gets choked up about the beauty of the world, as a teenager does in this film.
+3|8|R|TV|Quantum Leap|Neil asks a hologram named Al why he has not leaped yet, as if he were the stranded time traveler on this series.
+3|8|R|Movies|The Sound of Music|The bully tells Stewie he is seven, and Stewie says he is "practically a lady." Maria teases the youngest child that way in this film.
+3|8|L|Callbacks across seasons|The Mass Media Murderer strikes twice|The criminal who takes a newsman hostage here is also the store robber who comes after Chris in "To Love and Die in Dixie."
+3|9|R|Movies|Full Metal Jacket|The jousting coach is R. Lee Ermey screaming insults at Peter, a replay of his drill sergeant in this war film.
+3|9|R|TV|The Incredible Hulk|Peter's eulogy for Mr. Weed wanders off and becomes the narration from the opening of this series.
+3|9|R|Books & stage|Mutt and Jeff|A food stall at the Renaissance fair is named "Mutton Jeff," after this early newspaper comic strip.
+3|9|R|Movies|Love and Death|Peter flirts across the fair by waving objects, including his mutton, like a silent flirtation in this Woody Allen comedy.
+3|9|R|Music|Rock and Roll Part 2|The fair's monks chant this stadium favorite as if it were solemn medieval church music.
+3|10|L|Contradictions and retcons|The station wagon is in two places|Lois and Meg have taken the red station wagon to spring break. Peter is still seen driving it back in Quahog.
+3|11|R|Brands & games|Sunny Delight|Stewie opens the fridge and lists the drinks word for word like the thirsty kids in this orange drink's old commercial.
+3|11|R|TV|The Smurfs|Stewie watches a scene that mocks how this cartoon's blue villagers use their own name in place of nearly any word.
+3|11|R|TV|Freakazoid!|Peter stops for fast food while rushing Carol to the hospital. A policeman did the same with the hero of this cartoon.
+3|11|R|TV|The Honeymooners|Stewie leaves, understands at last that a new baby is coming, and storms back in yelling like Ralph Kramden.
+3|11|R|Movies|Gone with the Wind|Stewie swears "as God is my witness" that Peter and Lois will not have a baby, borrowing Scarlett's vow never to go hungry.
+3|11|R|TV|Hogan's Heroes|Cleveland watches Stewie climb out of a robot Peter and says "I see nothing!" like Sergeant Schultz, the guard who never reports anything.
+3|11|R|Movies|Fantastic Voyage|Stewie shrinks down and flies a ship into Peter's body, the same idea as this 1966 science fiction film.
+3|12|R|Movies|Cape Fear|A freed convict follows a family to get revenge on the one who got him locked up, which is also the plot of this thriller.
+3|12|R|Books & stage|The Odd Couple|The two FBI agents describe themselves as a sloppy liberal and a tidy conservative, like the roommates in this comedy.
+3|12|R|Brands & games|Shake 'n Bake|Lois mentions cooking with this coating mix, and Stewie pipes up with "And I helped!" like the little girl in its ads.
+3|12|R|Music|Helter Skelter|Stewie finishes his banjo solo by yelling about the blisters on his fingers, as Ringo Starr does at the end of this Beatles song.
+3|12|R|TV|T.J. Hooker|When the robber asks for names, Peter says that he is this TV police officer, played by William Shatner.
+3|12|R|TV|McMillan & Wife|Peter gives Brian a fake name on the spot, and picks the title of this 1970s mystery series about a married couple.
+3|12|L|Hidden details|Lois's phone updates itself|Lois answers the FBI's call on an old phone with a dial. By the time she hangs up, it has push buttons.
+3|13|R|Books & stage|Winnie-the-Pooh|Peter climbs into a kangaroo's pouch and says that he is just like Roo, the baby kangaroo in these stories.
+3|13|R|TV|World's Wildest Police Videos|Brian finds a Fox show called "World's Sluttiest Dogs," named in the style of this network's endless "World's" specials.
+3|13|R|Books & stage|A Christmas Carol|Told to find common ground with Carter, Peter bullies a clerk like Scrooge and orders Bob Cratchit to work on the holiday.
+3|13|R|People|Tiny Tim|Cratchit asks about his son, and Peter says the boy and his ukulele will do without. He is thinking of this falsetto singer.
+3|13|R|Movies|Pretty Woman|Lois says Peter has become cultured like Julia Roberts in this film. Peter then tells Carter that there is no kissing on the lips.
+3|13|R|People|Chris Farley|Peter's failed bit of time travel ends with him smashing the furniture, like this comedian's motivational speaker Matt Foley.
+3|13|R|Movies|Dazed and Confused|Peter, Carter, and their billionaire friends bash mailboxes and lie on a school football field, like the teens in this film.
+3|13|R|Brands & games|Microsoft Windows|Bill Gates calls his helicopter by shining this software's logo into the sky like the Bat-Signal. Its colors are upside down.
+3|14|L|Hidden details|Peter picks a language from the wrong coast|Peter's African name is Swahili, which is spoken in East Africa. Nearly all the people enslaved and brought to America came from West Africa.
+3|14|L|Contradictions and retcons|Stewie forgets O.J. Simpson|A cutaway shows Stewie drinking Mai Tais with O.J. Simpson. In "The Juice Is Loose," he has no idea who O.J. is.
+3|16|L|Hidden details|Joe's house is on the wrong side|When Peter and Lois walk over to the Swansons on Christmas, Joe's house is to the left of theirs. It is normally on the right.
+3|16|L|Hidden details|The FBI quotes the football disclaimer|The agents who smash Peter's VCR recite the legal warning that airs during games, the one that bans copying the broadcast.
+3|18|L|Contradictions and retcons|Bamm-Bamm forgot how to talk|The grown-up Bamm-Bamm in the taxi can say only his own name. In the real Flintstones spin-offs, he grows up and speaks normally.
+3|19|R|TV|Fantasy Island|Brian and Stewie watch Magnum knock Higgins down and demand to be called Tattoo, the name of the small sidekick on this show.
+3|19|R|Movies|Raiders of the Lost Ark|Peter finds his little black book by setting up a beam of light and a medallion, as Indiana Jones does in the map room.
+3|19|R|Movies|The Silence of the Lambs|Stewie looks down at the woman in the well and orders her to put on lotion, as the killer does in this thriller.
+3|20|R|People|Richard Nixon|Before he boards the plane, Stewie throws up both arms in this president's pose from the day he resigned and flew off.
+3|20|R|Movies|Dude, Where's My Car?|A movie seller in the desert village offers a long, polite, and grateful local version of this stoner comedy's title.
+3|20|R|Movies|The Empire Strikes Back|Brian cuts open a dead camel to keep Stewie warm, as Han Solo does for Luke with a snow beast in this film.
+3|20|L|Behind the scenes|The last one made before the ax fell|This was the final episode produced before Fox canceled the show. Others that had been finished earlier aired after it.
+3|22|R|TV|The Honeymooners|Jackie Gleason bursts in and yells at Indiana Jones to just pick the idol up, his reaction to Norton's endless fussing on this show.
+3|22|R|Movies|The Warriors|The nuns hunt for Peter by riding around in a bus, a takeoff on the gang that prowls the city in this 1979 film.
+3|22|R|Movies|Star Trek II: The Wrath of Khan|William Shatner sings in "Fiddler on the Roof" and suddenly screams "Khan!" It is his most famous outburst from this film.
+3|22|R|Books & stage|The Picture of Dorian Gray|Stewie tells Meg that a portrait of her in the attic is getting prettier. In this novel, the painting gets uglier so the man does not.
+3|22|R|People|Dennis Miller|Stewie's loss to Sinbad on "Star Search" has a real model. This comedian also lost to Sinbad on the show.
+3|22|R|People|David Copperfield|The rabbi at Chris's bar mitzvah in Las Vegas is a magician called Rabbi Copperfeld, after this illusionist.
+3|22|L|Contradictions and retcons|Chris never needed converting|Peter tries to turn Chris Jewish in Las Vegas. In "Family Goy," Lois learns that her mother is Jewish, so Chris counted all along.
 `;

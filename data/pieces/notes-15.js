@@ -614,4 +614,10 @@
 15|10|R|Places|Yosemite National Park|The plane is passing over this California park during the fight on the landing gear.
 15|11|L|Small facts|Why the bees get steroids|Brian and Stewie sell all of their first honey and make good money. The steroids are Stewie's way of filling the shelves again.
 15|11|L|Behind the scenes|Gronk and the writers' bathroom|Longtime writer Chris Sheridan says that Rob Gronkowski famously wrecked the restroom beside the writers' room during a visit. When somebody called him on it, he laughed and admitted it.
+15|1|R|Books & stage|Hamilton|Brian says that he wrote a play about Alexander Hamilton, but not the one everybody is thinking of.
+15|4|R|TV|The Fresh Prince of Bel-Air|Peter asks Uncle Phil to throw him out of the hotel, hoping to go flying like Jazz did in this sitcom's reused clip.
+15|4|L|Hidden details|Mayor West gives away a Batman trick|Dressed as Batman with a rope, Mayor West walks past and says that is how they did it. The 1960s show faked its wall climbs by laying the set flat.
+15|12|R|Movies|A Dangerous Method|This is the film Stewie means when he brings up a movie with Keira Knightley and Michael Fassbender.
+15|18|R|Movies|Casino Royale|Peter punishes a student with the seatless chair and swinging rope from this James Bond film's torture scene.
+15|18|R|TV|Girls|A rude Sesame Street moment with Cookie Monster and Big Bird copies a much-discussed scene from this HBO comedy.
 `;

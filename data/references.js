@@ -529,7 +529,7 @@ const REFERENCES_RAW = String.raw`
 19|20|Movies|plot|Rocky|Peter says he was once an Italian boxer from Philadelphia.
 19|20|Sports|scene|Toronto Blue Jays|In Cleveland's tale, he defects from Cuba to play for this team and takes the cold weather badly.
 20|1|Movies|title|Basic Instinct|Lois gets eye surgery in an episode named like this Sharon Stone thriller.
-20|2|Movies|plot|Green Book|Jerome pictures himself as Muddy Waters in a story that spoofs this film.
+20|2|Movies|plot|Green Book|Jerome pictures himself as Muddy Drawers in a story that spoofs this film.
 20|2|Music|plot|The Doors|Peter imagines himself as Jim Morrison.
 20|2|Music|plot|Elton John|Stewie imagines himself as this piano-playing star.
 20|2|Music|scene|Surfin' Bird|Peter's tribute to four lads from 1962 turns out not to be about The Beatles.

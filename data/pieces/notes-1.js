@@ -258,4 +258,36 @@
 1|7|L|Behind the scenes|Van Patten plays his old part|Dick Van Patten voices Tom Bradford, the father he played on "Eight Is Enough." Mary Scheer voices Mary Bradford.
 1|7|L|Hidden details|The guest star had his own pet food company|Dick Van Patten was an ideal guest for a story about Brian. The "Eight Is Enough" father was an animal lover who co-founded the pet food company Natural Balance in 1989.
 1|7|L|Hidden details|The Fonz was behind MacGyver|Peter writes to MacGyver one episode after he meets the Fonz. The two heroes have a real link, because Henry Winkler was an executive producer of "MacGyver."
+1|1|R|Movies|Casablanca|The stag party film is called "Assablanca," and its actors borrow lines from the famous airport goodbye in this classic romance.
+1|1|R|Brands & games|Fox|A Fox guard grabs a weapon from a rack marked "Just One Gun." It twists the network's slogan of the time, "Just One Fox," which is on his uniform.
+1|1|R|Movies|Forrest Gump|Stewie borrows this film's line comparing life to a box of chocolates, one more nod to Tom Hanks in the same episode.
+1|1|L|Hidden details|Brian's newspaper changes names|Brian swats Peter with a paper called the "Daily Informant." Once it is lying on the table, the same paper is the "Daily Times."
+1|1|L|Hidden details|The TV at the party has no plug|Look behind the television the guys watch at the stag party. It has no cord at all, yet it works fine.
+1|2|R|Brands & games|NBC|Peter mutters "Must See TV!" in his sleep during his television withdrawal. That was this network's slogan for its big comedy nights.
+1|2|R|History & news|World War II|A German sausage seller attacks a Polish one, takes his stand, then eyes the Czech one. It is the run-up to this war, acted out with festival food.
+1|2|L|Hidden details|Shatner's last words are a Trek joke|As he dies, William Shatner asks God to beam him up. It is a twist on "Beam me up, Scotty," the line everyone links to Captain Kirk.
+1|3|R|Brands & games|Purina Chuck Wagon|Brian chases a tiny covered wagon, just like the dog in this pet food's old commercials.
+1|3|L|Hidden details|Peter's lost watch keeps coming back|Peter loses his watch at the start of the episode, but it pops on and off his wrist for the rest of the story.
+1|4|R|People|Antonio Salieri|Stewie screams "E-flat, Salieri" at a piano student who hits a wrong note. The real Salieri was a composer remembered as Mozart's rival.
+1|4|R|Movies|Field of Dreams|The Pawtucket Patriot comes alive on a beer label and inspires Peter to build a basement bar, as a voice inspires a ball field in this film.
+1|4|R|TV|Home Improvement|Peter compares himself to Tim Allen partly because they both build things, a nod to the handyman Allen played on this sitcom.
+1|4|L|Hidden details|Stewie teethes with a full set of teeth|The plot is about Stewie getting his very first teeth, but he can be seen with a whole mouthful while he complains about them.
+1|5|R|Movies|Full Metal Jacket|Stuck for something to say to a Japanese ballplayer, Peter blurts out a streetwalker's well-known line from this Vietnam War movie.
+1|5|R|TV|Mickey Mouse|The moment Peter says "copyright infringement," he turns into this Disney star, complete with the high voice and laugh.
+1|5|R|Music|Wham!|Peter settles in for a "Biography" about "that other guy" from this pop duo. He means Andrew Ridgeley, the partner overshadowed by George Michael.
+1|5|R|History & news|Lindbergh kidnapping|Trapped listening to Lois and Bonnie chat, Stewie says he envies the baby in this notorious 1932 case.
+1|5|R|Brands & games|KFC|Joe calls his barbecue "finger-suckin' good," which is one word away from this chicken chain's slogan.
+1|5|R|Music|They Can't Take That Away from Me|Peter, sulking because Joe has won over his friends, starts listing things Joe cannot have, in the words of this Gershwin standard.
+1|5|L|Hidden details|Joe's uniform demotes him|Joe says that he is a police lieutenant, but the stripes drawn on his uniform belong to a much lower rank.
+1|6|R|Movies|Indecent Proposal|After Lois gambles away the car, Peter's plan is to find a millionaire who will pay for a night with her, the plot of this 1993 drama.
+1|6|R|History & news|Purchase of Manhattan|Peter expects to outsmart the tribe because of the old story that Native Americans sold this island to the Dutch for just $24.
+1|6|L|Hidden details|The scoutmaster shouts with a closed mouth|As he runs from Chris's soapbox car, the scoutmaster yells that Griffin is disqualified. His lips never move.
+1|7|R|Books & stage|The Merchant of Venice|Brian asks the court whether a scratched dog's leg does not shake. It is a canine version of Shylock's speech about being pricked and bleeding.
+1|7|R|TV|Star Trek: The Next Generation|When Lois knocks on the bathroom door, Brian answers with a single grand "Come," as Captain Picard does from his ready room.
+1|7|R|Movies|The Sound of Music|Peter stops Brian from driving off by holding up a car part he removed, the same trick the nuns play on the Nazis in this musical.
+1|7|R|Movies|Lady and the Tramp|Thrown out of a Sicilian restaurant, Brian meets this film's two dogs over their famous plate of spaghetti.
+1|7|R|Movies|Raiders of the Lost Ark|Brian's hunt for a hiding place from the police copies a scene from this adventure, but what he discovers is a sitcom star.
+1|7|R|People|Joyce DeWitt|Brian stumbles on this "Three's Company" actress while hiding from the police, as if she were a forgotten relic.
+1|7|R|TV|Match Game|Meg says it is hot, and the whole family shouts back "How hot is it?" like the studio audience on this game show.
+1|7|R|Movies|Midnight Express|A dog visits Brian in jail and flashes him through the glass, copying a prison visit from this 1978 drama.
 `;

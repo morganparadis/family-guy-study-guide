@@ -664,4 +664,15 @@
 14|11|L|Small facts|A question from the white void|Floating in the void, Mayor West acts as if Peter has phoned in to a talk show and asks whether his radio is turned down.
 14|11|L|Small facts|They pray before opening the mail|The Griffins say a prayer over their bank statement. It is bad news anyway, so they own up to bullying somebody online.
 14|11|L|Behind the scenes|Late night at Denny's|Fred Tatasciore voices the drunk customer in the Denny's scene with the unlucky egg.
+14|3|R|TV|Star Trek|The two Teds play chess on a stack of small boards, just like the three-level game that Kirk and Spock enjoy on this show.
+14|5|R|Movies|Apollo 13|Brian pictures Chris as a thoughtful flight director at mission control, in a scene modeled on this space drama.
+14|6|R|People|Queen Latifah|Meg enters the wrestling ring as "Teen Laqeefa," a pun on the name of this rapper and actress.
+14|6|R|Movies|Casino Royale|Peter says that his sister put him in the chair with no bottom, the one used for the painful torture scene in this James Bond film.
+14|10|L|Hidden details|The awkward airport statue|As the guys land in Korea they pass a statue of an airship rising off a globe. The DVD commentary jokes about how much it looks like private parts.
+14|14|L|Contradictions and retcons|Jerome should not be pouring drinks|The new drinking age is 50, and Jerome was said to be 42 in "Baby Got Black." He still gets to serve Brian.
+14|14|R|Music|Juicy|Before drinking hot sauce on a dare, Peter dedicates it to teachers who doubted him, as the Notorious B.I.G. does at the start of this song.
+14|14|R|Movies|WarGames|Chris's hacking adventure is modeled on this 1983 film, in which a teenager breaks into a military computer.
+14|14|R|TV|The Office|Stewie sits on an exercise ball and talks about it like Dwight Schrute, who brought a "fitness orb" to work on this sitcom.
+14|15|R|Movies|Fatal Attraction|In Stewie's dream, Glenn Close serves boiled rabbit. It is a dark joke about what her character does to a pet in this thriller, and Stewie misses it.
+14|18|R|TV|The Daily Show|The jokes about a roast beef chain that makes people sick follow Jon Stewart's running gag about Arby's on this program.
 `;

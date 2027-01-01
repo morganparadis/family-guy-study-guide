@@ -735,4 +735,40 @@
 20|6|L|Hidden details|Stewie went to the wrong Burlington|The real Burlington Coat Factory is not a Vermont business. Its home is another Burlington, the one in New Jersey.
 20|6|L|Hidden details|Stewie's snack used to clean walls|The Play-Doh that Stewie eats with a classmate began as something much less tasty. The same goop was sold in the 1930s for wiping soot off wallpaper.
 20|6|L|Hidden details|Nobody in the band is Hootie|The group behind this episode's title is named for two of the members' college friends. One had owlish glasses, and the other had puffy cheeks. Neither was in the band.
+20|1|R|People|Stevie Wonder|Pretending to be blind onstage, Lois sways her head like this singer.
+20|1|R|People|Eminem|Lois sells a colon cleanser called the Eminemina, and its ad is stuffed with nods to this rapper's songs and his film 8 Mile.
+20|2|L|Behind the scenes|Credited without a word|Mike Henry is listed as the voice of Cleveland, though Cleveland says nothing here. The episode was held over from the season before.
+20|3|R|Music|I'm Gonna Be (500 Miles)|Quagmire's engagement toast to Carrie draws on this Proclaimers song about walking a very long way for love.
+20|4|R|TV|Diff'rent Strokes|While living in the 1980s, Peter borrows Arnold's suspicious catchphrase from this sitcom.
+20|4|R|People|Charlie Chaplin|When Peter tries living in the 1910s, his outfit makes him look like this silent film star.
+20|6|R|Music|The Wheels on the Bus|Stewie sings this children's song as if it were an Italian opera.
+20|6|L|Small facts|Joe's street mix-up|Joe did not know that 10th Street and 10th Avenue are different places, which is a bad thing for a police officer to miss.
+20|6|L|Small facts|Joe has bird plumbing|Joe says that he has a cloaca, the single all-purpose opening found in birds and reptiles.
+20|7|R|TV|The Love Boat|Stewie introduces the mansion's guests as they arrive in the style of this cruise ship series.
+20|8|R|Movies|The Shawshank Redemption|A boy Stewie meets in detention is a small version of Red, Morgan Freeman's wise prisoner. Josh Robert Thompson, the show's regular Freeman impressionist, does the voice.
+20|8|R|Books & stage|O Captain! My Captain!|The brewery workers climb onto their desks and salute Peter as "O Fatman! My Fatman!" It bends Walt Whitman's poem the way the students use it in Dead Poets Society.
+20|8|L|Callbacks across seasons|Standing on desks again|The brewery's desk salute to Peter is the show's second take on the Dead Poets Society ending. "Fast Times at Buddy Cianci Jr. High" did it first.
+20|9|R|Places|Nighthawks|The opening shows a late-night place called Dreary's, drawn to look like the lonely diner in this famous Edward Hopper painting.
+20|9|R|People|Humphrey Bogart|Mort and Ernie the Giant Chicken are called Bogie and Bacaw. Bogie was this film noir star's nickname.
+20|9|R|People|Lauren Bacall|Ernie the Giant Chicken goes by Bacaw, which turns the name of Bogart's wife and costar into a chicken noise.
+20|9|R|Sports|St. Louis Cardinals|The crooked churchman is named Cardinal Saint Louis, which is this baseball team's name turned around.
+20|9|R|Movies|King Kong|Brian's Red Wiener passes along news of a huge gorilla that got loose in New York and grabbed a woman. That is the plot of this 1933 monster movie.
+20|9|R|Books & stage|Oliver Twist|Marion says that he was once punished for wanting a second helping of food, just like the hungry orphan in this Dickens novel.
+20|12|R|Movies|Sully|Quagmire takes credit for landing a jet on the Hudson River. Nobody at the reunion knows the real story or has seen this Tom Hanks movie about it, so he gets away with it.
+20|12|R|Brands & games|Mothers Against Drunk Driving|Lois grumbles under her breath about Quagmire's airplane comparisons. He asks if she belongs to "mutterers against drunk driving," a pun on this group.
+20|14|R|TV|That's So Raven|A raven brings Lady Yellowsnow a note that says she is tripping. Her husband's comment is the name of this Disney Channel sitcom.
+20|14|R|Brands & games|Starbucks|King Yellowsnow picks up a modern coffee cup in his castle. In 2019, a stray takeout cup was left in a real Game of Thrones scene, and everybody blamed this chain.
+20|14|R|Music|Shave and a Haircut|In the Big Little Lies story, birds keep flying into Peter's glass house. Their thumps tap out the rhythm of this old seven-note jingle.
+20|16|R|Music|Lucy in the Sky with Diamonds|Lois works this Beatles title into her pitch when she tries to buy drugs from high school students.
+20|16|R|Movies|Superman|Lois's withdrawal nightmare copies General Zod's trial from this 1978 movie. She doesn't recognize it and guesses that it came from "a Spider-Man."
+20|16|R|Movies|Fargo|Cleveland admits that he was ready to be rid of the ping-pong table and brings up this crime movie's famous wood chipper.
+20|17|R|TV|The Incredible Hulk|Lois warns her kidnappers that they wouldn't like her when she's groceries. It is a mangled version of Bruce Banner's warning about getting angry.
+20|17|R|Brands & games|iPad|One of the men holding Lois wants to give her a tablet to keep her quiet, the way worn-out parents do with small children.
+20|17|R|Brands & games|Bud Light|The vows from Peter's first wedding included a line from the beer's "Whassup!" ads, in which friends yell the word at one another over the phone.
+20|18|L|Hidden details|Another world inside the walls|A running gag says that the walls of the Griffin house hide a backward version of the family. In that world, Stewie is on fire and Peter reads.
+20|18|R|Brands & games|Miller Lite|Quagmire and Cleveland bicker over whether the beer tastes great or is less filling. Its TV ads staged that same fight for years, beginning in the 1970s.
+20|19|L|Hidden details|Cake or wildfire|Stewie asks Rupert to choose between a simple cake and burning down Napa for the gender reveal. Smoke devices at real reveal parties have started large wildfires.
+20|19|R|Movies|Hannah and Her Sisters|Stewie says that Martin Luther King Jr. would never stop throwing up if he saw what is done in his name. In this Woody Allen film, the same line is about Jesus.
+20|20|R|Movies|The Big Lebowski|Preston drifts through the sky like the Dude in this film's dream scene, then mentions that he has never watched it.
+20|20|R|Music|The Man in Me|This Bob Dylan song plays while Preston floats through the sky. The Big Lebowski used it for the same kind of dream.
 `;

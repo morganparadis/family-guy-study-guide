@@ -2914,7 +2914,7 @@ const CUTAWAYS_RAW = String.raw`
 23|5|The crows were scared|Meg Griffin|Two crows take Bethenny Frankel for a scarecrow.|Bethenny Frankel|birds real housewives skinnygirl cornfield
 23|5|George Santos|Meg Griffin|The show's version of George Santos rattles off claims that contradict one another.|George Santos|congressman politician liar new york
 23|5|Peter's two sons|Peter Griffin|Peter says he has lost his daughter and pictures family life with a pair of boys.||meg brothers father imagination chicken
-23|6|Caillou season finale|Stewie Griffin|Caillou ends its season with a scene modeled on the last moments of The Sopranos.|Caillou; The Sopranos|diner cut to black onion rings cartoon
+23|6|Caillou season finale|Stewie Griffin|Caillou ends its run with a scene modeled on the last moments of The Sopranos.|Caillou; The Sopranos|diner cut to black onion rings cartoon
 23|6|Pete Davidson's love life|Stewie Griffin|The show's version of Pete Davidson reveals how he does so well at dating.|Pete Davidson|comedian snl girlfriends tattoos advice
 23|6|Jim Halpert as Jack Ryan||John Krasinski plays a spy exactly the way he played his old office character.|Jack Ryan; The Office|john krasinski smirk camera action
 23|7|Inventing Oktoberfest|Meg Griffin|German business leaders brainstorm ways to convince the world that they are fun people.|Oktoberfest|beer lederhosen meeting history image

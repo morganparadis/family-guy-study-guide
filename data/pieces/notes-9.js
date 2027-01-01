@@ -637,4 +637,60 @@
 9|8|L|Small facts|How Brian gets free|Brian wins Stewie over by telling him that a boy can get along without a dog, but not without a father.
 9|10|L|Small facts|A 30-day sentence|The judge does not send Peter and Brian to jail for the trouble at the movies. They have to go to meetings for 30 days.
 9|10|L|Small facts|Why Peter and Brian bring beer|Peter and Brian decide that the other people at the meetings have nowhere to drink without being judged, so they show up with cases of beer.
+9|1|L|Hidden details|Quagmire is in two places|Quagmire drives off with Stephanie's body in his trunk, yet he is standing by Peter as Lois and Diane leave. The DVD version removes the extra Quagmire.
+9|1|L|Hidden details|Meg and Tom escape the maze early|Meg and Tom Tucker are in the crowd that finds Muriel dead, although both were supposed to be stuck in the maze.
+9|1|L|Hidden details|Joe joins in while knocked out|Joe is supposed to be unconscious when the group goes down to the second secret room. He can be seen at the back anyway.
+9|1|L|Hidden details|Diane's knife has no table setting|Diane says that she took a knife from the dinner table. Her own flashback shows that no silverware was laid out.
+9|1|L|Hidden details|The cliff behind the mansion|The mansion backs straight onto a cliff when the guests arrive. By the end, there is a good stretch of land behind it.
+9|1|L|Behind the scenes|The first one shown in high definition|This was the first episode to air in widescreen HD. "It's a Trap!" was made that way earlier, but it did not air until the end of the season.
+9|1|L|Quahog history|How Seamus says he lost his limbs|Seamus blames James Woods for his missing arms and legs. In his story, the show's version of Woods was on acid, mistook him for a steak, then grilled and ate them.
+9|1|R|Movies|Indiana Jones and the Temple of Doom|Stephanie starts to bleed just as Brian pops a champagne cork, like a shooting at a nightclub early in this film.
+9|1|R|Books & stage|Pinocchio|Seamus's story about how he was made follows the tale of the wooden puppet who comes to life.
+9|1|R|Movies|Strangers on a Train|Peter says "criss-cross" when James Woods is found dead, the phrase used for a murder swap in this Hitchcock thriller.
+9|1|R|TV|Inspector Gadget|Wearing a suit of armor, Peter calls for "Go-go Gadget skis," the cartoon detective's way of turning on his tools.
+9|1|R|Music|Hava Nagila|Peter hums this tune as the group carries Joe upstairs. It is played when guests of honor are lifted in chairs at Jewish celebrations.
+9|1|R|Movies|Psycho|Dr. Hartman makes the shrieking violin sound from this film's shower scene when he pretends to attack Seamus.
+9|2|L|Hidden details|A table arrives with the paper bag|Brian says he would rather stare at a paper bag. One appears beside the stereo, on a table that was not there a moment earlier.
+9|2|R|Movies|The Kentucky Fried Movie|Rush Limbaugh's American-made appliances break one after another, like the vanishing household goods in the "Zinc Oxide and You" sketch.
+9|3|R|TV|Doctor Who|Peter mentions an owl named "Doctor Hoo," a pun on this long-running British series.
+9|3|R|People|Joseph McCarthy|Carter compares a private problem to this senator, who spent the 1950s hunting for anything "red," meaning communist.
+9|3|R|Movies|Say Anything...|Peter holds up a boombox and sings "Surfin' Bird," copying John Cusack's romantic gesture under a window.
+9|3|R|Movies|Taken|Carter says that the woman on his boat is one whom Liam Neeson did not manage to rescue in this thriller.
+9|4|L|Hidden details|Candy with fake brand names|The Halloween haul includes Kookie Nut Pops for Tootsie Pops, a 64 Thousand Dollar Bar for 100 Grand, and Dawkin's Peanut Butter Disks for Reese's Cups.
+9|4|R|TV|Batman|Mayor Adam West gives candy to a child in a Batman costume. The real West played that hero on TV in the 1960s.
+9|4|R|Movies|The 'Burbs|Stewie's tumble off the roof as he takes aim at the bullies copies a fall in this Tom Hanks comedy.
+9|5|L|Hidden details|Lois has no belly button|Lois boxes in front of a mirror in a sports bra, and the artists forgot to give her a navel.
+9|5|L|Hidden details|The man behind Quagmire grows hair|A bald man in a purple shirt sits behind Quagmire at the boxing bar. After Lois is picked to fight, he has hair and a red shirt.
+9|5|R|People|Muhammad Ali|The newspaper photo of Lois over her beaten opponent copies the famous 1965 picture of this champion standing over Sonny Liston.
+9|5|R|Movies|Action Jackson|Tom Tucker introduces a boxer as "Deirdra 'Action' Jackson," after this 1988 Carl Weathers movie.
+9|6|L|Banned, cut, and changed|The separate beds had to wait|A side plot about Peter and Lois getting separate beds was cut from this episode. It was used a season later in "Mr. and Mrs. Stewie."
+9|7|L|Hidden details|The blood trail cleans itself up|Brian and Stewie drag Dan into a closet and leave a thick trail of blood. It is gone once they shut the door.
+9|7|L|Hidden details|A missing house on Spooner Street|Cleveland's old house cannot be found in the overhead shots of the neighborhood.
+9|7|R|Books & stage|Curious George Rides a Bike|Stewie talks about the monkey folding newspapers into boats, which happens in this 1952 picture book.
+9|8|L|Hidden details|Dr. Hartman's tan fades fast|Dr. Hartman comes back from Cancun with a deep tan. In the next scene, he is as pale as ever.
+9|8|L|Hidden details|Night and day at the Clam|It is dark outside the Drunken Clam, but the window behind Quagmire shows daylight when Charles in Charge comes on.
+9|8|R|TV|Woody Woodpecker|Full of Red Bull, Peter laughs at high speed and says that it is this cartoon bird's laugh.
+9|8|R|TV|The Simpsons|Sick Peter turns yellow and says he could go on for 20 more years, a jab at this show's color and its long run.
+9|8|R|TV|Mystery Science Theater 3000|Quagmire and Joe make fun of the Charles in Charge opening as it plays, the way this show's hosts heckle bad movies.
+9|9|L|Hidden details|A faucet with no sink|In the "Child of the Month" news story, the kitchen in Angus Reid's house has a faucet but nothing under it to catch the water.
+9|9|R|Movies|Lethal Weapon|Lois's odd example of a drugged, topless woman on a windy balcony describes this action film's opening scene.
+9|11|L|Hidden details|Herbert's rank drops|Herbert says he was a lieutenant in World War II. The uniform he puts on later has a corporal's stripes.
+9|11|L|Hidden details|Franz's clocks turn into pictures|Franz offers Peter a clock from a wall that holds three. During the fight, pictures of a church, a pine tree, and a castle hang there instead.
+9|11|L|Hidden details|Peter's gunshot wound heals itself|Chris shoots Peter in the arm by accident. A few moments later, as Chris finds the window, the arm looks fine.
+9|13|R|Movies|Field of Dreams|Mayor West tries to vanish into a cornfield, as the ghostly ballplayers do in this baseball film.
+9|15|L|Contradictions and retcons|Where is Carol's baby?|Carol had a son in "Emission Impossible," with Peter and Lois helping at the birth. He is nowhere to be seen here, and nobody explains why.
+9|15|R|Books & stage|Calvin and Hobbes|Peter packs toys and cans of tuna when he tries to run away. Calvin took tuna along for his tiger, Hobbes.
+9|16|L|Behind the scenes|A real astrophysicist checked it|Neil deGrasse Tyson is credited as this episode's scientific consultant. He later hosted Cosmos, which Seth MacFarlane helped produce.
+9|18|L|Hidden details|Han's pants pull themselves up|Han's pants are down while he is being thawed out. They are back up by the time he falls off the carbonite slab.
+9|18|L|Behind the scenes|The one Dominic Polcino did not direct|Polcino directed the first two Star Wars parodies. This is the only one of the three that he did not.
+9|18|L|Callbacks across seasons|Ackbar's line was teased first|In "Something, Something, Something, Dark Side," an OnStar operator takes Luke for Admiral Ackbar, so he plays along with "It's a trap!"
+9|18|L|Hidden details|The original Ewok song|The ending uses "Yub Nub," the Ewok party song from the first release of Return of the Jedi. George Lucas replaced it in the 1997 special edition.
+9|18|L|Banned, cut, and changed|Vader's hotel trouble was DVD only|Fox's first airing dropped Vader telling the Emperor that his room would not be ready until 4, along with the Emperor shocking children in a pool.
+9|18|L|Banned, cut, and changed|More jokes that Fox left out|The first airing also lost snow shovels worn as helmets, the Emperor sketching a circle on a napkin, and Rallo reading The Cat in the Hat.
+9|18|L|Banned, cut, and changed|A subtitle only TV viewers saw|The broadcast added a subtitle in which C-3PO tells the Ewoks to cook the blond one first. It is missing from the DVD.
+9|18|R|Music|Low Rider|This War song plays as Han rolls down his window to talk to some women.
+9|18|R|Music|Get Ready for This|Han steps on a boombox and sets off this 2 Unlimited dance hit, a favorite at sports arenas.
+9|18|R|Movies|Wilhelm scream|The Sarlacc's first victim lets out this stock scream, which the real Star Wars films also use often.
+9|18|R|Movies|Pee-wee's Big Adventure|Pee-wee Herman's cameos refer to this film, where he hunts for his stolen bicycle and then plays a bit part with a dubbed voice.
+9|18|R|Brands & games|LucasArts|The Ewoks call C-3PO "Gold Guy," which was also the nickname of the golden figure in this game company's logo.
 `;

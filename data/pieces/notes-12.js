@@ -616,4 +616,42 @@
 12|16|R|TV|He-Man and the Masters of the Universe|Peter thinks about opening Quagmire's package in case there are action figures from this cartoon inside.
 12|16|R|Books & stage|Fiddler on the Roof|It comes out in passing that Joe is in a production of this musical, and nobody shows any interest.
 12|7|L|Small facts|The duo starts with a houseguest|Peter and Quagmire find their sound only because Quagmire is staying with the Griffins. He is hiding from somebody he locked eyes with at a bar.
+12|2|R|Movies|The Sound of Music|Chip sews the kids clothes out of curtains and then tips them out of a boat, two things Maria does with the von Trapp children.
+12|3|R|Movies|Eyes Wide Shut|Quagmire and Sonja have plans for a "Browneyes Wide Shut" party, a crude pun on this Tom Cruise film about secret masked parties.
+12|4|R|Movies|A Christmas Story|Meg's long, slow-motion "fudge" copies the scene in this holiday comedy where Ralphie says a much worse word.
+12|4|R|Brands & games|Mike Tyson's Punch-Out!!|Meg, Quagmire, and Peter turn up inside a game modeled on this 1987 Nintendo boxing classic.
+12|4|R|TV|Saved by the Bell|Principal Shepherd scolds Zack Morris for freezing time to talk to the camera, a trick Zack used constantly on this sitcom.
+12|4|R|Books & stage|The Three Little Pigs|Peter tries to have a serious talk with Brian about this nursery tale while taking off his clothes.
+12|4|R|TV|Star Trek: The Next Generation|As a living heap of garbage, Peter plans to assimilate a new smell into his own, talking like the Borg from this series.
+12|4|R|Music|Kiss on My List|Mental Mike tells Meg that her kiss is not on his list, turning this 1980 Hall & Oates song into an insult.
+12|4|L|Contradictions and retcons|Quagmire was young in 1986|Quagmire's story about his school bully is set in 1986. He is supposed to be 61, and "Meet the Quagmires" shows him as a grown man in the 1980s.
+12|5|R|Books & stage|Romulus and Remus|Stewie's remark about Italians killing their brothers points to this legend, in which Romulus kills his twin and founds Rome.
+12|5|R|Movies|The Godfather Part II|Stewie's coldness toward Chris recalls Michael Corleone in this film, who has his own brother Fredo killed.
+12|5|R|Movies|Back to School|Peter distracts shipyard workers with a sign about Tony Danza, a trick based on a scene in this Rodney Dangerfield comedy.
+12|5|R|TV|Downton Abbey|The show invents a parody called "Downton Syndrome," playing on the title of this British drama about a grand house.
+12|6|L|Callbacks across seasons|Human Brian went the same way|Brian is killed by a car, the same end that the human version of him met in "Road to the Multiverse."
+12|6|R|Brands & games|Meineke|Stewie covers for his tears by saying that he paid too much for a muffler, a nod to this repair chain's long-running ads.
+12|8|L|Behind the scenes|The cast lied to their families|To keep Brian's return a secret, cast members misled even their own relatives, according to the DVD commentary on "Life of Brian."
+12|10|R|Movies|Jurassic Park|Jack waves sparklers to draw the giant's attention, like the flare trick used on the Tyrannosaurus in this film.
+12|10|R|Movies|Fun and Fancy Free|Sliding down the beanstalk while others saw through it recalls the "Mickey and the Beanstalk" half of this 1947 Disney film.
+12|10|R|Books & stage|Mary Had a Little Lamb|Jack's newspaper reports that a woman named Mary has given birth to a lamb, a very literal reading of this nursery rhyme.
+12|11|R|TV|Cheers|When Peter's shadow enters the Clam, the whole bar yells "Shadow!" It is the greeting Norm always got on this sitcom.
+12|12|R|Movies|Airplane!|Peter beats up a string of pests while rushing to a toilet, copying the pilot who fights off airport solicitors in this spoof.
+12|12|R|Movies|National Lampoon's Animal House|Stewie imagines having a funny brother who yells "Food fight!" It was John Belushi's rallying cry in this college comedy.
+12|12|R|Movies|The Seven Year Itch|Evelyn stands over a street grate and her skirt blows up, like Marilyn Monroe's white dress in this 1955 film.
+12|12|R|Movies|Cocoon|Meeting the elderly Evelyn, Peter calls her "Cocoon" and says he has no rocks to make her stronger. In this film, alien pods make old people feel young.
+12|13|R|TV|Iron Chef|One of the cutaway characters crowding the living room is "Iron Man Chef," a blend of this cooking contest and the Marvel hero.
+12|13|R|TV|American Idol|Peter says that Carrie Underwood won her job in a contest. The singer took first place in this show's fourth season.
+12|15|R|TV|This Is Your Brain on Drugs|Peter's anti-smoking ad imitates this 1980s public service spot, which compared a brain on drugs to an egg in a frying pan.
+12|16|R|Movies|Brokeback Mountain|Stewie finds Brian watching a Western and asks whether the cowboys get together, thinking of this romance between two ranch hands.
+12|16|R|History & news|Schrodinger's cat|Peter defends opening a box by describing two universes, one for each choice. He is mangling this physics puzzle about a cat both alive and dead.
+12|16|R|History & news|Hatfield-McCoy feud|A gag features the man who lived between these two families, whose bloody feud ran for years along the West Virginia and Kentucky border.
+12|17|R|Movies|An Inconvenient Truth|A documentary about Weird Al Yankovic is called "An Inconvenient Tooth," a pun on Al Gore's climate change film.
+12|17|L|Hidden details|An eye through the glasses|Peter pulls one of his eyes right out of his head without taking off his glasses first.
+12|18|R|Brands & games|Little Caesars|Joe hallucinates his friends as a pizza, and Quagmire says "Pizza, pizza," the slogan of this chain.
+12|18|R|TV|Girls|Peter watches an HBO series called Boys, a flipped version of this comedy about young women in New York.
+12|19|R|Movies|Cast Away|Brian grows long hair and a beard and spears a fish on the lawn, like Tom Hanks on his island in this film.
+12|20|L|Contradictions and retcons|The bear's voice did not quit for that|Quagmire says Seth MacFarlane dropped the talking bear on The Cleveland Show because it was not funny. MacFarlane really left to make his film Ted.
+12|21|L|Hidden details|Mort's spot goes to Cleveland|Mort suddenly becomes Cleveland partway through the theme song, a slip in the animation.
+12|21|L|Hidden details|Stewie's room switches back and forth|In the changed past, Stewie's room is full of TV equipment. For one shot by the window, his crib and baby furniture return, then vanish again.
 `;

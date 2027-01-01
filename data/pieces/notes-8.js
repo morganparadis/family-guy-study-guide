@@ -446,7 +446,7 @@
 8|16|L|Hidden details|Friends in the headset|Listen at the end of Peter's game and Quagmire and Joe can both be heard insulting his playing.
 8|16|L|Banned, cut, and changed|Hawking's insult was softened|Fox and Adult Swim have Stephen Hawking call Tricia Takanawa a common insult. The uncensored version uses an anti-Asian slur instead.
 8|16|L|Behind the scenes|Joseph Lee's first as director|Joseph Lee, formerly an assistant director and storyboard artist, directed his first episode. John Viener wrote it, after "Jerome Is the New Black."
-8|16|L|Behind the scenes|The crossover ad fooled fans|Fox released pictures of the Griffins with American Dad!'s Smiths and outside the King of the Hill house. When no crossover aired, the publicity was called an April Fools' prank.
+8|16|L|Behind the scenes|The crossover ad fooled fans|Fox released pictures of the Griffins with American Dad!'s Smiths and outside the King of the Hill house. No crossover aired that night, and the publicity was called an April Fools' prank. The scenes were real, though, and turned up three seasons later in "Bigfat."
 8|16|L|Behind the scenes|Jason Mraz and Anne Hathaway guest|Singer Jason Mraz and Anne Hathaway both lend their voices. Hathaway plays herself as an Oscar presenter.
 8|16|L|Hidden details|Hawking drops the act|During a Channel 5 interview the show jokes that Stephen Hawking has been faking, as he leaps from his wheelchair and goes surfing.
 8|16|L|Hidden details|Mayor West punches Orion|Mayor West sends an angry letter to outer space, then flies up with a jetpack and a fishbowl helmet to punch a constellation.
@@ -857,4 +857,46 @@
 8|13|L|Small facts|Brian reads about the tryouts|Stewie only hears about the American "Jolly Farm" because Brian remembers seeing a story about it in the local paper.
 8|13|L|Small facts|Karina's life story is a lie|Stewie wins over the producers at his audition by telling them a personal story, and he makes up every bit of it.
 8|13|L|Small facts|Julie's mother has the last word|Stewie does not get to explain himself to Julie. After the big reveal, her mother will not let the two of them talk.
+8|0|R|Movies|Breakin'|Ozone and Turbo, the dancers from this 1984 film, appear as Peter describes the sequel's plot about saving a rec center.
+8|0|R|Movies|The Wizard of Oz|Brian does a bit of the Cowardly Lion when he learns that Lois's old friend Naomi is coming over.
+8|1|R|TV|Dynasty|In the dog universe, Brian introduces himself as Blake Carrington, the oil tycoon from this 1980s soap.
+8|2|R|Movies|The Kentucky Fried Movie|The shower scene is close to one in this 1977 sketch comedy film.
+8|2|R|Movies|The Empire Strikes Back|Peter asks his father's ghost to send him to the Dagobah system, as Obi-Wan's spirit does for Luke.
+8|3|R|Movies|Raiders of the Lost Ark|Vladimir Putin pulls out something scary that turns out to be a coat hanger, the same fake-out used by the Nazi Toht.
+8|3|R|Movies|Stripes|Putin's story about soldiers of fortune invading Czech territory is the plot of this Bill Murray army comedy.
+8|3|R|Brands & games|Russian nesting dolls|Stewie dolls keep popping out of bigger Stewie dolls, like the wooden toys sold as souvenirs in Russia.
+8|3|R|Movies|Dead Poets Society|Quagmire has Peter shut his eyes and describe what he sees, as Robin Williams's teacher does with a shy student.
+8|3|L|Hidden details|The joke in the name Improvda|Quagmire's first name for the improv group plays on "pravda," the Russian word for truth. It was also the name of the Soviet Communist Party's newspaper.
+8|4|R|Movies|Air Force One|Peter orders Brian off his plane with Harrison Ford's best-known line from this thriller.
+8|5|L|Small facts|Meg has a worse monkey|Meg reveals that an evil monkey lives in her closet too. Hers is bigger and more muscular, with black fur.
+8|5|R|Movies|Raiders of the Lost Ark|Chris has "HATE YOU" written on his eyelids. In this film, a student flirts with Indiana Jones by writing "LOVE YOU" on hers.
+8|5|R|Movies|Saw|Stewie's cruel threat against Brian's siblings was inspired by this horror series, according to the DVD commentary.
+8|5|R|Books & stage|The Incredible Hulk|The broken Miley robot shouts "Miley smash!" in the style of the green giant.
+8|5|R|Movies|The Matrix Reloaded|The Evil Monkey is caught in midair after falling from a skyscraper, as Neo catches Trinity in this sequel.
+8|5|R|Movies|Return of the Jedi|Chris crushes Peter's head between two swinging logs, the way the Ewoks flatten an Imperial walker.
+8|5|R|TV|Road Runner|Chris's bait, a pile of "free monkey seed," is the kind of trap Wile E. Coyote sets for his bird.
+8|7|R|Movies|Airplane!|Jerome and Quagmire trade lines in jive, a nod to the two passengers who need subtitles in this comedy.
+8|7|R|TV|Diff'rent Strokes|Jerome uses Gary Coleman's "What you talkin' about?" catchphrase from this sitcom, and Peter laughs when he recognizes it.
+8|8|L|Hidden details|The TV works by itself|Brian shows the town a video about animals. The set turns on and off at the right moments, but he is not holding a remote.
+8|8|R|Books & stage|Who's on First?|Peter and Lois's mix-up over "PETA" and "Peter" works like this Abbott and Costello routine, where names sound like ordinary words.
+8|9|L|Hidden details|Carter wakes up without a pulse|The heart monitor shows a flat line as Carter comes out of his coma. It starts beating again only the next time it talks.
+8|9|R|Movies|Glengarry Glen Ross|Peter fires a whole room to get its attention, then fires it again. Alec Baldwin's ruthless sales boss inspired the speech.
+8|11|L|Hidden details|Wesley Snipes in a women's prison|Meg says that Wesley Snipes was a fellow inmate. She was locked up in a women's prison, so he should not have been there.
+8|11|L|Hidden details|Meg's tattoos wash right off|Meg comes home from prison covered in tattoos. By the last scene, every one of them is gone.
+8|11|R|Movies|American History X|Meg hurts Peter's teeth against a step, a tamer echo of this drama's most brutal scene.
+8|11|R|History & news|2004 presidential election|Two Black cellmates ask Meg whether she was also arrested for trying to vote in Ohio, a jab at claims of voter suppression there that year.
+8|12|L|Hidden details|Chris's back says Citibank|The pimples on Chris's back are laid out as braille. Anyone who could read them by touch would find the word "citibank."
+8|12|R|Books & stage|Of Mice and Men|Stewie makes a remark about Ellen once having a bunny, a dark nod to Lennie and his pets in this John Steinbeck story.
+8|15|L|Hidden details|Two real writers ruin Brian's script|The hacks CBS hires to fix Brian's show look like Family Guy writers Alec Sulkin and Wellesley Wild, who also voice them.
+8|15|L|Hidden details|The H in H. Brian Griffin|Brian signs his script "H. Brian Griffin." The DVD commentary says the H stands for nothing and is there only to make him look pretentious.
+8|16|L|Hidden details|Peter pulls an eye through glass|In his drugged state, Peter yanks out his own eyeball. He somehow manages it with his glasses still on.
+8|17|R|Movies|Fletch|Stewie bursts into "Moon River" in a high voice at an uncomfortable moment. Chevy Chase does it during a medical exam in this comedy.
+8|17|R|Movies|The Errand Boy|The original broadcast had a wordless number set to Count Basie's "Blues in Hoss' Flat," a tribute to Jerry Lewis's boardroom mime.
+8|19|L|Hidden details|Joe switches hands in a gunfight|Joe shoots left-handed out of the car window on the way to Washington. The next angle has the gun in his right hand.
+8|19|L|Hidden details|The mirror leaves out a triangle|The art on Quagmire's bedroom wall has a red triangle. Its reflection in the mirrored ceiling does not.
+8|20|L|Hidden details|Han's hands come untied|Han goes into the carbonite freezer with his hands bound. When he comes out, they are free.
+8|20|L|Hidden details|C-3PO teleports onto the Falcon|Only Leia, Han, and Chewbacca run into the cockpit as they flee Hoth. As soon as Han gives the order to go, C-3PO is sitting behind them.
+8|20|L|Hidden details|Dak takes over the driver's seat|Dak lifts off in the gunner's seat of his snowspeeder. Once he reaches space, he is the one flying it.
+8|20|R|Movies|Three Amigos|Luke, Yoda, and a severed head sing "My Little Buttercup," the saloon song from this 1986 comedy.
+8|20|R|TV|Looney Tunes|Luke hangs in midair with a "Help!" sign before he drops, just as Wile E. Coyote does.
 `;

@@ -419,4 +419,37 @@
 6|5|L|Behind the scenes|From The Mikado to MGM|Seth MacFarlane bragged about how Ron Jones handled the Gilbert and Sullivan number in the story that marked the 100th episode. Jones took a song from an old comic opera and arranged it like a tune from an MGM movie musical.
 6|5|R|Books & stage|The Mikado|On the DVD, Stewie sings his own version of the "little list" song from this Gilbert and Sullivan operetta.
 6|5|R|People|Dennis Miller|Tom Tucker borrows this comedian's Weekend Update sign-off and scribbles on his papers as he does it.
+6|6|R|People|Michael McDonald|Peter brings the singer along on border patrol to echo whatever the guys say, a joke about how often he sings backup on other people's records.
+6|6|R|Movies|Star Wars|While ranting about immigrants to Brian, Peter slips into Darth Vader's order to arrest Princess Leia as a rebel and a traitor.
+6|6|R|Brands & games|Burger King|Asked about the national anthem for his citizenship test, Peter swaps "the brave" for "the Whopper," this chain's old slogan.
+6|6|R|Movies|Mary Poppins|Peter's turn as a nanny is modeled on the magical one from this Disney musical.
+6|6|R|TV|The $25,000 Pyramid|Peter's citizenship interview turns into this game show, with someone feeding him clues until he blurts out the right answer.
+6|6|R|People|Dick Clark|The longtime Pyramid host appears after the buzzer to give Peter the perfect clue he needed in his immigration interview.
+6|6|R|Movies|Jurassic Park|Peter leaves out a goat for Toby Keith, and Lois says that the singer wants to hunt, not be fed. Dr. Grant says the same of the T. rex.
+6|6|R|People|Cheech Marin|After his first day working for Carter, Peter calls a coworker named Gerardo by this comedian's first name.
+6|6|R|TV|Speedy Gonzales|Peter comes up with Rapid Dave, an all-American answer to the cartoon's fast Mexican mouse.
+6|6|R|People|John McCain|Peter is locked in a cage for the "John McCain Experience," a dark nod to the senator's years as a prisoner of war in Vietnam.
+6|7|R|History & news|Hurricane Katrina|Cleveland is moved to the Quahog stadium during the flood, as New Orleans residents were sent to the Superdome in 2005.
+6|7|R|TV|Scrubs|Peter asks Meg's medical student boyfriend whether "Scrubs" and "Black Scrubs" work with him, meaning the sitcom's J.D. and Turk.
+6|7|R|Brands & games|Fanta|The Sanka ad with dancing old ladies copies this soda's commercials, which starred dancing young women.
+6|7|R|Brands & games|Pepto-Bismol|A deep voice names Peter's stomach troubles as the words appear on his body, in the style of this medicine's early ads.
+6|7|L|Hidden details|Why the blast plays over and over|The gasoline explosion repeats from several angles. Action movies do this with their biggest stunts, partly to get their money's worth out of all those cameras.
+6|8|L|Banned, cut, and changed|The bet used to be about a dentist|In the first draft, Stewie would have had to see a dentist named Dr. Rodriguez if he lost. Brian's penalty was passing gas in the middle of a yoga class.
+6|8|R|Movies|Super Size Me|Peter's burger binge and its medical bill recall this 2004 documentary, whose director ate only McDonald's for a month.
+6|8|R|Movies|Star Trek II: The Wrath of Khan|The cow mourns his "beloved wife" in the words of Khan. Ricardo Montalban played both of them.
+6|8|R|Movies|Spider-Man|Peter tells a firefighter that a great mustache brings great responsibility, a twist on the superhero's motto about power.
+6|8|R|Brands & games|Heinz|Peter's fire helmet has a 57 in an odd shape, a nod to this ketchup maker's "57 Varieties."
+6|8|R|TV|The Monkees|The split-screen chase through McBurgertown's headquarters, cut with a pop song, copies this 1960s sitcom about a made-for-TV band.
+6|9|L|Deaths and returns|Vern and Johnny are back, sort of|Stewie shot the vaudeville duo in "Saving Private Brian." They still turn up here, Vern as a ghost and Johnny in Hell.
+6|9|R|History & news|September 11 attacks|To wreck James Woods's career, Peter poses as him on TV and plugs a tasteless comedy that turns the attacks into pies in the face.
+6|10|L|Hidden details|Quagmire's house changes color|A brown house stands on Quagmire's lot near the end of Herbert's song. His usual blue one is back by the time Herbert goes inside the Griffins' home.
+6|10|R|Movies|Casablanca|The title uses this film's most famous misquote. Nobody in the movie actually says "Play it again, Sam."
+6|10|R|Movies|Animal House|When Peter hears about Brian and Lois, his first question is about size, a line taken from this college comedy.
+6|10|R|Movies|The Shawshank Redemption|Stewie says he carved "Brooks was here" inside Lois before he was born, copying the message an old inmate leaves in this prison film.
+6|10|R|Movies|Indiana Jones and the Temple of Doom|Peter lifts a keg over his head, takes a kick below the belt, and drops it on himself. A cult guard has the same bad luck with a rock in this film.
+6|11|R|Brands & games|Owens Corning|The Pink Panther's lungs are full of this company's pink insulation, which he spent years advertising.
+6|12|L|Contradictions and retcons|Vet or hospital for Brian?|A sick Brian goes to the vet here. In "Brian Sings and Swings," he was taken to the regular hospital and treated by Dr. Hartman after Peter backed over him.
+6|12|R|Movies|Full Metal Jacket|Peter's badly hurt parrot begs to be shot, as the wounded sniper does near the end of this Vietnam War film.
+6|12|R|History & news|Kristallnacht|Mort shouts the name of the 1938 Nazi attacks on Jewish shops when Peter's pirates smash their way into his pharmacy.
+6|12|R|Brands & games|Crazy Calls|The 1980s answering machine rap recalls this real cassette of joke greetings, sold for people to play to their callers.
 `;

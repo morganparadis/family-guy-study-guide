@@ -555,4 +555,23 @@
 13|2|L|Small facts|The itch bites back|Stewie teases Brian about how much his ankle will itch inside the cast. Then Stewie's own ankle starts to itch.
 13|17|L|Behind the scenes|A phone call from a movie set|Seth MacFarlane was making "A Million Ways to Die in the West" when he called Jaydi Samuels and asked for a script. She did not know then that Fox would call it number 250.
 13|17|L|Behind the scenes|She found the job on Facebook|Jaydi Samuels landed her first job at the show, in 2008, by sending Facebook messages to people who worked there.
+13|1|R|Movies|Dazed and Confused|Chris imitates Matthew McConaughey by drawling "alright" three times, the line that made the actor famous in this film.
+13|4|R|TV|Wheel of Fortune|When Brian chooses Quagmire as his sucker, a model walks out and turns Quagmire's teeth like the letters on this game show.
+13|4|R|Movies|The Silence of the Lambs|Stewie's game with Rupert plays off this thriller, in which a killer keeps a captive at the bottom of a pit.
+13|4|R|Movies|My Dinner with Andre|The family watches "My Dinner with Andre the Giant," which puts the huge wrestler in this film about two men talking over a meal.
+13|5|R|Sports|Detroit Lions|Brian jokes with the zoo's lions about losing at football. This team plays every Thanksgiving, and its record on the day is a losing one.
+13|5|R|History & news|Slender Man|Chris says he is getting conflicting orders from this faceless figure, a horror character who began as an internet meme.
+13|6|R|TV|The Flintstones|Meg works as a tag remover, looks at the camera, and says "It's a living," just like the put-upon animal appliances on this cartoon.
+13|6|R|History & news|Parents Television Council|Peter tells upset Christians to write to a "Family Television Council," a poke at this group, which often campaigned against the show.
+13|6|R|Movies|Love Actually|Rupert gives Stewie a Joni Mitchell CD, and Stewie wonders who got the necklace. It copies Emma Thompson's sad Christmas scene in this film.
+13|7|R|Music|Wonderful World|Chris recalls the singer who did not know much about history, meaning Sam Cooke in this 1960 song.
+13|7|R|Brands & games|Southwest Airlines|Stewie will not board a Titanic lifeboat run by a jokey attendant from this airline, whose crews are known for comic safety speeches.
+13|9|R|Brands & games|Ask Jeeves|Quagmire uses a search engine called "Ask Beaves," a crude twist on this early site with a butler for a mascot.
+13|10|R|Movies|Miracle on 34th Street|Peter tries to defend Quagmire in court with letters to Santa Claus, the evidence that wins the trial in this holiday film.
+13|11|R|People|Garth Brooks|Peter points out that Chris Gaines is really this country star, who released a 1999 album as a made-up rock singer by that name.
+13|11|R|Movies|Taxi Driver|Joe's wish for a rain that will wash the scum off the streets closely follows Travis Bickle's famous speech in this film.
+13|12|R|Movies|Steamboat Bill, Jr.|The Buster Keaton gag uses this silent film's famous stunt, in which a real house front falls over the actor and a window saves him.
+13|12|R|TV|The Burning Bed|Stewie threatens to set fire to Brian's bed while he sleeps, as an abused wife does in this 1984 TV movie with Farrah Fawcett.
+13|12|R|Movies|The Grudge|The pale blue child who shows up in Peter's video is the ghost boy from this horror movie.
+13|12|R|Movies|Titanic|Two of Stewie and Brian's babies are called Jack and Rose, the names of the lovers in this film.
 `;

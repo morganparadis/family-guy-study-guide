@@ -943,4 +943,50 @@
 21|19|L|Contradictions and retcons|Oswald's airport is in the wrong country|Lee Harvey Oswald did live in the Soviet Union, but mostly in Minsk, where he had a factory job. That city is in Belarus today, not Russia.
 21|19|L|Hidden details|Everybody yellow bell tonight|Wang Chung, whose hit plays twice in this episode, has a name that means "yellow bell" in Chinese. It is the first note in the classical Chinese scale.
 21|19|L|Hidden details|Ivan's hometown made the news in 2013|Chelyabinsk is the city where a meteor blew up overhead in February 2013. The blast damaged more than 7,000 buildings and hurt well over a thousand people, mostly with flying glass.
+21|1|R|History & news|1992 presidential election|A "Bush-Quayle '92" sign stands outside Buffalo Bob's house. That ticket lost to Bill Clinton.
+21|1|R|Music|Sussudio|Peter's Forrest Gump names his squid boat the S.S. Sudio, a pun on this 1985 Phil Collins hit.
+21|1|R|Movies|Philadelphia|Jenny hints at why she is ill, and Peter's Forrest says that he made a movie about that. He means this Tom Hanks drama but mixes it up with Splash and Mermaids.
+21|1|R|Brands & games|Sriracha|Peter's Forrest remembers a red sauce from Vietnam with a rooster on the bottle. He is describing the best-known brand of this hot sauce, which is made in California.
+21|2|R|Movies|The Birds|The Griffins creep out of a diner past a crowd that silently watches them. It is staged like the tense walk to the car in this Hitchcock thriller.
+21|2|R|Movies|National Lampoon's Vacation|Peter tries to bargain with a Blockbuster worker and then runs for the car, a scene modeled on this 1983 road trip comedy.
+21|2|R|Music|Holiday Road|Wild West brings up this Lindsey Buckingham song, the theme from National Lampoon's Vacation, and says that the show was not allowed to use it.
+21|2|L|Callbacks across seasons|The Vacation song they could get|The show says that it was refused "Holiday Road." It had better luck in "Amish Guy," which closed with Lindsey Buckingham's other Vacation song, "Dancin' Across the USA."
+21|3|R|Movies|Who Framed Roger Rabbit|We see the last time Peter tried to chop wood, when he was dressed as Jessica Rabbit, the glamorous singer from this movie.
+21|3|R|Books & stage|The Cat in the Hat|For the couple's Dr. Seuss fantasy, Lois is the Cat and Peter is Thing 2, one of the troublemakers that the Cat lets out of a box.
+21|9|R|Movies|Say Anything...|Brian stands holding up a boombox, the romantic gesture that John Cusack made famous in this 1989 movie.
+21|9|R|History & news|Will Smith-Chris Rock slap|Seamus gets slapped at the end of the episode, a nod to what happened on stage at the 2022 Oscars.
+21|10|R|Brands & games|Johnnie Walker|Joe's whiskey is called Johnnie Wheeler, which changes this Scotch brand's name to suit a man in a wheelchair.
+21|11|L|Hidden details|A joke from a bitter Seahawks fan|On-screen text blames the Tom Brady football joke on an angry Seahawks fan. Brady's Patriots beat Seattle in the Super Bowl right after the deflated ball scandal broke.
+21|11|R|Movies|La La Land|Quagmire imagines that he is home with a new love, then sees a human Wilson playing piano in a club. It copies the bittersweet ending of this musical.
+21|11|R|Movies|Sleepless in Seattle|Peter and Stewie act out this romance's ending at the top of the Empire State Building, where the couple in the movie finally meets.
+21|14|R|Movies|The Babadook|Quagmire celebrates with "boom goes the Babadook," which puts this 2014 horror film's monster into a sportscaster's famous flub, "boom goes the dynamite."
+21|14|R|TV|SportsCenter|After his Babadook line, Quagmire sings the little six-note tune that opens this ESPN highlight show.
+21|15|R|History & news|Will Smith-Chris Rock slap|Peter jokes about sending Chris back to the zoo. Chris slaps him and tells him to keep Chris's name out of his mouth, as Will Smith did at the 2022 Oscars.
+21|15|L|Hidden details|An Oscars joke on Oscars night|The episode spoofs the 2022 Oscars slap, and it first aired on March 12, 2023, while the next year's Oscars were on another channel.
+21|15|R|TV|The Brady Bunch|Carter explains the Pewterschmidt family history at the end in the style of this sitcom's opening theme.
+21|15|R|People|Tatum O'Neal|The orphan Tatum shares her name with this actress, who won an Oscar at age 10 for playing a motherless girl in Paper Moon.
+21|15|R|Movies|Adaptation|The title adds one letter to the name of this 2002 movie, in which a screenwriter struggles to turn a book about orchids into a film.
+21|16|R|TV|Squid Game|Principal Shepherd climbs back into a van to rejoin the games. In this Korean thriller's second episode, players who went home choose to return the same way.
+21|17|L|Hidden details|Nantucket's rude welcome sign|The island's sign says that it is "home of the man from," and stops there. It means the man from Nantucket, star of a very old and often dirty limerick.
+21|19|R|People|Kurt Vonnegut|Brian tags this novelist's nephew in his Instagram livestream, as close as he can get to a famous writer.
+21|19|L|Small facts|Lois didn't expect Brian to last|When Brian goes off to start his livestream, Lois says she is surprised that he has lived so long.
+21|19|L|Small facts|What Peter's newspaper is for|Peter does not read the newspaper. He shakes its pages to add weight to what he says, and his second use for it is swatting Meg.
+21|19|L|Small facts|Meg's noogie is not welcome|Meg is so pleased about Quagmire's date that she gives him a noogie. He tells her that they don't have that kind of relationship.
+21|19|R|TV|Dateline NBC|Lois keeps a list of the women Quagmire brings home, in case he ever ends up as a case on this true crime show.
+21|19|L|Small facts|The sandal double standard|Peter was told that he couldn't wear sandals to Proietto's. Then he notices another customer in a pair and is furious.
+21|19|L|Hidden details|Brian's very suspicious security questions|To get verified, Brian is asked for Biscuit's maiden name, the last four digits of his credit card, and then the first twelve. That adds up to the whole number.
+21|19|L|Hidden details|Brian sees gray|Brian is so mad about being hacked that he says he is seeing gray. Stewie tells him that it's red, a joke about how dogs see color.
+21|19|L|Small facts|The whole restaurant is listening|A waiter stops at the table during Stephanie's embarrassing stories about Lois. He asks the group to speak up, because the other diners want to hear.
+21|19|L|Small facts|Lois's healthy salad|Lois says that she won dinner by ordering a salad while the others had fries. Peter points out that it was a wedge, mostly blue cheese and bacon.
+21|19|L|Small facts|Meg's first guess is murder|When Brian and Stewie come to Meg for help, she is ready to help them kill someone. Told that they have another problem, she says that she can track cyberbullies, too.
+21|19|L|Hidden details|A sign explains the English|A Russian sign says that English is conveniently spoken when needed. It mocks movies in which everybody abroad speaks English for the audience's sake.
+21|19|L|Hidden details|A real Russian customs badge|The customs desk in Russia carries the agency's actual emblem, with a winged staff and a torch crossed on a shield in front of a two-headed eagle.
+21|19|L|Small facts|No valentine for Dr. Hartman|Nurse Maguire gives a valentine to everyone except Dr. Hartman. He takes it like a schoolboy and begs his mother to pick him up early.
+21|19|L|Small facts|Two ways to catch Nerd Damage|Severe Nerd Damage has two causes. One is running into an old bully, and the other is being tagged in an ugly Throwback Thursday photo.
+21|19|L|Small facts|Dr. Hartman just learned this|Dr. Hartman treats Lois for her returning scoliosis, although he found out what scoliosis is that very day.
+21|19|L|Small facts|Ivan shoots at the sun|Ivan blames the sun for burning his friends and drying out his last apartment. Every morning he gets even by firing one bullet at it.
+21|19|L|Small facts|Why Joe hosts pool parties|Lois asks why Joe has pool parties when he can't swim. He says that he can be lowered into the water as soon as his harness is repaired.
+21|19|L|Small facts|Lois is mistaken for a bin|At the pool party, Lois is so covered up that Peter takes her for the towel return bin and throws a wet towel on her.
+21|19|L|Small facts|Peter never meant to complete the pass|Peter's football throw is what sends Stephanie crashing into Lois. He admits that he was only showing off for the other wives.
+21|20|R|Brands & games|Best Western|A Russian hotel is called the Asbestos Western, which adds a dangerous building material to this chain's name.
 `;

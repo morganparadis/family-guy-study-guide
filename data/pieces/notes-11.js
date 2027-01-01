@@ -673,4 +673,31 @@
 11|8|L|Small facts|An ornament starts it all|Peter tells his Nativity story because Meg comes across a manger ornament while the family is trimming the tree.
 11|8|L|Small facts|Star or airplane?|The wise men follow a light in the sky, but they cannot agree on what it is. One idea is that it might be an airplane.
 11|8|L|Small facts|The wise men tip off Herod|The wise men only stop at King Herod's palace for some water. While they are there, they tell him all about the baby.
+11|2|R|Movies|Do the Right Thing|The mob's trash can comes through the Griffins' window just as one does at the climax of this Spike Lee film.
+11|2|R|Movies|The Princess Bride|In his letter to Cary Elwes, Peter guesses that the actor is best known for a role in a mask, meaning Westley in this film.
+11|2|R|Books & stage|Goodnight Moon|David Letterman reads aloud from "Good Night, Truck," a spoof of this bedtime classic.
+11|4|R|Books & stage|Man of La Mancha|Back in time, Brian wears a Spanish knight's hat and calls himself the "Man of La Muncha," a pun on this musical about Don Quixote.
+11|4|R|Movies|Forrest Gump|Leaving the hospital with newborn Stewie, Peter and Lois replay the scene where Forrest asks whether his son is smart or like him.
+11|4|R|Brands & games|Netflix|The movie rental service in this episode is called Netchix, a small twist on the company that mailed out DVDs.
+11|4|R|Brands & games|Blockbuster|Stewie mentions "Boxbuster," a stand-in for the video store chain that was closing most of its shops by then.
+11|4|R|Movies|Ghostbusters|The beam of light bursting through the Griffins' roof was partly inspired by this comedy, according to the DVD commentary.
+11|4|R|Movies|Raiders of the Lost Ark|The makers mixed this film's blazing finale with Ghostbusters when they designed the light that shoots out of the Griffins' roof.
+11|4|L|Callbacks across seasons|Three old scenes run backward|The reversed clips include Peter's stair fall from "The Blind Side," the ipecac vomiting contest, and the barbershop number from "The Cleveland-Loretta Quagmire."
+11|8|L|Callbacks across seasons|Chris expects more Star Wars|When Peter gets ready to tell a story, Chris assumes another Star Wars tale is coming. The family had already sat through three of them.
+11|9|R|Movies|SpaceCamp|The plot follows this 1986 film, in which kids at a space camp are launched by accident in a real shuttle.
+11|9|L|Contradictions and retcons|Peter forgets he has been to space|Peter says "So this is space" as if it were his first visit. He had already been there in "Baby Not on Board" and "Internal Affairs."
+11|11|R|Movies|Pretty Woman|Charmese's clothes shopping trip copies the famous makeover spree in this romantic comedy about a sex worker and a rich man.
+11|11|R|People|Winklevoss twins|Joe spots the brothers at a Harvard bar arguing over who had an idea first, a joke about their fight with Mark Zuckerberg over Facebook.
+11|12|R|Movies|Valentine's Day|The episode opens like the trailer for this 2010 romantic comedy, which also juggled a crowd of separate love stories.
+11|12|R|Movies|Glen or Glenda|Quagmire's turn as "Glenda" recalls this 1953 Ed Wood film about a man who wears women's clothes.
+11|12|R|Movies|The Bachelor|Brian running from a crowd of former girlfriends spoofs this 1999 comedy, in which a mob of would-be brides chases Chris O'Donnell.
+11|12|R|Books & stage|Go, Dog. Go!|The final shot of Brian in bed was inspired by a drawing in this children's book about dogs on the move, the DVD commentary says.
+11|15|R|Movies|Air Force One|Harrison Ford orders someone off his plane, repeating his best-known line from this 1997 action movie about a hijacked president.
+11|16|R|Movies|The Jerk|Peter's offended comeback about being "a plain lippy" borrows from a scene in this Steve Martin comedy.
+11|16|L|Hidden details|Which angry man is which|The jury matches the old film 12 Angry Men. Brian is Juror 8, the first doubter. Herbert is Juror 9, the old man who backs him. Tom Tucker is Juror 10, the ranting bigot.
+11|16|L|Hidden details|The orgy replaces the slow walk|In 12 Angry Men, jurors time a walk across an apartment to break a witness's story. Here the same test is done by acting out an orgy.
+11|17|R|TV|The Twilight Zone|Peter swears there is a man on the plane's wing, copying "Nightmare at 20,000 Feet," the 1963 episode with William Shatner.
+11|18|R|TV|Gilligan's Island|Peter says he is as shipshape as the S.S. Minnow. That was the boat that got wrecked at the start of this castaway sitcom.
+11|20|R|TV|Looney Tunes|Peter suggests that the approaching tornado might be the Tasmanian Devil, the cartoon character who travels as a whirlwind.
+11|22|R|TV|Peter Potamus|The "vaguely Hanna-Barbera looking" rhino that Peter ties to his luggage is a knockoff of this 1960s cartoon hippo, who traveled by balloon.
 `;

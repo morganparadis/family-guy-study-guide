@@ -626,4 +626,32 @@
 22|12|R|Movies|Star Wars: The Force Awakens|The spy spoof ends with Peter's agent swinging Kylo Ren's lightsaber on a rooftop.
 22|12|R|Movies|Die Hard|Carter, as the police chief, wakes Cleveland in the middle of the night to talk about this movie.
 22|12|R|Places|Las Vegas|Blofella plans to blow up the city because it is the only way out of a bad timeshare.
+22|1|R|Movies|Norma Rae|William says to call him Norma Rae, because he is about to have a strike. Sally Field's character in this 1979 film leads a factory strike, and he means bowling.
+22|1|R|Brands & games|Super Mario Bros.|When the pregnancy montage reaches Halloween, Brian is dressed as Mario and Stewie is his brother Luigi.
+22|1|R|TV|Ted Lasso|Chris is dressed as this cheerful soccer coach during the Halloween part of the pregnancy montage.
+22|1|R|TV|She-Hulk: Attorney at Law|Lois goes as the big green superhero lawyer in the montage's Halloween scene.
+22|1|R|TV|The White Lotus|Meg's Halloween costume in the montage is Tanya McQuoid, the rich and needy hotel guest played by Jennifer Coolidge in this series.
+22|3|R|Movies|Blast from the Past|The title works a mustache into the name of this 1999 comedy, in which Brendan Fraser leaves the fallout shelter where he grew up.
+22|3|R|Brands & games|Aunt Jemima|Stewie has a collection of racist syrup memorabilia. It points to this pancake brand, which dropped its name and logo in 2021 and became Pearl Milling Company.
+22|3|R|Books & stage|The Lion, the Witch and the Wardrobe|Brian and Stewie's flea market booth includes a nod to this book, in which an old wardrobe is the way into Narnia.
+22|3|R|People|Wayne LaPierre|Wild West says that only a good guy with a mustache can stop a bad guy with a mustache. This longtime NRA leader said the same about guns in 2012.
+22|4|L|Hidden details|One missing letter in the title|The title is "old-world charm" without the C. That suits a story in which friendly Florida retirees try to kill Peter and Lois.
+22|4|R|Movies|Toy Story|Peter shouts "To a thousand and beyond!" as his version of Buzz Lightyear's motto. A thousand is as high as he can count.
+22|4|R|People|Rudy Giuliani|Stewie sweats over his first shower, and Brian tells him he has a Giuliani drip. Dark streaks ran down the former mayor's face at a 2020 press conference.
+22|5|R|Brands & games|Arm & Hammer|Stewie keeps an open box in his mini-fridge to fight smells, but the label says Armie Hammer. It swaps the actor's name into the baking soda brand.
+22|5|R|Music|Midnight, the Stars and You|This 1930s dance tune plays as frozen Stewie turns up in an old photograph. The Shining ends with the same song over the same kind of picture.
+22|8|L|Hidden details|Shark Tank credits for cartoon people|The closing credits of Long Hallway Shark Tank are Family Guy's own. Some of the crew get made-up jobs, so that it looks like a live-action show.
+22|9|L|Hidden details|A date fit for a king|This episode, named for The Return of the King, aired on December 17, 2023. The Lord of the Rings movie had opened exactly 20 years earlier.
+22|9|R|Movies|Braveheart|Peter asks who this person is that dares to advise him, then throws Meg out of a castle window. He admits that this 1995 movie is a very old one to quote.
+22|9|R|Music|Smash Mouth|Peter's Netflix security answer for his first concert is a 2015 food festival show by this band. The crowd really did throw bread at the stage.
+22|9|R|TV|Small Wonder|Chris's idea for Kevin James's comeback is a sitcom called Big Wonder. This 1980s original was about a family with a robot daughter.
+22|10|R|Places|Clark's Trading Post|Art's Trading Post is based on this roadside stop in Lincoln, New Hampshire, which is known for its trained bear shows.
+22|11|R|TV|Happy Days|The students do an impression of Fonzie, the cool biker in the leather jacket from this sitcom about the 1950s.
+22|12|R|Movies|For Your Eyes Only|Peter's spy story opens with a chase on skis, a James Bond habit. This 1981 film has one of the best-known examples.
+22|12|R|Movies|The Spy Who Loved Me|The parachute in Peter's ski chase copies this Bond film's opening stunt, in which 007 skis off a cliff and opens a Union Jack.
+22|12|L|Hidden details|Why Peter is Agent 555|Peter's spy is number 555 because movies and TV use 555 in made-up phone numbers, so that no real person gets the calls.
+22|12|R|Movies|The Little Mermaid|Peter calls Donna's Agent M the new Little Mermaid. It is a nod to Halle Bailey, the Black actress who played Ariel in the 2023 remake.
+22|12|L|Hidden details|Revoking diplomatic immunity|Cleveland tells Carter that his diplomatic immunity has been revoked. Danny Glover says almost the same thing to the villain at the end of Lethal Weapon 2.
+22|12|R|History & news|Attempted assassination of Ronald Reagan|Quagmire thinks that Jodie Foster left him a note and considers taking out his anger on the president. In 1981, a man shot Reagan in order to impress her.
+22|14|R|People|James Corden|Stewie says that the talk show host was canceled for sending back his eggs, a nod to a 2022 restaurant dispute that made headlines.
 `;
