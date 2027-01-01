@@ -624,6 +624,7 @@ const drawEp = (c, sub) => {
   const pic = scene(ep, 'original_untouched'), used = new Set();
   // The page opens on what is already here. These parts need files of their own, so each keeps a place until fillEp puts it in.
   const parts = {
+    scenes: () => (l => l.length ? `<h2>Scenes from this episode</h2><ul class="shots wide">${l.map(p => `<li><div class="clip">${showPic(p)}</div></li>`).join('')}</ul>` : '')(scenePics(epId(ep), esc(ep.title))),
     story: () => storyStrip(ep, kit, used) + threadStrip(epId(ep), kit),
     town: () => (s => s.length ? `<h2>Clips from this episode</h2><ul class="shots wide">${s.map(c => `<li>${play(c)}<p>${esc(c[2])}</p></li>`).join('')}</ul>` : '')(shotsIn(ep).filter(c => !used.has(c[1]) && !ep.cuts.some(x => shotFor(ep, x.title) === c))) + guestStars(ep, kit) + (l => l.length ? `<h2>Where this episode goes</h2>${spotCards(l)}` : '')(TOWN.inEp(epId(ep)).slice(0, 8)),
     songs: () => SONGS.inEp(ep, used),
@@ -633,7 +634,7 @@ const drawEp = (c, sub) => {
   };
   epParts = { ep, parts }; const part = k => epHas(k, ep) ? parts[k]() : `<div class="soon" data-part="${k}">${SOON[k] ? `<p>${SOON[k]}</p>` : ''}</div>`;
   el.innerHTML = `<div class="top${pic ? ' pic' : ''}"><div><span class="code">Season ${ep.s}, ${ep.e ? 'episode ' + ep.e : 'special'}</span><h1>${esc(ep.title)}</h1><p>${esc(ep.about)}</p><p class="meta">First aired ${day(ep.date)}${ep.writer ? `. Written by ${esc(ep.writer)}` : ''}. <a href="${link(ep)}">Read the full plot</a></p><div class="row do">${canQuiz(ep) ? parts.quiz() : part('quiz')}${seenBtn(ep)}</div></div>${pic}</div>
-  <div class="body picks">${PLAY.popQuiz('ep', ep.s + 'x' + ep.n)}${part('story')}${videosIn(ep).length ? `<h2>Longer scenes from this episode</h2>${tubes(videosIn(ep), true)}${TUBE_NOTE}` : ''}${part('town')}
+  <div class="body picks">${PLAY.popQuiz('ep', ep.s + 'x' + ep.n)}${part('story')}${part('scenes')}${videosIn(ep).length ? `<h2>Longer scenes from this episode</h2>${tubes(videosIn(ep), true)}${TUBE_NOTE}` : ''}${part('town')}
   ${ep.cuts.length ? `<h2>${plural(ep.cuts.length, 'cutaway')}</h2>${cardGrid(ep.cuts.map(c => card(pics.cut(c, used), `<a href="${cutHref(c)}">${esc(c.title)}</a>`, esc(c.text), c.ref ? `<p class="meta">Spoofs ${esc(c.ref)}</p>` : '')))}` : ''}
   ${part('songs')}
   ${part('notes')}
