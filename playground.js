@@ -12,8 +12,6 @@ const endBox = ({ head, say = '', pay = null, row = '', stamp = '', pic = '', mo
 };
 const MAIN_WHO = { peter: 'Peter', lois: 'Lois', stewie: 'Stewie', brian: 'Brian', chris: 'Chris', meg: 'Meg', quagmire: 'Quagmire', cleveland: 'Cleveland', joe: 'Joe' };
 const WHO_ENOUGH = 12, WHO_ROUND = 10, WHO_WEEK = 20;
-// These have enough questions, but the live score database does not know them yet. Empty this once leaderboard/characters.sql has been run there.
-const WHO_SOON = new Set('moses-watchman frank-sinatra-jr black-knight cheryl-tiegs santa-claus the-devil pope pawtucket-patriot'.split(' '));
 // The questions about one character that are open this week, the same ones for everybody, changing on Monday (UTC) with the leaderboard.
 // Half of them can only come up in even weeks and half in odd weeks, so none repeats from the week before unless a character has too few. New questions join without reshuffling the rest.
 const weekNow = (t = Date.now()) => Math.floor((t / 864e5 + 3) / 7), weekEnds = (t = Date.now()) => Math.ceil((weekNow(t) + 1) * 7 - 3 - t / 864e5);
@@ -64,7 +62,7 @@ const startPlay = h => {
   const idOf = new Map(); let about = new Map(); const riders = [], rides = new Set(), byQ = new Map(), inEp = new Map(), anyQ = [];
   const know = l => { for (const x of l) byQ.set(x.q, x); }; // a quiz can start before the rest of the questions are here, and its answers still count
   const learn = function* () {
-    about = yield* askedAbout(facts, people); riders.push(...people.filter(p => !WHO_SOON.has(p.slug) && (about.get(p.slug) || []).length >= WHO_ENOUGH).sort((a, b) => about.get(b.slug).length - about.get(a.slug).length)); for (const p of riders) rides.add(p.slug);
+    about = yield* askedAbout(facts, people); riders.push(...people.filter(p => (about.get(p.slug) || []).length >= WHO_ENOUGH).sort((a, b) => about.get(b.slug).length - about.get(a.slug).length)); for (const p of riders) rides.add(p.slug);
     yield; for (const x of facts) { byQ.set(x.q, x); idOf.set(hash(x.q).toString(36), x); if (x.wrong.length !== 3) continue; for (const [, t] of (x.q + ' ' + x.extra).matchAll(/"([^"]+)"/g)) { const k = t.replace(/[,.]$/, ''); if (!inEp.has(k)) inEp.set(k, []); inEp.get(k).push(x); } if ((x.level === 3 || x.level === 4) && !/\bwhich (episode|season)\b/i.test(x.q)) anyQ.push(x); }
     { let n = 0; const seen = playedSeen(); for (const x of facts) if (hash('fact:' + x.q).toString(36) in seen && !store.asked?.[askedKey(x.q)]) { (store.asked ||= {})[askedKey(x.q)] = .5; n++; } if (n) save(); } // what the driving game asked is kept with the rest, so it goes along to your other devices
     learned = true;
