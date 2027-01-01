@@ -4,7 +4,7 @@ const makeGagMap = app => {
   const { $, eps, epAt, seasons, byCode, epHref, code, esc, num, plural, norm, day, calm, gags, gagsIn, pics, showPic, card, cardGrid, play, tube, reel, run, placeChips } = app;
   const KIND = { gag: ['Gags', 'Running gag'], who: ['Characters', 'Recurring character'], spoof: ['Spoofs', 'Favorite spoof'], theme: ['Themes', 'Recurring theme'] };
   // what goes on the board first
-  const FAVES = ['Giant chicken fights', 'Surfin\' Bird', 'Peter hurts his knee', 'Evil Monkey', 'Cleveland\'s bathtub', 'Consuela', 'Star Wars', '"Giggity"', 'Time machine', 'Cool Whip', 'Wacky inflatable tube man', 'Live studio ostrich'];
+  const FAVES = ['Giant chicken fights', 'Surfin\' Bird', 'Peter hurts his knee', 'Evil Monkey', 'Cleveland\'s bathtub', 'Consuela', 'Star Wars', 'Kool-Aid Man', 'Time machine', 'Cool Whip', 'Wacky inflatable tube man', 'Live studio ostrich'];
   // a picture chosen by hand because it really shows the gag: a clip from clips.js by its id, or a photo from refpics.js by its name
   const OWN = { 'Giant chicken fights': '3o6Ztk40j40PSgCyf6', 'Evil Monkey': 'l0HluVRlGyuCOYQhi', '"Giggity"': 'Dz62ImmWRzAkw', 'Road House': 'Patrick Swayze', '"Road to" trips': 'Road to Morocco', 'Jillian': 'SYv4Pr3U6izOHJ6yPh', 'Connie D\'Amico': 'LnEh8hh0vnuhKysn1m', 'Muppets and Sesame Street': 'The Muppets', 'Robots': '2aSqQG4tQnERyjNu0u', 'Presidents': 'xUOxf24LX36thI3eZW', 'The Godfather and The Sopranos': 'L7VC4c8iCfo2eLKecf', 'Rerun favorites': 'I Love Lucy', 'Shakespeare': 'William Shakespeare', 'The Civil War': 'American Civil War', 'Horses': 'l2RnB2jptSfwZOvXW', 'Birds': 'llOKypqzQt1shjCj4S', 'Bible stories': 'kgCf3wLPIhGw2bfdjl', 'Red Sox and Fenway Park': 'Fenway Park', 'Ollie Williams': 'l0HlPwMAzh13pcZ20', 'Clowns': 'l2QEfHzkB01r9wOfC', 'Pigs': 'l0HlNan4mSrmr7ltK', 'Frogs and toads': 'GmmGf6GkfCkcvQwld8', 'Museum trips': 'SqrH2g5nHHV1AXeYjp', 'The Olympics': 'Olympic Games', 'Tennis': 'l46C4xCduX4iqywMg', 'Boxing': 'xUOxflHpUS3AqnN4s0', 'Tattoos': 'cIDS1NaUE4kDb758sO', 'Pirates': 'sjx4x80mDbyxI5nrbe', 'Magicians': 'TATCP3a1diYKm1LPH1', 'The piano at home': '3oEjHHzN3gYNhUwGQw', 'Gambling': 'Las Vegas', 'Guitars': '26ufnyAYNTH72JJde', 'Wigs and toupees': 'NdYrsZ261wR2PCfgHB', 'Video games': 'X3YLvzq7MWiBgVQrs3', 'Talk shows': 'i3DgtOLjuNdBatRBmV', 'Birthdays': 'uBaELdH4Nnbooh2jRk', 'The Kennedys': 'John F. Kennedy', 'Crime shows': 'CSI: Crime Scene Investigation', 'Family sitcoms': 'Full House', 'Streaming services': 'UowJc4Vqy1G9Yx3Dwn' };
   const SHOW = 12, SHAPE = matchMedia('(max-width:760px)'); // on a narrow screen the grid goes under the board, and squares light up without strings
@@ -27,7 +27,7 @@ const makeGagMap = app => {
     return pics.gag(g.name, g.at[0].note, g.at[0].ep);
   };
   const shot = (p, live) => !p || !(p.src || p.plate) ? '' : `<span class="shot">${live && p.film ? tube(p.film) : live && p.clip && p.exact ? play(p.clip) : showPic(p)}${p.tag && !p.exact ? `<span class="tag">${esc(p.tag)}</span>` : ''}</span>`;
-  const pinned = (g, used, under, ep) => `<li><a class="gm-card" href="#gags/${g.i}" data-g="${g.i}"><i class="gm-pin"></i>${shot(picFor(g, used, ep))}<b>${esc(g.name)}</b><small>${under || plural(g.at.length, 'episode')}</small></a></li>`;
+  const pinned = (g, used, under, ep) => `<li><a class="gm-card" href="#gags/${g.i}" data-g="${g.i}"><i class="gm-pin"></i>${shot(picFor(g, used, ep))}<b>${esc(g.name)}</b><small>${under || plural(g.at.length, 'moment')}</small></a></li>`;
 
   // ---- the board ----
   const hay = new Map(), words = g => { if (!hay.has(g)) hay.set(g, [norm(g.name), norm(g.about), norm(g.at.map(x => x.note + ' ' + x.ep.title).join(' '))]); return hay.get(g); };
@@ -53,9 +53,9 @@ const makeGagMap = app => {
     const kin = [...near].filter(x => x[1] > 1).sort((a, b) => b[1] - a[1]).slice(0, 6), kinPics = new Set(), p = picFor(g);
     $('gm-left').innerHTML = `<div class="gm-row gm-back"><a class="btn" href="#gags" data-clear>Back to the board</a></div>
       <article class="gm-big"><i class="gm-pin"></i>${shot(p, true)}<div><p class="gm-kind">${KIND[g.kind][1]}</p><h2 id="gm-name" tabindex="-1">${esc(g.name)}</h2><p>${esc(g.about)}</p>
-      <dl><div class="gm-n"><dt>Episodes</dt><dd>${l.length}</dd></div><div><dt>First</dt><dd>${epLink(first)} <span>${code(first)}, ${day(first.date)}</span></dd></div>${last === first ? '' : `<div><dt>Latest</dt><dd>${epLink(last)} <span>${code(last)}, ${day(last.date)}</span></dd></div>`}</dl>
+      <dl><div class="gm-n"><dt>Moments listed</dt><dd>${l.length}</dd></div><div><dt>First listed</dt><dd>${epLink(first)} <span>${code(first)}, ${day(first.date)}</span></dd></div>${last === first ? '' : `<div><dt>Latest listed</dt><dd>${epLink(last)} <span>${code(last)}, ${day(last.date)}</span></dd></div>`}</dl>
       ${off ? `<p class="gm-note">${off === 1 ? 'One is a special, which has' : `${off} are specials, which have`} no square on the grid.</p>` : ''}${p?.credit ? `<p class="gm-note"><a href="${p.credit}">Photo: Wikimedia Commons</a></p>` : ''}</div></article>`;
-    $('gm-more').innerHTML = `<h2>What happened each time</h2>${cardGrid(l.map(x => card(pics.gag(g.name, x.note, x.ep, used), epLink(x.ep), esc(x.note) + '.', `<p class="meta">${code(x.ep)}</p>`)))}`
+    $('gm-more').innerHTML = `<h2>The moments we have listed</h2><p>These are picks, not a full count. There may be more.</p>${cardGrid(l.map(x => card(pics.gag(g.name, x.note, x.ep, used), epLink(x.ep), esc(x.note) + '.', `<p class="meta">${code(x.ep)}</p>`)))}`
       + (kin.length ? `<h2 class="sec">Often in the same episodes</h2><ul class="gm-board gm-kin">${kin.map(([o, n]) => pinned(o, kinPics, `${n} episodes in common`)).join('')}</ul>` : '') + placeChips(l.map(x => key(x.ep)));
     $('gm-more').hidden = false;
   };
@@ -85,7 +85,7 @@ const makeGagMap = app => {
     $('gm-grid').classList.toggle('picked', !!now);
     $('gm-grid').querySelectorAll('.lit').forEach(c => c.classList.remove('lit')); for (const ep of lit) cellEl(ep)?.classList.add('lit');
     $('gm-title').textContent = isGag(now) ? now.name : now ? now.title : 'Every episode';
-    $('gm-hint').textContent = isGag(now) ? `${plural(now.at.length, 'episode')}, lit up below` : now ? code(now) : 'One square each, one row a season';
+    $('gm-hint').textContent = isGag(now) ? `${plural(now.at.length, 'moment')} listed, lit up below` : now ? code(now) : 'One square each, one row a season';
     strings(fresh);
   };
   // a string runs from the pushpin to each square, behind the photos, so only the pin and the open cork show it

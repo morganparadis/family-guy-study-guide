@@ -2,25 +2,14 @@
 // "# name | kind (gag, who, theme, spoof) | what it is", then one line per episode: "season x episode | what happens".
 // Episode 0 means that season's special. Not every appearance is listed.
 const GAGS_RAW = String.raw`
-# Giant chicken fights|gag|Peter and Ernie the Giant Chicken drop everything for a long, destructive brawl. It began with an expired coupon.
+# Giant chicken fights|gag|Peter and Ernie the Giant Chicken drop everything for a long, destructive brawl. There are four big ones, plus a short one, one in reverse, and one with real people.
 2x3|The first fight, over an expired coupon
 4x3|The rematch runs through a train, a cruise ship, and an airport
 5x16|They make up over dinner, then fight about the check
-5x18|A trip to the past shows Peter hitting Ernie at a dance
-7x9|Ernie joins the mob chasing O.J. Simpson
-8x10|Ernie's beating brings Peter's memory back
-8x20|Ernie plays Boba Fett
-9x13|Ernie hears Chris clucking and calls it fake
-9x18|Ernie is Boba Fett again
-10x23|A dented car sets off another epic fight
-11x4|A fight plays in reverse
-16x4|His wife, Nicole, finds him with Lois, and the two women fight instead
-17x11|Ernie and his son tour a museum during Peter's fight with Trump
-18x17|A drag race against Ernie puts Peter in a coma
-19x10|Peter is Ernie's nurse at the hospital
-19x13|Ernie mistakes the Peter robot for the real one
-20x5|Quagmire puts on Peter's briefs and fights him instead
-23x5|Ernie welcomes Meg into his family
+8x10|A quick one. Ernie's beating brings Peter's memory back
+10x23|A dented car sets off the biggest one yet
+11x4|An old fight plays in reverse
+16x1|Ty Burrell stars in a version with real people
 # Cleveland's bathtub|gag|Something wrecks the front of Cleveland's house while he is in the tub, and he slides out with it.
 5x3|The first time it happens
 5x8|A giraffe that Peter stole breaks the wall
@@ -111,7 +100,7 @@ const GAGS_RAW = String.raw`
 18x18|Meg remembers his first crash
 19x6|He interrupts a wedding, then backs out
 19x15|He stands by, silent
-# "Whaaa?"|gag|A character, usually Chris, gets bad news and says "Whaaa?"
+# "Whaaa?"|gag|A character, usually Chris, gets bad news and says "Whaaa?" These are the best ones.
 2x11|Chris learns he may never see his father again
 4x13|Chris learns he has to get married
 5x13|Peter walks in on Lois and Bill Clinton
@@ -392,7 +381,7 @@ const GAGS_RAW = String.raw`
 19x11|Brian tries to do better with another kid
 20x3|Quagmire throws Dylan in Brian's face
 22x7|Stewie asks about Dylan
-# "Giggity"|gag|Quagmire's all-purpose catchphrase, a happy little noise that tells the room exactly what he is thinking.
+# "Giggity"|gag|Quagmire's all-purpose catchphrase, a happy little noise. He says it far too often to count, so these are the times it was part of the story.
 2x12|Quagmire uses the catchphrase for the first time
 4x3|The word drifts through a ladies' room before Quagmire is spotted on the ceiling
 5x18|In another timeline, Quagmire's kids inherit the catchphrase
@@ -419,7 +408,7 @@ const GAGS_RAW = String.raw`
 17x20|A look back shows Mayor West bringing up a game of Stratego
 21x3|A drunken Brian ruins the inside of Stewie's fancy new car
 23x16|Seasick pregnant passengers hang over the side of Brian's boat
-# "Shut up, Meg"|gag|Meg opens her mouth, and her family, led by Peter, closes the subject with an insult.
+# "Shut up, Meg"|gag|Meg opens her mouth, and her family, led by Peter, closes the subject with an insult. It happens constantly, so these are the ones that stand out.
 5x9|Meg flattens a driver who insults her, and Peter is impressed for once
 8x3|A Russian phone call includes the line, with a number replacing Meg's name
 8x20|Meg asks why she has so few Star Wars lines and gets her answer
@@ -4108,4 +4097,17 @@ const GAGS_RAW = String.raw`
 3x2|Stewie tries it on a whole television audience
 5x10|Bruce tries it on Peter, who learns that Francis is not his real father
 21x4|Peter now responds to the theme from Extra
+# Ernie the Giant Chicken|who|Peter's archenemy has a life between fights: a wife, a son, a motorcycle, and a part in Star Wars.
+5x18|A trip to the past shows Peter hitting Ernie at a dance
+7x9|Ernie joins the mob chasing O.J. Simpson
+8x20|Ernie plays Boba Fett
+9x13|Ernie hears Chris clucking and calls it fake
+9x18|Ernie is Boba Fett again
+16x4|His wife, Nicole, finds him with Lois, and the two women fight instead
+17x11|Ernie and his son tour a museum during Peter's fight with Trump
+18x17|A drag race against Ernie puts Peter in a coma
+19x10|Peter is Ernie's nurse at the hospital
+19x13|Ernie mistakes the Peter robot for the real one
+20x5|Quagmire puts on Peter's briefs and fights Ernie in his place
+23x5|He welcomes Meg into his family, and she kills him
 `;
