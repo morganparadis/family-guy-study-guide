@@ -20,15 +20,19 @@ const weekSet = (pool, week, hash) => {
   return l.slice(0, Math.max(WHO_ENOUGH, Math.min(WHO_WEEK, mine))).map(x => x.x);
 };
 const askedAbout = function* (facts, people) {
+  // In a quiz about somebody, an answer that is their own name gives itself away, so that question is left to the mixed quizzes. If the question or a wrong answer names them too, it is fair.
+  const SMALL = new Set('the a an of and mr mrs ms dr jr sr'.split(' ')), bare = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/['\u2019]s?\b/g, '').split(/[^a-z0-9]+/).filter(w => w && !SMALL.has(w));
+  const names = new Map(people.map(p => [p.slug, [p.name, (p.full || p.name).replace(/ \(.*/, '')].map(bare)])), has = (words, n) => n.length > 0 && n.every(w => words.includes(w));
+  const tells = (s, x) => { const ns = names.get(s); if (!ns) return false; const all = new Set(ns.flat()), a = bare(x.a), named = t => { const w = bare(t); return ns.some(n => has(w, n)) || (MAIN_WHO[s] ? w.includes(MAIN_WHO[s].toLowerCase()) : false); }; return (a.length > 0 && a.every(w => all.has(w)) || named(x.a)) && !named(x.q.replace(/"[^"]*"/g, ' ')) && !x.wrong.some(named); };
   // A first name alone is not enough for these: most questions with the name are about somebody else, so only the ones marked as theirs count.
   const marked = new Set(['luke-inmate', 'james-the-cat']);
-  const by = new Map(), put = (s, x) => { if (!by.has(s)) by.set(s, []); by.get(s).push(x); }, clean = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), first = { carter: 'Carter', barbara: 'Barbara', bonnie: 'Bonnie', loretta: 'Loretta', jillian: 'Jillian', herbert: 'Herbert', bruce: 'Bruce', mort: 'Mort', jerome: 'Jerome', donna: 'Donna' };
+  const by = new Map(), put = (s, x) => { if (tells(s, x)) return; if (!by.has(s)) by.set(s, []); by.get(s).push(x); }, clean = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), first = { carter: 'Carter', barbara: 'Barbara', bonnie: 'Bonnie', loretta: 'Loretta', jillian: 'Jillian', herbert: 'Herbert', bruce: 'Bruce', mort: 'Mort', jerome: 'Jerome', donna: 'Donna' };
   const main = Object.entries(MAIN_WHO).map(([s, n]) => [s, new RegExp(`\\b${n}\\b(?!'s (Two|Got|Daughter|Def|Sister))`)]);
   const rest = people.filter(p => !MAIN_WHO[p.slug] && !marked.has(p.slug)).map(p => [p.slug, new RegExp(`(^|[^A-Za-z])(${[p.name, p.full, first[p.slug]].filter(Boolean).map(n => clean(n.replace(/ \(.*/, '').replace(/^The /, ''))).join('|')})(?![A-Za-z]| (?!Griffin|Brown)[A-Z][a-z])`)]);
   let done = 0; for (const x of facts) {
     if (++done % 25 === 0) yield; if (x.wrong.length !== 3) continue; if (x.who) { put(x.who, x); continue; }
     const q = x.q.replace(/"[^"]*"/g, ' ').replace(/Cleveland Jr/g, 'Junior').replace(/New Brian/g, 'the new dog'); let at = 1e9, one = null;
-    for (const [s, re] of main) { const m = q.search(re); if (m >= 0 && m < at) { at = m; one = s; } if (x.a === MAIN_WHO[s] || x.a.startsWith(MAIN_WHO[s] + ' ' + (s === 'joe' ? 'Swanson' : 'Griffin'))) { one = s; at = -1; } }
+    for (const [s, re] of main) { const m = q.search(re); if (m >= 0 && m < at) { at = m; one = s; } }
     if (one) put(one, x); for (const [s, re] of rest) if (re.test(q) || re.test(x.a)) put(s, x);
   }
   return by;

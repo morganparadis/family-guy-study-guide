@@ -210,7 +210,7 @@ export const buildMissions = ctx => {
     async rings(r, round) {
       const here = lots(); let q = null, where = null, place = false;
       if (r.m.place && here.length > 1) { // a real place race: each ring is in the driveway of a place in town
-        const lot = here[(r.i + r.seed) % here.length], name = placeName(lot.slug), raw = ask({ level: round.level, about: lot.slug, kind: ['where', 'place'] });
+        const lot = here[(r.i + r.seed) % here.length], name = placeName(lot.slug), raw = ask({ level: round.level, about: lot.slug });
         if (raw && (raw.kind === 'where' || raw.kind === 'place') && raw.options[raw.answer] === name) {
           const others = here.filter(l => l !== lot).sort((a, b) => (raw.options.includes(placeName(b.slug)) - raw.options.includes(placeName(a.slug))) || far(a, lot) - far(b, lot)).slice(0, 3);
           const picks = [lot, ...others].sort((a, b) => a.x - b.x || a.z - b.z); // west to east, so the list reads like the street

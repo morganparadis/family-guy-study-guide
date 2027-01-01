@@ -60,7 +60,11 @@ export const bankSteps = function* (d) {
   // what `about` means: a season number, an episode (3x12), a character slug, or a place slug (a few slugs are both)
   const person = new Set(people.map(p => p.slug)), spot = new Set(places.map(p => p.slug));
   const aboutKind = a => a == null || a === '' ? '' : /^\d+x\d+$/.test(String(a)) ? 'episode' : /^\d+$/.test(String(a)) ? 'season' : person.has(a) && spot.has(a) ? 'both' : person.has(a) ? 'who' : spot.has(a) ? 'place' : 'none';
-  const isAbout = (it, a) => { const k = aboutKind(a); return k === 'episode' ? it.named.includes(a) : k === 'season' ? it.seasons.includes(+a) : (k === 'who' || k === 'both') && it.who.includes(a) || (k === 'place' || k === 'both') && it.places.includes(a); };
+  // asked about somebody, somewhere, or an episode, and the answer is that very thing: no question at all, unless the question or a wrong answer names it too
+  const tells = (it, a) => { const t = [...people.filter(p => p.slug === a).map(p => ({ re: p.re, all: flat(p.name) })), ...eps.filter(e => e.key === a).map(e => ({ all: e.f }))]; if (it.place && it.place === a) return true;
+    const ans = flat(it.a).replace(/^the /, ''); return t.some(x => (x.re?.test(it.a) || ans && (' ' + x.all + ' ').includes(' ' + ans + ' ')) && ![it.q.replace(/"[^"]*"/g, ' '), ...it.wrong].some(w => x.re?.test(w))); };
+  const isAbout = (it, a) => subject(it, a) && !tells(it, a);
+  const subject = (it, a) => { const k = aboutKind(a); return k === 'episode' ? it.named.includes(a) : k === 'season' ? it.seasons.includes(+a) : (k === 'who' || k === 'both') && it.who.includes(a) || (k === 'place' || k === 'both') && it.places.includes(a); };
   const about = a => items.filter(it => isAbout(it, String(a)));
   return { items, byId, make, about, aboutKind, isAbout, people, places, eps, kinds: ['fact'], topics: [...new Set(items.map(it => it.topic))], size: items.length };
 };
