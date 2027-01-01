@@ -59,7 +59,7 @@ for (const k in stills) if (!keys.has(k) || !(stills[k] > 0)) fail('still', k);
 if (new Set(Object.values(stills)).size !== Object.keys(stills).length) fail('two episodes share a still');
 const videos = load('videos.js', 'VIDEOS');
 if (new Set(videos.map(v => v[0])).size !== videos.length) fail('a video is listed twice');
-for (const [ep, l] of Object.entries(load('scenes.js', 'SCENES'))) if (!keys.has(ep) || !l.split(' ').every(s => /^[\w-]{11}:([1-3]n?){1,3}$/.test(s))) fail('scene frames', ep, l);
+for (const [ep, l] of Object.entries(load('scenes.js', 'SCENES'))) if (!keys.has(ep) || !l.split(' ').every(s => /^([\w-]{11}:([0-3]n?){1,4}|tv:[\w/]+\.jpg)$/.test(s))) fail('scene frames', ep, l);
 for (const [id, f] of Object.entries(load('frames.js', 'FRAMES'))) if (!videos.some(v => v[0] === id && v[2]) || !/^([1-3]n?){1,3}$/.test(f)) fail('video frames', id, f);
 for (const [id, say, code, name] of videos) { if (!/^[\w-]{11}$/.test(id) || !say || (code && !keys.has(code))) fail('video', id, code); for (const n of (name || '').split(';')) if (n && ![...cuts, ...refs, ...notes].some(x => x[0] + 'x' + x[1] === code && (x[2] === n || x[4] === n)) && !lore.some(x => x[1] === n && x[3].split(',').includes(code)) && !gagAt.has(code + '|' + n) && !told.has(code + '|' + n)) fail('video entry', code, n); }
 for (const l of load('guides.js', 'GUIDES_RAW').trim().split(/\r?\n/)) if (l[0] === '#' ? l.split('|').length !== 3 : !l.split(',').every(c => keys.has(c))) fail('watch list', l);
