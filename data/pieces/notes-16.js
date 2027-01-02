@@ -370,7 +370,7 @@
 16|6|R|TV|Family Matters|Flirting at the library, Brian borrows Steve Urkel's catchphrase about having caused a mishap, taken from this sitcom.
 16|6|R|Movies|Kingsman: The Secret Service|The school lunchroom brawl is staged like this spy film's church fight, which is set to Lynyrd Skynyrd's "Free Bird."
 16|6|R|Brands & games|Barstool Sports|Stewie prepares to shout a slogan at a camera crew in the manner of a drunken young fan of this sports and comedy site.
-16|6|R|Music|I Love Trash|Meg performs Oscar the Grouch's ode to garbage in a solo show, wearing a trash bag as a cape.
+16|6|R|Music|I Love Trash|Meg performs Oscar the Grouch's ode to garbage in a solo show. Peter watches it in a trash bag that he wears as a cape.
 16|6|R|Brands & games|Dick's Sporting Goods|Peter pesters an employee with juvenile jokes about the chain's name, then flees laughing to a getaway car driven by Chris.
 16|6|R|Books & stage|George Eliot|Trying to impress a woman reading this author, Brian wrongly assumes the writer was a man and bluffs a quotation.
 16|6|R|Brands & games|Instagram|Peter's account on this photo service uses the name PumpkinEater, with a number attached.

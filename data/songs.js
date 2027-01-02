@@ -424,7 +424,7 @@ const SONGS_RAW = String.raw`
 16|5|Get Up (I Feel Like Being a) Sex Machine|played|James Brown|Peter fights a crowd of Tricia Takanawas.|"Kill Bill"|tarantino directors fight
 16|6|Pac-Man Fever|played|Buckner & Garcia|Brian packs and moves out of the Griffin house.||moving apartment arcade
 16|6|Runaway Train|cover|Brian Griffin|Brian hums and sings a little at the pharmacy.|Soul Asylum|pharmacy hum
-16|6|I Love Trash|cover|Meg Griffin|Meg wears a trash bag as a cape in her solo stage show.|Oscar the Grouch on "Sesame Street"|one-woman show garbage muppet
+16|6|I Love Trash|cover|Meg Griffin|Meg sings it in her solo stage show, and Peter watches in a trash bag cape.|Oscar the Grouch on "Sesame Street"|one-woman show garbage muppet
 16|7|Say You, Say Me|cover|Peter Griffin and Vladimir Putin|A vision of Lois stops the boxing match, and two bruised fighters sing together.|Lionel Richie|boxing russia rocky ballad
 16|8|Party All the Time|played|Eddie Murphy|Peter and Meg go out drinking together.||bar montage
 16|9|Zombie carolers|cover|A mob of carolers|Christmas singers swarm the Drunken Clam as if they were the living dead.|Zombie movies|christmas carol clam zombies

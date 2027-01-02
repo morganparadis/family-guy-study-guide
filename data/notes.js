@@ -1965,7 +1965,7 @@ const NOTES_RAW = String.raw`
 4|30|R|People|Art Metrano|Jesus performs underwhelming finger tricks while humming, much like this comedian's old magic parody act.
 4|30|R|Books & stage|H.M.S. Pinafore|Stewie demonstrates rhythm for Stu's big date by singing a number from this Gilbert and Sullivan operetta.
 4|30|L|Banned, cut, and changed|The wedding attack never aired|In the DVD cut, Stewie does elderly Lois a favor by crashing Chris's wedding and using a bazooka on the bride, Vanessa. Fox's broadcast left the scene out.
-4|30|L|Banned, cut, and changed|Other gags only the DVD kept|The TV version also lost Stu's prom photo, Britney Spears's comeback concert, Lois's Galaga machine, and the wrap party at the end.
+4|30|L|Banned, cut, and changed|Other gags only the DVD kept|The TV version also lost Stu's prom photo, Britney Spears's comeback concert, Stewie's memory of Peter giving Lois a Galaga machine, and the wrap party at the end.
 4|30|L|Behind the scenes|A chase recycled from season 3|According to the DVD, Stewie's Ferris Bueller run was first planned for "Peter Griffin: Husband, Father... Brother?"
 4|30|L|Hidden details|Meg meets a boy called Ron|Meg's future self goes by Ron. Back in the present, she chats with a boy of that name at the pool and mentions how much she likes it.
 4|30|L|Time travel and other universes|The Griffins 30 years on|Stu's world has Chris as a police officer with a foul-mouthed wife, Lois and Peter headed for a retirement home, and Brian dead from eating chocolate out of the trash.
@@ -3101,7 +3101,7 @@ const NOTES_RAW = String.raw`
 7|6|L|Callbacks across seasons|Frank Sinatra Jr. returns|Frank Sinatra Jr. voices himself again, as he did in "Brian Sings and Swings."
 7|6|L|Behind the scenes|A mother and daughter in one cast|Debbie Reynolds guest stars alongside her real daughter, Carrie Fisher, who plays Angela.
 7|6|L|Behind the scenes|A very long guest list|Bob Barker, Elisha Cuthbert, Andy Dick, Sinbad, Chace Crawford, Kaylee DeFer, Billy Unger, Mae Whitman, and Max Burkholder are also among the guest voices.
-7|6|L|Hidden details|The bathroom as Jurassic Park|A helicopter carries Peter from the executive bathroom to an island, where John Hammond greets him. Peter's quiet moment there recalls the film's far less peaceful bathroom scene.
+7|6|L|Hidden details|The bathroom as Jurassic Park|A helicopter carries Peter to the executive bathroom, which has its own island, and John Hammond greets him. Peter's quiet moment there recalls the film's far less peaceful bathroom scene.
 7|6|L|Hidden details|The book's hero is a Peter too|The title comes from Judy Blume's Tales of a Fourth Grade Nothing, whose main character is also named Peter.
 7|7|R|TV|The Quick Draw McGraw Show|Stewie's guitar makes the "kabong" sound of this cartoon's masked hero when he throws it down.
 7|7|R|Music|The Safety Dance|Peter and Quagmire perform this Men Without Hats song to distract the guests at Carter's party.
@@ -5160,7 +5160,7 @@ const NOTES_RAW = String.raw`
 12|5|L|Hidden details|Stewie flips through other cartoon kids|Peter hits the guide button in Italy, and Stewie briefly becomes Bart Simpson, Bobby Hill, Louise Belcher, Steve Smith, Rallo Tubbs, Allen Gregory, Manny Delgado, and Bender.
 12|5|L|Hidden details|Peter's reading material|Peter reads a very specialized made-up magazine, Water Park Enthusiasts Weekly.
 12|5|L|Hidden details|Peter greets people with salad|Peter calls out "insalata caprese" to Vincenzo while riding a bicycle. It is the name of a tomato and mozzarella salad.
-12|5|L|Hidden details|An endless Italian phone number|Brian gives Stewie an Italian phone number that goes on for 29 digits, beginning with 195 and ending with 52.
+12|5|L|Hidden details|An endless Italian phone number|Brian gives Stewie an Italian phone number that goes on for 28 digits, beginning with 195 and ending with 52.
 12|5|L|Behind the scenes|Written by Wellesley Wild|The script is by Wellesley Wild, with Mike Kim directing. It carries production code BACX04.
 12|5|L|Small facts|Peter wants to stay in Italy|The family goes to Italy on vacation. Peter, bored with life in America, decides he would like to stay for good.
 12|6|R|Music|Girls Just Want to Have Fun|This Cyndi Lauper hit plays, decades too early, in the cutaway about the 1920 election.
@@ -7320,7 +7320,7 @@ const NOTES_RAW = String.raw`
 18|14|R|Music|Camptown Races|The piano tune accompanies the photo booth gag about John Wilkes Griffin.
 18|14|R|Music|The Hampsterdance Song|Peter proposes this Hampton the Hamster novelty tune as a new national anthem.
 18|14|R|Music|The Star-Spangled Banner|Peter wants to replace the national anthem with a novelty song about hamsters.
-18|14|R|Brands & games|Disney|A blow from Carter sets cartoon birds circling Peter, and he worries what the company will think when an escalator crushes them.
+18|14|R|Brands & games|Disney|A blow from Carter sets cartoon birds circling Peter, and Carter worries what the company will think when an escalator crushes them.
 18|14|R|TV|The Cleveland Show|Cleveland says the story introducing Waquahog was meant to open a fifth season of his canceled spinoff.
 18|14|R|People|Salma Hayek|Peter solemnly recalls a love scene between her and Edward Norton.
 18|14|R|People|Edward Norton|Peter treats the actor's love scene with Salma Hayek as a solemn occasion.
@@ -7699,7 +7699,7 @@ const NOTES_RAW = String.raw`
 19|14|R|People|Whoopi Goldberg|Zlata had been expecting to meet the comedian.
 19|14|R|Brands & games|Best Western|Peter and Chris begin sneaking into hotels for free breakfast at this chain and work up to a luxury property.
 19|14|R|Brands & games|Enterprise|Stewie takes a job with this car rental company to support his new wife.
-19|14|R|Brands & games|Romano's Macaroni Grill|Stewie, his bride, and Brian settle the terms of their odd household over dinner at this restaurant.
+19|14|R|Brands & games|Romano's Macaroni Grill|Stewie and his bride go out to dinner here with another couple, and Stewie leaves them most of the bill.
 19|14|R|Places|New Orleans|Mort marries Rachel in this city, a trip that sets off both of the episode's stories.
 19|14|L|Callbacks across seasons|Mort's parents attend|Among the wedding guests are Mort's mother and father, who were seen in "Save the Clam."
 19|14|L|Hidden details|The kosher wine joke|Rachel's vows bring up terrible wine, playing on kosher wine's reputation. Some of it is heated to make it "mevushal," which is blamed for the taste.
@@ -8207,7 +8207,7 @@ const NOTES_RAW = String.raw`
 20|15|L|Callbacks across seasons|The Quagmire jingle man attends|Among the mourners in the funeral gag is the man known for the line "Who else but Quagmire?"
 20|15|L|Small facts|Ants that won't burn|Chris turns a magnifying glass on some ants, but these "black Irish" ones refuse to burn.
 20|15|L|Hidden details|Where the car chases happened|The thrilling getaways Meg pictures in her head really took place inside a car wash.
-20|15|L|Small facts|Peter tried to shoot Quagmire|Peter gives a muddled account of firing at Quagmire. He says the gun jammed, then lets slip that all six bullets hit.
+20|15|L|Small facts|Peter tried to shoot Quagmire|Peter gives a muddled account of firing at Quagmire. He says the gun jammed, then lets slip that he missed with all six bullets.
 20|15|L|Behind the scenes|Written by Mike Desilets|Mike Desilets wrote the script and Jerry Langford directed it. The production code is LACX12.
 20|16|R|Places|Hofstra University|Brian says that he holds a Doctor of Letters degree from this New York school.
 20|16|R|Brands & games|A&W Cream Soda|The brand-name soda is one of the groceries Joe can't resist.
@@ -11237,7 +11237,7 @@ const NOTES_RAW = String.raw`
 16|6|R|TV|Family Matters|Flirting at the library, Brian borrows Steve Urkel's catchphrase about having caused a mishap, taken from this sitcom.
 16|6|R|Movies|Kingsman: The Secret Service|The school lunchroom brawl is staged like this spy film's church fight, which is set to Lynyrd Skynyrd's "Free Bird."
 16|6|R|Brands & games|Barstool Sports|Stewie prepares to shout a slogan at a camera crew in the manner of a drunken young fan of this sports and comedy site.
-16|6|R|Music|I Love Trash|Meg performs Oscar the Grouch's ode to garbage in a solo show, wearing a trash bag as a cape.
+16|6|R|Music|I Love Trash|Meg performs Oscar the Grouch's ode to garbage in a solo show. Peter watches it in a trash bag that he wears as a cape.
 16|6|R|Brands & games|Dick's Sporting Goods|Peter pesters an employee with juvenile jokes about the chain's name, then flees laughing to a getaway car driven by Chris.
 16|6|R|Books & stage|George Eliot|Trying to impress a woman reading this author, Brian wrongly assumes the writer was a man and bluffs a quotation.
 16|6|R|Brands & games|Instagram|Peter's account on this photo service uses the name PumpkinEater, with a number attached.
@@ -11353,7 +11353,7 @@ const NOTES_RAW = String.raw`
 2|16|R|Movies|Goodfellas|The screen version of mobsters copies the tense scene in which Joe Pesci's character badgers Ray Liotta's for calling him funny.
 2|16|R|People|Yakov Smirnoff|The computer navigation in Peter's mob-supplied car has a setting that imitates this comedian and his upside-down jokes about Soviet Russia.
 2|16|R|Books & stage|Entertainment Weekly|Peter uses this magazine as toilet paper, a jab at a publication that had been harshly critical of Family Guy.
-2|16|R|Brands & games|Got Milk?|After Big Fat Paulie dumps a small carton of milk down his pants, Peter quotes this dairy advertising slogan.
+2|16|R|Brands & games|Got Milk?|After Big Fat Paulie dumps a small carton of milk down Peter's pants, Peter quotes this dairy advertising slogan.
 2|16|R|People|Elizabeth Taylor|Trying to smooth over Paulie calling Lois crazy, Peter insists he did not mean the sort of crazy associated with this actress.
 2|16|R|People|David Schwimmer|This actor waits in line for a favor from the Don, and his wish sounds like a beauty pageant contestant's answer.
 2|16|R|People|Jackie Chan|In the Taxi spoof, this action star takes the place of the foreign mechanic played on the sitcom by Andy Kaufman.

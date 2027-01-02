@@ -3043,7 +3043,7 @@ const CHARACTERS_RAW = String.raw`
 > Peter had a copy made to do the boring parts of his life. The copy decided to keep the rest too.
 - It came out of the Holo-Maker 9000 at a Halloween carnival.|21x6
 - Peter trusted the machine as soon as he heard that Star Trek used the same technology.|21x6
-- It tells a lot of lies, and one of them is that it has a black belt.|21x6
+- Peter told some lies when he described himself, and one of them was that he has a black belt.|21x6
 - It wanted the family for itself and locked Peter in the basement.|21x6
 - It learned about feelings from a single episode of This Is Us.|21x6
 - When it takes a beating, it flickers into Homer Simpson and Fred Flintstone.|21x6

@@ -959,7 +959,7 @@
 4|30|R|People|Art Metrano|Jesus performs underwhelming finger tricks while humming, much like this comedian's old magic parody act.
 4|30|R|Books & stage|H.M.S. Pinafore|Stewie demonstrates rhythm for Stu's big date by singing a number from this Gilbert and Sullivan operetta.
 4|30|L|Banned, cut, and changed|The wedding attack never aired|In the DVD cut, Stewie does elderly Lois a favor by crashing Chris's wedding and using a bazooka on the bride, Vanessa. Fox's broadcast left the scene out.
-4|30|L|Banned, cut, and changed|Other gags only the DVD kept|The TV version also lost Stu's prom photo, Britney Spears's comeback concert, Lois's Galaga machine, and the wrap party at the end.
+4|30|L|Banned, cut, and changed|Other gags only the DVD kept|The TV version also lost Stu's prom photo, Britney Spears's comeback concert, Stewie's memory of Peter giving Lois a Galaga machine, and the wrap party at the end.
 4|30|L|Behind the scenes|A chase recycled from season 3|According to the DVD, Stewie's Ferris Bueller run was first planned for "Peter Griffin: Husband, Father... Brother?"
 4|30|L|Hidden details|Meg meets a boy called Ron|Meg's future self goes by Ron. Back in the present, she chats with a boy of that name at the pool and mentions how much she likes it.
 4|30|L|Time travel and other universes|The Griffins 30 years on|Stu's world has Chris as a police officer with a foul-mouthed wife, Lois and Peter headed for a retirement home, and Brian dead from eating chocolate out of the trash.

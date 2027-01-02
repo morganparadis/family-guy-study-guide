@@ -254,7 +254,7 @@
 19|14|R|People|Whoopi Goldberg|Zlata had been expecting to meet the comedian.
 19|14|R|Brands & games|Best Western|Peter and Chris begin sneaking into hotels for free breakfast at this chain and work up to a luxury property.
 19|14|R|Brands & games|Enterprise|Stewie takes a job with this car rental company to support his new wife.
-19|14|R|Brands & games|Romano's Macaroni Grill|Stewie, his bride, and Brian settle the terms of their odd household over dinner at this restaurant.
+19|14|R|Brands & games|Romano's Macaroni Grill|Stewie and his bride go out to dinner here with another couple, and Stewie leaves them most of the bill.
 19|14|R|Places|New Orleans|Mort marries Rachel in this city, a trip that sets off both of the episode's stories.
 19|14|L|Callbacks across seasons|Mort's parents attend|Among the wedding guests are Mort's mother and father, who were seen in "Save the Clam."
 19|14|L|Hidden details|The kosher wine joke|Rachel's vows bring up terrible wine, playing on kosher wine's reputation. Some of it is heated to make it "mevushal," which is blamed for the taste.

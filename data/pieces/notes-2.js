@@ -435,7 +435,7 @@
 2|16|R|Movies|Goodfellas|The screen version of mobsters copies the tense scene in which Joe Pesci's character badgers Ray Liotta's for calling him funny.
 2|16|R|People|Yakov Smirnoff|The computer navigation in Peter's mob-supplied car has a setting that imitates this comedian and his upside-down jokes about Soviet Russia.
 2|16|R|Books & stage|Entertainment Weekly|Peter uses this magazine as toilet paper, a jab at a publication that had been harshly critical of Family Guy.
-2|16|R|Brands & games|Got Milk?|After Big Fat Paulie dumps a small carton of milk down his pants, Peter quotes this dairy advertising slogan.
+2|16|R|Brands & games|Got Milk?|After Big Fat Paulie dumps a small carton of milk down Peter's pants, Peter quotes this dairy advertising slogan.
 2|16|R|People|Elizabeth Taylor|Trying to smooth over Paulie calling Lois crazy, Peter insists he did not mean the sort of crazy associated with this actress.
 2|16|R|People|David Schwimmer|This actor waits in line for a favor from the Don, and his wish sounds like a beauty pageant contestant's answer.
 2|16|R|People|Jackie Chan|In the Taxi spoof, this action star takes the place of the foreign mechanic played on the sitcom by Andy Kaufman.

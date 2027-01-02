@@ -215,7 +215,7 @@ const CUTAWAYS_RAW = String.raw`
 2|20|Losing to Alexis Radcliffe|Lois Griffin|Lois recalls the sting of being beaten by her rival, Alexis Radcliffe.||piano competition jealous sore loser
 2|20|Impressionable Stewie|Lois Griffin|Lois fears that watching Peter drink will rub off on Stewie.||alcohol baby copying influence beer
 2|20|Barbra Streisand marries James Brolin|Peter Griffin|Peter ranks his happiest day alongside the wedding of Barbra Streisand and James Brolin.|Barbra Streisand; James Brolin|singer actor marriage celebrity
-2|20|Peter's bedroom mix-up|Peter Griffin|Peter complains about Lois's performance one night, but she was away at her sister's house.||wrong woman affair mistaken intimate
+2|20|Peter's bedroom mix-up|Peter Griffin|Peter complains about Lois's performance one night, but she was away at her mother's house.||wrong woman affair mistaken intimate
 2|20|How the dinosaurs died|Peter Griffin|A museum visit left Peter guilt-ridden after he learned what supposedly wiped out the dinosaurs.||extinction exhibit shame fossils childhood
 2|20|Hit on the Cap'n|Brian Griffin|Brian says rivals will stop at nothing, as a contract killing among cereal mascots shows.|Cap'n Crunch|breakfast mob assassination competition
 2|20|Teenage drinking games|Peter Griffin|Peter remembers that the drinking games of his youth were a lot more fun.||beer party alcohol high school
@@ -329,7 +329,7 @@ const CUTAWAYS_RAW = String.raw`
 3|19|Peter banned from the disco|Peter Griffin|Peter explains that a certain disco no longer lets him in.||dancing nightclub seventies bouncer
 3|20|Peter looks up "faux pas"|Peter Griffin|Peter has to make a phone call to learn the term for Lois's social blunder.||french phrase mistake etiquette telephone
 3|22|Math in the real world|Chris Griffin|A teacher tells Chris he will need math as an adult, and we see it put to the test.||school algebra numbers useful class
-3|22|Laser eye surgery|Meg Griffin, Lois Griffin|Meg wants her vision corrected by laser, but Lois pictures the procedure going wrong.||glasses doctor lasik beam blind
+3|22|Laser eye surgery|Meg Griffin, Lois Griffin|Meg wants her vision corrected by laser, but Lois gives an example of the procedure going wrong.||glasses doctor lasik beam blind
 3|22|Lois married a child|Lois Griffin|Lois remembers how immaturely Peter behaved at their wedding.||bride groom kiss silly ceremony
 3|22|Credit due to Jewish people|Peter Griffin|Peter complains that others have long grabbed the credit for things Jewish people accomplished.||history invention achievement stolen recognition
 3|22|Tactless Peter|Brian Griffin|Brian tells of a dinner party where Peter said exactly the wrong thing.||guests rude insensitive embarrassing table
@@ -989,7 +989,7 @@ const CUTAWAYS_RAW = String.raw`
 7|4|Fozzie Bear in Saudi Arabia|Peter Griffin|Peter wants to hurry home before Stewie is harmed as Fozzie Bear was in Saudi Arabia.|The Muppets|comedian jokes wocka middle east
 7|5|Peter's acrylic nails|Peter Griffin|Peter figures he can adapt to an aging Brian because he adapted to fake fingernails.||manicure long tapping salon
 7|5|Abraham Lincoln and Dale|Peter Griffin|Peter predicts the two Brians will be better companions than Lincoln and his neighbor Dale.|Abraham Lincoln|president log cabin feud
-7|5|Two Carol Alts|Stewie Griffin|Stewie draws a comparison between Brian and supermodel Carol Alt, who comes in two versions.|Carol Alt|model replacement duplicate new
+7|5|Two Carol Alts|Stewie Griffin|Stewie compares the aging Brian to supermodel Carol Alt, whose memory is going in a pair of cutaways.|Carol Alt|model replacement duplicate new
 7|5|Quagmire drunk dials|Peter Griffin|Peter says Brian is behaving as erratically as Quagmire making calls while intoxicated.||phone alcohol ex late night
 7|5|Best pancakes|Peter Griffin|Peter rates New Brian's pancakes above those at IHOP, Applebee's, and Denny's.|IHOP / Applebee's / Denny's|breakfast restaurant montage syrup
 7|5|Mumm-Ra watches Brian|Cleveland Brown|Cleveland defends the leash by warning that somebody could be watching, and Mumm-Ra is.|ThunderCats|mummy villain cauldron dog law

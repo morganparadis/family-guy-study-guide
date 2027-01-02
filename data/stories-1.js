@@ -526,7 +526,7 @@ const STORIES_1_RAW = String.raw`
 4|21|end|Stewie finally accepts life without his mother's milk, and then Lois misses the closeness and starts again. Quagmire goes straight back to being himself.
 4|22|open|A pregnancy scare convinces Peter and Lois that they have enough children. Peter agrees to a vasectomy, once a barbershop quartet has explained it in song.
 4|22|A|He leaves a sample at a sperm bank first, just in case. He knocks over the shelves and refills all of the jars himself, so a local couple has his child, a boy named Bertram.
-4|22|A|Bertram is every bit as evil as his half brother, and he wants the playground. The two babies fight an air battle with toy planes, and nobody wins.
+4|22|A|Bertram is every bit as evil as his half brother, and he wants the playground. Stewie's toy planes fight Bertram's helicopters, and nobody wins.
 4|22|B|The operation leaves Peter with no interest in romance, and Lois comforts herself with food. He teases her about her weight, so she eats even more out of spite.
 4|22|A|Bertram sends a girl to give Stewie chickenpox, which knocks him out of the war. Stewie recovers, comes back with a sword, and disarms his brother in a duel.
 4|22|B|Lois becomes enormous, and Peter finds that he adores it. Their love life is better than ever until her heart gives out and doctors remove the fat.

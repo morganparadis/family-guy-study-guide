@@ -2720,7 +2720,7 @@ const GAGS_RAW = String.raw`
 17x13|Peter wins at a kind of karate that is fought in socks
 18x11|Brian prepares to face a boy who fights dirty
 20x6|Peter borrows Joe's hat and becomes a ninja police officer
-21x6|Peter's hologram claims to have a black belt
+21x6|Peter falsely claims to have a black belt
 23x6|Tom Tucker covers a ceremony because his son's class is nearby
 # Gambling|theme|The house wins, and sometimes the house is the Griffins' house. Las Vegas has its own entry.
 1x5|Superheroes play strip poker in the Hall of Justice
@@ -2896,7 +2896,7 @@ const GAGS_RAW = String.raw`
 2x4|Brian learns that he is in love with Lois
 3x1|Brian's troubles go back to his mother
 3x7|Stewie scares a child psychiatrist
-3x19|A counselor puts hidden cameras in the Griffin house
+3x19|A counselor puts cameras in the Griffin house
 5x4|Peter lies down on Dr. Katz's couch
 5x10|Bruce hypnotizes Peter, and a family secret comes out
 6x7|Fred and Wilma Flintstone see a marriage counselor

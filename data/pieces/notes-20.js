@@ -369,7 +369,7 @@
 20|15|L|Callbacks across seasons|The Quagmire jingle man attends|Among the mourners in the funeral gag is the man known for the line "Who else but Quagmire?"
 20|15|L|Small facts|Ants that won't burn|Chris turns a magnifying glass on some ants, but these "black Irish" ones refuse to burn.
 20|15|L|Hidden details|Where the car chases happened|The thrilling getaways Meg pictures in her head really took place inside a car wash.
-20|15|L|Small facts|Peter tried to shoot Quagmire|Peter gives a muddled account of firing at Quagmire. He says the gun jammed, then lets slip that all six bullets hit.
+20|15|L|Small facts|Peter tried to shoot Quagmire|Peter gives a muddled account of firing at Quagmire. He says the gun jammed, then lets slip that he missed with all six bullets.
 20|15|L|Behind the scenes|Written by Mike Desilets|Mike Desilets wrote the script and Jerry Langford directed it. The production code is LACX12.
 20|16|R|Places|Hofstra University|Brian says that he holds a Doctor of Letters degree from this New York school.
 20|16|R|Brands & games|A&W Cream Soda|The brand-name soda is one of the groceries Joe can't resist.

@@ -245,7 +245,7 @@
 18|14|R|Music|Camptown Races|The piano tune accompanies the photo booth gag about John Wilkes Griffin.
 18|14|R|Music|The Hampsterdance Song|Peter proposes this Hampton the Hamster novelty tune as a new national anthem.
 18|14|R|Music|The Star-Spangled Banner|Peter wants to replace the national anthem with a novelty song about hamsters.
-18|14|R|Brands & games|Disney|A blow from Carter sets cartoon birds circling Peter, and he worries what the company will think when an escalator crushes them.
+18|14|R|Brands & games|Disney|A blow from Carter sets cartoon birds circling Peter, and Carter worries what the company will think when an escalator crushes them.
 18|14|R|TV|The Cleveland Show|Cleveland says the story introducing Waquahog was meant to open a fifth season of his canceled spinoff.
 18|14|R|People|Salma Hayek|Peter solemnly recalls a love scene between her and Edward Norton.
 18|14|R|People|Edward Norton|Peter treats the actor's love scene with Salma Hayek as a solemn occasion.

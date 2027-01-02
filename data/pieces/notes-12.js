@@ -45,7 +45,7 @@
 12|5|L|Hidden details|Stewie flips through other cartoon kids|Peter hits the guide button in Italy, and Stewie briefly becomes Bart Simpson, Bobby Hill, Louise Belcher, Steve Smith, Rallo Tubbs, Allen Gregory, Manny Delgado, and Bender.
 12|5|L|Hidden details|Peter's reading material|Peter reads a very specialized made-up magazine, Water Park Enthusiasts Weekly.
 12|5|L|Hidden details|Peter greets people with salad|Peter calls out "insalata caprese" to Vincenzo while riding a bicycle. It is the name of a tomato and mozzarella salad.
-12|5|L|Hidden details|An endless Italian phone number|Brian gives Stewie an Italian phone number that goes on for 29 digits, beginning with 195 and ending with 52.
+12|5|L|Hidden details|An endless Italian phone number|Brian gives Stewie an Italian phone number that goes on for 28 digits, beginning with 195 and ending with 52.
 12|5|L|Behind the scenes|Written by Wellesley Wild|The script is by Wellesley Wild, with Mike Kim directing. It carries production code BACX04.
 12|5|L|Small facts|Peter wants to stay in Italy|The family goes to Italy on vacation. Peter, bored with life in America, decides he would like to stay for good.
 12|6|R|Music|Girls Just Want to Have Fun|This Cyndi Lauper hit plays, decades too early, in the cutaway about the 1920 election.

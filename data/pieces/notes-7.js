@@ -149,7 +149,7 @@
 7|6|L|Callbacks across seasons|Frank Sinatra Jr. returns|Frank Sinatra Jr. voices himself again, as he did in "Brian Sings and Swings."
 7|6|L|Behind the scenes|A mother and daughter in one cast|Debbie Reynolds guest stars alongside her real daughter, Carrie Fisher, who plays Angela.
 7|6|L|Behind the scenes|A very long guest list|Bob Barker, Elisha Cuthbert, Andy Dick, Sinbad, Chace Crawford, Kaylee DeFer, Billy Unger, Mae Whitman, and Max Burkholder are also among the guest voices.
-7|6|L|Hidden details|The bathroom as Jurassic Park|A helicopter carries Peter from the executive bathroom to an island, where John Hammond greets him. Peter's quiet moment there recalls the film's far less peaceful bathroom scene.
+7|6|L|Hidden details|The bathroom as Jurassic Park|A helicopter carries Peter to the executive bathroom, which has its own island, and John Hammond greets him. Peter's quiet moment there recalls the film's far less peaceful bathroom scene.
 7|6|L|Hidden details|The book's hero is a Peter too|The title comes from Judy Blume's Tales of a Fourth Grade Nothing, whose main character is also named Peter.
 7|7|R|TV|The Quick Draw McGraw Show|Stewie's guitar makes the "kabong" sound of this cartoon's masked hero when he throws it down.
 7|7|R|Music|The Safety Dance|Peter and Quagmire perform this Men Without Hats song to distract the guests at Carter's party.
