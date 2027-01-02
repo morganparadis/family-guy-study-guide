@@ -78,8 +78,8 @@ $('cards').addEventListener('change', e => { if (e.target.id === 'deck') { store
 
 // ---- trivia ----
 const LEVELS = { 2: 'Regular', 3: 'Superfan', 4: 'Obsessed', 5: 'Freakin\' impossible' };
-const ABOUT = { 4: 'Obscure details, with wrong answers picked to fool you.', 5: 'The most obscure details in the show, and you type every answer. Small spelling mistakes are fine.' };
-const ANSWERS = { mix: 'Some of each', pick: 'Pick from four', type: 'Type every answer' };
+const ABOUT = { 4: 'Obscure details, with wrong answers picked to fool you.', 5: 'The most obscure details in the show, and you type every answer. Small spelling mistakes are fine, and first names usually count.' };
+const ANSWERS = { pick: 'Pick from four', mix: 'Some of each', type: 'Type every answer' };
 const RANGES = { '': [1, 99], '1-5': [1, 5], '6-10': [6, 10], '11-24': [11, 99] };
 const factQ = x => ({ q: x.q, a: x.a, opts: shuffle([x.a, ...x.wrong]), extra: x.extra, notes: x.notes, k: keyOf(x) });
 // what the wrong answer somebody picked really is: our own note if there is one, or what our files say about it
@@ -121,10 +121,25 @@ const same = (a, b) => a === b || (!/\d/.test(a + b) && a.length > 4 && edits(a,
 const holds = (big, small) => small.length > 0 && small.every(w => big.some(x => same(w, x)));
 // Forgives small typos in words, but never in numbers. A longer answer counts when it says the right thing and none of the wrong ones,
 // and a person's last name is enough.
+// A character's first name, full name, or nickname is enough too, as long as it can only mean that one character: "Mort," or "Adam West" for Mayor West.
+const NICK = { quagmire: 'Quagmire', barbara: 'Babs', hartman: 'Doctor Hartman;Hartman', 'mayor-west': 'Mayor Adam West', 'giant-chicken': 'Ernie;Giant Chicken;The Chicken', 'cleveland-jr': 'Cleveland Junior;Junior', 'jonathan-weed': 'Mister Weed;Weed', 'greased-up-deaf-guy': 'Deaf Guy', 'tricia-takanawa': 'Trish' };
+const PLACE_NICK = { drunkenclam: ['clam'] }, NOT_FIRST = /^(the|new|old|evil|wild|boston|big|mr|mrs|ms|miss|dr|doctor|judge|mayor|principal|aunt|kool-aid|greased-up|pawtucket|barbershop)\b/i;
+let nicks, taken; const nicksOf = a => {
+  if (!nicks) {
+    const own = new Map(), count = new Map(); for (const p of people) {
+      const full = p.full.replace(/\(.*?\)|"[^"]*"/g, ' ').trim(), l = [full, ...(NICK[p.slug] || '').split(';')]; for (const n of [p.name, full]) if (/ /.test(n) && !NOT_FIRST.test(n) && !/ (and|the) |,/.test(n)) l.push(n.split(' ')[0]);
+      const set = new Set(l.map(plain).filter(Boolean)); own.set(plain(p.name), set); for (const n of new Set([...set, plain(p.name), ...(/ /.test(p.name) ? [] : [plain(p.name.split(' ')[0])])])) count.set(n, (count.get(n) || 0) + 1);
+    }
+    taken = new Set([...count.keys(), ...people.map(p => plain(p.name.split(' ')[0]))]); nicks = new Map([...own].map(([k, s]) => [k, [...s].filter(n => count.get(n) === 1)]));
+  }
+  return nicks.get(plain(a)) || PLACE_NICK[plain(a)] || [];
+};
+const nicked = (q, t) => !/\b(first|last|middle|full|real|maiden|whole|what|which) name\b|\bcalled\b/i.test(q.q) && nicksOf(q.a).some(n => n === t || (!taken.has(t) && same(n, t))) && ![q.q, ...(q.wrong || [])].some(s => norm(s).split(/[^a-z0-9]+/).some(w => w === t) || plain(s).includes(t));
 const matches = (q, text) => {
   const t = plain(text); if (!t) return false; const right = [q.a, ...q.also], g = gist(text), wrong = (q.wrong || []).map(w => [plain(w), gist(w)]);
   if (right.some(a => plain(a) === t)) return true; if (wrong.some(w => w[0] === t)) return false;
   if (right.map(plain).some(a => same(a, t))) return true;
+  if (nicked(q, t)) return true;
   if (/\b(not|or)\b/i.test(text)) return false;
   if (right.map(gist).some(a => g.length <= a.length + 3 && holds(g, a) && !wrong.some(w => holds(g, w[1]) && !holds(a, w[1])))) return true;
   return g.length === 1 && /\b(who|whom|whose|actor|actress|singer|star|author|painter|president|celebrity)\b/i.test(q.q) && right.some(a => /^(?!New |The )[A-Z][\w.'’-]+ [A-Z][\w'’-]+$/.test(a) && same(gist(a)[1] || '', g[0]));
@@ -137,7 +152,7 @@ const isRight = (q, pick) => q.typed ? pick.ok : q.opts[pick] === q.a;
 // notes too vague to point at one episode
 const VAGUE = /again|another|back once|once more|they perform|first appearance|first time|still at it|strikes|heard in|in the crowd|robot version|listed in|returns?\b/i;
 // Quizzes remember what they have asked, in this browser, so the whole pool goes round before anything comes back.
-store.asked ??= {}; store.answers ??= 'mix';
+store.asked ??= {}; if (!store.picks) { store.picks = 1; if (store.answers !== 'type') store.answers = 'pick'; } // four choices unless you ask to type: once, this also moves everybody off the old default, a mix
 if (!LEVELS[store.level]) store.level = '2'; if (store.boardLevel === '1') store.boardLevel = '2'; if (store.quiz?.key?.startsWith('1/')) store.quiz = null; // the Casual level is gone
 const keyOf = x => { const s = x.id || (x.g ? x.g.name + x.x.ep.code + x.x.note : x.ep ? x.ep.code + x.title : x.code || x.name || x.q); let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return (h >>> 0).toString(36); };
 // The first level has only a few hundred questions of its own, so it shares the next level's: nobody should run out and see one twice.
