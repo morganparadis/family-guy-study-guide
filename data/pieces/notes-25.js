@@ -35,7 +35,7 @@
 25|0b|R|History & news|Jesus|He tells Brian that risking his health for a good performance is a form of charity.
 25|0b|R|History & news|Santa Claus|Peter and Cleveland both want to play him at the Quahog Christmas Festival, and only one of them can.
 25|0b|L|Hidden details|A clause in the title|The title swaps Santa's last name for the legal word "clause," much like the Tim Allen movie "The Santa Clause."
-25|0b|L|Small facts|Cleveland beats Peter|Peter and Cleveland both try out for Santa, and Cleveland wins. Peter tells himself that it must have been nepotism.
+25|0b|L|Small facts|Cleveland beats Peter|Peter and Cleveland both try out for Santa, and Cleveland wins. Peter does not take it well.
 25|0b|L|Small facts|Quagmire leaves the line|Quagmire wants to be Santa too, until the mall supervisor mentions background checks. He is out the door right away.
 25|0b|L|Small facts|Two men in one chimney|Peter tries to wreck Cleveland's big moment at the tree lighting, and both of them end up stuck in the chimney.
 25|0b|L|Small facts|Why Cleveland wanted the part|Cleveland tells Peter that Santa gave him hope when he was a boy, and he hoped to do the same for somebody else.
